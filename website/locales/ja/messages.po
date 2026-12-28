@@ -59,7 +59,7 @@ msgstr "N0zoM1z0 · 2026年10月10日"
 #: website/public/blog/index.html:288
 #: website/public/blog/reverse-engineering-models/index.html:939
 #: website/public/blog/touhou-reconstruction/index.html:1103
-#: website/public/contributors/index.html:2861
+#: website/public/contributors/index.html:2989
 #: website/public/examples/dino-lab/index.html:499
 #: website/public/faq/index.html:738
 #: website/public/first-investigation/index.html:566
@@ -12929,7 +12929,7 @@ msgctxt "page:contributors/index.html"
 msgid "Find a contributor"
 msgstr "貢献者を探す"
 
-#: website/public/contributors/index.html:2822
+#: website/public/contributors/index.html:2950
 msgctxt "page:contributors/index.html"
 msgid "No matching contributors. Try another username."
 msgstr "該当する貢献者が見つかりません。別のユーザー名で検索してください。"
@@ -12951,7 +12951,7 @@ msgctxt "page:contributors/index.html"
 msgid "GitHub username"
 msgstr "GitHub ユーザー名"
 
-#: website/public/contributors/index.html:2861
+#: website/public/contributors/index.html:2989
 msgctxt "page:contributors/index.html"
 msgid "Back to top"
 msgstr "ページ上部へ"
@@ -13797,7 +13797,7 @@ msgstr ""
 #: website/public/blog/index.html:264
 #: website/public/blog/reverse-engineering-models/index.html:915
 #: website/public/blog/touhou-reconstruction/index.html:1079
-#: website/public/contributors/index.html:2837
+#: website/public/contributors/index.html:2965
 #: website/public/examples/dino-lab/index.html:475
 #: website/public/faq/index.html:714
 #: website/public/first-investigation/index.html:542
@@ -13827,7 +13827,7 @@ msgstr ""
 #: website/public/blog/index.html:267
 #: website/public/blog/reverse-engineering-models/index.html:918
 #: website/public/blog/touhou-reconstruction/index.html:1082
-#: website/public/contributors/index.html:2840
+#: website/public/contributors/index.html:2968
 #: website/public/examples/dino-lab/index.html:478
 #: website/public/faq/index.html:717
 #: website/public/first-investigation/index.html:545
@@ -13856,7 +13856,7 @@ msgstr "プロダクト"
 #: website/public/blog/index.html:269
 #: website/public/blog/reverse-engineering-models/index.html:920
 #: website/public/blog/touhou-reconstruction/index.html:1084
-#: website/public/contributors/index.html:2842
+#: website/public/contributors/index.html:2970
 #: website/public/examples/dino-lab/index.html:480
 #: website/public/faq/index.html:719
 #: website/public/first-investigation/index.html:547
@@ -13886,7 +13886,7 @@ msgstr "{ph0}はじめる{ph1}"
 #: website/public/blog/index.html:270
 #: website/public/blog/reverse-engineering-models/index.html:921
 #: website/public/blog/touhou-reconstruction/index.html:1085
-#: website/public/contributors/index.html:2843
+#: website/public/contributors/index.html:2971
 #: website/public/examples/dino-lab/index.html:481
 #: website/public/faq/index.html:720
 #: website/public/first-investigation/index.html:548
@@ -13916,7 +13916,7 @@ msgstr "{ph0}ガイド{ph1}"
 #: website/public/blog/index.html:271
 #: website/public/blog/reverse-engineering-models/index.html:922
 #: website/public/blog/touhou-reconstruction/index.html:1086
-#: website/public/contributors/index.html:2844
+#: website/public/contributors/index.html:2972
 #: website/public/examples/dino-lab/index.html:482
 #: website/public/faq/index.html:721
 #: website/public/first-investigation/index.html:549
@@ -13946,7 +13946,7 @@ msgstr "{ph0}事例{ph1}"
 #: website/public/blog/index.html:273
 #: website/public/blog/reverse-engineering-models/index.html:924
 #: website/public/blog/touhou-reconstruction/index.html:1088
-#: website/public/contributors/index.html:2846
+#: website/public/contributors/index.html:2974
 #: website/public/examples/dino-lab/index.html:484
 #: website/public/faq/index.html:723
 #: website/public/first-investigation/index.html:551
@@ -13974,7 +13974,7 @@ msgstr "{ph0}ドキュメント{ph1}"
 #: website/public/blog/index.html:277
 #: website/public/blog/reverse-engineering-models/index.html:928
 #: website/public/blog/touhou-reconstruction/index.html:1092
-#: website/public/contributors/index.html:2850
+#: website/public/contributors/index.html:2978
 #: website/public/examples/dino-lab/index.html:488
 #: website/public/faq/index.html:727
 #: website/public/first-investigation/index.html:555
@@ -14003,7 +14003,7 @@ msgstr "コミュニティ"
 #: website/public/blog/index.html:280
 #: website/public/blog/reverse-engineering-models/index.html:931
 #: website/public/blog/touhou-reconstruction/index.html:1095
-#: website/public/contributors/index.html:2853
+#: website/public/contributors/index.html:2981
 #: website/public/examples/dino-lab/index.html:491
 #: website/public/faq/index.html:730
 #: website/public/first-investigation/index.html:558
@@ -14033,7 +14033,7 @@ msgstr "{ph0}貢献者{ph1}"
 #: website/public/blog/index.html:284
 #: website/public/blog/reverse-engineering-models/index.html:935
 #: website/public/blog/touhou-reconstruction/index.html:1099
-#: website/public/contributors/index.html:2857
+#: website/public/contributors/index.html:2985
 #: website/public/examples/dino-lab/index.html:495
 #: website/public/faq/index.html:734
 #: website/public/first-investigation/index.html:562
