@@ -224,7 +224,7 @@ export class McubootArtifactReader extends PositionalArtifactReader<McubootMetad
         declaredSize: header.imageSize,
         encrypted,
         limitations: encrypted
-          ? ["MCUboot payload is encrypted and is not decrypted by REA."]
+          ? ["MCUboot payload is encrypted and is not decrypted by magnt."]
           : [],
       }),
       ...(protectedArea === undefined

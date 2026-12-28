@@ -45,7 +45,7 @@ it("starts isolated Windows projects earlier without crossing sequence groups", 
 });
 
 it("requires a successful v1 timing report and finite durations", () => {
-  const root = resolve("/workspace/rea");
+  const root = resolve("/workspace/magnt");
   const files = [{ name: "tests/valid.test.ts", durationMs: 10 }];
   for (const report of [
     { version: 2, success: true, files },
@@ -146,7 +146,7 @@ describe("CI test history", () => {
   });
 
   it("uses only successful in-root file durations", () => {
-    const root = resolve("/workspace/rea");
+    const root = resolve("/workspace/magnt");
     const durations = parseTestDurations(
       JSON.stringify({
         version: 1,

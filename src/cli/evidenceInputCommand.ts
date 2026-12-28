@@ -53,7 +53,7 @@ export const runEvidenceInputCommand = async (
       return execute(lookup, resources);
     },
     resources,
-    "rea",
+    "magnt",
     operation,
     signal,
   );

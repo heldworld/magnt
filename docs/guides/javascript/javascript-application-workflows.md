@@ -1,6 +1,6 @@
 # Cross-layer JavaScript application workflows
 
-REA derives a complete reachable feature trace from one authenticated JavaScript
+magnt derives a complete reachable feature trace from one authenticated JavaScript
 Application Graph and compares two authenticated graph versions. The MCP tools
 are `inspect_analysis_view`, `trace_application_feature`,
 `trace_javascript_semantics`, `compare_application_versions`,
@@ -34,7 +34,7 @@ facts and do not create runtime import or export relationships. Type export name
 are reported separately from value export names. Inline `type` specifiers can
 leave an empty import or re-export with side effects under
 [`verbatimModuleSyntax`](https://www.typescriptlang.org/tsconfig/verbatimModuleSyntax.html);
-REA retains those dependency candidates and reports the unavailable compiler
+magnt retains those dependency candidates and reports the unavailable compiler
 options rather than assuming the dependency is erased.
 
 The semantic graph wire format stores shared non-location provenance once in
@@ -125,7 +125,7 @@ and change `arguments.view` to ask a different question.
 The example filters for `where.kinds: ["package"]`. If it returns an empty
 page, keep `where.paths: ["package.json"]`, remove `where.kinds` and set
 `property_keys: ["text_status", "operation"]`. An `artifact` row with
-`text_status: "outside-analysis-scope"` means REA inventoried the manifest
+`text_status: "outside-analysis-scope"` means magnt inventoried the manifest
 but skipped its contents. An `unknown` row can identify the operation
 `select-javascript-sources`. Add `package.json` to `source_paths`, rerun
 the analysis and query the new parent for package metadata.
@@ -323,7 +323,7 @@ connects the boundary to that binding; unresolved boundary calls remain
 candidates. A boundary nested inside another expression or compound assignment
 does not establish a direct result binding.
 The query declares backward provenance, forward influence, callers, or
-ownership and can restrict admitted relation kinds. REA returns every matching
+ownership and can restrict admitted relation kinds. magnt returns every matching
 seed and its complete reachable subgraph within the admitted graph. Callers
 do not choose node, relation, depth, function, module, seed-match, or page
 budgets. Extraction limits and unknowns can still leave coverage partial.
@@ -589,7 +589,7 @@ attributing a read to a particular receiver.
 
 ## Version comparison
 
-REA pairs entities only when a tier produces one unique candidate on each side.
+magnt pairs entities only when a tier produces one unique candidate on each side.
 The tiers are exact content digest, exact module-source digest, exact node
 identity, source-map identity, structural fingerprint, and a semantic key for
 non-module entities. Lower tiers never override a higher unique match.
@@ -677,11 +677,11 @@ Run these commands with `jq` from a directory outside both inputs. Replace
 current application path.
 
 ```bash
-rea import-reference-source ./historical --detail full --json > reference.json &&
-  rea analyze-javascript-application ./current --detail complete --json > application.json &&
+magnt import-reference-source ./historical --detail full --json > reference.json &&
+  magnt analyze-javascript-application ./current --detail complete --json > application.json &&
   jq -n --slurpfile reference reference.json --slurpfile application application.json \
     '{reference: $reference[0], application: $application[0]}' > comparison-request.json &&
-  rea compare-source-to-bundle comparison-request.json --json > comparison.json
+  magnt compare-source-to-bundle comparison-request.json --json > comparison.json
 ```
 
 The request takes the full historical graph under `reference` and the complete
@@ -949,7 +949,7 @@ jq -e '.delivery.next.arguments
   | select(.source.kind == "evidence-file")
   | .view = {kind: "javascript", collection: "modules", projection: "references", limit: 8}' \
   reply.json > modules.json &&
-  rea inspect-analysis-view modules.json --json
+  magnt inspect-analysis-view modules.json --json
 ```
 
 The result's `normalized_result.parent_evidence_id` should match
@@ -960,7 +960,7 @@ For a small working example, run these commands in an empty directory:
 ```bash
 mkdir app
 printf '%s\n' 'export const answer = 42' > app/main.js
-rea analyze-javascript-application app --detail summary --evidence_output graph.json --json > response.json
+magnt analyze-javascript-application app --detail summary --evidence_output graph.json --json > response.json
 
 node -p 'JSON.stringify({
   application: {
@@ -969,7 +969,7 @@ node -p 'JSON.stringify({
   },
   seed: {kind: "module", value: "main.js"},
   direction: "both"
-})' | rea trace-application-feature - --evidence-bundle graph.json --json
+})' | magnt trace-application-feature - --evidence-bundle graph.json --json
 ```
 
 Check `normalized_result.source_evidence_id` against the parent ID and

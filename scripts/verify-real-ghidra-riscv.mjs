@@ -58,7 +58,7 @@ if (!["linux", "darwin"].includes(process.platform))
   throw new Error("This optional lane requires a Linux/macOS Ghidra host.");
 if (process.env.GHIDRA_INSTALL_DIR === undefined)
   throw new Error("Missing prerequisite: caller-supplied GHIDRA_INSTALL_DIR");
-for (const key of ["REA_GHIDRA_LANGUAGE_ID", "REA_GHIDRA_COMPILER_SPEC_ID"])
+for (const key of ["MAGNT_GHIDRA_LANGUAGE_ID", "MAGNT_GHIDRA_COMPILER_SPEC_ID"])
   if (process.env[key] !== undefined)
     throw new Error(
       `Unset ${key}: this lane verifies provider-pinned selection.`,
@@ -67,7 +67,7 @@ const installation = await inspectVerifierGhidraFromEnvironment(process.env);
 assert.equal(installation.status, "available", JSON.stringify(installation));
 assert.equal(installation.providerVersion, SUPPORTED_GHIDRA_VERSION);
 
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 await requireLaneToolchain("riscv");
 const workspaceFixture = await VerifierFixture.open({
@@ -80,9 +80,9 @@ await mkdir(runtime);
 const env = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   TMPDIR: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_PROCESS_RUN_ID: run.run_id,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
   GHIDRA_INSTALL_DIR: installation.installDir,
   JAVA_HOME: installation.javaHome,
 };
@@ -1067,7 +1067,7 @@ try {
     plan,
   );
   const space = espImage.observations.default_address_space;
-  const outcome = `RISC-V load preparation outcome: before analysis REA moved \`${code.name}\` from overlay space \`${code.name}\` into default space \`${space}\`, with the same file bytes and offsets, and kept \`${reservation.name}\` as uninitialized overlay space \`${reservation.name}\`. Functions in the moved block: 4; entry points: ${codeEntries}; labels in the overlay: 1.`;
+  const outcome = `RISC-V load preparation outcome: before analysis magnt moved \`${code.name}\` from overlay space \`${code.name}\` into default space \`${space}\`, with the same file bytes and offsets, and kept \`${reservation.name}\` as uninitialized overlay space \`${reservation.name}\`. Functions in the moved block: 4; entry points: ${codeEntries}; labels in the overlay: 1.`;
   assert.ok(espLimitations.has(outcome), [...espLimitations].join("\n"));
   assert.ok(
     espSnapshot.evidence_bundle.records.some((record) =>
@@ -1195,7 +1195,7 @@ try {
   );
   assert.ok(
     `${headless.stdout}\n${headless.stderr}`.includes(
-      `REA ELF load preparation refused: Ghidra has 0 initialized executable blocks for the committed executable section ${code.address} (${code.size} bytes at file offset 0x${(BigInt(code.offset) + 1n).toString(16)})`,
+      `magnt ELF load preparation refused: Ghidra has 0 initialized executable blocks for the committed executable section ${code.address} (${code.size} bytes at file offset 0x${(BigInt(code.offset) + 1n).toString(16)})`,
     ),
     headless.stdout,
   );
@@ -1243,7 +1243,7 @@ try {
       maxBuffer: 16 * 1024 * 1024,
     },
   );
-  const namedReport = /REA ELF load preparation: (\{.*\})/u.exec(
+  const namedReport = /magnt ELF load preparation: (\{.*\})/u.exec(
     namedRun.stdout,
   );
   assert.ok(namedReport !== null, namedRun.stdout);
@@ -1257,14 +1257,15 @@ try {
     execute: execOwned,
   });
   assert.equal(edge.riscv.sectionOverlap.status, "code-reservation");
-  assert.equal(edge.riscv.sectionOverlap.reservation.name, ".flash.text.rea");
+  assert.equal(edge.riscv.sectionOverlap.reservation.name, ".flash.text.magnt");
   const edgeLimitations = new Set();
   const edgeCall = layoutCaller(edge, edgeLimitations);
   await edgeCall("open_binary", { path: edge.path, provider_id: "ghidra" });
   const edgeImage = await edgeCall("inspect_native_load_image");
   assert.ok(
     edgeImage.observations.mappings.some(
-      (value) => value.block === ".flash.text.rea.1" && value.overlay === false,
+      (value) =>
+        value.block === ".flash.text.magnt.1" && value.overlay === false,
     ),
     JSON.stringify(edgeImage.observations.mappings),
   );
@@ -1280,7 +1281,7 @@ try {
   assert.ok(
     [...edgeLimitations].some((value) =>
       value.startsWith(
-        "RISC-V load preparation outcome: before analysis REA moved",
+        "RISC-V load preparation outcome: before analysis magnt moved",
       ),
     ),
     [...edgeLimitations].join("\n"),
@@ -1313,12 +1314,14 @@ try {
   await firstCall("close_binary");
   assert.ok(
     firstLimitations.has(
-      `RISC-V load preparation outcome: Ghidra loaded \`${code.name}\` in default space \`${firstImage.observations.default_address_space}\`, so REA changed nothing.`,
+      `RISC-V load preparation outcome: Ghidra loaded \`${code.name}\` in default space \`${firstImage.observations.default_address_space}\`, so magnt changed nothing.`,
     ),
     [...firstLimitations].join("\n"),
   );
   assert.ok(
-    ![...firstLimitations].some((value) => /REA (?:moves|moved)/u.test(value)),
+    ![...firstLimitations].some((value) =>
+      /magnt (?:moves|moved)/u.test(value),
+    ),
   );
 
   const [double32] = fixtures;

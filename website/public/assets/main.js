@@ -10,7 +10,7 @@ async function initializeGitHubStars(t, pendingLabels) {
     count.textContent = formatted;
     count.hidden = false;
     const renderLabel = () => {
-      const label = t("REA on GitHub ({count})", { count: formatted });
+      const label = t("magnt on GitHub ({count})", { count: formatted });
       link.setAttribute("aria-label", label);
       link.setAttribute("title", label);
     };

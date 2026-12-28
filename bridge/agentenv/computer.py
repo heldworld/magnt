@@ -1,6 +1,6 @@
-"""Keep one agentenv computer up for REA until stdin closes or SIGTERM arrives.
+"""Keep one agentenv computer up for magnt until stdin closes or SIGTERM arrives.
 
-REA runs ``computer.py <bundle folder> [task]`` with the agentenv runner's own interpreter, so ``agent_env``
+magnt runs ``computer.py <bundle folder> [task]`` with the agentenv runner's own interpreter, so ``agent_env``
 imports. It deploys the bundle's task, ``smoke`` by default, on this machine with
 ``run_bundle(keep=True, emulate=False)``, prints one JSON line naming the computer's address, MCP URL, control
 token and sandbox id, or ``{"error": ...}``, and tears the computer down once its stdin closes or it gets SIGTERM

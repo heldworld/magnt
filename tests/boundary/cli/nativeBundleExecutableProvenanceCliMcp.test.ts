@@ -135,7 +135,7 @@ describe.skipIf(process.platform !== "darwin")(
           },
         };
 
-        const environment = { HOME: root, REA_LOG_LEVEL: "silent" };
+        const environment = { HOME: root, MAGNT_LOG_LEVEL: "silent" };
         const inspect = async (command: string, path: string) => {
           const result = await cli.run({
             arguments: [command, path, "--json"],

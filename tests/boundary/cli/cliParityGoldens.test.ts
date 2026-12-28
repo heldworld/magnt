@@ -11,9 +11,9 @@ import {
 } from "../../support/workspace/workspaceFixture.js";
 
 const GOLDEN_DIRECTORY = new URL("../../fixtures/cli-parity/", import.meta.url);
-const RECORD = process.env.REA_RECORD_CLI_PARITY === "1";
+const RECORD = process.env.MAGNT_RECORD_CLI_PARITY === "1";
 
-const SAMPLE = Buffer.from("REA\x00\x01\x02parity-golden\n", "latin1");
+const SAMPLE = Buffer.from("magnt\x00\x01\x02parity-golden\n", "latin1");
 const SENSITIVE = "secret-literal";
 
 interface ParityCase {
@@ -53,7 +53,7 @@ const completion = (
 ): ParityCase => ({
   name: `complete-${shell}-${name}`,
   complete: shell,
-  arguments: fixed("--", "rea", ...words),
+  arguments: fixed("--", "magnt", ...words),
 });
 
 const terminal = (
@@ -88,7 +88,7 @@ const TERMINAL_CASES: readonly ParityCase[] = [
   terminal("setup-dry-run", fixed("setup", "--dry-run")),
   terminal("update-notice", fixed("no-such-command"), (w) => ({
     XDG_CACHE_HOME: w.path(UPDATE_CACHE),
-    REA_RELEASES_URL: "http://127.0.0.1:9/",
+    MAGNT_RELEASES_URL: "http://127.0.0.1:9/",
   })),
 ];
 
@@ -444,8 +444,8 @@ const normalize = (text: string, workspace: TestWorkspace): string =>
     text
       .split(workspace.root)
       .join("<workspace>")
-      .split(`rea@${PRODUCT_IDENTITY.packageVersion}`)
-      .join("rea@<version>")
+      .split(`magnt@${PRODUCT_IDENTITY.packageVersion}`)
+      .join("magnt@<version>")
       .replace(/^\d+\.\d+\.\d+(?:-[\w.]+)?\n$/u, (line) =>
         line === `${PRODUCT_IDENTITY.packageVersion}\n` ? "<version>\n" : line,
       )
@@ -468,12 +468,12 @@ const render = (
         : argument,
     );
   const stdout = result.stdout.startsWith(
-    `rea@${PRODUCT_IDENTITY.packageVersion} `,
+    `magnt@${PRODUCT_IDENTITY.packageVersion} `,
   )
     ? elideRootCommandRows(result.stdout)
     : result.stdout;
   return [
-    `$ ${testCase.complete === undefined ? "" : `COMPLETE=${testCase.complete} `}rea ${command.join(" ")}`.trimEnd() +
+    `$ ${testCase.complete === undefined ? "" : `COMPLETE=${testCase.complete} `}magnt ${command.join(" ")}`.trimEnd() +
       (testCase.terminal === true ? "  # stdout is a terminal" : ""),
     `exit: ${result.exitCode}`,
     "--- stdout",

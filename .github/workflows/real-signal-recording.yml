@@ -59,4 +59,4 @@ jobs:
           node scripts/ci/require-provider-tests.mjs signal "$report"
       - run: node scripts/verify-signal-recording.mjs
         env:
-          REA_SIGROK_COMMAND: /usr/bin/sigrok-cli
+          MAGNT_SIGROK_COMMAND: /usr/bin/sigrok-cli

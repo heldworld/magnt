@@ -201,7 +201,7 @@ it("reports an NRO additional header that it does not interpret", async () => {
   expect(await imageCoverage("additional.nro", image)).toEqual({
     status: "unknown",
     limitations: [
-      "The NRO header records an additional header at byte offset 128; REA does not interpret it or any compression it describes.",
+      "The NRO header records an additional header at byte offset 128; magnt does not interpret it or any compression it describes.",
     ],
   });
 });

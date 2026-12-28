@@ -9,8 +9,8 @@ export const inspectConfiguredPcapStubs = async (
 ): Promise<void> => {
   const provider = new PcapProvider({
     environment: {
-      REA_TSHARK_COMMAND: tsharkStub,
-      REA_CAPINFOS_COMMAND: capinfosStub,
+      MAGNT_TSHARK_COMMAND: tsharkStub,
+      MAGNT_CAPINFOS_COMMAND: capinfosStub,
     },
   });
   onTestFinished(() => provider.close());

@@ -12,9 +12,9 @@ a readable major version other than 2 is refused. Version 1 Chrome OS-style
 headers are that refusal, not a different container.
 
 ```sh
-rea inspect-artifact ./payload.bin --detail summary \
+magnt inspect-artifact ./payload.bin --detail summary \
   --evidence_output payload.evidence.json --json
-rea extract-artifact ./payload.bin --json
+magnt extract-artifact ./payload.bin --json
 ```
 
 With MCP, `open_binary` then `inspect_artifact` with `detail: "summary"`
@@ -47,7 +47,7 @@ REPLACE_BZ/XZ/ZSTD, SOURCE_COPY, BSDIFF family, PUFFDIFF, ZUCCHINI and
 LZ4DIFF.
 
 Check each occurrence's `format_metadata.name` before matching partitions
-across payloads. REA assigns paths in manifest order and skips suffixes
+across payloads. magnt assigns paths in manifest order and skips suffixes
 already in use. Two inventories can both have complete coverage and list
 `boot-2.img` for different partition names.
 
@@ -76,7 +76,7 @@ magic; zip inventory does not recurse into its partitions.
 
 Bytes outside all declared operation data and the payload signature leave
 inventory coverage `unknown`, including gaps before or between those ranges.
-When the declared blob fits in the file, REA reports their byte count and
+When the declared blob fits in the file, magnt reports their byte count and
 first file offset while retaining the declared partition entries. Truncated
 blobs keep their truncation limitations. Metadata and payload signature bytes, including
 their internal padding, remain within their declared ranges.
@@ -86,7 +86,7 @@ their internal padding, remain within their declared ranges.
 A partition is reconstructed only when every install operation is REPLACE,
 ZERO or REPLACE_ZSTD (via `node:zlib` zstd), the new size is known and at
 most 32 MiB, and every needed blob extent is present. When an operation
-declares `data_sha256_hash`, REA checks its stored blob bytes before writing
+declares `data_sha256_hash`, magnt checks its stored blob bytes before writing
 or decompressing them. A mismatch prevents reconstruction. The reconstructed
 image is checked against `new_partition_info.hash` when that hash is
 present. A reconstructed image with a mismatching digest fails by default.
@@ -99,7 +99,7 @@ Check each partition's `extractable` and `operation_counts` fields before
 ruling out extraction. A `delta` payload with `minor_version: 4` can
 still yield a complete `boot.img` using only REPLACE operations. A partition
 that requires SOURCE_COPY needs bytes from an earlier image and remains
-unavailable. REA does not apply the update to that earlier image.
+unavailable. magnt does not apply the update to that earlier image.
 
 A truncated file whose header and manifest still fit keeps the partition
 table and records that the blob was truncated. An incomplete signature is

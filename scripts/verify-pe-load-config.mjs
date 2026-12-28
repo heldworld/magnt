@@ -7,7 +7,7 @@ import {
   withVerifierFixture,
 } from "./lib/verifier-fixture.mjs";
 
-const zig = process.env.REA_ZIG ?? "zig";
+const zig = process.env.MAGNT_ZIG ?? "zig";
 const rootFixture = await VerifierFixture.open({
   prefix: "rea-pe-load-config-",
   private: false,
@@ -65,7 +65,12 @@ void entry(void) {}
     );
     const output = execFileSync(
       process.execPath,
-      [resolve("scripts/rea.mjs"), "inspect-pe-load-config", binary, "--json"],
+      [
+        resolve("scripts/magnt.mjs"),
+        "inspect-pe-load-config",
+        binary,
+        "--json",
+      ],
       { encoding: "utf8", timeout: 30000 },
     );
     const evidence = JSON.parse(output);

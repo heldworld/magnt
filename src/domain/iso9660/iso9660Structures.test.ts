@@ -147,9 +147,9 @@ it("decodes the primary descriptor, Joliet level and El Torito record", () => {
   expect(parsed.ok).toBe(true);
   if (!parsed.ok) return;
   expect(parsed.value).toMatchObject({
-    systemIdentifier: "REA",
+    systemIdentifier: "magnt",
     volumeIdentifier: "INSTALLER",
-    applicationIdentifier: "REA FIXTURE",
+    applicationIdentifier: "magnt FIXTURE",
     logicalBlockSize: 2048,
     volumeSpaceSize: bytes.length / ISO9660_SECTOR_BYTES,
     creationDate: "2024-01-02T03:04:05.00+01:00",

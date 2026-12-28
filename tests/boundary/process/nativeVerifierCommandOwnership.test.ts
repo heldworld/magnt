@@ -27,7 +27,7 @@ const finish = (reason) => {
   process.exit(0);
 };
 process.on("SIGTERM", () => finish("SIGTERM"));
-process.send({ pid: process.pid, runId: process.env.REA_PROCESS_RUN_ID });
+process.send({ pid: process.pid, runId: process.env.MAGNT_PROCESS_RUN_ID });
 setInterval(() => {
   if (existsSync(process.env.NATIVE_RELEASE)) finish("fixture-release");
 }, 25);
@@ -59,7 +59,7 @@ const acknowledged = await new Promise((resolve, reject) => {
 });
 writeFileSync(process.env.NATIVE_READY, JSON.stringify({
   pids: [process.pid, acknowledged.pid], stdin, stdinEof: true, inputBytes,
-  runId: process.env.REA_PROCESS_RUN_ID, descendantRunId: acknowledged.runId,
+  runId: process.env.MAGNT_PROCESS_RUN_ID, descendantRunId: acknowledged.runId,
 }));
 process.stdout.write("native verifier stdin EOF\\n");
 process.stderr.write("native verifier diagnostics\\n");

@@ -68,7 +68,7 @@ describe("compiled CLI JSON input failure status", () => {
           arguments: ["compare-javascript-export-shapes", input, "--json"],
           environment: {
             ...isolatedHomeEnvironment,
-            ...(kind === "file" ? { REA_LOG_LEVEL: "info" } : {}),
+            ...(kind === "file" ? { MAGNT_LOG_LEVEL: "info" } : {}),
           },
         });
 
@@ -285,7 +285,7 @@ describe("compiled CLI JSON input diagnostic preservation", () => {
         expect(decode(result.stdout)).toMatchObject(
           format === "JSONL"
             ? {
-                $rea: "jsonl/v1",
+                $magnt: "jsonl/v1",
                 type: "error",
                 ok: false,
                 result: { ...failure, details },

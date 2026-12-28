@@ -8,7 +8,7 @@ a device. HAR/SAZ/mitmproxy web-capture workflows remain separate.
 
 Supply an existing TShark 4.x or 5.x installation **on Linux**, with util-linux
 `prlimit` available at `/usr/bin/prlimit`. Override its absolute path with
-`REA_TSHARK_PRLIMIT_COMMAND` if required. Each call admits the selected limiter
+`MAGNT_TSHARK_PRLIMIT_COMMAND` if required. Each call admits the selected limiter
 only when it is an absolute regular executable whose `--version` reports
 `<name> from util-linux <version>` and whose `--help` lists `--as`, `--fsize`,
 `--cpu` and `--core`; otherwise inspection is refused as a capability gap.
@@ -16,15 +16,15 @@ Unsupported hosts, including macOS and Windows, are refused before inspection
 because this integration requires an enforced address-space limit.
 
 TShark selection follows the same rule as [`inspect_pcap_capture`](pcap-analysis.md):
-an absolute `REA_TSHARK_COMMAND`, otherwise `tshark` from the first absolute
-`PATH` entry that holds an executable file. A relative `REA_TSHARK_COMMAND` is
+an absolute `MAGNT_TSHARK_COMMAND`, otherwise `tshark` from the first absolute
+`PATH` entry that holds an executable file. A relative `MAGNT_TSHARK_COMMAND` is
 refused rather than looked up. Either way the selected executable is resolved,
 hashed and rechecked after each run, and Evidence records its
 `selection_source` (`environment` or `path`):
 
 ```sh
-export REA_TSHARK_COMMAND=/absolute/path/to/tshark   # optional when tshark is on PATH
-rea inspect-packet-capture /artifacts/device.pcapng \
+export MAGNT_TSHARK_COMMAND=/absolute/path/to/tshark   # optional when tshark is on PATH
+magnt inspect-packet-capture /artifacts/device.pcapng \
   --fields ip.addr --fields udp.port --fields data.data \
   --display-filter 'udp' --format json
 ```
@@ -134,9 +134,9 @@ These are not aggregate process-memory or filesystem quotas. The selected
 limiter is trusted; its path, digest and arguments are retained in Evidence.
 No arbitrary process flags are accepted.
 
-Before parsing TShark's JSON, REA charges a conservative estimate of the
+Before parsing TShark's JSON, magnt charges a conservative estimate of the
 decoded object graph against `capture.packet_json_expansion_bytes`
-(`REA_CAPTURE_PACKET_JSON_EXPANSION_BYTES`): default and maximum 137438953472
+(`MAGNT_CAPTURE_PACKET_JSON_EXPANSION_BYTES`): default and maximum 137438953472
 bytes (128 GiB), floor 1048576. The estimate is at most 130 bytes per
 character of output, so the default cannot refuse any output a Node string
 can hold (at most 69793215440 bytes estimated); it refuses only when lowered.
@@ -154,7 +154,7 @@ to 32 MiB output rather than 4 MiB.
 
 CLI supplies this object as JSON with `--producer-limits`, for example
 `--producer-limits '{"input_bytes":67108864,"output_bytes":8388608,"cpu_seconds":60}'`.
-Values apply to the next call without restarting REA. Effective native ceilings
+Values apply to the next call without restarting magnt. Effective native ceilings
 still preserve any tighter inherited soft and hard limit. Errors identify the
 exhausted producer control in `details.limit` (`parameter:
 "producer_limits.<field>"`, with its effective value and default) and retain
@@ -167,14 +167,14 @@ Never truncate the selected artifact to fit an input budget.
 
 ```sh
 npm run build:cached
-REA_TSHARK_COMMAND=/absolute/path/to/tshark node scripts/verify-packet-capture.mjs
+MAGNT_TSHARK_COMMAND=/absolute/path/to/tshark node scripts/verify-packet-capture.mjs
 ```
 
 The verifier generates its own Ethernet/IPv4/UDP/DNS and Bluetooth HCI PCAPs.
 It exercises real compiled CLI/MCP parity, advertised schemas, repeated/missing
 fields, filtering, decode-as, both pass modes, a packet limit before matching
 frames, Evidence persistence, failure diagnostics, source identity and cleanup.
-An optional positional REA entrypoint verifies an installed package.
+An optional positional magnt entrypoint verifies an installed package.
 
 The real-tool lane requires Linux and TShark 4.x or 5.x. A separate kernel-limit
 regression checks the inherited soft/hard limits and verifies an oversized
@@ -194,9 +194,9 @@ failed cleanup remains owned and can be retried.
 registration glossary before selecting fields for capture inspection:
 
 ```sh
-rea inspect-packet-fields --query usb
-rea inspect-packet-fields --kind fields --protocol usb --query idVendor
-rea inspect-packet-fields --kind fields --protocol udp --all
+magnt inspect-packet-fields --query usb
+magnt inspect-packet-fields --kind fields --protocol usb --query idVendor
+magnt inspect-packet-fields --kind fields --protocol udp --all
 ```
 
 `kind` defaults to `protocols`; `fields` selects field definitions. `protocol`

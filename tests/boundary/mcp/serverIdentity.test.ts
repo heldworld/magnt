@@ -131,7 +131,7 @@ describe("server and catalog identity", () => {
       catalog: DEFAULT_CATALOG_IDENTITY,
       startedAt: "2026-07-13T00:00:00.000Z",
       commandPath: undefined,
-      expected: { server_path: "/registered/rea.mjs" },
+      expected: { server_path: "/registered/magnt.mjs" },
     });
 
     expect(identity.server.command_path).toBeNull();
@@ -151,12 +151,12 @@ it.skipIf(process.platform === "win32")(
     const scratch = join(root, "scratch");
     await mkdir(scripts, { recursive: true });
     await mkdir(scratch);
-    const canonical = join(scripts, "rea.mjs");
+    const canonical = join(scripts, "magnt.mjs");
     const other = join(root, "other.mjs");
     await writeFile(canonical, "entrypoint");
     await writeFile(other, "other entrypoint");
     await symlink(scripts, join(scratch, "link"));
-    const selected = `${scratch}/link/../scripts/rea.mjs`;
+    const selected = `${scratch}/link/../scripts/magnt.mjs`;
     const identity = (server_path: string) =>
       createServerIdentity({
         catalog: DEFAULT_CATALOG_IDENTITY,
@@ -178,15 +178,15 @@ it.skipIf(process.platform === "win32")(
       state: "unknown",
       reasons: [],
     });
-    const lexical = join(scratch, "rea.mjs");
+    const lexical = join(scratch, "magnt.mjs");
     await writeFile(lexical, "lexical entrypoint");
-    await writeFile(join(root, "package", "rea.mjs"), "traversed entrypoint");
+    await writeFile(join(root, "package", "magnt.mjs"), "traversed entrypoint");
     const crossing = (runtime: "node" | "bun") =>
       createServerIdentity({
         catalog: DEFAULT_CATALOG_IDENTITY,
         startedAt: "2026-07-13T00:00:00.000Z",
         commandPath: lexical,
-        expected: { server_path: `${scratch}/link/../rea.mjs` },
+        expected: { server_path: `${scratch}/link/../magnt.mjs` },
         runtime,
       }).alignment;
     expect(crossing("node")).toMatchObject({ state: "aligned", reasons: [] });
@@ -203,7 +203,7 @@ it("compares Windows server paths by native realpath identity", async () => {
   const scratch = join(root, "scratch");
   await mkdir(scripts, { recursive: true });
   await mkdir(scratch);
-  const canonical = join(scripts, "rea.mjs");
+  const canonical = join(scripts, "magnt.mjs");
   const other = join(root, "other.mjs");
   await writeFile(canonical, "entrypoint");
   await writeFile(other, "other entrypoint");
@@ -218,7 +218,7 @@ it("compares Windows server paths by native realpath identity", async () => {
       platform: "win32",
     });
 
-  expect(identity(join(scratch, "link", "rea.mjs")).alignment).toMatchObject({
+  expect(identity(join(scratch, "link", "magnt.mjs")).alignment).toMatchObject({
     state: "aligned",
     reasons: [],
   });
@@ -242,7 +242,7 @@ it.skipIf(process.platform !== "win32")(
     const scratch = join(root, "scratch");
     await mkdir(scripts, { recursive: true });
     await mkdir(scratch);
-    const canonical = join(scripts, "rea.mjs");
+    const canonical = join(scripts, "magnt.mjs");
     const other = join(root, "other.mjs");
     await writeFile(canonical, "entrypoint");
     await writeFile(other, "other entrypoint");
@@ -257,7 +257,9 @@ it.skipIf(process.platform !== "win32")(
         platform: "win32",
       });
 
-    expect(identity(join(scratch, "LINK", "REA.MJS")).alignment).toMatchObject({
+    expect(
+      identity(join(scratch, "LINK", "magnt.MJS")).alignment,
+    ).toMatchObject({
       state: "aligned",
       reasons: [],
     });
@@ -319,7 +321,7 @@ describe("active-target availability over MCP", () => {
     );
     const server = createServer(
       { kind: "session", session },
-      { environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "off" } },
+      { environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off" } },
     );
     const client = new Client(
       { name: "availability-test", version: "1" },
@@ -387,7 +389,7 @@ describe("active-target first contact over MCP", () => {
     const session = createTestBinarySession(availabilityProvider());
     const server = createServer(
       { kind: "session", session },
-      { environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "off" } },
+      { environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off" } },
     );
     const client = new Client(
       { name: "first-contact-test", version: "1" },

@@ -1100,7 +1100,7 @@ describe("headless IDA transient busy health", () => {
       projected.message,
       "the public error message names the busy tool",
     ).toContain("config_json_get");
-    expect(projected.remediation.action).toContain("REA_IDA_MCP_CONFIG");
+    expect(projected.remediation.action).toContain("MAGNT_IDA_MCP_CONFIG");
     expect(
       result.error.cause,
       "reattribution preserves the producing timeout",
@@ -2493,7 +2493,7 @@ describe("IDA results on an encrypted Mach-O slice", () => {
     );
     expect(notes).not.toContain("0x100004000");
     expect(notes).toContain(
-      "IDA loaded REA's thin image of this slice, but REA has not verified that IDA maps it at the slice's declared addresses; whether its program memory still holds this ciphertext, and at which addresses, is unknown.",
+      "IDA loaded magnt's thin image of this slice, but magnt has not verified that IDA maps it at the slice's declared addresses; whether its program memory still holds this ciphertext, and at which addresses, is unknown.",
     );
   });
 

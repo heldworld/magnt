@@ -216,7 +216,7 @@ const exampleEvidence = (property: "count" | "total") => {
     },
     {
       id: "rea-javascript-application",
-      name: "REA JavaScript application analyzer",
+      name: "magnt JavaScript application analyzer",
       version: "1",
     },
     {

@@ -63,11 +63,11 @@ describe("address navigation refusals", () => {
   it.each([
     {
       scope: "every family",
-      environment: { REA_MCP_TOOL_FAMILIES: undefined },
+      environment: { MAGNT_MCP_TOOL_FAMILIES: undefined },
     },
     {
       scope: "session and direct families",
-      environment: { REA_MCP_TOOL_FAMILIES: "session,direct" },
+      environment: { MAGNT_MCP_TOOL_FAMILIES: "session,direct" },
     },
   ])(
     "name Ghidra's instruction observations and their scope ($scope)",
@@ -147,7 +147,7 @@ describe("address navigation refusal alternatives", () => {
           }
           return Promise.resolve(ok(ghidraFixtureResult(operation, input)));
         },
-        { environment: { REA_MCP_TOOL_FAMILIES: undefined } },
+        { environment: { MAGNT_MCP_TOOL_FAMILIES: undefined } },
       ),
     );
     const offeredInDiscovery = async () =>

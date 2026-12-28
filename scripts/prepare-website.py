@@ -66,7 +66,7 @@ def prepare_images(site):
     favicon = render(site / "assets/favicon.svg", 192)
     favicon.save(site / "favicon.ico", sizes=[(n, n) for n in (16, 32, 48, 64, 192)])
 
-    with Image.open(artwork / "rea-social-preview.png") as original:
+    with Image.open(artwork / "magnt-social-preview.png") as original:
         default = ImageOps.fit(original.convert("RGB"), (1200, 630), method=Image.Resampling.LANCZOS)
         default.save(site / "assets/rea-social-card.png", optimize=True)
 
@@ -100,11 +100,11 @@ def site_identity(description):
     return [
         {
             "@type": "WebSite", "url": root,
-            "name": "REA", "alternateName": ["Reverse Engineer Anything", "rea.tools"],
+            "name": "magnt", "alternateName": ["Reverse Engineer Anything", "rea.tools"],
         },
         {
             "@type": "SoftwareApplication", "url": root,
-            "name": "REA", "alternateName": "Reverse Engineer Anything",
+            "name": "magnt", "alternateName": "Reverse Engineer Anything",
             "description": description,
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "macOS, Linux, Windows",
@@ -112,7 +112,7 @@ def site_identity(description):
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
             "sameAs": [
                 "https://github.com/morluto/rea",
-                "https://www.npmjs.com/package/rea-agents",
+                "https://www.npmjs.com/package/magnt",
                 "https://x.com/reatools",
             ],
         },

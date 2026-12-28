@@ -3,7 +3,7 @@ export class CapabilityScope {
   #accepting = true;
   #closing: Promise<void> | undefined;
 
-  constructor(readonly failureMessage = "REA provider cleanup failed") {}
+  constructor(readonly failureMessage = "magnt provider cleanup failed") {}
 
   own<Value>(id: string, value: Value, close: () => Promise<void>): Value {
     if (!this.#accepting)

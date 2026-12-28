@@ -23,7 +23,7 @@ import {
 } from "../../desktop/BuildComputerController.js";
 import type { ControlledComputer } from "../../ports/BuildComputerControl.js";
 
-export const WORK = ".rea-build";
+export const WORK = ".magnt-build";
 export const ENDS = [
   "--seed-checkpoint",
   SEED_CHECKPOINT,
@@ -137,7 +137,7 @@ export const readOutput = async (
   if (refusal !== undefined) throw refusal;
   const content = (await computer.homeFiles([path], bytes, signal)).get(path);
   if (content === undefined) throw new Error(`The computer has no ${path}.`);
-  const value = parseBuildComputerJson(content, "REA output");
+  const value = parseBuildComputerJson(content, "magnt output");
   const redact = (text: string) => computer.redacted(text);
   if (cliFailureSchema.safeParse(value).success) {
     const parsed = ownedJsonObjectSchema.parse(value);

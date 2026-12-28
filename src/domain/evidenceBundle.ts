@@ -524,7 +524,7 @@ const describeBundleSchemaFailure = (
   const recovery =
     artifactField ||
     (section === "records" && typeof index === "number" && field === "subject")
-      ? "An older reader can reject a whole bundle for one unfamiliar target. Keep the original and check it with a REA reader that supports all its targets and selections. If it still fails, request an unmodified copy."
+      ? "An older reader can reject a whole bundle for one unfamiliar target. Keep the original and check it with a magnt reader that supports all its targets and selections. If it still fails, request an unmodified copy."
       : "Request an unmodified copy of the original bundle.";
   return `Evidence bundle does not match the bundle schema ${describeValidationFailure(cause, detail)}. ${recovery}`;
 };

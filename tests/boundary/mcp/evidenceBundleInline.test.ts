@@ -173,7 +173,7 @@ it.each(["compact", "off"])(
         throw new Error("Historical import must not start a provider");
       }),
       serverOptions: {
-        environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+        environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile },
       },
     });
     const { client, session } = receiver;

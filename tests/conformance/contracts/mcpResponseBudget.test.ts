@@ -33,7 +33,7 @@ describe("MCP response budget configuration", () => {
       MCP_RESULT_STRING_LIMIT,
       NODE_MAX_STRING_LENGTH,
     );
-    expect(recovery).toContain("REA_MCP_MAX_RESPONSE_BYTES");
+    expect(recovery).toContain("MAGNT_MCP_MAX_RESPONSE_BYTES");
     expect(recovery).toContain(`${String(effectiveResponseBytes)} bytes`);
     expect(recovery).toContain(`${String(MINIMUM_RESPONSE_BYTES)} bytes`);
     for (const guidance of [recovery, nodeRecovery]) {
@@ -43,7 +43,7 @@ describe("MCP response budget configuration", () => {
       expect(guidance).toContain(
         `${String(NODE_MAX_STRING_LENGTH)} UTF-16 code units`,
       );
-      expect(guidance).toContain("REA_MCP_MAX_RESPONSE_BYTES");
+      expect(guidance).toContain("MAGNT_MCP_MAX_RESPONSE_BYTES");
     }
     expect(MCP_RESULT_STRING_LIMIT).toBeLessThan(NODE_MAX_STRING_LENGTH);
   });
@@ -53,7 +53,7 @@ describe("MCP response budget configuration", () => {
     (value) => {
       const parsed = parseMcpResponseBudget(value);
       if (parsed.ok) throw new Error("Expected invalid budget");
-      expect(parsed.error.message).toContain("REA_MCP_MAX_RESPONSE_BYTES");
+      expect(parsed.error.message).toContain("MAGNT_MCP_MAX_RESPONSE_BYTES");
     },
   );
 });

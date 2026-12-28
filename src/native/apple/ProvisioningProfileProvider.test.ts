@@ -95,7 +95,7 @@ describe("profile files", () => {
           signers: [
             {
               identified_by: "issuer-and-serial",
-              certificate: { subject: "CN=REA Test Signer\nO=REA\nC=PT" },
+              certificate: { subject: "CN=magnt Test Signer\nO=magnt\nC=PT" },
             },
           ],
         },
@@ -108,7 +108,7 @@ describe("profile files", () => {
         developer_certificates: [{ status: "undecodable", bytes: 3 }],
         der_profile: { status: "absent" },
         undocumented_keys: {
-          Name: "REA Fixture Profile",
+          Name: "magnt Fixture Profile",
           TeamIdentifier: ["ABCDE12345"],
         },
       },

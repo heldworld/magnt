@@ -37,14 +37,14 @@ For example, if it shows where a function was defined, compare the reported
 file and line with the fixture source. Add a provider variant to the existing
 scenario when it answers the same question.
 
-Record the REA version or commit, host OS and architecture, provider version,
+Record the magnt version or commit, host OS and architecture, provider version,
 fixture source and digest, and the public commands or MCP calls you ran. Link
 the expected answer, the observed result and its limits, the measured time and
 resources, and the cleanup result in the scenario entry.
 
 When a command, tool contract, or output field changes, rerun the affected
 steps and check the answer again. A new fixture digest requires checking the
-expected answer against the new fixture first. A change to the REA build,
+expected answer against the new fixture first. A change to the magnt build,
 provider, or host requires repeating the walkthrough and cleanup on the new
 combination before marking it verified there. Label an older recording with
 its tested versions until a replacement shows the updated workflow.

@@ -50,7 +50,7 @@ export function parseArmReadelf(text) {
 }
 
 export async function inspectArmReadelf(commands, path) {
-  const command = process.env.REA_ARM_READELF ?? "readelf";
+  const command = process.env.MAGNT_ARM_READELF ?? "readelf";
   const options = {
     env: { ...process.env, LC_ALL: "C" },
     timeout: 10000,

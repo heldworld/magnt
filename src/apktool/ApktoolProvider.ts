@@ -176,7 +176,7 @@ const runApktool = async (
     return err(
       apktoolBatchConfigurationError(
         cause,
-        `The apktool batch launcher ${selection.command} cannot receive REA's decode paths through cmd.exe: ${cause.message}`,
+        `The apktool batch launcher ${selection.command} cannot receive magnt's decode paths through cmd.exe: ${cause.message}`,
       ),
     );
   }

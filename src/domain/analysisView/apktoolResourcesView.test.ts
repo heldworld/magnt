@@ -29,7 +29,7 @@ it.each([false, true])(
         version_code: "1",
         min_sdk_version: "24",
         target_sdk_version: "34",
-        package_name: "com.rea.fixture",
+        package_name: "com.magnt.fixture",
       },
       manifest: null,
       strings: [],

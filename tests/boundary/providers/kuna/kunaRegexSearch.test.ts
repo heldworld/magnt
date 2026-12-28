@@ -34,7 +34,7 @@ it.each([
 import assert from "node:assert/strict";
 import { analysisErrorRemediationAction } from ${JSON.stringify(pathToFileURL(resolve("dist/domain/analysisErrorPresentation.js")).href)};
 import { KunaProvider } from ${JSON.stringify(pathToFileURL(resolve("dist/kuna/KunaProvider.js")).href)};
-const provider = new KunaProvider(${JSON.stringify({ REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: cacheRoot })});
+const provider = new KunaProvider(${JSON.stringify({ MAGNT_KUNA_COMMAND: kuna, MAGNT_KUNA_CACHE_DIR: cacheRoot })});
 const client = provider.createClient(${JSON.stringify(target)}, ${JSON.stringify(profile)});
 try {
   assert.equal((await client.execute(${JSON.stringify(operation === "search_strings" ? "list_strings" : "procedure_assembly")}, ${operation === "search_strings" ? "{}" : '{procedure:"0x1000"}'})).ok, true);
@@ -48,12 +48,12 @@ try {
     assert.equal(matched.error.resource, "cpu");
     assert.equal(matched.error.reportedLimits.matching_deadline_ms, 5000);
     assert.equal(matched.error.reportedLimits.matching_deadline_source, "default");
-    assert.equal(matched.error.reason.includes("REA_REGEX_MATCHING_DEADLINE_MS"), true);
-    assert.equal(analysisErrorRemediationAction(matched.error).includes("REA_REGEX_MATCHING_DEADLINE_MS"), true);
+    assert.equal(matched.error.reason.includes("MAGNT_REGEX_MATCHING_DEADLINE_MS"), true);
+    assert.equal(analysisErrorRemediationAction(matched.error).includes("MAGNT_REGEX_MATCHING_DEADLINE_MS"), true);
     assert.equal(matched.error.reason.includes("no runtime override"), false);
     assert.equal(analysisErrorRemediationAction(matched.error).includes("no runtime override"), false);
     const limitation = provider.capabilities().find((capability) => capability.operation === ${JSON.stringify(operation)}).limitations.join(" ");
-    assert.equal(limitation.includes("REA_REGEX_MATCHING_DEADLINE_MS"), true);
+    assert.equal(limitation.includes("MAGNT_REGEX_MATCHING_DEADLINE_MS"), true);
     assert.equal(limitation.includes("source default"), true);
     assert.equal(limitation.includes("no runtime override"), false);
   }
@@ -93,7 +93,7 @@ console.log("bounded and healthy");
   },
 );
 
-it("uses REA_REGEX_MATCHING_DEADLINE_MS from the selected environment", async () => {
+it("uses MAGNT_REGEX_MATCHING_DEADLINE_MS from the selected environment", async () => {
   const { kuna, target, cacheRoot, profile } = await session(
     "rea-kuna-regex-deadline-",
     {
@@ -107,14 +107,14 @@ it("uses REA_REGEX_MATCHING_DEADLINE_MS from the selected environment", async ()
 import assert from "node:assert/strict";
 import { analysisErrorRemediationAction } from ${JSON.stringify(pathToFileURL(resolve("dist/domain/analysisErrorPresentation.js")).href)};
 import { KunaProvider } from ${JSON.stringify(pathToFileURL(resolve("dist/kuna/KunaProvider.js")).href)};
-process.env.REA_REGEX_MATCHING_DEADLINE_MS = "10000";
+process.env.MAGNT_REGEX_MATCHING_DEADLINE_MS = "10000";
 const provider = new KunaProvider(${JSON.stringify({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: cacheRoot,
-    REA_REGEX_MATCHING_DEADLINE_MS: "200",
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: cacheRoot,
+    MAGNT_REGEX_MATCHING_DEADLINE_MS: "200",
   })});
 const limitation = provider.capabilities().find((capability) => capability.operation === "search_procedures").limitations.join(" ");
-assert.equal(limitation.includes("REA_REGEX_MATCHING_DEADLINE_MS"), true);
+assert.equal(limitation.includes("MAGNT_REGEX_MATCHING_DEADLINE_MS"), true);
 assert.equal(limitation.includes("200"), true);
 assert.equal(limitation.includes("source setting"), true);
 assert.equal(limitation.includes("no runtime override"), false);
@@ -129,8 +129,8 @@ try {
   assert.equal(matched.error.resource, "cpu");
   assert.equal(matched.error.reportedLimits.matching_deadline_ms, 200);
   assert.equal(matched.error.reportedLimits.matching_deadline_source, "setting");
-  assert.equal(matched.error.reason.includes("REA_REGEX_MATCHING_DEADLINE_MS"), true);
-  assert.equal(analysisErrorRemediationAction(matched.error).includes("REA_REGEX_MATCHING_DEADLINE_MS"), true);
+  assert.equal(matched.error.reason.includes("MAGNT_REGEX_MATCHING_DEADLINE_MS"), true);
+  assert.equal(analysisErrorRemediationAction(matched.error).includes("MAGNT_REGEX_MATCHING_DEADLINE_MS"), true);
   assert.equal(matched.error.reason.includes("source setting"), true);
   assert.equal(matched.error.reason.includes("no runtime override"), false);
 } finally {

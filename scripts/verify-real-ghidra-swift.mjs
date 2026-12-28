@@ -70,7 +70,7 @@ const client = completeEvidenceClient(
 );
 const transport = new StdioClientTransport({
   command: process.execPath,
-  args: [fileURLToPath(new URL("./rea.mjs", import.meta.url)), "mcp"],
+  args: [fileURLToPath(new URL("./magnt.mjs", import.meta.url)), "mcp"],
   env: Object.fromEntries(
     Object.entries(process.env).filter(([, value]) => value !== undefined),
   ),
@@ -354,7 +354,7 @@ async function verifyDecoderSafeguards() {
   await runDecoderProbe(scripts, report);
   assert.equal(
     await readFile(report, "utf8"),
-    "REA_SWIFT_DECODER_SAFEGUARDS_OK\n",
+    "MAGNT_SWIFT_DECODER_SAFEGUARDS_OK\n",
   );
 }
 

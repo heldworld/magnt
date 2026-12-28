@@ -30,7 +30,7 @@ cliTest.for([
       [
         "--import",
         resolve("tests/fixtures/electron/fuseCleanupPreload.mjs"),
-        resolve("scripts/rea.mjs"),
+        resolve("scripts/magnt.mjs"),
         "inspect-electron-fuses",
         path,
         "--json",
@@ -39,11 +39,11 @@ cliTest.for([
         env: {
           PATH: process.env.PATH,
           HOME: root,
-          REA_LOG_LEVEL: "silent",
-          REA_FUSE_PROBE_INPUT: path,
-          REA_FUSE_PROBE_MODE: mode,
-          REA_FUSE_PROBE_TRACE: tracePath,
-          REA_FUSE_PROBE_ALLOW: join(root, "allow"),
+          MAGNT_LOG_LEVEL: "silent",
+          MAGNT_FUSE_PROBE_INPUT: path,
+          MAGNT_FUSE_PROBE_MODE: mode,
+          MAGNT_FUSE_PROBE_TRACE: tracePath,
+          MAGNT_FUSE_PROBE_ALLOW: join(root, "allow"),
         },
       },
     );

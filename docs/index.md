@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: REA
+  name: magnt
   text: Reverse Engineer Anything
   tagline: Understand binaries, applications, and runtime behavior with one CLI and MCP server.
   actions:
@@ -15,7 +15,7 @@ hero:
 
 features:
   - title: Investigate with your agent
-    details: Connect REA to your coding agent, describe the app or feature you want to understand, and follow the evidence.
+    details: Connect magnt to your coding agent, describe the app or feature you want to understand, and follow the evidence.
     link: /mcp-prompts
   - title: Inspect across formats
     details: Explore native binaries, JavaScript and Electron apps, .NET assemblies, Android packages, firmware, and websites.
@@ -28,7 +28,7 @@ features:
 ## Start with one command
 
 ```bash
-npx rea-agents setup
+npx magnt setup
 ```
 
 Choose your agent, review the planned changes, and approve setup. Native binary
@@ -38,7 +38,7 @@ JavaScript analysis needs no native analysis engine.
 For a first result from an extracted JavaScript application or ASAR:
 
 ```bash
-npx -y rea-agents@latest analyze-javascript-application /absolute/path/to/app --json
+npx -y magnt@latest analyze-javascript-application /absolute/path/to/app --json
 ```
 
 See [installation and setup](getting-started/installation.md) for requirements and configuration.
@@ -64,9 +64,9 @@ For runtime instrumentation, see the [Frida guide](guides/runtime/frida-instrume
   partitions Verified Boot names, and the key and digest recorded for each.
 - [Report a PE overlay](guides/native/pe-overlay.md) to see where a Windows image ends on
   disk and what follows it.
-- [Read the evidence model](rea-guide.md).
+- [Read the evidence model](magnt-guide.md).
 
 Browse the [documentation directory](README.md) for formats, provider
 prerequisites, and contributor references.
 
-![REA inspecting a native binary in Hopper](./assets/rea-hopper-analysis.png)
+![magnt inspecting a native binary in Hopper](./assets/magnt-hopper-analysis.png)

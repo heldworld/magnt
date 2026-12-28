@@ -1,4 +1,4 @@
-$ COMPLETE=fish rea -- rea inspect-pe-
+$ COMPLETE=fish magnt -- magnt inspect-pe-
 exit: 0
 --- stdout
 inspect-pe-unwind-ranges	Inspect x64 or ARM64 PE exception-directory function ranges without executing the image

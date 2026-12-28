@@ -13,11 +13,11 @@ processTest(
     const root = await createTestTempDirectory("rea-config-reads-");
     await writeFixtureFiles(root, {
       "entry.mjs": [
-        "const length = process.env.REA_ENDPOINT.length;",
-        "const endpoint = process.env.REA_ENDPOINT;",
+        "const length = process.env.MAGNT_ENDPOINT.length;",
+        "const endpoint = process.env.MAGNT_ENDPOINT;",
         "const argumentLength = process.argv[2].length;",
         "const mode = process.argv[3].trim();",
-        "const optional = process.env.REA_MISSING?.length;",
+        "const optional = process.env.MAGNT_MISSING?.length;",
         "function shadow(process) { return process.env.LOCAL.length + process.argv[2].length; }",
         'const local = { env: { FAKE: "fake" }, argv: [0, 1, "abc"] };',
         'const control = shadow({ env: { LOCAL: "local" }, argv: [0, 1, "abc"] });',
@@ -27,7 +27,7 @@ processTest(
     const control = await processes.run(
       process.execPath,
       [join(root, "entry.mjs"), "abc", " mode "],
-      { env: { REA_ENDPOINT: "endpoint" } },
+      { env: { MAGNT_ENDPOINT: "endpoint" } },
     );
     expect(control.exitCode, control.stderr).toBe(0);
     expect(JSON.parse(control.stdout)).toEqual([
@@ -48,9 +48,9 @@ processTest(
     ).toEqual([
       ["argv", "2"],
       ["argv", "3"],
-      ["environment", "REA_ENDPOINT"],
-      ["environment", "REA_ENDPOINT"],
-      ["environment", "REA_MISSING"],
+      ["environment", "MAGNT_ENDPOINT"],
+      ["environment", "MAGNT_ENDPOINT"],
+      ["environment", "MAGNT_MISSING"],
     ]);
     expect(sources.length).toBeGreaterThan(0);
     expect(sources.every((node) => node.properties.value === null)).toBe(true);

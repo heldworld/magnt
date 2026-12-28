@@ -1,9 +1,9 @@
-$ rea --help
+$ magnt --help
 exit: 0
 --- stdout
-rea@<version> — Reverse engineer anything from your terminal or agent.
+magnt@<version> — Reverse engineer anything from your terminal or agent.
 
-Usage: rea <command>
+Usage: magnt <command>
 
 Commands:
   address-to-file-offset  Map one analysis address to a file offset; memory bytes may differ and ranges may not be contiguous

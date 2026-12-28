@@ -4,13 +4,13 @@ import { cliTest } from "../../support/cli/cliFixture.js";
 import { connectLocalToolsMcp } from "../../fixtures/localToolsMcp.js";
 
 cliTest.for([
-  { setting: "REA_TSHARK_COMMAND", value: "rel/tshark" },
-  { setting: "REA_CAPINFOS_COMMAND", value: "rel/capinfos" },
+  { setting: "MAGNT_TSHARK_COMMAND", value: "rel/tshark" },
+  { setting: "MAGNT_CAPINFOS_COMMAND", value: "rel/capinfos" },
 ] as const)(
   "Wireshark refuses and identifies the caller's relative $setting selection",
   async ({ setting, value }, { cli }) => {
     const environment = {
-      REA_TSHARK_COMMAND: "/nonexistent/rea-test-tshark",
+      MAGNT_TSHARK_COMMAND: "/nonexistent/rea-test-tshark",
       [setting]: value,
     };
     const result = await cli.run({

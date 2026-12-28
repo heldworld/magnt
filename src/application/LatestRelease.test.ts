@@ -17,12 +17,12 @@ it("installs and updates from the repository named in package.json", () => {
     "https://github.com/heldworld/rea/releases",
   );
   expect(releasePackageUrl("8.0.0-rc.1")).toBe(
-    "https://github.com/heldworld/rea/releases/download/rea-agents-8.0.0-rc.1/rea-agents-8.0.0-rc.1.tgz",
+    "https://github.com/heldworld/rea/releases/download/magnt-8.0.0-rc.1/magnt-8.0.0-rc.1.tgz",
   );
   expect(releasesUrl({})).toBe(PRODUCT_IDENTITY.releasesUrl);
-  expect(releasesUrl({ REA_RELEASES_URL: "https://mirror.test/rea/" })).toBe(
-    "https://mirror.test/rea",
-  );
+  expect(
+    releasesUrl({ MAGNT_RELEASES_URL: "https://mirror.test/magnt/" }),
+  ).toBe("https://mirror.test/magnt");
 });
 
 it("reads the version from the latest-release redirect", async () => {
@@ -44,7 +44,7 @@ it.each([
     { location: "/releases/tag/nightly" },
     {
       kind: "invalid-metadata",
-      detail: 'the latest release tag "nightly" does not name a REA version',
+      detail: 'the latest release tag "nightly" does not name a magnt version',
     },
   ],
   [
@@ -52,7 +52,7 @@ it.each([
     { location: `/releases/tag/${RELEASE_TAG_PREFIX}8.1` },
     {
       kind: "invalid-metadata",
-      detail: `the latest release tag "${RELEASE_TAG_PREFIX}8.1" does not name a REA version`,
+      detail: `the latest release tag "${RELEASE_TAG_PREFIX}8.1" does not name a magnt version`,
     },
   ],
 ] as const)("reports %s", async (_label, reply, failure) => {

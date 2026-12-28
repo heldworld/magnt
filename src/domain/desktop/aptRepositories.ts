@@ -733,7 +733,7 @@ const replayUri = (
     return err({
       kind: "credentials",
       reason:
-        "its sources entry's URI held a user name or password, which REA neither records nor exports",
+        "its sources entry's URI held a user name or password, which magnt neither records nor exports",
     });
   const { uri, repo_uri: observed } = repository;
   if (uri === null)

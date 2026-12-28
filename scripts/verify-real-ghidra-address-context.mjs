@@ -35,12 +35,12 @@ const workspace = workspaceFixture.path;
 const runtime = join(workspace, "runtime");
 await mkdir(runtime);
 const path = join(workspace, "pie.elf");
-const entrypoint = join(root, "scripts/rea.mjs");
+const entrypoint = join(root, "scripts/magnt.mjs");
 const env = {
   ...process.env,
   TMPDIR: runtime,
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_LOG_LEVEL: "silent",
 };
 const commands = await createVerifierCommands();
 const { client, transport, readStderr } = createGhidraVerifierMcpSession(
@@ -268,9 +268,9 @@ try {
   assert.equal(error.code, "invalid_request");
   assert.ok(JSON.stringify(error).includes(`Ghidra image base: ${base}`));
   for (const command of [
-    "rea search <path> . --kind procedures --mode regex",
-    "rea analyze <path>",
-    "rea inspect-native-load-image <path>",
+    "magnt search <path> . --kind procedures --mode regex",
+    "magnt analyze <path>",
+    "magnt inspect-native-load-image <path>",
   ])
     assert.ok(JSON.stringify(error).includes(command));
   const cliProcedures = parseEvidence(

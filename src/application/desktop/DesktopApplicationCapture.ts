@@ -124,7 +124,7 @@ const limitationsFor = (
   );
   add(
     !session.cleanup.verified,
-    `REA could not verify that every process it launched has exited: ${session.cleanup.reason ?? "unknown reason"}.`,
+    `magnt could not verify that every process it launched has exited: ${session.cleanup.reason ?? "unknown reason"}.`,
   );
   add(
     checkpoints.some((checkpoint) => checkpoint.truncated),

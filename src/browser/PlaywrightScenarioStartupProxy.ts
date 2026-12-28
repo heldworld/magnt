@@ -556,7 +556,7 @@ export const launchCoordinatedScenarioChromium = async (
 
   const childEnv: Record<string, string | undefined> = {
     ...env,
-    REA_PROCESS_RUN_ID: runId,
+    MAGNT_PROCESS_RUN_ID: runId,
   };
   const child = spawn(executablePath, args, {
     env: childEnv,

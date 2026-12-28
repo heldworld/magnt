@@ -9,12 +9,12 @@ import { processHasStopped } from "../../support/process/observePosixProcess.js"
 
 const readinessFixture = async (source?: string) => {
   const root = await createTestTempDirectory("rea-frida-readiness-");
-  const packageRoot = join(root, "installed REA 测试");
+  const packageRoot = join(root, "installed magnt 测试");
   const fridaRoot = join(packageRoot, "node_modules", "frida");
   await mkdir(packageRoot, { recursive: true });
   await writeFile(
     join(packageRoot, "package.json"),
-    JSON.stringify({ name: "rea-agents", version: "6.8.0" }),
+    JSON.stringify({ name: "magnt", version: "6.8.0" }),
   );
   if (source !== undefined) {
     await mkdir(fridaRoot, { recursive: true });

@@ -196,7 +196,7 @@ it("uses the full page envelope to choose a summary for a near-limit match", asy
 it("keeps a storage-free continuation when the retained match page cannot be saved", async () => {
   const parent = createEvidence(
     unknownTarget("not-observed"),
-    { id: "rea-workflow", name: "REA workflow", version: "1" },
+    { id: "rea-workflow", name: "magnt workflow", version: "1" },
     {
       operation: "trace_feature",
       parameters: { query: "goal" },
@@ -291,7 +291,7 @@ it("delivers complete oversized native trace rows and follows the retained offse
   ];
   const parent = createEvidence(
     unknownTarget("not-observed"),
-    { id: "rea-workflow", name: "REA workflow", version: "1" },
+    { id: "rea-workflow", name: "magnt workflow", version: "1" },
     {
       operation: "trace_feature",
       parameters: { query: "goal", case_sensitive: false },
@@ -350,7 +350,7 @@ it.each(["compact"] as const)(
     const result = traceFixture();
     const parent = createEvidence(
       unknownTarget("not-observed"),
-      { id: "rea-workflow", name: "REA workflow", version: "1" },
+      { id: "rea-workflow", name: "magnt workflow", version: "1" },
       {
         operation: "trace_feature",
         parameters: { query: "goal", case_sensitive: false },
@@ -369,8 +369,8 @@ it.each(["compact"] as const)(
         serverOptions: {
           environment: {
             ...process.env,
-            REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-            REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+            MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+            MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
           },
         },
       });

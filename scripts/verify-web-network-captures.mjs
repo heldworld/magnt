@@ -27,18 +27,18 @@ import { VerifierFixture } from "./lib/verifier-fixture.mjs";
 import { createOwnedMcpStdioTransport } from "./lib/owned-mcp-stdio.mjs";
 import { completeEvidenceClient } from "./lib/complete-evidence.mjs";
 
-const executable = process.env.REA_MITMDUMP_COMMAND;
+const executable = process.env.MAGNT_MITMDUMP_COMMAND;
 if (
   process.platform !== "linux" ||
   executable === undefined ||
   !isAbsolute(executable)
 )
   throw new Error(
-    "verify:web:network-captures requires Linux and absolute REA_MITMDUMP_COMMAND for caller-supplied mitmdump 12.3.1",
+    "verify:web:network-captures requires Linux and absolute MAGNT_MITMDUMP_COMMAND for caller-supplied mitmdump 12.3.1",
   );
 await access(executable);
 const entrypoint =
-  process.argv[2] ?? fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  process.argv[2] ?? fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 const runtime = await VerifierFixture.open({
   prefix: "rea-history-verifier-",
@@ -1073,8 +1073,8 @@ function assertSensitiveLimitations(evidence, literals) {
   assert.equal(
     result.decoder.name,
     result.format === "har"
-      ? "REA HAR capture adapter"
-      : "REA offline native mitmproxy adapter",
+      ? "magnt HAR capture adapter"
+      : "magnt offline native mitmproxy adapter",
   );
   const texts = [
     evidence.limitations,

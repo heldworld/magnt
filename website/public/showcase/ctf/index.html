@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CTF Reverse Engineering: DownUnderCTF Flag Checker — REA</title>
+    <title>CTF Reverse Engineering: DownUnderCTF Flag Checker — magnt</title>
     <meta
       name="description"
-      content="Use REA to solve DownUnderCTF's masked squares flag checker. Find the checking functions, extract the masks and compare a recovered flag with the original program."
+      content="Use magnt to solve DownUnderCTF's masked squares flag checker. Find the checking functions, extract the masks and compare a recovered flag with the original program."
     />
     <!-- website:theme:start -->
     <meta name="theme-color" content="#0b0e11" />
@@ -91,12 +91,12 @@
     <link rel="alternate" hreflang="x-default" href="https://rea.tools/showcase/ctf/" />
     <!-- website:languages:end -->
     <meta property="og:type" content="website" />
-    <link rel="apple-touch-icon" href="../../assets/rea-icon.png" />
-    <meta property="og:site_name" content="REA" />
+    <link rel="apple-touch-icon" href="../../assets/magnt-icon.png" />
+    <meta property="og:site_name" content="magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:title" content="CTF Reverse Engineering: DownUnderCTF Flag Checker — REA" />
+    <meta property="og:title" content="CTF Reverse Engineering: DownUnderCTF Flag Checker — magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:description" content="Use REA to solve DownUnderCTF&#x27;s masked squares flag checker. Find the checking functions, extract the masks and compare a recovered flag with the original program." />
+    <meta property="og:description" content="Use magnt to solve DownUnderCTF&#x27;s masked squares flag checker. Find the checking functions, extract the masks and compare a recovered flag with the original program." />
     <!-- prettier-ignore -->
     <meta property="og:url" content="https://rea.tools/showcase/ctf/" />
     <!-- prettier-ignore -->
@@ -110,20 +110,20 @@
     <!-- prettier-ignore -->
     <meta
       property="og:image:alt"
-      content="CTF Reverse Engineering: DownUnderCTF Flag Checker — REA"
+      content="CTF Reverse Engineering: DownUnderCTF Flag Checker — magnt"
     />
-    <link rel="icon" sizes="192x192" href="../../assets/rea-icon.png" />
+    <link rel="icon" sizes="192x192" href="../../assets/magnt-icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- prettier-ignore -->
-    <meta name="twitter:title" content="CTF Reverse Engineering: DownUnderCTF Flag Checker — REA" />
+    <meta name="twitter:title" content="CTF Reverse Engineering: DownUnderCTF Flag Checker — magnt" />
     <!-- prettier-ignore -->
-    <meta name="twitter:description" content="Use REA to solve DownUnderCTF&#x27;s masked squares flag checker. Find the checking functions, extract the masks and compare a recovered flag with the original program." />
+    <meta name="twitter:description" content="Use magnt to solve DownUnderCTF&#x27;s masked squares flag checker. Find the checking functions, extract the masks and compare a recovered flag with the original program." />
     <!-- prettier-ignore -->
     <meta name="twitter:image" content="https://rea.tools/assets/share/ctf-mask-equation.png" />
     <!-- prettier-ignore -->
     <meta
       name="twitter:image:alt"
-      content="CTF Reverse Engineering: DownUnderCTF Flag Checker — REA"
+      content="CTF Reverse Engineering: DownUnderCTF Flag Checker — magnt"
     />
     <!-- website:sharing:end -->
     <link rel="icon" href="../../assets/favicon.svg?v=3" type="image/svg+xml" />
@@ -135,8 +135,8 @@
     <!-- prettier-ignore -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="../../" aria-label="REA home"
-          ><span class="brand-name">REA</span
+        <a class="brand" href="../../" aria-label="magnt home"
+          ><span class="brand-name">magnt</span
           ><span class="brand-caption" data-i18n-skip>Reverse Engineer Anything</span></a
         >
         <nav class="navigation" aria-label="Main navigation">
@@ -160,8 +160,8 @@
           <a
             class="nav-github"
             href="https://github.com/morluto/rea"
-            aria-label="REA on GitHub"
-            title="REA on GitHub"
+            aria-label="magnt on GitHub"
+            title="magnt on GitHub"
           >
             <svg
               width="22"
@@ -192,8 +192,8 @@
           <a
             class="nav-discord"
             href="https://discord.gg/GkcryMnJDM"
-            aria-label="Join REA on Discord"
-            title="Join REA on Discord"
+            aria-label="Join magnt on Discord"
+            title="Join magnt on Discord"
           >
             <svg
               width="22"
@@ -211,8 +211,8 @@
           <a
             class="nav-x"
             href="https://x.com/intent/follow?screen_name=reatools"
-            aria-label="Follow REA on X"
-            title="Follow REA on X"
+            aria-label="Follow magnt on X"
+            title="Follow magnt on X"
           >
             <svg
               width="18"
@@ -238,8 +238,8 @@
         </p>
         <h1>Find the flag in<br />a CTF binary.</h1>
         <p class="lede">
-          Use REA to inspect a small flag checker, turn its rules into equations
-          and find an input that makes the original program print
+          Use magnt to inspect a small flag checker, turn its rules into
+          equations and find an input that makes the original program print
           <code>Correct!</code>.
         </p>
         <p class="page-meta">
@@ -259,15 +259,15 @@
             <span class="flow-label">01 · Find the check</span
             ><strong class="flow-node">Strings → checking functions</strong
             ><span class="flow-note"
-              >REA finds the prompt, its references and the code that accepts or
-              rejects an input.</span
+              >magnt finds the prompt, its references and the code that accepts
+              or rejects an input.</span
             >
           </li>
           <li>
             <span class="flow-label">02 · Extract the rules</span
             ><strong class="flow-node">36 characters · 26 sums</strong
             ><span class="flow-note"
-              >REA returns the instructions and data behind each check. The
+              >magnt returns the instructions and data behind each check. The
               agent turns them into equations.</span
             >
           </li>
@@ -275,7 +275,7 @@
             <span class="flow-label">03 · Solve and run</span
             ><strong class="flow-node">Recovered flag → Correct!</strong
             ><span class="flow-note"
-              >A Python script solves the equations. REA captures the original
+              >A Python script solves the equations. magnt captures the original
               program accepting the result.</span
             >
           </li>
@@ -325,9 +325,9 @@
               <p class="terminal-prompt">
                 <span class="prompt-symbol" aria-hidden="true">›</span
                 ><span id="ctf-prompt"
-                  >Use REA to analyze ms_flag_checker and find the flag. Explain
-                  how the checks work, then verify the answer with the original
-                  program.</span
+                  >Use magnt to analyze ms_flag_checker and find the flag.
+                  Explain how the checks work, then verify the answer with the
+                  original program.</span
                 ><span class="terminal-cursor" aria-hidden="true"></span>
               </p>
             </div>
@@ -340,7 +340,7 @@
                 <h3>Follow the input prompt to its function</h3>
                 <div class="rea-query-pair">
                   <div class="code-block">
-                    <div class="code-header"><span>Agent → REA</span></div>
+                    <div class="code-header"><span>Agent → magnt</span></div>
                     <pre><code>open_binary
 {"path": "ms_flag_checker"}
 
@@ -356,7 +356,7 @@ resolve_containing_procedure
                   </div>
                   <div class="code-block">
                     <div class="code-header">
-                      <span>REA → agent · selected results</span>
+                      <span>magnt → agent · selected results</span>
                     </div>
                     <pre><code>0x102004  "What is the flag? "
 0x10201c  "Incorrect!"
@@ -376,7 +376,7 @@ Containing function: 0x10124d</code></pre>
                 <h3>Read the checker and its two helpers</h3>
                 <div class="rea-query-pair">
                   <div class="code-block">
-                    <div class="code-header"><span>Agent → REA</span></div>
+                    <div class="code-header"><span>Agent → magnt</span></div>
                     <pre><code>analyze_function
 {"procedure": "0x10124d"}
 
@@ -388,7 +388,7 @@ analyze_function
                   </div>
                   <div class="code-block">
                     <div class="code-header">
-                      <span>REA → agent · selected instructions</span>
+                      <span>magnt → agent · selected instructions</span>
                     </div>
                     <pre><code>0x1012c1: CMP EDI, 0x24
 0x1012c6: LEA RBX, [0x1040e0]
@@ -410,8 +410,8 @@ analyze_function
               </li>
             </ol>
             <p class="caption">
-              These are selected results from a fresh REA analysis. The local
-              target path is shortened for display; addresses refer to REA's
+              These are selected results from a fresh magnt analysis. The local
+              target path is shortened for display; addresses refer to magnt's
               imported image.
             </p>
           </section>
@@ -452,14 +452,14 @@ analyze_function
             <div class="rea-query-pair">
               <div class="code-block">
                 <div class="code-header">
-                  <span>Agent → REA · read_bytes</span>
+                  <span>Agent → magnt · read_bytes</span>
                 </div>
                 <pre><code>{"address": "0x1040e0", "length": 624}
 {"address": "0x104060", "length": 144}</code></pre>
               </div>
               <div class="code-block">
                 <div class="code-header">
-                  <span>REA → agent · seventh entries</span>
+                  <span>magnt → agent · seventh entries</span>
                 </div>
                 <pre><code>Mask at 0x104170:
 eb 01 f2 00  →  -21, +1, -14, stop
@@ -532,7 +532,7 @@ Target at 0x104078:
               <div class="code-comparison">
                 <div class="code-block">
                   <div class="code-header">
-                    <span>REA · selected original instructions</span
+                    <span>magnt · selected original instructions</span
                     ><button
                       class="copy-button"
                       type="button"
@@ -668,7 +668,7 @@ print("".join(chr(model.eval(code).as_long()) for code in codes))</code></pre>
           <section class="article-section" id="verify">
             <h2>Check the answer with the original program</h2>
             <p>
-              REA's process capture records the original executable accepting
+              magnt's process capture records the original executable accepting
               the solved flag. Changing one selected character from
               <code>z</code> to <code>y</code> makes the first sum 1440 instead
               of 1441, and the program rejects it.
@@ -700,7 +700,7 @@ print("".join(chr(model.eval(code).as_long()) for code in codes))</code></pre>
               <summary>Show the recovered flag and captured output</summary>
               <div class="code-block">
                 <div class="code-header">
-                  <span>REA · original program output</span
+                  <span>magnt · original program output</span
                   ><button
                     class="copy-button"
                     type="button"
@@ -722,7 +722,7 @@ Correct!</code></pre>
               <summary>Source, target identity and analysis details</summary>
               <p>
                 Fresh analysis and two process captures on 8 October 2026, using
-                REA 4.1.0 with Ghidra 12.1.4 on Linux x64. The binary is a
+                magnt 4.1.0 with Ghidra 12.1.4 on Linux x64. The binary is a
                 stripped x86-64 ELF, 15,248 bytes.
               </p>
               <div class="code-block">
@@ -734,7 +734,7 @@ Correct!</code></pre>
               <p>
                 The string references, functions and constants were inspected
                 before reading the organizers' source or solution. The Python
-                solver and the diagram were built from those REA results.
+                solver and the diagram were built from those magnt results.
               </p>
               <p>
                 <a
@@ -749,7 +749,7 @@ Correct!</code></pre>
                 ·
                 <a
                   href="https://github.com/morluto/rea/blob/main/website/evidence/ctf-masked-squares.md"
-                  >REA evidence notes</a
+                  >magnt evidence notes</a
                 >
               </p>
             </details>
@@ -796,7 +796,7 @@ chmod +x ms_flag_checker
               the original executable needs Linux x86-64.
             </p>
             <a class="text-link" href="../../get-started/"
-              >Set up REA with your coding agent</a
+              >Set up magnt with your coding agent</a
             >
           </section>
         </article>
@@ -809,7 +809,7 @@ chmod +x ms_flag_checker
         <div class="footer-grid">
           <div class="footer-about">
             <a class="footer-brand" href="../../"
-              ><span class="brand-name">REA</span
+              ><span class="brand-name">magnt</span
               ><span class="footer-caption" data-i18n-skip>Reverse Engineer Anything</span></a
             >
             <p>Understand how any app works, with your coding agent. Free and open source for macOS, Windows and Linux.</p>

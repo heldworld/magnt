@@ -47,13 +47,16 @@ const timeout = values["analysis-timeout-ms"];
 assert.ok(timeout === undefined || Number(timeout) === 1);
 const environment = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "auto",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "auto",
   HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
 };
 const transport = await createOwnedMcpStdioTransport({
   command: process.execPath,
-  arguments: [fileURLToPath(new URL("../../rea.mjs", import.meta.url)), "mcp"],
+  arguments: [
+    fileURLToPath(new URL("../../magnt.mjs", import.meta.url)),
+    "mcp",
+  ],
   hostEnvironment: getDefaultEnvironment(),
   env: environment,
   expectedCommand: null,
@@ -194,7 +197,7 @@ await withVerifierCleanup(async () => {
   };
   const projectionProgram = `import {readFile} from 'node:fs/promises';\nconst selectExportedJavaScriptFacts = ${selectExportedJavaScriptFacts.toString()};\nconst [bundlePath, evidenceId, rawQuery] = process.argv.slice(2);\nconst bundle = JSON.parse(await readFile(bundlePath, 'utf8'));\nconst parent = bundle.records.find(record => record.evidence_id === evidenceId);\nif (!parent) throw new Error('Retained parent missing');\nconsole.log(JSON.stringify(selectExportedJavaScriptFacts(parent, JSON.parse(rawQuery))));\n`;
   const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'";
-  const baselineCommand = `${[process.execPath, "--input-type=module", "-", bundlePath, sourceId, serialize(query)].map(quote).join(" ")} <<'REA_FACTS_PROGRAM'\n${projectionProgram}REA_FACTS_PROGRAM`;
+  const baselineCommand = `${[process.execPath, "--input-type=module", "-", bundlePath, sourceId, serialize(query)].map(quote).join(" ")} <<'MAGNT_FACTS_PROGRAM'\n${projectionProgram}MAGNT_FACTS_PROGRAM`;
   const samples = [];
   let first;
   let firstPages;
@@ -292,7 +295,7 @@ await withVerifierCleanup(async () => {
         serialize({ source: { kind: "inline", evidence: parent }, view }),
       );
       const cli = await ownedCommand(process.execPath, [
-        fileURLToPath(new URL("../../rea.mjs", import.meta.url)),
+        fileURLToPath(new URL("../../magnt.mjs", import.meta.url)),
         "inspect-analysis-view",
         requestPath,
         "--json",

@@ -76,7 +76,7 @@ const executeWakaruRecovery = async (context: RecoveryWorkspace) => {
   };
   const { command: limiter } = await admitLinuxLimiter({
     environment,
-    configurationKey: "REA_JAVASCRIPT_PRLIMIT_COMMAND",
+    configurationKey: "MAGNT_JAVASCRIPT_PRLIMIT_COMMAND",
     subject: "running Wakaru",
     ...(options?.signal === undefined ? {} : { signal: options.signal }),
     operation: OPERATION,

@@ -71,7 +71,7 @@ const makeDecoder = () =>
         throw new Error("input read should fail before decoder launch");
       },
     },
-    { REA_PWNTOOLS_PYTHON: process.execPath },
+    { MAGNT_PWNTOOLS_PYTHON: process.execPath },
     undefined,
     async () => {
       throw new Error("runtime should not be created for failed input read");
@@ -198,7 +198,7 @@ it("retains admitted layout through reply close failure and cancellation, then r
   closeState.replyFail = true;
   closeState.abort = new AbortController();
   const provider = new PwntoolsLayoutProvider(
-    { REA_PWNTOOLS_PYTHON: process.execPath },
+    { MAGNT_PWNTOOLS_PYTHON: process.execPath },
     async (spawn) => {
       const request = JSON.parse(
         await readFile(join(runtime.path, "request.json"), "utf8"),
@@ -299,10 +299,10 @@ it.each([
     let launches = 0;
     const provider = new PwntoolsRecordedCrashProvider(
       {
-        REA_PWNTOOLS_PYTHON: process.execPath,
-        REA_PWNDBG_GDB: process.execPath,
-        REA_PWNDBG_GDBINIT: plugin,
-        REA_PWNDBG_VENV_PATH: venv,
+        MAGNT_PWNTOOLS_PYTHON: process.execPath,
+        MAGNT_PWNDBG_GDB: process.execPath,
+        MAGNT_PWNDBG_GDBINIT: plugin,
+        MAGNT_PWNDBG_VENV_PATH: venv,
       },
       async (spawn) => {
         launches++;

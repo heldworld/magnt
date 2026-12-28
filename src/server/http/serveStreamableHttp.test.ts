@@ -468,8 +468,8 @@ const probeRoute = {
 } as const;
 
 it.each([
-  ["REA.LAN", "rea.lan"],
-  ["rea.lan.", "rea.lan."],
+  ["magnt.LAN", "magnt.lan"],
+  ["magnt.lan.", "magnt.lan."],
   ["bücher.example", "xn--bcher-kva.example"],
   ["127.0.0.1", "127.0.0.1"],
   ["::1", "[::1]"],
@@ -540,13 +540,13 @@ it("serves every declared repeated host while refusing undeclared hosts and orig
 it("admits declared hosts on a loopback bind alongside the loopback names", async () => {
   const { served } = await start({
     host: "127.0.0.1",
-    allowedHosts: mcpAllowedHostsTextSchema.parse("rea.lan"),
+    allowedHosts: mcpAllowedHostsTextSchema.parse("magnt.lan"),
     routes: [probeRoute],
   });
   const url = new URL(served.url);
   expect(url.hostname).toBe("127.0.0.1");
   url.pathname = "/probe";
-  for (const host of ["rea.lan", "127.0.0.1", "localhost"]) {
+  for (const host of ["magnt.lan", "127.0.0.1", "localhost"]) {
     const response = await rawHttpRequest(url, {
       headers: {
         host: `${host}:${url.port}`,

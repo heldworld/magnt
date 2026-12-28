@@ -36,7 +36,7 @@ it.each([
         source === "relative roots"
           ? "relative-home"
           : join(root, "selected-home"),
-      REA_RELEASES_URL: "http://127.0.0.1:9/selected",
+      MAGNT_RELEASES_URL: "http://127.0.0.1:9/selected",
       CI: "false",
       NO_UPDATE_NOTIFIER: "",
       SELECTED_SETTING: "original",
@@ -59,12 +59,12 @@ it.each([
     vi.stubEnv("XDG_CACHE_HOME", join(root, "ambient"));
     vi.stubEnv("HOME", join(root, "ambient-home"));
     vi.stubEnv("USERPROFILE", join(root, "ambient-home"));
-    vi.stubEnv("REA_RELEASES_URL", "http://127.0.0.1:9/ambient");
+    vi.stubEnv("MAGNT_RELEASES_URL", "http://127.0.0.1:9/ambient");
     vi.stubEnv("AMBIENT_ONLY", "must not be inherited");
     try {
       const now = Date.now();
       vi.spyOn(Date, "now").mockReturnValue(now);
-      process.argv = [process.execPath, resolve("scripts/rea.mjs")];
+      process.argv = [process.execPath, resolve("scripts/magnt.mjs")];
       process.chdir(workingDirectory);
       Object.defineProperty(process.stdout, "isTTY", {
         configurable: true,
@@ -79,7 +79,7 @@ it.each([
         `${encodeURIComponent(PRODUCT_IDENTITY.packageName)}.json`,
       );
       const releasesKey = createHash("sha256")
-        .update(selected.REA_RELEASES_URL)
+        .update(selected.MAGNT_RELEASES_URL)
         .digest("hex");
       if (source === "future timestamp") {
         await mkdir(join(root, "selected", "incur", "updates"), {

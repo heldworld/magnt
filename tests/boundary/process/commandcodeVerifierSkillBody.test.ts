@@ -20,8 +20,8 @@ posix.each([
     const account = join(state, "account");
     await mkdir(account);
     await writeFile(
-      join(account, ".rea-client-verification"),
-      "Disposable REA client verification account\n",
+      join(account, ".magnt-client-verification"),
+      "Disposable magnt client verification account\n",
     );
     const commands = String.raw`
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -43,7 +43,7 @@ export async function createVerifierCommands() {
       }
       if (args.includes("setup")) {
         if (setup++ === 0) {
-          await writeFile(config + ".rea.backup", await readFile(config));
+          await writeFile(config + ".magnt.backup", await readFile(config));
           await mkdir(skill, { recursive: true });
           const frontmatter = "---\nname: reverse-engineer-anything\n---\n";
           const body = 'Complete "authored" instructions\nKeep a \\ literal\n';
@@ -57,7 +57,7 @@ export async function createVerifierCommands() {
         { name: "search_tools" },
         { name: "activate_skill", parameters: { properties: { name: { enum: ["reverse-engineer-anything"] } } } },
       ];
-      const system = { role: "system", content: TOOL_CONTRACTS.map((t) => "mcp__rea__" + t.name).join(" ") };
+      const system = { role: "system", content: TOOL_CONTRACTS.map((t) => "mcp__magnt__" + t.name).join(" ") };
       const first = await globalThis.fakeRequest({ body: { messages: [system] }, tools });
       const body = 'Complete "authored" instructions\nKeep a \\ literal';
       const response = {
@@ -90,7 +90,7 @@ export async function createVerifierCommands() {
     );
     await writeFile(
       join(state, "os.mjs"),
-      "export * from 'node:os';export function homedir(){return process.env.REA_VERIFY_COMMANDCODE_ACCOUNT_HOME;}\n",
+      "export * from 'node:os';export function homedir(){return process.env.MAGNT_VERIFY_COMMANDCODE_ACCOUNT_HOME;}\n",
     );
     const script = fileURLToPath(
       new URL(
@@ -108,7 +108,7 @@ export async function createVerifierCommands() {
           ...process.env,
           STATE: state,
           MODE: mode,
-          REA_VERIFY_COMMANDCODE_ACCOUNT_HOME: account,
+          MAGNT_VERIFY_COMMANDCODE_ACCOUNT_HOME: account,
         },
       },
     );

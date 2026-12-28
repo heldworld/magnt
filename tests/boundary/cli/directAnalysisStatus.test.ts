@@ -46,7 +46,7 @@ const createStatusCli = (
 };
 
 it("keeps configuration failures typed until the status command renders them", async () => {
-  const readConfiguration = () => parseConfig({ REA_LOG_LEVEL: "invalid" });
+  const readConfiguration = () => parseConfig({ MAGNT_LOG_LEVEL: "invalid" });
   const result = await runSessionStatus({
     readConfiguration,
     createBinarySession: () => {
@@ -181,8 +181,8 @@ it.each(["capabilities", "providers"])(
     });
     const cli = createStatusCli(session, () =>
       parseConfig({
-        REA_MCP_TOOL_FAMILIES: " session,session ",
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+        MAGNT_MCP_TOOL_FAMILIES: " session,session ",
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
       }),
     );
     const { stdout } = await serveInProcessCli(cli, [command, "--json"]);

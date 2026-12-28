@@ -3,7 +3,7 @@ import {
   createAnalysisProfile,
   type AnalysisProfileCommitment,
 } from "../domain/analysisProfile.js";
-import { REA_WORKFLOW_PROVIDER } from "../domain/investigationProviders.js";
+import { MAGNT_WORKFLOW_PROVIDER } from "../domain/investigationProviders.js";
 
 const workflowRevisions = new Map<AnalysisOperation | undefined, number>([
   ["binary_overview", 5],
@@ -20,7 +20,7 @@ export const workflowAnalysisProfile = (
   operation?: AnalysisOperation,
 ): AnalysisProfileCommitment =>
   createAnalysisProfile(
-    REA_WORKFLOW_PROVIDER,
+    MAGNT_WORKFLOW_PROVIDER,
     workflowAnalysisProfileParameters(upstream, operation),
   );
 

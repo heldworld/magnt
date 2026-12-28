@@ -21,7 +21,7 @@ export const YARA_IMPLEMENTATION_IDENTITIES = {
   { readonly id: string; readonly name: string; readonly version: null }
 >;
 
-export const YARA_COMMAND_SETTING = "REA_YARA_COMMAND";
+export const YARA_COMMAND_SETTING = "MAGNT_YARA_COMMAND";
 
 export const YARA_DEFAULT_COMMANDS = ["yara", "yr"] as const;
 
@@ -37,5 +37,5 @@ export const yaraImplementationOf = (
 
 export const YARA_COMMAND_REMEDIATION = toolSetupRemediation(
   "yara",
-  "Install YARA-X (on macOS with Homebrew: brew install yara-x) or YARA 4.x, then make its yr or yara command available on PATH, or set REA_YARA_COMMAND to the executable; an executable named yr runs as YARA-X. REA does not install YARA or download rules. Other tools remain available.",
+  "Install YARA-X (on macOS with Homebrew: brew install yara-x) or YARA 4.x, then make its yr or yara command available on PATH, or set MAGNT_YARA_COMMAND to the executable; an executable named yr runs as YARA-X. magnt does not install YARA or download rules. Other tools remain available.",
 );

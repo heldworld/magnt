@@ -13,8 +13,8 @@ import { VerifierFixture } from "./lib/verifier-fixture.mjs";
 import { completeEvidenceClient } from "./lib/complete-evidence.mjs";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const command = process.env.REA_VERIFY_CLINE_COMMAND ?? "cline";
-const reaEntry = join(repo, "scripts/rea.mjs");
+const command = process.env.MAGNT_VERIFY_CLINE_COMMAND ?? "cline";
+const reaEntry = join(repo, "scripts/magnt.mjs");
 const run = createVerifierRun();
 const { path: lab } = await VerifierFixture.keepArtifacts({
   prefix: "rea-cline-client-",
@@ -54,7 +54,7 @@ const report = await withVerifierCleanup(async () => {
   } catch (cause) {
     return {
       status: "skipped",
-      reason: `Could not verify ${command} --version (${cause.code ?? cause.message}). Set REA_VERIFY_CLINE_COMMAND to an installed Cline CLI.`,
+      reason: `Could not verify ${command} --version (${cause.code ?? cause.message}). Set MAGNT_VERIFY_CLINE_COMMAND to an installed Cline CLI.`,
       command,
     };
   }
@@ -73,10 +73,10 @@ const report = await withVerifierCleanup(async () => {
     { cwd: home, env: environment, timeout: 180_000 },
   );
   const settings = JSON.parse(await readFile(configPath, "utf8"));
-  const registration = settings.mcpServers?.rea;
+  const registration = settings.mcpServers?.magnt;
   assert(
     registration,
-    "setup must write mcpServers.rea into Cline's default settings file",
+    "setup must write mcpServers.magnt into Cline's default settings file",
   );
   assert(Array.isArray(registration.args), "the registration must carry args");
   assert.equal(
@@ -92,8 +92,8 @@ const report = await withVerifierCleanup(async () => {
   );
   assert.match(
     listed.stdout,
-    /rea \[stdio\]/,
-    "Cline must list the REA server REA wrote",
+    /magnt \[stdio\]/,
+    "Cline must list the magnt server magnt wrote",
   );
 
   const mcp = createVerifierMcpOwner();
@@ -112,8 +112,8 @@ const report = await withVerifierCleanup(async () => {
   const connection = await mcp.open(client, transport);
   assert.equal(
     client.getServerVersion()?.name,
-    "rea",
-    "initialize must identify rea",
+    "magnt",
+    "initialize must identify magnt",
   );
   assert(
     connection.definitions.size > 0,
@@ -129,8 +129,8 @@ const report = await withVerifierCleanup(async () => {
     registration_arguments: registration.args,
     tool_count: connection.definitions.size,
     covered: [
-      "rea setup writes the default Cline registration without path overrides",
-      "Cline lists the REA server from that file",
+      "magnt setup writes the default Cline registration without path overrides",
+      "Cline lists the magnt server from that file",
       "the registered command completes owned MCP discovery and cleanup",
     ],
     unverified: [

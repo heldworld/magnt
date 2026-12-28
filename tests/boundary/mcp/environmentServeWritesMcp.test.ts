@@ -241,7 +241,7 @@ processTest(
   },
 );
 
-describe("rea environment-serve write tools", () => {
+describe("magnt environment-serve write tools", () => {
   processTest(
     "applies a served create to the state the next read answers from, until data/reset",
     async ({ processes }) => {

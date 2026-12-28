@@ -570,7 +570,7 @@ export class JadxProvider implements AndroidAnalysisPort {
         throw new AnalysisCapabilityUnavailableError(
           "jadx",
           request.operation,
-          `${identity.error} (${BRIDGE_SOURCE}); reinstall REA to restore the packaged JADX bridge.`,
+          `${identity.error} (${BRIDGE_SOURCE}); reinstall magnt to restore the packaged JADX bridge.`,
         );
       const bridgeIdentity = identity.value;
       let targetHash: string;

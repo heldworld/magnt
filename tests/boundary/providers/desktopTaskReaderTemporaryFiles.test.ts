@@ -35,7 +35,7 @@ data = open(sys.argv[1], "rb").read()
 fd, path = tempfile.mkstemp(prefix="headless-scratch-")
 with os.fdopen(fd, "wb") as scratch:
     scratch.write(data)
-print("REA " + json.dumps({"copy": sys.argv[1], "scratch": path,
+print("magnt " + json.dumps({"copy": sys.argv[1], "scratch": path,
                           "temporary": {k: os.environ.get(k) for k in ("TMPDIR", "TMP", "TEMP")}}))`,
     "{file}",
   ],
@@ -94,7 +94,7 @@ with Listener() as listener:
     with listener.accept() as peer:
         received = peer.recv_bytes()
     sender.join()
-print("REA " + json.dumps({"received": received.decode(), "socket": address,
+print("magnt " + json.dumps({"received": received.decode(), "socket": address,
                           "copy": sys.argv[1], "temporary": os.environ["TMPDIR"]}))`;
 
 it.skipIf(process.platform === "win32")(
@@ -116,7 +116,7 @@ it.skipIf(process.platform === "win32")(
       await writeFile(source, "original document");
       const control = await execute("python3", ["-c", IPC_READER, source]);
       const controlReport: unknown = JSON.parse(
-        control.stdout.slice("REA ".length),
+        control.stdout.slice("magnt ".length),
       );
       expect(controlReport).toMatchObject({
         received: "original document",

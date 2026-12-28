@@ -757,7 +757,7 @@ it.skipIf(process.platform === "win32").each(["cancelled", "timeout"] as const)(
       ...command(`
         const { spawn } = require("node:child_process");
         const child = spawn(process.execPath, ["-e", ${JSON.stringify(childScript)}], {
-          env: { ...process.env, REA_PROCESS_RUN_ID: "different-child-owner" },
+          env: { ...process.env, MAGNT_PROCESS_RUN_ID: "different-child-owner" },
           stdio: ["pipe", "inherit", "inherit"],
         });
         const release = () => child.stdin.end("release");

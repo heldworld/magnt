@@ -119,9 +119,9 @@ export const inspectPwndbgCore = async ({
   readonly timeoutMs: number;
   readonly producerLimits?: PwntoolsProducerLimits;
 }): Promise<PwndbgCoreInspection> => {
-  const gdb = environment.REA_PWNDBG_GDB ?? "/usr/bin/gdb";
-  const entry = environment.REA_PWNDBG_GDBINIT ?? "";
-  const venv = environment.REA_PWNDBG_VENV_PATH ?? "";
+  const gdb = environment.MAGNT_PWNDBG_GDB ?? "/usr/bin/gdb";
+  const entry = environment.MAGNT_PWNDBG_GDBINIT ?? "";
+  const venv = environment.MAGNT_PWNDBG_VENV_PATH ?? "";
   const unavailable = (message: string, cause?: unknown) =>
     new AnalysisCapabilityUnavailableError("pwndbg-core", OPERATION, message, {
       ...(cause === undefined ? {} : { cause }),
@@ -136,15 +136,15 @@ export const inspectPwndbgCore = async ({
   };
   checkCancelled();
   for (const [key, path, kind] of [
-    ["REA_PWNDBG_GDB", gdb, "file"],
-    ["REA_PWNDBG_GDBINIT", entry, "file"],
-    ["REA_PWNDBG_VENV_PATH", venv, "directory"],
+    ["MAGNT_PWNDBG_GDB", gdb, "file"],
+    ["MAGNT_PWNDBG_GDBINIT", entry, "file"],
+    ["MAGNT_PWNDBG_VENV_PATH", venv, "directory"],
   ] as const) {
     checkCancelled();
     const refusal = await configuredPathRefusal(
       path,
       kind,
-      key === "REA_PWNDBG_GDB" ? constants.X_OK : constants.R_OK,
+      key === "MAGNT_PWNDBG_GDB" ? constants.X_OK : constants.R_OK,
       checkCancelled,
     );
     if (refusal !== undefined)
@@ -185,7 +185,7 @@ export const inspectPwndbgCore = async ({
       pwntoolsFailureDialect(
         "debugger",
         gdb,
-        environment.REA_PWNTOOLS_PYTHON ?? "",
+        environment.MAGNT_PWNTOOLS_PYTHON ?? "",
         {},
         failureContext,
       ),
@@ -194,7 +194,7 @@ export const inspectPwndbgCore = async ({
     checkCancelled();
     const execution = await runCommand(
       {
-        command: environment.REA_PWNTOOLS_PYTHON ?? "",
+        command: environment.MAGNT_PWNTOOLS_PYTHON ?? "",
         arguments: [
           "-I",
           fileURLToPath(
@@ -340,7 +340,7 @@ export const inspectPwndbgCore = async ({
       pwntoolsFailureDialect(
         "debugger",
         gdb,
-        environment.REA_PWNTOOLS_PYTHON ?? "",
+        environment.MAGNT_PWNTOOLS_PYTHON ?? "",
         await readPwntoolsFailureEvidence(
           cause,
           stage,

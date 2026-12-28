@@ -319,7 +319,7 @@ const projectPlistXml = (
   } catch (cause: unknown) {
     return err(plistOutputError(cause, failureReason));
   }
-  // The XML decoder turns <integer> and <real> into numbers before REA sees
+  // The XML decoder turns <integer> and <real> into numbers before magnt sees
   // them, rounding integers beyond the exact range.
   const numbers = nativePlistNumbers(literals);
   const value = mapJsonNumbers(projected.value, (item) =>

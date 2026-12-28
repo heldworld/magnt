@@ -18,7 +18,7 @@ it("rejects a registry command disconnected from the CLI", async () => {
   for (const valid of [true, false]) {
     const bin = {
       ...asRecord(manifest?.bin),
-      "rea-agents": valid ? "scripts/rea.mjs" : "scripts/other.mjs",
+      magnt: valid ? "scripts/magnt.mjs" : "scripts/other.mjs",
     };
     await writeFile(
       join(root, "package.json"),
@@ -29,6 +29,6 @@ it("rejects a registry command disconnected from the CLI", async () => {
       encoding: "utf8",
     });
     expect(result.status).toBe(valid ? 0 : 1);
-    if (!valid) expect(result.stderr).toContain("scripts/rea.mjs");
+    if (!valid) expect(result.stderr).toContain("scripts/magnt.mjs");
   }
 });

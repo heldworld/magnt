@@ -205,7 +205,10 @@ cliTest(
     );
     const output = await cli.run({
       arguments: ["decode-interface-builder", app, "--json"],
-      environment: { REA_LOG_LEVEL: "silent", REA_ANALYSIS_PROVIDER: "auto" },
+      environment: {
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_ANALYSIS_PROVIDER: "auto",
+      },
     });
     expect(output.exitCode, output.stderr).toBe(0);
     expectNumericMeaning(

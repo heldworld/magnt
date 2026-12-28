@@ -57,7 +57,7 @@ const configFileError = (
   options?: FileErrorOptions,
 ): ConfigurationError =>
   new ConfigurationError(
-    `Cannot use the REA user configuration at ${path}. ${detail}`,
+    `Cannot use the magnt user configuration at ${path}. ${detail}`,
     {
       settings: [{ setting: path, constraint: detail }],
       remediationAction:
@@ -253,7 +253,7 @@ const preserveOriginal = async (
   path: string,
   text: string,
 ): Promise<Result<void, ConfigurationError>> => {
-  const backup = `${path}.rea.backup`;
+  const backup = `${path}.magnt.backup`;
   const existing = await restrictExistingBackup(backup);
   if (!existing.ok) return existing;
   if (existing.value) return ok(undefined);
@@ -348,11 +348,11 @@ export const invalidUserConfigRequest = (
   settings: ConfigurationError["settings"],
   cause?: ConfigurationError,
 ): ConfigurationError =>
-  new ConfigurationError("Invalid rea config request", {
+  new ConfigurationError("Invalid magnt config request", {
     settings,
     cause,
     remediationAction:
-      "Run rea config --help, then correct the options or values in your rea config command and retry.",
+      "Run magnt config --help, then correct the options or values in your magnt config command and retry.",
   });
 
 export const updateUserConfig = async (

@@ -42,9 +42,9 @@ await mkdir(runtime);
 const env = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   TMPDIR: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_PROCESS_RUN_ID: run.run_id,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
   GHIDRA_INSTALL_DIR: process.env.GHIDRA_INSTALL_DIR,
   ...(process.env.JAVA_HOME === undefined
     ? {}
@@ -102,7 +102,7 @@ try {
       }
       const transport = new StdioClientTransport({
         command: process.execPath,
-        args: ["scripts/rea.mjs", "mcp"],
+        args: ["scripts/magnt.mjs", "mcp"],
         cwd: process.cwd(),
         env,
         stderr: "pipe",
@@ -308,7 +308,7 @@ try {
         const cli = await execOwned(
           process.execPath,
           [
-            "scripts/rea.mjs",
+            "scripts/magnt.mjs",
             "inspect-native-instruction",
             fixture.path,
             compressed,

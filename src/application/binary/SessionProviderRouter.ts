@@ -265,7 +265,7 @@ const emptyClient = (identity: ProviderIdentity): AnalysisClient => ({
 
 const emptyProviderIdentity = (): ProviderIdentity => ({
   id: "composite:none",
-  name: "REA composite analysis provider",
+  name: "magnt composite analysis provider",
   version: null,
 });
 

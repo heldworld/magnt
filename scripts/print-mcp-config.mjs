@@ -53,7 +53,7 @@ try {
 
 const config = {
   mcpServers: {
-    rea: {
+    magnt: {
       command: "npx",
       args: [
         "-y",

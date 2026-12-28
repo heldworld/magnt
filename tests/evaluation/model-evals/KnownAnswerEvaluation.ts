@@ -243,7 +243,7 @@ const parseToolResult = (
       ? error.code
       : null;
   const evidenceValue =
-    server?.toLowerCase() === "rea" &&
+    server?.toLowerCase() === "magnt" &&
     item.status !== "failed" &&
     (item.error === undefined || item.error === null) &&
     consistentJsonAliases(item, "result", "output") &&

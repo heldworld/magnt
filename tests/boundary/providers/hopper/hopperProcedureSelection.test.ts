@@ -184,8 +184,8 @@ it("Hopper reports a name outside every procedure as a resolved symbol and names
   ).toMatchObject({
     details: {
       related_cli_commands: {
-        procedure_references: "rea procedure-references",
-        xrefs: "rea xrefs",
+        procedure_references: "magnt procedure-references",
+        xrefs: "magnt xrefs",
       },
     },
   });
@@ -232,7 +232,7 @@ it("Hopper keeps address and unknown-name misses on procedure inventory recovery
   ).toMatchObject({
     details: {
       related_cli_commands: {
-        search_procedures: "rea search --kind procedures",
+        search_procedures: "magnt search --kind procedures",
       },
     },
   });

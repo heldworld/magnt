@@ -91,7 +91,7 @@ malformed.
 ### Read a child prototype's source in Lua 5.2
 
 Lua 5.2 stores the source name in the debug block after the children.
-REA reads the children before it knows the parent's name and does not
+magnt reads the children before it knows the parent's name and does not
 fill in their missing names afterward.
 
 For example, when the main prototype declares `@parent.lua` and its

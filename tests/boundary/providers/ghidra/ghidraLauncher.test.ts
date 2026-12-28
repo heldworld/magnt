@@ -113,7 +113,7 @@ const expectIsolatedEnvironment = (
         : "",
     _JAVA_OPTIONS: "",
     JAVA_HOME: javaHome,
-    REA_PROCESS_RUN_ID: "d6fcbb66-e829-4ff6-a535-0035aec63139",
+    MAGNT_PROCESS_RUN_ID: "d6fcbb66-e829-4ff6-a535-0035aec63139",
   });
   expect(environment.PATH).toBe(
     `${join(javaHome, "bin")}${process.platform === "win32" ? ";" : ":"}${process.env.PATH ?? ""}`,
@@ -971,14 +971,14 @@ describe("Ghidra disabled analyzers", () => {
       ...base,
       platform: "win32",
       bridgeScriptPath: "C:\\package\\bridge\\ReaGhidraBridge.java",
-      disabledAnalyzersPath: "C:\\REA Runtime\\disabled-analyzers.txt",
+      disabledAnalyzersPath: "C:\\magnt Runtime\\disabled-analyzers.txt",
     });
     const script = "C:\\package\\bridge\\ReaGhidraAnalysisOptions.java";
     const options = arguments_.indexOf(script);
     expect(arguments_.slice(options - 1, options + 2)).toEqual([
       "-preScript",
       script,
-      "C:\\REA Runtime\\disabled-analyzers.txt",
+      "C:\\magnt Runtime\\disabled-analyzers.txt",
     ]);
     expect(options).toBeLessThan(arguments_.indexOf("-postScript"));
   });
@@ -1298,7 +1298,7 @@ describe("Ghidra existing project launcher", () => {
       );
       if (launched.ok) throw new Error("launch unexpectedly succeeded");
       expect(String(launched.error.cause)).toMatch(
-        /overlaps the REA runtime directory/u,
+        /overlaps the magnt runtime directory/u,
       );
       expect(spawned).toHaveLength(0);
       expect(await readdir(join(runtime.path, "project"))).toEqual([]);
@@ -1330,7 +1330,7 @@ describe("Ghidra existing project symlink overlap", () => {
       );
       if (launched.ok) throw new Error("launch unexpectedly succeeded");
       expect(String(launched.error.cause)).toMatch(
-        /overlaps the REA runtime directory/u,
+        /overlaps the magnt runtime directory/u,
       );
       expect(spawned).toHaveLength(0);
       expect(await readdir(join(runtime.path, "project"))).toEqual([]);
@@ -1391,10 +1391,10 @@ describe("Ghidra Windows batch command construction", () => {
       analyzeHeadlessPath:
         "C:\\Program Files\\Ghidra 12.1.4\\support\\analyzeHeadless.bat",
       arguments: [
-        "C:\\REA Runtime\\project",
+        "C:\\magnt Runtime\\project",
         "rea-project",
         "-import",
-        "C:\\REA Runtime\\target.exe",
+        "C:\\magnt Runtime\\target.exe",
       ],
       comSpec: "C:\\Windows\\System32\\cmd.exe",
     });
@@ -1407,7 +1407,7 @@ describe("Ghidra Windows batch command construction", () => {
         "/v:off",
         "/s",
         "/c",
-        '""C:\\Program Files\\Ghidra 12.1.4\\support\\analyzeHeadless.bat" "C:\\REA Runtime\\project" "rea-project" "-import" "C:\\REA Runtime\\target.exe""',
+        '""C:\\Program Files\\Ghidra 12.1.4\\support\\analyzeHeadless.bat" "C:\\magnt Runtime\\project" "rea-project" "-import" "C:\\magnt Runtime\\target.exe""',
       ],
     });
   });
@@ -1428,20 +1428,20 @@ describe("Ghidra Windows batch command construction", () => {
   it("passes the quoted disabled analyzer file path tuple in the Windows batch command", () => {
     const arguments_ = ghidraHeadlessArguments({
       platform: "win32",
-      projectRoot: "C:\\REA Runtime\\project",
-      targetPath: "C:\\REA Runtime\\target.exe",
+      projectRoot: "C:\\magnt Runtime\\project",
+      targetPath: "C:\\magnt Runtime\\target.exe",
       bridgeScriptPath: "C:\\package\\bridge\\ReaGhidraBridge.java",
-      descriptorPath: "C:\\REA Runtime\\session.json",
-      ghidraLogPath: "C:\\REA Runtime\\ghidra.log",
-      scriptLogPath: "C:\\REA Runtime\\script.log",
-      disabledAnalyzersPath: "C:\\REA Runtime\\disabled-analyzers.txt",
+      descriptorPath: "C:\\magnt Runtime\\session.json",
+      ghidraLogPath: "C:\\magnt Runtime\\ghidra.log",
+      scriptLogPath: "C:\\magnt Runtime\\script.log",
+      disabledAnalyzersPath: "C:\\magnt Runtime\\disabled-analyzers.txt",
     });
     const script = "C:\\package\\bridge\\ReaGhidraAnalysisOptions.java";
     const options = arguments_.indexOf(script);
     expect(arguments_.slice(options - 1, options + 2)).toEqual([
       "-preScript",
       script,
-      "C:\\REA Runtime\\disabled-analyzers.txt",
+      "C:\\magnt Runtime\\disabled-analyzers.txt",
     ]);
 
     const command = ghidraHeadlessCommand({
@@ -1454,7 +1454,7 @@ describe("Ghidra Windows batch command construction", () => {
     });
 
     expect(command.arguments[5]).toContain(
-      '"-preScript" "C:\\package\\bridge\\ReaGhidraAnalysisOptions.java" "C:\\REA Runtime\\disabled-analyzers.txt"',
+      '"-preScript" "C:\\package\\bridge\\ReaGhidraAnalysisOptions.java" "C:\\magnt Runtime\\disabled-analyzers.txt"',
     );
   });
 

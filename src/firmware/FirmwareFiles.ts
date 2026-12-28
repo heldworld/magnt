@@ -523,7 +523,7 @@ export const firmwareFileSizeLimitReached = (
     {
       retryable: false,
       measuredExhaustion: true,
-      remediationAction: `${inheritedFileSizeRecovery(fileSizeBytes)} REA could not keep one byte of headroom above max_output_bytes and the report and diagnostic allowances, so a staged file that reaches the limit cannot be told apart from one the kernel cut short. analysis_timeout_ms does not raise it, and repeating the unchanged request fails the same way.`,
+      remediationAction: `${inheritedFileSizeRecovery(fileSizeBytes)} magnt could not keep one byte of headroom above max_output_bytes and the report and diagnostic allowances, so a staged file that reaches the limit cannot be told apart from one the kernel cut short. analysis_timeout_ms does not raise it, and repeating the unchanged request fails the same way.`,
     },
   );
 

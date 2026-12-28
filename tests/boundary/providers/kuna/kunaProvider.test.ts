@@ -51,7 +51,7 @@ const it = test.skipIf(process.platform === "win32");
 it("discovers configuration without probing and admits only verified targets", async () => {
   const root = await createTestTempDirectory("rea-kuna-discovery-");
   const kuna = await writeFakeKuna(root);
-  const configured = new KunaProvider({ REA_KUNA_COMMAND: kuna });
+  const configured = new KunaProvider({ MAGNT_KUNA_COMMAND: kuna });
 
   expect(new KunaProvider({}).inspectAvailability()).toMatchObject({
     status: "unavailable",
@@ -59,7 +59,7 @@ it("discovers configuration without probing and admits only verified targets", a
   });
   expect(
     new KunaProvider({
-      REA_KUNA_COMMAND: join(root, "absent"),
+      MAGNT_KUNA_COMMAND: join(root, "absent"),
     }).inspectAvailability(),
   ).toMatchObject({ status: "unavailable", code: "executable_missing" });
   expect(configured.inspectAvailability()).toMatchObject({
@@ -213,7 +213,7 @@ it("reports an unverified release on observations without binding policy into th
   });
   const client = open();
   const inventory = await run(client, "list_procedures");
-  const warning = "Kuna 1.990 is not REA's verified 1.1000 release";
+  const warning = "Kuna 1.990 is not magnt's verified 1.1000 release";
   expect(inventory.limitations.join("\n")).toContain(warning);
   const dossier = await run(client, "analyze_function", { procedure: "main" });
   expect(dossier.limitations.join("\n")).toContain(warning);
@@ -240,7 +240,7 @@ it("qualifies only parallel project pseudocode, including dossier results", asyn
   const { open } = await session(
     "rea-kuna-parallel-context-",
     { delayMs: 300 },
-    { REA_KUNA_JOBS: "2" },
+    { MAGNT_KUNA_JOBS: "2" },
   );
   const client = open();
   const caveat =
@@ -342,7 +342,7 @@ it("verifies a warm export once for concurrent first requests on a fresh server"
 
   const lookup = vi.spyOn(KunaProjectCache.prototype, "lookup");
   const fresh = new KunaProvider(
-    { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: cacheRoot },
+    { MAGNT_KUNA_COMMAND: kuna, MAGNT_KUNA_CACHE_DIR: cacheRoot },
     { platform: process.platform },
   ).createClient(target, profile);
   try {
@@ -610,7 +610,7 @@ it("can recover a standalone output overflow from a completed project", async ()
       },
     });
     const invocation = projectAnalysisError(failure.error, "invocation");
-    expect(invocation.remediation.action).toContain("rea function");
+    expect(invocation.remediation.action).toContain("magnt function");
     expect(invocation.remediation.action).not.toContain("procedure_assembly");
   }
   expect(
@@ -701,7 +701,7 @@ it("keeps answering pseudocode one function at a time when the export fails", as
   expect(pseudocode.limitations).toEqual(
     expect.arrayContaining([
       expect.stringContaining("The project export failed"),
-      "REA does not expose per-function records from a failed project export.",
+      "magnt does not expose per-function records from a failed project export.",
     ]),
   );
   const fresh = await run(client, "procedure_pseudo_code", {
@@ -934,7 +934,7 @@ it("preserves cancellation after a foreground slot is granted and before deadlin
     session(
       "rea-kuna-slot-cancel-",
       {},
-      { REA_KUNA_TIMEOUT_MS: "invalid" },
+      { MAGNT_KUNA_TIMEOUT_MS: "invalid" },
       undefined,
       1,
     ),
@@ -997,7 +997,7 @@ it("releases the foreground slot when a reset exposes an invalid function deadli
     session(
       "rea-kuna-invalid-reset-slot-",
       {},
-      { REA_KUNA_TIMEOUT_MS: "invalid" },
+      { MAGNT_KUNA_TIMEOUT_MS: "invalid" },
       undefined,
       1,
     ),
@@ -1039,7 +1039,7 @@ it("keeps reporting a failed close and succeeds once a retry proves the stop", a
   const { open } = await session(
     "rea-kuna-close-retry-",
     { project: "hang", decompile: "hang" },
-    { REA_KUNA_TIMEOUT_MS: "10000" },
+    { MAGNT_KUNA_TIMEOUT_MS: "10000" },
     unproven.launcher,
   );
   const client = open();
@@ -1183,9 +1183,9 @@ it.each([
   {
     name: "export deadline",
     behavior: { project: "hang" } as const,
-    environment: { REA_KUNA_PROJECT_TIMEOUT_MS: "300" },
+    environment: { MAGNT_KUNA_PROJECT_TIMEOUT_MS: "300" },
     cause: "AnalysisTimeoutError",
-    next: "To retry, set kuna.project_timeout_ms above 300 ms with update_analysis_settings. It can be changed at runtime. The launch seed is REA_KUNA_PROJECT_TIMEOUT_MS. Then reopen the target so the export runs again.",
+    next: "To retry, set kuna.project_timeout_ms above 300 ms with update_analysis_settings. It can be changed at runtime. The launch seed is MAGNT_KUNA_PROJECT_TIMEOUT_MS. Then reopen the target so the export runs again.",
     details: { timeout_ms: 300 },
   },
   {
@@ -1199,9 +1199,9 @@ it.each([
   {
     name: "cache capacity",
     behavior: { asmPadding: 2 * 1024 ** 2 },
-    environment: { REA_KUNA_CACHE_MAX_BYTES: String(1024 ** 2) },
+    environment: { MAGNT_KUNA_CACHE_MAX_BYTES: String(1024 ** 2) },
     cause: "AnalysisResourceConstraintError",
-    next: "Raise REA_KUNA_CACHE_MAX_BYTES above the export size, or analyze this target with another provider. REA reads Kuna settings when it starts, so restart REA, then reopen the target.",
+    next: "Raise MAGNT_KUNA_CACHE_MAX_BYTES above the export size, or analyze this target with another provider. magnt reads Kuna settings when it starts, so restart magnt, then reopen the target.",
     details: {
       resource: "capacity",
       reported_limits: {
@@ -1269,7 +1269,7 @@ it("retains the producing project deadline after its runtime override is reset",
       const { open } = await session(
         "rea-kuna-retained-deadline-",
         { project: "hang" },
-        { REA_KUNA_PROJECT_TIMEOUT_MS: "invalid" },
+        { MAGNT_KUNA_PROJECT_TIMEOUT_MS: "invalid" },
       );
       const client = open();
       const first = await client.execute("procedure_assembly", {

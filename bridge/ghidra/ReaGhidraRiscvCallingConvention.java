@@ -66,7 +66,7 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 
 public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
-  static final String REPORT_KEY = "REA RISC-V calling convention";
+  static final String REPORT_KEY = "magnt RISC-V calling convention";
   private static final Pattern FLOAT_REGISTER = Pattern.compile("f[ast]\\d+");
   private static final Pattern PRESERVED_FLOAT_REGISTER = Pattern.compile("fs\\d+");
   private static final int REFUSAL_EXAMPLES = 8;
@@ -158,13 +158,13 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
             .orElseThrow(
                 () ->
                     new IllegalArgumentException(
-                        "REA RISC-V calling convention requires one of the policies "
+                        "magnt RISC-V calling convention requires one of the policies "
                             + POLICIES.stream().map(Policy::id).toList()));
     Language language = currentProgram.getLanguage();
     if (!language.getProcessor().toString().equals("RISCV")
         || currentProgram.getDefaultPointerSize() != 4)
       throw new IllegalStateException(
-          "REA " + policy.id() + " requires a 32-bit RISC-V program, not "
+          "magnt " + policy.id() + " requires a 32-bit RISC-V program, not "
               + language.getLanguageID());
     String foreign = readDwarf();
     if (foreign != null) {
@@ -178,7 +178,7 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
     PrototypeModel model =
         currentProgram.getCompilerSpec().getCallingConvention(policy.prototype());
     if (model == null)
-      throw new IllegalStateException("REA " + policy.prototype() + " was not installed");
+      throw new IllegalStateException("magnt " + policy.prototype() + " was not installed");
     selfCheck(model, policy, language);
     int functions = 0;
     List<Function> callables = new ArrayList<>();
@@ -199,7 +199,7 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
         for (VariableStorage item : storage)
           if (item.isBadStorage())
             throw new IllegalStateException(
-                "REA RISC-V storage unresolved for " + function.getName(true));
+                "magnt RISC-V storage unresolved for " + function.getName(true));
       functions += 1;
     }
     int definitions = 0;
@@ -226,7 +226,7 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
         "{\"policy\":\"" + policy.id() + "\",\"functions\":" + functions
             + ",\"definitions\":" + definitions + "}");
     println(
-        "REA RISC-V " + policy.prototype() + ": functions=" + functions
+        "magnt RISC-V " + policy.prototype() + ": functions=" + functions
             + " definitions=" + definitions);
   }
 
@@ -235,7 +235,7 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
     report.addProperty("policy", policy.id());
     report.addProperty("refused", refusal);
     currentProgram.getOptions(Program.PROGRAM_INFO).setString(REPORT_KEY, report.toString());
-    println("REA RISC-V " + policy.prototype() + " refused: " + refusal);
+    println("magnt RISC-V " + policy.prototype() + " refused: " + refusal);
   }
 
   private record Foreign(int functions, String example) {}
@@ -277,7 +277,7 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
     }
     return "DWARF compile units define " + String.join("; ", parts)
         + (foreign.size() > parts.size() ? "; and others" : "")
-        + ". Their calling convention is not the C psABI this lane models, so REA cannot verify"
+        + ". Their calling convention is not the C psABI this lane models, so magnt cannot verify"
         + " their storage.";
   }
 
@@ -375,7 +375,7 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
     VariableStorage quad = storage[storage.length - 1];
     if (quad.size() != currentProgram.getDefaultPointerSize() || quad.getRegister() == null)
       throw new IllegalStateException(
-          "REA " + policy.prototype() + " does not pass a 16-byte value by reference: " + quad);
+          "magnt " + policy.prototype() + " does not pass a 16-byte value by reference: " + quad);
     if (policy.floatEntryBytes() == 0)
       requireIntegerStorage(storage, policy.prototype() + " self-check", false);
     if (policy.splitsStructures()) {
@@ -397,7 +397,7 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
           List.of("a0:4,fa0:4", "fa0:4", "a1:4,a0:4", "fa2:4,fa1:4", "a2:4,fa3:4", "a3:4", "fa4:4");
       if (!placed.equals(expected))
         throw new IllegalStateException(
-            "REA " + policy.prototype() + " self-check placed " + placed);
+            "magnt " + policy.prototype() + " self-check placed " + placed);
     }
     Set<String> preserved = new HashSet<>();
     for (Varnode varnode : model.getUnaffectedList()) {
@@ -405,14 +405,14 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
       if (register != null && FLOAT_REGISTER.matcher(register.getName()).matches()) {
         if (!policy.preservesFloatRegisters())
           throw new IllegalStateException(
-              "REA " + policy.prototype() + " still preserves " + register.getName());
+              "magnt " + policy.prototype() + " still preserves " + register.getName());
         if (PRESERVED_FLOAT_REGISTER.matcher(register.getName()).matches())
           preserved.add(register.getName());
       }
     }
     if (policy.preservesFloatRegisters() && preserved.size() != 12)
       throw new IllegalStateException(
-          "REA " + policy.prototype() + " preserves only " + preserved);
+          "magnt " + policy.prototype() + " preserves only " + preserved);
   }
 
   private String misplacedSignatures(
@@ -749,13 +749,13 @@ public final class ReaGhidraRiscvCallingConvention extends GhidraScript {
       VariableStorage[] storage, String owner, boolean allowUnassigned) {
     for (VariableStorage item : storage) {
       if (item.isBadStorage() || (!allowUnassigned && item.isUnassignedStorage()))
-        throw new IllegalStateException("REA RISC-V storage unresolved for " + owner);
+        throw new IllegalStateException("magnt RISC-V storage unresolved for " + owner);
       List<Register> registers = item.getRegisters();
       if (registers == null) continue;
       for (Register register : registers) {
         if (FLOAT_REGISTER.matcher(register.getName()).matches())
           throw new IllegalStateException(
-              "REA RISC-V storage still uses " + register.getName() + " for " + owner);
+              "magnt RISC-V storage still uses " + register.getName() + " for " + owner);
       }
     }
   }

@@ -339,7 +339,7 @@ export class BinaryNinjaOperationRunner {
     const field = ["procedure"];
     const discovery = ["search_procedures", "list_procedures"];
     let lookupRecovery =
-      "Use search_procedures or list_procedures to find an exact function name or entry address in the current Binary Ninja analysis, then retry with it. On the CLI, use rea list-procedures.";
+      "Use search_procedures or list_procedures to find an exact function name or entry address in the current Binary Ninja analysis, then retry with it. On the CLI, use magnt list-procedures.";
     if (requestedBy === "procedure_callers") {
       discovery.push("procedure_callees");
       lookupRecovery +=
@@ -594,7 +594,7 @@ export class BinaryNinjaOperationRunner {
         {
           measuredExhaustion: true,
           remediationAction:
-            "Free memory or raise the Node.js heap allowance for REA, then retry.",
+            "Free memory or raise the Node.js heap allowance for magnt, then retry.",
         },
       );
   }

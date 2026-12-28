@@ -316,7 +316,7 @@ const createProviderHarness = (options: {
     }
     const runId = randomUUID();
     const sessionInfo = {
-      name: "REA Ghidra bridge" as const,
+      name: "magnt Ghidra bridge" as const,
       run_id: runId,
       profile_digest: clientOptions.profileDigest,
       provider: {

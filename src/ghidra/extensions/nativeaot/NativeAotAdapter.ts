@@ -10,7 +10,7 @@ export const nativeAotAdapter: GhidraExtensionAdapter = {
       ? {
           constraint: "host",
           reason:
-            "NativeAOT recovery is verified on Linux only; omit REA_GHIDRA_NATIVEAOT_JAR for ordinary native analysis.",
+            "NativeAOT recovery is verified on Linux only; omit MAGNT_GHIDRA_NATIVEAOT_JAR for ordinary native analysis.",
         }
       : !["elf", "pe"].includes(target.format) ||
           target.architecture !== "x86_64" ||
@@ -18,7 +18,7 @@ export const nativeAotAdapter: GhidraExtensionAdapter = {
         ? {
             constraint: "target",
             reason:
-              "NativeAOT recovery requires an x86-64 ELF or native PE target on Linux; PE/CLI and ReadyToRun assemblies use inspect_managed_artifact; omit REA_GHIDRA_NATIVEAOT_JAR for ordinary native analysis.",
+              "NativeAOT recovery requires an x86-64 ELF or native PE target on Linux; PE/CLI and ReadyToRun assemblies use inspect_managed_artifact; omit MAGNT_GHIDRA_NATIVEAOT_JAR for ordinary native analysis.",
           }
         : null,
   validate: validateNativeAotReport,

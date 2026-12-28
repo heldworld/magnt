@@ -34,9 +34,9 @@ cliTest(
     const original = JSON.stringify(
       {
         "amp.mcpServers": {
-          rea: {
+          magnt: {
             command: "npx",
-            args: ["-y", "rea-agents@6.8.0", "mcp"],
+            args: ["-y", "magnt@6.8.0", "mcp"],
             env: { KEEP_ME: "1" },
             disabled: false,
           },
@@ -67,13 +67,13 @@ cliTest(
       {
         client: "amp",
         status: "configured",
-        backup_path: `${settingsPath}.rea.backup`,
+        backup_path: `${settingsPath}.magnt.backup`,
       },
     ]);
     const after = JSON.parse(await readFile(settingsPath, "utf8"));
     expect(after).toMatchObject({
       "amp.mcpServers": {
-        rea: {
+        magnt: {
           command: firstReport.command,
           args: firstReport.args,
           env: { KEEP_ME: "1" },
@@ -83,7 +83,9 @@ cliTest(
       },
       theme: "dark",
     });
-    expect(await readFile(`${settingsPath}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${settingsPath}.magnt.backup`, "utf8")).toBe(
+      original,
+    );
     const beforeEquals = await readFile(settingsPath, "utf8");
     const beforeState = await stat(settingsPath);
     const equals = await run([]);
@@ -96,7 +98,7 @@ cliTest(
     expect(equals.stderr).not.toContain("backup retained");
     expect(await readdir(join(home, ".config", "amp"))).toEqual([
       "settings.json",
-      "settings.json.rea.backup",
+      "settings.json.magnt.backup",
     ]);
     const command = String.raw`C:\Program Files\server.exe`;
     const argument = String.raw`C:\data\file`;
@@ -116,9 +118,11 @@ cliTest(
     expect(await readFile(changedReceipt.backup_path, "utf8")).toBe(
       beforeEquals,
     );
-    expect(await readFile(`${settingsPath}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${settingsPath}.magnt.backup`, "utf8")).toBe(
+      original,
+    );
     expect(
-      JSON.parse(await readFile(settingsPath, "utf8"))["amp.mcpServers"].rea,
+      JSON.parse(await readFile(settingsPath, "utf8"))["amp.mcpServers"].magnt,
     ).toMatchObject({
       command,
       args: [argument, "", "--mcp"],
@@ -133,7 +137,7 @@ cliTest(
   async ({ cli }) => {
     const root = await createTestTempDirectory("rea-amp-rejected-");
     for (const [index, source] of [
-      '{ "amp.mcpServers": { "rea": {} ',
+      '{ "amp.mcpServers": { "magnt": {} ',
       "null\n",
       '{"amp.mcpServers": []}\n',
       '{"amp.mcpServers": {}}\n',
@@ -143,7 +147,7 @@ cliTest(
       const settingsPath = ampSettings(home);
       await mkdir(join(home, ".config", "amp"), { recursive: true });
       await writeFile(settingsPath, source);
-      if (index === 3) await mkdir(`${settingsPath}.rea.backup`);
+      if (index === 3) await mkdir(`${settingsPath}.magnt.backup`);
       const rejected = await cli.run({
         arguments: ["mcp", "add", "--agent", "amp", "--json"],
         cwd: root,
@@ -163,7 +167,7 @@ cliTest(
       expect(await readFile(settingsPath, "utf8")).toBe(source);
       expect(await readdir(join(home, ".config", "amp"))).toEqual(
         index === 3
-          ? ["settings.json", "settings.json.rea.backup"]
+          ? ["settings.json", "settings.json.magnt.backup"]
           : ["settings.json"],
       );
     }
@@ -174,7 +178,7 @@ it("keeps the first registration backup and secures later recovery copies", asyn
   const root = await createTestTempDirectory("rea-amp-backup-permissions-");
   const settingsPath = join(root, "settings.json");
   const settingsText =
-    '{"amp.mcpServers":{"rea":{"env":{"TOKEN":"secret"}}}}\n';
+    '{"amp.mcpServers":{"magnt":{"env":{"TOKEN":"secret"}}}}\n';
   await writeFile(settingsPath, settingsText);
   const backup = await writeClientRegistrationBackup(
     settingsPath,
@@ -211,7 +215,7 @@ it("keeps the first registration backup and secures later recovery copies", asyn
 it("returns a tagged failure when the registration backup path is occupied", async () => {
   const root = await createTestTempDirectory("rea-amp-backup-occupied-");
   const settingsPath = join(root, "settings.json");
-  const backupPath = `${settingsPath}.rea.backup`;
+  const backupPath = `${settingsPath}.magnt.backup`;
   await writeFile(settingsPath, "{}\n");
   await mkdir(backupPath);
   expect(

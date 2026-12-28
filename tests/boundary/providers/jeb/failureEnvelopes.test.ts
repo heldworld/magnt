@@ -169,7 +169,7 @@ const refuseOpenProject = async (
 ) => {
   const producer = await startProducer(payload, encoding);
   const provider = new JebProvider({
-    environment: { REA_JEB_MCP_URL: producer.endpoint },
+    environment: { MAGNT_JEB_MCP_URL: producer.endpoint },
   });
   const session = createTestBinarySession(() => {
     throw new Error("JEB must not start a deep provider");

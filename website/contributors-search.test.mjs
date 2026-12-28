@@ -14,7 +14,7 @@ const body =
 
 async function contributorsPage(t, translations, locale) {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ locale });
@@ -217,11 +217,11 @@ await test("a contributor link starts filtered without making the query sticky",
 
 await test("changing contributor editions preserves a shared filter", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
-  const source = "/rea/contributors/";
-  const destination = "/rea/es/contributors/";
+  const source = "/magnt/contributors/";
+  const destination = "/magnt/es/contributors/";
   const sourceBody = body
     .replace(
       "</head>",

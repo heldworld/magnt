@@ -111,7 +111,7 @@ produce no entries, and neither `hunk-<n>-*.bin` nor a per-unit file is
 extracted. A walk that stops inside a unit, for example at `HUNK_EXT`, keeps
 the units and hunks read so far in metadata.
 
-For example, run `rea inspect-artifact two.o --detail complete --json`
+For example, run `magnt inspect-artifact two.o --detail complete --json`
 on an object with two units that each contain one four-byte code hunk.
 In the `inventory_artifact` substep, the root occurrence's
 `format_metadata.hunks` contains both records.
@@ -134,9 +134,9 @@ code hunk, then open that file as a raw big-endian m68k image. File offset 0
 of the extracted hunk is mapped at `entry_point`. Choose an even address.
 
 ```sh
-rea inspect-artifact ./program.hunk --detail complete --json
-rea extract-artifact ./program.hunk --json
-rea function /absolute/path/to/hunk-4-code.bin 0x1000 --target-format raw-binary --architecture m68k --entry-point 0x1000 --provider ghidra --json
+magnt inspect-artifact ./program.hunk --detail complete --json
+magnt extract-artifact ./program.hunk --json
+magnt function /absolute/path/to/hunk-4-code.bin 0x1000 --target-format raw-binary --architecture m68k --entry-point 0x1000 --provider ghidra --json
 ```
 
 Choose the code file by its header index. In the `inventory_artifact`

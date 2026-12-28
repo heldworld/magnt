@@ -64,7 +64,7 @@ cliTest(
       ]),
     });
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(readFile(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -86,13 +86,13 @@ cliTest(
       status: "ready",
       clients: { claude_code: { status: "configured" } },
     });
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     const configured = await readFile(config, "utf8");
     expect(configured.startsWith(`${prefix}{`)).toBe(true);
     expect(JSON.parse(configured.slice(prefix.length))).toMatchObject({
       mcpServers: {
         peer: { command: "/usr/bin/true", args: [] },
-        rea: { command: expect.any(String) },
+        magnt: { command: expect.any(String) },
       },
     });
     const doctor = await run(doctorArguments);

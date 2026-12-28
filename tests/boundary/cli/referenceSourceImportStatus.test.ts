@@ -43,7 +43,7 @@ describe("compiled Windows reference-source import", () => {
             USERPROFILE: root,
             XDG_CONFIG_HOME: root,
             XDG_CACHE_HOME: root,
-            ...(scenario.logging ? { REA_LOG_LEVEL: "info" } : {}),
+            ...(scenario.logging ? { MAGNT_LOG_LEVEL: "info" } : {}),
           },
         });
         expect(result.json).toEqual(
@@ -79,7 +79,7 @@ cliTest(
   "reports a rejected analysis setting before opening the source tree",
   async ({ cli }) => {
     const root = await createTestTempDirectory("rea-reference-setting-");
-    const setting = "REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES";
+    const setting = "MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES";
     const result = await cli.run({
       arguments: [
         "import-reference-source",
@@ -94,7 +94,7 @@ cliTest(
         XDG_CONFIG_HOME: root,
         XDG_CACHE_HOME: root,
         [setting]: "0",
-        REA_LOG_LEVEL: "info",
+        MAGNT_LOG_LEVEL: "info",
       },
     });
     expect(result.exitCode).toBe(1);
@@ -144,7 +144,7 @@ describe("compiled reference-source import preflight failures", () => {
             USERPROFILE: directory,
             XDG_CONFIG_HOME: directory,
             XDG_CACHE_HOME: directory,
-            ...(scenario.logging ? { REA_LOG_LEVEL: "info" } : {}),
+            ...(scenario.logging ? { MAGNT_LOG_LEVEL: "info" } : {}),
           },
         });
         const rootReason =

@@ -240,7 +240,7 @@ const infoDigitOffset = (bytes, key) => {
 };
 
 const INFO_SECTION_NAME = Buffer.from(".xtensa.info\0", "latin1");
-const RENAMED_INFO_SECTION = Buffer.from(".rea.renamed\0", "latin1");
+const RENAMED_INFO_SECTION = Buffer.from(".magnt.renamed\0", "latin1");
 
 export function mutateXtensaFixture(bytes, change) {
   const copy = Buffer.from(bytes);

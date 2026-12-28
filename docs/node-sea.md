@@ -1,14 +1,14 @@
 # Node.js single executable applications
 
-REA inventories injected Node.js SEA blobs through `inspect-artifact` /
+magnt inventories injected Node.js SEA blobs through `inspect-artifact` /
 `inspect_artifact` and materializes their contents through `extract-artifact` /
 `extract_artifact`. It never runs the application or deserializes V8 snapshots
 or code cache.
 
 ```sh
-rea inspect-artifact ./application --json
-rea inspect-artifact ./application --detail summary --evidence_output evidence.json --json
-rea extract-artifact ./application --json
+magnt inspect-artifact ./application --json
+magnt inspect-artifact ./application --detail summary --evidence_output evidence.json --json
+magnt extract-artifact ./application --json
 ```
 
 For MCP, open the carrier with `open_binary`, then call `inspect_artifact`.
@@ -52,7 +52,7 @@ same complete inventory and extraction result.
 
 ## Recognition and evidence
 
-The container format is `node-sea`. REA locates Mach-O sections named
+The container format is `node-sea`. magnt locates Mach-O sections named
 `__NODE_SEA_BLOB` in `NODE_SEA` or `__NODE_SEA`, ELF notes owned by
 `NODE_SEA_BLOB`, and PE RCDATA resources named `NODE_SEA_BLOB`. PE resource
 locations come from the shared PE resource parser. ELF program-header
@@ -67,7 +67,7 @@ with different slice blobs are rejected as ambiguous; identical blobs are
 inventoried once. Native carrier bytes keep their content hash and native
 classification while the root occurrence represents the SEA container.
 
-REA reports a named Mach-O SEA section as malformed when it declares zero-fill
+magnt reports a named Mach-O SEA section as malformed when it declares zero-fill
 or falls outside its containing segment's file or virtual address range.
 The load command containing the section must be aligned and within the declared
 command table. A framing failure later in that table prevents blob recovery.
@@ -75,7 +75,7 @@ command table. A framing failure later in that table prevents blob recovery.
 **Check the carrier when no main script appears.**
 
 An ELF inventory can still contain evidence of a damaged SEA blob.
-Run `rea inspect-artifact ./program --detail complete --json` and check
+Run `magnt inspect-artifact ./program --detail complete --json` and check
 the inventory's `manifest.root_format` together with `coverage` and
 `limitations`. For example, compare three ELF carriers with a
 `NODE_SEA_BLOB` note:
@@ -94,7 +94,7 @@ application.
 Root `format_metadata` preserves raw flags, decoded flags, code path, blob
 location, exec arguments and fuse observations. It includes `main_code_format`
 when the blob declares `commonjs` or `module`. Main and asset children retain
-their role and exact declared name in `source_path`. REA assigns logical paths
+their role and exact declared name in `source_path`. magnt assigns logical paths
 to the main script first, then to assets in blob order. It normalizes safe
 relative paths to NFC before checking for collisions. A name falls back if
 it is unsafe, uses the reserved `__node_sea__` namespace, or conflicts with
@@ -126,7 +126,7 @@ script or asset bytes also participates in the scan.
 Complete member coverage can coexist with `fuse_state: "conflicting"`.
 For example, consider an ELF carrier with a set sentinel and a 48-byte
 asset named `note.txt` containing the same sentinel ending in `:0`.
-Run `rea inspect-artifact app --detail complete --json` and check the
+Run `magnt inspect-artifact app --detail complete --json` and check the
 root's `format_metadata`. The report has `fuse_sentinel: null` and a
 `fuse_contradiction` explaining the disagreement. Changing only the
 asset's final digit to `1` gives `fuse_state: "set"`.
@@ -217,12 +217,12 @@ For example, retain the same active carrier and retry an argument-count refusal:
 The CLI spelling is:
 
 ```sh
-rea inspect-artifact ./application --artifact-limits '{"node_sea":{"argument_count":8192}}' --json
+magnt inspect-artifact ./application --artifact-limits '{"node_sea":{"argument_count":8192}}' --json
 ```
 
 Failures report `reader_limit`, including the exact parameter, effective value,
 unit, supported range and required value when known. Changes apply on the next
-call without restarting REA. Delivery summary, paging and extraction selection
+call without restarting magnt. Delivery summary, paging and extraction selection
 cannot bypass whole-manifest admission. Omitted selections stay omitted in
 Evidence parameters; selecting `artifact_limits` records the accepted selection
 and `effective_limits`. Those are conditional policies for encountered readers,

@@ -25,7 +25,7 @@ const cases = [
 
 export async function verifyBrowserNestedSourceMaps(
   executable,
-  entrypoint = fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+  entrypoint = fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
 ) {
   const results = [];
   for (const scenario of cases) {
@@ -120,7 +120,7 @@ async function verifyCase(executable, entrypoint, scenario) {
           "--json",
         ],
         {
-          env: { ...process.env, REA_LOG_LEVEL: "silent" },
+          env: { ...process.env, MAGNT_LOG_LEVEL: "silent" },
           timeout: 45_000,
           maxBuffer: 16 * 1024 * 1024,
         },

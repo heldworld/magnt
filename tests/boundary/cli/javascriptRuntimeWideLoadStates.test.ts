@@ -105,7 +105,7 @@ processTest(
       process.execPath,
       [
         "--stack_size=128",
-        fileURLToPath(new URL("../../../scripts/rea.mjs", import.meta.url)),
+        fileURLToPath(new URL("../../../scripts/magnt.mjs", import.meta.url)),
         "reconcile-javascript-runtime",
         path,
         "--json",

@@ -43,7 +43,7 @@ const harness = (inputElements?: string) =>
       ? {}
       : {
           serverOptions: {
-            environment: { REA_MCP_MAX_INPUT_ELEMENTS: inputElements },
+            environment: { MAGNT_MCP_MAX_INPUT_ELEMENTS: inputElements },
           },
         }),
   });
@@ -230,7 +230,7 @@ it("reports missing sources for a retained dossier with a large link set", async
   await client.connect(
     new StdioClientTransport({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
     }),
   );
   const base = FUNCTION_COMPARISON_EXAMPLE.left;

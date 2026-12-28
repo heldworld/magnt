@@ -24,7 +24,7 @@ import {
 const javascriptApplicationMcpInputSchema =
   analyzeJavaScriptApplicationInputSchema.extend({
     input_path: absoluteLocalPathStringSchema.describe(
-      "Absolute path to the JavaScript application on the machine running REA.",
+      "Absolute path to the JavaScript application on the machine running magnt.",
     ),
   });
 const analyzeJavaScriptApplicationRequestSchema = presentRootDiscriminator(

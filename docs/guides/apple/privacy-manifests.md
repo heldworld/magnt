@@ -7,7 +7,7 @@ reads local files on Linux, Windows and macOS. It does not run the app and does
 not need Xcode.
 
 ```bash
-rea inspect-privacy-manifests /absolute/path/to/App.ipa --json
+magnt inspect-privacy-manifests /absolute/path/to/App.ipa --json
 ```
 
 `path` accepts an `.app` directory, an IPA, or a ZIP that holds an app.
@@ -67,7 +67,7 @@ page that states the rule:
 - [TN3184](https://developer.apple.com/documentation/technotes/tn3184-adding-data-collection-details-to-your-privacy-manifest)
 
 Apple changes its lists of categories, reasons and data types. `value_sets` has
-the source and date of the lists that REA uses.
+the source and date of the lists that magnt uses.
 
 ## Limits
 

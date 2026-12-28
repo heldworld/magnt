@@ -34,5 +34,5 @@ file again. A successful JSON record identifies the engine and target used.
 The API's product type may be generic or unknown. Record the actual license
 edition separately when reporting results.
 An import alone cannot establish licensed headless analysis. Probe results
-cover the vendor Python API. REA CLI/MCP Evidence, cancellation, and
-process cleanup require verification through the REA provider.
+cover the vendor Python API. magnt CLI/MCP Evidence, cancellation, and
+process cleanup require verification through the magnt provider.

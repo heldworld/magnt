@@ -18,14 +18,14 @@ This version deliberately stops at a single manifest:
   evaluated for the current host.
 
 If a dependency table specifies no version, `path`, `git` or `workspace` source,
-REA reports `invalid-dependency-declaration` and skips that dependency.
+magnt reports `invalid-dependency-declaration` and skips that dependency.
 
 ## Declaration shape
 
 The inventory includes defaults. For example, `serde = "1"` yields
 `default_features: true`, `optional: false` and `registry: null`. For
 `serde = { workspace = true }`, the `default_features` key is still present
-with a value of `null` because REA does not resolve workspace inheritance.
+with a value of `null` because magnt does not resolve workspace inheritance.
 
 | fact               | meaning                                                                                                                       |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -43,12 +43,12 @@ with a value of `null` because REA does not resolve workspace inheritance.
 
 `cargo package` replaces a dependency's `registry` name with a
 `registry-index` URL, because the name exists only in the author's Cargo
-configuration. REA reports that URL in `registry`, without a user name or
+configuration. magnt reports that URL in `registry`, without a user name or
 password written before the host. A packaged manifest with
 `registry-index = "https://example.test/index"` therefore yields
 `registry: "https://example.test/index"`, while the author's original yields
 the name. `registry: null` means that neither key holds a string. Cargo refuses
-a dependency that declares both keys, unless it sets `workspace = true`. REA
+a dependency that declares both keys, unless it sets `workspace = true`. magnt
 keeps the name and reports `invalid-dependency-declaration` for the refused
 form.
 
@@ -56,7 +56,7 @@ form.
 allows a member to inherit a regular or build dependency with
 `workspace = true, optional = true`. Cargo rejects `optional = true` in
 `[workspace.dependencies]` and on development dependencies, including
-target-specific and inherited ones. REA keeps the declaration and reports
+target-specific and inherited ones. magnt keeps the declaration and reports
 `invalid-dependency-declaration` at its source pointer, leaving coverage partial.
 
 For a direct dependency, `rev`, `tag` and `branch` require a `git` source.
@@ -79,7 +79,7 @@ stays unknown while that diagnostic is present.
 
 For [edition 2024 or later](https://doc.rust-lang.org/edition-guide/rust-2024/cargo-table-key-names.html),
 Cargo rejects `dev_dependencies` and `build_dependencies`, including in
-target-specific tables. REA keeps the declarations and records an
+target-specific tables. magnt keeps the declarations and records an
 `invalid-dependency-table` diagnostic at the original table's pointer.
 Earlier editions can still use the underscore spellings; an inherited or
 unknown package edition does not establish that the spelling is invalid.
@@ -94,7 +94,7 @@ The report always spells the dependency field `default_features`. In
 edition. If both spellings appear, the hyphenated value takes precedence
 even when the legacy key triggers `invalid-dependency-declaration`.
 
-For `[workspace.dependencies]`, REA does not apply the root package's
+For `[workspace.dependencies]`, magnt does not apply the root package's
 edition to this spelling. The same legacy declaration returns `false`
 without an edition warning even when the root package uses edition 2024.
 
@@ -103,7 +103,7 @@ without an edition warning even when the root package uses edition 2024.
 diagnostic was recorded.
 
 Check `diagnostics` for `unsupported-manifest-form` at `/patch` or `/replace`.
-REA leaves those source overrides out of the inventory and marks coverage
+magnt leaves those source overrides out of the inventory and marks coverage
 partial. For example, if `[dependencies]` declares `helper = "1"` and
 `[patch.crates-io]` points `helper` at a Git repository, the dependency row
 still describes the registry declaration. Read the override in the supplied
@@ -125,7 +125,7 @@ name = "demo"
 serde = { version = "1", optional = "yes", features = 7 }
 ```
 
-REA retains the row because it can identify the source. The row reports
+magnt retains the row because it can identify the source. The row reports
 `optional: false` and `features: []`, the same values as if both fields
 were omitted. The diagnostic at `/dependencies/serde` identifies the two
 invalid fields and `source_coverage.status` is `partial`.

@@ -7,10 +7,10 @@ import { bindMetadataCommitment } from "../dist/domain/evm/solidityMetadataBindi
 import { ipfsFileMultihash } from "../dist/evm/IpfsFileHash.js";
 import { inspectSolidityMetadata } from "../dist/evm/SolidityMetadata.js";
 
-const compilerModule = process.env.REA_VERIFY_SOLC_MODULE;
+const compilerModule = process.env.MAGNT_VERIFY_SOLC_MODULE;
 if (!isAbsolute(compilerModule ?? ""))
   throw new Error(
-    "Select an absolute caller-installed solc 0.8.30 module with REA_VERIFY_SOLC_MODULE.",
+    "Select an absolute caller-installed solc 0.8.30 module with MAGNT_VERIFY_SOLC_MODULE.",
   );
 const solc = (await import(pathToFileURL(compilerModule).href)).default;
 assert.equal(solc.version(), "0.8.30+commit.73712a01.Emscripten.clang");

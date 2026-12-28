@@ -23,7 +23,10 @@ cliTest.skipIf(process.platform === "win32")(
           ...(selection === undefined ? [] : [selection]),
           "--json",
         ],
-        environment: { REA_LOG_LEVEL: "silent", REA_ANALYSIS_PROVIDER: "auto" },
+        environment: {
+          MAGNT_LOG_LEVEL: "silent",
+          MAGNT_ANALYSIS_PROVIDER: "auto",
+        },
       });
       expect(output.exitCode, output.stderr).toBe(0);
       const evidence = parseEvidence(output.json);

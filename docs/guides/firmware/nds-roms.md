@@ -20,7 +20,7 @@ after the header, and one of these must hold:
 Both checksums use CRC-16/MODBUS. The second case covers homebrew that
 [ndstool](https://github.com/devkitPro/ndstool/blob/master/source/ndscreate.cpp)
 packs with a `0x200`-byte header. It writes a small loader over the logo area.
-Unless its author set a title, such a ROM starts with an ARM branch there. REA
+Unless its author set a title, such a ROM starts with an ARM branch there. magnt
 then reports the title bytes in a limitation and leaves the member coverage
 `unknown`, although it lists the members.
 
@@ -68,7 +68,7 @@ remains available by ID, such as `fat/00000.bin` for file ID 0.
 ## Locate an ARM9 entry in the extracted binary
 
 Complete container coverage can coexist with an entry address outside
-`arm9.bin`. Run `rea inspect-artifact game.nds --detail complete --json`
+`arm9.bin`. Run `magnt inspect-artifact game.nds --detail complete --json`
 and check the root's `arm9` fields before mapping the entry.
 
 For a directly loaded ARM9 image with an aligned ARM entry, subtract
@@ -96,7 +96,7 @@ Compare the `sha256` of the `banner.bin` nodes even when both inventories
 report `complete` coverage. In a version `0x103` banner, bytes from
 `0x0A40` through `0x123F` inclusive fall between the CRC ranges. Changing
 one of those bytes changes the member digest without a CRC diagnostic.
-To find the digest in `rea inspect-artifact game.nds --detail complete --json`,
+To find the digest in `magnt inspect-artifact game.nds --detail complete --json`,
 match the `banner.bin` occurrence to its inventory node by `artifact_id`.
 
 ## Ranges that disagree with the file
@@ -161,14 +161,14 @@ make coverage `unknown`. The reader names each problem in a limitation.
 - The declared cartridge capacity starts at 128 KiB and doubles for each
   increment of `device_capacity`. A tail limitation reports the byte count
   and first offset. Padding up to capacity can still receive `complete`
-  coverage. REA checks `nds` and `nds-dsi` headers, and `dsi` headers whose
+  coverage. magnt checks `nds` and `nds-dsi` headers, and `dsi` headers whose
   game code starts with `D`.
 
 Repeated limitations of one kind, such as bad FAT entries or unsafe names,
 are itemized up to eight times; one more line counts the rest.
 
 The file and directory ID ranges (61,440 files, 4,096 directories) bound the
-FAT, FNT and overlay table sizes REA reads. Expanded FNT paths are further
+FAT, FNT and overlay table sizes magnt reads. Expanded FNT paths are further
 bounded to 64 directory levels and 16 MiB of aggregate member path text
 before paths are allocated or retained. Aggregate readable member bytes
 (including distinct FAT entries that alias the same ROM range) are admitted
@@ -184,8 +184,8 @@ inputs as truncated or malformed when it is handed one directly.
 ## CLI
 
 ```sh
-rea inspect-artifact game.nds --detail summary --evidence_output nds-evidence.json --json
-rea extract-artifact game.nds --json
+magnt inspect-artifact game.nds --detail summary --evidence_output nds-evidence.json --json
+magnt extract-artifact game.nds --json
 ```
 
 ## Verification scope

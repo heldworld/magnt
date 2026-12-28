@@ -10,11 +10,11 @@ import type {
 import type { SetupOptions, SetupProviderEnvironment } from "./SetupTypes.js";
 import { setupClientAt } from "../../tests/fixtures/clientRegistrationProfile.js";
 
-const ARCHIVE = "/home/ada/.cache/rea/build-computer/rea-6.8.0.tar.xz";
+const ARCHIVE = "/home/ada/.cache/magnt/build-computer/rea-6.8.0.tar.xz";
 const SETTINGS = {
-  REA_AGENT_ENV_COMMAND: "/home/ada/.local/bin/agent-env",
-  REA_DOCKER_COMMAND: "/usr/bin/docker",
-  REA_BUILD_COMPUTER_REA_ARCHIVE: ARCHIVE,
+  MAGNT_AGENT_ENV_COMMAND: "/home/ada/.local/bin/agent-env",
+  MAGNT_DOCKER_COMMAND: "/usr/bin/docker",
+  MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: ARCHIVE,
 };
 
 const desktopHost = (facts: Partial<DesktopBuildSetupFacts> = {}) => {
@@ -142,7 +142,7 @@ describe("desktop setup cancellation", () => {
   );
 });
 
-describe("rea setup --desktop-build", () => {
+describe("magnt setup --desktop-build", () => {
   it("plans packing and the build settings without applying them", async () => {
     const { host, calls } = desktopHost();
 
@@ -162,7 +162,7 @@ describe("rea setup --desktop-build", () => {
       commands: [`npm run pack:build-computer-runtime -- ${ARCHIVE}`],
     });
     expect(result.plannedActions[1]?.detail).toContain(
-      `REA_BUILD_COMPUTER_REA_ARCHIVE=${ARCHIVE}`,
+      `MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE=${ARCHIVE}`,
     );
     expect(calls).toEqual([]);
     expect(host.configurations).toBe(0);
@@ -186,16 +186,16 @@ describe("rea setup --desktop-build", () => {
 
   it("keeps a build setting the registration already records", async () => {
     const { host } = desktopHost({
-      recorded: { claude_code: ["REA_DOCKER_COMMAND"] },
+      recorded: { claude_code: ["MAGNT_DOCKER_COMMAND"] },
     });
 
     await runSetup(desktopOptions(true), host);
 
     expect(host.configuredProviderEnvironments[0]).not.toHaveProperty(
-      "REA_DOCKER_COMMAND",
+      "MAGNT_DOCKER_COMMAND",
     );
     expect(host.configuredProviderEnvironments[0]).toMatchObject({
-      REA_AGENT_ENV_COMMAND: SETTINGS.REA_AGENT_ENV_COMMAND,
+      MAGNT_AGENT_ENV_COMMAND: SETTINGS.MAGNT_AGENT_ENV_COMMAND,
     });
   });
 
@@ -215,17 +215,17 @@ describe("rea setup --desktop-build", () => {
     const { host, calls } = desktopHost({
       settings: {
         ...SETTINGS,
-        REA_BUILD_COMPUTER_REA_ARCHIVE: "/srv/rea.tar.xz",
+        MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: "/srv/magnt.tar.xz",
       },
-      selected: ["REA_BUILD_COMPUTER_REA_ARCHIVE"],
-      recorded: { claude_code: ["REA_BUILD_COMPUTER_REA_ARCHIVE"] },
+      selected: ["MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE"],
+      recorded: { claude_code: ["MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE"] },
     });
 
     await runSetup(desktopOptions(true), host);
 
     expect(calls).toEqual([]);
     expect(host.configuredProviderEnvironments[0]).toMatchObject({
-      REA_BUILD_COMPUTER_REA_ARCHIVE: "/srv/rea.tar.xz",
+      MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: "/srv/magnt.tar.xz",
     });
   });
 
@@ -249,7 +249,7 @@ describe("rea setup --desktop-build", () => {
     });
     expect(calls).toEqual(["install /usr/local/bin/uv", `pack ${ARCHIVE}`]);
     expect(host.configuredProviderEnvironments[0]).toMatchObject({
-      REA_AGENT_ENV_COMMAND: "/home/ada/.local/bin/agent-env",
+      MAGNT_AGENT_ENV_COMMAND: "/home/ada/.local/bin/agent-env",
     });
   });
 
@@ -273,7 +273,7 @@ describe("rea setup --desktop-build", () => {
 
   it("re-checks each client with its build settings after installing Hopper", async () => {
     const { host } = desktopHost({
-      recorded: { claude_code: ["REA_DOCKER_COMMAND"] },
+      recorded: { claude_code: ["MAGNT_DOCKER_COMMAND"] },
     });
     host.distribution = createSupportedUbuntu();
     const checked: SetupProviderEnvironment[] = [];
@@ -287,22 +287,23 @@ describe("rea setup --desktop-build", () => {
     expect(checked).toEqual([
       {
         HOPPER_LAUNCHER_PATH: "/manual/Hopper",
-        REA_AGENT_ENV_COMMAND: SETTINGS.REA_AGENT_ENV_COMMAND,
-        REA_BUILD_COMPUTER_REA_ARCHIVE: ARCHIVE,
+        MAGNT_AGENT_ENV_COMMAND: SETTINGS.MAGNT_AGENT_ENV_COMMAND,
+        MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: ARCHIVE,
       },
     ]);
     expect(host.configuredProviderEnvironments).toEqual([checked[0]]);
   });
 
-  it("refuses to pack outside a REA checkout before changing anything", async () => {
+  it("refuses to pack outside a magnt checkout before changing anything", async () => {
     const { host, calls } = desktopHost({
-      packBlocker: "Packing REA's build-computer runtime needs a REA checkout.",
+      packBlocker:
+        "Packing magnt's build-computer runtime needs a magnt checkout.",
     });
 
     const result = await runSetup(desktopOptions(true), host);
 
     expect(result.status).toBe("needs_human");
-    expect(result.remediation).toContain("needs a REA checkout");
+    expect(result.remediation).toContain("needs a magnt checkout");
     expect(calls).toEqual([]);
     expect(host.configurations).toBe(0);
   });
@@ -312,14 +313,14 @@ describe("desktop setup failures", () => {
   it.each([
     {
       action: "pack",
-      kept: "REA_BUILD_COMPUTER_REA_ARCHIVE",
-      written: "REA_AGENT_ENV_COMMAND",
-      remediation: "Packing REA's build-computer runtime failed",
+      kept: "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
+      written: "MAGNT_AGENT_ENV_COMMAND",
+      remediation: "Packing magnt's build-computer runtime failed",
     },
     {
       action: "install",
-      kept: "REA_AGENT_ENV_COMMAND",
-      written: "REA_BUILD_COMPUTER_REA_ARCHIVE",
+      kept: "MAGNT_AGENT_ENV_COMMAND",
+      written: "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
       remediation: "Installing agentenv failed",
     },
   ] as const)(
@@ -349,7 +350,7 @@ describe("desktop setup failures", () => {
       expect(host.configuredProviderEnvironments).toHaveLength(1);
       expect(host.configuredProviderEnvironments[0]).not.toHaveProperty(kept);
       expect(host.configuredProviderEnvironments[0]).toMatchObject({
-        REA_DOCKER_COMMAND: SETTINGS.REA_DOCKER_COMMAND,
+        MAGNT_DOCKER_COMMAND: SETTINGS.MAGNT_DOCKER_COMMAND,
         [written]: SETTINGS[written],
       });
     },

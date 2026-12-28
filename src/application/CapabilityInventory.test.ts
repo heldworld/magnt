@@ -287,8 +287,8 @@ describe("ADB and Apktool host availability", () => {
     const configuredButInvalid = {
       status: "unavailable" as const,
       code: "not_configured" as const,
-      reason: "REA_ADB_PATH is invalid",
-      remediation: "Set REA_ADB_PATH to an absolute adb executable path.",
+      reason: "MAGNT_ADB_PATH is invalid",
+      remediation: "Set MAGNT_ADB_PATH to an absolute adb executable path.",
       diagnostics: {},
     };
     const readyInventory = buildCapabilityInventory(status(), {
@@ -947,14 +947,14 @@ describe("firmware operation recovery", () => {
         [
           "inspect_firmware_regions",
           inspection,
-          "REA_BINWALK_COMMAND",
-          "REA_UNBLOB_COMMAND",
+          "MAGNT_BINWALK_COMMAND",
+          "MAGNT_UNBLOB_COMMAND",
         ],
         [
           "extract_firmware",
           extraction,
-          "REA_UNBLOB_COMMAND",
-          "REA_BINWALK_COMMAND",
+          "MAGNT_UNBLOB_COMMAND",
+          "MAGNT_BINWALK_COMMAND",
         ],
       ] as const) {
         const tool = inventory.find((candidate) => candidate.name === name);
@@ -1085,7 +1085,7 @@ it("keeps independent native sessions discoverable without an unrelated binary t
 
 it("reports standalone reverse-engineering tools unavailable when launch failure is observed", () => {
   const repair =
-    "Set REA_OBJDUMP_COMMAND to an installed executable GNU objdump command.";
+    "Set MAGNT_OBJDUMP_COMMAND to an installed executable GNU objdump command.";
   const entries = buildCapabilityInventory(status(), {
     ...enabledPolicy,
     commandProviderFailures: {

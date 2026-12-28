@@ -40,7 +40,7 @@ const { surface, update } = await withPackageVerifierCommands(
   { path: canaryRoot, close: () => fixture.release() },
   async (commands) => {
     const publishedRoot = await installCanaryPackage(
-      `rea-agents@${version}`,
+      `magnt@${version}`,
       canaryRoot,
       serverEnvironment,
       commands,
@@ -62,7 +62,7 @@ const { surface, update } = await withPackageVerifierCommands(
   },
 );
 process.stdout.write(
-  `${JSON.stringify({ verifier_run: await completeVerifierRun(verifierRun), package: "rea-agents", version, ...surface, update })}\n`,
+  `${JSON.stringify({ verifier_run: await completeVerifierRun(verifierRun), package: "magnt", version, ...surface, update })}\n`,
 );
 
 async function verifyPublishedUpdate({
@@ -100,7 +100,7 @@ async function verifyPublishedUpdate({
       "--ignore-scripts",
       "--prefix",
       prefix,
-      `rea-agents@${previousVersion}`,
+      `magnt@${previousVersion}`,
     ],
     {
       cwd: canaryRoot,
@@ -124,7 +124,7 @@ async function verifyPublishedUpdate({
     `
 import { runUpdate } from ${JSON.stringify(pathToFileURL(join(updaterRoot, "dist/application/Update.js")).href)};
 import { systemUpdateHost } from ${JSON.stringify(pathToFileURL(join(updaterRoot, "dist/application/UpdateRuntime.js")).href)};
-const result = await runUpdate(${JSON.stringify(previousVersion)}, systemUpdateHost(${JSON.stringify(join(npmRoot, "rea-agents"))}, ${JSON.stringify(home)}), "structured");
+const result = await runUpdate(${JSON.stringify(previousVersion)}, systemUpdateHost(${JSON.stringify(join(npmRoot, "magnt"))}, ${JSON.stringify(home)}), "structured");
 process.stdout.write(JSON.stringify(result));
 if (result.status === "failed") process.exitCode = 1;
 `,
@@ -141,22 +141,22 @@ if (result.status === "failed") process.exitCode = 1;
     result.previousVersion !== previousVersion ||
     result.latestVersion !== updateVersion ||
     result.installedVersion !== updateVersion ||
-    result.command.at(-1) !== `rea-agents@${updateVersion}`
+    result.command.at(-1) !== `magnt@${updateVersion}`
   )
     throw new Error(
-      `Published REA updater did not update ${previousVersion} to stable ${updateVersion}: ${stdout}`,
+      `Published magnt updater did not update ${previousVersion} to stable ${updateVersion}: ${stdout}`,
     );
 
   const installed = JSON.parse(
-    await readFile(join(npmRoot, "rea-agents", "package.json"), "utf8"),
+    await readFile(join(npmRoot, "magnt", "package.json"), "utf8"),
   );
   if (installed.version !== updateVersion)
     throw new Error(
-      `REA update installed ${installed.version}, expected stable ${updateVersion}`,
+      `magnt update installed ${installed.version}, expected stable ${updateVersion}`,
     );
 
   const help = (
-    await commands.exec(join(prefix, "bin", "rea-agents"), ["--help"], {
+    await commands.exec(join(prefix, "bin", "magnt"), ["--help"], {
       cwd: canaryRoot,
       env: environment,
       timeout: 30000,
@@ -183,7 +183,7 @@ async function findPreviousPublishedVersion(
   environment,
 ) {
   const { stdout } = await commands.execNpm(
-    ["view", "rea-agents", "versions", "--json"],
+    ["view", "magnt", "versions", "--json"],
     { cwd, env: environment, timeout: 30000, maxBuffer: 16 * 1024 * 1024 },
   );
   const versions = JSON.parse(stdout);
@@ -197,8 +197,6 @@ async function findPreviousPublishedVersion(
     )
     .sort(rcompare)[0];
   if (previous === undefined)
-    throw new Error(
-      `No published rea-agents version precedes ${targetVersion}`,
-    );
+    throw new Error(`No published magnt version precedes ${targetVersion}`);
   return previous;
 }

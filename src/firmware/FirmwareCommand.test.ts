@@ -234,11 +234,11 @@ test("names the host and tool requirement of an unconfigured engine", async () =
     remediation: {
       action: toolSetupRemediation(
         "binwalk",
-        "Set REA_BINWALK_COMMAND to the absolute path of Binwalk 3.1.x (verified with 3.1.0).",
+        "Set MAGNT_BINWALK_COMMAND to the absolute path of Binwalk 3.1.x (verified with 3.1.0).",
       ),
     },
   });
-  expect(refusal.reason).toContain("REA_BINWALK_COMMAND");
+  expect(refusal.reason).toContain("MAGNT_BINWALK_COMMAND");
 });
 
 it("rejects a directory configured as the firmware engine executable", async () => {
@@ -250,8 +250,8 @@ it("rejects a directory configured as the firmware engine executable", async () 
   await expect(
     resolveFirmwareCommand(
       {
-        REA_BINWALK_COMMAND: command,
-        REA_FIRMWARE_PRLIMIT_COMMAND: limiter,
+        MAGNT_BINWALK_COMMAND: command,
+        MAGNT_FIRMWARE_PRLIMIT_COMMAND: limiter,
       },
       "binwalk",
       "inspect_firmware_regions",
@@ -261,7 +261,7 @@ it("rejects a directory configured as the firmware engine executable", async () 
   ).rejects.toMatchObject({
     _tag: "AnalysisCapabilityUnavailableError",
     reason: expect.stringContaining(
-      `REA_BINWALK_COMMAND is not a readable executable regular file: ${command}: Configured path is not a regular file`,
+      `MAGNT_BINWALK_COMMAND is not a readable executable regular file: ${command}: Configured path is not a regular file`,
     ),
   });
 });
@@ -275,8 +275,8 @@ it("classifies an unusable firmware engine as an unavailable capability", async 
   await expect(
     resolveFirmwareCommand(
       {
-        REA_BINWALK_COMMAND: command,
-        REA_FIRMWARE_PRLIMIT_COMMAND: limiter,
+        MAGNT_BINWALK_COMMAND: command,
+        MAGNT_FIRMWARE_PRLIMIT_COMMAND: limiter,
       },
       "binwalk",
       "inspect_firmware_regions",
@@ -661,14 +661,14 @@ test.each([
   {
     engine: "binwalk",
     operation: "inspect_firmware_regions",
-    variable: "REA_BINWALK_COMMAND",
+    variable: "MAGNT_BINWALK_COMMAND",
     about: "Binwalk is an open-source tool",
     release: "Binwalk 3.1.x",
   },
   {
     engine: "unblob",
     operation: "extract_firmware",
-    variable: "REA_UNBLOB_COMMAND",
+    variable: "MAGNT_UNBLOB_COMMAND",
     about: "Unblob is an open-source tool",
     release: "Unblob 26.6.x",
   },

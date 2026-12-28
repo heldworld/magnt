@@ -85,7 +85,7 @@ const parent = (): AnalysisViewParent => {
       sha256: report.artifact.sha256,
       format: "file",
     },
-    { id: "rea-python-wheel", name: "REA Python wheel reader", version: "1" },
+    { id: "rea-python-wheel", name: "magnt Python wheel reader", version: "1" },
     {
       operation: "inspect_python_wheel",
       parameters: {},

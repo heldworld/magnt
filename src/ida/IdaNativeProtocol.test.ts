@@ -120,7 +120,7 @@ describe("native IDA attached protocol", () => {
         protocol: "native",
       }),
     );
-    const config = parseConfig({ REA_IDA_MCP_CONFIG: path });
+    const config = parseConfig({ MAGNT_IDA_MCP_CONFIG: path });
     if (!config.ok) throw config.error;
     const factoryRegistrations: string[] = [];
     const provider = new IdaProvider(config.value, {}, (registration) => {
@@ -164,7 +164,7 @@ describe("native IDA attached protocol", () => {
       path,
       JSON.stringify({ command: "first-server", protocol: "native" }),
     );
-    const config = parseConfig({ REA_IDA_MCP_CONFIG: path });
+    const config = parseConfig({ MAGNT_IDA_MCP_CONFIG: path });
     if (!config.ok) throw config.error;
     const provider = new IdaProvider(config.value, {});
     const controller = new AbortController();
@@ -211,7 +211,7 @@ describe("IDA selected registration factories", () => {
   it("retains every concurrently resolved registration factory without eviction", async () => {
     const { root, target } = await fixture();
     const path = join(root, "many-registrations.json");
-    const config = parseConfig({ REA_IDA_MCP_CONFIG: path });
+    const config = parseConfig({ MAGNT_IDA_MCP_CONFIG: path });
     if (!config.ok) throw config.error;
     const observed: string[] = [];
     const producer = new RecordingIdaMcp(target);
@@ -283,7 +283,7 @@ describe("IDA selected registration factories", () => {
       path,
       JSON.stringify({ url: "http://127.0.0.1:13337/mcp", protocol: "native" }),
     );
-    const config = parseConfig({ REA_IDA_MCP_CONFIG: path });
+    const config = parseConfig({ MAGNT_IDA_MCP_CONFIG: path });
     if (!config.ok) throw config.error;
     const provider = new IdaProvider(config.value, {}, () => {
       throw new Error("Unexpected discovery startup");

@@ -1,9 +1,9 @@
-$ rea mcp --help
+$ magnt mcp --help
 exit: 0
 --- stdout
-rea mcp — Register as MCP server
+magnt mcp — Register as MCP server
 
-Usage: rea mcp <command>
+Usage: magnt mcp <command>
 
 Commands:
   add     Register as MCP server

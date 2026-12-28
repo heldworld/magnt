@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How to Reverse Engineer a Game: DX-Ball's Sound — REA</title>
+    <title>How to Reverse Engineer a Game: DX-Ball's Sound — magnt</title>
     <meta
       name="description"
-      content="Reverse engineer a classic Windows game with AI: REA helps recover how DX-Ball pans sound left and right, checked against the original."
+      content="Reverse engineer a classic Windows game with AI: magnt helps recover how DX-Ball pans sound left and right, checked against the original."
     />
     <!-- website:theme:start -->
     <meta name="theme-color" content="#0b0e11" />
@@ -91,12 +91,12 @@
     <link rel="alternate" hreflang="x-default" href="https://rea.tools/showcase/dx-ball/" />
     <!-- website:languages:end -->
     <meta property="og:type" content="website" />
-    <link rel="apple-touch-icon" href="../../assets/rea-icon.png" />
-    <meta property="og:site_name" content="REA" />
+    <link rel="apple-touch-icon" href="../../assets/magnt-icon.png" />
+    <meta property="og:site_name" content="magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:title" content="How to Reverse Engineer a Game: DX-Ball&#x27;s Sound — REA" />
+    <meta property="og:title" content="How to Reverse Engineer a Game: DX-Ball&#x27;s Sound — magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:description" content="Reverse engineer a classic Windows game with AI: REA helps recover how DX-Ball pans sound left and right, checked against the original." />
+    <meta property="og:description" content="Reverse engineer a classic Windows game with AI: magnt helps recover how DX-Ball pans sound left and right, checked against the original." />
     <!-- prettier-ignore -->
     <meta property="og:url" content="https://rea.tools/showcase/dx-ball/" />
     <!-- prettier-ignore -->
@@ -110,20 +110,20 @@
     <!-- prettier-ignore -->
     <meta
       property="og:image:alt"
-      content="How to Reverse Engineer a Game: DX-Ball&#x27;s Sound — REA"
+      content="How to Reverse Engineer a Game: DX-Ball&#x27;s Sound — magnt"
     />
-    <link rel="icon" sizes="192x192" href="../../assets/rea-icon.png" />
+    <link rel="icon" sizes="192x192" href="../../assets/magnt-icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- prettier-ignore -->
-    <meta name="twitter:title" content="How to Reverse Engineer a Game: DX-Ball&#x27;s Sound — REA" />
+    <meta name="twitter:title" content="How to Reverse Engineer a Game: DX-Ball&#x27;s Sound — magnt" />
     <!-- prettier-ignore -->
-    <meta name="twitter:description" content="Reverse engineer a classic Windows game with AI: REA helps recover how DX-Ball pans sound left and right, checked against the original." />
+    <meta name="twitter:description" content="Reverse engineer a classic Windows game with AI: magnt helps recover how DX-Ball pans sound left and right, checked against the original." />
     <!-- prettier-ignore -->
     <meta name="twitter:image" content="https://rea.tools/assets/share/dx-ball-sound-pan-investigation.png" />
     <!-- prettier-ignore -->
     <meta
       name="twitter:image:alt"
-      content="How to Reverse Engineer a Game: DX-Ball&#x27;s Sound — REA"
+      content="How to Reverse Engineer a Game: DX-Ball&#x27;s Sound — magnt"
     />
     <!-- website:sharing:end -->
     <link rel="icon" href="../../assets/favicon.svg?v=3" type="image/svg+xml" />
@@ -135,8 +135,8 @@
     <!-- prettier-ignore -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="../../" aria-label="REA home"
-          ><span class="brand-name">REA</span
+        <a class="brand" href="../../" aria-label="magnt home"
+          ><span class="brand-name">magnt</span
           ><span class="brand-caption" data-i18n-skip>Reverse Engineer Anything</span></a
         >
         <nav class="navigation" aria-label="Main navigation">
@@ -160,8 +160,8 @@
           <a
             class="nav-github"
             href="https://github.com/morluto/rea"
-            aria-label="REA on GitHub"
-            title="REA on GitHub"
+            aria-label="magnt on GitHub"
+            title="magnt on GitHub"
           >
             <svg
               width="22"
@@ -192,8 +192,8 @@
           <a
             class="nav-discord"
             href="https://discord.gg/GkcryMnJDM"
-            aria-label="Join REA on Discord"
-            title="Join REA on Discord"
+            aria-label="Join magnt on Discord"
+            title="Join magnt on Discord"
           >
             <svg
               width="22"
@@ -211,8 +211,8 @@
           <a
             class="nav-x"
             href="https://x.com/intent/follow?screen_name=reatools"
-            aria-label="Follow REA on X"
-            title="Follow REA on X"
+            aria-label="Follow magnt on X"
+            title="Follow magnt on X"
           >
             <svg
               width="18"
@@ -238,10 +238,10 @@
         </p>
         <h1>Rebuilding DX-Ball<br />from its executable.</h1>
         <p class="lede">
-          The goal is a maintainable C version of the 1996 Windows game. REA
+          The goal is a maintainable C version of the 1996 Windows game. magnt
           helps the agent inspect the original, one function at a time.
         </p>
-        <p class="page-meta">DX-Ball 1.07 · Windows i386 · C · REA</p>
+        <p class="page-meta">DX-Ball 1.07 · Windows i386 · C · magnt</p>
       </div>
       <figure class="explanatory-figure case-figure">
         <div
@@ -254,12 +254,12 @@
             src="../../assets/figures/dx-ball-sound-pan-investigation.svg"
             width="1774"
             height="887"
-            alt="DXBALL.EXE function 0x00406400 is inspected with REA. A brick-hit caller supplies 20 plus 30 times tile_x. Instructions load x, multiply by 1.5625, subtract 500.0, apply pan_scale and return an integer. The maintained C is checked independently against the original x86 in 3,205 cases and by VC4.0 compiler replay matching 63 bytes."
+            alt="DXBALL.EXE function 0x00406400 is inspected with magnt. A brick-hit caller supplies 20 plus 30 times tile_x. Instructions load x, multiply by 1.5625, subtract 500.0, apply pan_scale and return an integer. The maintained C is checked independently against the original x86 in 3,205 cases and by VC4.0 compiler replay matching 63 bytes."
             decoding="async"
           />
         </div>
         <figcaption>
-          One function, from executable to checked C. REA supplies the
+          One function, from executable to checked C. magnt supplies the
           instructions, callers and data reads; the reconstruction project
           implements and tests the result.
           <a href="../../assets/figures/dx-ball-sound-pan-investigation.svg"
@@ -340,18 +340,18 @@
               <p class="terminal-prompt">
                 <span class="prompt-symbol" aria-hidden="true">›</span
                 ><span id="dxball-prompt"
-                  >Use REA to find how DX-Ball calculates sound panning. Explain
-                  the calculation and show the code.</span
+                  >Use magnt to find how DX-Ball calculates sound panning.
+                  Explain the calculation and show the code.</span
                 ><span class="terminal-cursor" aria-hidden="true"></span>
               </p>
             </div>
             <p class="caption">
               An example prompt for your coding agent, with the local executable
-              available. The investigation below shows the REA queries and
+              available. The investigation below shows the magnt queries and
               evidence behind the answer.
             </p>
             <p>
-              The agent used REA to inspect the function, follow its brick-hit
+              The agent used magnt to inspect the function, follow its brick-hit
               caller and read the constants from the executable. Those results
               supplied the input and arithmetic needed to write the C function
               below.
@@ -367,7 +367,7 @@
               <summary>The first decompiler view</summary>
               <div class="code-block">
                 <div class="code-header">
-                  <span>REA result · pseudocode excerpt</span>
+                  <span>magnt result · pseudocode excerpt</span>
                 </div>
                 <pre><code>longlong FUN_00406400(void)
 {
@@ -383,20 +383,22 @@
               </p>
             </details>
 
-            <h3 class="small-heading">Three questions answered through REA</h3>
+            <h3 class="small-heading">
+              Three questions answered through magnt
+            </h3>
             <ol class="rea-queries">
               <li>
                 <h4>Recover the missing input</h4>
                 <div class="rea-query-pair">
                   <div class="code-block">
                     <div class="code-header">
-                      <span>Agent → REA · <code>analyze_function</code></span>
+                      <span>Agent → magnt · <code>analyze_function</code></span>
                     </div>
                     <pre><code>{"procedure": "0x406400"}</code></pre>
                   </div>
                   <div class="code-block">
                     <div class="code-header">
-                      <span>REA → agent · instruction excerpt</span>
+                      <span>magnt → agent · instruction excerpt</span>
                     </div>
                     <pre><code>0x406409: MOV EAX, dword ptr [EBP + 0x8]
 0x40640c: MOV dword ptr [EBP + -0xc], EAX
@@ -414,13 +416,13 @@
                 <div class="rea-query-pair">
                   <div class="code-block">
                     <div class="code-header">
-                      <span>Agent → REA · <code>analyze_function</code></span>
+                      <span>Agent → magnt · <code>analyze_function</code></span>
                     </div>
                     <pre><code>{"procedure": "0x411f40"}</code></pre>
                   </div>
                   <div class="code-block">
                     <div class="code-header">
-                      <span>REA → agent · caller excerpt</span>
+                      <span>magnt → agent · caller excerpt</span>
                     </div>
                     <pre><code>0x411f5b: ADD EAX, 0x14
 0x411f5e: PUSH EAX
@@ -428,9 +430,10 @@
                   </div>
                 </div>
                 <p>
-                  REA identified this caller in the first result. Its preceding
-                  instructions scale <code>tile_x</code> by 30; adding 20 gives
-                  the brick's screen coordinate, <code>20 + 30 × tile_x</code>.
+                  magnt identified this caller in the first result. Its
+                  preceding instructions scale <code>tile_x</code> by 30; adding
+                  20 gives the brick's screen coordinate,
+                  <code>20 + 30 × tile_x</code>.
                 </p>
               </li>
               <li>
@@ -439,7 +442,7 @@
                   <div class="code-block">
                     <div class="code-header">
                       <span
-                        >Agent → REA · two
+                        >Agent → magnt · two
                         <code>read_bytes</code> requests</span
                       >
                     </div>
@@ -448,7 +451,7 @@
                   </div>
                   <div class="code-block">
                     <div class="code-header">
-                      <span>REA byte results · decoded as doubles</span>
+                      <span>magnt byte results · decoded as doubles</span>
                     </div>
                     <pre><code>000000000000f93f → 1.5625
 0000000000407f40 → 500.0
@@ -463,7 +466,7 @@
               </li>
             </ol>
 
-            <h3 class="small-heading">From REA's findings to C</h3>
+            <h3 class="small-heading">From magnt's findings to C</h3>
             <p>
               Follow the five steps below. Each selection highlights the
               original instructions and the C lines they informed.
@@ -568,34 +571,34 @@
               >
                 <p data-step-note="1">
                   <strong>01 · Read the input.</strong>
-                  The instruction view in REA's function result reads
+                  The instruction view in magnt's function result reads
                   <code>[EBP+8]</code> and uses <code>FILD</code> to load the
-                  integer. Following its caller through REA establishes the
+                  integer. Following its caller through magnt establishes the
                   screen-coordinate meaning of the C parameter <code>x</code>.
                 </p>
                 <p data-step-note="2" hidden>
                   <strong>02 · Multiply by 1.5625.</strong>
                   <code>FMUL</code> reads the double at <code>0x420068</code>.
-                  The bytes returned by REA's <code>read_bytes</code> decode to
-                  <code>1.5625</code>; the C uses the same constant.
+                  The bytes returned by magnt's <code>read_bytes</code> decode
+                  to <code>1.5625</code>; the C uses the same constant.
                 </p>
                 <p data-step-note="3" hidden>
                   <strong>03 · Subtract 500.0.</strong> <code>FSUB</code> reads
-                  the double at <code>0x420070</code>. REA's byte result decodes
-                  to <code>500.0</code>, shifting the calculation's center to
-                  screen coordinate <code>320</code>.
+                  the double at <code>0x420070</code>. magnt's byte result
+                  decodes to <code>500.0</code>, shifting the calculation's
+                  center to screen coordinate <code>320</code>.
                 </p>
                 <p data-step-note="4" hidden>
                   <strong>04 · Apply the stored scale.</strong> The second
                   <code>FMUL</code> reads <code>0x4210a0</code>. That global is
                   named <code>dxball_pan_scale</code> in the maintained source.
-                  REA's second byte read establishes its initial value of
+                  magnt's second byte read establishes its initial value of
                   <code>1.0</code>.
                 </p>
                 <p data-step-note="5" hidden>
                   <strong>05 · Return an integer.</strong> The call at
                   <code>0x406430</code> reaches <code>__ftol</code>, identified
-                  in REA's callee results. The C casts the result to
+                  in magnt's callee results. The C casts the result to
                   <code>DxBallInt</code>; original-x86 comparisons check the
                   returned value.
                 </p>
@@ -610,7 +613,7 @@
               <summary>Full assembly and supporting evidence</summary>
               <div class="code-block">
                 <div class="code-header">
-                  <span>REA result · 0x406400–0x40643e</span
+                  <span>magnt result · 0x406400–0x40643e</span
                   ><button
                     class="copy-button"
                     type="button"
@@ -663,7 +666,7 @@
               <div class="evidence-table-wrap">
                 <table class="evidence-table">
                   <caption>
-                    REA byte reads, decoded as little-endian doubles
+                    magnt byte reads, decoded as little-endian doubles
                   </caption>
                   <thead>
                     <tr>
@@ -692,8 +695,8 @@
                 </table>
               </div>
               <p class="caption">
-                Recorded with REA 4.1.0 for the hash-pinned DX-Ball 1.07 target.
-                The linked investigation notes retain the Evidence IDs.
+                Recorded with magnt 4.1.0 for the hash-pinned DX-Ball 1.07
+                target. The linked investigation notes retain the Evidence IDs.
               </p>
             </details>
             <p class="caption">
@@ -774,8 +777,8 @@
                   Copy
                 </button>
               </div>
-              <pre><code id="pan-command">scripts/rea function original/DXBALL.EXE 0x00406400 \
-  --snapshot .analysis/rea/dxball.snapshot.json --json</code></pre>
+              <pre><code id="pan-command">scripts/magnt function original/DXBALL.EXE 0x00406400 \
+  --snapshot .analysis/magnt/dxball.snapshot.json --json</code></pre>
             </div>
             <ul class="reading-list">
               <li>
@@ -784,7 +787,7 @@
                 ><span>Current source, progress and local setup.</span>
               </li>
               <li>
-                <a href="../../guides/native/">REA analysis workflow</a
+                <a href="../../guides/native/">magnt analysis workflow</a
                 ><span
                   >Follow the calculation, then use the same approach with your
                   own binary.</span
@@ -816,7 +819,7 @@
         <div class="footer-grid">
           <div class="footer-about">
             <a class="footer-brand" href="../../"
-              ><span class="brand-name">REA</span
+              ><span class="brand-name">magnt</span
               ><span class="footer-caption" data-i18n-skip>Reverse Engineer Anything</span></a
             >
             <p>Understand how any app works, with your coding agent. Free and open source for macOS, Windows and Linux.</p>

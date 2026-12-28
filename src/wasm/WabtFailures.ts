@@ -56,7 +56,7 @@ const byteBudgetRecovery = (
   value: number,
 ): string => {
   const maximum = WASM_RESOURCE_MAXIMUMS[WASM_BYTE_BUDGETS[parameter]];
-  return `${parameter} is ${String(value)} bytes. ${value < maximum ? `Raise ${parameter} above ${String(value)} bytes (positive integer, maximum ${String(maximum)}), then retry the same complete input after cleanup settles.` : `This is already the runtime representation maximum of ${String(maximum)} bytes; use a suitable smaller complete input or report this blocker.`} The new value applies to the next inspection without restarting REA. command_timeout_ms, other byte budgets and client delivery settings do not raise this allowance. Do not truncate required bytes. Repeating the unchanged request fails the same way.`;
+  return `${parameter} is ${String(value)} bytes. ${value < maximum ? `Raise ${parameter} above ${String(value)} bytes (positive integer, maximum ${String(maximum)}), then retry the same complete input after cleanup settles.` : `This is already the runtime representation maximum of ${String(maximum)} bytes; use a suitable smaller complete input or report this blocker.`} The new value applies to the next inspection without restarting magnt. command_timeout_ms, other byte budgets and client delivery settings do not raise this allowance. Do not truncate required bytes. Repeating the unchanged request fails the same way.`;
 };
 
 const byteBudgetLimit = (parameter: WasmByteBudget, value: number) => {
@@ -79,7 +79,7 @@ const adjustableByteBudget = (parameter: WasmByteBudget, value: number) => {
 };
 
 export type WabtVersionProbe = {
-  readonly configuration_key: "REA_WABT_BIN_DIRECTORY";
+  readonly configuration_key: "MAGNT_WABT_BIN_DIRECTORY";
   readonly executable_path: string;
   readonly tool: string;
   readonly expected_version: typeof WABT_VERSION;
@@ -105,7 +105,7 @@ export const wabtConfigurationRecoveryAction = (cause?: unknown): string => {
     cause instanceof Error && "code" in cause ? cause.code : undefined;
   const action =
     code === "EACCES" || code === "EPERM"
-      ? "Check this REA process has read and execute access to the reported caller-supplied tools, or select an accessible trusted copy. "
+      ? "Check this magnt process has read and execute access to the reported caller-supplied tools, or select an accessible trusted copy. "
       : code === "ENOTDIR"
         ? "Select the tools' containing directory, not an individual executable. "
         : code === "ENOENT"
@@ -115,7 +115,7 @@ export const wabtConfigurationRecoveryAction = (cause?: unknown): string => {
     code === undefined || code === "ENOENT"
       ? `${EXTERNAL_TOOL_ABOUT.wabt} ${ASK_BEFORE_INSTALLING} `
       : "";
-  return `${about}${action}Set absolute REA_WABT_BIN_DIRECTORY to a directory that contains wasm-validate, wasm-objdump and wasm2wat from one WABT installation; each --version must report ${WABT_ACCEPTED_RANGE} on stdout with empty stderr. Releases in that range other than ${WABT_VERSION} are admitted and reported as the observed banner. Correct the reported tool path, access or release before retrying, not the WASM input. Set this in the shell for the next CLI call, or in the MCP server launch environment and restart that server; a shell export does not update a running MCP server. Do not repeat the unchanged call or install tools implicitly.`;
+  return `${about}${action}Set absolute MAGNT_WABT_BIN_DIRECTORY to a directory that contains wasm-validate, wasm-objdump and wasm2wat from one WABT installation; each --version must report ${WABT_ACCEPTED_RANGE} on stdout with empty stderr. Releases in that range other than ${WABT_VERSION} are admitted and reported as the observed banner. Correct the reported tool path, access or release before retrying, not the WASM input. Set this in the shell for the next CLI call, or in the MCP server launch environment and restart that server; a shell export does not update a running MCP server. Do not repeat the unchanged call or install tools implicitly.`;
 };
 const wabtUnavailable = (
   message: string,

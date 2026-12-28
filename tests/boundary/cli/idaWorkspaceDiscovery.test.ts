@@ -37,7 +37,7 @@ cliTest.skipIf(process.platform === "win32")(
       );
       const environment = {
         HOME: home,
-        REA_IDA_MCP_CONFIG: registration,
+        MAGNT_IDA_MCP_CONFIG: registration,
       };
       for (const command of ["providers", "capabilities"] as const) {
         const result = await cli.run({

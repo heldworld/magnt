@@ -98,7 +98,7 @@ const loggedAction = z.strictObject({
   outcome: z.enum(["pending", "applied", "refused", "failed"]),
 });
 const witnessRecord = z.strictObject({
-  path: z.string().describe("witness.json, the record as REA Evidence."),
+  path: z.string().describe("witness.json, the record as magnt Evidence."),
   evidence_id: z.string(),
   verdict: z.enum(["held", "failed"]),
   failed_stage: z.enum(WITNESS_STAGES).nullable(),
@@ -146,7 +146,7 @@ export const DESKTOP_BUILD_TOOL_CONTRACTS = [
     ),
     kind: "application",
     description:
-      "Start a local agentenv computer, installing/downloading app packages as needed; returns computer_id and a first screenshot. Requires Docker and REA_AGENT_ENV_COMMAND. Request sources install from Ubuntu, apt repositories or a .deb URL and add REA from REA_BUILD_COMPUTER_REA_ARCHIVE in a build-only layer. The app starts later: use start_build_capture, or its Applications > Other menu entry when no capture is active. Set source.electron to apply the export launch policy, adding --no-sandbox unless present because the container lacks Chromium user namespaces. Bundle-folder sources run their existing smoke task unchanged. Initial image builds and concurrent agentenv state updates can take minutes. screenshot selects initial region/format/quality. The computer stays reachable until close_build_computer or server shutdown; if failed-start teardown is unconfirmed, use the error's computer_id to retry close_build_computer.",
+      "Start a local agentenv computer, installing/downloading app packages as needed; returns computer_id and a first screenshot. Requires Docker and MAGNT_AGENT_ENV_COMMAND. Request sources install from Ubuntu, apt repositories or a .deb URL and add magnt from MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE in a build-only layer. The app starts later: use start_build_capture, or its Applications > Other menu entry when no capture is active. Set source.electron to apply the export launch policy, adding --no-sandbox unless present because the container lacks Chromium user namespaces. Bundle-folder sources run their existing smoke task unchanged. Initial image builds and concurrent agentenv state updates can take minutes. screenshot selects initial region/format/quality. The computer stays reachable until close_build_computer or server shutdown; if failed-start teardown is unconfirmed, use the error's computer_id to retry close_build_computer.",
     inputSchema: z.strictObject({
       source: buildSourceSchema,
       screenshot: screenshotOptionsSchema.optional(),
@@ -323,7 +323,7 @@ export const DESKTOP_BUILD_TOOL_CONTRACTS = [
           .max(MAX_ACKNOWLEDGED_FILES)
           .nullable()
           .describe(
-            "Files, not folders, changed since the checkpoint before, relative to the home: those an app window's title has named, those named themselves in state_paths, those the app held open, under a selected folder or in its state directories, the rest, then caches and browser-engine storage, each by path. null when the REA in the computer is older and does not report them, so which files changed is unknown; the checkpoint was still taken.",
+            "Files, not folders, changed since the checkpoint before, relative to the home: those an app window's title has named, those named themselves in state_paths, those the app held open, under a selected folder or in its state directories, the rest, then caches and browser-engine storage, each by path. null when the magnt in the computer is older and does not report them, so which files changed is unknown; the checkpoint was still taken.",
           ),
         more_changed_files: z
           .int()
@@ -548,7 +548,7 @@ export const DESKTOP_BUILD_TOOL_CONTRACTS = [
     ),
     kind: "application",
     description:
-      "Tear down a build computer and discard its state, cancelling its active call and refusing queued calls. Tries agentenv first, then REA_DOCKER_COMMAND on only that sandbox's named/labelled containers. Unconfirmed teardown reports remaining resources and retains the computer for another close attempt.",
+      "Tear down a build computer and discard its state, cancelling its active call and refusing queued calls. Tries agentenv first, then MAGNT_DOCKER_COMMAND on only that sandbox's named/labelled containers. Unconfirmed teardown reports remaining resources and retains the computer for another close attempt.",
     inputSchema: z.strictObject({ computer_id: computerId }),
     outputSchema: z.strictObject({
       computer_id: z.uuid(),

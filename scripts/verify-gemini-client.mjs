@@ -37,7 +37,7 @@ const { geminiUnsupportedLiteral } = await importVerifierSource(
 );
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const runtimeRoot = process.env.REA_VERIFY_RUNTIME_ROOT ?? repo;
+const runtimeRoot = process.env.MAGNT_VERIFY_RUNTIME_ROOT ?? repo;
 const [{ toolContract }, { contractsForToolFamilies }] = await Promise.all([
   importSelectedRuntime(runtimeRoot, "contracts/toolContracts.js", [
     "toolContract",
@@ -46,7 +46,7 @@ const [{ toolContract }, { contractsForToolFamilies }] = await Promise.all([
     "contractsForToolFamilies",
   ]),
 ]);
-const command = process.env.REA_VERIFY_GEMINI_COMMAND ?? "gemini";
+const command = process.env.MAGNT_VERIFY_GEMINI_COMMAND ?? "gemini";
 const mode = process.argv[2] ?? "call";
 const entryPoint = /\.(c|m)?js$/iu.test(command) ? resolve(command) : undefined;
 const launch = (args) =>
@@ -106,7 +106,7 @@ await withVerifierCleanup(async () => {
       GEMINI_CLI_SYSTEM_DEFAULTS_PATH: join(lab, "system-defaults.json"),
       GEMINI_CLI_NO_RELAUNCH: "1",
       GEMINI_CLI_TRUST_WORKSPACE: "true",
-      REA_PROCESS_RUN_ID: verifier.run_id,
+      MAGNT_PROCESS_RUN_ID: verifier.run_id,
     };
     try {
       const [binary, args] = launch(["--version"]);
@@ -119,7 +119,7 @@ await withVerifierCleanup(async () => {
           ? " On Windows, select the JavaScript entry point; npm installs provide it as node_modules/@google/gemini-cli/bundle/gemini.js."
           : "";
       throw new Error(
-        `Gemini preflight failed for ${command}; install Gemini CLI or set REA_VERIFY_GEMINI_COMMAND.${windowsHint} ${String(cause)}`,
+        `Gemini preflight failed for ${command}; install Gemini CLI or set MAGNT_VERIFY_GEMINI_COMMAND.${windowsHint} ${String(cause)}`,
         { cause },
       );
     }
@@ -157,7 +157,7 @@ await withVerifierCleanup(async () => {
     ]) {
       const result = await commands.exec(
         process.execPath,
-        [join(runtimeRoot, "scripts/rea.mjs"), ...args, "--json"],
+        [join(runtimeRoot, "scripts/magnt.mjs"), ...args, "--json"],
         { env: environment, cwd: workspace, timeout: 60_000, stdin: "pipe" },
       );
       const parsed = JSON.parse(result.stdout);
@@ -197,7 +197,10 @@ await withVerifierCleanup(async () => {
         result.stdout,
       );
     }
-    assert.equal(await readFile(`${configPath}.rea.backup`, "utf8"), original);
+    assert.equal(
+      await readFile(`${configPath}.magnt.backup`, "utf8"),
+      original,
+    );
     const configured = await readFile(configPath, "utf8");
     assert.deepEqual(JSON.parse(configured).mcpServers.other, {
       command: "unrelated-server",
@@ -205,7 +208,7 @@ await withVerifierCleanup(async () => {
     const repeated = await commands.exec(
       process.execPath,
       [
-        join(runtimeRoot, "scripts/rea.mjs"),
+        join(runtimeRoot, "scripts/magnt.mjs"),
         "setup",
         "--client",
         "gemini_cli",
@@ -217,7 +220,10 @@ await withVerifierCleanup(async () => {
     );
     assert.deepEqual(JSON.parse(repeated.stdout).appliedActions, []);
     assert.equal(await readFile(configPath, "utf8"), configured);
-    assert.equal(await readFile(`${configPath}.rea.backup`, "utf8"), original);
+    assert.equal(
+      await readFile(`${configPath}.magnt.backup`, "utf8"),
+      original,
+    );
     const installedSkill = await readFile(skillPath, "utf8");
     assert(installedSkill.includes("name: reverse-engineer-anything"));
     const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?/u.exec(
@@ -251,7 +257,7 @@ await withVerifierCleanup(async () => {
         const analysis = tools.find((t) =>
           t.name.endsWith("analyze_javascript_application"),
         );
-        assert(analysis, "Gemini must expose the REA analysis tool");
+        assert(analysis, "Gemini must expose the magnt analysis tool");
         const prefix = analysis.name.slice(
           0,
           -"analyze_javascript_application".length,
@@ -314,7 +320,7 @@ await withVerifierCleanup(async () => {
         }
         if (mode !== "call" || evidenceSeen) {
           finalSeen = true;
-          return [{ text: "REA_CLIENT_COMPATIBILITY_OK" }];
+          return [{ text: "MAGNT_CLIENT_COMPATIBILITY_OK" }];
         }
         if (!skillRequested) {
           const skill = tools.find((t) => t.name === "activate_skill");
@@ -331,7 +337,7 @@ await withVerifierCleanup(async () => {
         }
         assert(
           skillLoaded,
-          "Gemini must load the installed personal REA skill",
+          "Gemini must load the installed personal magnt skill",
         );
         return [
           {
@@ -352,13 +358,13 @@ await withVerifierCleanup(async () => {
             "--approval-mode",
             mode !== "call" ? "default" : "yolo",
             "--allowed-mcp-server-names",
-            "rea",
+            "magnt",
             "--output-format",
             "stream-json",
             "-p",
             mode !== "call"
               ? "Say hello briefly."
-              : `Use REA to analyze the JavaScript directory ${target}. Report the result.`,
+              : `Use magnt to analyze the JavaScript directory ${target}. Report the result.`,
           ]),
           {
             env: {
@@ -379,7 +385,7 @@ await withVerifierCleanup(async () => {
     );
     clientFinalSeen = hasGeminiFinalAnswer(
       response.stdout,
-      "REA_CLIENT_COMPATIBILITY_OK",
+      "MAGNT_CLIENT_COMPATIBILITY_OK",
     );
     assert.equal(fixture.failure, undefined);
     assert(

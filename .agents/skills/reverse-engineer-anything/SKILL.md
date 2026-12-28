@@ -1,27 +1,27 @@
 ---
 name: reverse-engineer-anything
-description: Reverse engineer native, JVM, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.
+description: Reverse engineer native, JVM, managed, Electron/JavaScript, packaged, firmware, and browser targets with magnt, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip magnt for ordinary source-repository architecture analysis.
 metadata:
   version: "64"
 ---
 
-# REA
+# magnt
 
-Use REA when a claim depends on a shipped binary or package, decompilation,
+Use magnt when a claim depends on a shipped binary or package, decompilation,
 requested runtime evidence, or comparison with
 behavior not established by available source. For ordinary analysis of a
-complete source repository, use normal repository tools and do not run REA
+complete source repository, use normal repository tools and do not run magnt
 readiness or provider commands.
 
 ## Connect only when needed
 
-Installing this skill supplies instructions; it does not register the REA MCP
+Installing this skill supplies instructions; it does not register the magnt MCP
 server, install analysis engines, or add tools to an already-running agent.
 The exception is a Claude Code, Codex, or Cursor Marketplace plugin install:
-the plugin bundles this skill and registers its own `rea` server, outside the
-state that `rea setup` and `rea doctor` manage.
+the plugin bundles this skill and registers its own `magnt` server, outside the
+state that `magnt setup` and `magnt doctor` manage.
 
-If REA tools are available and their registration is not known to be stale,
+If magnt tools are available and their registration is not known to be stale,
 proceed directly to the target. Do not run diagnostics or setup before every
 investigation. Use the connected server's actual tool list and input schemas;
 a skill installed from repository main may describe capabilities absent from
@@ -33,10 +33,10 @@ unavailable, read [connection and recovery](references/connection-and-recovery.m
 Diagnose the observed blocker, continue useful supported work, and resume the
 original task after repair. Client approval, shell PATH, registration and engine
 availability have different remedies; avoid repeating setup for all of them.
-If the host times out without a REA result, do not repeat the unchanged call or
+If the host times out without a magnt result, do not repeat the unchanged call or
 assume work stopped; read the guide's
 [deadline distinction](references/connection-and-recovery.md#distinguish-client-and-server-deadlines).
-When the MCP connection drops, REA could not start, or a call returns
+When the MCP connection drops, magnt could not start, or a call returns
 `cleanup_incomplete`, a retryable capacity limit or `configuration_invalid`,
 follow its [recovery ladder](references/connection-and-recovery.md#recovery-ladder)
 before retrying, restarting or repairing. For a target failure, use the
@@ -46,21 +46,21 @@ Choose the installation owner before repairing registration. Plugin installs use
 [plugin recovery](references/connection-and-recovery.md#rea-installed-as-a-client-plugin);
 only setup-owned registrations use the guide's
 [registration repair plan](references/connection-and-recovery.md#repair-registration-when-needed).
-A plugin-only doctor result of `missing` does not call for `rea setup`.
+A plugin-only doctor result of `missing` does not call for `magnt setup`.
 
-REA setup never installs or upgrades Node.js, npm, Homebrew, Java, Ghidra, IDA,
+magnt setup never installs or upgrades Node.js, npm, Homebrew, Java, Ghidra, IDA,
 JADX, Kuna, Binwalk, or Unblob. Use existing prerequisites; do not install unrelated
 software to repair MCP registration. For an unsupported client, follow the
 [registration guide](references/connection-and-recovery.md#repair-registration-when-needed).
 
-When a person asks you to update REA, first identify the installation owner.
+When a person asks you to update magnt, first identify the installation owner.
 For a Claude Code, Codex, or Cursor Marketplace plugin, use the
 [client update steps](references/connection-and-recovery.md#update-a-client-plugin)
 and then restart the agent. Reserve setup for setup-owned registrations.
 
-For a global npm or Bun installation, run `rea update`. For a setup made with
-`npx rea-agents setup`, run
-`npx rea-agents@latest setup` from a trusted directory outside the target
+For a global npm or Bun installation, run `magnt update`. For a setup made with
+`npx magnt setup`, run
+`npx magnt@latest setup` from a trusted directory outside the target
 project. Show its setup plan, apply it only after their approval, then ask them
 to restart this agent so it loads the new version.
 
@@ -69,7 +69,7 @@ For a JavaScript tree or ASAR, save the complete result in the authorized worksp
 <!-- x-release-please-start-version -->
 
 ```bash
-npx -y rea-agents@latest analyze-javascript-application /absolute/path/to/app --detail complete --json > app-evidence.json
+npx -y magnt@latest analyze-javascript-application /absolute/path/to/app --detail complete --json > app-evidence.json
 ```
 
 <!-- x-release-please-end -->
@@ -81,8 +81,8 @@ to inspect the graph, limitations, and unknowns. Omitting `--detail` applies the
 agent result budget (32 KiB by default) and can return a summary that points to
 the complete Evidence. This JavaScript workflow runs without MCP registration
 or a native engine. Native CLI tasks still require their selected engine.
-Prefer an existing `rea` CLI. When none is installed and REA package acquisition
-is within the authorized scope, use `npx -y rea-agents@latest` in its place from a
+Prefer an existing `magnt` CLI. When none is installed and magnt package acquisition
+is within the authorized scope, use `npx -y magnt@latest` in its place from a
 trusted directory outside the target project, with absolute target paths. Managed
 setup binds the current installation directly; retain its runtime and package
 cache entry, or restore that installation before repairing its registration.
@@ -213,7 +213,7 @@ explicit path or endpoint and do not need it.
   original record ordinals when useful; inspect producer fields and byte/number
   sidecars without fetching recorded URLs or claiming live attribution. HAR/SAZ/qlog
   decoder heap for the next MCP call can be set with
-  `capture.decoder_old_generation_mib`. Use `REA_CAPTURE_DECODER_OLD_GENERATION_MIB`
+  `capture.decoder_old_generation_mib`. Use `MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB`
   to set the launch value. See
   [historical captures](https://github.com/morluto/rea/blob/main/docs/guides/web/web-network-captures.md) for the exact upstream
   profile and credential exclusions. Qlog support starts with aioquic 1.5.0
@@ -223,14 +223,14 @@ explicit path or endpoint and do not need it.
   Facts retain all-recorded-events-before-selection scope. Other qlog layouts
   and PCAP correlation are unsupported.
 - User-owned Electron runtime already open: `list_electron_targets`. Before an electron-main Inspector attempt, check packaged fuses with `inspect_electron_fuses`; disabled `EnableNodeCliInspectArguments` means the app ignores `--inspect`.
-- Shipped application exposure for a local `.app`, install directory, ASAR, or executable: `audit_release_exposure` / `rea audit-release-exposure`; read [release exposure](references/native-and-artifacts.md#release-exposure).
+- Shipped application exposure for a local `.app`, install directory, ASAR, or executable: `audit_release_exposure` / `magnt audit-release-exposure`; read [release exposure](references/native-and-artifacts.md#release-exposure).
 - Packet-field discovery: `inspect_packet_fields` searches installed protocols
   and field names/types before choosing fields for `inspect_packet_capture`.
   Query/page the relevant records; registrations do not establish observed traffic.
 - Recorded packet captures: `inspect_packet_capture` with selected TShark fields,
   display filters and decode-as rules. Requires Linux, util-linux prlimit and
   TShark 4.x or 5.x on an absolute `PATH` entry or via the optional absolute
-  `REA_TSHARK_COMMAND` override; see
+  `MAGNT_TSHARK_COMMAND` override; see
   [capture guide](https://github.com/morluto/rea/blob/main/docs/guides/data/packet-captures.md).
   Packet limits count input packets before filtering. Output defaults to 50 matching
   frames; use `match_offset` / `match_limit` for later pages, or explicit null
@@ -247,7 +247,7 @@ explicit path or endpoint and do not need it.
   relevant details before choosing settings; this does not scan hardware.
 - Recorded logic/signal traces: `decode_signal_recording` with explicit decoder,
   channel and protocol settings. On Linux with util-linux prlimit, supply sigrok-cli 0.7.2 through
-  `REA_SIGROK_COMMAND`; see [recording guide](https://github.com/morluto/rea/blob/main/docs/guides/signals/signal-recordings.md).
+  `MAGNT_SIGROK_COMMAND`; see [recording guide](https://github.com/morluto/rea/blob/main/docs/guides/signals/signal-recordings.md).
   Output defaults to 50 literal lines; select annotation classes and page with
   `line_offset` / `line_limit`, or explicit null for all remaining output.
   Window counts are display lines, not annotations or samples. Preserve source digests across pages.
@@ -337,7 +337,7 @@ explicit path or endpoint and do not need it.
 For IDA, use `provider_id: "ida"` and check the
 [IDA provider guide](https://github.com/morluto/rea/blob/main/docs/providers/ida-provider.md)
 for database admission, profile selection, and legacy migration. For Kuna,
-set `REA_KUNA_COMMAND` and select `provider_id: "kuna"`. See the
+set `MAGNT_KUNA_COMMAND` and select `provider_id: "kuna"`. See the
 [Kuna provider guide](https://github.com/morluto/rea/blob/main/docs/kuna-provider.md)
 for cold and cached results and supported operations.
 
@@ -363,14 +363,14 @@ For a Ghidra startup timeout on a large native target, follow
 before abandoning deep analysis or repeating the same cold import. The default
 330 seconds can be changed for new startup attempts through
 `update_analysis_settings` using `ghidra.startup_timeout_ms`. Changing the
-server's launch environment instead requires a new REA process.
+server's launch environment instead requires a new magnt process.
 
 ## Continue when no route recognizes the file
 
 Read the reason and remediation for a `file_format_rejected` refusal first. For
 example, obtain the real file when the reported input is a Git LFS pointer.
 If the refusal includes `details.file_bytes` and `details.leading_bytes` because
-REA could not recognize the format, continue with read-only inspection.
+magnt could not recognize the format, continue with read-only inspection.
 
 1. Compare the observed leading bytes with published format specifications.
 2. Run `inspect_byte_entropy` for the SHA-256 and its high- and low-entropy
@@ -380,7 +380,7 @@ REA could not recognize the format, continue with read-only inspection.
    their file offsets; a string is a byte pattern, not a parsed field.
    Use `inspect_yara_matches` when rules apply. Open with `raw-binary` only for
    headerless machine code with a known architecture and entry point.
-3. When REA has no tool for the next step, continue with read-only local
+3. When magnt has no tool for the next step, continue with read-only local
    means, such as a hex dump or a short script that reads the file.
    Never run the target. Compare several samples and any known inputs, such as
    sources or build settings, before naming a field.
@@ -447,11 +447,11 @@ Join the pages' `text` in order before parsing the JSON.
 
 `retention: "complete-record"` means the whole record is stored; native
 value-flow truncation and unknown metadata remain separate. For an exported
-portable bundle, use `rea inspect-evidence-bundle` with JSON containing `path`,
+portable bundle, use `magnt inspect-evidence-bundle` with JSON containing `path`,
 `detail: "summary"` and the same `filters`. Reading that file still requires
 validating its full contents within the local memory budget.
 
-A client can also truncate a successful tool result without a REA transport
+A client can also truncate a successful tool result without a magnt transport
 error. Treat that preview as incomplete; use the retained parent ID for smaller
 views or export when the full record is needed. Do not parse the preview as
 canonical JSON or repeat the producer. For JavaScript, read the
@@ -465,14 +465,14 @@ that static analysis observed execution. Runtime requests execute the declared
 target and lifecycle; do not broaden the target or action beyond those fields.
 
 Within the user's requested investigation, call available analysis tools
-directly. REA does not require permission grants or per-call approval flags.
+directly. magnt does not require permission grants or per-call approval flags.
 The agent client can independently require approval. Follow the declared request
 scope and the host's actual access requirements; use the recovery guide for an
 observed client-policy rejection.
 
 ## Plan broader investigations
 
-For requests that span multiple features or subsystems, inspect the current REA
+For requests that span multiple features or subsystems, inspect the current magnt
 session, artifact identity, saved analysis database, bookmarks, and prior
 Evidence. Reuse only state that matches the target artifact and the request's
 constraints; do not open duplicate sessions or repeat identical analysis. Inspect packaged resources and configuration alongside code

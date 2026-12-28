@@ -41,8 +41,8 @@ it.each([
         : undefined,
     );
     const provider = createJebAnalysisProvider({
-      REA_JEB_MCP_URL: fixture.endpoint,
-      REA_JEB_MCP_TIMEOUT_MS: String(timeoutMs),
+      MAGNT_JEB_MCP_URL: fixture.endpoint,
+      MAGNT_JEB_MCP_TIMEOUT_MS: String(timeoutMs),
     });
     await withVerifierCleanup(async () => {
       const signal = AbortSignal.timeout(testWaitDeadline());
@@ -64,7 +64,9 @@ it.each([
         stage === "catalog" ? "catalog discovery" : "tools/call",
       );
       expect(projected.message).toContain(`${timeoutMs} ms`);
-      expect(projected.remediation.action).toContain("REA_JEB_MCP_TIMEOUT_MS");
+      expect(projected.remediation.action).toContain(
+        "MAGNT_JEB_MCP_TIMEOUT_MS",
+      );
       expect(projected.remediation.action).toContain("2147483647");
       expect(projected.remediation.action).toContain("60000");
       expect(projected.remediation.action).toContain(

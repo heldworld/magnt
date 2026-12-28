@@ -11,11 +11,11 @@ import { session, awaitKunaCommand } from "./kunaSessionFixture.js";
 
 const it = test.skipIf(process.platform === "win32");
 
-it("reports output beyond REA's fixed buffer as a deterministic memory bound", async () => {
+it("reports output beyond magnt's fixed buffer as a deterministic memory bound", async () => {
   const { kuna, target, cacheRoot } = await session("rea-kuna-output-limit-");
   const installed = await inspectKunaInstallation({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: cacheRoot,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: cacheRoot,
   });
   if (!installed.ok) throw new Error(installed.error.reason);
   const controller = new AbortController();
@@ -28,7 +28,7 @@ it("reports output beyond REA's fixed buffer as a deterministic memory bound", a
       operation: "list_procedures",
       arguments: (input) => ["functions", input, "--json"],
       deadline: {
-        setting: "REA_KUNA_TIMEOUT_MS",
+        setting: "MAGNT_KUNA_TIMEOUT_MS",
         source: "setting",
         ms: 10_000,
       },
@@ -88,7 +88,7 @@ it("parses a graph larger than any fixed output buffer as it streams", async () 
   ).toBeGreaterThan(padding);
 });
 
-it("reports graph diagnostics beyond REA's buffer once per session instead of rebuilding it", async () => {
+it("reports graph diagnostics beyond magnt's buffer once per session instead of rebuilding it", async () => {
   const { kuna, open } = await session("rea-kuna-graph-overflow-", {
     graph: "noisy",
   });
@@ -147,8 +147,8 @@ it("preserves a caller reason when a target command is already cancelled", async
     "rea-kuna-command-preabort-",
   );
   const installed = await inspectKunaInstallation({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: cacheRoot,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: cacheRoot,
   });
   if (!installed.ok) throw new Error(installed.error.reason);
   const controller = new AbortController();
@@ -165,7 +165,7 @@ it("preserves a caller reason when a target command is already cancelled", async
       operation: "list_procedures",
       arguments: (input) => ["functions", input, "--json"],
       deadline: {
-        setting: "REA_KUNA_TIMEOUT_MS",
+        setting: "MAGNT_KUNA_TIMEOUT_MS",
         source: "setting",
         ms: 10_000,
       },
@@ -206,11 +206,11 @@ it("preserves the lifetime reason when workspace preparation is already cancelle
   }
 });
 
-it("reports REA's owner close, not an invented caller cause, when closed without cancellation", async () => {
+it("reports magnt's owner close, not an invented caller cause, when closed without cancellation", async () => {
   const { kuna, target, cacheRoot } = await session("rea-kuna-command-closed-");
   const installed = await inspectKunaInstallation({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: cacheRoot,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: cacheRoot,
   });
   if (!installed.ok) throw new Error(installed.error.reason);
   const controller = new AbortController();
@@ -228,7 +228,11 @@ it("reports REA's owner close, not an invented caller cause, when closed without
     installation: installed.value,
     operation: "list_procedures",
     arguments: (input) => ["functions", input, "--json"],
-    deadline: { setting: "REA_KUNA_TIMEOUT_MS", source: "setting", ms: 10_000 },
+    deadline: {
+      setting: "MAGNT_KUNA_TIMEOUT_MS",
+      source: "setting",
+      ms: 10_000,
+    },
     outputBytes: 100,
     signal: controller.signal,
     releaseRun,
@@ -248,8 +252,8 @@ it.each(["before-launch", "after-launch"] as const)(
       inventory: "hang",
     });
     const installed = await inspectKunaInstallation({
-      REA_KUNA_COMMAND: fixture.kuna,
-      REA_KUNA_CACHE_DIR: fixture.cacheRoot,
+      MAGNT_KUNA_COMMAND: fixture.kuna,
+      MAGNT_KUNA_CACHE_DIR: fixture.cacheRoot,
     });
     if (!installed.ok) throw new Error(installed.error.reason);
     const controller = new AbortController();
@@ -278,7 +282,7 @@ it.each(["before-launch", "after-launch"] as const)(
         operation: "list_procedures",
         arguments: (input) => ["functions", input, "--json"],
         deadline: {
-          setting: "REA_KUNA_TIMEOUT_MS",
+          setting: "MAGNT_KUNA_TIMEOUT_MS",
           source: "setting",
           ms: 1000,
         },

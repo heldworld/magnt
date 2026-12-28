@@ -1,4 +1,8 @@
-import type { RequestAnalysisPort } from "../../../src/ports/AnalysisProvider.js";
+import type {
+  RequestAnalysisPort,
+  ProviderAvailability,
+  AnalysisProvider,
+} from "../../../src/ports/AnalysisProvider.js";
 import type { ApktoolRequest } from "../../../src/domain/apktool/apktoolResourceAnalysis.js";
 import type { AdbRequest } from "../../../src/domain/adb/adbDeviceAnalysis.js";
 import { unknownTarget } from "../../../src/domain/targetIdentity.js";
@@ -16,10 +20,6 @@ import { createTestBinarySession } from "../../fixtures/binarySession.js";
 import { createAnalysisProfile } from "../../../src/domain/analysisProfile.js";
 import { toolContract } from "../../../src/contracts/toolContracts.js";
 import { createEvidence } from "../../../src/domain/evidence.js";
-import type {
-  ProviderAvailability,
-  AnalysisProvider,
-} from "../../../src/ports/AnalysisProvider.js";
 import type { AndroidAnalysisPort } from "../../../src/ports/android/AndroidAnalysisPort.js";
 import {
   createEvidenceBundle,
@@ -110,10 +110,12 @@ export const createSessionMcpHarness = async (
               ...process.env,
               ...(maximumInputElements === undefined
                 ? {}
-                : { REA_MCP_MAX_INPUT_ELEMENTS: String(maximumInputElements) }),
+                : {
+                    MAGNT_MCP_MAX_INPUT_ELEMENTS: String(maximumInputElements),
+                  }),
               ...(outputSchemaProfile === undefined
                 ? {}
-                : { REA_MCP_OUTPUT_SCHEMA_PROFILE: outputSchemaProfile }),
+                : { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: outputSchemaProfile }),
             },
           }),
     },

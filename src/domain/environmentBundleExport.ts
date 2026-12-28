@@ -47,7 +47,7 @@ export const exportEnvironmentBundleInputSchema = z.strictObject({
   package_tarball: absoluteLocalPathStringSchema
     .optional()
     .describe(
-      "Absolute path of a packed rea-agents tarball the bundle installs instead of the published release of this version.",
+      "Absolute path of a packed magnt tarball the bundle installs instead of the published release of this version.",
     ),
   max_projection_bytes: webNetworkProjectionBytesSchema,
   dry_run: z

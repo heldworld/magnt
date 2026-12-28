@@ -99,7 +99,7 @@ cliTest.skipIf(process.platform !== "darwin")(
     for (const scenario of cliScenarios(firstBundle)) {
       const response = await cli.run({
         arguments: [...scenario.arguments, "--json"],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(
         response.exitCode,
@@ -119,7 +119,7 @@ cliTest(
     const archive = "Resources/Archive.plist";
     const reply = await cli.run({
       arguments: ["inspect-keyed-archive", bundle, archive, "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(reply.exitCode, `${reply.stdout} ${reply.stderr}`).toBe(0);
     expect(

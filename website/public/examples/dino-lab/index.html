@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Reverse Engineer the Chrome Dinosaur Game's Speed — REA</title>
+    <title>Reverse Engineer the Chrome Dinosaur Game's Speed — magnt</title>
     <meta
       name="description"
       content="Reverse engineer the Chrome dinosaur game with AI: find the rule that makes it speed up, rebuild it, then change the speed and play."
@@ -91,10 +91,10 @@
     <link rel="alternate" hreflang="x-default" href="https://rea.tools/examples/dino-lab/" />
     <!-- website:languages:end -->
     <meta property="og:type" content="website" />
-    <link rel="apple-touch-icon" href="../../assets/rea-icon.png" />
-    <meta property="og:site_name" content="REA" />
+    <link rel="apple-touch-icon" href="../../assets/magnt-icon.png" />
+    <meta property="og:site_name" content="magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:title" content="Reverse Engineer the Chrome Dinosaur Game&#x27;s Speed — REA" />
+    <meta property="og:title" content="Reverse Engineer the Chrome Dinosaur Game&#x27;s Speed — magnt" />
     <!-- prettier-ignore -->
     <meta property="og:description" content="Reverse engineer the Chrome dinosaur game with AI: find the rule that makes it speed up, rebuild it, then change the speed and play." />
     <!-- prettier-ignore -->
@@ -110,12 +110,12 @@
     <!-- prettier-ignore -->
     <meta
       property="og:image:alt"
-      content="Blue REA lettering beside disassembly, hex data and an agent workflow."
+      content="Blue magnt lettering beside disassembly, hex data and an agent workflow."
     />
-    <link rel="icon" sizes="192x192" href="../../assets/rea-icon.png" />
+    <link rel="icon" sizes="192x192" href="../../assets/magnt-icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- prettier-ignore -->
-    <meta name="twitter:title" content="Reverse Engineer the Chrome Dinosaur Game&#x27;s Speed — REA" />
+    <meta name="twitter:title" content="Reverse Engineer the Chrome Dinosaur Game&#x27;s Speed — magnt" />
     <!-- prettier-ignore -->
     <meta name="twitter:description" content="Reverse engineer the Chrome dinosaur game with AI: find the rule that makes it speed up, rebuild it, then change the speed and play." />
     <!-- prettier-ignore -->
@@ -123,7 +123,7 @@
     <!-- prettier-ignore -->
     <meta
       name="twitter:image:alt"
-      content="Blue REA lettering beside disassembly, hex data and an agent workflow."
+      content="Blue magnt lettering beside disassembly, hex data and an agent workflow."
     />
     <!-- website:sharing:end -->
     <link rel="icon" href="../../assets/favicon.svg?v=3" type="image/svg+xml" />
@@ -136,8 +136,8 @@
     <!-- prettier-ignore -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="../../" aria-label="REA home"
-          ><span class="brand-name">REA</span
+        <a class="brand" href="../../" aria-label="magnt home"
+          ><span class="brand-name">magnt</span
           ><span class="brand-caption" data-i18n-skip>Reverse Engineer Anything</span></a
         >
         <nav class="navigation" aria-label="Main navigation">
@@ -161,8 +161,8 @@
           <a
             class="nav-github"
             href="https://github.com/morluto/rea"
-            aria-label="REA on GitHub"
-            title="REA on GitHub"
+            aria-label="magnt on GitHub"
+            title="magnt on GitHub"
           >
             <svg
               width="22"
@@ -193,8 +193,8 @@
           <a
             class="nav-discord"
             href="https://discord.gg/GkcryMnJDM"
-            aria-label="Join REA on Discord"
-            title="Join REA on Discord"
+            aria-label="Join magnt on Discord"
+            title="Join magnt on Discord"
           >
             <svg
               width="22"
@@ -212,8 +212,8 @@
           <a
             class="nav-x"
             href="https://x.com/intent/follow?screen_name=reatools"
-            aria-label="Follow REA on X"
-            title="Follow REA on X"
+            aria-label="Follow magnt on X"
+            title="Follow magnt on X"
           >
             <svg
               width="18"
@@ -238,7 +238,7 @@
         <h1>Rebuild the dinosaur’s speed rule.</h1>
         <p class="lede">
           To recreate the game’s acceleration, first find the rule that controls
-          its speed. <strong>REA returned the running script;</strong>
+          its speed. <strong>magnt returned the running script;</strong>
           we used its rule to build this mini-game with
           <mark class="prose-highlight">adjustable speed.</mark>
         </p>
@@ -334,18 +334,18 @@
             </figure>
           </section>
           <section class="article-section" id="rule">
-            <h2>Read the script REA returned</h2>
+            <h2>Read the script magnt returned</h2>
             <p>
               We inspected
               <a href="https://wayou.github.io/t-rex-runner/"
                 >wayou’s Chromium-derived browser edition</a
               >
-              with REA. It returned the loaded <code>index.js</code>, including
-              this branch in the game’s update function:
+              with magnt. It returned the loaded <code>index.js</code>,
+              including this branch in the game’s update function:
             </p>
             <div class="code-block">
               <div class="code-header">
-                <span>REA · selected script source</span>
+                <span>magnt · selected script source</span>
               </div>
               <pre><code>if (this.currentSpeed &lt; this.config.MAX_SPEED) {
   this.currentSpeed += this.config.ACCELERATION;
@@ -440,7 +440,7 @@
             <h2>Try the analysis yourself</h2>
             <ol>
               <li>
-                <a href="../../get-started/">Set up REA</a> with your coding
+                <a href="../../get-started/">Set up magnt</a> with your coding
                 agent.
               </li>
               <li>
@@ -473,7 +473,7 @@
               <p class="terminal-prompt">
                 <span class="prompt-symbol" aria-hidden="true">›</span
                 ><span id="lab-analysis-prompt"
-                  >Use REA to inspect this dinosaur game. Why does it get
+                  >Use magnt to inspect this dinosaur game. Why does it get
                   faster? Show the speed rule, then build a small version with
                   an adjustable speed.</span
                 ><span class="terminal-cursor" aria-hidden="true"></span>
@@ -494,7 +494,7 @@
               >, Chromium Authors.
               <a href="../../assets/licenses/dinosaur.txt"
                 >Copyright and BSD license</a
-              >. REA 4.1.0 inspected the running HTTP edition in Chrome 150.
+              >. magnt 4.1.0 inspected the running HTTP edition in Chrome 150.
             </p>
           </section>
         </article>
@@ -507,7 +507,7 @@
         <div class="footer-grid">
           <div class="footer-about">
             <a class="footer-brand" href="../../"
-              ><span class="brand-name">REA</span
+              ><span class="brand-name">magnt</span
               ><span class="footer-caption" data-i18n-skip>Reverse Engineer Anything</span></a
             >
             <p>Understand how any app works, with your coding agent. Free and open source for macOS, Windows and Linux.</p>

@@ -40,7 +40,7 @@ it("parses metadata, tables, remote regions, and embedded configuration", async 
         unstable_config: { features: ["bare-node-builtins"] },
         app_name: "sample",
         self_extracting: "abc",
-        env_vars_from_env_file: { REA_DENO_TOKEN: secret },
+        env_vars_from_env_file: { MAGNT_DENO_TOKEN: secret },
         ca_data: [9, 8, 7],
         vfs_case_sensitivity: "i",
       },
@@ -79,7 +79,11 @@ it("parses metadata, tables, remote regions, and embedded configuration", async 
     selfExtracting: "abc",
     envVarCount: 1,
     envVars: [
-      { name: "REA_DENO_TOKEN", value: secret, valueByteLength: secret.length },
+      {
+        name: "MAGNT_DENO_TOKEN",
+        value: secret,
+        valueByteLength: secret.length,
+      },
     ],
     caData: [9, 8, 7],
     caDataByteLength: 3,

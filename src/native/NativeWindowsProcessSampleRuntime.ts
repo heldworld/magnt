@@ -104,7 +104,7 @@ const resolveAuthority = (
         userMessage:
           "Windows read-only process sampling is unavailable in the loaded Windows native controls.",
         remediationAction:
-          "Install or build the matching current Windows x64 REA native controls with processSample support.",
+          "Install or build the matching current Windows x64 magnt native controls with processSample support.",
       },
     );
   if (authority.inspection.protocolStdin !== true)
@@ -116,7 +116,7 @@ const resolveAuthority = (
         userMessage:
           "Windows read-only process sampling requires protocolStdin support in the bundled Windows native controls.",
         remediationAction:
-          "Install or build the matching current Windows x64 REA native controls.",
+          "Install or build the matching current Windows x64 magnt native controls.",
       },
     );
   return authority;

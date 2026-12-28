@@ -56,7 +56,7 @@ process.stdin.on("data", (chunk) => {
 `,
     );
     await chmod(provider, 0o700);
-    const manager = createRizinTestManager({ REA_RIZIN_COMMAND: provider });
+    const manager = createRizinTestManager({ MAGNT_RIZIN_COMMAND: provider });
     const server = rizinDebugMcpServer("rizin-evidence-provenance", manager);
     const client = new Client(
       {
@@ -203,7 +203,7 @@ process.stdin.on("data", async (chunk) => {
     );
     await chmod(provider, 0o700);
     const manager = createRizinTestManager({
-      REA_RIZIN_COMMAND: provider,
+      MAGNT_RIZIN_COMMAND: provider,
     });
     const server = rizinDebugMcpServer("rizin-cancellation", manager);
     const client = await linkFixtureClient(server, {

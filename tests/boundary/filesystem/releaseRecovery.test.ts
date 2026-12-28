@@ -22,7 +22,7 @@ const job = (name: string, conclusion = "success") => ({
 });
 const selection = () => ({
   runId: 123,
-  repository: "fixture/rea",
+  repository: "fixture/magnt",
   version: "6.5.0",
   tagSha: sourceSha,
   run: {
@@ -31,11 +31,11 @@ const selection = () => ({
     path: ".github/workflows/release.yml",
     event: "pull_request",
     status: "completed",
-    repository: { full_name: "fixture/rea" },
-    head_repository: { full_name: "fixture/rea" },
+    repository: { full_name: "fixture/magnt" },
+    head_repository: { full_name: "fixture/magnt" },
   },
   release: {
-    tag_name: "rea-agents-6.5.0",
+    tag_name: "magnt-6.5.0",
     draft: false,
     published_at: "2026-10-14T12:32:45Z",
   },
@@ -79,7 +79,7 @@ it("recovers npm publication before GitHub tagging from the original qualified w
       run_attempt: 2,
       referenced_workflows: [
         {
-          path: `fixture/rea/.github/workflows/ci.yml@${sourceSha}`,
+          path: `fixture/magnt/.github/workflows/ci.yml@${sourceSha}`,
           sha: sourceSha,
         },
       ],
@@ -132,7 +132,7 @@ it("requires qualification and authorization to precede the selected publication
         run_attempt: 3,
         referenced_workflows: [
           {
-            path: `fixture/rea/.github/workflows/ci.yml@${sourceSha}`,
+            path: `fixture/magnt/.github/workflows/ci.yml@${sourceSha}`,
             sha: sourceSha,
           },
         ],
@@ -230,7 +230,7 @@ it.each([
   {
     name: "a foreign run",
     change: (input: ReturnType<typeof selection>) => {
-      input.run.head_repository.full_name = "outside/rea";
+      input.run.head_repository.full_name = "outside/magnt";
     },
     path: ["head_repository", "full_name"],
   },
@@ -251,7 +251,7 @@ it.each([
   {
     name: "another release tag",
     change: (input: ReturnType<typeof selection>) => {
-      input.release.tag_name = "rea-agents-6.6.0";
+      input.release.tag_name = "magnt-6.6.0";
     },
     path: ["tag_name"],
   },

@@ -87,7 +87,7 @@ export const VSIX_LIMITATIONS = {
   malformedPackageJson:
     "The selected extension/package.json is not well-formed JSON.",
   repeatedJsonKey: (path: string, offset: number): string =>
-    `Member ${JSON.stringify(path)} has a repeated JSON key at UTF-16 offset ${String(offset)}. REA uses the last value of each repeated key.`,
+    `Member ${JSON.stringify(path)} has a repeated JSON key at UTF-16 offset ${String(offset)}. magnt uses the last value of each repeated key.`,
   oversizedMainDirectoryPackageJson: (path: string, limit: number): string =>
     `Member ${JSON.stringify(path)} exceeds the ${String(limit)}-byte manifest budget and was not read, so the directory main is unresolved; its index files were not used.`,
   unreadMainDirectoryPackageJson: (path: string): string =>
@@ -584,7 +584,7 @@ const parseVsixManifestDocument = (
   const propertyValue = (id: string) => {
     if (conflicting.has(id))
       limitations.push(
-        `The extension.vsixmanifest property ${id} has conflicting values. REA uses the first nonempty value.`,
+        `The extension.vsixmanifest property ${id} has conflicting values. magnt uses the first nonempty value.`,
       );
     return propertyById.get(id);
   };

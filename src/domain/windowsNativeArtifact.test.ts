@@ -22,7 +22,7 @@ it("produces and admits the exact manifest/byte identity", () => {
     ok: false,
     error: {
       message:
-        'Windows native artifact belongs to another REA version: its manifest declares packageVersion "1.0.0" and this REA package is "2.0.0"',
+        'Windows native artifact belongs to another magnt version: its manifest declares packageVersion "1.0.0" and this magnt package is "2.0.0"',
     },
   });
   expect(

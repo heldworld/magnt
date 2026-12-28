@@ -7,7 +7,7 @@ import {
   completedOperationEvidence,
   carrySessionExecutionProvenance,
 } from "./binary/SessionEvidenceReuse.js";
-import { REA_WORKFLOW_PROVIDER } from "../domain/investigationProviders.js";
+import { MAGNT_WORKFLOW_PROVIDER } from "../domain/investigationProviders.js";
 import {
   workflowAnalysisProfile,
   workflowAnalysisProfileParameters,
@@ -245,7 +245,7 @@ export interface WorkflowEvidenceInput {
   readonly upstreamEvidenceLinks?: readonly string[];
 }
 
-const WORKFLOW_DERIVATION_LIMITATION = "Derived by an REA composed workflow.";
+const WORKFLOW_DERIVATION_LIMITATION = "Derived by a magnt composed workflow.";
 
 const workflowLimitations = (operation: AnalysisOperation): readonly string[] =>
   operation === "trace_feature"
@@ -260,7 +260,7 @@ export const createWorkflowEvidence = (
 ): Evidence =>
   createEvidence(
     workflowSubject(input.target),
-    REA_WORKFLOW_PROVIDER,
+    MAGNT_WORKFLOW_PROVIDER,
     {
       operation: input.operation,
       parameters: input.parameters,
@@ -333,7 +333,7 @@ const admitWorkflowRecovery = (
   };
   const shell = evidenceEnvelopeForAdmission(
     workflowSubject(evidenceInput.target),
-    REA_WORKFLOW_PROVIDER,
+    MAGNT_WORKFLOW_PROVIDER,
     {
       operation: evidenceInput.operation,
       parameters: {},
@@ -342,7 +342,7 @@ const admitWorkflowRecovery = (
         ? {}
         : {
             analysisProfile: {
-              provider: REA_WORKFLOW_PROVIDER,
+              provider: MAGNT_WORKFLOW_PROVIDER,
               parameters: workflowAnalysisProfileParameters(
                 null,
                 evidenceInput.operation,

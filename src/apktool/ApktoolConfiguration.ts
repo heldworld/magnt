@@ -41,7 +41,7 @@ import {
   WindowsBatchCommandError,
 } from "../process/WindowsBatchCommand.js";
 
-export const APKTOOL_COMMAND_ENV = "REA_APKTOOL_COMMAND";
+export const APKTOOL_COMMAND_ENV = "MAGNT_APKTOOL_COMMAND";
 
 const VERSION_TIMEOUT_MS = 20_000;
 const VERSION_MAX_OUTPUT_BYTES = 64 * 1024;
@@ -116,7 +116,7 @@ export const resolveApktoolCommand = async (
     if (failure.kind === "store_alias")
       throw new ApktoolConfigurationFailure(
         "command_unresolved",
-        `The only apktool match on PATH is a Microsoft Store app execution alias REA cannot launch: ${failure.path}`,
+        `The only apktool match on PATH is a Microsoft Store app execution alias magnt cannot launch: ${failure.path}`,
         `Install a non-Store apktool, or set ${APKTOOL_COMMAND_ENV} to an absolute non-Store apktool launcher.`,
         {
           selected_command: "apktool",

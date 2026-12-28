@@ -320,7 +320,7 @@ const wabtProvider = (
   ...options: Tail<ConstructorParameters<typeof WabtArtifactProvider>>
 ) => {
   const provider = new WabtArtifactProvider(
-    { REA_WABT_BIN_DIRECTORY: root },
+    { MAGNT_WABT_BIN_DIRECTORY: root },
     ...options,
   );
   onTestFinished(() => provider.close());
@@ -869,7 +869,7 @@ it.each([
       throw new Error("Unavailable tools must not create a workspace");
     });
     const provider = new WabtArtifactProvider(
-      configured === undefined ? {} : { REA_WABT_BIN_DIRECTORY: configured },
+      configured === undefined ? {} : { MAGNT_WABT_BIN_DIRECTORY: configured },
       undefined,
       createRuntime,
     );
@@ -883,7 +883,7 @@ it.each([
     });
     expect(result.error.diagnostics).toEqual({
       code: "directory_not_absolute",
-      setting: "REA_WABT_BIN_DIRECTORY",
+      setting: "MAGNT_WABT_BIN_DIRECTORY",
       ...(configured === undefined ? {} : { configured }),
     });
     expect(createRuntime).not.toHaveBeenCalled();
@@ -944,7 +944,7 @@ it.each([
       retryable: false,
       details: {
         diagnostics: {
-          configuration_key: "REA_WABT_BIN_DIRECTORY",
+          configuration_key: "MAGNT_WABT_BIN_DIRECTORY",
           executable_path: rejected,
           tool,
           expected_version: WABT_VERSION,
@@ -1027,7 +1027,7 @@ it("rejects configured WABT tools whose admitted releases disagree", async () =>
     code: "capability_unavailable",
     details: {
       diagnostics: {
-        configuration_key: "REA_WABT_BIN_DIRECTORY",
+        configuration_key: "MAGNT_WABT_BIN_DIRECTORY",
         tool: "wasm-objdump",
         expected_version: WABT_VERSION,
       },
@@ -1132,7 +1132,7 @@ it.each([false, true])(
   async (retryable) => {
     const provider = wabtProvider(await toolDirectory(), undefined, () => {
       throw new PrivateRuntimeRootUnavailableError(
-        "REA Windows native controls are unavailable: probe failure",
+        "magnt Windows native controls are unavailable: probe failure",
         { retryable },
       );
     });
@@ -1144,7 +1144,7 @@ it.each([false, true])(
         retryable,
         userMessage: undefined,
         message: expect.stringContaining(
-          "REA Windows native controls are unavailable",
+          "magnt Windows native controls are unavailable",
         ),
       },
     });

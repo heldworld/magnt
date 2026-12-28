@@ -50,8 +50,8 @@ it.skipIf(process.platform === "win32")(
           ...process.env,
           PATH: `${bin}:${process.env.PATH ?? ""}`,
           npm_execpath: selected,
-          REA_AGENT_ENV_COMMAND: runner,
-          REA_DOCKER_COMMAND: docker,
+          MAGNT_AGENT_ENV_COMMAND: runner,
+          MAGNT_DOCKER_COMMAND: docker,
         },
         encoding: "utf8",
         timeout: 30_000,
@@ -101,8 +101,8 @@ it.skipIf(process.platform === "win32").each([
       {
         env: {
           ...process.env,
-          REA_AGENT_ENV_COMMAND: runner,
-          REA_DOCKER_COMMAND: docker,
+          MAGNT_AGENT_ENV_COMMAND: runner,
+          MAGNT_DOCKER_COMMAND: docker,
         },
         encoding: "utf8",
         timeout: 30_000,

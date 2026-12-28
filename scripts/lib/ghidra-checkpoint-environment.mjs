@@ -15,18 +15,18 @@ export function ghidraCheckpointEnvironment(environment, root) {
     XDG_DATA_HOME: join(root, "data"),
     TMPDIR: join(root, "runtime"),
     JDK_JAVA_OPTIONS: `-Duser.home=${root}`,
-    REA_ANALYSIS_PROVIDER: "ghidra",
-    REA_GHIDRA_CHECKPOINT_DIR: join(root, "checkpoints"),
+    MAGNT_ANALYSIS_PROVIDER: "ghidra",
+    MAGNT_GHIDRA_CHECKPOINT_DIR: join(root, "checkpoints"),
   };
   for (const name of [
-    "REA_GHIDRA_PROJECT_PATH",
-    "REA_GHIDRA_PROGRAM_NAME",
-    "REA_GHIDRA_SEED_FILE",
-    "REA_GHIDRA_NATIVEAOT_JAR",
-    "REA_GHIDRA_LANGUAGE_ID",
-    "REA_GHIDRA_COMPILER_SPEC_ID",
-    "REA_GHIDRA_DISABLED_ANALYZERS",
-    "REA_GHIDRA_ANALYZER_OPTIONS",
+    "MAGNT_GHIDRA_PROJECT_PATH",
+    "MAGNT_GHIDRA_PROGRAM_NAME",
+    "MAGNT_GHIDRA_SEED_FILE",
+    "MAGNT_GHIDRA_NATIVEAOT_JAR",
+    "MAGNT_GHIDRA_LANGUAGE_ID",
+    "MAGNT_GHIDRA_COMPILER_SPEC_ID",
+    "MAGNT_GHIDRA_DISABLED_ANALYZERS",
+    "MAGNT_GHIDRA_ANALYZER_OPTIONS",
   ])
     delete env[name];
   return env;

@@ -44,7 +44,7 @@ export const CUTTER_TOOL_CONTRACTS = [
     ),
     kind: "native-provider",
     description:
-      "Find live REA bridge sessions in Cutter and return document identity and bridge-directory security status. Examines at most 256 descriptors with up to eight concurrent probes; excess capacity returns bridge_directory_capacity_exceeded, not an empty session list. The fixed discovery budget is separate from REA_BRIDGE_MAX_REQUEST_BYTES and cannot be raised at runtime.",
+      "Find live magnt bridge sessions in Cutter and return document identity and bridge-directory security status. Examines at most 256 descriptors with up to eight concurrent probes; excess capacity returns bridge_directory_capacity_exceeded, not an empty session list. The fixed discovery budget is separate from MAGNT_BRIDGE_MAX_REQUEST_BYTES and cannot be raised at runtime.",
     inputSchema: cutterListInputSchema,
     outputSchema: cutterDiscoverySchema,
     examples: [{ title: "List open Cutter instances", input: {} }],
@@ -67,7 +67,7 @@ export const CUTTER_TOOL_CONTRACTS = [
     ),
     kind: "native-provider",
     description:
-      "Run one arbitrary Rizin command in a selected Cutter session; it may persist edits or execute plugin effects. Reports completion uncertainty as Evidence; do not retry automatically. An admitted command retires shared binary analysis: call close_binary first if Ghidra is active, then reopen with open_binary after command effects settle. Call list_cutter_sessions; copy its session_id into session_id and its document_generation into expected_generation. REA_BRIDGE_MAX_REQUEST_BYTES bounds authenticated request/response payloads excluding LF (default 16777216, range 7464..536870887); mismatched client/Cutter budgets refuse dispatch. An out-of-band Cutter without this setting uses the default.",
+      "Run one arbitrary Rizin command in a selected Cutter session; it may persist edits or execute plugin effects. Reports completion uncertainty as Evidence; do not retry automatically. An admitted command retires shared binary analysis: call close_binary first if Ghidra is active, then reopen with open_binary after command effects settle. Call list_cutter_sessions; copy its session_id into session_id and its document_generation into expected_generation. MAGNT_BRIDGE_MAX_REQUEST_BYTES bounds authenticated request/response payloads excluding LF (default 16777216, range 7464..536870887); mismatched client/Cutter budgets refuse dispatch. An out-of-band Cutter without this setting uses the default.",
     inputSchema: cutterCommandInputSchema,
     outputSchema: evidenceResultOf(cutterCommandResultSchema),
     examples: [

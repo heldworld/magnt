@@ -12,7 +12,7 @@ import { VINEFLOWER_PROVIDER_IDENTITY } from "./VineflowerProviderIdentity.js";
 const LIMITATIONS = [
   "The Java view is inferred from JVM bytecode. Original source text, names, comments and build configuration may be missing.",
   "The source inventory covers emitted .java files only. Exit status and file count do not establish complete class or method reconstruction; review diagnostics and source-level decompiler failure comments.",
-  "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by REA.",
+  "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by magnt.",
   "Dependency resolution uses the explicitly selected classpath and the local decompiler runtime. Missing dependencies can limit reconstruction.",
 ] as const;
 

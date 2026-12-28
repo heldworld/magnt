@@ -28,7 +28,7 @@ cliTest.for(["codex", "cursor"] as const)(
       XDG_CONFIG_HOME: join(home, ".config"),
       XDG_DATA_HOME: join(home, ".local/share"),
       XDG_CACHE_HOME: join(home, ".cache"),
-      REA_MCP_TOOL_CATALOG_PROFILE: undefined,
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: undefined,
     };
     const setup = (approval: string, ...profiles: (string | undefined)[]) =>
       cli.run({
@@ -50,9 +50,9 @@ cliTest.for(["codex", "cursor"] as const)(
       client === "codex" ? parseToml(text) : JSON.parse(text);
     const setting =
       client === "codex"
-        ? "mcp_servers.rea.env.REA_MCP_TOOL_CATALOG_PROFILE"
-        : "mcpServers.rea.env.REA_MCP_TOOL_CATALOG_PROFILE";
-    const backup = `${config}.rea.backup`;
+        ? "mcp_servers.magnt.env.MAGNT_MCP_TOOL_CATALOG_PROFILE"
+        : "mcpServers.magnt.env.MAGNT_MCP_TOOL_CATALOG_PROFILE";
+    const backup = `${config}.magnt.backup`;
     const planned = await setup("--dry-run", "hot-cold");
     expect(planned.exitCode, planned.stderr).toBe(0);
     expect(planned.json).toMatchObject({
@@ -60,7 +60,7 @@ cliTest.for(["codex", "cursor"] as const)(
       plannedActions: [
         expect.objectContaining({
           detail: expect.stringContaining(
-            "REA_MCP_TOOL_CATALOG_PROFILE=hot-cold",
+            "MAGNT_MCP_TOOL_CATALOG_PROFILE=hot-cold",
           ),
         }),
       ],
@@ -115,7 +115,7 @@ cliTest.for(["codex", "cursor"] as const)(
         XDG_CONFIG_HOME: join(home, ".config"),
         XDG_DATA_HOME: join(home, ".local/share"),
         XDG_CACHE_HOME: join(home, ".cache"),
-        REA_MCP_TOOL_CATALOG_PROFILE: undefined,
+        MAGNT_MCP_TOOL_CATALOG_PROFILE: undefined,
       },
     });
     expect(result.exitCode, result.stderr).toBe(0);
@@ -127,8 +127,8 @@ cliTest.for(["codex", "cursor"] as const)(
     const parsed = client === "codex" ? parseToml(text) : JSON.parse(text);
     expect(parsed).not.toHaveProperty(
       client === "codex"
-        ? "mcp_servers.rea.env.REA_MCP_TOOL_CATALOG_PROFILE"
-        : "mcpServers.rea.env.REA_MCP_TOOL_CATALOG_PROFILE",
+        ? "mcp_servers.magnt.env.MAGNT_MCP_TOOL_CATALOG_PROFILE"
+        : "mcpServers.magnt.env.MAGNT_MCP_TOOL_CATALOG_PROFILE",
     );
   },
 );
@@ -159,16 +159,16 @@ cliTest(
           HOME: home,
           USERPROFILE: home,
           DSH_HOME: dshHome,
-          REA_MCP_TOOL_CATALOG_PROFILE: undefined,
+          MAGNT_MCP_TOOL_CATALOG_PROFILE: undefined,
         },
       });
     const read = () => readFile(config, "utf8");
-    const setting = "env.REA_MCP_TOOL_CATALOG_PROFILE";
+    const setting = "env.MAGNT_MCP_TOOL_CATALOG_PROFILE";
 
     const upfront = await setup("--yes");
     expect(upfront.exitCode, upfront.stderr).toBe(0);
     const initial = await read();
-    const registration = parseDshCordisDocument(initial).servers.rea;
+    const registration = parseDshCordisDocument(initial).servers.magnt;
     expect(registration).toMatchObject({ transport: "stdio" });
     expect(registration).not.toHaveProperty(setting);
     expect(initial).toContain(original);
@@ -179,7 +179,7 @@ cliTest(
       plannedActions: [
         expect.objectContaining({
           detail: expect.stringContaining(
-            "REA_MCP_TOOL_CATALOG_PROFILE=hot-cold",
+            "MAGNT_MCP_TOOL_CATALOG_PROFILE=hot-cold",
           ),
         }),
       ],
@@ -189,7 +189,7 @@ cliTest(
     const optedIn = await setup("--yes", "hot-cold");
     expect(optedIn.exitCode, optedIn.stderr).toBe(0);
     const saved = await read();
-    expect(parseDshCordisDocument(saved).servers.rea).toHaveProperty(
+    expect(parseDshCordisDocument(saved).servers.magnt).toHaveProperty(
       setting,
       "hot-cold",
     );
@@ -201,7 +201,7 @@ cliTest(
     const restored = await setup("--yes", "full");
     expect(restored.exitCode, restored.stderr).toBe(0);
     const full = await read();
-    expect(parseDshCordisDocument(full).servers.rea).toHaveProperty(
+    expect(parseDshCordisDocument(full).servers.magnt).toHaveProperty(
       setting,
       "full",
     );
@@ -234,8 +234,8 @@ cliTest(
           XDG_CONFIG_HOME: join(home, ".config"),
           XDG_DATA_HOME: join(home, ".local/share"),
           XDG_CACHE_HOME: join(home, ".cache"),
-          REA_MCP_TOOL_FAMILIES: undefined,
-          REA_MCP_TOOL_CATALOG_PROFILE: undefined,
+          MAGNT_MCP_TOOL_FAMILIES: undefined,
+          MAGNT_MCP_TOOL_CATALOG_PROFILE: undefined,
         },
       });
     for (const invalid of [
@@ -254,7 +254,7 @@ cliTest(
       plannedActions: [
         expect.objectContaining({
           detail: expect.stringContaining(
-            "REA_MCP_TOOL_FAMILIES=browser,electron,javascript-runtime,session",
+            "MAGNT_MCP_TOOL_FAMILIES=browser,electron,javascript-runtime,session",
           ),
         }),
       ],
@@ -272,10 +272,10 @@ cliTest(
     const registration = (families: string) => ({
       caller_choice: true,
       mcpServers: {
-        rea: {
+        magnt: {
           env: {
-            REA_MCP_TOOL_FAMILIES: families,
-            REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+            MAGNT_MCP_TOOL_FAMILIES: families,
+            MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
           },
         },
       },
@@ -283,7 +283,7 @@ cliTest(
     expect(await read()).toMatchObject(
       registration("browser,electron,javascript-runtime,session"),
     );
-    expect(await readFile(config + ".rea.backup", "utf8")).toBe(original);
+    expect(await readFile(config + ".magnt.backup", "utf8")).toBe(original);
     for (const args of [[], ["--tool-pack", "web"]]) {
       const repeat = await setup("--yes", ...args);
       expect(repeat.json).toMatchObject({

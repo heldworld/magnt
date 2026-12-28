@@ -49,7 +49,7 @@ if (!["linux", "darwin"].includes(process.platform))
   );
 const installation = await requireVerifierGhidraInstallation(process.env);
 
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 await requireLaneToolchain("dol");
 const {
@@ -82,7 +82,7 @@ async function languageInstalled(languageId) {
 async function runPass({ fixture, languageOverride, label, layout }) {
   const env = { ...baseEnv };
   if (languageOverride !== undefined)
-    env.REA_GHIDRA_LANGUAGE_ID = languageOverride;
+    env.MAGNT_GHIDRA_LANGUAGE_ID = languageOverride;
   const { client, transport, readStderr } = createGhidraVerifierMcpSession(
     entrypoint,
     env,
@@ -276,7 +276,7 @@ try {
       );
     } else {
       console.log(
-        `skipped: ${GEKKO_LANGUAGE} (not in the Ghidra installation catalog that REA admits); stock lane still verified`,
+        `skipped: ${GEKKO_LANGUAGE} (not in the Ghidra installation catalog that magnt admits); stock lane still verified`,
       );
     }
   }, [

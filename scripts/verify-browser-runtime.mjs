@@ -5,10 +5,10 @@ import { verifyBrowserRuntime } from "./lib/browser-runtime-e2e.mjs";
 import { verifyBrowserWorkers } from "./lib/browser-worker-e2e.mjs";
 import { createVerifierRun, completeVerifierRun } from "./lib/verifier-run.mjs";
 
-const executable = process.env.REA_BROWSER_EXECUTABLE;
+const executable = process.env.MAGNT_BROWSER_EXECUTABLE;
 if (executable === undefined)
   throw new Error(
-    "verify:browser:runtime requires caller-supplied REA_BROWSER_EXECUTABLE",
+    "verify:browser:runtime requires caller-supplied MAGNT_BROWSER_EXECUTABLE",
   );
 if (process.platform !== "win32") {
   try {

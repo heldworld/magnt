@@ -73,7 +73,7 @@ const target = (
 });
 
 const ADMITTED =
-  "REA opens an Xtensa ELF in Ghidra only when its .xtensa.info section declares PC-relative literals (USE_ABSOLUTE_LITERALS=0) and the windowed (ABI=0) or call0 (ABI=1) ABI. No setting changes this check.";
+  "magnt opens an Xtensa ELF in Ghidra only when its .xtensa.info section declares PC-relative literals (USE_ABSOLUTE_LITERALS=0) and the windowed (ABI=0) or call0 (ABI=1) ABI. No setting changes this check.";
 const CALL0 = { abi: { status: "declared", abi: "call0" } } as const;
 const DUPLICATE_LITERALS =
   "The Xtensa_Info note declares USE_ABSOLUTE_LITERALS more than once.";
@@ -226,7 +226,7 @@ const session = (
   reported: GhidraXtensaCall0Report | undefined,
   existingProject = false,
 ) => ({
-  name: "REA Ghidra bridge" as const,
+  name: "magnt Ghidra bridge" as const,
   run_id: "11111111-1111-4111-8111-111111111111",
   profile_digest: "b".repeat(64),
   provider: { id: "ghidra" as const, version: "12.2" },
@@ -267,7 +267,7 @@ const call0Session = async (
 ) => {
   const counts = { starts: 0, calls: 0, closes: 0 };
   const launches: GhidraClientOptions[] = [];
-  const existingProject = environment.REA_GHIDRA_PROJECT_PATH !== undefined;
+  const existingProject = environment.MAGNT_GHIDRA_PROJECT_PATH !== undefined;
   const provider = ghidra(environment, (options) => {
     launches.push(options);
     return {
@@ -349,7 +349,7 @@ describe("Ghidra Xtensa call0 prototype", () => {
       ]),
     );
     expect(limitations).toContain(
-      "Call0 prototype outcome: REA assigned __call0 to 4 functions (external functions included; thunks follow their targets) and 1 function definitions.",
+      "Call0 prototype outcome: magnt assigned __call0 to 4 functions (external functions included; thunks follow their targets) and 1 function definitions.",
     );
   });
 
@@ -403,7 +403,7 @@ describe("Ghidra Xtensa call0 prototype", () => {
       target(CALL0),
       CALL0_REPORT,
       target(CALL0),
-      { REA_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
+      { MAGNT_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
     );
     expect(profile.parameters).toMatchObject({
       import_mode: "existing-project-private-copy",
@@ -458,15 +458,17 @@ describe("Ghidra Xtensa hardware loops", () => {
 
   it("names the language setting that does not fit an Xtensa file", async () => {
     const refused = await ghidra({
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
     }).resolveAnalysisProfile(target());
     expect(refused).toMatchObject({
       ok: false,
       error: {
         settings: [
           {
-            setting: "REA_GHIDRA_LANGUAGE_ID",
-            constraint: expect.stringContaining("Unset REA_GHIDRA_LANGUAGE_ID"),
+            setting: "MAGNT_GHIDRA_LANGUAGE_ID",
+            constraint: expect.stringContaining(
+              "Unset MAGNT_GHIDRA_LANGUAGE_ID",
+            ),
           },
         ],
       },

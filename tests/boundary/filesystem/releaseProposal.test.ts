@@ -45,7 +45,7 @@ const createFixtureGitHub = (
 ) =>
   upstream.GitHub.create({
     owner: "fixture",
-    repo: "rea",
+    repo: "magnt",
     defaultBranch: "main",
     logger: silent,
     fetch,
@@ -81,7 +81,7 @@ it.each(["GET", "PUT"])(
       status: 500,
       request: {
         method,
-        url: "https://api.github.com/repos/fixture/rea/contents/release-notes.md?ref=private-ref",
+        url: "https://api.github.com/repos/fixture/magnt/contents/release-notes.md?ref=private-ref",
         headers: { authorization: "secret" },
       },
     });
@@ -96,7 +96,7 @@ it("reports only safe request metadata from a wrapped ref update error", () => {
     status: 500,
     request: {
       method: "PATCH",
-      url: "https://api.github.com/repos/fixture/rea/git/refs/heads/proposal?token=private",
+      url: "https://api.github.com/repos/fixture/magnt/git/refs/heads/proposal?token=private",
       headers: { authorization: "secret" },
     },
   });
@@ -133,7 +133,7 @@ it("preserves the existing overflow notes if their replacement fails", async () 
   const createNewBranch = vi.fn();
   const forkBranch = vi.fn();
   const github = {
-    repository: { owner: "fixture", repo: "rea" },
+    repository: { owner: "fixture", repo: "magnt" },
     getBranchSha: vi.fn().mockResolvedValue("existing-branch"),
     createNewBranch,
     forkBranch,
@@ -166,7 +166,7 @@ it("creates overflow notes on a new branch without requiring an existing file", 
   });
   const createNewBranch = vi.fn();
   const github = {
-    repository: { owner: "fixture", repo: "rea" },
+    repository: { owner: "fixture", repo: "magnt" },
     getBranchSha: vi
       .fn()
       .mockResolvedValueOnce(undefined)
@@ -245,7 +245,7 @@ it.each([
       write.mockRejectedValue(unavailable);
 
     const github = {
-      repository: { owner: "fixture", repo: "rea" },
+      repository: { owner: "fixture", repo: "magnt" },
       getBranchSha,
       createNewBranch: vi.fn(),
       octokit: {
@@ -290,9 +290,9 @@ it.each([true, false])(
     const github = await createFixtureGitHub(async (input, options) => {
       const { pathname } = new URL(input);
       expect(options.method).toBe("GET");
-      if (pathname === "/repos/fixture/rea/git/trees/main")
+      if (pathname === "/repos/fixture/magnt/git/trees/main")
         return respond({ tree: [{ path, sha: baseline, type: "blob" }] });
-      expect(pathname).toBe(`/repos/fixture/rea/git/blobs/${baseline}`);
+      expect(pathname).toBe(`/repos/fixture/magnt/git/blobs/${baseline}`);
       reads += 1;
       return respond({
         sha: baseline,
@@ -321,11 +321,11 @@ it.each([0, 12])(
     let reads = 0;
     const github = await createFixtureGitHub(async (input) => {
       const { pathname } = new URL(input);
-      if (pathname === "/repos/fixture/rea/git/trees/main")
+      if (pathname === "/repos/fixture/magnt/git/trees/main")
         return respond({
           tree: [{ path: "CHANGELOG.md", sha: baseline, type: "blob" }],
         });
-      expect(pathname).toBe(`/repos/fixture/rea/git/blobs/${baseline}`);
+      expect(pathname).toBe(`/repos/fixture/magnt/git/blobs/${baseline}`);
       reads += 1;
       return respond({
         sha: baseline,
@@ -364,13 +364,13 @@ it.each([
     const github = await createFixtureGitHub(async (input, options) => {
       const { pathname } = new URL(input);
       expect(options.method).toBe("GET");
-      if (pathname === `/repos/fixture/rea/git/trees/${branch}`) {
+      if (pathname === `/repos/fixture/magnt/git/trees/${branch}`) {
         reads.push(pathname);
         const responseStatus = statuses[reads.length - 1];
         if (responseStatus !== 200) return respond({}, responseStatus);
         return respond({ tree: [{ path, sha: baseline, type: "blob" }] });
       }
-      expect(pathname).toBe(`/repos/fixture/rea/git/blobs/${baseline}`);
+      expect(pathname).toBe(`/repos/fixture/magnt/git/blobs/${baseline}`);
       return respond({
         sha: baseline,
         content: Buffer.from(notes).toString("base64"),
@@ -470,14 +470,14 @@ function historyPage(
 }
 
 function releaseRecord(version: string, sha = baseline) {
-  const tagName = `rea-agents-${version}`;
+  const tagName = `magnt-${version}`;
   return {
     name: version,
     tag: { name: tagName },
     tagCommit: { oid: sha },
     description: "",
     isDraft: false,
-    url: `https://github.com/fixture/rea/releases/tag/${tagName}`,
+    url: `https://github.com/fixture/magnt/releases/tag/${tagName}`,
   };
 }
 
@@ -500,7 +500,7 @@ const defaultConfiguration = {
   "include-v-in-tag": false,
   packages: {
     ".": {
-      "package-name": "rea-agents",
+      "package-name": "magnt",
       "extra-files": [{ type: "generic", path: "version.txt" }],
     },
   },
@@ -514,11 +514,11 @@ function releaseFileEntries(
     "release-please-config.json": configuration,
     ".release-please-manifest.json": releasedVersions,
     "package.json": {
-      name: "rea-agents",
+      name: "magnt",
       version: releasedVersions["."] ?? "0.0.0",
     },
     "pkg/package.json": {
-      name: "rea-agents",
+      name: "magnt",
       version: releasedVersions.pkg ?? "0.0.0",
     },
   };
@@ -566,8 +566,8 @@ async function releaseFixture({
       method: options.method ?? "GET",
       pathname: url.pathname,
     });
-    if (url.pathname === "/repos/fixture/rea/tags") return respond(tags);
-    if (url.pathname === "/repos/fixture/rea/releases/generate-notes") {
+    if (url.pathname === "/repos/fixture/magnt/tags") return respond(tags);
+    if (url.pathname === "/repos/fixture/magnt/releases/generate-notes") {
       return respond({ body: "Generated release notes" });
     }
     if (url.pathname === "/graphql") {
@@ -613,7 +613,7 @@ async function releaseFixture({
       }
       return respond(historyPage(commits, query.variables, pullRequest));
     }
-    if (url.pathname === "/repos/fixture/rea/git/trees/main") {
+    if (url.pathname === "/repos/fixture/magnt/git/trees/main") {
       return respond({
         truncated: false,
         sha: baseline,
@@ -626,7 +626,7 @@ async function releaseFixture({
         })),
       });
     }
-    const blobPrefix = "/repos/fixture/rea/git/blobs/";
+    const blobPrefix = "/repos/fixture/magnt/git/blobs/";
     if (url.pathname.startsWith(blobPrefix)) {
       const entry = entries.find(
         (item) => item.sha === url.pathname.slice(blobPrefix.length),
@@ -639,7 +639,7 @@ async function releaseFixture({
         size: entry.text.length,
       });
     }
-    const commitPath = "/repos/fixture/rea/commits/";
+    const commitPath = "/repos/fixture/magnt/commits/";
     if (url.pathname.startsWith(commitPath)) {
       const commit = commits.find(
         (item) => item.sha === url.pathname.slice(commitPath.length),
@@ -673,13 +673,13 @@ const mergedRelease = {
   merge_commit_sha: latest,
   base: { ref: "main" },
   head: {
-    ref: "release-please--branches--main--components--rea-agents",
-    repo: { full_name: "fixture/rea" },
+    ref: "release-please--branches--main--components--magnt",
+    repo: { full_name: "fixture/magnt" },
   },
   labels: [],
 };
 const proposalContext = {
-  repository: "fixture/rea",
+  repository: "fixture/magnt",
   sourceSha: latest,
   targetBranch: "main",
   eventName: "push",
@@ -734,7 +734,7 @@ it.each([
     prs: [
       {
         ...mergedRelease,
-        head: { ...mergedRelease.head, repo: { full_name: "fork/rea" } },
+        head: { ...mergedRelease.head, repo: { full_name: "fork/magnt" } },
       },
     ],
   },
@@ -901,7 +901,7 @@ it("keeps real associated PR metadata, body overrides and attribution", async ()
   const candidates = await fixture.manifest.buildPullRequests();
   const body = candidates[0]?.body.toString();
   expect(body).toContain("attributed override");
-  expect(body).toContain("https://github.com/fixture/rea/issues/42");
+  expect(body).toContain("https://github.com/fixture/magnt/issues/42");
   expect(body).not.toContain("direct change");
   const commits = [];
   for await (const commit of fixture.github.mergeCommitIterator("main", {
@@ -1001,7 +1001,7 @@ it.each([
     name: "package exclusion",
     config: {
       packages: {
-        ".": { "package-name": "rea-agents", "exclude-paths": ["docs"] },
+        ".": { "package-name": "magnt", "exclude-paths": ["docs"] },
       },
     },
     excluded: true,
@@ -1023,7 +1023,7 @@ it.each([
   },
   {
     name: "subpackage",
-    config: { packages: { pkg: { "package-name": "rea-agents" } } },
+    config: { packages: { pkg: { "package-name": "magnt" } } },
     excluded: true,
   },
 ])("retains file-backed semantics for $name", async ({ config, excluded }) => {
@@ -1103,7 +1103,7 @@ it("uses a tag-only manifest release and excludes older version overrides", asyn
   const fixture = await releaseFixture({
     releasedVersions: { ".": "6.8.0" },
     releases: [],
-    tags: [{ name: "rea-agents-6.8.0", commit: { sha: baseline } }],
+    tags: [{ name: "magnt-6.8.0", commit: { sha: baseline } }],
     commits: [
       { sha: latest, message: "fix: current change", files: ["src/change.ts"] },
       {
@@ -1132,7 +1132,7 @@ it("uses a tag-only manifest release and excludes older version overrides", asyn
   ).toContain("6.9.0");
   expect(
     fixture.requests.some(
-      (request) => request.pathname === "/repos/fixture/rea/tags",
+      (request) => request.pathname === "/repos/fixture/magnt/tags",
     ),
   ).toBe(true);
 });
@@ -1155,12 +1155,12 @@ it("recuts the abandoned patch from the last published manifest version", async 
       },
       {
         sha: "c".repeat(40),
-        message: "chore(main): release rea-agents 6.10.1",
+        message: "chore(main): release magnt 6.10.1",
         files: [".release-please-manifest.json"],
       },
       {
         sha: baseline,
-        message: "chore(main): release rea-agents 6.10.0",
+        message: "chore(main): release magnt 6.10.0",
         files: [".release-please-manifest.json"],
       },
     ],
@@ -1359,7 +1359,7 @@ it("preserves complete mixed bootstrap history with all known release boundaries
     releasedVersions: { ".": "6.7.0", pkg: "0.0.0" },
     config: {
       packages: {
-        ".": { "package-name": "rea-agents" },
+        ".": { "package-name": "magnt" },
         pkg: { "package-name": "unreleased" },
       },
     },

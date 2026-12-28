@@ -11,7 +11,7 @@ export const unknownFridaSession = (
     operation,
     {
       conformsToInputContract: true,
-      userMessage: `No Frida session ${sessionId} is held by this REA server.`,
+      userMessage: `No Frida session ${sessionId} is held by this magnt server.`,
       remediationAction:
         "Use a session_id that start_frida_session returned in this server process; close_frida_session releases a session's ID. Call start_frida_session to begin a new session.",
     },

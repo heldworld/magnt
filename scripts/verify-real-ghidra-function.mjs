@@ -305,7 +305,7 @@ export async function verifyDebugFunctionOperations(
   const main =
     findValue(procedures, "main") ?? requireProcedure(procedures, "entry");
   const entryString = strings.find(
-    (item) => item.value === "REA_GHIDRA_INVENTORY_ENTRY",
+    (item) => item.value === "MAGNT_GHIDRA_INVENTORY_ENTRY",
   );
   if (entryString === undefined)
     throw new Error("Ghidra debug string function probe is unavailable");
@@ -349,7 +349,7 @@ export async function verifyDebugFunctionOperations(
     throw new Error("Direct call target resolution drifted");
   const missingType = await functionCall(client, "inspect_native_data_type", {
     document: null,
-    type: "/REA_MISSING_TYPE",
+    type: "/MAGNT_MISSING_TYPE",
   });
   if (missingType.status !== "unavailable")
     throw new Error("Missing native type was not explicit");
@@ -582,7 +582,7 @@ async function analyzeEntryDossier(client, entry, branch, indirect) {
   assertDossier(entryDossier, {
     address: entry.address,
     expectedCallees: [branch.address, indirect.address],
-    expectedString: "REA_GHIDRA_INVENTORY_ENTRY",
+    expectedString: "MAGNT_GHIDRA_INVENTORY_ENTRY",
     requireAssembly: true,
   });
   return entryDossier;
@@ -709,7 +709,7 @@ export async function verifyStrippedFunctionOperations(client, entryString) {
   });
   assertDossier(dossier, {
     address: procedure.address,
-    expectedString: "REA_GHIDRA_INVENTORY_ENTRY",
+    expectedString: "MAGNT_GHIDRA_INVENTORY_ENTRY",
     requireAssembly: true,
   });
   if (matchesSymbol(dossier.procedure.name, "rea_ghidra_inventory_entry"))
@@ -727,7 +727,7 @@ export async function verifyCrossFormatOperations({
   strings,
 }) {
   const message = strings.find(
-    (item) => item.value === "REA_GHIDRA_CROSS_FORMAT",
+    (item) => item.value === "MAGNT_GHIDRA_CROSS_FORMAT",
   );
   if (message === undefined)
     throw new Error(`${variant} string inventory missed the source oracle`);
@@ -772,7 +772,7 @@ export async function verifyCrossFormatOperations({
   });
   assertDossier(stringDossier, {
     address: messageOwner.procedure.address,
-    expectedString: "REA_GHIDRA_CROSS_FORMAT",
+    expectedString: "MAGNT_GHIDRA_CROSS_FORMAT",
   });
 
   const branchAddress = await findCrossBranchAddress(client, variant, callees);
@@ -854,7 +854,7 @@ export async function verifyNativeTypeLayout(client, typeNames) {
     payload.fields.length !== 2 ||
     state.kind !== "enum" ||
     !state.members.some(
-      (member) => member.name === "REA_FIXTURE_READY" && member.value === "3",
+      (member) => member.name === "MAGNT_FIXTURE_READY" && member.value === "3",
     )
   )
     throw new Error("Nested union or enum layout drifted");

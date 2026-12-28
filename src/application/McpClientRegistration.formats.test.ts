@@ -31,7 +31,7 @@ it.each([
   {
     format: "json",
     id: "cursor",
-    text: '{"mcpServers":{"rea":{"url":"https://fixture.invalid","type":"http","env":{"KEEP":"1"},"enabled":false}}}',
+    text: '{"mcpServers":{"magnt":{"url":"https://fixture.invalid","type":"http","env":{"KEEP":"1"},"enabled":false}}}',
     expected: {
       type: undefined,
       command: launcher.command,
@@ -43,7 +43,7 @@ it.each([
   {
     format: "fx",
     id: "fx",
-    text: '{"mcp":{"rea":{"url":"https://fixture.invalid","type":"http","environment":{"KEEP":"1"},"enabled":false}}}',
+    text: '{"mcp":{"magnt":{"url":"https://fixture.invalid","type":"http","environment":{"KEEP":"1"},"enabled":false}}}',
     expected: {
       type: "local",
       command: [launcher.command, ...launcher.args],
@@ -54,7 +54,7 @@ it.each([
   {
     format: "kilo",
     id: "kilo-code",
-    text: '{"mcp":{"rea":{"url":"https://fixture.invalid","type":"remote","environment":{"KEEP":"1"},"enabled":false}}}',
+    text: '{"mcp":{"magnt":{"url":"https://fixture.invalid","type":"remote","environment":{"KEEP":"1"},"enabled":false}}}',
     expected: {
       type: "local",
       command: [launcher.command, ...launcher.args],
@@ -65,7 +65,7 @@ it.each([
   {
     format: "zed",
     id: "zed",
-    text: '{"context_servers":{"rea":{"url":"https://fixture.invalid","type":"http","env":{"KEEP":"1"},"enabled":false}}}',
+    text: '{"context_servers":{"magnt":{"url":"https://fixture.invalid","type":"http","env":{"KEEP":"1"},"enabled":false}}}',
     expected: {
       source: undefined,
       type: "http",
@@ -95,7 +95,7 @@ it.each([
         : format === "zed"
           ? "context_servers"
           : "mcp";
-    const entry = document[key].rea;
+    const entry = document[key].magnt;
     expect(entry).not.toHaveProperty("url");
     for (const [key, value] of Object.entries(expected)) {
       if (value === undefined) expect(entry).not.toHaveProperty(key);
@@ -108,7 +108,7 @@ it.skipIf(process.platform === "win32")(
   "secures fx permissions on owned directory and staged file, including a semantic no-op",
   async () => {
     const { path, directory } = await settingsFixture(
-      '{"mcp":{"rea":{"type":"local","command":["/fixture/server path","","a\'b","--mcp"],"enabled":true}}}',
+      '{"mcp":{"magnt":{"type":"local","command":["/fixture/server path","","a\'b","--mcp"],"enabled":true}}}',
     );
     await chmod(directory, 0o755);
     await chmod(path, 0o644);
@@ -149,28 +149,28 @@ it.skipIf(process.platform === "win32")(
 it.each([
   {
     name: "V1 explicit disable",
-    text: '{"mcp":{"rea":{"type":"local","command":["old"],"enabled":false,"environment":{"KEEP":"1"}}}}',
+    text: '{"mcp":{"magnt":{"type":"local","command":["old"],"enabled":false,"environment":{"KEEP":"1"}}}}',
     native: false,
   },
   {
     name: "V1 disabled flag without enabled override",
-    text: '{"mcp":{"rea":{"type":"local","command":["old"],"disabled":true,"environment":{"KEEP":"1"}}}}',
+    text: '{"mcp":{"magnt":{"type":"local","command":["old"],"disabled":true,"environment":{"KEEP":"1"}}}}',
     native: false,
     disabledOnly: true,
   },
   {
     name: "native V2 explicit disable",
-    text: '{"mcp":{"servers":{"rea":{"type":"local","command":["old"],"disabled":true,"environment":{"KEEP":"1"}}}}}',
+    text: '{"mcp":{"servers":{"magnt":{"type":"local","command":["old"],"disabled":true,"environment":{"KEEP":"1"}}}}}',
     native: true,
   },
   {
     name: "V1 disable migrated into native V2",
-    text: '{"mcp":{"rea":{"type":"local","command":["old"],"enabled":false,"environment":{"KEEP":"1"}},"servers":{"peer":{"type":"local","command":["peer"]}}}}',
+    text: '{"mcp":{"magnt":{"type":"local","command":["old"],"enabled":false,"environment":{"KEEP":"1"}},"servers":{"peer":{"type":"local","command":["peer"]}}}}',
     native: true,
   },
   {
     name: "V1 disabled fallback migrated into native V2",
-    text: '{"mcp":{"rea":{"type":"local","command":["old"],"disabled":true,"environment":{"KEEP":"1"}},"servers":{"peer":{"type":"local","command":["peer"]}}}}',
+    text: '{"mcp":{"magnt":{"type":"local","command":["old"],"disabled":true,"environment":{"KEEP":"1"}},"servers":{"peer":{"type":"local","command":["peer"]}}}}',
     native: true,
   },
 ])(
@@ -187,12 +187,12 @@ it.each([
       status: "configured",
     });
     const document = JSON.parse(await readFile(path, "utf8"));
-    const entry = native ? document.mcp.servers.rea : document.mcp.rea;
+    const entry = native ? document.mcp.servers.magnt : document.mcp.magnt;
     expect(entry.command).toEqual([launcher.command, ...launcher.args]);
     expect(entry.environment).toEqual({ KEEP: "1" });
     if (native) {
       expect(entry.disabled).toBe(true);
-      expect(document.mcp).not.toHaveProperty("rea");
+      expect(document.mcp).not.toHaveProperty("magnt");
     } else if ("disabledOnly" in control) {
       expect(entry.disabled).toBe(true);
       expect(entry.enabled).not.toBe(true);
@@ -205,8 +205,8 @@ it.each([false, true])(
   async (native) => {
     const row = (id: string) =>
       `{"type":"local","command":["old"],"enabled":false,"future_policy":{"id":${id}}}`;
-    const table = native ? `"rea":${row("9007199254740997")}` : "";
-    const original = `{"mcp":{"rea":${row("9007199254740995")},"rea":${row("9007199254740993")},"servers":{${table}}}}`;
+    const table = native ? `"magnt":${row("9007199254740997")}` : "";
+    const original = `{"mcp":{"magnt":${row("9007199254740995")},"magnt":${row("9007199254740993")},"servers":{${table}}}}`;
     const { path } = await settingsFixture(original);
     const client = globalClient(path, "opencode", "opencode");
     expect(
@@ -217,8 +217,8 @@ it.each([false, true])(
       native ? "9007199254740997" : "9007199254740993",
     ]);
     const { mcp } = JSON.parse(written);
-    expect(mcp).not.toHaveProperty("rea");
-    expect(mcp.servers.rea.command).toEqual([
+    expect(mcp).not.toHaveProperty("magnt");
+    expect(mcp.servers.magnt.command).toEqual([
       launcher.command,
       ...launcher.args,
     ]);
@@ -246,7 +246,7 @@ it.each([
   "retains native Goose defaults and explicit policy for $name",
   async ({ entry, enabled, envs }) => {
     const { path } = await settingsFixture(
-      `extensions:\n  rea: ${entry}\nfeature: on\n`,
+      `extensions:\n  magnt: ${entry}\nfeature: on\n`,
     );
     expect(
       await registerMcpClientOnHost(
@@ -261,8 +261,8 @@ it.each([
     );
     expect(document.feature).toBe("on");
     expect(document.extensions).toMatchObject({
-      rea: {
-        name: "rea",
+      magnt: {
+        name: "magnt",
         type: "stdio",
         cmd: launcher.command,
         args: launcher.args,
@@ -270,7 +270,7 @@ it.each([
         envs,
       },
     });
-    expect(document.extensions).not.toHaveProperty("rea.env");
+    expect(document.extensions).not.toHaveProperty("magnt.env");
   },
 );
 
@@ -300,7 +300,7 @@ it.runIf(process.platform === "win32")(
       },
     });
     const published = await readFile(path, "utf8");
-    expect(JSON.parse(published).mcpServers.rea.command).toEqual([
+    expect(JSON.parse(published).mcpServers.magnt.command).toEqual([
       launcher.command,
       ...launcher.args,
     ]);
@@ -322,12 +322,12 @@ const copilotProject = (path: string, directory: string) => ({
 const oldCopilotEntry = {
   type: "stdio",
   command: "npx",
-  args: ["-y", "rea-agents@5.0.0", "mcp"],
+  args: ["-y", "magnt@5.0.0", "mcp"],
   tools: ["keep"],
 };
 const newCopilotLauncher = {
   command: "npx",
-  args: ["-y", "rea-agents@latest", "mcp"],
+  args: ["-y", "magnt@latest", "mcp"],
 };
 it.each([
   { form: "bare", extra: {}, wrapped: false, tool: "bare" },
@@ -339,7 +339,7 @@ it.each([
   },
   {
     form: "both owned",
-    extra: { mcpServers: { rea: oldCopilotEntry } },
+    extra: { mcpServers: { magnt: oldCopilotEntry } },
     wrapped: true,
     tool: "keep",
   },
@@ -349,7 +349,7 @@ it.each([
     const siblings = { peer: null, $schema: "project.json" };
     const original = JSON.stringify({
       ...siblings,
-      rea: { ...oldCopilotEntry, tools: ["bare"] },
+      magnt: { ...oldCopilotEntry, tools: ["bare"] },
       ...extra,
     });
     const { path, directory } = await settingsFixture(original);
@@ -364,12 +364,12 @@ it.each([
       ok: true,
       value: { status: "configured" },
     });
-    const rea = { ...oldCopilotEntry, ...newCopilotLauncher, tools: [tool] };
+    const magnt = { ...oldCopilotEntry, ...newCopilotLauncher, tools: [tool] };
     expect(JSON.parse(await readFile(path, "utf8"))).toEqual({
       ...siblings,
-      ...(wrapped ? { mcpServers: { rea } } : { rea }),
+      ...(wrapped ? { mcpServers: { magnt } } : { magnt }),
     });
-    expect(await readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     expect(await register()).toMatchObject({
       ok: true,
       value: { status: "unchanged" },
@@ -379,7 +379,7 @@ it.each([
 
 it("leaves a foreign duplicate behind an owned Copilot project entry untouched", async () => {
   const owned = JSON.stringify(oldCopilotEntry);
-  const original = `{"rea":{"command":"foreign"},"rea":${owned},"mcpServers":{"rea":${owned}}}`;
+  const original = `{"magnt":{"command":"foreign"},"magnt":${owned},"mcpServers":{"magnt":${owned}}}`;
   const { path, directory } = await settingsFixture(original);
   const result = await registerMcpClientOnHost(
     copilotProject(path, directory),
@@ -399,8 +399,8 @@ it.each([false, true])(
   async (wrapped) => {
     const row = (id: string) =>
       `${JSON.stringify(oldCopilotEntry).slice(0, -1)},"metadata":{"id":${id},"scale":1e+03}}`;
-    const table = wrapped ? `"rea":${row("9007199254740997")}` : "";
-    const original = `{"rea":${row("9007199254740995")},"rea":${row("9007199254740993")},"mcpServers":{${table}}}`;
+    const table = wrapped ? `"magnt":${row("9007199254740997")}` : "";
+    const original = `{"magnt":${row("9007199254740995")},"magnt":${row("9007199254740993")},"mcpServers":{${table}}}`;
     const { path, directory } = await settingsFixture(original);
     const register = () =>
       registerMcpClientOnHost(
@@ -419,9 +419,9 @@ it.each([false, true])(
     ]);
     expect(written).toContain("1e+03");
     const document = JSON.parse(written);
-    expect(document).not.toHaveProperty("rea");
-    expect(document.mcpServers.rea).toMatchObject(newCopilotLauncher);
-    expect(await readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(document).not.toHaveProperty("magnt");
+    expect(document.mcpServers.magnt).toMatchObject(newCopilotLauncher);
+    expect(await readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     expect(await register()).toMatchObject({
       ok: true,
       value: { status: "unchanged" },
@@ -430,13 +430,13 @@ it.each([false, true])(
 );
 
 it.each([
-  { rea: { command: "old" }, peer: null },
-  { $schema: "project.json", rea: { url: "https://fixture.invalid" } },
-  { rea: { command: "old" }, mcpServers: {} },
-  { rea: { type: "stdio" } },
-  { rea: { type: "stdio" }, mcpServers: { rea: oldCopilotEntry } },
-  { rea: oldCopilotEntry, mcpServers: { rea: { command: "other" } } },
-  { rea: { command: "old" }, mcpServers: { rea: oldCopilotEntry } },
+  { magnt: { command: "old" }, peer: null },
+  { $schema: "project.json", magnt: { url: "https://fixture.invalid" } },
+  { magnt: { command: "old" }, mcpServers: {} },
+  { magnt: { type: "stdio" } },
+  { magnt: { type: "stdio" }, mcpServers: { magnt: oldCopilotEntry } },
+  { magnt: oldCopilotEntry, mcpServers: { magnt: { command: "other" } } },
+  { magnt: { command: "old" }, mcpServers: { magnt: oldCopilotEntry } },
 ])(
   "leaves mixed Copilot entries with unverified ownership untouched",
   async (document) => {
@@ -453,7 +453,7 @@ it.each([
       error: { message: expect.stringContaining("ownership") },
     });
     expect(await readFile(path, "utf8")).toBe(original);
-    await expect(readFile(`${path}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${path}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -472,7 +472,7 @@ it.each([
       env: { KEEP: "1" },
       tools: ["fixture"],
     };
-    const original = `{\n// retained settings need native strict JSON\n"mcpServers":{"rea":${JSON.stringify(entry)},},\n}\n`;
+    const original = `{\n// retained settings need native strict JSON\n"mcpServers":{"magnt":${JSON.stringify(entry)},},\n}\n`;
     const { path, directory } = await settingsFixture(original);
     const registration = globalClient(path, format, "github-copilot-cli");
     const client =
@@ -492,9 +492,9 @@ it.each([
     );
     expect(first).toMatchObject({ ok: true, value: { status: "configured" } });
     expect(JSON.parse(await readFile(path, "utf8"))).toEqual({
-      mcpServers: { rea: entry },
+      mcpServers: { magnt: entry },
     });
-    expect(await readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     const beforeRepeat = await stat(path);
     expect(
       await registerMcpClientOnHost(client, launcher, undefined, resources),
@@ -581,7 +581,7 @@ it.each(["mcp", "mcpServers"])(
       custom: { retained: true },
     };
     const original = {
-      [key]: { rea: previous, peer: { command: "peer" } },
+      [key]: { magnt: previous, peer: { command: "peer" } },
       theme: "dark",
     };
     const { path } = await settingsFixture(JSON.stringify(original));
@@ -597,14 +597,14 @@ it.each(["mcp", "mcpServers"])(
       ...original,
       [key]: {
         peer: { command: "peer" },
-        rea: { ...previous, command: [launcher.command, ...launcher.args] },
+        magnt: { ...previous, command: [launcher.command, ...launcher.args] },
       },
     });
     const nativeServers = document.mcp ?? document.mcpServers;
     expect(nativeServers.peer).toEqual({ command: "peer" });
-    expect(nativeServers.rea.environment).toEqual({ KEEP: "1" });
-    expect(nativeServers.rea.enabled).toBe(false);
-    expect(nativeServers.rea.command).toEqual([
+    expect(nativeServers.magnt.environment).toEqual({ KEEP: "1" });
+    expect(nativeServers.magnt.enabled).toBe(false);
+    expect(nativeServers.magnt.command).toEqual([
       launcher.command,
       ...launcher.args,
     ]);
@@ -633,7 +633,7 @@ it("creates Fx registrations in the native writer's mcpServers profile table", a
   ).toMatchObject({ ok: true });
   expect(JSON.parse(await readFile(path, "utf8"))).toEqual({
     mcpServers: {
-      rea: {
+      magnt: {
         type: "local",
         command: [launcher.command, ...launcher.args],
         enabled: true,
@@ -665,7 +665,9 @@ it.each([
     expect(result.error.message).toContain("mcp");
     expect(result.error.message).toContain("mcpServers");
     expect(await readFile(path, "utf8")).toBe(original);
-    await expect(readFile(`${path}.rea.backup`, "utf8")).rejects.toMatchObject({
+    await expect(
+      readFile(`${path}.magnt.backup`, "utf8"),
+    ).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -680,17 +682,17 @@ it.each(["mcp", "mcpServers"])(
       enabled: false,
       environment: { KEEP: "1" },
     };
-    const original = `{\n// retained source needs strict Fx JSON\n"${key}":{"rea":${JSON.stringify(entry)},"peer":{"command":"peer"},},\n"theme":"dark",\n}\n`;
+    const original = `{\n// retained source needs strict Fx JSON\n"${key}":{"magnt":${JSON.stringify(entry)},"peer":{"command":"peer"},},\n"theme":"dark",\n}\n`;
     const { path } = await settingsFixture(original);
     const client = globalClient(path, "fx", "fx");
     expect(
       await registerMcpClientOnHost(client, launcher, undefined, resources),
     ).toMatchObject({ ok: true, value: { status: "configured" } });
     expect(JSON.parse(await readFile(path, "utf8"))).toEqual({
-      [key]: { rea: entry, peer: { command: "peer" } },
+      [key]: { magnt: entry, peer: { command: "peer" } },
       theme: "dark",
     });
-    expect(await readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     const beforeRepeat = await stat(path);
     expect(
       await registerMcpClientOnHost(client, launcher, undefined, resources),

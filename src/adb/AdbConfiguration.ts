@@ -26,7 +26,7 @@ import {
 } from "./AdbProcess.js";
 import { classifyLaunchFailure } from "../process/classifyProviderOutcome.js";
 
-export const ADB_BINARY_ENV = "REA_ADB_PATH";
+export const ADB_BINARY_ENV = "MAGNT_ADB_PATH";
 
 const VERSION_TIMEOUT_MS = 10_000;
 
@@ -95,7 +95,7 @@ const resolveWindowsAdb = async (
     throw new AdbConfigurationFailure(
       failure.kind === "missing" ? "binary_missing" : "binary_unresolved",
       failure.kind === "store_alias"
-        ? `The only adb match on PATH is a Microsoft Store app execution alias REA cannot launch: ${failure.path}`
+        ? `The only adb match on PATH is a Microsoft Store app execution alias magnt cannot launch: ${failure.path}`
         : "The adb binary could not be selected from the Windows PATH/PATHEXT",
       failure.kind === "store_alias"
         ? `Install a non-Store adb, or set ${ADB_BINARY_ENV} to an absolute non-Store adb executable.`

@@ -54,7 +54,7 @@ export const artifactExtractionInputSchema = z.strictObject({
   output_root: absoluteLocalPathStringSchema
     .exactOptional()
     .describe(
-      "Absolute destination path on the REA host. It must not exist and its parent must exist. Omit to use a fresh temporary directory. Successful output persists after the call.",
+      "Absolute destination path on the magnt host. It must not exist and its parent must exist. Omit to use a fresh temporary directory. Successful output persists after the call.",
     ),
   occurrence_ids: distinctItems(
     z.array(artifactOccurrenceSchema.shape.occurrence_id).min(1),

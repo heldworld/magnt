@@ -478,7 +478,7 @@ it.each([false, true])(
       await startEndpoint(200, undefined, omitInitialVersion),
     );
     const provider = new JebProvider({
-      environment: { REA_JEB_MCP_URL: endpoint.url.toString() },
+      environment: { MAGNT_JEB_MCP_URL: endpoint.url.toString() },
       connectionFactory: () => endpoint.connection,
     });
     const request = {

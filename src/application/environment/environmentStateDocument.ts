@@ -31,7 +31,7 @@ import {
 import { err, ok, type Result } from "../../domain/result.js";
 import type { EnvironmentState } from "./environmentState.js";
 import { ENVIRONMENT_SERVE_OPERATION } from "./environmentSource.js";
-import { REA_STATE_FORMAT } from "./environmentTools.js";
+import { MAGNT_STATE_FORMAT } from "./environmentTools.js";
 
 export const STATE_INTAKE_LIMIT_BYTES = 32 * 1024 * 1024;
 
@@ -141,7 +141,7 @@ const memberProblem = (path: Path): AnalysisInputIssue => {
       )
     : problem(
         path.slice(0, -1),
-        `has a member ${REA_STATE_FORMAT} does not define`,
+        `has a member ${MAGNT_STATE_FORMAT} does not define`,
       );
 };
 
@@ -158,7 +158,7 @@ const schemaProblem = (
 ): AnalysisInputIssue => {
   const first = projectInputIssues(issues, value)[0];
   if (first === undefined)
-    return problem([], `is not a ${REA_STATE_FORMAT} document`);
+    return problem([], `is not a ${MAGNT_STATE_FORMAT} document`);
   const content = contentIndex(first.path);
   if (
     (content >= 0 && content < first.path.length - 1) ||
@@ -181,7 +181,7 @@ const schemaProblem = (
     message:
       content >= 0 && first.reason !== "invalid_type"
         ? "is not exactly representable JSON"
-        : `is not a valid ${REA_STATE_FORMAT} value for this member`,
+        : `is not a valid ${MAGNT_STATE_FORMAT} value for this member`,
   };
 };
 
@@ -411,7 +411,7 @@ export const parseStateDocument = (
       new AnalysisInputError(
         ENVIRONMENT_SERVE_OPERATION,
         {
-          userMessage: `The document is not a valid ${REA_STATE_FORMAT} state.`,
+          userMessage: `The document is not a valid ${MAGNT_STATE_FORMAT} state.`,
         },
         issue === undefined ? [] : [issue],
       ),

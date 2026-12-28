@@ -498,7 +498,7 @@ const acquireStagedFile = async (
     let failure: unknown;
     let directory: string | undefined;
     try {
-      directory = await mkdtemp(resolve(parent, ".rea-write-"));
+      directory = await mkdtemp(resolve(parent, ".magnt-write-"));
     } catch (cause: unknown) {
       if (reportedSystemCode(cause) !== "ENAMETOOLONG") throw cause;
       failure = cause;

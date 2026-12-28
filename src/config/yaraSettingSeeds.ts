@@ -9,7 +9,7 @@ const seed = (name: keyof typeof YARA_SETTING_BOUNDS) =>
   );
 
 export const YARA_SETTING_SEEDS = {
-  REA_YARA_COMMAND_TIMEOUT_MS: seed("command_timeout_ms"),
-  REA_YARA_MAX_OUTPUT_BYTES: seed("max_output_bytes"),
-  REA_YARA_MAX_MATCHES: seed("max_matches"),
+  MAGNT_YARA_COMMAND_TIMEOUT_MS: seed("command_timeout_ms"),
+  MAGNT_YARA_MAX_OUTPUT_BYTES: seed("max_output_bytes"),
+  MAGNT_YARA_MAX_MATCHES: seed("max_matches"),
 } as const;

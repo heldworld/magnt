@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { pwntoolsInputBytes } from "./pwntoolsInputLimit.js";
-const setting = "REA_PWNTOOLS_MAX_INPUT_BYTES";
+const setting = "MAGNT_PWNTOOLS_MAX_INPUT_BYTES";
 
 describe("pwntools input bound", () => {
   it.each([undefined, 1, 64 * 1024 * 1024, 172_879_872, 1024 * 1024 * 1024])(

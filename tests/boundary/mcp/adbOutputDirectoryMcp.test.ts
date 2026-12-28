@@ -31,7 +31,7 @@ it.skipIf(process.platform === "win32")(
       },
       {
         adbDeviceAnalysis: new AdbProvider({
-          environment: { REA_ADB_PATH: adb },
+          environment: { MAGNT_ADB_PATH: adb },
         }),
       },
     );
@@ -74,7 +74,7 @@ it.skipIf(process.platform === "win32")(
         const cli = spawnSync(
           process.execPath,
           [
-            "scripts/rea.mjs",
+            "scripts/magnt.mjs",
             name.replaceAll("_", "-"),
             "device",
             ...(name === "pull_adb_file" ? ["/sdcard/file"] : []),
@@ -84,7 +84,7 @@ it.skipIf(process.platform === "win32")(
           ],
           {
             encoding: "utf8",
-            env: { ...process.env, REA_ADB_PATH: adb },
+            env: { ...process.env, MAGNT_ADB_PATH: adb },
             timeout: 20_000,
           },
         );

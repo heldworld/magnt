@@ -204,7 +204,7 @@ export class TsharkCaptureProvider implements PacketCapturePort {
       if (output?.ok === false) throw output.error;
       if (!tsharkHostSupported(this.platform))
         throw new Error(
-          "Packet inspection requires Linux with util-linux prlimit and TShark 4.x or 5.x (on PATH or through absolute REA_TSHARK_COMMAND) so expanded captures are processed under an enforced address-space limit.",
+          "Packet inspection requires Linux with util-linux prlimit and TShark 4.x or 5.x (on PATH or through absolute MAGNT_TSHARK_COMMAND) so expanded captures are processed under an enforced address-space limit.",
         );
       const selection = selectWiresharkTool(this.environment, "tshark");
       const configured = locateWiresharkTool(selection, this.environment);
@@ -569,7 +569,7 @@ export class TsharkCaptureProvider implements PacketCapturePort {
         observedOutput: capturedOutput,
         configurationHelp: toolSetupRemediation(
           "tshark",
-          "On Linux, supply TShark 4.x or 5.x on PATH or through absolute REA_TSHARK_COMMAND, and util-linux prlimit through REA_TSHARK_PRLIMIT_COMMAND (default /usr/bin/prlimit).",
+          "On Linux, supply TShark 4.x or 5.x on PATH or through absolute MAGNT_TSHARK_COMMAND, and util-linux prlimit through MAGNT_TSHARK_PRLIMIT_COMMAND (default /usr/bin/prlimit).",
         ),
       });
       result = err(classifyProviderFailure(cause, dialect));

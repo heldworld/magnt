@@ -23,7 +23,7 @@ const createMcp = async (firmwareCalls: string[], profile?: "compact") => {
     { kind: "session", session },
     {
       logger: silentLogger,
-      environment: { ...process.env, REA_MCP_INPUT_SCHEMA_PROFILE: profile },
+      environment: { ...process.env, MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile },
       firmwareAnalysis: {
         execute: async (request) => {
           firmwareCalls.push(request.operation);

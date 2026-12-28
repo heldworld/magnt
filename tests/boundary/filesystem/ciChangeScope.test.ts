@@ -654,7 +654,7 @@ const fixtureLifecycleLanes = {
 };
 
 it.each([
-  "scripts/rea.mjs",
+  "scripts/magnt.mjs",
   "scripts/lib/cli-compiled-runtime.mjs",
   "scripts/lib/cli-process-environment.mjs",
   "scripts/lib/runtime-admission.mjs",
@@ -2291,11 +2291,11 @@ it.each([
     { code: false, docs: true, website: true, package: false },
   ],
   [
-    "docs/assets/rea-showcases.svg",
+    "docs/assets/magnt-showcases.svg",
     { code: false, docs: true, website: true, package: false },
   ],
   [
-    "docs/assets/rea-showcases-dark.svg",
+    "docs/assets/magnt-showcases-dark.svg",
     { code: false, docs: true, website: false, package: false },
   ],
   ["src/domain/skillManifest.ts", { website: true }],
@@ -2519,7 +2519,7 @@ it.each([
     { code: true, apple: true, package: false, runtime: false },
   ],
   [
-    "bridge/native/rea_lldb_tracer.py",
+    "bridge/native/magnt_lldb_tracer.py",
     { code: true, runtime: true, apple: true, python: true },
   ],
   ["tests/conformance/binary-ninja/probe_headless_api.py", { python: true }],
@@ -3331,7 +3331,7 @@ it("selects the JVM source workflow when its shared verification inputs change",
   expect(
     [
       ".github/actions/windows-cross-compiler/action.yml",
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       "scripts/lib/owned-mcp-stdio.mjs",
       "scripts/lib/mcp-verifier-results.mjs",
       "scripts/lib/complete-evidence.mjs",
@@ -3566,7 +3566,7 @@ it.each([
   ".codex-plugin/mcp.json",
   ".cursor-plugin/plugin.json",
   "mcp.json",
-  "assets/rea-plugin.png",
+  "assets/magnt-plugin.png",
 ])("selects package hosts when %s changes", async (path) => {
   const plan = await classifyPaths([path]);
   expect(plan).toMatchObject({

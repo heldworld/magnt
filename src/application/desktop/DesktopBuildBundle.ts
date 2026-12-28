@@ -33,9 +33,9 @@ const MAX_KEY_BYTES = 1024 * 1024;
 const reaPayload = async (
   environment: Readonly<NodeJS.ProcessEnv>,
 ): Promise<ReaPayload> => {
-  const path = environment.REA_BUILD_COMPUTER_REA_ARCHIVE;
+  const path = environment.MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE;
   const reason =
-    "A build computer from a request needs REA_BUILD_COMPUTER_REA_ARCHIVE, the absolute path of a tar archive of a runnable REA whose one top folder holds scripts/rea.mjs, or the archive rea setup --desktop-build packs for this REA version.";
+    "A build computer from a request needs MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE, the absolute path of a tar archive of a runnable magnt whose one top folder holds scripts/magnt.mjs, or the archive magnt setup --desktop-build packs for this magnt version.";
   if (
     path === undefined ||
     !isAbsolute(path) ||
@@ -51,7 +51,7 @@ const reaPayload = async (
       {
         userMessage: reason,
         remediationAction:
-          "Run rea setup --client <client> --desktop-build, or pack a built REA with its production dependencies, set REA_BUILD_COMPUTER_REA_ARCHIVE to the archive and restart REA, or start from an exported bundle folder.",
+          "Run magnt setup --client <client> --desktop-build, or pack a built magnt with its production dependencies, set MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE to the archive and restart magnt, or start from an exported bundle folder.",
       },
     );
   return { kind: "file", path };

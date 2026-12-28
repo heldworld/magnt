@@ -15,7 +15,7 @@ import {
 } from "./outputEnvelope.js";
 
 const ARGUMENT_GUIDANCE =
-  "REA could not read the command arguments. Check the named argument and its expected type, then try again.";
+  "magnt could not read the command arguments. Check the named argument and its expected type, then try again.";
 
 export interface CliCommandFailure {
   readonly code: string;

@@ -329,7 +329,7 @@ it("checks out test sources only for fast PRs and history only for revision comp
     const context = {
       env: { ...changes.env, CI_FULL: String(full) },
       github: { event_name: event, event: { schedule } },
-      vars: { REA_CI_FULL_ON_PUSH: String(fullOnPush) },
+      vars: { MAGNT_CI_FULL_ON_PUSH: String(fullOnPush) },
     };
     const expand = (value: string) =>
       value.replace(/\$\{\{([^}]+)\}\}/gu, (_match, expression: string) =>

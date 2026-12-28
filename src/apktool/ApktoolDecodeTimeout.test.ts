@@ -38,7 +38,7 @@ const YML = [
 ].join("\n");
 const MANIFEST = [
   '<?xml version="1.0" encoding="utf-8" standalone="no"?>',
-  '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.rea.apktool.probe"/>',
+  '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.magnt.apktool.probe"/>',
   "",
 ].join("\n");
 
@@ -111,7 +111,7 @@ it("applies the omitted 600000 ms decode deadline and a selected value on the ne
       ? "C:\\opt\\apktool\\apktool"
       : "/opt/apktool/apktool";
   const provider = new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: command },
+    environment: { MAGNT_APKTOOL_COMMAND: command },
   });
   try {
     const omitted = await decode(provider, path);
@@ -182,8 +182,8 @@ it("clamps an above-cap producer.output_bytes setting to the Apktool capture bud
   const above = String(MAX_APKTOOL_DECODE_OUTPUT_BYTES + 1);
   const seeded = new ApktoolProvider({
     environment: {
-      REA_APKTOOL_COMMAND: command,
-      REA_PRODUCER_OUTPUT_BYTES: above,
+      MAGNT_APKTOOL_COMMAND: command,
+      MAGNT_PRODUCER_OUTPUT_BYTES: above,
     },
   });
   try {
@@ -196,7 +196,7 @@ it("clamps an above-cap producer.output_bytes setting to the Apktool capture bud
 
   outputBudgets.length = 0;
   const runtime = new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: command },
+    environment: { MAGNT_APKTOOL_COMMAND: command },
   });
   try {
     const fromRuntime = await runWithAnalysisOperationSnapshot(

@@ -58,7 +58,7 @@ cliTest(
     const app = await appWithClassNameArchive();
     const cliResult = await cli.run({
       arguments: ["decode-interface-builder", app, "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(cliResult.exitCode, cliResult.stderr).toBe(0);
     const contract = toolContract("decode_interface_builder");
@@ -66,11 +66,11 @@ cliTest(
 
     const transport = new StdioClientTransport({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
       env: {
         PATH: process.env.PATH ?? "",
-        REA_LOG_LEVEL: "silent",
-        REA_ANALYSIS_PROVIDER: "auto",
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_ANALYSIS_PROVIDER: "auto",
       },
       stderr: "pipe",
     });

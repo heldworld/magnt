@@ -49,9 +49,9 @@ const connect = async (
   if (retained !== undefined)
     expect(session.recordEvidence(retained).ok).toBe(true);
   const {
-    REA_AGENT_RESULT_BUDGET_BYTES: _seed,
-    REA_MCP_TOOL_FAMILIES: _families,
-    REA_MCP_MAX_INPUT_ELEMENTS: _inputLimit,
+    MAGNT_AGENT_RESULT_BUDGET_BYTES: _seed,
+    MAGNT_MCP_TOOL_FAMILIES: _families,
+    MAGNT_MCP_MAX_INPUT_ELEMENTS: _inputLimit,
     ...environment
   } = process.env;
   const server = createServer(
@@ -137,7 +137,7 @@ const deliveryOf = (result: {
     readonly delivery: Delivery;
   };
   expect(Object.keys(result._meta ?? {})).not.toContain(
-    "rea/agent-budget-delivery",
+    "magnt/agent-budget-delivery",
   );
   return {
     ...delivery,
@@ -188,10 +188,10 @@ it.each([
   async (families, inputLimit, operation) => {
     const client = await connect(
       {
-        REA_MCP_TOOL_FAMILIES: families,
+        MAGNT_MCP_TOOL_FAMILIES: families,
         ...(inputLimit === undefined
           ? {}
-          : { REA_MCP_MAX_INPUT_ELEMENTS: inputLimit }),
+          : { MAGNT_MCP_MAX_INPUT_ELEMENTS: inputLimit }),
       },
       new ToolResultDelivery(4096),
     );
@@ -499,7 +499,7 @@ it("delivers a retained summary with a cursor when complete Evidence exceeds the
 
   expect(delivery.link).toEqual({
     type: "resource_link",
-    uri: `rea://evidence/${view.parent_evidence_id}`,
+    uri: `magnt://evidence/${view.parent_evidence_id}`,
     name: "complete-evidence",
     title: `Complete inspect_byte_entropy Evidence (${String(delivery.complete_bytes)} bytes)`,
     mimeType: "application/json",
@@ -528,7 +528,7 @@ it.each([
   async ({ budget, source }) => {
     const client = await connect(
       source === "setting"
-        ? { REA_AGENT_RESULT_BUDGET_BYTES: String(budget) }
+        ? { MAGNT_AGENT_RESULT_BUDGET_BYTES: String(budget) }
         : {},
     );
     if (source === "runtime")
@@ -598,7 +598,7 @@ it("delivers and pages a summary that fits the runtime budget", async () => {
 });
 
 it("advertises the summary result in the compact output schema the client validates", async () => {
-  const client = await connect({ REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact" });
+  const client = await connect({ MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact" });
   const { tools } = await client.listTools();
   expect(
     tools.find(({ name }) => name === "inspect_byte_entropy")?.outputSchema,
@@ -618,7 +618,7 @@ it("serves retained Evidence by template only, and refuses an ID this session do
   expect(templates.resourceTemplates).toEqual([
     expect.objectContaining({
       name: "retained-evidence",
-      uriTemplate: "rea://evidence/{evidence_id}",
+      uriTemplate: "magnt://evidence/{evidence_id}",
       mimeType: "application/json",
     }),
   ]);
@@ -634,7 +634,7 @@ it("serves retained Evidence by template only, and refuses an ID this session do
   ).toEqual(["text"]);
   const retained = parseEvidence(fitting.structuredContent);
   const read = await client.readResource({
-    uri: `rea://evidence/${retained.evidence_id}`,
+    uri: `magnt://evidence/${retained.evidence_id}`,
   });
   expect((read.contents[0] as { text: string }).text).toBe(
     JSON.stringify(fitting.structuredContent),
@@ -646,7 +646,7 @@ it("serves retained Evidence by template only, and refuses an ID this session do
     name: "inspect_byte_entropy",
     arguments: await entropyTarget(4096),
   });
-  const clearedUri = `rea://evidence/${parseEvidence(before.structuredContent).evidence_id}`;
+  const clearedUri = `magnt://evidence/${parseEvidence(before.structuredContent).evidence_id}`;
   expect(
     (await cleared.readResource({ uri: clearedUri })).contents,
   ).toHaveLength(1);
@@ -656,8 +656,8 @@ it("serves retained Evidence by template only, and refuses an ID this session do
   });
   expect(reset.isError).not.toBe(true);
   for (const [reader, uri] of [
-    [client, `rea://evidence/ev_${"0".repeat(64)}`],
-    [other, `rea://evidence/${retained.evidence_id}`],
+    [client, `magnt://evidence/ev_${"0".repeat(64)}`],
+    [other, `magnt://evidence/${retained.evidence_id}`],
     [cleared, clearedUri],
   ] as const)
     await expect(reader.readResource({ uri })).rejects.toMatchObject({
@@ -688,14 +688,16 @@ it.each([
     );
     const client = await connect(
       {
-        REA_MCP_TOOL_CATALOG_PROFILE: profile,
-        REA_AGENT_RESULT_BUDGET_BYTES: String(
+        MAGNT_MCP_TOOL_CATALOG_PROFILE: profile,
+        MAGNT_AGENT_RESULT_BUDGET_BYTES: String(
           MINIMUM_AGENT_RESULT_BUDGET_BYTES,
         ),
-        ...(families === undefined ? {} : { REA_MCP_TOOL_FAMILIES: families }),
+        ...(families === undefined
+          ? {}
+          : { MAGNT_MCP_TOOL_FAMILIES: families }),
         ...(inputLimit === undefined
           ? {}
-          : { REA_MCP_MAX_INPUT_ELEMENTS: inputLimit }),
+          : { MAGNT_MCP_MAX_INPUT_ELEMENTS: inputLimit }),
       },
       new ToolResultDelivery(12_288, {
         agentBudgetSeed: String(MINIMUM_AGENT_RESULT_BUDGET_BYTES),
@@ -709,7 +711,7 @@ it.each([
       );
     const refusal = await client
       .readResource({
-        uri: `rea://evidence/${evidence.evidence_id}`,
+        uri: `magnt://evidence/${evidence.evidence_id}`,
       })
       .then(
         () => {
@@ -776,7 +778,7 @@ it.each([
       expect(refusal).not.toHaveProperty("data.next");
     }
     const missing = client.readResource({
-      uri: `rea://evidence/ev_${"0".repeat(64)}`,
+      uri: `magnt://evidence/ev_${"0".repeat(64)}`,
     });
     if (listsBundle)
       await expect(missing).rejects.toThrow("get_evidence_bundle");
@@ -786,8 +788,8 @@ it.each([
 
 it("delivers complete Evidence when automatic summary paging cannot fit the input allowance", async () => {
   const client = await connect({
-    REA_MCP_MAX_INPUT_ELEMENTS: "6",
-    REA_AGENT_RESULT_BUDGET_BYTES: "12000",
+    MAGNT_MCP_MAX_INPUT_ELEMENTS: "6",
+    MAGNT_AGENT_RESULT_BUDGET_BYTES: "12000",
   });
   const delivered = await client.callTool({
     name: "inspect_byte_entropy",
@@ -801,7 +803,7 @@ it("delivers complete Evidence when automatic summary paging cannot fit the inpu
 
 it("refuses a retained Evidence URI whose template variable is not valid percent-encoding", async () => {
   const client = await connect();
-  for (const uri of ["rea://evidence/%E0%A4%A", "rea://evidence/ev_%ZZ"]) {
+  for (const uri of ["magnt://evidence/%E0%A4%A", "magnt://evidence/ev_%ZZ"]) {
     await expect(client.readResource({ uri })).rejects.toMatchObject({
       code: -32602,
       message: expect.stringContaining(

@@ -49,9 +49,9 @@ describe("headless IDA timeout through the one-shot CLI", () => {
         arguments: ["decompile", target, "main", "--json"],
         environment: {
           ...workspace.environment,
-          REA_ANALYSIS_PROVIDER: "ida",
-          REA_IDA_MCP_CONFIG: registration,
-          REA_LOG_LEVEL: "silent",
+          MAGNT_ANALYSIS_PROVIDER: "ida",
+          MAGNT_IDA_MCP_CONFIG: registration,
+          MAGNT_LOG_LEVEL: "silent",
         },
       });
 

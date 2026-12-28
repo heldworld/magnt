@@ -61,7 +61,7 @@ describe("incremental canonical digest", () => {
     const fixtures: [unknown, string][] = [
       [
         { "\uE000": "BMP", "\u{10000}": "supplementary" },
-        '{"𐀀":"supplementary","":"BMP"}',
+        '{"𐀀":"supplementary","rea":"BMP"}',
       ],
       [{ "\ud800": "\udc00" }, '{"\\ud800":"\\udc00"}'],
       [
@@ -100,7 +100,7 @@ describe("incremental canonical digest", () => {
       { z: 1, a: 2, "😀": { c: 1, a: 2, b: 3 } },
       { z: 3, a: 4, "😀": { c: 3, a: 2, b: 1 } },
       { a: 5, "😀": 6, z: 7 },
-      { d: 8, a: 9, "": 10 },
+      { d: 8, a: 9, rea: 10 },
       ...Array.from({ length: 2 }, () =>
         Object.fromEntries(
           Array.from({ length: 65 }, (_, key) => [`field${64 - key}`, key]),

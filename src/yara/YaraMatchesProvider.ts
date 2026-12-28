@@ -181,13 +181,13 @@ interface YaraDialect {
     stderr: string,
     staged: StagedScanInputs,
   ) => DialectDiagnostics;
-  /** The limitation that names the implementation REA ran. */
+  /** The limitation that names the implementation magnt ran. */
   readonly implementationLimitation: string;
   /** The limitation that says how far `data` and `length` can be trusted. */
   readonly dataLimitation: string;
 }
 
-const RULE_NAMESPACE = "rea";
+const RULE_NAMESPACE = "magnt";
 
 const ruleArguments = (staged: StagedScanInputs): readonly string[] =>
   staged.rules.map((rule) => `${RULE_NAMESPACE}:${rule.snapshotPath}`);
@@ -218,7 +218,7 @@ const YARA_DIALECTS: Readonly<Record<YaraImplementation, YaraDialect>> = {
       reportedErrors: [],
     }),
     implementationLimitation:
-      "REA ran the selected command as YARA 4.x (yara), chosen by its file name; its version is not observed.",
+      "magnt ran the selected command as YARA 4.x (yara), chosen by its file name; its version is not observed.",
     dataLimitation:
       "String data is yara's display text of at most the first 512 matched bytes, and yara 4.x reports a longer match's length as 512; read file_offset and length from the artifact for the bytes yara kept.",
   },
@@ -242,7 +242,7 @@ const YARA_DIALECTS: Readonly<Record<YaraImplementation, YaraDialect>> = {
     diagnostics: (stderr, staged) =>
       parseYaraXDiagnostics(stderr, staged.target.snapshotPath),
     implementationLimitation:
-      "REA ran the selected command as YARA-X (yr), chosen by its file name; its version is not observed.",
+      "magnt ran the selected command as YARA-X (yr), chosen by its file name; its version is not observed.",
     dataLimitation: `String data is yr's display text of at most the first ${String(YARA_X_PRINTED_MATCH_BYTES)} matched bytes, followed by " ... N more bytes" when longer; length is the full match length, so read file_offset and length from the artifact for the exact bytes.`,
   },
 };

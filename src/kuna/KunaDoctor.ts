@@ -35,12 +35,12 @@ import {
 } from "./KunaConfiguration.js";
 
 export const KUNA_REGISTRATION_SETTINGS = [
-  "REA_KUNA_COMMAND",
-  "REA_KUNA_CACHE_DIR",
-  "REA_KUNA_CACHE_MAX_BYTES",
-  "REA_KUNA_PROJECT_TIMEOUT_MS",
-  "REA_KUNA_TIMEOUT_MS",
-  "REA_KUNA_JOBS",
+  "MAGNT_KUNA_COMMAND",
+  "MAGNT_KUNA_CACHE_DIR",
+  "MAGNT_KUNA_CACHE_MAX_BYTES",
+  "MAGNT_KUNA_PROJECT_TIMEOUT_MS",
+  "MAGNT_KUNA_TIMEOUT_MS",
+  "MAGNT_KUNA_JOBS",
   "KUNA_SPECS",
   "SLEIGHHOME",
 ] as const;
@@ -72,7 +72,7 @@ export const inspectKunaProvider = async (
     readonly signal?: AbortSignal;
   },
 ): Promise<DoctorProviderInspection> => {
-  const configured = isConfiguredKunaCommand(environment.REA_KUNA_COMMAND);
+  const configured = isConfiguredKunaCommand(environment.MAGNT_KUNA_COMMAND);
   const admission = admitKunaCommand(environment, platform);
   if (!admission.ok)
     return {
@@ -106,7 +106,7 @@ export const inspectKunaProvider = async (
         name: "installation",
         ok: true,
         code: null,
-        detail: `REA_KUNA_COMMAND ${command} is an executable regular file.`,
+        detail: `MAGNT_KUNA_COMMAND ${command} is an executable regular file.`,
         remediation: null,
         classification: "healthy",
         details: { command },
@@ -170,7 +170,7 @@ const versionCheck = async (
       detail: `${value.executable} reports Kuna ${value.version} (sha256 ${value.sha256})${
         value.verified
           ? "."
-          : `; REA verified ${KUNA_VERIFIED_VERSION}, so this release's project layout is unverified. ${versionGuidance}`
+          : `; magnt verified ${KUNA_VERIFIED_VERSION}, so this release's project layout is unverified. ${versionGuidance}`
       }`,
       remediation: versionGuidance,
       classification: "healthy",
@@ -296,7 +296,7 @@ const cacheCheck = async (
         code: "open_options_invalid",
         detail: `The Kuna cache root ${cacheRoot} exists but is not a directory.`,
         remediation:
-          "Set REA_KUNA_CACHE_DIR to a directory REA may own, or remove the conflicting file.",
+          "Set MAGNT_KUNA_CACHE_DIR to a directory magnt may own, or remove the conflicting file.",
         classification: "config_drift",
         details,
       };
@@ -309,7 +309,7 @@ const cacheCheck = async (
             name: "cache",
             ok: true,
             code: null,
-            detail: `REA creates the Kuna project cache at ${cacheRoot} on first use.`,
+            detail: `magnt creates the Kuna project cache at ${cacheRoot} on first use.`,
             remediation: null,
             classification: "healthy",
             details,
@@ -318,9 +318,9 @@ const cacheCheck = async (
             name: "cache",
             ok: false,
             code: "open_options_invalid",
-            detail: `REA cannot create the Kuna cache root ${cacheRoot}: ${creatable.reason}`,
+            detail: `magnt cannot create the Kuna cache root ${cacheRoot}: ${creatable.reason}`,
             remediation:
-              "Set REA_KUNA_CACHE_DIR to a directory the REA process user can create or write.",
+              "Set MAGNT_KUNA_CACHE_DIR to a directory the magnt process user can create or write.",
             classification: "config_drift",
             details,
           };
@@ -329,9 +329,9 @@ const cacheCheck = async (
       name: "cache",
       ok: false,
       code: "open_options_invalid",
-      detail: `REA cannot write the Kuna cache root ${cacheRoot}: ${errorMessage(cause)}`,
+      detail: `magnt cannot write the Kuna cache root ${cacheRoot}: ${errorMessage(cause)}`,
       remediation:
-        "Set REA_KUNA_CACHE_DIR to a directory the REA process user can write.",
+        "Set MAGNT_KUNA_CACHE_DIR to a directory the magnt process user can write.",
       classification: "config_drift",
       details,
     };
@@ -348,7 +348,7 @@ const cacheCheck = async (
 };
 
 /**
- * Whether the nearest existing entry on `path` is a directory REA may create
+ * Whether the nearest existing entry on `path` is a directory magnt may create
  * entries in. A missing target is only absent when no entry occupies its name;
  * a dangling symbolic link blocks creation just as a regular file does.
  * `path` must not end in a separator, or lstat follows a dangling link.

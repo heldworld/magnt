@@ -11,8 +11,8 @@ if (scenario === "member") {
     stdio: "ignore",
     env:
       scenario === "other-token"
-        ? { REA_PROCESS_RUN_ID: "other" }
-        : { REA_LAUNCH_FIXTURE: "member" },
+        ? { MAGNT_PROCESS_RUN_ID: "other" }
+        : { MAGNT_LAUNCH_FIXTURE: "member" },
   });
   if (scenario === "exit") child.unref();
 }

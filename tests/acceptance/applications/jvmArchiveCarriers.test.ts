@@ -547,7 +547,7 @@ cliTest(
   },
 );
 
-const realArchives = process.env.REA_TEST_JVM_ARCHIVES;
+const realArchives = process.env.MAGNT_TEST_JVM_ARCHIVES;
 
 cliTest.skipIf(realArchives === undefined)(
   "walks a JAR and an EAR through nested archives and matches JDK class lookups",

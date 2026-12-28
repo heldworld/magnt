@@ -1,13 +1,13 @@
-$ rea completions zsh
+$ magnt completions zsh
 exit: 0
 --- stdout
-#compdef rea
+#compdef magnt
 _incur_complete_rea() {
     local completions=("${(@f)$(
         export _COMPLETE_INDEX=$(( CURRENT - 1 ))
         export COMPLETE="zsh"
         export _COMPLETE_ZSH_FILE_FALLBACK=1
-        "rea" -- "${words[@]}" 2>/dev/null
+        "magnt" -- "${words[@]}" 2>/dev/null
     )}")
     if [[ ${completions[1]-} == ':rea-file-fallback' ]]; then
         _files
@@ -17,7 +17,7 @@ _incur_complete_rea() {
         _files
     fi
 }
-compdef _incur_complete_rea rea
+compdef _incur_complete_rea magnt
 <end>
 --- stderr
 <end>

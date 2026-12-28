@@ -1,12 +1,12 @@
 # Windows portable directory
 
-This experimental Windows x64 distribution includes REA, its production Node
+This experimental Windows x64 distribution includes magnt, its production Node
 dependencies, the Windows native authority module, and Node.js. It does not
 include npm. Copy the complete directory to its final location; no package
 manager or download is required to start the included CLI or MCP server.
 
 Use a local drive path or a UNC path with the computer's actual SMB hostname,
-such as `\\HOST\share\rea`. Node cannot load this package through the
+such as `\\HOST\share\magnt`. Node cannot load this package through the
 `\\localhost\...` UNC alias (including `\\?\UNC\localhost\...`); the launchers
 report this limitation before starting Node. Use the actual hostname or move the
 complete directory to a local drive. Caller paths are not rewritten.
@@ -14,30 +14,30 @@ complete directory to a local drive. Caller paths are not rewritten.
 Run from PowerShell:
 
 ```powershell
-.\rea.ps1 --help
-.\rea.ps1 setup --client codex --dry-run --json
+.\magnt.ps1 --help
+.\magnt.ps1 setup --client codex --dry-run --json
 ```
 
-Review the setup plan. If you approve it, run `.\rea.ps1 setup --client codex --yes` from the same directory.
-Setup changes the selected client's configuration and installs REA's skill.
-After setup, run `.\rea.ps1 doctor --client codex --skill --json` to check
+Review the setup plan. If you approve it, run `.\magnt.ps1 setup --client codex --yes` from the same directory.
+Setup changes the selected client's configuration and installs magnt's skill.
+After setup, run `.\magnt.ps1 doctor --client codex --skill --json` to check
 the bundled runtime, client registration, and installed skill offline.
-Registrations use the absolute paths of this directory's Node and REA entry
+Registrations use the absolute paths of this directory's Node and magnt entry
 point.
 
 To move an installed directory, remove the old registration first. Setup from
 the new location cannot replace a registration that names the previous bundle:
 the saved command points at the old directory's Node, which the new bundle
 treats as foreign and refuses to overwrite. While the old directory still
-exists, run `.\rea.ps1 uninstall` there to remove REA-owned client registrations
+exists, run `.\magnt.ps1 uninstall` there to remove magnt-owned client registrations
 and the installed skill, move the directory, then run setup from the new
 location and restart the client. Moving a running server is not supported.
 
-Use `rea.ps1` from PowerShell to keep literal `%NAME%` and `!NAME!` paths intact.
-For Command Prompt, change into the portable directory and use `rea.cmd`.
+Use `magnt.ps1` from PowerShell to keep literal `%NAME%` and `!NAME!` paths intact.
+For Command Prompt, change into the portable directory and use `magnt.cmd`.
 Command Prompt expands `%NAME%` in command text before the launcher runs. Callers
 with delayed expansion enabled (`cmd /v:on` or `EnableDelayedExpansion`) also
-expand `!NAME!` before `rea.cmd` starts. The wrapper cannot recover altered
+expand `!NAME!` before `magnt.cmd` starts. The wrapper cannot recover altered
 arguments; use the PowerShell entrypoint for inputs containing `%` or `!`.
 If local policy disables PowerShell scripts, call the bundled bootstrap directly:
 `& .\runtime\node.exe .\runtime\launch.mjs --help`. The same CLI arguments apply.
@@ -45,10 +45,10 @@ If local policy disables PowerShell scripts, call the bundled bootstrap directly
 External tools such as Ghidra, Java, Hopper, browsers, and optional analysis
 toolchains are not included. Prepare the tools needed for your task separately
 before taking the machine offline. The portable directory does not make online
-analysis, provider downloads, or `rea update` work without a network. Replace
+analysis, provider downloads, or `magnt update` work without a network. Replace
 it with a separately prepared directory to update offline.
 
-The `runtime/LICENSE` file contains Node.js's license notices. REA and dependency
+The `runtime/LICENSE` file contains Node.js's license notices. magnt and dependency
 notices remain with their files under `app`. `portable.json` records the runtime,
 dependency versions, and SHA-256 of every other output file. It is an inventory,
 not a signature or a claim that every optional provider has been verified.
@@ -89,7 +89,7 @@ npm run verify:portable:windows -- --directory C:\relocated\rea-portable
 
 This requires the exact file inventory and only its parent directories, rejecting
 stale files and empty package directories that can change Node resolution.
-After checking the inventory and hashes, the verifier compares `rea.ps1` and
+After checking the inventory and hashes, the verifier compares `magnt.ps1` and
 `runtime/launch.mjs` byte for byte with `scripts/lib/portable-launcher.ps1`
 and `scripts/lib/portable-node-bootstrap.mjs` in the checkout. If it reports
 `Portable launcher must match the checked-out template`, check the source
@@ -101,7 +101,7 @@ removal of the client registration and installed skill, and matching CLI/MCP sta
 JavaScript analysis. Doctor must report the selected client and skill as healthy
 and identify the bundled Node version; external provider readiness is outside
 this selected scope. The registered MCP command must point to the included Node
-and REA entry point. Children use an
+and magnt entry point. Children use an
 isolated user directory, with no npm or system Node on PATH. A Node preload
 rejects direct child socket connections; production analysis workers strip that
 preload. This checks the selected static workflows without installing or fetching
@@ -123,5 +123,5 @@ For a Windows path regression check, extract the same archive into a directory
 containing spaces, Unicode, `&`, and literal `%PATH%` / `!NAME!`, then run from PowerShell:
 
 ```powershell
-node scripts/verify-portable-windows.mjs --directory 'C:\relocated\rea %PATH% & !NAME! 测试'
+node scripts/verify-portable-windows.mjs --directory 'C:\relocated\magnt %PATH% & !NAME! 测试'
 ```

@@ -1,6 +1,6 @@
-"""REA's experimental local bridge plugin for Cutter.
+"""magnt's experimental local bridge plugin for Cutter.
 
-Install this file in Cutter's user plugin directory. The bridge is REA-owned
+Install this file in Cutter's user plugin directory. The bridge is magnt-owned
 IPC, not an upstream Cutter transport. It binds to loopback and requires a
 per-process random token stored in a user-only descriptor file.
 """
@@ -34,7 +34,7 @@ except ImportError:
     from PySide2.QtCore import QCoreApplication, QObject, Signal
 
 
-_BRIDGE_MAX_REQUEST_BYTES_SETTING = "REA_BRIDGE_MAX_REQUEST_BYTES"
+_BRIDGE_MAX_REQUEST_BYTES_SETTING = "MAGNT_BRIDGE_MAX_REQUEST_BYTES"
 DEFAULT_BRIDGE_MAX_REQUEST_BYTES = 16 * 1024 * 1024
 MINIMUM_BRIDGE_MAX_REQUEST_BYTES = 7464
 MAXIMUM_BRIDGE_MAX_REQUEST_BYTES = 536870887
@@ -62,7 +62,7 @@ def _close_socket(connection: socket.socket) -> None:
 
 def _bridge_max_request_bytes_constraint():
     return (
-        "REA_BRIDGE_MAX_REQUEST_BYTES must be a positive decimal integer "
+        "MAGNT_BRIDGE_MAX_REQUEST_BYTES must be a positive decimal integer "
         "from %d to %d bytes; the default is %d bytes (16 MiB). "
         "A value below %d bytes cannot carry the largest admitted "
         "symbol-name command, and a larger value is refused so the encoded "
@@ -115,7 +115,7 @@ MAX_FRAME_BYTES, BRIDGE_MAX_REQUEST_BYTES_SOURCE = (
 
 
 def _bridge_source_sha256() -> str | None:
-    """Digest this plugin file so REA can tell its packaged copy from another one."""
+    """Digest this plugin file so magnt can tell its packaged copy from another one."""
     try:
         with open(__file__, "rb") as source:
             return hashlib.sha256(source.read()).hexdigest()
@@ -128,10 +128,10 @@ BRIDGE_SOURCE_SHA256 = _bridge_source_sha256()
 
 def _bridge_max_request_bytes_recovery():
     return (
-        "The effective REA_BRIDGE_MAX_REQUEST_BYTES value is %d bytes "
+        "The effective MAGNT_BRIDGE_MAX_REQUEST_BYTES value is %d bytes "
         "(source %s; default %d, floor %d, maximum %d). "
-        "Set REA_BRIDGE_MAX_REQUEST_BYTES in the environment that starts REA "
-        "to a decimal integer from %d to %d, then restart REA. "
+        "Set MAGNT_BRIDGE_MAX_REQUEST_BYTES in the environment that starts magnt "
+        "to a decimal integer from %d to %d, then restart magnt. "
         "Restart Hopper or Cutter from that same environment so the bridge "
         "uses this ceiling."
         % (
@@ -459,13 +459,13 @@ def _write_windows_descriptor(directory: Path, destination: Path, payload: bytes
 
 
 def _bridge_directory() -> Path:
-    configured = os.environ.get("REA_CUTTER_BRIDGE_DIR")
+    configured = os.environ.get("MAGNT_CUTTER_BRIDGE_DIR")
     if configured:
         return Path(configured).expanduser()
     local_app_data = os.environ.get("LOCALAPPDATA")
     if os.name == "nt" and local_app_data:
-        return Path(local_app_data) / "REA" / "CutterBridge"
-    return Path.home() / ".cache" / "rea" / "cutter-bridge"
+        return Path(local_app_data) / "magnt" / "CutterBridge"
+    return Path.home() / ".cache" / "magnt" / "cutter-bridge"
 
 
 class _RequestDispatcher(QObject):
@@ -854,7 +854,7 @@ class _BridgeServer(threading.Thread):
 
         An authenticated connection is never evicted. Otherwise the oldest
         connection still authenticating is evicted, so peers that never
-        prove the token cannot keep the REA client out. The slot stays held
+        prove the token cannot keep the magnt client out. The slot stays held
         until the evicted worker exits; this waits a bounded time for that.
         """
         if len(self._connections) < MAX_CONNECTION_WORKERS:
@@ -1050,7 +1050,7 @@ class _BridgeServer(threading.Thread):
             "current_file": None,
             "message": (
                 "current_file is unknown because the status frame exceeded "
-                "REA_BRIDGE_MAX_REQUEST_BYTES. Do not reuse an older descriptor "
+                "MAGNT_BRIDGE_MAX_REQUEST_BYTES. Do not reuse an older descriptor "
                 "path with this document_generation."
             ),
         }
@@ -1070,7 +1070,7 @@ class _BridgeServer(threading.Thread):
             "current_file": None,
             "message": (
                 "current_file is unknown because the result frame exceeded "
-                "REA_BRIDGE_MAX_REQUEST_BYTES. The command completion state and "
+                "MAGNT_BRIDGE_MAX_REQUEST_BYTES. The command completion state and "
                 "document_generation are preserved. Do not reuse an older "
                 "descriptor path with this document_generation."
             ),
@@ -1153,10 +1153,10 @@ class _BridgeServer(threading.Thread):
 
 
 class ReaCutterPlugin(cutter.CutterPlugin):
-    name = "REA Local Bridge"
-    description = "Local REA analysis bridge for the active Cutter session"
+    name = "magnt Local Bridge"
+    description = "Local magnt analysis bridge for the active Cutter session"
     version = "1.0"
-    author = "REA"
+    author = "magnt"
 
     def __init__(self) -> None:
         super().__init__()

@@ -305,7 +305,7 @@ it("cleans an active engine when the MCP client disconnects", async () => {
     "stall",
     undefined,
     undefined,
-    { REA_JADX_OPERATION_TIMEOUT_MS: "2147483647" },
+    { MAGNT_JADX_OPERATION_TIMEOUT_MS: "2147483647" },
   );
   const session = createTestBinarySession(() => {
     throw new Error("Unexpected native provider acquisition");

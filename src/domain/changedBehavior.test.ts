@@ -42,8 +42,8 @@ const comparison = (
     {
       id: process ? "rea-process" : "rea-artifact-comparison",
       name: process
-        ? "REA deterministic process harness"
-        : "REA artifact comparison",
+        ? "magnt deterministic process harness"
+        : "magnt artifact comparison",
       version: operation === "compare_process_captures" ? "3" : "1",
     },
     {

@@ -156,7 +156,7 @@ it("measures a task in fresh computers: 1 of 3 asks for 2 more, 2 of 5 keeps it,
     usd: 5.5,
     failures_per_check: { year: 2, kept: 1 },
     task_sha256: digest,
-    versions: { rea: expect.any(String) },
+    versions: { magnt: expect.any(String) },
   });
   const readme = await readFile(join(bundle, "README.md"), "utf8");
   expect(readme.startsWith(README)).toBe(true);
@@ -261,6 +261,6 @@ it("reports a file read budget and the exact task size before starting a solve",
   expect(failure.remediation.action).toContain(
     `${String(maximum + 1)} file bytes`,
   );
-  expect(failure.remediation.action).toContain("Restart REA");
+  expect(failure.remediation.action).toContain("Restart magnt");
   expect(await runner.notes("solves.jsonl")).toEqual([]);
 });

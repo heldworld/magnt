@@ -443,7 +443,7 @@ const connectScripted = async (options: {
       environment:
         options.families === undefined
           ? {}
-          : { REA_MCP_TOOL_FAMILIES: options.families },
+          : { MAGNT_MCP_TOOL_FAMILIES: options.families },
       logger: silentLogger,
     },
   });
@@ -660,7 +660,7 @@ it("marks declared sibling operations unavailable when fallback reports export f
 
 it("preserves observed sibling recovery instructions when a later fallback reports sibling unavailability", async () => {
   const recoveryMessage =
-    "Project export failed. Set REA_FIXTURE_TIMEOUT_MS and restart REA.";
+    "Project export failed. Set MAGNT_FIXTURE_TIMEOUT_MS and restart magnt.";
   const respond = {
     current: (operation: string): Promise<Reply> => {
       if (operation === "procedure_assembly")

@@ -46,7 +46,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform)).for(
       `#!${process.execPath}
 if (!process.argv.slice(2).includes(${JSON.stringify(probeArgument)})) process.exit(7);
 // The test polls for this path; publish only complete JSON by renaming.
-require("node:fs").writeFileSync(${JSON.stringify(`${ready}.pending`)}, JSON.stringify({pid: process.pid, runId: process.env.REA_PROCESS_RUN_ID, at: Date.now()}));
+require("node:fs").writeFileSync(${JSON.stringify(`${ready}.pending`)}, JSON.stringify({pid: process.pid, runId: process.env.MAGNT_PROCESS_RUN_ID, at: Date.now()}));
 require("node:fs").renameSync(${JSON.stringify(`${ready}.pending`)}, ${JSON.stringify(ready)});
 process.on("SIGTERM", () => {});
 setInterval(() => { if (require("node:fs").existsSync(${JSON.stringify(release)})) process.exit(0); }, 25).unref();
@@ -56,17 +56,23 @@ setTimeout(() => process.exit(99), 20000);
     );
     const child = processes.spawn(
       process.execPath,
-      [resolve("scripts/rea.mjs"), "doctor", "--provider", provider, "--json"],
+      [
+        resolve("scripts/magnt.mjs"),
+        "doctor",
+        "--provider",
+        provider,
+        "--json",
+      ],
       {
         env: {
           PATH: process.env.PATH,
           HOME: join(root, "home"),
           JAVA_HOME: provider === "jadx" ? jdk : join(root, "missing-jdk"),
           ...(provider === "jadx"
-            ? { REA_JADX_MCP_JAR: jar }
-            : { REA_KUNA_COMMAND: executable }),
+            ? { MAGNT_JADX_MCP_JAR: jar }
+            : { MAGNT_KUNA_COMMAND: executable }),
           GHIDRA_INSTALL_DIR: join(root, "missing-ghidra"),
-          REA_LOG_LEVEL: "silent",
+          MAGNT_LOG_LEVEL: "silent",
         },
       },
     );
@@ -175,9 +181,9 @@ process.stdout.write(${JSON.stringify(listing)});
       environment: {
         HOME: join(root, "home"),
         JAVA_HOME: jdk,
-        REA_JADX_MCP_JAR: jar,
+        MAGNT_JADX_MCP_JAR: jar,
         GHIDRA_INSTALL_DIR: join(root, "missing-ghidra"),
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.exitCode, result.stderr).toBe(exitCode);

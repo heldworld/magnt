@@ -12,7 +12,7 @@ const body =
 
 async function openExportPage(t) {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();

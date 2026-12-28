@@ -24,11 +24,11 @@ lanes:
   stock double-float model unchanged. Their `.riscv.attributes` is not read for
   admission.
 - ELF32 `ET_EXEC` images that declare the soft-float ABI (`e_flags` float-ABI
-  bits `0`, ilp32) use REA's [ilp32 calling-convention policy](#ilp32). They
+  bits `0`, ilp32) use magnt's [ilp32 calling-convention policy](#ilp32). They
   must also declare an RV32I base and only [decoded extensions](#isa-declarations)
   in `Tag_RISCV_arch`. Soft-float PIE images remain refused.
 - ELF32 `ET_EXEC` images that declare `EF_RISCV_FLOAT_ABI_SINGLE` (ilp32f)
-  use REA's [ilp32f calling-convention policy](#ilp32f). They must declare an
+  use magnt's [ilp32f calling-convention policy](#ilp32f). They must declare an
   RV32I base, the F extension, only decoded extensions, and neither the D
   nor the Zcd compressed-double extension. Single-float PIE images remain refused.
 
@@ -57,10 +57,10 @@ guessing a compatible profile:
 | `EF_RISCV_RVE`                                                                        | refused; the embedded 16-register profile (x0–x15) needs its own processor specification                                        |
 | `EF_RISCV_TSO`                                                                        | refused; the total-store-order memory model is unverified here                                                                  |
 | Reserved or newer `e_flags` bits                                                      | refused with the offending bits named                                                                                           |
-| One NOBITS section covering an `ET_EXEC` code section from its start                  | admitted if no other section overlaps either; REA prepares the [memory map](#load-layout) before analysis                       |
-| The same reservation in a position-independent executable (PIE)                       | refused; REA verifies that preparation for `ET_EXEC` images only                                                                |
+| One NOBITS section covering an `ET_EXEC` code section from its start                  | admitted if no other section overlaps either; magnt prepares the [memory map](#load-layout) before analysis                     |
+| The same reservation in a position-independent executable (PIE)                       | refused; magnt verifies that preparation for `ET_EXEC` images only                                                              |
 | Any other section overlap involving executable code                                   | refused; the reason names the two sections that cause the refusal, with their ranges                                            |
-| A section table that cannot be read, or with more than 65,280 allocated sections      | refused with the read failure or the count; REA rejects most malformed tables when it opens the file                            |
+| A section table that cannot be read, or with more than 65,280 allocated sections      | refused with the read failure or the count; magnt rejects most malformed tables when it opens the file                          |
 | A direct `e_shnum` of `0xFF00` (65,280) or more                                       | refused as a reserved direct section count before any header is read, regardless of allocated sections                          |
 
 Extended numbering sets `e_shnum` to zero and stores the section count in
@@ -91,10 +91,10 @@ against the earlier 12.1.4 release tree and has not been re-measured on 12.2:
 | RV32 ELF, `e_flags 0x5`, no Andes declaration   | `RISCV:LE:32:AndeStar_v5:gcc` |
 
 So, on that 12.1.4 tree, an ordinary RV32 image lands on an Andes processor
-model unless the language is stated. REA therefore pins `RISCV:LE:32:default` or
+model unless the language is stated. magnt therefore pins `RISCV:LE:32:default` or
 `RISCV:LE:64:default` with the `gcc` compiler specification per class, records
 `language_selection: provider-pinned`, and refuses a caller-selected
-`REA_GHIDRA_LANGUAGE_ID` or `REA_GHIDRA_COMPILER_SPEC_ID` that disagrees with the
+`MAGNT_GHIDRA_LANGUAGE_ID` or `MAGNT_GHIDRA_COMPILER_SPEC_ID` that disagrees with the
 pin without changing the requested override. An override that matches the pin is
 accepted and recorded as `configured`.
 
@@ -103,7 +103,7 @@ language definitions, every generic RV32 language, including the deprecated
 soft-float `RV32I`, `RV32IC` and `RV32IMC` variants in
 `old/riscv_deprecated.ldefs`, uses the same `riscv.ilp32d.sla` decoder; only the
 compiler specification differs. The separate `RISCV:LE:32:AndeStar_v5` language
-uses `andestar_v5.sla`. REA keeps the generic language and corrects the
+uses `andestar_v5.sla`. magnt keeps the generic language and corrects the
 calling convention instead.
 
 ## Calling conventions
@@ -149,11 +149,11 @@ dynamic storage to every non-thunk function, every external function, and every
 function definition. Thunks follow their targets.
 
 The bridge reports the applied policy together with its function and definition
-counts, and REA requires that report whenever the analysis profile commits
+counts, and magnt requires that report whenever the analysis profile commits
 `riscv_calling_convention`. If a policy check fails—for example, if
 `__rea_ilp32` or any function still places a value in a floating-point register
 or fails to pass a 16-byte value by reference, or if `__rea_ilp32f` encounters a
-signature shape it cannot place—the script refuses the policy and REA serves no
+signature shape it cannot place—the script refuses the policy and magnt serves no
 analysis of the image.
 
 Double-float profiles keep their exact parameters, so their digests, sessions,
@@ -289,7 +289,7 @@ A bit-field counts by its width, not its declared type, so a `float` beside
 `unsigned long long b : 1` takes a float and an integer register. The check
 treats typed functions and function-pointer types alike; Ghidra's decompiler
 computes the storage at an indirect call from the prototype. A refusal counts
-every misplaced signature and names up to eight, and REA then refuses the
+every misplaced signature and names up to eight, and magnt then refuses the
 session.
 
 Not modelled:
@@ -363,7 +363,7 @@ Ghidra 12.2's ELF loader, like 12.1.4's, resolves overlapping sections in
 favour of the later one: the reservation takes the default address space and
 `.flash.text` goes into an overlay space. Ghidra 12.2 also gives each section the
 permissions of the first `PT_LOAD` that contains its address, so the reservation
-can be marked executable; REA tells it from the code by its missing bytes. Ghidra's DWARF importer, its call-frame (FDE) processing
+can be marked executable; magnt tells it from the code by its missing bytes. Ghidra's DWARF importer, its call-frame (FDE) processing
 and references from other code and data resolve ELF virtual addresses in the
 default space only. Without
 preparation, code in that overlay gets no DWARF signature, local variables or
@@ -389,7 +389,7 @@ reservation an uninitialized overlay instead:
 - Labels in the reservation, such as `_flash_rodata_dummy_start`, move into its
   overlay. They mark no entry points, because the reservation holds no code. An
   entry mark that Ghidra's loader gave such a label stays at its default-space
-  address. Inside the code, Ghidra could start a function at that mark; REA
+  address. Inside the code, Ghidra could start a function at that mark; magnt
   neither removes nor checks it. No surveyed image has such a mark
   (source-derived).
 - Flash code therefore has its ELF address, for example `0x42002ab6` rather than
@@ -405,14 +405,14 @@ remains in the code's old overlay space. It reports `canonical` when Ghidra
 already loaded the code in the default space, which happens when the reservation
 comes first in the section table. The `moved` report echoes both blocks the
 script left, and `canonical` the code block: name, address, size, the code's
-file offset, and the address space before and after. REA closes the session
+file offset, and the address space before and after. magnt closes the session
 unless each address, size and file offset is the committed section's, and the
 spaces agree with the outcome: moved code goes from an overlay into the default
 space and the reservation out of it, and canonical code stays in the default
 space. Block names are display only and are not compared. The script refuses
-any other memory map, and REA refuses the session with the mismatch. A refusal
+any other memory map, and magnt refuses the session with the mismatch. A refusal
 also turns off Ghidra's headless auto-analysis, so Ghidra does not analyze a
-program that REA discards; later pre-scripts and the bridge still run, so the
+program that magnt discards; later pre-scripts and the bridge still run, so the
 session reports the reason. If Ghidra
 fails during the move, the session is also refused. Ghidra probably rolls back
 the failed script's changes, its refusal included, so the reason may be missing
@@ -435,7 +435,7 @@ section header:
 llvm-objcopy --remove-section=.ext_ram.dummy app.elf app-no-ext-ram-dummy.elf
 ```
 
-The copy has the prepared shape. REA admitted and prepared such a copy of a
+The copy has the prepared shape. magnt admitted and prepared such a copy of a
 v5.5.2 C5 `hello_world` build; C61 copies were not tried. Evidence identifies
 the copy, not the original image.
 
@@ -450,7 +450,7 @@ base (`expected_default_image_base: "0x10000"` for RV32, `"0x100000"` for RV64).
 Soft- and single-float profiles also retain `float_abi` (`soft` or `single`),
 the declared `arch` string, and `riscv_calling_convention`
 (`ilp32-prototype-v1` or `ilp32f-prototype-v1`). Those fields report
-declarations the header and attributes make, and the policy REA applied; none
+declarations the header and attributes make, and the policy magnt applied; none
 of them is evidence of the original compiler or of instruction conformance.
 Session Evidence states the prototype and how many functions and definitions
 use it. An image that needs the [load layout](#load-layout) preparation also
@@ -474,10 +474,10 @@ on `PATH`:
 ```sh
 GHIDRA_INSTALL_DIR=/path/to/ghidra_12.2_PUBLIC \
 JAVA_HOME=/path/to/jdk-25 \
-REA_RISCV_CLANG=/path/to/llvm/bin/clang \
-REA_RISCV_LLD=/path/to/lld/bin/ld.lld \
-REA_RISCV_READELF=/path/to/llvm/bin/llvm-readelf \
-REA_RISCV_OBJDUMP=/path/to/llvm/bin/llvm-objdump \
+MAGNT_RISCV_CLANG=/path/to/llvm/bin/clang \
+MAGNT_RISCV_LLD=/path/to/lld/bin/ld.lld \
+MAGNT_RISCV_READELF=/path/to/llvm/bin/llvm-readelf \
+MAGNT_RISCV_OBJDUMP=/path/to/llvm/bin/llvm-objdump \
 npm run verify:ghidra:riscv
 ```
 
@@ -498,7 +498,7 @@ The lane builds fifteen fixtures from committed freestanding C and assembly sour
 - The same objects of each linked with `--strip-all`. Every allocated section
   keeps its address and bytes, so the typed build's symbols locate its
   functions.
-- The single-float build with `REA_RISCV_ABI_UNMODELLED`, which adds a
+- The single-float build with `MAGNT_RISCV_ABI_UNMODELLED`, which adds a
   function that passes and returns a three-field structure, a `_Float16`
   function, a function-pointer type that passes the three-field structure,
   functions that pass a structure with a flexible array member, at the end of
@@ -527,7 +527,7 @@ The lane builds fifteen fixtures from committed freestanding C and assembly sour
 PIE admission checks that the `PT_INTERP` declaration has an in-file range
 large enough for a pathname byte and its terminator. The verifier checks the
 real provider's load base and relocated probe bytes and checks refusal of
-`ET_DYN` without `PT_INTERP`. REA never invokes the target interpreter.
+`ET_DYN` without `PT_INTERP`. magnt never invokes the target interpreter.
 
 Independent LLVM readelf observations establish ELF declarations,
 `Tag_RISCV_arch` and symbol addresses. Public CLI and stdio MCP workflows verify
@@ -609,10 +609,10 @@ For the ESP layout build the lane checks:
   auto-analysis.
 
 The reservation-first build reports `canonical`: Ghidra loads its code in the
-default space, and REA changes nothing. In the build whose reservation is named
+default space, and magnt changes nothing. In the build whose reservation is named
 `ram`, `analyzeHeadless` reports `moved`, with the reservation in the overlay
 space `ram.1`. A copy of the RV32 double-float build
-with a truncated section table is refused when REA opens it.
+with a truncated section table is refused when magnt opens it.
 
 Header-mutated copies check admission. The RV32 double-float image relabelled as
 soft-float (`e_flags` `0x1`), refused before that lane, is admitted through it

@@ -7,11 +7,11 @@ import {
 
 const hostEnvironment = {
   PATH: "host-search-path",
-  REA_CASE_TEST: "host-case",
-  REA_EMPTY_TEST: "host-empty",
-  REA_UNSET_TEST: "host-unset",
-  REA_EXACT_UNSET_TEST: "host-exact-unset",
-  REA_PROCESS_RUN_ID: "host-run-id",
+  MAGNT_CASE_TEST: "host-case",
+  MAGNT_EMPTY_TEST: "host-empty",
+  MAGNT_UNSET_TEST: "host-unset",
+  MAGNT_EXACT_UNSET_TEST: "host-exact-unset",
+  MAGNT_PROCESS_RUN_ID: "host-run-id",
 };
 
 const observeEnvironment = async (
@@ -22,7 +22,7 @@ const observeEnvironment = async (
     command: process.execPath,
     arguments: [
       "-e",
-      `process.stdout.write(JSON.stringify(Object.fromEntries(Object.entries(process.env).filter(([key]) => key.toUpperCase() === "PATH" || key.toUpperCase().startsWith("REA_")))));`,
+      `process.stdout.write(JSON.stringify(Object.fromEntries(Object.entries(process.env).filter(([key]) => key.toUpperCase() === "PATH" || key.toUpperCase().startsWith("MAGNT_")))));`,
     ],
     hostEnvironment,
     env: {
@@ -30,8 +30,8 @@ const observeEnvironment = async (
       rea_case_test: "caller-case",
       rea_empty_test: "",
       rea_unset_test: undefined,
-      REA_EXACT_UNSET_TEST: undefined,
-      REA_PROCESS_RUN_ID: "caller-uppercase-run-id",
+      MAGNT_EXACT_UNSET_TEST: undefined,
+      MAGNT_PROCESS_RUN_ID: "caller-uppercase-run-id",
       rea_process_run_id: "caller-lowercase-run-id",
     },
     platform,
@@ -62,9 +62,9 @@ it.each([undefined, ""])(
     );
     expect(canonical).toEqual({
       ...(path === undefined ? {} : { PATH: "" }),
-      REA_CASE_TEST: "caller-case",
-      REA_EMPTY_TEST: "",
-      REA_PROCESS_RUN_ID: "owned-run-id",
+      MAGNT_CASE_TEST: "caller-case",
+      MAGNT_EMPTY_TEST: "",
+      MAGNT_PROCESS_RUN_ID: "owned-run-id",
     });
     expect(entries).toHaveLength(Object.keys(canonical).length);
   },
@@ -75,10 +75,10 @@ it.skipIf(process.platform === "win32")(
   async () => {
     expect(await observeEnvironment(process.platform, undefined)).toEqual({
       PATH: "host-search-path",
-      REA_CASE_TEST: "host-case",
-      REA_EMPTY_TEST: "host-empty",
-      REA_UNSET_TEST: "host-unset",
-      REA_PROCESS_RUN_ID: "owned-run-id",
+      MAGNT_CASE_TEST: "host-case",
+      MAGNT_EMPTY_TEST: "host-empty",
+      MAGNT_UNSET_TEST: "host-unset",
+      MAGNT_PROCESS_RUN_ID: "owned-run-id",
       rea_case_test: "caller-case",
       rea_empty_test: "",
       rea_process_run_id: "caller-lowercase-run-id",

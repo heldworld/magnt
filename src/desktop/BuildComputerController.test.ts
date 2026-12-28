@@ -68,11 +68,11 @@ describe("fetchHomeFolder", () => {
     },
   ])("keeps file identity with $caseName", async ({ nameBytes, malformed }) => {
     const content = Buffer.from("seed");
-    const path = ".rea-build/b/\uFFFD";
+    const path = ".magnt-build/b/\uFFFD";
     const files = new Map([[path, content]]);
     const steps: string[] = [];
     const listing = Buffer.concat([
-      Buffer.from('{"files":[{"path":".rea-build/b/'),
+      Buffer.from('{"files":[{"path":".magnt-build/b/'),
       nameBytes,
       Buffer.from(
         `","size":${String(content.length)},"sha256":"${sha256(content)}"}],"skipped":[]}`,
@@ -80,7 +80,7 @@ describe("fetchHomeFolder", () => {
     ]);
     const fetched = fetchHomeFolder(
       computer(files, steps, listing),
-      ".rea-build/b",
+      ".magnt-build/b",
       {
         file: (file) => {
           steps.push(`write ${file.path}`);
@@ -110,7 +110,7 @@ describe("fetchHomeFolder", () => {
     const count = Math.floor(workingBytes / (64 * 1024)) + 2;
     const files = new Map(
       Array.from({ length: count }, (_, index) => [
-        `.rea-build/b/file-${String(index)}`,
+        `.magnt-build/b/file-${String(index)}`,
         Buffer.from("x"),
       ]),
     );
@@ -124,7 +124,7 @@ describe("fetchHomeFolder", () => {
         return base.homeFiles(paths, bytes);
       },
     };
-    const result = await fetchHomeFolder(observed, ".rea-build/b", {
+    const result = await fetchHomeFolder(observed, ".magnt-build/b", {
       file: () => Promise.resolve(),
     });
     expect(result).toEqual({ files: count, bytes: count });
@@ -139,39 +139,41 @@ describe("fetchHomeFolder", () => {
 
   it("hands over each checked batch before asking for the next, so one batch at a time is held", async () => {
     const files = new Map([
-      [".rea-build/b/a", Buffer.alloc(5 * MIB, 1)],
-      [".rea-build/b/b", Buffer.alloc(4 * MIB, 2)],
-      [".rea-build/b/c", Buffer.alloc(1 * MIB, 3)],
+      [".magnt-build/b/a", Buffer.alloc(5 * MIB, 1)],
+      [".magnt-build/b/b", Buffer.alloc(4 * MIB, 2)],
+      [".magnt-build/b/c", Buffer.alloc(1 * MIB, 3)],
     ]);
     const steps: string[] = [];
-    await fetchHomeFolder(computer(files, steps), ".rea-build/b", {
+    await fetchHomeFolder(computer(files, steps), ".magnt-build/b", {
       file: (file) => {
         steps.push(`write ${file.path}`);
         return Promise.resolve();
       },
     });
     expect(steps).toEqual([
-      `get .rea-build/b/a within ${String(5 * MIB)}`,
+      `get .magnt-build/b/a within ${String(5 * MIB)}`,
       "write a",
-      `get .rea-build/b/b,.rea-build/b/c within ${String(5 * MIB)}`,
+      `get .magnt-build/b/b,.magnt-build/b/c within ${String(5 * MIB)}`,
       "write b",
       "write c",
     ]);
   });
 
   it("refuses a file that differs from its listing before handing it over", async () => {
-    const files = new Map([[".rea-build/b/a", Buffer.from("seed")]]);
+    const files = new Map([[".magnt-build/b/a", Buffer.from("seed")]]);
     const steps: string[] = [];
     const base = computer(files, steps);
     const changed = {
       ...base,
       homeFiles: (paths: readonly string[], bytes: number) =>
-        paths[0] === ".rea-build/b/a"
-          ? Promise.resolve(new Map([[".rea-build/b/a", Buffer.from("SEED")]]))
+        paths[0] === ".magnt-build/b/a"
+          ? Promise.resolve(
+              new Map([[".magnt-build/b/a", Buffer.from("SEED")]]),
+            )
           : base.homeFiles(paths, bytes),
     };
     await expect(
-      fetchHomeFolder(changed, ".rea-build/b", {
+      fetchHomeFolder(changed, ".magnt-build/b", {
         file: () => {
           steps.push("write");
           return Promise.resolve();
@@ -214,8 +216,8 @@ describe("controller arguments", () => {
   it("splits a full start request so each argument fits Linux and the pieces join back", async () => {
     const launchArguments = Array.from({ length: 32 }, () => "a".repeat(4096));
     const payload = {
-      work: ".rea-build",
-      capture: ".rea-build/capture",
+      work: ".magnt-build",
+      capture: ".magnt-build/capture",
       desktop_entry: "notes.desktop",
       arguments: launchArguments,
       state_paths: [] as string[],

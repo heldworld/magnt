@@ -16,7 +16,7 @@ const encoderFailure = (
       ${readField(["data", "operation"])} === "inspect_managed_artifact" ||
       ${readField(["code"])} === "target_unavailable" ||
       ${readField(["error", "code"])} === "target_unavailable") {
-    process.stderr.write("REA_AUTHORED_FORMAT_CAPACITY${boundary}\\n");
+    process.stderr.write("MAGNT_AUTHORED_FORMAT_CAPACITY${boundary}\\n");
     throw new RangeError("Invalid string length");
   }
 `;
@@ -73,7 +73,7 @@ globalThis.String = new Proxy(String, {
   apply(target, receiver, args) {
     if (["inspect_managed_artifact", "target_unavailable"].includes(args[0])) {
       globalThis.String = target;
-      process.stderr.write("REA_AUTHORED_FORMAT_CAPACITY\\n");
+      process.stderr.write("MAGNT_AUTHORED_FORMAT_CAPACITY\\n");
       throw new RangeError("Invalid string length");
     }
     return Reflect.apply(target, receiver, args);
@@ -182,7 +182,7 @@ for (const [name, outcome] of realProcessCases) {
             : "data:text/javascript,",
           "--import",
           scenario.format === "md" ? markdownCapacityHook : encoderCapacityHook,
-          resolve("scripts/rea.mjs"),
+          resolve("scripts/magnt.mjs"),
           "inspect-managed-artifact",
           target,
           ...(scenario.format ? ["--format", scenario.format] : []),
@@ -192,7 +192,7 @@ for (const [name, outcome] of realProcessCases) {
       );
       expect(result.exitCode, result.stderr).toBe(1);
       expect(result.stderr.trim()).toBe(
-        `REA_AUTHORED_FORMAT_CAPACITY${scenario.toonEncoder === undefined ? "" : `:${scenario.toonEncoder}`}`,
+        `MAGNT_AUTHORED_FORMAT_CAPACITY${scenario.toonEncoder === undefined ? "" : `:${scenario.toonEncoder}`}`,
       );
       expect(result.stdout).toContain("resource_constraint");
       expect(result.stdout).toContain("--format json");
@@ -239,7 +239,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
       [
         "--import",
         encoderCapacityHook,
-        resolve("scripts/rea.mjs"),
+        resolve("scripts/magnt.mjs"),
         "inspect-managed-artifact",
         workspace.path("missing.dll"),
       ],
@@ -257,7 +257,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
     );
     expect({ code, stderr }).toEqual({
       code: 141,
-      stderr: "REA_AUTHORED_FORMAT_CAPACITY:encodeLines\n",
+      stderr: "MAGNT_AUTHORED_FORMAT_CAPACITY:encodeLines\n",
     });
   },
 );

@@ -37,7 +37,7 @@ jobs:
       - name: Install dependencies
         if: inputs.verify_jvm
         run: npm ci
-      - name: Compile REA for the JVM check
+      - name: Compile magnt for the JVM check
         if: inputs.verify_jvm
         run: npm run build:cached
       - name: Download the pinned Termux app and verify its release checksum

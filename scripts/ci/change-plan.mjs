@@ -74,7 +74,7 @@ const STATIC_CODE_ONLY_INPUTS = [
   "scripts/verify-module-boundaries.mjs",
   "scripts/verify/architecture-guards.mjs",
   "scripts/verify/*-guard.*",
-  "scripts/verify/rea-numeric-limits.mjs",
+  "scripts/verify/magnt-numeric-limits.mjs",
   "scripts/verify/source-tokens.*",
   "scripts/verify/keyed-first-match.*",
   "scripts/verify/reason-marker.*",

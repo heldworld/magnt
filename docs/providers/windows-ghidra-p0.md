@@ -2,8 +2,8 @@
 
 This guide describes experimental Windows x64 support for the read-only P0
 boundary. See the [release boundary](../getting-started/installation.md#released-package-and-main)
-when choosing a published REA package. Windows
-package builds bundle native process, filesystem, and DACL controls. REA
+when choosing a published magnt package. Windows
+package builds bundle native process, filesystem, and DACL controls. magnt
 uses them automatically when the analyst selects a Ghidra operation; no
 additional permission flag or degraded mode is required.
 
@@ -41,10 +41,10 @@ uses its separate execution-free provider.
 
 Windows Ghidra P0 declines ELF executables and shared libraries, including
 Android native libraries, with `target_format_unsupported`. For an ELF
-import, run REA, Linux Ghidra, and a supported Linux JDK inside WSL2 or on a
+import, run magnt, Linux Ghidra, and a supported Linux JDK inside WSL2 or on a
 supported Linux host. Follow the
 [Ghidra installation instructions](../getting-started/installation.md#ghidra),
-then reopen the target using its Linux path. Launch the REA MCP server in that
+then reopen the target using its Linux path. Launch the magnt MCP server in that
 environment so it uses the Linux provider.
 
 Raw 6502 imports retain the same native filesystem and process ownership
@@ -53,16 +53,16 @@ console-specific cartridge loader, CPU variant, or bank-switching model is
 implied. Run `npm run verify:ghidra:6502` with caller-installed `ca65`/`ld65`
 to check the source-built fixture through real CLI and MCP workflows.
 
-REA does not install or upgrade Ghidra, Java, Python, npm, Node.js, Hopper, or a
+magnt does not install or upgrade Ghidra, Java, Python, npm, Node.js, Hopper, or a
 compiler. The adapter uses the packaged Java `HeadlessScript`; Python and
 PyGhidra are not prerequisites. Users do not build the native addon.
 
-REA selects its packaged bridge scripts by explicit path. Same-named files or
+magnt selects its packaged bridge scripts by explicit path. Same-named files or
 directories in the caller's working directory do not select a different
 script or require users to clean that directory before analysis.
 
 Native DLL analysis preserves the PE shared-library role in the analysis profile.
-REA imports an immutable copy for static analysis; it does not load the library
+magnt imports an immutable copy for static analysis; it does not load the library
 into the analyst process or execute its entry routine. The source-owned DLL
 fixtures have no entry routine or imports and expose two exported functions.
 The same native snapshot, path-admission and cleanup requirements apply to EXEs
@@ -94,8 +94,8 @@ They return `capability_unavailable` before an edit starts. No configuration
 flag enables them, and changing the Windows MCP registration does not change
 the bridge's mutation boundary.
 
-For annotations from a Windows machine, run a separate Linux REA session inside
-WSL2. Install REA, Linux Ghidra and a supported Linux JDK in that environment
+For annotations from a Windows machine, run a separate Linux magnt session inside
+WSL2. Install magnt, Linux Ghidra and a supported Linux JDK in that environment
 using the [Ghidra setup instructions](../getting-started/installation.md#ghidra),
 and meet the [Linux process requirements](../getting-started/installation.md#linux-owned-process-prerequisite).
 Use Linux paths and reopen the target as a fresh import. Run the MCP server
@@ -110,17 +110,17 @@ checkpoint behavior.
 ## Configuration
 
 ```powershell
-npm install --global rea-agents
+npm install --global magnt
 $env:GHIDRA_INSTALL_DIR = "C:\tools\ghidra_12.2_PUBLIC"
 $env:JAVA_HOME = "C:\tools\jdk-25"
-$env:REA_ANALYSIS_PROVIDER = "ghidra"
+$env:MAGNT_ANALYSIS_PROVIDER = "ghidra"
 
-rea doctor --json
-rea providers --json
-rea inspect "C:\fixtures\sample.exe" --provider ghidra --format json
+magnt doctor --json
+magnt providers --json
+magnt inspect "C:\fixtures\sample.exe" --provider ghidra --format json
 ```
 
-`rea doctor` distinguishes installation prerequisites from native artifact or
+`magnt doctor` distinguishes installation prerequisites from native artifact or
 OS failures. It checks the Ghidra release, headless launcher, full JDK, x64
 host, and native controls. A missing or mismatched addon requires the matching
 Windows x64 package; changing MCP registration cannot supply that artifact.
@@ -145,7 +145,7 @@ failures remain stable for the process lifetime.
 Other doctor checks, including unconfigured agent integrations, can remain
 unready while Ghidra itself is available.
 
-`rea setup` can register supported agent integrations and the bundled skill.
+`magnt setup` can register supported agent integrations and the bundled skill.
 Its existing preview and approval apply to configuration writes. Setup
 preserves valid Ghidra and Java settings even when a separate runtime
 prerequisite is unavailable.
@@ -155,11 +155,11 @@ For MCP, register the resolved Node entry point and the same provider settings:
 ```json
 {
   "mcpServers": {
-    "rea": {
+    "magnt": {
       "command": "C:\\tools\\node\\node.exe",
-      "args": ["C:\\tools\\rea\\scripts\\rea.mjs", "mcp"],
+      "args": ["C:\\tools\\magnt\\scripts\\magnt.mjs", "mcp"],
       "env": {
-        "REA_ANALYSIS_PROVIDER": "ghidra",
+        "MAGNT_ANALYSIS_PROVIDER": "ghidra",
         "GHIDRA_INSTALL_DIR": "C:\\tools\\ghidra_12.2_PUBLIC",
         "JAVA_HOME": "C:\\tools\\jdk-25"
       }
@@ -176,7 +176,7 @@ short default request timeout; the real verification lane allows the existing
 ## Native authority and target identity
 
 The verified boundary excludes SUBST aliases and changing drive-letter/DOS-device
-namespaces. REA does not claim a separate SUBST detector. Mounted-folder entries
+namespaces. magnt does not claim a separate SUBST detector. Mounted-folder entries
 that expose reparse tags fail component admission; broader namespace variants
 have not been established by this lane. Requested paths, final handle paths,
 volume serials, and file IDs remain separate observations.
@@ -220,7 +220,7 @@ ARM or ARM64 instructions. ARM64 EXE file-offset verification includes ambiguous
 mappings; the single-section ARM32 DLL cannot exercise that case.
 
 Those earlier Ghidra 12.1.4 runs used two logical CPUs, 512 MiB Node/JVM heaps, a 900-second startup
-budget, and an explicit `REA_GHIDRA_DISABLED_ANALYZERS=WindowsResourceReference`
+budget, and an explicit `MAGNT_GHIDRA_DISABLED_ANALYZERS=WindowsResourceReference`
 test configuration. Default-analyzer runs exceeded the selected startup budget;
 resource-reference analysis and default-configuration completion were not
 established by those earlier results. A Microsoft-signed Coreinfo ARM64 application also
@@ -284,21 +284,21 @@ Each session's private runtime root is created under the Ghidra session root:
 `os.tmpdir()`, which follows `TMP`/`TEMP` on Windows, or, when that path has a
 dot-prefixed element that Ghidra rejects, its nearest ancestor without one. Some
 sandboxed agent hosts deny writes by child processes such as the JVM outside an
-allowed tree even when REA itself can write there. Ghidra's LaunchSupport then
+allowed tree even when magnt itself can write there. Ghidra's LaunchSupport then
 cannot create `java_home.save` and the provider exits at startup with
 `java.io.FileNotFoundException: ...\java_home.save (Access is denied)`.
 
-When startup output names `java_home.save` with that denial, REA reports the
+When startup output names `java_home.save` with that denial, magnt reports the
 path, Win32 error 5, and this remediation without attributing the denial to
-antivirus or REA's directory ACL: set `TMP` and `TEMP` to a directory inside the
+antivirus or magnt's directory ACL: set `TMP` and `TEMP` to a directory inside the
 host's allowed tree, with no dot-prefixed path element, in the environment that
-starts REA (your shell or the MCP client's registration), restart REA, and
+starts magnt (your shell or the MCP client's registration), restart magnt, and
 retry. Creating `java_home.save` in advance does not help because LaunchSupport
 rewrites it.
 
-On Windows, `rea doctor` also reports a `temp_directory` check under the Ghidra
+On Windows, `magnt doctor` also reports a `temp_directory` check under the Ghidra
 provider. It creates and deletes one file under that same session root from the
-REA process and fails the provider when either step fails. If the file cannot
+magnt process and fails the provider when either step fails. If the file cannot
 be removed, doctor reports its path and retries removal when it finishes. A
 passing result does not test writes by Ghidra's child JVM, so a host that
 restricts only child processes can still pass doctor and fail at startup with
@@ -306,9 +306,9 @@ the message above.
 The startup-output match is limited to the English `Access is denied` text.
 
 Windows cannot open an existing Ghidra project. When the client's registration
-sets `REA_GHIDRA_PROJECT_PATH`, `rea doctor` reports a failed
+sets `MAGNT_GHIDRA_PROJECT_PATH`, `magnt doctor` reports a failed
 `existing_project` check and the Ghidra provider as unavailable, the same
-refusal REA returns at runtime. Unset the setting to import targets into an
+refusal magnt returns at runtime. Unset the setting to import targets into an
 ephemeral project.
 
 Process creation assigns a suspended child atomically to an owned Job Object.
@@ -343,7 +343,7 @@ npm run verify:ghidra:windows -- --arm64 --dll
 npm run verify:ghidra:windows:package -- --x86
 npm run verify:ghidra:windows:package -- --dll
 npm run verify:ghidra:windows:package -- --x86 --dll
-npm run verify:ghidra:windows:package -- C:\fixtures\installed-rea C:\fixtures\sample.exe
+npm run verify:ghidra:windows:package -- C:\fixtures\installed-magnt C:\fixtures\sample.exe
 ```
 
 The package lane must run with an ordinary, non-elevated user token. It exercises

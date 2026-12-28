@@ -18,13 +18,13 @@ process.stderr.write = (chunk, ...args) => {
 const spawn = childProcess.spawn;
 childProcess.spawn = (command, ...args) => {
   if (completed && basename(command) === "ps") {
-    if (process.env.REA_INSPECTION_MODE === "cancel" && !interrupted) {
+    if (process.env.MAGNT_INSPECTION_MODE === "cancel" && !interrupted) {
       interrupted = true;
       process.emit("SIGINT");
     }
-    if (process.env.REA_INSPECTION_MODE !== "deny")
+    if (process.env.MAGNT_INSPECTION_MODE !== "deny")
       return spawn(command, ...args);
-    appendFileSync(process.env.REA_INSPECTION_TRACE, '{"kind":"denied"}\n');
+    appendFileSync(process.env.MAGNT_INSPECTION_TRACE, '{"kind":"denied"}\n');
     throw Object.assign(new Error("spawn EPERM"), {
       code: "EPERM",
       syscall: "spawn ps",
@@ -35,16 +35,16 @@ childProcess.spawn = (command, ...args) => {
   const options = args.at(-1);
   if (
     options?.cwd?.includes("rea-javascript-analysis-") &&
-    options?.env?.REA_PROCESS_RUN_ID?.startsWith("rea-javascript-analysis-")
+    options?.env?.MAGNT_PROCESS_RUN_ID?.startsWith("rea-javascript-analysis-")
   )
     appendFileSync(
-      process.env.REA_INSPECTION_TRACE,
+      process.env.MAGNT_INSPECTION_TRACE,
       JSON.stringify({
         kind: "worker",
         root: options.cwd,
         leaderPid: child.pid,
         processGroupId: child.pid,
-        runId: options.env.REA_PROCESS_RUN_ID,
+        runId: options.env.MAGNT_PROCESS_RUN_ID,
       }) + "\n",
     );
   return child;

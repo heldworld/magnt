@@ -97,12 +97,12 @@ export class BuildComputerLongRuns {
         throw new Error(
           typeof started.error === "string"
             ? started.error
-            : "The REA command did not start.",
+            : "The magnt command did not start.",
         );
       for (;;) {
         if (performance.now() >= deadline)
           throw new Error(
-            "The REA command exceeded its time budget and is still stopping.",
+            "The magnt command exceeded its time budget and is still stopping.",
           );
         const answer = answerSchema.parse(
           await runBuildController(
@@ -118,21 +118,21 @@ export class BuildComputerLongRuns {
         );
         if (answer.pending === true && answer.timed_out === true)
           throw new Error(
-            "The REA command exceeded its time budget and is still stopping.",
+            "The magnt command exceeded its time budget and is still stopping.",
           );
         if (answer.pending === true) continue;
         if (answer.finished !== true)
           throw new Error(
             typeof answer.error === "string"
               ? answer.error
-              : "The REA command did not report its outcome.",
+              : "The magnt command did not report its outcome.",
           );
         if (answer.settled === false) {
           observedCommand = this.#receipt(job, answer);
           throw new Error(
             typeof answer.error === "string"
               ? answer.error
-              : "The REA command did not confirm that its process had exited.",
+              : "The magnt command did not confirm that its process had exited.",
           );
         }
         this.#jobs.delete(job);
@@ -142,7 +142,7 @@ export class BuildComputerLongRuns {
             OPERATION,
             {
               userMessage:
-                answer.error ?? "The REA command exceeded its time budget.",
+                answer.error ?? "The magnt command exceeded its time budget.",
             },
           );
           throw failure.retainDiagnostics({
@@ -154,7 +154,7 @@ export class BuildComputerLongRuns {
           typeof answer.stdout_bytes !== "number"
         )
           throw new Error(
-            "The REA command did not report its output and exit status.",
+            "The magnt command did not report its output and exit status.",
           );
         return {
           stdoutBytes: answer.stdout_bytes,
@@ -247,7 +247,7 @@ export class BuildComputerLongRuns {
           reason:
             typeof answer.error === "string"
               ? answer.error
-              : "The REA command did not confirm that its process had exited.",
+              : "The magnt command did not confirm that its process had exited.",
           completed,
         };
       }
@@ -257,7 +257,7 @@ export class BuildComputerLongRuns {
           reason:
             typeof answer.error === "string"
               ? answer.error
-              : `The remote REA command has not confirmed that it stopped.${answer.progress === undefined ? "" : ` Supervisor output: ${answer.progress}`}`,
+              : `The remote magnt command has not confirmed that it stopped.${answer.progress === undefined ? "" : ` Supervisor output: ${answer.progress}`}`,
         };
       const completed =
         answer.finished === true ? this.#receipt(job, answer) : undefined;

@@ -30,9 +30,9 @@ for (const jobs of [1, 2]) {
         [
           new KunaProvider(
             {
-              REA_KUNA_COMMAND: kuna,
-              REA_KUNA_CACHE_DIR: join(root, "cache"),
-              REA_KUNA_JOBS: String(jobs),
+              MAGNT_KUNA_COMMAND: kuna,
+              MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+              MAGNT_KUNA_JOBS: String(jobs),
             },
             { platform: process.platform },
           ),

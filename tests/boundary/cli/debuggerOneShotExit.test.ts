@@ -52,7 +52,7 @@ onLines((line) => {
     note("inventory-request");
     if (mode === "unanswered") silent = true;
     else process.stdout.write(mode === "clean" ? "[]\\0" : "not-json\\0");
-  } else if (/^!echo __REA_(COMMAND|CLEANUP)_COMPLETE_[0-9a-f]+__$/u.test(line)) {
+  } else if (/^!echo __MAGNT_(COMMAND|CLEANUP)_COMPLETE_[0-9a-f]+__$/u.test(line)) {
     if (!silent) process.stdout.write(line.slice(6) + "\\n\\0");
   } else {
     note("unmodeled " + line);
@@ -99,7 +99,7 @@ onLines((line) => {
 
 const debuggers = {
   rizin: {
-    environmentKey: "REA_RIZIN_COMMAND",
+    environmentKey: "MAGNT_RIZIN_COMMAND",
     source: fakeRizin,
     arguments: (tty: string) => [
       "debug-with-rizin",
@@ -120,7 +120,7 @@ const debuggers = {
     },
   },
   gdb: {
-    environmentKey: "REA_GDB_COMMAND",
+    environmentKey: "MAGNT_GDB_COMMAND",
     source: fakeGdb,
     arguments: (tty: string) => [
       "debug-with-gdb",
@@ -180,7 +180,7 @@ const prepareLaunch = async (
     command: [
       "--import",
       linuxGate,
-      resolve("scripts/rea.mjs"),
+      resolve("scripts/magnt.mjs"),
     ] as readonly string[],
     env: cliProcessEnvironment(
       {

@@ -7,7 +7,7 @@ import {
 
 export const WABT_PROVIDER_IDENTITY = {
   id: "wabt-artifact",
-  name: "REA WABT artifact adapter",
+  name: "magnt WABT artifact adapter",
   version: `wabt@${WABT_VERSION}`,
 } as const;
 
@@ -21,7 +21,7 @@ export type WabtVersionAdmission =
   | { readonly status: "unsupported"; readonly message: string };
 
 export const wabtReleaseLimitation = (version: string): string =>
-  `This inspection uses caller-supplied WABT ${version}. REA verified the tool arguments and output parsing against ${WABT_VERSION}; other releases in ${WABT_ACCEPTED_RANGE} are admitted and the observed banner is reported.`;
+  `This inspection uses caller-supplied WABT ${version}. magnt verified the tool arguments and output parsing against ${WABT_VERSION}; other releases in ${WABT_ACCEPTED_RANGE} are admitted and the observed banner is reported.`;
 
 export const admitWabtVersion = (banner: string): WabtVersionAdmission => {
   const token = banner.trim();

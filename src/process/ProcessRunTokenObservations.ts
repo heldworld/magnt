@@ -38,8 +38,8 @@ export class ProcessRunTokenReadError extends Error {
 export const processRunIdFromEnvironment = (
   environment: Readonly<Record<string, string>>,
 ): string | undefined =>
-  Object.hasOwn(environment, "REA_PROCESS_RUN_ID")
-    ? environment.REA_PROCESS_RUN_ID
+  Object.hasOwn(environment, "MAGNT_PROCESS_RUN_ID")
+    ? environment.MAGNT_PROCESS_RUN_ID
     : undefined;
 
 export const readProcessRunToken = async (

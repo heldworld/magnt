@@ -308,8 +308,8 @@ function editorialStep(proposal: z.infer<typeof jobSchema>) {
 
 const finalizedRelease = {
   number: 1399,
-  headRefName: "release-please--branches--main--components--rea-agents",
-  headRepository: { nameWithOwner: "fixture/rea" },
+  headRefName: "release-please--branches--main--components--magnt",
+  headRepository: { nameWithOwner: "fixture/magnt" },
 };
 
 it("gates release validation and manual dispatch by event", async () => {
@@ -322,7 +322,7 @@ it("gates release validation and manual dispatch by event", async () => {
     ["workflow_dispatch", false, "", "", ["release-please"]],
     ["pull_request", true, repository, release, ["merged-release"]],
     ["pull_request", false, repository, release, []],
-    ["pull_request", true, "fork/rea", release, []],
+    ["pull_request", true, "fork/magnt", release, []],
     ["pull_request", true, repository, "topic", []],
     [
       "pull_request",
@@ -353,7 +353,7 @@ function editorialPage(nodes: unknown[], hasNextPage = false) {
   return {
     data: {
       repository: {
-        nameWithOwner: "fixture/rea",
+        nameWithOwner: "fixture/magnt",
         pullRequests: {
           nodes,
           pageInfo: { hasNextPage, endCursor: hasNextPage ? "next" : null },
@@ -374,7 +374,10 @@ it.each([
     name: "fork and unrelated head branch",
     pages: [
       editorialPage([
-        { ...finalizedRelease, headRepository: { nameWithOwner: "fork/rea" } },
+        {
+          ...finalizedRelease,
+          headRepository: { nameWithOwner: "fork/magnt" },
+        },
         {
           ...finalizedRelease,
           headRefName: "release-please--branches--other--component",
@@ -412,7 +415,7 @@ it.each([
       env: {
         ...process.env,
         PATH: `${directory}${delimiter}${process.env.PATH ?? ""}`,
-        GH_REPO: "fixture/rea",
+        GH_REPO: "fixture/magnt",
         GH_ARGS: args,
         GH_PAGES: join(directory, "pages"),
         GITHUB_OUTPUT: output,
@@ -423,9 +426,9 @@ it.each([
   const request = await readFile(args, "utf8");
   expect(request).toContain("api\ngraphql\n--paginate\n--slurp");
   expect(request).toContain("owner=fixture");
-  expect(request).toContain("name=rea");
+  expect(request).toContain("name=magnt");
   expect(request).toContain(
-    'states:OPEN,baseRefName:"main",labels:["rea:release-notes-finalized"]',
+    'states:OPEN,baseRefName:"main",labels:["magnt:release-notes-finalized"]',
   );
   expect(request).toContain("after:$endCursor");
   expect(await readFile(output, "utf8")).toBe(frozen ? "frozen=true\n" : "");
@@ -453,7 +456,7 @@ it.each([
     pages: [
       {
         data: {
-          repository: { nameWithOwner: "fixture/rea", pullRequests: {} },
+          repository: { nameWithOwner: "fixture/magnt", pullRequests: {} },
         },
       },
     ],
@@ -511,7 +514,7 @@ it.each([
         env: {
           ...process.env,
           PATH: `${directory}${delimiter}${process.env.PATH ?? ""}`,
-          GH_REPO: "fixture/rea",
+          GH_REPO: "fixture/magnt",
           GH_PAGES: join(directory, "pages"),
           GITHUB_OUTPUT: output,
           GITHUB_STEP_SUMMARY: join(directory, "summary"),
@@ -609,7 +612,7 @@ printf '%s\\n' '${tip}'
         RELEASE_PLEASE_TOKEN: customToken,
         GITHUB_REF:
           phase === "prepare" ? "refs/heads/main" : `refs/heads/${branch}`,
-        GITHUB_REPOSITORY: "fixture/rea",
+        GITHUB_REPOSITORY: "fixture/magnt",
         GITHUB_SHA: dispatchSha,
         GITHUB_OUTPUT: output,
         ...stepEnvironment(step, context),
@@ -632,7 +635,7 @@ printf '%s\\n' '${tip}'
       if (step === resolver) {
         const args = await readFile(join(directory, "gh-args"), "utf8");
         expect(args.split("\n")).toContain(
-          `repos/fixture/rea/git/ref/heads/${branch}`,
+          `repos/fixture/magnt/git/ref/heads/${branch}`,
         );
         const emitted = await readFile(output, "utf8");
         const sha = z.string().parse(/^sha=(.+)\n$/u.exec(emitted)?.[1]);
@@ -750,7 +753,7 @@ it.each([
   "checks the reviewed notes before npm authorization and GitHub release on $branch",
   async ({ branch, pr }) => {
     const { jobs } = await readReleaseWorkflow();
-    const repository = "fixture/rea";
+    const repository = "fixture/magnt";
     const source = "a".repeat(40);
     const context = {
       github: {

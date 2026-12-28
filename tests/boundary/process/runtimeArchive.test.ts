@@ -20,7 +20,7 @@ const path = require("node:path");
 const promises = require("node:fs/promises");
 const remove = promises.rm;
 promises.rm = async (target, options) => {
-  if ("${scenario}" === "cleanup" && path.basename(target).startsWith(".rea-pack-")) throw new Error("cleanup denied");
+  if ("${scenario}" === "cleanup" && path.basename(target).startsWith(".magnt-pack-")) throw new Error("cleanup denied");
   return remove(target, options);
 };
 require("node:child_process").spawnSync = (command, args, { cwd }) => {
@@ -71,7 +71,7 @@ require("node:module").syncBuiltinESMExports();
     expect(await readFile(archive, "utf8")).toBe("previous");
     if (scenario === "cleanup") {
       const retained = (await readdir(root)).find((name) =>
-        name.startsWith(".rea-pack-"),
+        name.startsWith(".magnt-pack-"),
       );
       expect(retained).toBeDefined();
       expect(result.stderr).toContain(join(root, retained ?? ""));

@@ -554,7 +554,7 @@ checkCounted(
 );
 
 checkCounted(
-  "REA CLI option or command named outside the CLI layer (name the contract field or operation; src/cli owns option and command spellings)",
+  "magnt CLI option or command named outside the CLI layer (name the contract field or operation; src/cli owns option and command spellings)",
   "cli-option-text-outside-cli",
   files.filter(({ path }) => cliTextGuardSelects(path)),
   cliTextOutsideCliCount,
@@ -699,7 +699,7 @@ checkCounted(
 );
 
 checkCounted(
-  "raw JSON Schema keyword or x-rea marker in Zod .meta() (use a typed annotation from src/domain/schemaAnnotations, a Zod check, or a src/domain/schemaConstraints helper)",
+  "raw JSON Schema keyword or x-magnt marker in Zod .meta() (use a typed annotation from src/domain/schemaAnnotations, a Zod check, or a src/domain/schemaConstraints helper)",
   "raw-json-schema-meta",
   files,
   /\.meta\(\s*\{\s*"?(?:x-rea-[\w-]+|\$ref|not|allOf|anyOf|oneOf|if|then|else|dependentRequired|dependentSchemas|dependencies|uniqueItems|(?:min|max)(?:Length|Items|Properties|imum)|exclusive(?:Min|Max)imum|multipleOf|type|const|enum|format|pattern|patternProperties|properties|required|additionalProperties|items|prefixItems|contains|content(?:MediaType|Encoding|Schema)|propertyNames)"?\s*:/gu,
@@ -758,7 +758,7 @@ checkCounted(
 );
 
 checkCounted(
-  "CLI command registered outside REA's command table (use registerCliCommand)",
+  "CLI command registered outside magnt's command table (use registerCliCommand)",
   "cli-command-outside-registry",
   files,
   /\bcli\.command\(/gu,

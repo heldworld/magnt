@@ -6,7 +6,7 @@ import { chromium } from "playwright-core";
 
 await test("copy one guide section and recover from a denied clipboard write", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const origin = "https://rea.tools";
@@ -67,7 +67,7 @@ await test("copy one guide section and recover from a denied clipboard write", a
   );
   const text = await page.evaluate(() => navigator.clipboard.readText());
   assert.match(text, /^## 2\. Choose a coding agent/);
-  assert.doesNotMatch(text, /## 3\. Connect REA/);
+  assert.doesNotMatch(text, /## 3\. Connect magnt/);
   assert.ok(text.endsWith(`${origin}/get-started/#choose-agent`));
 
   await t.test(
@@ -82,11 +82,14 @@ await test("copy one guide section and recover from a denied clipboard write", a
       await page.route("**/assets/i18n.js", (route) => route.abort());
       await page.reload();
       const github = page.getByRole("link", {
-        name: "REA on GitHub (1,234)",
+        name: "magnt on GitHub (1,234)",
         exact: true,
       });
       await github.waitFor({ timeout: 5000 });
-      assert.equal(await github.getAttribute("title"), "REA on GitHub (1,234)");
+      assert.equal(
+        await github.getAttribute("title"),
+        "magnt on GitHub (1,234)",
+      );
       await button.waitFor();
       await page.evaluate(() => navigator.clipboard.writeText(""));
       await button.press("Enter");
@@ -197,7 +200,7 @@ await test("copy one guide section and recover from a denied clipboard write", a
 
 await test("code and section copy work while translations are still loading", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -210,9 +213,9 @@ await test("code and section copy work while translations are still loading", as
       contentType: "text/html",
       body: `<!doctype html><html lang="de"><meta charset="utf-8">
         <button data-copy="command">Befehl kopieren</button>
-        <code id="command">rea doctor</code>
+        <code id="command">magnt doctor</code>
         <button data-copy="help">Hilfe kopieren</button>
-        <code id="help">rea --help</code>
+        <code id="help">magnt --help</code>
         <p id="copy-status" role="status"></p>
         <section id="start"><h2 hidden>Old</h2><h2 aria-hidden="true">Decoration</h2><h2>Set<span hidden>Draft</span><span aria-hidden="TRUE">★</span>up<br><img alt="Guide"><button class="anchor-btn">#</button></h2></section>
         <section id="more"><h2>Hilfe</h2></section>
@@ -237,7 +240,7 @@ await test("code and section copy work while translations are still loading", as
   await page.addInitScript(() => {
     window.copied = [];
     navigator.clipboard.writeText = async (text) => {
-      if (text === "rea --help" || text === "## Hilfe")
+      if (text === "magnt --help" || text === "## Hilfe")
         throw new Error("Denied");
       window.copied.push(text);
     };
@@ -258,7 +261,7 @@ await test("code and section copy work while translations are still loading", as
       copied: await page.evaluate(() => window.copied),
       sectionButton: await section.count(),
     },
-    { copied: ["rea doctor"], sectionButton: 1 },
+    { copied: ["magnt doctor"], sectionButton: 1 },
   );
 
   await page
@@ -269,7 +272,7 @@ await test("code and section copy work while translations are still loading", as
     .waitFor({ timeout: 3000 });
   await section.press("Enter", { timeout: 3000 });
   assert.deepEqual(await page.evaluate(() => window.copied), [
-    "rea doctor",
+    "magnt doctor",
     "## Setup",
   ]);
   const help = page.locator('[data-copy="help"]');
@@ -335,7 +338,7 @@ await test("code and section copy work while translations are still loading", as
 
 await test("a stale code copy cannot replace another button's announcement or selection", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const origin = "https://rea.tools/";
@@ -451,7 +454,7 @@ await test("a stale code copy cannot replace another button's announcement or se
 
 await test("GitHub stars appear while translations are pending and the label updates afterward", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -463,7 +466,7 @@ await test("GitHub stars appear while translations are pending and the label upd
       contentType: "text/html",
       body: `<!doctype html><html lang="de"><a class="nav-github" href="/">
         <span class="nav-github-count" hidden></span></a>
-        <script type="application/json" id="website-messages">{"REA on GitHub ({count})":"REA auf GitHub ({count})"}</script>
+        <script type="application/json" id="website-messages">{"magnt on GitHub ({count})":"magnt auf GitHub ({count})"}</script>
         <script src="/main.js"></script>`,
     }),
   );
@@ -487,17 +490,17 @@ await test("GitHub stars appear while translations are pending and the label upd
   assert.equal(await count.textContent(), "42");
   assert.equal(
     await page.getByRole("link").getAttribute("aria-label"),
-    "REA on GitHub (42)",
+    "magnt on GitHub (42)",
   );
   ready.resolve();
-  const link = page.getByRole("link", { name: "REA auf GitHub (42)" });
+  const link = page.getByRole("link", { name: "magnt auf GitHub (42)" });
   await link.waitFor({ timeout: 3000 });
-  assert.equal(await link.getAttribute("title"), "REA auf GitHub (42)");
+  assert.equal(await link.getAttribute("title"), "magnt auf GitHub (42)");
 });
 
 await test("a future GitHub star timestamp cannot suppress cache refresh", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ locale: "ar-EG" });
@@ -536,7 +539,7 @@ await test("a future GitHub star timestamp cannot suppress cache refresh", async
       );
   });
   await page.goto(origin);
-  const link = page.getByRole("link", { name: "REA on GitHub (42)" });
+  const link = page.getByRole("link", { name: "magnt on GitHub (42)" });
   await link.waitFor({ timeout: 3000 });
   await page.reload();
   await link.waitFor({ timeout: 3000 });
@@ -548,7 +551,7 @@ await test("a future GitHub star timestamp cannot suppress cache refresh", async
       language = "";
       await page.reload();
       await page
-        .getByRole("link", { name: "REA on GitHub (٤٢)" })
+        .getByRole("link", { name: "magnt on GitHub (٤٢)" })
         .waitFor({ timeout: 3000 });
       assert.equal(await page.locator(".nav-github-count").textContent(), "٤٢");
       assert.equal(requests, 1);
@@ -578,7 +581,7 @@ await test("a future GitHub star timestamp cannot suppress cache refresh", async
 
 await test("GitHub star refresh bounds the request and body without AbortSignal.timeout", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   for (const scenario of [
@@ -653,7 +656,7 @@ await test("GitHub star refresh bounds the request and body without AbortSignal.
 
 await test("copy buttons are omitted from printed pages", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -664,8 +667,8 @@ await test("copy buttons are omitted from printed pages", async (t) => {
     '<link rel="stylesheet" href="/assets/styles.css"></head><body>' +
     '<main class="home-page"><div class="agent-terminal">' +
     '<div class="terminal-header"><button class="copy-button" type="button">Copy</button></div>' +
-    '<p class="terminal-prompt"><span>Install REA</span></p></div>' +
-    '<div class="code-block code-inline"><code>npx rea</code>' +
+    '<p class="terminal-prompt"><span>Install magnt</span></p></div>' +
+    '<div class="code-block code-inline"><code>npx magnt</code>' +
     '<button class="copy-button" type="button">Copy</button></div></main></body></html>';
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
@@ -702,7 +705,7 @@ await test("copy buttons are omitted from printed pages", async (t) => {
 
 await test("canceled copy actions preserve the clipboard and the page address", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -745,7 +748,7 @@ await test("canceled copy actions preserve the clipboard and the page address", 
 
 await test("printed setup commands wrap instead of clipping the download URL", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 720, height: 960 } });
@@ -775,7 +778,7 @@ await test("printed setup commands wrap instead of clipping the download URL", a
 
 await test("wide showcase figures fit the printable column and still scroll on screen", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 640, height: 960 } });
@@ -826,7 +829,7 @@ await test("wide showcase figures fit the printable column and still scroll on s
 
 await test("code blocks wider than their column show keyboard focus", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });

@@ -218,7 +218,7 @@ cliTest(
     const path = await signedFixture(root);
     const result = await cli.run({
       delivery: "budgeted",
-      environment: { REA_AGENT_RESULT_BUDGET_BYTES: "4096" },
+      environment: { MAGNT_AGENT_RESULT_BUDGET_BYTES: "4096" },
       arguments: ["inspect-apk-signature", path, "--json"],
     });
     expect(result.exitCode, result.stderr).toBe(0);
@@ -236,7 +236,7 @@ cliTest(
     });
     const complete = await cli.run({
       delivery: "budgeted",
-      environment: { REA_AGENT_RESULT_BUDGET_BYTES: "4096" },
+      environment: { MAGNT_AGENT_RESULT_BUDGET_BYTES: "4096" },
       arguments: [
         "inspect-apk-signature",
         path,

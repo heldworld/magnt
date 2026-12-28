@@ -1,6 +1,6 @@
 # Offline API contract inventory
 
-`inspect_api_contract` / `rea inspect-api-contract` supports local OpenAPI JSON
+`inspect_api_contract` / `magnt inspect-api-contract` supports local OpenAPI JSON
 (`format: "openapi-json"`, the default), OpenAPI YAML (`format: "openapi-yaml"`)
 and GraphQL SDL (`format: "graphql-sdl"`). No profile contacts endpoints.
 
@@ -14,7 +14,7 @@ the parser. The CLI's `--format` option controls output, so you can read a
 YAML specification and return JSON:
 
 ```sh
-rea inspect-api-contract ./openapi.yaml --contract-format openapi-yaml --detail complete --json
+magnt inspect-api-contract ./openapi.yaml --contract-format openapi-yaml --detail complete --json
 ```
 
 ## OpenAPI JSON
@@ -35,7 +35,7 @@ For example, inspect a YAML document declaring `GET /notes` with
 inspect the same path again.
 
 ```sh
-rea inspect-api-contract spec.yaml --contract-format openapi-yaml --detail complete --json
+magnt inspect-api-contract spec.yaml --contract-format openapi-yaml --detail complete --json
 ```
 
 The `contract_id` and `operation_id` change. Filtering the new inventory
@@ -98,12 +98,12 @@ Larger results can return a summary with `delivery` metadata. Pass
 directly. To select a page and save the full inventory, use a new bundle path:
 
 ```sh
-rea inspect-api-contract ./openapi.json --detail summary \
+magnt inspect-api-contract ./openapi.json --detail summary \
   --view '{"kind":"api-contract","collection":"operations","methods":["GET"],"limit":20}' \
   --evidence_output ./contract.evidence.json --json
 ```
 
-Later `rea inspect-analysis-view` can read that bundle through an exact
+Later `magnt inspect-analysis-view` can read that bundle through an exact
 `evidence-file` source selection, even after the original specification is
 unavailable. The CLI bundle contains the complete contract, so selecting
 `summary.evidence_id` returns `invalid_request` on `source.evidence_id`.
@@ -111,7 +111,7 @@ If you saved the CLI reply as `reply.json`, use the parent ID to read
 the GET operations again.
 
 ```sh
-rea inspect-analysis-view "$(jq -c '{
+magnt inspect-analysis-view "$(jq -c '{
   source: {kind: "evidence-file", path: .evidence_bundle.path,
            evidence_id: .summary.normalized_result.parent_evidence_id},
   view: {kind: "api-contract", collection: "operations", methods: ["GET"], limit: 20}
@@ -134,7 +134,7 @@ To select the declaration as used at `/second`, combine the declared ID
 and path in the same view. Choose a fresh bundle path.
 
 ```sh
-rea inspect-api-contract ./openapi.json --detail summary \
+magnt inspect-api-contract ./openapi.json --detail summary \
   --view '{"kind":"api-contract","collection":"operations","declared_ids":["listItems"],"paths":["/second"]}' \
   --evidence_output ./second.evidence.json --json
 ```
@@ -232,7 +232,7 @@ one local document containing operations and fragments. Both MCP paths are
 absolute; CLI accepts relative spellings:
 
 ```sh
-rea inspect-api-contract ./schema.graphql --contract-format graphql-sdl \
+magnt inspect-api-contract ./schema.graphql --contract-format graphql-sdl \
   --operations-path ./queries.graphql --detail summary \
   --view '{"kind":"graphql-contract","collection":"references","limit":20}' \
   --evidence_output ./graphql.evidence.json --json
@@ -279,7 +279,7 @@ the `parent_evidence_id` from `summary.normalized_result`. Substitute them
 for `FIELD_ID` and `PARENT_ID` below, using the same bundle.
 
 ```sh
-rea inspect-analysis-view '{
+magnt inspect-analysis-view '{
   "source": {"kind":"evidence-file","path":"./graphql.evidence.json","evidence_id":"PARENT_ID"},
   "view": {"kind":"graphql-contract","collection":"references","schema_field_ids":["FIELD_ID"]}
 }' --json
@@ -317,7 +317,7 @@ Each file has the same configurable maximum of 32 MiB. Facts from both files
 share the call's `max_fact_bytes` allowance. Text and AST allocation are admitted
 against available heap. The parser admits at most 262,144 lexical tokens and 65,536 comments per
 document; subsequent iterative AST admission limits traversal depth to 128.
-These are REA resource policies, not GraphQL language limits. Very deep input can
+These are magnt resource policies, not GraphQL language limits. Very deep input can
 be refused by the parser before AST admission. Selected replies reduce transport
 and retained queries reuse immutable facts; they do not avoid the initial parse.
 

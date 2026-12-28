@@ -25,7 +25,7 @@ const releasesKey = createHash("sha256")
   .update(PRODUCT_IDENTITY.releasesUrl)
   .digest("hex");
 const DAY_MS = 24 * 60 * 60 * 1_000;
-const SCRIPT = resolve("scripts/rea.mjs");
+const SCRIPT = resolve("scripts/magnt.mjs");
 const argv = process.argv;
 let spawn: MockInstance<typeof childProcess.spawn>;
 
@@ -84,7 +84,7 @@ const decide = async ({
     ),
     platform,
   };
-  const update = availableUpdate("rea", current, environment);
+  const update = availableUpdate("magnt", current, environment);
   return {
     update,
     refreshes: spawn.mock.calls.length,
@@ -114,7 +114,7 @@ it("refreshes a fresh notice from another release source without advertising its
   const decision = await decide({
     current,
     cache: { releasesKey, checkedAt: fresh(), latest: "7.1.0" },
-    variables: { REA_RELEASES_URL: mirror },
+    variables: { MAGNT_RELEASES_URL: mirror },
   });
   expect(decision.update).toBeUndefined();
   expect(decision.refreshes).toBe(1);
@@ -128,7 +128,7 @@ it("refreshes a fresh notice from another release source without advertising its
   const same = await decide({
     current,
     cache,
-    variables: { REA_RELEASES_URL: mirror + "/" },
+    variables: { MAGNT_RELEASES_URL: mirror + "/" },
   });
   expect(same.update?.latest).toBe("7.0.1");
   expect(same.refreshes).toBe(0);
@@ -140,7 +140,7 @@ it("refreshes a fresh notice from another release source without advertising its
     const next = await decide({
       current,
       cache,
-      variables: { REA_RELEASES_URL: releases },
+      variables: { MAGNT_RELEASES_URL: releases },
     });
     expect(next.update).toBeUndefined();
     expect(next.refreshes).toBe(1);

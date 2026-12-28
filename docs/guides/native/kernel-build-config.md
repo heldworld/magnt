@@ -8,8 +8,8 @@ and a `configs.ko` module. It does not require a Linux host,
 `extract-ikconfig`, or `/proc/config.gz`.
 
 ```bash
-rea inspect-kernel-build-config /absolute/path/to/vmlinux --json
-rea inspect-kernel-build-config /absolute/path/to/bzImage --name CONFIG_SECURITY_SELINUX --json
+magnt inspect-kernel-build-config /absolute/path/to/vmlinux --json
+magnt inspect-kernel-build-config /absolute/path/to/bzImage --name CONFIG_SECURITY_SELINUX --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -47,7 +47,7 @@ bytes were not searched.
 - `IKCFG_ST` is immediately followed by a gzip member (`1f 8b 08`).
 - The member inflates within `max_config_bytes` and its CRC-32 and ISIZE
   trailer match.
-- The member trailer is immediately followed by `IKCFG_ED`. REA locates
+- The member trailer is immediately followed by `IKCFG_ED`. magnt locates
   that boundary using the bytes consumed by gzip, so literal marker bytes
   inside the member do not end it.
 - Every non-blank line of the inflated text is a `#` comment,
@@ -59,7 +59,7 @@ magic byte (`1f`), the reader reports `config.status: "incomplete"`,
 `config.reason: "config_gzip_truncated"`, and `coverage.status: "partial"`
 when the search has found no valid or malformed config. The empty `entries`
 list leaves the option states unknown. With only the marker, or with
-`1f 00` after it, REA skips that candidate and reports `absent` if it finds
+`1f 00` after it, magnt skips that candidate and reports `absent` if it finds
 no other candidate.
 
 Check the closing marker even when `config.reason` is
@@ -69,7 +69,7 @@ for `CONFIG_A=y` followed by a newline, and the closing marker `IKCFG_ED`.
 
 - Removing the final `D` leaves the config `incomplete` with that reason
   and `partial` coverage. Removing the whole closing marker does the same.
-- Inserting a NUL between the member and the full marker makes REA skip
+- Inserting a NUL between the member and the full marker makes magnt skip
   the candidate. The config is `absent` with `complete` coverage.
 
 When `IKCFG_ST`, gzip magic, and a later `IKCFG_ED` frame
@@ -96,7 +96,7 @@ Each entry has a `name`, a `kind`, and a `value`:
 | `empty`   | `CONFIG_X=`                | an empty string           |
 | `not_set` | `# CONFIG_X is not set`    | `null`                    |
 
-Kconfig can write hexadecimal values without a `0x` prefix. REA preserves
+Kconfig can write hexadecimal values without a `0x` prefix. magnt preserves
 the spelling and leaves the numeric base unresolved when the value alone
 cannot establish it. Banner text and configuration values are target-derived
 and untrusted.
@@ -128,8 +128,8 @@ omit matches, even with an exact name filter. For example, a config with
 option lines and two matches for `CONFIG_ALPHA`.
 
 ```sh
-rea inspect-kernel-build-config ./configs.ko --name CONFIG_ALPHA --limit 1 --offset 0 --json
-rea inspect-kernel-build-config ./configs.ko --name CONFIG_ALPHA --limit 1 --offset 1 --json
+magnt inspect-kernel-build-config ./configs.ko --name CONFIG_ALPHA --limit 1 --offset 0 --json
+magnt inspect-kernel-build-config ./configs.ko --name CONFIG_ALPHA --limit 1 --offset 1 --json
 ```
 
 The first page reports `y` and the second reports `not_set`. Preserve both
@@ -160,7 +160,7 @@ own ISIZE trailer gives the inflated length. Kbuild appends a separate 4-byte
 size only for the non-gzip codecs. Any bytes after the gzip member inside the
 payload are not read.
 
-If the file ends with only `H`, `Hd` or `Hdr` starting at `0x202`, REA reports
+If the file ends with only `H`, `Hd` or `Hdr` starting at `0x202`, magnt reports
 `payload.container: "bzimage"` and `payload.status: "truncated"`. The codec,
 offset and size are still unknown. The reader could not search the payload,
 so `config.status` is `incomplete` and `coverage.status` is `unknown`.
@@ -168,7 +168,7 @@ Recover the complete image before checking for an embedded config.
 
 xz, lz4, lzma, zstd, bzip2, and lzo payloads are `unsupported`. The result
 names the codec and `external_decompression` as the next probe. This is an
-external step, not a REA operation: decompress the payload with the matching
+external step, not a magnt operation: decompress the payload with the matching
 utility into a separate file, then call `inspect_kernel_build_config` on that
 file. A file that is itself a compressed stream, including a whole-file gzip
 such as `Image.gz`, is reported as `unsupported` with its codec and is not
@@ -204,7 +204,7 @@ reported as an absent config. `coverage.status` is `partial` when the config
 has incomplete framing or the search stops at its budget
 (`config_gzip_truncated`, `config_search_exhausted`), `unknown` when a framed config is malformed or the
 payload could not be searched (`examined_bytes` is 0), and `unsupported` for a
-payload codec REA does not inflate:
+payload codec magnt does not inflate:
 
 | `config.reason`                    | Meaning                                                                      |
 | ---------------------------------- | ---------------------------------------------------------------------------- |

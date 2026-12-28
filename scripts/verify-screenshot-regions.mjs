@@ -18,17 +18,17 @@ import { createVerifierCommands } from "./lib/verify-commands.mjs";
 import { canonicalOutputSchema } from "./lib/canonical-output-schema.mjs";
 import { startRuntimeFixtureBrowser } from "./lib/browser-runtime-fixture-lifecycle.mjs";
 
-const executable = process.env.REA_BROWSER_EXECUTABLE;
+const executable = process.env.MAGNT_BROWSER_EXECUTABLE;
 assert.ok(
   executable && isAbsolute(executable),
-  "Set absolute REA_BROWSER_EXECUTABLE",
+  "Set absolute MAGNT_BROWSER_EXECUTABLE",
 );
 const run = createVerifierRun();
 const commands = await createVerifierCommands();
 const started = performance.now();
 const fixture = await VerifierFixture.open({ prefix: "rea-spatial-verifier-" });
 const workspace = fixture.path;
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const html = await readFile(
   new URL("./fixtures/visual-coding-page.html", import.meta.url),
   "utf8",

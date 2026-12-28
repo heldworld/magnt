@@ -21,7 +21,7 @@ const ERROR_BAD_EXE_FORMAT = 193;
 
 const launchErrnoOf = (cause: Error): unknown => {
   const code = Reflect.get(cause, "code");
-  return code === "ERR_REA_WINDOWS_NATIVE" &&
+  return code === "ERR_MAGNT_WINDOWS_NATIVE" &&
     Reflect.get(cause, "win32Code") === ERROR_BAD_EXE_FORMAT
     ? "EFTYPE"
     : code;

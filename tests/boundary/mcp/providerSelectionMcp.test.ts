@@ -340,7 +340,7 @@ it.skipIf(process.platform === "win32")(
     });
     expect(replay.limitations).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("Loaded from a local REA analysis snapshot"),
+        expect.stringContaining("Loaded from a local magnt analysis snapshot"),
       ]),
     );
   },
@@ -1240,7 +1240,7 @@ it.each(["off", "compact"])(
       session,
       testDelivery: "budgeted",
       serverOptions: {
-        environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+        environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile },
       },
     });
     await client.callTool({ name: "open_binary", arguments: { path: target } });
@@ -1261,7 +1261,7 @@ it.each(["off", "compact"])(
       });
     const reply = await lookup(digest);
     const read = await client.readResource({
-      uri: `rea://evidence/${String(structured(reply).evidence_id)}`,
+      uri: `magnt://evidence/${String(structured(reply).evidence_id)}`,
     });
     const full = await client.callTool(next);
     const evidence = parseEvidence(full.structuredContent);
@@ -1344,9 +1344,9 @@ it("stops encoding a known-metadata reply when the MCP caller cancels", async ()
     session,
     testDelivery: "budgeted",
     serverOptions: {
-      environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "off" },
+      environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off" },
       delivery: createToolResultDelivery(undefined, {
-        REA_AGENT_RESULT_BUDGET_BYTES: "1048576",
+        MAGNT_AGENT_RESULT_BUDGET_BYTES: "1048576",
       }),
     },
   });
@@ -1469,7 +1469,7 @@ it.each(["compact"] as const)(
       { kind: "session", session },
       {
         logger: silentLogger,
-        environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+        environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile },
       },
     );
     const mcp = new Client(

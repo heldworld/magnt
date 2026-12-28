@@ -58,11 +58,11 @@ cliTest(
 
     const transport = new StdioClientTransport({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
       cwd: process.cwd(),
       env: {
         PATH: process.env.PATH ?? "",
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
         ...(process.platform === "win32"
           ? {
               SystemRoot: process.env.SystemRoot ?? "",

@@ -29,7 +29,7 @@ it("states the ciphertext offsets of an encrypted slice on Kuna results, with ad
   );
   expect(notes).not.toContain("0x100004000");
   expect(notes).toContain(
-    "Kuna loaded REA's thin image of this slice, but REA has not verified that Kuna maps it at the slice's declared addresses; whether its program memory still holds this ciphertext, and at which addresses, is unknown.",
+    "Kuna loaded magnt's thin image of this slice, but magnt has not verified that Kuna maps it at the slice's declared addresses; whether its program memory still holds this ciphertext, and at which addresses, is unknown.",
   );
 });
 

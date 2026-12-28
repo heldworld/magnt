@@ -6,7 +6,7 @@ function ranges those tables name. It reads the file without executing it and
 does not require a disassembler.
 
 ```bash
-rea inspect-elf-unwind-ranges /absolute/path/to/program --json
+magnt inspect-elf-unwind-ranges /absolute/path/to/program --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -30,9 +30,9 @@ length, plus ELF class, byte order, machine, and object type.
 
 `eh_frame.status` is `present`, `absent`, `incomplete`, or `unknown`. A
 present table names its source: `section` when section headers name
-`.eh_frame`. If the section is unavailable by name, REA can follow a usable
+`.eh_frame`. If the section is unavailable by name, magnt can follow a usable
 `.eh_frame_hdr` pointer to the bytes in a load segment. That path reports
-`program`. REA reads the header from its named section or from
+`program`. magnt reads the header from its named section or from
 `PT_GNU_EH_FRAME`. `location` is the file range that was examined. A `.eh_frame` section that is `SHT_NOBITS` or lies outside the file
 is `incomplete` with a null `location`. One that runs past the end of the
 file is `incomplete`, `location` is clamped to its in-file bytes, and the
@@ -130,8 +130,8 @@ start at zero on each page, while CIE indices carry over between pages.
 For example, inspect a file with two ranges that use different CIEs.
 
 ```sh
-rea inspect-elf-unwind-ranges program --offset 0 --limit 1 --json
-rea inspect-elf-unwind-ranges program --offset 1 --limit 1 --json
+magnt inspect-elf-unwind-ranges program --offset 0 --limit 1 --json
+magnt inspect-elf-unwind-ranges program --offset 1 --limit 1 --json
 ```
 
 If the first range references CIE 0 and the second references CIE 1,

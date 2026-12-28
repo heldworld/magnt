@@ -95,8 +95,8 @@ it.each([deadlines, heaps])(
 
 it("uses selected regex budgets for provider capabilities", () => {
   const environment = {
-    REA_REGEX_MATCHING_DEADLINE_MS: "10000",
-    REA_REGEX_WORKER_HEAP_REQUEST_MIB: "256",
+    MAGNT_REGEX_MATCHING_DEADLINE_MS: "10000",
+    MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: "256",
   };
   const parsed = parseConfig(environment);
   if (!parsed.ok) throw parsed.error;
@@ -106,16 +106,16 @@ it("uses selected regex budgets for provider capabilities", () => {
   });
 
   const conflicting = {
-    REA_REGEX_MATCHING_DEADLINE_MS: "1",
-    REA_REGEX_WORKER_HEAP_REQUEST_MIB: "8",
+    MAGNT_REGEX_MATCHING_DEADLINE_MS: "1",
+    MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: "8",
   };
   vi.stubEnv(
     REGEX_MATCHING_DEADLINE_SETTING,
-    conflicting.REA_REGEX_MATCHING_DEADLINE_MS,
+    conflicting.MAGNT_REGEX_MATCHING_DEADLINE_MS,
   );
   vi.stubEnv(
     REGEX_WORKER_HEAP_REQUEST_SETTING,
-    conflicting.REA_REGEX_WORKER_HEAP_REQUEST_MIB,
+    conflicting.MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB,
   );
   try {
     const providers = [
@@ -245,7 +245,7 @@ it("projects a CPU deadline separately from worker heap and gives context-specif
     "Simplify the ECMAScript Unicode regex or use literal mode",
   );
   expect(invocation.remediation.action).toContain(
-    "Set REA_REGEX_MATCHING_DEADLINE_MS",
+    "Set MAGNT_REGEX_MATCHING_DEADLINE_MS",
   );
   expect(invocation.remediation.action).not.toContain(
     "update_analysis_settings",

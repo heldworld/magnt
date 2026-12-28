@@ -455,7 +455,7 @@ describe("IDA registration compatibility profiles", () => {
     if (parsed.ok) throw new Error("Expected the legacy protocol to fail");
     const constraint = `protocol: ${LEGACY_PROTOCOL_REMOVED}`;
     expect(parsed.error.settings).toEqual([
-      { setting: "REA_IDA_MCP_CONFIG", constraint },
+      { setting: "MAGNT_IDA_MCP_CONFIG", constraint },
     ]);
     expect(parsed.error.message).toContain(constraint);
     expect(constraint).toContain('"protocol": "native"');
@@ -500,7 +500,7 @@ describe("IDA registration compatibility profiles", () => {
       throw new Error("Expected incompatible registration to fail");
     expect(parsed.error.settings).toEqual([
       {
-        setting: "REA_IDA_MCP_CONFIG",
+        setting: "MAGNT_IDA_MCP_CONFIG",
         constraint: expect.stringContaining(reason),
       },
     ]);

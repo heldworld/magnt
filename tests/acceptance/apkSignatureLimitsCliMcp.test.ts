@@ -127,7 +127,7 @@ cliTest(
       analysisErrorProjectionSchema.parse(malformedReply.json),
     ).toMatchObject(malformedExpected);
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
     });
     const rejected = await call("inspect_apk_signature", {
       path: paths.get(4097),
@@ -196,7 +196,7 @@ cliTest(
     const signerLength = Buffer.alloc(4);
     signerLength.writeUInt32LE(signer.length * 33);
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
     });
     for (const { id, value, scheme, boundary, key } of [
       {

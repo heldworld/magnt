@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How to Reverse Engineer an Android App (APK) with AI — REA</title>
+    <title>How to Reverse Engineer an Android App (APK) with AI — magnt</title>
     <meta
       name="description"
-      content="How to reverse engineer an Android app with AI: use REA to find how the Aegis authenticator makes its six-digit login codes, then rebuild them."
+      content="How to reverse engineer an Android app with AI: use magnt to find how the Aegis authenticator makes its six-digit login codes, then rebuild them."
     />
     <!-- website:theme:start -->
     <meta name="theme-color" content="#0b0e11" />
@@ -91,12 +91,12 @@
     <link rel="alternate" hreflang="x-default" href="https://rea.tools/showcase/aegis/" />
     <!-- website:languages:end -->
     <meta property="og:type" content="website" />
-    <link rel="apple-touch-icon" href="../../assets/rea-icon.png" />
-    <meta property="og:site_name" content="REA" />
+    <link rel="apple-touch-icon" href="../../assets/magnt-icon.png" />
+    <meta property="og:site_name" content="magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:title" content="How to Reverse Engineer an Android App (APK) with AI — REA" />
+    <meta property="og:title" content="How to Reverse Engineer an Android App (APK) with AI — magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:description" content="How to reverse engineer an Android app with AI: use REA to find how the Aegis authenticator makes its six-digit login codes, then rebuild them." />
+    <meta property="og:description" content="How to reverse engineer an Android app with AI: use magnt to find how the Aegis authenticator makes its six-digit login codes, then rebuild them." />
     <!-- prettier-ignore -->
     <meta property="og:url" content="https://rea.tools/showcase/aegis/" />
     <!-- prettier-ignore -->
@@ -110,20 +110,20 @@
     <!-- prettier-ignore -->
     <meta
       property="og:image:alt"
-      content="How to Reverse Engineer an Android App (APK) with AI — REA"
+      content="How to Reverse Engineer an Android App (APK) with AI — magnt"
     />
-    <link rel="icon" sizes="192x192" href="../../assets/rea-icon.png" />
+    <link rel="icon" sizes="192x192" href="../../assets/magnt-icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- prettier-ignore -->
-    <meta name="twitter:title" content="How to Reverse Engineer an Android App (APK) with AI — REA" />
+    <meta name="twitter:title" content="How to Reverse Engineer an Android App (APK) with AI — magnt" />
     <!-- prettier-ignore -->
-    <meta name="twitter:description" content="How to reverse engineer an Android app with AI: use REA to find how the Aegis authenticator makes its six-digit login codes, then rebuild them." />
+    <meta name="twitter:description" content="How to reverse engineer an Android app with AI: use magnt to find how the Aegis authenticator makes its six-digit login codes, then rebuild them." />
     <!-- prettier-ignore -->
     <meta name="twitter:image" content="https://rea.tools/assets/share/aegis.png" />
     <!-- prettier-ignore -->
     <meta
       name="twitter:image:alt"
-      content="How to Reverse Engineer an Android App (APK) with AI — REA"
+      content="How to Reverse Engineer an Android App (APK) with AI — magnt"
     />
     <!-- website:sharing:end -->
     <link rel="icon" href="../../assets/favicon.svg?v=3" type="image/svg+xml" />
@@ -136,8 +136,8 @@
     <!-- prettier-ignore -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="../../" aria-label="REA home"
-          ><span class="brand-name">REA</span
+        <a class="brand" href="../../" aria-label="magnt home"
+          ><span class="brand-name">magnt</span
           ><span class="brand-caption" data-i18n-skip>Reverse Engineer Anything</span></a
         >
         <nav class="navigation" aria-label="Main navigation">
@@ -161,8 +161,8 @@
           <a
             class="nav-github"
             href="https://github.com/morluto/rea"
-            aria-label="REA on GitHub"
-            title="REA on GitHub"
+            aria-label="magnt on GitHub"
+            title="magnt on GitHub"
           >
             <svg
               width="22"
@@ -193,8 +193,8 @@
           <a
             class="nav-discord"
             href="https://discord.gg/GkcryMnJDM"
-            aria-label="Join REA on Discord"
-            title="Join REA on Discord"
+            aria-label="Join magnt on Discord"
+            title="Join magnt on Discord"
           >
             <svg
               width="22"
@@ -212,8 +212,8 @@
           <a
             class="nav-x"
             href="https://x.com/intent/follow?screen_name=reatools"
-            aria-label="Follow REA on X"
-            title="Follow REA on X"
+            aria-label="Follow magnt on X"
+            title="Follow magnt on X"
           >
             <svg
               width="18"
@@ -239,7 +239,7 @@
         </p>
         <h1>How does an authenticator<br />generate a login code?</h1>
         <p class="lede">
-          A six-digit code changes every 30 seconds. Use REA to find the
+          A six-digit code changes every 30 seconds. Use magnt to find the
           calculation in an Android APK, then rebuild it with a clock you can
           control.
         </p>
@@ -259,16 +259,16 @@
             ><strong class="flow-node"
               >3,077 classes → generating methods</strong
             ><span class="flow-note"
-              >REA searches the package and traces the code used by the display
-              and copy actions.</span
+              >magnt searches the package and traces the code used by the
+              display and copy actions.</span
             >
           </li>
           <li>
             <span class="flow-label">02 · Read the calculation</span
             ><strong class="flow-node">Time + account key → six digits</strong
             ><span class="flow-note"
-              >REA returns the methods and defaults. The agent explains how they
-              fit together.</span
+              >magnt returns the methods and defaults. The agent explains how
+              they fit together.</span
             >
           </li>
           <li>
@@ -288,7 +288,7 @@
           <ul>
             <li><a href="#ask">Ask your agent</a></li>
             <li><a href="#demo">Try the code generator</a></li>
-            <li><a href="#find">Find the code with REA</a></li>
+            <li><a href="#find">Find the code with magnt</a></li>
             <li><a href="#calculation">Read the calculation</a></li>
             <li><a href="#verify">Check the reconstruction</a></li>
             <li><a href="#try">Inspect the APK yourself</a></li>
@@ -319,7 +319,7 @@
               <p class="terminal-prompt">
                 <span class="prompt-symbol" aria-hidden="true">›</span
                 ><span id="aegis-prompt"
-                  >Use REA to inspect
+                  >Use magnt to inspect
                   <span translate="no">aegis-v3.4.3.apk</span>. Find how it
                   generates the six-digit login code, explain why it changes
                   every 30 seconds, and rebuild a small demo where I can change
@@ -328,7 +328,7 @@
               </p>
             </div>
             <p class="caption">
-              An example prompt for the downloaded APK, with REA's Android
+              An example prompt for the downloaded APK, with magnt's Android
               analysis configured.
               <a href="#try">Get the APK and analysis setup ↓</a>
             </p>
@@ -431,13 +431,13 @@
           </section>
 
           <section class="article-section" id="find">
-            <h2>Find the code with REA</h2>
+            <h2>Find the code with magnt</h2>
             <ol class="rea-queries">
               <li>
                 <h3>Narrow the APK to three classes</h3>
                 <div class="rea-query-pair">
                   <div class="code-block">
-                    <div class="code-header"><span>Agent → REA</span></div>
+                    <div class="code-header"><span>Agent → magnt</span></div>
                     <pre><code>inspect_android_package
 {"path": "aegis-v3.4.3.apk"}
 
@@ -447,7 +447,7 @@ search_android_classes
                   </div>
                   <div class="code-block">
                     <div class="code-header">
-                      <span>REA → agent · selected results</span>
+                      <span>magnt → agent · selected results</span>
                     </div>
                     <pre><code>Package: com.beemdevelopment.aegis
 Version: 3.4.3
@@ -469,7 +469,7 @@ Three matches:
                 <h3>Connect the generator to the app's display</h3>
                 <div class="rea-query-pair">
                   <div class="code-block">
-                    <div class="code-header"><span>Agent → REA</span></div>
+                    <div class="code-header"><span>Agent → magnt</span></div>
                     <pre><code>inspect_android_class
 {"path": "aegis-v3.4.3.apk",
  "class_name":
@@ -483,7 +483,7 @@ trace_android_references
                   </div>
                   <div class="code-block">
                     <div class="code-header">
-                      <span>REA → agent · methods and callers</span>
+                      <span>magnt → agent · methods and callers</span>
                     </div>
                     <pre><code>TotpInfo methods:
   getOtp()      · overload 0
@@ -495,7 +495,7 @@ OtpInfo.getOtp callers:
                   </div>
                 </div>
                 <p>
-                  REA identifies the timestamp overload and finds the base
+                  magnt identifies the timestamp overload and finds the base
                   method's callers. Inspecting
                   <code>EntryHolder.getOtp</code> then shows the display calling
                   <code>TotpInfo.getOtp(timestamp)</code>.
@@ -511,7 +511,7 @@ OtpInfo.getOtp callers:
           <section class="article-section" id="calculation">
             <h2>Read the calculation</h2>
             <p>
-              REA returns
+              magnt returns
               <strong
                 >the clock conversion, default settings and generating
                 methods.</strong
@@ -553,7 +553,7 @@ OtpInfo.getOtp callers:
               <div class="code-comparison">
                 <div class="code-block">
                   <div class="code-header">
-                    <span>REA · selected decompiled Java</span>
+                    <span>magnt · selected decompiled Java</span>
                   </div>
                   <pre><code id="aegis-java"><span class="code-step is-active" data-step="1">// TotpInfo defaults and clock
 setPeriod(30);
@@ -632,13 +632,13 @@ code = pad_with_zeroes(code, 6)</span></code></pre>
               <summary>Inside the generator</summary>
               <p>
                 The released APK puts <code>generateOTP</code> in
-                <code>kotlin.ExceptionsKt</code>. REA follows the call from
+                <code>kotlin.ExceptionsKt</code>. magnt follows the call from
                 <code>TotpInfo</code> and returns this body; the original source
                 calls the helper <code>HOTP</code>.
               </p>
               <div class="code-block">
                 <div class="code-header">
-                  <span>REA · generateOTP, complete body</span>
+                  <span>magnt · generateOTP, complete body</span>
                 </div>
                 <pre><code>public static OTP generateOTP(byte[] bArr, String str,
         int i, long j)
@@ -671,7 +671,7 @@ code = pad_with_zeroes(code, 6)</span></code></pre>
           <section class="article-section" id="verify">
             <h2>Check the reconstruction</h2>
             <p>
-              We assembled the selected REA-returned Java methods in a small
+              We assembled the selected magnt-returned Java methods in a small
               test program. Their output matched an independent reconstruction
               on <strong>133 test cases</strong>, including time-block
               boundaries and codes beginning with zero.
@@ -746,7 +746,7 @@ code = pad_with_zeroes(code, 6)</span></code></pre>
           <section class="article-section" id="try">
             <h2>Inspect the APK yourself</h2>
             <p>
-              <a href="../../get-started/">Set up REA</a>, then download these
+              <a href="../../get-started/">Set up magnt</a>, then download these
               two files into the same folder. On Windows x64, use a package with
               matching Windows native controls and owned protocol stdin support;
               see the
@@ -773,7 +773,7 @@ code = pad_with_zeroes(code, 6)</span></code></pre>
                 >Download Android analysis provider</a
               >
             </div>
-            <p>Point REA at the provider file and inspect the APK:</p>
+            <p>Point magnt at the provider file and inspect the APK:</p>
             <div class="code-block">
               <div class="code-header">
                 <span>macOS / Linux</span
@@ -786,14 +786,14 @@ code = pad_with_zeroes(code, 6)</span></code></pre>
                   Copy
                 </button>
               </div>
-              <pre><code id="aegis-inspect-command">REA_JADX_MCP_JAR="$PWD/jadx-headless-mcp-0.8.0-all.jar" \
-npx rea-agents@latest inspect-android-package \
+              <pre><code id="aegis-inspect-command">MAGNT_JADX_MCP_JAR="$PWD/jadx-headless-mcp-0.8.0-all.jar" \
+npx magnt@latest inspect-android-package \
   ./aegis-v3.4.3.apk --format json --full-output</code></pre>
             </div>
             <p>
-              Your agent can continue through REA's CLI using the prompt above.
-              For MCP, add <code>REA_JADX_MCP_JAR</code> to the REA server's
-              environment and reconnect it.
+              Your agent can continue through magnt's CLI using the prompt
+              above. For MCP, add <code>MAGNT_JADX_MCP_JAR</code> to the magnt
+              server's environment and reconnect it.
             </p>
             <p>
               A next question:
@@ -831,7 +831,7 @@ npx rea-agents@latest inspect-android-package \
               </li>
             </ul>
             <p class="caption">
-              Inspected with REA 6.1.0 on 9 October 2026. Decompiled excerpts
+              Inspected with magnt 6.1.0 on 9 October 2026. Decompiled excerpts
               are credited to Aegis; the diagram, readable summary and browser
               reconstruction are new teaching material.
             </p>
@@ -846,7 +846,7 @@ npx rea-agents@latest inspect-android-package \
         <div class="footer-grid">
           <div class="footer-about">
             <a class="footer-brand" href="../../"
-              ><span class="brand-name">REA</span
+              ><span class="brand-name">magnt</span
               ><span class="footer-caption" data-i18n-skip>Reverse Engineer Anything</span></a
             >
             <p>Understand how any app works, with your coding agent. Free and open source for macOS, Windows and Linux.</p>

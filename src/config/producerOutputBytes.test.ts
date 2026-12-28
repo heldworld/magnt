@@ -40,7 +40,7 @@ for (const ceiling of ceilings) {
             )
           : resolveProducerOutputBytes(
               undefined,
-              { REA_PRODUCER_OUTPUT_BYTES: String(above) },
+              { MAGNT_PRODUCER_OUTPUT_BYTES: String(above) },
               ceiling,
             );
       if (!resolved.ok) throw resolved.error;

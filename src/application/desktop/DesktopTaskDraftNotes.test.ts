@@ -152,7 +152,7 @@ describe("draftDesktopApplicationTask notes", () => {
     expect(draft.notes).toEqual([]);
   });
 
-  it("passes on a drafted file's own notes, such as a document REA reads as binary", async () => {
+  it("passes on a drafted file's own notes, such as a document magnt reads as binary", async () => {
     const [before, after] = [1, 2].map((version) =>
       Buffer.from([0x1f, 0x8b, 0x08, 0x00, version]),
     );

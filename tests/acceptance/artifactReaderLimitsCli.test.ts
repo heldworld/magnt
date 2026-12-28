@@ -627,7 +627,7 @@ test("names artifact.member_count and both routes when the launch seed refuses a
   const command = ["inspect-artifact", path, "--json"];
   const refused = await cli.run({
     arguments: command,
-    environment: { REA_ARTIFACT_MEMBER_COUNT: "1" },
+    environment: { MAGNT_ARTIFACT_MEMBER_COUNT: "1" },
   });
   expect(refused.exitCode).toBe(1);
   expect(refused.json).toMatchObject({
@@ -647,19 +647,19 @@ test("names artifact.member_count and both routes when the launch seed refuses a
   const action = (refused.json as { remediation: { action: string } })
     .remediation.action;
   expect(action).toContain("artifact_limits.dotnet_bundle.entry_count");
-  expect(action).toContain("REA_ARTIFACT_MEMBER_COUNT");
+  expect(action).toContain("MAGNT_ARTIFACT_MEMBER_COUNT");
   const selected = await cli.run({
     arguments: [
       ...command,
       "--artifact-limits",
       '{"dotnet_bundle":{"entry_count":2}}',
     ],
-    environment: { REA_ARTIFACT_MEMBER_COUNT: "1" },
+    environment: { MAGNT_ARTIFACT_MEMBER_COUNT: "1" },
   });
   expect(selected.exitCode, selected.stderr).toBe(0);
   const raised = await cli.run({
     arguments: command,
-    environment: { REA_ARTIFACT_MEMBER_COUNT: "2" },
+    environment: { MAGNT_ARTIFACT_MEMBER_COUNT: "2" },
   });
   expect(raised.exitCode, raised.stderr).toBe(0);
   const inspected = readInspection(raised.json);
@@ -710,7 +710,7 @@ test("admits explicit member counts without reading an invalid artifact.member_c
   ]).bytes;
   await writeFile(path, bytes);
   const command = ["inspect-artifact", path, "--json"];
-  const environment = { REA_ARTIFACT_MEMBER_COUNT: "invalid" };
+  const environment = { MAGNT_ARTIFACT_MEMBER_COUNT: "invalid" };
   const explicit = await cli.run({
     arguments: [
       ...command,

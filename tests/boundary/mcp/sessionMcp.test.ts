@@ -81,7 +81,7 @@ afterEach(async () => {
 describe("MCP snapshot lifecycle ordering", () => {
   async function cancelSnapshotEvidence(cache: "cold" | "warm") {
     directory = await createTestTempDirectory(
-      "rea-mcp-snapshot-evidence-cancel-",
+      "magnt-mcp-snapshot-evidence-cancel-",
     );
     const { mcp, session, first, closed } = await createSessionMcpHarness(
       directory,
@@ -199,7 +199,7 @@ describe("MCP snapshot lifecycle ordering", () => {
   );
 
   it("keeps the destination and active document when a snapshot close is cancelled before publication", async () => {
-    directory = await createTestTempDirectory("rea-mcp-cancel-snapshot-");
+    directory = await createTestTempDirectory("magnt-mcp-cancel-snapshot-");
     const { mcp, first, closed } = await createSessionMcpHarness(
       directory,
       provider,
@@ -263,7 +263,7 @@ describe("MCP snapshot lifecycle ordering", () => {
   });
 
   it("saves earlier in-flight observations, blocks later calls, and preserves the session on write failure", async () => {
-    directory = await createTestTempDirectory("rea-mcp-snapshot-order-");
+    directory = await createTestTempDirectory("magnt-mcp-snapshot-order-");
     const sessionObservation = phaseGate<void, ReturnType<typeof ok>>();
     const { mcp, first, closed } = await createSessionMcpHarness(
       directory,
@@ -389,7 +389,7 @@ describe("MCP snapshot lifecycle ordering", () => {
 
 describe("MCP output files never replace the open target", () => {
   it("refuses overwrite: true when the destination is the open target or a hard link to it, for every session writer", async () => {
-    const root = await createTestTempDirectory("rea-mcp-protect-target-");
+    const root = await createTestTempDirectory("magnt-mcp-protect-target-");
     const owned: Array<{ close(): Promise<unknown> }> = [];
     try {
       const { mcp, first } = await createSessionMcpHarness(
@@ -507,13 +507,13 @@ describe("owned-process prerequisite during status discovery", () => {
   it.skipIf(process.platform === "win32")(
     "keeps every other provider's status when the Apktool probe cannot prepare an owned child",
     async () => {
-      directory = await createTestTempDirectory("rea-mcp-ps-prerequisite-");
+      directory = await createTestTempDirectory("magnt-mcp-ps-prerequisite-");
       const launcher = join(directory, "apktool");
       await writeFile(launcher, "#!/bin/sh\nprintf '2.9.3\\n'\n", {
         mode: 0o755,
       });
       const apktoolAnalysis = new ApktoolProvider({
-        environment: { REA_APKTOOL_COMMAND: launcher },
+        environment: { MAGNT_APKTOOL_COMMAND: launcher },
       });
       vi.spyOn(systemProcessOwnershipHost, "prepare").mockImplementation(
         async () => {
@@ -573,7 +573,7 @@ describe("owned-process prerequisite during status discovery", () => {
 
 describe("target-free MCP fixture host isolation", () => {
   it("uses fixed unavailable ports instead of probing installed Android tools", async () => {
-    directory = await createTestTempDirectory("rea-mcp-host-isolation-");
+    directory = await createTestTempDirectory("magnt-mcp-host-isolation-");
     const { mcp } = await createSessionMcpHarness(
       directory,
       provider,
@@ -600,7 +600,7 @@ describe("target-free MCP fixture host isolation", () => {
 
 describe("target-free MCP lifecycle", () => {
   it("takes the session snapshot after Android readiness inspection completes", async () => {
-    directory = await createTestTempDirectory("rea-mcp-status-readiness-");
+    directory = await createTestTempDirectory("magnt-mcp-status-readiness-");
     const targetPath = join(directory, "target.hop");
     await writeFile(targetPath, "fixture target");
     const readiness = phaseGate<void, ProviderAvailability>();
@@ -651,7 +651,7 @@ describe("target-free MCP lifecycle", () => {
   });
 
   it("reopens replaced content at one canonical path through MCP", async () => {
-    directory = await createTestTempDirectory("rea-mcp-replaced-target-");
+    directory = await createTestTempDirectory("magnt-mcp-replaced-target-");
     const targetPath = join(directory, "mutable.hop");
     await writeFile(targetPath, "first");
     const closed: string[] = [];
@@ -718,7 +718,7 @@ describe("snapshot receipt after MCP cleanup", () => {
     "retains the saved snapshot receipt when process cleanup fails (session failure=%s)",
     async (sessionFailure) => {
       directory = await createTestTempDirectory(
-        "rea-mcp-snapshot-process-cleanup-",
+        "magnt-mcp-snapshot-process-cleanup-",
       );
       const cleanupObservation = createEvidence(
         unknownTarget("not-observed"),
@@ -798,7 +798,7 @@ describe("snapshot receipt after MCP cleanup", () => {
 
 describe("target-free MCP workflow", () => {
   it("reports no-target, opens, analyzes, switches, reports status, and closes", async () => {
-    directory = await createTestTempDirectory("rea-mcp-session-");
+    directory = await createTestTempDirectory("magnt-mcp-session-");
     const lifecycle = await createSessionMcpHarness(
       directory,
       provider,
@@ -947,7 +947,7 @@ describe("target-free MCP workflow", () => {
 
 describe("MCP snapshot open ordering", () => {
   it("keeps a snapshot open ahead of later reads and closes on the same connection", async () => {
-    directory = await createTestTempDirectory("rea-mcp-snapshot-open-order-");
+    directory = await createTestTempDirectory("magnt-mcp-snapshot-open-order-");
     const { mcp, first, second } = await createSessionMcpHarness(
       directory,
       provider,
@@ -985,7 +985,7 @@ describe("MCP snapshot open ordering", () => {
 
 describe("session filesystem path boundaries over MCP", () => {
   it("rejects relative snapshot and export paths with an absolute-path error", async () => {
-    directory = await createTestTempDirectory("rea-mcp-path-boundary-");
+    directory = await createTestTempDirectory("magnt-mcp-path-boundary-");
     const { mcp, first } = await createSessionMcpHarness(
       directory,
       provider,
@@ -1038,7 +1038,7 @@ describe("session filesystem path boundaries over MCP", () => {
 
 describe("json depth bounds over MCP", () => {
   it("preserves source integrity and nesting-limit diagnostics for borrowed parameters", async () => {
-    directory = await createTestTempDirectory("rea-mcp-depth-bound-");
+    directory = await createTestTempDirectory("magnt-mcp-depth-bound-");
     const createClient = vi.fn<AnalysisProvider["createClient"]>(() => {
       throw new Error("Offline comparison must not open a provider");
     });
@@ -1094,7 +1094,7 @@ describe("json depth bounds over MCP", () => {
 
 describe("MCP dsym_path companion lifecycle", () => {
   it("validates dsym_path through open_binary, surfaces debug_companion in binary_session, and persists it to snapshots", async () => {
-    directory = await createTestTempDirectory("rea-mcp-dsym-session-");
+    directory = await createTestTempDirectory("magnt-mcp-dsym-session-");
     const { mcp } = await createSessionMcpHarness(
       directory,
       provider,

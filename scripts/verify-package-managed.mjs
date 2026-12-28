@@ -222,7 +222,7 @@ const managedEvidence = (output, operation) => {
     },
     {
       id: "rea-dotnet-static",
-      name: "REA managed static analysis provider",
+      name: "magnt managed static analysis provider",
       version: "1",
     },
     {

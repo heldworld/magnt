@@ -5,18 +5,18 @@ MQL4 program (`.ex4`, magic `EX-`) and a MetaTrader 5 compiled MQL5 program
 (`.ex5`, magic `EX5`), under any file name. Both share one header and resource
 table layout and report format `mql-program`.
 
-REA reads the plaintext header and resource table offline. It reports the
+magnt reads the plaintext header and resource table offline. It reports the
 program type, the build value, the `copyright`, `link` and `version`
 properties, and where the code body and embedded resources are stored. It
 does not decrypt, decompress, disassemble or decompile the body or the
 resources, and it does not run the program.
 
 ```sh
-rea inspect-artifact ./Expert.ex5 --json
-rea extract-artifact ./Indicator.ex4 --json
+magnt inspect-artifact ./Expert.ex5 --json
+magnt extract-artifact ./Indicator.ex4 --json
 ```
 
-MetaQuotes does not publish this layout. REA's reading was established from 28
+MetaQuotes does not publish this layout. magnt's reading was established from 28
 `.ex4` programs (build value 2421) and 170 `.ex5` programs (builds 3802, 3808
 and 6275), with the matching `.mq4` and `.mq5` sources. Fields whose meaning is
 not established are reported raw rather than named.
@@ -61,11 +61,11 @@ coverage.
 | `31 00 00 00 00 d8`     | `declared`  | `"1"`  |
 
 In the last example, the unpaired surrogate comes after the terminator.
-REA stops at the terminator or the end of the slot, whichever comes first.
+magnt stops at the terminator or the end of the slot, whichever comes first.
 
 `#property description`, inputs, function names and other source facts are not
 in the readable header. Recovering them would require decrypting the body,
-which REA does not do.
+which magnt does not do.
 
 ## Stored ranges
 
@@ -88,7 +88,7 @@ the stored payload, so a changed declaration is reported even when the payload
 bytes match. The body declares nothing beyond its bytes.
 
 `extract-artifact` writes exactly the stored byte count from record offset
-0x08 for each resource. REA reports `unpacked_size` from offset 0x04
+0x08 for each resource. magnt reports `unpacked_size` from offset 0x04
 independently, without requiring it to exceed the stored count. The encoding
 is unknown. Use the `.stored` file to examine the payload as stored.
 
@@ -113,13 +113,13 @@ reports `resource_count: 2` and coverage becomes `unknown`. Check
 ## Failures and limitations
 
 Check `resource_count` before interpreting a resource table offset. With a
-zero count, REA reports `resource_section: null` and treats all bytes after
+zero count, magnt reports `resource_section: null` and treats all bytes after
 the header as the body. A nonzero table offset or section size in this case
 adds a limitation. For example, an offset of 0x20 with zero resources leaves
 the body available, while the same offset with one resource fails because
 the table would start inside the header.
 
-REA refuses a file shorter than the 0x2E8-byte header. A file that ends inside
+magnt refuses a file shorter than the 0x2E8-byte header. A file that ends inside
 the three-byte magic is reported as `truncated` with the available and
 required header byte counts, and no container is named. For a nonempty
 resource table, check `details.field` to interpret a size failure:
@@ -129,7 +129,7 @@ resource table, check `details.field` to interpret a size failure:
 - `resource_section` means the table fits but the file ends before the
   declared section does. The offset points to the size field at 0x1C.
 - `resource_section_bytes` means the declared section ends before the file
-  does. REA reports this as `malformed`.
+  does. magnt reports this as `malformed`.
 
 The first two failures are `truncated`. In both, `available_bytes` is the
 whole file length and `required_bytes` is the file length needed to reach
@@ -138,22 +138,22 @@ requires 933 file bytes. If only 932 are available, obtain the complete
 file before retrying.
 
 When the section fits but an individual payload extends past the file,
-REA omits that payload, records a limitation and reports `unknown` coverage.
+magnt omits that payload, records a limitation and reports `unknown` coverage.
 A program declaring more than 65,536 resources is refused at
 the fixed MQL program resource record allowance; see
 [analysis settings, limits, and recovery](../../reference/limits-and-recovery.md).
 
-For the gap scan only, REA rounds each resource length up to a multiple of
+For the gap scan only, magnt rounds each resource length up to a multiple of
 16 bytes, capped at the file end. A five-byte payload therefore occupies a
 16-byte slot when space permits, but its `.stored` file contains five bytes.
-REA checks both the bytes outside these slots and the slot padding between
+magnt checks both the bytes outside these slots and the slot padding between
 each stored payload and its slot end, except where another payload covers
 that padding.
 Observed non-NUL bytes leave coverage unknown, with their count and first
 offset reported for each of the two places. NUL bytes add no limitation.
-This is REA's coverage policy;
+This is magnt's coverage policy;
 the sampled layout does not establish the meaning of all zero-filled gaps.
-REA also charges the declared body and resource stored lengths together
+magnt also charges the declared body and resource stored lengths together
 against `artifact_limits.expanded_bytes` before building entries; exceeding it
 refuses the inspection even when no gap scan is needed. The optional gap scan
 then uses the selected allowance, or the file-size-derived allowance when the

@@ -37,7 +37,7 @@ const cases: readonly AcceptanceCase[] = [
     `,
     exitCode: 1,
     diagnostics: [
-      { code: "rea(no-evidence-json-preadmission)", severity: "error" },
+      { code: "magnt(no-evidence-json-preadmission)", severity: "error" },
     ],
   },
   {
@@ -50,7 +50,7 @@ const cases: readonly AcceptanceCase[] = [
     `,
     exitCode: 1,
     diagnostics: [
-      { code: "rea(no-evidence-json-preadmission)", severity: "error" },
+      { code: "magnt(no-evidence-json-preadmission)", severity: "error" },
     ],
   },
   {
@@ -77,7 +77,7 @@ const cases: readonly AcceptanceCase[] = [
     `,
     exitCode: 1,
     diagnostics: [
-      { code: "rea(no-positional-tool-contract)", severity: "error" },
+      { code: "magnt(no-positional-tool-contract)", severity: "error" },
     ],
   },
   {
@@ -91,7 +91,9 @@ const cases: readonly AcceptanceCase[] = [
       afterEach(() => rm(root, { recursive: true, force: true }));
     `,
     exitCode: 1,
-    diagnostics: [{ code: "rea(no-fixture-root-cleanup)", severity: "error" }],
+    diagnostics: [
+      { code: "magnt(no-fixture-root-cleanup)", severity: "error" },
+    ],
   },
   {
     name: "allows explicit root deletion outside fixture teardown",
@@ -113,7 +115,7 @@ const cases: readonly AcceptanceCase[] = [
       await expect.poll(() => true, { timeout: 5_000 }).toBe(true);
     `,
     exitCode: 1,
-    diagnostics: [{ code: "rea(project-wait-deadline)", severity: "error" }],
+    diagnostics: [{ code: "magnt(project-wait-deadline)", severity: "error" }],
   },
   {
     name: "rejects an unreturned promise callback containing assertions",

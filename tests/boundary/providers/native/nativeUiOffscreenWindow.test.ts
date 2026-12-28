@@ -63,7 +63,7 @@ it.skipIf(process.platform !== "darwin")(
     await mkdir(join(contents, "MacOS"), { recursive: true });
     await writeFile(
       join(contents, "Info.plist"),
-      `<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>fixture</string><key>CFBundleIdentifier</key><string>io.rea.source-owned-offscreen-fixture</string><key>CFBundleName</key><string>REA Offscreen Fixture</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>`,
+      `<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>fixture</string><key>CFBundleIdentifier</key><string>io.magnt.source-owned-offscreen-fixture</string><key>CFBundleName</key><string>magnt Offscreen Fixture</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>`,
     );
     const executable = join(contents, "MacOS", "fixture");
     await promisify(execFile)("/usr/bin/xcrun", [

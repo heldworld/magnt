@@ -25,7 +25,7 @@ const registeredAliases = (
 describe("CLI option aliases", () => {
   it("rejects an empty primary command inventory", () => {
     expect(() => createCliInventory([])).toThrow(
-      "REA exposed no primary CLI commands",
+      "magnt exposed no primary CLI commands",
     );
   });
 
@@ -64,7 +64,7 @@ describe("CLI option aliases", () => {
 
   it("accepts kebab-case long options without registered aliases", async () => {
     const cli = createCli({});
-    const target = "/nonexistent/REA.app";
+    const target = "/nonexistent/magnt.app";
     const result = await serve(cli, [
       "inspect-plist",
       target,
@@ -81,7 +81,7 @@ describe("CLI option aliases", () => {
   it("refuses the schema key spelling with the documented flag", async () => {
     const result = await serve(createCli({}), [
       "inspect-plist",
-      "/nonexistent/REA.app",
+      "/nonexistent/magnt.app",
       "--relativePath",
       "Contents/Info.plist",
       "--json",

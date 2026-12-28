@@ -65,8 +65,14 @@ it.skipIf(process.platform === "win32").each(["tshark", "sigrok"] as const)(
     const environment = {
       ...process.env,
       ...(kind === "tshark"
-        ? { REA_TSHARK_COMMAND: command, REA_TSHARK_PRLIMIT_COMMAND: limiter }
-        : { REA_SIGROK_COMMAND: command, REA_SIGROK_PRLIMIT_COMMAND: limiter }),
+        ? {
+            MAGNT_TSHARK_COMMAND: command,
+            MAGNT_TSHARK_PRLIMIT_COMMAND: limiter,
+          }
+        : {
+            MAGNT_SIGROK_COMMAND: command,
+            MAGNT_SIGROK_PRLIMIT_COMMAND: limiter,
+          }),
     };
     const runtime = () =>
       PrivateRuntimeRoot.create({ parent: directory, prefix: "workspace-" });
@@ -187,17 +193,17 @@ const createSelectedEngineFixture = async (
   }[] = [];
   const environment = {
     ...process.env,
-    REA_BINWALK_COMMAND: command,
-    REA_FIRMWARE_PRLIMIT_COMMAND: limiter,
-    REA_WAKARU_COMMAND: command,
-    REA_JAVASCRIPT_PRLIMIT_COMMAND: limiter,
-    REA_SELECTED_ENVIRONMENT: "initial",
+    MAGNT_BINWALK_COMMAND: command,
+    MAGNT_FIRMWARE_PRLIMIT_COMMAND: limiter,
+    MAGNT_WAKARU_COMMAND: command,
+    MAGNT_JAVASCRIPT_PRLIMIT_COMMAND: limiter,
+    MAGNT_SELECTED_ENVIRONMENT: "initial",
   };
   const launcher: typeof spawnOwnedProviderProcess = async (options) => {
     const child = await spawnOwnedProviderProcess(options);
     launches.push({
       command: options.command,
-      environmentMarker: options.hostEnvironment?.REA_SELECTED_ENVIRONMENT,
+      environmentMarker: options.hostEnvironment?.MAGNT_SELECTED_ENVIRONMENT,
       ...(options.cwd === undefined ? {} : { cwd: options.cwd }),
       ...(child.process.pid === undefined ? {} : { pid: child.process.pid }),
     });
@@ -327,9 +333,9 @@ it.skipIf(process.platform === "win32")(
       signal,
     ) {
       const digest = await originalHash.call(this, path, signal);
-      environment.REA_BINWALK_COMMAND = nextCommand;
-      environment.REA_FIRMWARE_PRLIMIT_COMMAND = nextLimiter;
-      environment.REA_SELECTED_ENVIRONMENT = "updated";
+      environment.MAGNT_BINWALK_COMMAND = nextCommand;
+      environment.MAGNT_FIRMWARE_PRLIMIT_COMMAND = nextLimiter;
+      environment.MAGNT_SELECTED_ENVIRONMENT = "updated";
       return digest;
     });
     const first = await execute();
@@ -370,9 +376,9 @@ it.skipIf(process.platform === "win32")(
     const fixture = await createSelectedEngineFixture("wakaru", () => {
       if (!mutateOnce) return;
       mutateOnce = false;
-      fixture.environment.REA_WAKARU_COMMAND = nextCommand;
-      fixture.environment.REA_JAVASCRIPT_PRLIMIT_COMMAND = nextLimiter;
-      fixture.environment.REA_SELECTED_ENVIRONMENT = "updated";
+      fixture.environment.MAGNT_WAKARU_COMMAND = nextCommand;
+      fixture.environment.MAGNT_JAVASCRIPT_PRLIMIT_COMMAND = nextLimiter;
+      fixture.environment.MAGNT_SELECTED_ENVIRONMENT = "updated";
     });
     const {
       bin,
@@ -449,7 +455,7 @@ it.skipIf(process.platform === "win32")(
     onTestFinished(() => resources.close());
     const prepared = await preparePcapNativeBound(
       "linux",
-      { REA_TSHARK_PRLIMIT_COMMAND: selected },
+      { MAGNT_TSHARK_PRLIMIT_COMMAND: selected },
       resources,
       async (_selected, args) => {
         const stdout =

@@ -67,8 +67,8 @@ const fixture = async (maxBytes = 64 * 1024 ** 2) => {
     asmPadding: 400 * 1024,
   });
   const inspected = await inspectKunaInstallation({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
   });
   if (!inspected.ok) throw new Error(inspected.error.reason);
   const installation = inspected.value;

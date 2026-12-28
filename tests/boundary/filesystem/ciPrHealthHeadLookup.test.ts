@@ -60,7 +60,7 @@ it("proves only exact unique open heads from complete per-ref results", async ()
     pull_requests: [],
   }));
   const fixture = {
-    repository: "owner/rea",
+    repository: "owner/magnt",
     repositoryId,
     defaultBranch: "main",
     now: observedAt,
@@ -85,7 +85,7 @@ it("proves only exact unique open heads from complete per-ref results", async ()
   const result = await collectPrCiHealth({
     ...fixture,
     apiHeadLookup: async (repository, batch) => {
-      expect(repository).toBe("owner/rea");
+      expect(repository).toBe("owner/magnt");
       lookups.push(batch);
       return {
         data: {
@@ -147,7 +147,7 @@ it("sends open head queries and ref variables through the GitHub client", async 
     env: { PATH: [directory, dirname(process.execPath)].join(delimiter) },
     now: () => observedAt,
   });
-  const response = await lookup("owner/rea", refs, {
+  const response = await lookup("owner/magnt", refs, {
     requests: 0,
     startedAt: observedAt,
     limitMs: 10_000,
@@ -161,7 +161,7 @@ it("sends open head queries and ref variables through the GitHub client", async 
     "-f",
     "owner=owner",
     "-f",
-    "name=rea",
+    "name=magnt",
     "-f",
     "head0=fix/count+docs.v2",
     "-f",
@@ -189,7 +189,7 @@ it("uses confirmed head mergeability without spending the detail budget on the s
   }));
   const details: string[] = [];
   const result = await collectPrCiHealth({
-    repository: "owner/rea",
+    repository: "owner/magnt",
     repositoryId,
     defaultBranch: "main",
     now: observedAt,
@@ -255,8 +255,8 @@ it("uses confirmed head mergeability without spending the detail budget on the s
     }),
   });
   expect(details).toEqual([
-    "repos/owner/rea/pulls/3",
-    "repos/owner/rea/pulls/41",
+    "repos/owner/magnt/pulls/3",
+    "repos/owner/magnt/pulls/41",
   ]);
   expect(result.pullRequests[1]?.ci.category).toBe("completed_success");
   expect(result.pullRequests[2]?.ci.category).toBe("unknown");
@@ -277,7 +277,7 @@ it("finds conflicts beyond the REST detail cap with a complete PR inventory", as
   const details: string[] = [];
   const batches: string[][] = [];
   const result = await collectPrCiHealth({
-    repository: "owner/rea",
+    repository: "owner/magnt",
     repositoryId,
     defaultBranch: "main",
     now: observedAt,
@@ -339,7 +339,7 @@ it("finds conflicts beyond the REST detail cap with a complete PR inventory", as
     runs: [{ id: 1, identityBasis: "ambiguous_head_identity" }],
   });
   expect(batches.map((batch) => batch.length)).toEqual([16, 16, 13]);
-  expect(details).toEqual(["repos/owner/rea/pulls/2"]);
+  expect(details).toEqual(["repos/owner/magnt/pulls/2"]);
 });
 
 it.each([true, false])(
@@ -347,7 +347,7 @@ it.each([true, false])(
   async (moved) => {
     const refsRead: string[][] = [];
     const result = await collectPrCiHealth({
-      repository: "owner/rea",
+      repository: "owner/magnt",
       repositoryId,
       defaultBranch: "main",
       now: observedAt,
@@ -407,7 +407,7 @@ it("recovers conflicts beyond 40 details when the open PR listing is partial and
   const details: string[] = [];
   const batches: number[] = [];
   const report = await collectPrCiHealth({
-    repository: "owner/rea",
+    repository: "owner/magnt",
     repositoryId,
     defaultBranch: "main",
     now: observedAt,
@@ -476,7 +476,7 @@ it("prioritizes exact run proof within four head batches during a partial PR lis
   const batches: string[][] = [];
   const details: number[] = [];
   const report = await collectPrCiHealth({
-    repository: "owner/rea",
+    repository: "owner/magnt",
     repositoryId,
     defaultBranch: "main",
     now: observedAt,

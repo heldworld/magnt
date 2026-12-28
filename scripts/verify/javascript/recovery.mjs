@@ -21,13 +21,13 @@ import { completeEvidenceClient } from "../../lib/complete-evidence.mjs";
 
 const OFFICIAL_BINARY_SHA256 =
   "664fa06782a61eda7ed15885134b52525fd565dd77607e642062ceb6cd927c38";
-if (!process.env.REA_WAKARU_COMMAND)
+if (!process.env.MAGNT_WAKARU_COMMAND)
   throw new Error(
-    "Provide REA_WAKARU_COMMAND for the official Wakaru 1.14.0 Linux x64 binary",
+    "Provide MAGNT_WAKARU_COMMAND for the official Wakaru 1.14.0 Linux x64 binary",
   );
 const entrypoint =
-  process.argv[2] ?? fileURLToPath(new URL("../../rea.mjs", import.meta.url));
-const environment = { ...process.env, REA_LOG_LEVEL: "silent" };
+  process.argv[2] ?? fileURLToPath(new URL("../../magnt.mjs", import.meta.url));
+const environment = { ...process.env, MAGNT_LOG_LEVEL: "silent" };
 const transport = await createOwnedMcpStdioTransport({
   command: process.execPath,
   arguments: [entrypoint, "mcp"],
@@ -68,7 +68,7 @@ rootFixture.releaseAfter(() => transport.close());
 await withVerifierFixture(rootFixture, async () => {
   const fixtures = await buildRecoveryFixtures(
     root,
-    process.env.REA_JAVASCRIPT_FIXTURE_TOOLS,
+    process.env.MAGNT_JAVASCRIPT_FIXTURE_TOOLS,
   );
   await client.connect(transport);
   for (const fixture of [...fixtures.files, fixtures.codeSplit]) {
@@ -149,7 +149,7 @@ await withVerifierFixture(rootFixture, async () => {
         ) ?? result.modules[0];
       assert.ok(recoveredEntry);
       const oracle =
-        'await import((await import("node:url")).pathToFileURL(process.argv[1])); const f=globalThis.recoveryFixture; console.log(JSON.stringify([f.greet(null),f.greet("REA"),f.total([1,2,3])]));';
+        'await import((await import("node:url")).pathToFileURL(process.argv[1])); const f=globalThis.recoveryFixture; console.log(JSON.stringify([f.greet(null),f.greet("magnt"),f.total([1,2,3])]));';
       for (const selected of fixture.additional_paths ||
       fixture.options?.extraction_mode === "inspection"
         ? []
@@ -161,7 +161,7 @@ await withVerifierFixture(rootFixture, async () => {
         );
         assert.deepEqual(JSON.parse(execution.stdout), [
           "Hello world",
-          "Hello REA",
+          "Hello magnt",
           6,
         ]);
       }

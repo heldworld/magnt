@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 
 export const startUnrelatedHopperSentinel = async () => {
   const environment = { ...process.env };
-  delete environment.REA_PROCESS_RUN_ID;
+  delete environment.MAGNT_PROCESS_RUN_ID;
   const child = spawn(
     process.execPath,
     ["-e", "process.title = 'Hopper'; setInterval(() => undefined, 1000)"],

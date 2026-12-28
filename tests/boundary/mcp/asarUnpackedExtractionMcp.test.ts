@@ -44,7 +44,7 @@ mcpTest(
               platform: "pe-authenticode",
               unsigned_sha256: declaredSha256,
               signer_subjects: [
-                expect.stringContaining("commonName=REA Fixture"),
+                expect.stringContaining("commonName=magnt Fixture"),
               ],
               signer_subjects_complete: true,
             }),

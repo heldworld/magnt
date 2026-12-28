@@ -34,7 +34,7 @@ export const registerCoreNativeCommands = (
     contractNamed(OFFICIAL_TOOL_CONTRACTS, "annotate_native_function"),
     {
       description:
-        "Edit function annotations and return refreshed analysis. In Ghidra ephemeral mode the edit is discarded when this command exits. REA_GHIDRA_CHECKPOINT_DIR keeps edits only for stock ELF/PE/Mach-O imports on Linux/macOS without analysis overrides; otherwise use one MCP session for dependent edits and reads",
+        "Edit function annotations and return refreshed analysis. In Ghidra ephemeral mode the edit is discarded when this command exits. MAGNT_GHIDRA_CHECKPOINT_DIR keeps edits only for stock ELF/PE/Mach-O imports on Linux/macOS without analysis overrides; otherwise use one MCP session for dependent edits and reads",
       sessionTarget: executable,
       positionals: ["procedure"],
       fields: {
@@ -62,7 +62,7 @@ export const registerCoreNativeCommands = (
     contractNamed(OFFICIAL_TOOL_CONTRACTS, "define_native_data_types"),
     {
       description:
-        "Add C struct, union, enum and typedef definitions to the analysis database. In Ghidra ephemeral mode they are discarded when this command exits; REA_GHIDRA_CHECKPOINT_DIR keeps them under the same conditions as function annotations",
+        "Add C struct, union, enum and typedef definitions to the analysis database. In Ghidra ephemeral mode they are discarded when this command exits; MAGNT_GHIDRA_CHECKPOINT_DIR keeps them under the same conditions as function annotations",
       sessionTarget: executable,
       positionals: ["declarations"],
       fields: {

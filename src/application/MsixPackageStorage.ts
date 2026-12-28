@@ -66,7 +66,7 @@ export const packagePrivateLauncherBlocker = (
     }
     const family = packagePrivateStorageFamily(resolved, packages);
     if (family !== undefined)
-      return `The REA launcher ${part} is stored at ${resolved}, inside the private storage of MSIX package ${family}. Only processes started by that app can see it at ${part}, and Windows removes it with the package, so other clients could not start this registration. Install REA from a terminal that the app did not start (for example with \`npm install -g ${PRODUCT_IDENTITY.packageSpecifier}\`), then retry the registration from that terminal.`;
+      return `The magnt launcher ${part} is stored at ${resolved}, inside the private storage of MSIX package ${family}. Only processes started by that app can see it at ${part}, and Windows removes it with the package, so other clients could not start this registration. Install magnt from a terminal that the app did not start (for example with \`npm install -g ${PRODUCT_IDENTITY.packageSpecifier}\`), then retry the registration from that terminal.`;
   }
   return undefined;
 };

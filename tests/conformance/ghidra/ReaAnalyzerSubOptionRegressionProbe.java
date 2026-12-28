@@ -14,8 +14,8 @@ public final class ReaAnalyzerSubOptionRegressionProbe extends HeadlessScript {
         if (!arguments[1].equals(value)) {
             throw new IllegalStateException("Analyzer option " + path + " is " + value);
         }
-        println("REA_ANALYZER_SUB_OPTION_OK " + path + "=" + value);
-        println("REA_ANALYZER_SUB_OPTION_REPORT " +
-            currentProgram.getOptions(Program.PROGRAM_INFO).getString("REA analyzer options", null));
+        println("MAGNT_ANALYZER_SUB_OPTION_OK " + path + "=" + value);
+        println("MAGNT_ANALYZER_SUB_OPTION_REPORT " +
+            currentProgram.getOptions(Program.PROGRAM_INFO).getString("magnt analyzer options", null));
     }
 }

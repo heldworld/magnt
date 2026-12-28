@@ -27,7 +27,7 @@ import {
 } from "./PositionalArtifactReader.js";
 
 const OPAQUE_ENTRY =
-  "Stored bytes as found in the file. REA does not decode, decompress or decrypt them, and their encoding is unknown.";
+  "Stored bytes as found in the file. magnt does not decode, decompress or decrypt them, and their encoding is unknown.";
 
 export class MqlProgramArtifactReader extends PositionalArtifactReader<MqlProgramMetadata> {
   override readonly format = "mql-program" as const;

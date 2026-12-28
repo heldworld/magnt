@@ -35,8 +35,8 @@ it("identifies a caller-selected kuna by version and digest", async () => {
   await symlink(kuna, link);
 
   const result = await inspectKunaInstallation({
-    REA_KUNA_COMMAND: link,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: link,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
   });
 
   expect(result).toMatchObject({
@@ -83,8 +83,8 @@ fs.renameSync(process.argv[1] + ".new", process.argv[1]);
   const before = await readFile(kuna);
 
   const result = await inspectKunaInstallation({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
   });
   const after = await readFile(kuna);
 
@@ -113,7 +113,7 @@ it("accepts another release but reports it as unverified", async () => {
     version: { stdout: "kuna 1.989\n" },
   });
 
-  const result = await inspectKunaInstallation({ REA_KUNA_COMMAND: kuna });
+  const result = await inspectKunaInstallation({ MAGNT_KUNA_COMMAND: kuna });
 
   expect(result).toMatchObject({
     ok: true,
@@ -128,7 +128,7 @@ it("refuses a version line it cannot recognize", async () => {
   });
 
   expect(
-    await inspectKunaInstallation({ REA_KUNA_COMMAND: kuna }),
+    await inspectKunaInstallation({ MAGNT_KUNA_COMMAND: kuna }),
   ).toMatchObject({
     ok: false,
     error: {
@@ -143,7 +143,7 @@ it("reports a failed version probe with its exit status", async () => {
   const kuna = await writeFakeKuna(root, { version: { exit: 3 } });
 
   expect(
-    await inspectKunaInstallation({ REA_KUNA_COMMAND: kuna }),
+    await inspectKunaInstallation({ MAGNT_KUNA_COMMAND: kuna }),
   ).toMatchObject({
     ok: false,
     error: {
@@ -161,7 +161,7 @@ it("reports a missing or non-executable command as executable_missing", async ()
 
   for (const command of [kuna, join(root, "absent"), root])
     expect(
-      await inspectKunaInstallation({ REA_KUNA_COMMAND: command }),
+      await inspectKunaInstallation({ MAGNT_KUNA_COMMAND: command }),
     ).toMatchObject({
       ok: false,
       error: { code: "executable_missing", diagnostics: { command } },
@@ -174,17 +174,17 @@ it("distinguishes an unset command from an invalid one", async () => {
     error: { code: "not_configured", diagnostics: { configured: false } },
   });
   expect(
-    await inspectKunaInstallation({ REA_KUNA_COMMAND: "bin/kuna" }),
+    await inspectKunaInstallation({ MAGNT_KUNA_COMMAND: "bin/kuna" }),
   ).toMatchObject({
     ok: false,
     error: {
       code: "open_options_invalid",
-      diagnostics: { configured: true, setting: "REA_KUNA_COMMAND" },
+      diagnostics: { configured: true, setting: "MAGNT_KUNA_COMMAND" },
     },
   });
 });
 
-test.each([{ REA_KUNA_COMMAND: "/opt/kuna/kuna" }, {}])(
+test.each([{ MAGNT_KUNA_COMMAND: "/opt/kuna/kuna" }, {}])(
   "declares Windows hosts unsupported before touching the command (%o)",
   async (environment) => {
     expect(
@@ -194,9 +194,9 @@ test.each([{ REA_KUNA_COMMAND: "/opt/kuna/kuna" }, {}])(
       error: {
         code: "unsupported_host",
         reason:
-          "The Kuna provider runs only on Linux and macOS hosts; this host is win32. REA has not verified that it can own and stop Kuna's process tree on this host.",
+          "The Kuna provider runs only on Linux and macOS hosts; this host is win32. magnt has not verified that it can own and stop Kuna's process tree on this host.",
         remediation:
-          "Use Linux or macOS for the Kuna provider, or run REA and Kuna inside WSL2 on Windows; see docs/kuna-provider.md#windows-with-wsl2.",
+          "Use Linux or macOS for the Kuna provider, or run magnt and Kuna inside WSL2 on Windows; see docs/kuna-provider.md#windows-with-wsl2.",
       },
     });
   },
@@ -204,13 +204,13 @@ test.each([{ REA_KUNA_COMMAND: "/opt/kuna/kuna" }, {}])(
 
 it("parses cache, timeout and job settings at the configuration boundary", () => {
   const environment = {
-    REA_KUNA_COMMAND: "/opt/kuna/kuna",
+    MAGNT_KUNA_COMMAND: "/opt/kuna/kuna",
     HOME: "/home/analyst",
   };
   expect(readKunaConfiguration(environment, "linux")).toMatchObject({
     ok: true,
     value: {
-      cacheRoot: "/home/analyst/.cache/rea/kuna",
+      cacheRoot: "/home/analyst/.cache/magnt/kuna",
       cacheMaxBytes: 4 * 1024 ** 3,
       projectTimeoutMs: 1_800_000,
       functionTimeoutMs: 120_000,
@@ -222,18 +222,18 @@ it("parses cache, timeout and job settings at the configuration boundary", () =>
       { ...environment, XDG_CACHE_HOME: "/var/cache/analyst" },
       "linux",
     ),
-  ).toMatchObject({ value: { cacheRoot: "/var/cache/analyst/rea/kuna" } });
+  ).toMatchObject({ value: { cacheRoot: "/var/cache/analyst/magnt/kuna" } });
   expect(readKunaConfiguration(environment, "darwin")).toMatchObject({
-    value: { cacheRoot: "/home/analyst/Library/Caches/rea/kuna" },
+    value: { cacheRoot: "/home/analyst/Library/Caches/magnt/kuna" },
   });
   expect(
     readKunaConfiguration(
       {
         ...environment,
-        REA_KUNA_CACHE_MAX_BYTES: "2097152",
-        REA_KUNA_PROJECT_TIMEOUT_MS: "60000",
-        REA_KUNA_TIMEOUT_MS: "5000",
-        REA_KUNA_JOBS: "3",
+        MAGNT_KUNA_CACHE_MAX_BYTES: "2097152",
+        MAGNT_KUNA_PROJECT_TIMEOUT_MS: "60000",
+        MAGNT_KUNA_TIMEOUT_MS: "5000",
+        MAGNT_KUNA_JOBS: "3",
       },
       "linux",
     ),
@@ -246,13 +246,13 @@ it("parses cache, timeout and job settings at the configuration boundary", () =>
     },
   });
   for (const [setting, value] of [
-    ["REA_KUNA_CACHE_DIR", "relative/cache"],
-    ["REA_KUNA_CACHE_MAX_BYTES", "1024"],
-    ["REA_KUNA_CACHE_MAX_BYTES", "4GiB"],
-    ["REA_KUNA_PROJECT_TIMEOUT_MS", "0"],
-    ["REA_KUNA_TIMEOUT_MS", "-1"],
-    ["REA_KUNA_JOBS", "33"],
-    ["REA_KUNA_JOBS", "0"],
+    ["MAGNT_KUNA_CACHE_DIR", "relative/cache"],
+    ["MAGNT_KUNA_CACHE_MAX_BYTES", "1024"],
+    ["MAGNT_KUNA_CACHE_MAX_BYTES", "4GiB"],
+    ["MAGNT_KUNA_PROJECT_TIMEOUT_MS", "0"],
+    ["MAGNT_KUNA_TIMEOUT_MS", "-1"],
+    ["MAGNT_KUNA_JOBS", "33"],
+    ["MAGNT_KUNA_JOBS", "0"],
   ] as const)
     expect(
       readKunaConfiguration({ ...environment, [setting]: value }, "linux"),
@@ -272,8 +272,8 @@ it("parses cache, timeout and job settings at the configuration boundary", () =>
       const parsed = readKunaConfiguration(
         {
           ...environment,
-          REA_KUNA_PROJECT_TIMEOUT_MS: "0",
-          REA_KUNA_TIMEOUT_MS: "-1",
+          MAGNT_KUNA_PROJECT_TIMEOUT_MS: "0",
+          MAGNT_KUNA_TIMEOUT_MS: "-1",
         },
         "linux",
       );
@@ -292,11 +292,14 @@ it("parses cache, timeout and job settings at the configuration boundary", () =>
     runWithAnalysisOperationSnapshot(
       { revision: 1, overrides: { "kuna.function_timeout_ms": 250 } },
       () =>
-        readKunaConfiguration({ ...environment, REA_KUNA_JOBS: "33" }, "linux"),
+        readKunaConfiguration(
+          { ...environment, MAGNT_KUNA_JOBS: "33" },
+          "linux",
+        ),
     ),
   ).toMatchObject({
     ok: false,
-    error: { setting: "REA_KUNA_JOBS" },
+    error: { setting: "MAGNT_KUNA_JOBS" },
   });
 });
 
@@ -305,7 +308,7 @@ it("stops a version probe that ignores SIGTERM instead of waiting on it", async 
   const kuna = await writeFakeKuna(root, { version: { ignoreTerm: true } });
 
   const result = await inspectKunaInstallation(
-    { REA_KUNA_COMMAND: kuna },
+    { MAGNT_KUNA_COMMAND: kuna },
     { probeTimeoutMs: 4_000 },
   );
 
@@ -365,8 +368,8 @@ setTimeout(() => process.exit(9), 10000).unref();
   const controller = new AbortController();
   const pending = inspectKunaInstallation(
     {
-      REA_KUNA_COMMAND: command,
-      REA_KUNA_CACHE_DIR: join(root, "cache"),
+      MAGNT_KUNA_COMMAND: command,
+      MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
     },
     {
       signal: controller.signal,
@@ -414,8 +417,8 @@ it("retains an admitted lookup failure when cancellation arrives during settleme
   const controller = new AbortController();
   const pending = inspectKunaInstallation(
     {
-      REA_KUNA_COMMAND: command,
-      REA_KUNA_CACHE_DIR: join(root, "cache"),
+      MAGNT_KUNA_COMMAND: command,
+      MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
     },
     { signal: controller.signal },
   );
@@ -440,8 +443,8 @@ it("preserves an already-cancelled caller before admitting a lookup", async () =
   controller.abort(reason);
   const cause: unknown = await inspectKunaInstallation(
     {
-      REA_KUNA_COMMAND: join(root, "missing-kuna"),
-      REA_KUNA_CACHE_DIR: join(root, "cache"),
+      MAGNT_KUNA_COMMAND: join(root, "missing-kuna"),
+      MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
     },
     { signal: controller.signal },
   ).then(
@@ -455,14 +458,14 @@ it.each(["darwin", "linux"] as const)(
   "preserves native traversal in default cache roots on %s",
   (platform) => {
     const home = "/workspace/alias/../home";
-    const environment = { REA_KUNA_COMMAND: "/tools/kuna", HOME: home };
+    const environment = { MAGNT_KUNA_COMMAND: "/tools/kuna", HOME: home };
     const configured = readKunaConfiguration(environment, platform);
     expect(configured).toMatchObject({
       value: {
         cacheRoot:
           platform === "darwin"
-            ? `${home}/Library/Caches/rea/kuna`
-            : `${home}/.cache/rea/kuna`,
+            ? `${home}/Library/Caches/magnt/kuna`
+            : `${home}/.cache/magnt/kuna`,
       },
     });
     if (platform === "linux")
@@ -472,7 +475,7 @@ it.each(["darwin", "linux"] as const)(
           platform,
         ),
       ).toMatchObject({
-        value: { cacheRoot: "/workspace/alias/../cache/rea/kuna" },
+        value: { cacheRoot: "/workspace/alias/../cache/magnt/kuna" },
       });
   },
 );

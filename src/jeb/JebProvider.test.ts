@@ -52,7 +52,7 @@ const scriptedConnection = (
 
 const providerWith = (connection: JebMcpConnection) =>
   new JebProvider({
-    environment: { REA_JEB_MCP_URL: "http://127.0.0.1:8425/mcp" },
+    environment: { MAGNT_JEB_MCP_URL: "http://127.0.0.1:8425/mcp" },
     connectionFactory: () => connection,
   });
 
@@ -60,7 +60,7 @@ describe("JebProvider live availability", () => {
   it("retains the caller-selected endpoint spelling in results and failures", async () => {
     const endpoint = "HTTP://127.0.0.1:08425/mcp";
     const provider = new JebProvider({
-      environment: { REA_JEB_MCP_URL: endpoint },
+      environment: { MAGNT_JEB_MCP_URL: endpoint },
       connectionFactory: () =>
         scriptedConnection({
           get_client_information: { success: true, version: "5.48.0" },
@@ -129,7 +129,7 @@ describe("JebProvider live availability", () => {
   it("rejects an invalid JEB timeout before constructing its MCP connection", async () => {
     let constructed = false;
     const provider = createJebAnalysisProvider(
-      { REA_JEB_MCP_TIMEOUT_MS: "0" },
+      { MAGNT_JEB_MCP_TIMEOUT_MS: "0" },
       () => {
         constructed = true;
         return scriptedConnection({
@@ -140,7 +140,7 @@ describe("JebProvider live availability", () => {
     expect(constructed).toBe(false);
     await expect(provider.inspectAvailability()).resolves.toMatchObject({
       status: "unavailable",
-      diagnostics: { setting: "REA_JEB_MCP_TIMEOUT_MS" },
+      diagnostics: { setting: "MAGNT_JEB_MCP_TIMEOUT_MS" },
     });
     const accepted = await runWithAnalysisOperationSnapshot(
       { revision: 1, overrides: { "jeb.mcp_timeout_ms": 1500 } },
@@ -279,7 +279,7 @@ describe("JebProvider observations and failures", () => {
     expect(availability.remediation).toContain(
       "Start a JEB client serving MCP",
     );
-    expect(availability.remediation).toContain("REA_JEB_MCP_URL");
+    expect(availability.remediation).toContain("MAGNT_JEB_MCP_URL");
   });
 
   it("preserves engine refusal reasons without inferring unsupported target formats", async () => {
@@ -440,7 +440,7 @@ describe("JebProvider target and endpoint selection", () => {
   it("rejects unusable endpoints at construction", () => {
     const rejection = (value: string): AnalysisInputError => {
       try {
-        new JebProvider({ environment: { REA_JEB_MCP_URL: value } });
+        new JebProvider({ environment: { MAGNT_JEB_MCP_URL: value } });
       } catch (cause) {
         if (cause instanceof AnalysisInputError) return cause;
         throw cause;
@@ -462,7 +462,7 @@ it("refuses remote endpoints before constructing a connection", () => {
     () =>
       new JebProvider({
         connectionFactory,
-        environment: { REA_JEB_MCP_URL: "http://example.com/mcp" },
+        environment: { MAGNT_JEB_MCP_URL: "http://example.com/mcp" },
       }),
   ).toThrow(AnalysisInputError);
   expect(connectionFactory).not.toHaveBeenCalled();

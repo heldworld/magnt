@@ -56,7 +56,7 @@ const call = (
 it("leads with the app's exit code and the end of its stderr when the app exits before its window opens", async () => {
   const exited = join(await createTestTempDirectory("build-exited-"), "c");
   const { computer, client } = await fakes({
-    env: { FAKE_REA_APP_EXITS: exited },
+    env: { FAKE_MAGNT_APP_EXITS: exited },
   });
   const recorded = capture();
   const cause = "[error] notes: Unable to find an appropriate java runtime.";
@@ -138,7 +138,7 @@ it("reports a capture that fails before the app's window opens with its own mess
   const { path, failure } = await failureFile(
     printedFailure(expectResultError(refused)),
   );
-  const { client } = await fakes({ env: { FAKE_REA_CAPTURE_FAILURE: path } });
+  const { client } = await fakes({ env: { FAKE_MAGNT_CAPTURE_FAILURE: path } });
   const id = await startBuildComputer(client, REQUEST);
   const { error } = await call(client, "start_build_capture", {
     computer_id: id,
@@ -154,7 +154,7 @@ it("reports a checkpoint the capture failed to write with the failure it printed
   );
   const printed = printedFailure(projectFailure(full, undefined));
   const { path, failure } = await failureFile(printed);
-  const { client } = await fakes({ env: { FAKE_REA_MARK_FAILURE: path } });
+  const { client } = await fakes({ env: { FAKE_MAGNT_MARK_FAILURE: path } });
   const id = await startBuildComputer(client, REQUEST);
   await callOk(client, "start_build_capture", { computer_id: id });
 
@@ -176,13 +176,13 @@ it("reports a checkpoint the capture failed to write with the failure it printed
 
 it("keeps a capture's incomplete cleanup and its targets when it reports one", async () => {
   const runToken = "0b5ac1d2-5e4f-4c3a-9b8d-7e6f5a4b3c2d";
-  const published = "/home/user/.rea-build/captures/1/capture/capture.json";
+  const published = "/home/user/.magnt-build/captures/1/capture/capture.json";
   const cleanup = await publishedCaptureCleanup(
     published,
     {
       close: async () => {},
       discard: async () => {},
-      directory: "/home/user/.rea-build/captures/1/capture/content",
+      directory: "/home/user/.magnt-build/captures/1/capture/content",
     },
     {
       reason: "a process still carries the capture's run token",
@@ -198,7 +198,7 @@ it("keeps a capture's incomplete cleanup and its targets when it reports one", a
   if (cleanup === undefined) throw new Error("The cleanup was complete.");
   const printed = printedFailure(cleanup);
   const { path, failure } = await failureFile(printed);
-  const { client } = await fakes({ env: { FAKE_REA_CAPTURE_FAILURE: path } });
+  const { client } = await fakes({ env: { FAKE_MAGNT_CAPTURE_FAILURE: path } });
   const id = await startBuildComputer(client, REQUEST);
   const { error } = await call(client, "start_build_capture", {
     computer_id: id,

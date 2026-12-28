@@ -47,7 +47,7 @@ export const evmProducerLimitRecovery = (
   limits: EvmProducerLimits,
   field: keyof EvmProducerLimits,
 ): string =>
-  `Increase producer_limits.${field} above ${String(limits[field])} on the next inspect_evm_interface call; no REA restart is needed. Defaults are ${String(EVM_PRODUCER_LIMIT_DEFAULTS[field])}; the field accepts positive safe integers. Tighter inherited Linux soft/hard limits remain enforced and cannot be raised by this request. timeout_ms, the 256 MiB worker heap and client transport limits are separate. Resolve incomplete cleanup before retrying; do not repeat the unchanged failed request.`;
+  `Increase producer_limits.${field} above ${String(limits[field])} on the next inspect_evm_interface call; no magnt restart is needed. Defaults are ${String(EVM_PRODUCER_LIMIT_DEFAULTS[field])}; the field accepts positive safe integers. Tighter inherited Linux soft/hard limits remain enforced and cannot be raised by this request. timeout_ms, the 256 MiB worker heap and client transport limits are separate. Resolve incomplete cleanup before retrying; do not repeat the unchanged failed request.`;
 
 const byteOffset = z.int().nonnegative();
 const sha256 = z.string().regex(/^[a-f0-9]{64}$/);

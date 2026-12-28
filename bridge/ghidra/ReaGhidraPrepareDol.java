@@ -171,8 +171,8 @@ public final class ReaGhidraPrepareDol extends GhidraScript {
         if (!disassemble(entryAddress) || createFunction(entryAddress, "__start") == null) {
             throw new IllegalStateException("GameCube DOL entry cannot be decoded as a function");
         }
-        currentProgram.getOptions(Program.PROGRAM_INFO).setBoolean("REA raw binary prepared", true);
-        currentProgram.getOptions(Program.PROGRAM_INFO).setBoolean("REA GameCube DOL prepared", true);
+        currentProgram.getOptions(Program.PROGRAM_INFO).setBoolean("magnt raw binary prepared", true);
+        currentProgram.getOptions(Program.PROGRAM_INFO).setBoolean("magnt GameCube DOL prepared", true);
     }
 
     private static void requireFields(String[] fields, int count, String line) {

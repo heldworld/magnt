@@ -61,7 +61,7 @@ it("keeps an unresolved native home unavailable to setup", () => {
 });
 
 it.each(["CLINE_MCP_SETTINGS_PATH", "CLINE_DATA_DIR", "CLINE_DIR"])(
-  "refuses a relative %s instead of resolving it against REA's directory",
+  "refuses a relative %s instead of resolving it against magnt's directory",
   (variable) => {
     const client = cline("/home/x", "linux", {
       CLINE_DIR: "/ignored",

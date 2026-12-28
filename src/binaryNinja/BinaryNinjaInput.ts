@@ -97,7 +97,7 @@ export const parseBinaryNinjaInput = (
       operation,
       "document",
       "invalid_value",
-      "The document must be the REA-bound target; omit document or use its admitted path.",
+      "The document must be the magnt-bound target; omit document or use its admitted path.",
     );
   return ok(jsonObjectSchema.parse(parsed.data));
 };

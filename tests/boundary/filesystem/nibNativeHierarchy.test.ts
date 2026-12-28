@@ -323,8 +323,8 @@ describe.skipIf(process.platform !== "darwin")(
         const output = await cli.run({
           arguments: ["decode-interface-builder", fixture.app, "--json"],
           environment: {
-            REA_LOG_LEVEL: "silent",
-            REA_ANALYSIS_PROVIDER: "auto",
+            MAGNT_LOG_LEVEL: "silent",
+            MAGNT_ANALYSIS_PROVIDER: "auto",
           },
         });
         expect(output.exitCode, JSON.stringify(output)).toBe(0);

@@ -3,7 +3,7 @@
 
 static bool deniesProbeWrite() {
   wchar_t enabled[2];
-  return GetEnvironmentVariableW(L"REA_NATIVE_INSPECTION_WRITE_FAILURE", enabled, 2) > 0;
+  return GetEnvironmentVariableW(L"MAGNT_NATIVE_INSPECTION_WRITE_FAILURE", enabled, 2) > 0;
 }
 
 static BOOL fixtureWriteFile(HANDLE handle, LPCVOID bytes, DWORD count,
@@ -32,7 +32,7 @@ static DWORD inspectionSecurityInfo(HANDLE handle, SE_OBJECT_TYPE kind,
                                     PSECURITY_DESCRIPTOR* descriptor) {
   static std::atomic_flag failed = ATOMIC_FLAG_INIT;
   wchar_t enabled[2];
-  if (GetEnvironmentVariableW(L"REA_NATIVE_CREATION_FAILURE", enabled, 2) > 0 &&
+  if (GetEnvironmentVariableW(L"MAGNT_NATIVE_CREATION_FAILURE", enabled, 2) > 0 &&
       !failed.test_and_set()) return ERROR_ACCESS_DENIED;
   return GetSecurityInfo(handle, kind, information, owner, group, dacl, sacl, descriptor);
 }

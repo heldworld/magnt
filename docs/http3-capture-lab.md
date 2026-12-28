@@ -1,6 +1,6 @@
 # Verify real HTTP/3 MITM captures
 
-This optional Linux laboratory checks native mitmproxy captures through REA's
+This optional Linux laboratory checks native mitmproxy captures through magnt's
 public CLI and MCP. It changes no runtime contracts or adapters and establishes
 only the specific producer, mode and clients exercised here.
 
@@ -30,9 +30,9 @@ SSH forwarding bound to host loopback; keep host directories unmounted. Install
 and build dependencies inside the guest, then remove its default route before
 generating traffic. Host trust, routes and installed packages stay unchanged.
 
-Record the image digest, REA source revision and these dependency versions:
+Record the image digest, magnt source revision and these dependency versions:
 
-- REA's `.nvmrc`, `package.json#packageManager` and locked npm dependencies.
+- magnt's `.nvmrc`, `package.json#packageManager` and locked npm dependencies.
 - Official Linux x86_64 mitmproxy **12.3.1** standalone archive. SHA-256:
   `f7b4237f5702f6cd21357fe6e4680a7e905f8f9b816b872230d018ea696c34d5`.
 - A private Python virtual environment using the complete pinned graph in
@@ -49,7 +49,7 @@ need verification. Back up the guest's
 `/etc/hosts` before adding `127.0.0.1 lab.test`. Reserve guest TCP/UDP loopback
 ports 18443 and 19443. These changes belong only to the disposable guest.
 
-From the guest REA checkout, use its pinned Node/npm toolchain:
+From the guest magnt checkout, use its pinned Node/npm toolchain:
 
 ```sh
 npm ci
@@ -73,7 +73,7 @@ tar -xzf /absolute/lab/mitmproxy.tar.gz -C /absolute/lab/tools
 /absolute/lab/tools/mitmdump --version
 ```
 
-Pin the REA revision with `git rev-parse HEAD` or archive SHA-256. Build using
+Pin the magnt revision with `git rev-parse HEAD` or archive SHA-256. Build using
 the exact `.nvmrc` and npm version; do not copy a different checkout's `dist`.
 For stronger offline dependency reproduction, preserve downloaded Python
 archives, their digests and built wheels along with the image and toolchain.
@@ -87,8 +87,8 @@ to reuse a directory. No certificates are installed in a system trust store;
 clients and proxy receive explicit paths to freshly generated test CAs.
 
 ```sh
-REA_MITMDUMP_COMMAND=/absolute/lab/tools/mitmdump \
-REA_HTTP3_PYTHON_COMMAND=/absolute/lab/venv/bin/python \
+MAGNT_MITMDUMP_COMMAND=/absolute/lab/tools/mitmdump \
+MAGNT_HTTP3_PYTHON_COMMAND=/absolute/lab/venv/bin/python \
 npm run verify:web:http3 -- /absolute/evidence/run-1
 ```
 
@@ -109,8 +109,8 @@ Add `--with-origin-reset` to exercise one failure and recovery case with the
 same producer, dependency pins and isolation requirements:
 
 ```sh
-REA_MITMDUMP_COMMAND=/absolute/lab/tools/mitmdump \
-REA_HTTP3_PYTHON_COMMAND=/absolute/lab/venv/bin/python \
+MAGNT_MITMDUMP_COMMAND=/absolute/lab/tools/mitmdump \
+MAGNT_HTTP3_PYTHON_COMMAND=/absolute/lab/venv/bin/python \
 npm run verify:web:http3 -- /absolute/evidence/reset-1 --with-origin-reset
 ```
 
@@ -146,8 +146,8 @@ Add `--with-partial-reset` to exercise a streamed response interrupted after
 an acknowledged binary prefix. It can run alone or with `--with-origin-reset`:
 
 ```sh
-REA_MITMDUMP_COMMAND=/absolute/lab/tools/mitmdump \
-REA_HTTP3_PYTHON_COMMAND=/absolute/lab/venv/bin/python \
+MAGNT_MITMDUMP_COMMAND=/absolute/lab/tools/mitmdump \
+MAGNT_HTTP3_PYTHON_COMMAND=/absolute/lab/venv/bin/python \
 npm run verify:web:http3 -- /absolute/evidence/partial-1 --with-origin-reset --with-partial-reset
 ```
 
@@ -170,7 +170,7 @@ CLI and MCP. It must retain the HTTP/3 response headers and status 200, with
 `response.timestamp_end: null` and `response.content: null`, and no response
 content binary descriptor. Null denotes an absent stored body, not an empty
 body or recovered partial bytes. The endpoint journal contains the prefix;
-REA does not reconstruct it from the native capture or infer successful
+magnt does not reconstruct it from the native capture or infer successful
 completion from status 200. This profile does not exercise buffered partial
 responses or `store_streamed_bodies=true`.
 
@@ -202,7 +202,7 @@ A killed verifier may leave `running`, which must never be interpreted as succes
 Capture inputs live in `captures/`. To inspect them again without new traffic:
 
 ```sh
-REA_MITMDUMP_COMMAND=/absolute/lab/tools/mitmdump \
+MAGNT_MITMDUMP_COMMAND=/absolute/lab/tools/mitmdump \
 npm run verify:web:http3 -- /absolute/evidence/run-1 --inspect-existing
 ```
 
@@ -245,7 +245,7 @@ profile verifies absent stored response bytes for one interrupted streamed
 response; other empty/incomplete/redacted body semantics remain unverified.
 Local/WireGuard, browsers, QUIC v2, migration, 0-RTT, mTLS, replay, sustained load
 and loss tolerance remain unverified by this profile. Passing it does not
-establish general HTTP/3 support in REA.
+establish general HTTP/3 support in magnt.
 
 Official references: [mitmproxy protocol support](https://github.com/mitmproxy/mitmproxy/blob/v12.3.1/docs/src/content/concepts/protocols.md),
 [HTTP/3 implementation](https://github.com/mitmproxy/mitmproxy/blob/v12.3.1/mitmproxy/proxy/layers/http/_http3.py),
@@ -302,9 +302,9 @@ no scenario or platform coverage.
 
 | Observation             | Result                                                                                                                                                      |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Before-headers reset    | Endpoint `H3_REQUEST_CANCELLED` (268); producer and REA response null.                                                                                      |
+| Before-headers reset    | Endpoint `H3_REQUEST_CANCELLED` (268); producer and magnt response null.                                                                                    |
 | Partial response        | Status 200, declared 32 bytes; client received the exact 21-byte prefix before reset.                                                                       |
-| Stored partial body     | Producer and REA content null, completion timestamp null, no content binary descriptor.                                                                     |
+| Stored partial body     | Producer and magnt content null, completion timestamp null, no content binary descriptor.                                                                   |
 | Recovery                | 42 bytes after the headerless reset; 50 bytes after the partial reset, on each leg's original connection.                                                   |
 | Failure/cleanup control | Suppressing the receipt signal caused a failed attempt (`ConnectionTerminated`), no success file, no cleanup failures and no live owned descendants/groups. |
 
@@ -339,7 +339,7 @@ npm run test:focused -- tests/evaluation/http3CaptureAssertions.test.ts
 ```
 
 The built process-boundary test suite runs the Node verifier regressions on
-POSIX hosts. To run them directly after building REA, and to run the Python
+POSIX hosts. To run them directly after building magnt, and to run the Python
 laboratory regressions with its pinned dependencies, use the isolated guest:
 
 ```sh

@@ -403,7 +403,7 @@ class WebsiteLinkAuditChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name in ("locales/languages.json", "locales/fr/messages.po", "templates/page.html",
-                         "artwork/rea-social-preview.png"):
+                         "artwork/magnt-social-preview.png"):
                 target = root / "website" / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(b"original")
@@ -1402,7 +1402,7 @@ class WebsiteSearchChecks(unittest.TestCase):
             (
                 "index.html",
                 'rel="canonical" href="https://rea.tools/"',
-                'rel="canonical" href="https://morluto.github.io/rea/"',
+                'rel="canonical" href="https://morluto.github.io/magnt/"',
                 "needs exactly one head canonical",
             ),
             (
@@ -1433,7 +1433,7 @@ class WebsiteSearchChecks(unittest.TestCase):
         link_cases = (
             ('<a href="https://rea.tools/deleted/">Broken</a>', "missing local target: https://rea.tools/deleted/"),
             ('<code>https://rea.tools/guides/native/#deleted</code>', "missing HTML fragment: https://rea.tools/guides/native/#deleted"),
-            ('<code>https://morluto.github.io/rea/examples/notes-web/</code>', "obsolete website URL: https://morluto.github.io/rea/examples/notes-web/"),
+            ('<code>https://morluto.github.io/magnt/examples/notes-web/</code>', "obsolete website URL: https://morluto.github.io/magnt/examples/notes-web/"),
             ('<button data-copy="deleted">Copy</button>', "missing copy target: deleted"),
             ('<a href="https://[">Malformed</a>', "invalid URL 'https://[':"),
         )
@@ -2197,13 +2197,13 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
             original = page.read_text()
             body = original.split('<main id="main"', 1)[1].split("</main>", 1)[0]
             template = root / "website/templates/header.html.tmpl"
-            template.write_text(template.read_text().replace("Reverse Engineer Anything", "REA test navigation"))
+            template.write_text(template.read_text().replace("Reverse Engineer Anything", "magnt test navigation"))
             with self.assertRaisesRegex(ValueError, "Shared HTML is stale"):
                 WEBSITE.sync_pages(root, check=True)
             self.assertEqual(page.read_text(), original)
             WEBSITE.sync_pages(root)
             updated = page.read_text()
-            self.assertIn("REA test navigation", updated)
+            self.assertIn("magnt test navigation", updated)
             self.assertEqual(updated.split('<main id="main"', 1)[1].split("</main>", 1)[0], body)
             self.assertEqual(WEBSITE.sync_pages(root), [])
             page.write_text(updated.replace('    <!-- website:header:end -->', '', 1))
@@ -3980,7 +3980,7 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
                 Guide heading
                 -------------
 
-                ## Read [the guide](another-guide.md) with `rea`
+                ## Read [the guide](another-guide.md) with `magnt`
 
                 ## ![Caf&eacute; *crème*](badge.svg)
 
@@ -4010,7 +4010,7 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
 
                 [Setext](../docs/guide.md#guide-heading)
                 [Leading rule](../docs/rule.md#ordinary-heading)
-                [Formatted](../docs/guide.md#read-the-guide-with-rea)
+                [Formatted](../docs/guide.md#read-the-guide-with-magnt)
                 [Image alt text](../docs/guide.md#caf%C3%A9-cr%C3%A8me)
                 [Numbered build](../docs/guide.md#build-1-1)
                 [Third build](../docs/guide.md#build-2)
@@ -4215,10 +4215,10 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
             root = container / "repository"
             (root / "website/public").mkdir(parents=True)
             (root / "docs").mkdir()
-            (root / "docs/guide.md").write_text("# Guide\n## Set up REA\n")
+            (root / "docs/guide.md").write_text("# Guide\n## Set up magnt\n")
             (container / "outside.md").write_text("# Outside\n")
             page = root / "website/README.md"
-            page.write_text("[Guide](../docs/guide.md#set-up-rea)\n")
+            page.write_text("[Guide](../docs/guide.md#set-up-magnt)\n")
             (root / "website/.venv").mkdir()
             (root / "website/.venv/vendor.md").write_text("[File](missing.md)")
             self.assertEqual(VERIFY.check_repository_links(root), [])
@@ -4390,7 +4390,7 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
                 if has_build:
                     site.mkdir(parents=True)
                     (site / "index.html").write_text("<h1>Existing build</h1>", encoding="utf-8")
-                args = ["website.py", "serve", "--base-path", "/rea/", "--port", "0"]
+                args = ["website.py", "serve", "--base-path", "/magnt/", "--port", "0"]
                 if reuse:
                     args.append("--reuse-build")
                 stdout = io.StringIO()
@@ -4433,7 +4433,7 @@ class WebsiteMaintenanceChecks(unittest.TestCase):
             comment = b"\xff\x80\r\n"
             archive = bytes.fromhex("504b0506" + "00" * 16) + len(comment).to_bytes(2, "little") + comment
             (site / "download.zip").write_bytes(archive)
-            for prefix in ("/", "/rea/"):
+            for prefix in ("/", "/magnt/"):
                 with self.subTest(prefix=prefix), ThreadingHTTPServer(("127.0.0.1", 0), WEBSITE.preview_handler(site, prefix)) as server:
                     worker = Thread(target=server.serve_forever, daemon=True)
                     worker.start()
@@ -4861,7 +4861,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
             encoded = "guides/Notes%20%231%3F%2523%20" + quote(suffix, safe="") + "/"
             self.assertEqual(canonical, "https://rea.tools/" + encoded)
             self.assertEqual(alternate.attrs["href"], "https://rea.tools/zh-CN/" + encoded)
-            for prefix in ("/", "/rea/"):
+            for prefix in ("/", "/magnt/"):
                 with self.subTest(prefix=prefix):
                     base = "https://example.com" + prefix
                     self.assertEqual(urljoin(base + encoded, picker.attrs["href"]), base + "zh-CN/" + encoded)
@@ -5119,27 +5119,27 @@ class WebsiteTranslationChecks(unittest.TestCase):
                     <!doctype html>
                     <html lang="{code}" dir="ltr">
                     <head>
-                      <title>REA ka ta'aruf</title>
-                      <meta name="description" content="REA ko samjhein." />
+                      <title>magnt ka ta'aruf</title>
+                      <meta name="description" content="magnt ko samjhein." />
                       <link rel="canonical" href="{url}" />
                       {alternates}
                       <meta property="og:type" content="website" />
-                      <meta property="og:site_name" content="REA" />
-                      <meta property="og:title" content="REA ka ta'aruf" />
-                      <meta property="og:description" content="REA ko samjhein." />
+                      <meta property="og:site_name" content="magnt" />
+                      <meta property="og:title" content="magnt ka ta'aruf" />
+                      <meta property="og:description" content="magnt ko samjhein." />
                       <meta property="og:url" content="{url}" />
                       <meta property="og:image" content="https://rea.tools/assets/rea-social-card.png" />
                       <meta property="og:image:type" content="image/png" />
                       <meta property="og:image:width" content="1200" />
                       <meta property="og:image:height" content="630" />
-                      <meta property="og:image:alt" content="REA" />
+                      <meta property="og:image:alt" content="magnt" />
                       <meta name="twitter:card" content="summary_large_image" />
-                      <meta name="twitter:title" content="REA ka ta'aruf" />
-                      <meta name="twitter:description" content="REA ko samjhein." />
+                      <meta name="twitter:title" content="magnt ka ta'aruf" />
+                      <meta name="twitter:description" content="magnt ko samjhein." />
                       <meta name="twitter:image" content="https://rea.tools/assets/rea-social-card.png" />
-                      <meta name="twitter:image:alt" content="REA" />
+                      <meta name="twitter:image:alt" content="magnt" />
                     </head>
-                    <body><h1>REA ka ta'aruf</h1></body>
+                    <body><h1>magnt ka ta'aruf</h1></body>
                     </html>
                 ''')
                 path.write_text(source, encoding="utf-8")
@@ -5172,7 +5172,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
             for item in inventory:
                 destination = root / item["readme"]
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                destination.write_text("# REA\n")
+                destination.write_text("# magnt\n")
             WEBSITE.sync_pages(root)
             extract_catalogs(root)
             yield root
@@ -5845,19 +5845,19 @@ class WebsiteTranslationChecks(unittest.TestCase):
         with self.translated_project() as root:
             path = root / "website/locales/zh-CN/messages.po"
             catalog = polib.pofile(path)
-            old = catalog.find("How do I install REA?", msgctxt="page:faq/index.html")
+            old = catalog.find("How do I install magnt?", msgctxt="page:faq/index.html")
             old.tcomment = "Reviewed installation wording."
             old_translation = old.msgstr
             catalog.save(path)
             page = root / "website/public/faq/index.html"
-            page.write_text(page.read_text().replace("How do I install REA?", "How do I install REA today?"))
+            page.write_text(page.read_text().replace("How do I install magnt?", "How do I install magnt today?"))
             with self.assertRaisesRegex(ValueError, "Translation sources changed"):
                 extract_catalogs(root, check=True)
             extract_catalogs(root)
             updated = polib.pofile(path)
             archived = next(entry for entry in updated if entry.obsolete and entry.msgid == old.msgid)
             self.assertEqual((archived.msgstr, archived.tcomment), (old_translation, old.tcomment))
-            new = updated.find("How do I install REA today?", msgctxt=old.msgctxt)
+            new = updated.find("How do I install magnt today?", msgctxt=old.msgctxt)
             self.assertEqual(new.msgstr, "")
             build_translations(root, root / "website/_site")
             site = root / "website/_site"
@@ -5869,7 +5869,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
             self.assertEqual(fallback.lang, "en")
             self.assertNotIn("https://rea.tools/zh-CN/faq/", (site / "sitemap.xml").read_text())
             self.assertNotIn('hreflang="zh-CN"', (site / "faq/index.html").read_text())
-            new.msgstr = "现在如何安装 REA？"
+            new.msgstr = "现在如何安装 magnt？"
             new.flags.append("fuzzy")
             updated.save(path)
             build_translations(root, site)
@@ -5879,7 +5879,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
             build_translations(root, site)
             PREPARE.prepare_sitemap(site)
             result = (site / "zh-CN/faq/index.html").read_text()
-            self.assertIn("现在如何安装 REA？", result)
+            self.assertIn("现在如何安装 magnt？", result)
             self.assertNotIn("data-translation-fallback", result)
             self.assertIn('href="../assets/styles.css"', (site / "zh-CN/index.html").read_text())
             self.assertIn('hreflang="zh-CN"', (site / "faq/index.html").read_text())
@@ -5926,7 +5926,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
             (site / "assets").mkdir(parents=True)
             (site / "assets/player.js").write_text('t("Pause");')
             page = site / "index.html"
-            for origin in ("//rea.tools", "https://REA.tools", "https://rea.tools:443", "https://rea.tools:444"):
+            for origin in ("//rea.tools", "https://magnt.tools", "https://rea.tools:443", "https://rea.tools:444"):
                 with self.subTest(origin=origin):
                     page.write_text(f'<script src="{origin}/assets/player.js"></script>')
                     self.assertEqual(read_runtime(root, page), [] if origin.endswith(":444") else ["Pause"])
@@ -5943,7 +5943,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
             page.parent.mkdir()
             page.write_text(
                 '<script src="https://rea.tools/assets/player%20controls.js?v=2#start"></script>'
-                '<script src="https://rea.tools.example.org/assets/other.js"></script>'
+                '<script src="https://magnt.tools.example.org/assets/other.js"></script>'
                 '<template><script src="https://rea.tools/assets/other.js"></script></template>'
             )
             self.assertEqual(read_runtime(root, page), ["Pause"])
@@ -6332,7 +6332,7 @@ class WebsiteTranslationChecks(unittest.TestCase):
     def test_fallback_notice_direction_follows_its_own_language(self):
         with self.translated_project() as root:
             page = root / "website/public/faq/index.html"
-            page.write_text(page.read_text().replace("How do I install REA?", "How do I install REA today?"))
+            page.write_text(page.read_text().replace("How do I install magnt?", "How do I install magnt today?"))
             extract_catalogs(root)
             path = root / "website/locales/ar/messages.po"
             catalog = polib.pofile(path)

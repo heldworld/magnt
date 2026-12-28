@@ -26,12 +26,12 @@ workspaceCliTest.for([
     const home = workspace.path("home");
     const transport = new StdioClientTransport({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
       env: {
         PATH: process.env.PATH ?? "",
         HOME: home,
-        REA_LOG_LEVEL: "error",
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+        MAGNT_LOG_LEVEL: "error",
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
       },
       stderr: "pipe",
     });

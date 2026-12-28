@@ -119,7 +119,7 @@ export const parseLinuxVmRssBytes = (status) => {
   return Number.isSafeInteger(bytes) ? bytes : null;
 };
 
-export const createEsmModuleProfileCollector = (packageName = "rea-agents") => {
+export const createEsmModuleProfileCollector = (packageName = "magnt") => {
   const modules = new Set();
   let buffer = "";
   let skipping = false;

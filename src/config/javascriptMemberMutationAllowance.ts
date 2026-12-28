@@ -39,7 +39,7 @@ export const resolveJavaScriptMemberMutationAllowance = (
     ? ok({ aliasStates: parsed.data, source: "setting" })
     : err(
         new ConfigurationError(constraint, {
-          remediationAction: `On a running MCP session, call update_analysis_settings with ${JSON.stringify({ changes: [{ setting: "javascript.member_mutation_alias_states", action: "set", value: DEFAULT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES }] })}, then retry. For CLI or future REA processes, correct ${JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES_ENVIRONMENT} in the launch environment.`,
+          remediationAction: `On a running MCP session, call update_analysis_settings with ${JSON.stringify({ changes: [{ setting: "javascript.member_mutation_alias_states", action: "set", value: DEFAULT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES }] })}, then retry. For CLI or future magnt processes, correct ${JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES_ENVIRONMENT} in the launch environment.`,
           settings: [
             {
               setting: JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES_ENVIRONMENT,

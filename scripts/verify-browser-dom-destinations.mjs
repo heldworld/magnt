@@ -12,9 +12,9 @@ import { withVerifierCleanup } from "./lib/verifier-cleanup.mjs";
 import { requireOrdinaryWindowsVerifierCaller } from "./lib/windows-ordinary-user-verifier.mjs";
 import { VerifierFixture } from "./lib/verifier-fixture.mjs";
 
-const executable = process.env.REA_BROWSER_EXECUTABLE;
+const executable = process.env.MAGNT_BROWSER_EXECUTABLE;
 if (!executable)
-  throw new Error("verify:browser:dom requires REA_BROWSER_EXECUTABLE");
+  throw new Error("verify:browser:dom requires MAGNT_BROWSER_EXECUTABLE");
 await requireOrdinaryWindowsVerifierCaller();
 let profileFixture;
 let profile;

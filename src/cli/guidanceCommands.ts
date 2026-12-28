@@ -34,7 +34,7 @@ export const registerGuidanceCommands = (
     cli,
     CLI_COMMANDS.guidance,
     {
-      description: "Search or read the installed REA workflow guidance",
+      description: "Search or read the installed magnt workflow guidance",
       args: z.object({}),
       options: z
         .object({

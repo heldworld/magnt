@@ -24,7 +24,7 @@ const fixture = async () => {
     root,
     path,
     provider: new VineflowerProvider({
-      environment: { ...process.env, REA_VINEFLOWER_COMMAND: command },
+      environment: { ...process.env, MAGNT_VINEFLOWER_COMMAND: command },
     }),
   };
 };

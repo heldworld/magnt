@@ -241,7 +241,7 @@ export function assertCdpEvent(
 ): asserts method is CdpEventName {
   if (!isCdpEvent(method))
     throw new BrowserObservationError(operation, "protocol_error", {
-      detail: `REA refused to subscribe to CDP event ${JSON.stringify(method)}: no payload schema is registered for it.`,
+      detail: `magnt refused to subscribe to CDP event ${JSON.stringify(method)}: no payload schema is registered for it.`,
     });
 }
 

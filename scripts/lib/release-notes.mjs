@@ -178,7 +178,7 @@ export function contributionRecord(raw) {
 
 export function contributionSummary(raw) {
   const inventory = releaseInventorySchema.parse(raw);
-  return `Full contribution record: [${inventory.commits.length} commits and ${inventory.pullRequests.length} merged PR${inventory.pullRequests.length === 1 ? "" : "s"}](https://github.com/${inventory.repository}/blob/rea-agents-${inventory.version}/docs/releases/${inventory.version}.contributions.json).\n`;
+  return `Full contribution record: [${inventory.commits.length} commits and ${inventory.pullRequests.length} merged PR${inventory.pullRequests.length === 1 ? "" : "s"}](https://github.com/${inventory.repository}/blob/magnt-${inventory.version}/docs/releases/${inventory.version}.contributions.json).\n`;
 }
 
 function readReleaseSection(text, version) {
@@ -375,9 +375,9 @@ export function verifyReleaseNotes(raw, text, body) {
   };
 }
 
-const GITHUB_ACTIONS_EXAMPLE = "examples/github-actions/rea-analysis.yml";
+const GITHUB_ACTIONS_EXAMPLE = "examples/github-actions/magnt-analysis.yml";
 const GITHUB_ACTIONS_EXAMPLE_PIN =
-  /(?<=--save-exact rea-agents@)\S+(?= # x-release-please-version$)/mu;
+  /(?<=--save-exact magnt@)\S+(?= # x-release-please-version$)/mu;
 
 const VERSION_ONLY_PLUGIN_METADATA = new Set([
   ".claude-plugin/plugin.json",
@@ -396,16 +396,16 @@ function pluginMetadataWithoutVersions(path, text) {
     if (Array.isArray(manifest.plugins))
       for (const plugin of manifest.plugins)
         if (
-          plugin?.name === "rea" &&
+          plugin?.name === "magnt" &&
           plugin?.source?.source === "npm" &&
-          plugin.source.package === "rea-agents" &&
+          plugin.source.package === "magnt" &&
           typeof plugin.source.version === "string"
         )
           plugin.source.version = "";
     return JSON.stringify(manifest);
   }
   if ("version" in manifest) manifest.version = "";
-  const launch = manifest.mcpServers?.rea?.args;
+  const launch = manifest.mcpServers?.magnt?.args;
   if (Array.isArray(launch) && typeof launch[1] === "string")
     launch[1] = launch[1].replace(
       /\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?/u,

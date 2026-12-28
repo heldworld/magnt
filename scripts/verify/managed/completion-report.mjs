@@ -31,7 +31,7 @@ import { unknownTarget } from "#dist/domain/targetIdentity.js";
 
 const COMPLETION_PROVIDER = {
   id: "rea-managed-conformance",
-  name: "REA managed conformance verifier",
+  name: "magnt managed conformance verifier",
   version: "1",
 };
 
@@ -136,7 +136,7 @@ const optionalClaims = ({ operatorManifest, ilspyOracle }) => [
       status: operatorManifest === null ? "unsupported" : "pass",
       limitations:
         operatorManifest === null
-          ? ["REA_MANAGED_APP_MANIFEST_PATH is not configured."]
+          ? ["MAGNT_MANAGED_APP_MANIFEST_PATH is not configured."]
           : [],
     },
   ),
@@ -146,7 +146,7 @@ const optionalClaims = ({ operatorManifest, ilspyOracle }) => [
     {
       status: ilspyOracle === null ? "unsupported" : "pass",
       limitations:
-        ilspyOracle === null ? ["REA_ILSPY_CMD_PATH is not configured."] : [],
+        ilspyOracle === null ? ["MAGNT_ILSPY_CMD_PATH is not configured."] : [],
     },
   ),
 ];

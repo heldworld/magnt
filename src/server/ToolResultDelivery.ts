@@ -101,8 +101,8 @@ export const mcpResponseOverflowProjection = (input: {
   const summary =
     input.constraint === "string-length"
       ? input.completed
-        ? "The operation completed, but its complete MCP response exceeds REA's reserved single-string limit."
-        : "The tool failed, but its complete error response exceeds REA's reserved single-string limit."
+        ? "The operation completed, but its complete MCP response exceeds magnt's reserved single-string limit."
+        : "The tool failed, but its complete error response exceeds magnt's reserved single-string limit."
       : input.completed
         ? "The operation completed, but its complete MCP response exceeds the stdio response budget. The analysis result was not truncated."
         : "The tool failed, but its complete error response exceeds the MCP response budget.";
@@ -174,7 +174,7 @@ const overflowNextStep = (
         (contract.cli === true &&
         contract.kind !== "session" &&
         contract.availability !== "active-target"
-          ? `Run the same request as the CLI command \`rea ${contract.name.replaceAll("_", "-")}\` for complete JSON output.`
+          ? `Run the same request as the CLI command \`magnt ${contract.name.replaceAll("_", "-")}\` for complete JSON output.`
           : "Repeat the call with a narrower selection; nothing was retained or changed.")
       );
     case "retained":
@@ -754,7 +754,7 @@ export class ToolResultDelivery {
       nextStep:
         constraint === "string-length"
           ? "The original error could not be retained by this server, and repeating the unchanged call fails the same way. Narrow the request so its failure reports less."
-          : "The original error could not be retained by this server. Restart REA with a larger REA_MCP_MAX_RESPONSE_BYTES and a matching client receive buffer, then retry.",
+          : "The original error could not be retained by this server. Restart magnt with a larger MAGNT_MCP_MAX_RESPONSE_BYTES and a matching client receive buffer, then retry.",
       limits:
         recorded === undefined
           ? { retention: "unavailable" }

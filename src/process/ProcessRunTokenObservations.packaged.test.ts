@@ -47,7 +47,7 @@ it.each([
   "preserves a packaged-helper launch failure after preparation through %s",
   async (operation) => {
     const failure = new PackagedDarwinHelperError(
-      "/fixture/rea/rea-process-token-reader",
+      "/fixture/magnt/rea-process-token-reader",
       Object.assign(new Error("launch blocked"), { code: "EPERM" }),
     );
     reader.read.mockRejectedValue(failure);
@@ -71,7 +71,7 @@ it.each([
                 })();
     await expect(observing).rejects.toBe(failure);
     expect(failure.message).toContain(failure.path);
-    expect(failure.message).toContain("Reinstall REA");
+    expect(failure.message).toContain("Reinstall magnt");
     await host.close?.();
   },
 );

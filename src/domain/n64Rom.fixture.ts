@@ -103,7 +103,7 @@ export const n64RomImage = (
   normalized.writeUInt32BE(options.bootAddress ?? 0x8000_0400, 8);
   normalized.writeUInt32BE(0x20, 0x0c);
   const title = Buffer.alloc(20, 0x20);
-  Buffer.from(options.title ?? "REA TEST", "latin1").copy(title, 0, 0, 20);
+  Buffer.from(options.title ?? "magnt TEST", "latin1").copy(title, 0, 0, 20);
   title.copy(normalized, 0x20);
   if (options.reservedByte !== undefined)
     normalized[0x18] = options.reservedByte & 0xff;

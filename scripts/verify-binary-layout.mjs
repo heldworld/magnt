@@ -37,9 +37,9 @@ import {
   completeEvidenceClient,
 } from "./lib/complete-evidence.mjs";
 
-const verifyLargeMcp = process.env.REA_VERIFY_LARGE_ELF_MCP === "1";
-const python = process.env.REA_PWNTOOLS_PYTHON;
-const strace = process.env.REA_VERIFY_STRACE_COMMAND;
+const verifyLargeMcp = process.env.MAGNT_VERIFY_LARGE_ELF_MCP === "1";
+const python = process.env.MAGNT_PWNTOOLS_PYTHON;
+const strace = process.env.MAGNT_VERIFY_STRACE_COMMAND;
 if (
   process.platform !== "linux" ||
   process.arch !== "x64" ||
@@ -47,7 +47,7 @@ if (
   !isAbsolute(strace ?? "")
 )
   throw new Error(
-    "verify:binary:layout requires Linux x64, absolute REA_PWNTOOLS_PYTHON (pwntools 4.15.0/pyelftools 0.33/Unicorn 2.1.2) and REA_VERIFY_STRACE_COMMAND. gcc, ld, strip and the AArch64/i686/ARM/MIPS/MIPSel linux-gnu cross gcc and readelf must be available. No target is executed.",
+    "verify:binary:layout requires Linux x64, absolute MAGNT_PWNTOOLS_PYTHON (pwntools 4.15.0/pyelftools 0.33/Unicorn 2.1.2) and MAGNT_VERIFY_STRACE_COMMAND. gcc, ld, strip and the AArch64/i686/ARM/MIPS/MIPSel linux-gnu cross gcc and readelf must be available. No target is executed.",
   );
 const run = createVerifierRun();
 const commands = await createVerifierCommands();
@@ -59,7 +59,7 @@ const CROSS_TOOLCHAINS = [
   ["mipsel-linux-gnu", "EM_MIPS", 32, "little"],
 ];
 const entrypoint =
-  process.argv[2] ?? fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  process.argv[2] ?? fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const root = await VerifierFixture.open({
   prefix: "rea-layout-verifier-",
 });
@@ -69,9 +69,9 @@ const environment = Object.fromEntries(
 const limitedPython = join(root.path, "limited-python");
 const limitedEnvironment = (option) => ({
   ...environment,
-  REA_PWNTOOLS_PYTHON: limitedPython,
-  REA_VERIFY_LIMITED_PYTHON: python,
-  REA_VERIFY_LIMIT_OPTION: option,
+  MAGNT_PWNTOOLS_PYTHON: limitedPython,
+  MAGNT_VERIFY_LIMITED_PYTHON: python,
+  MAGNT_VERIFY_LIMIT_OPTION: option,
 });
 const client = completeEvidenceClient(
   new Client({ name: "binary-layout-verifier", version: "1" }),
@@ -1432,7 +1432,7 @@ try {
   ]) {
     const selectedEnvironment = {
       ...environment,
-      REA_PWNTOOLS_PYTHON: configuredPython,
+      MAGNT_PWNTOOLS_PYTHON: configuredPython,
     };
     const selectedClientOptions = {
       fixture: root,

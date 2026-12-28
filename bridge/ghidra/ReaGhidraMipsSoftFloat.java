@@ -34,7 +34,7 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 
 public final class ReaGhidraMipsSoftFloat extends GhidraScript {
-  static final String REPORT_KEY = "REA MIPS soft-float storage";
+  static final String REPORT_KEY = "magnt MIPS soft-float storage";
   static final String POLICY = "o32-soft-float-prototype-v1";
   static final String PROTOTYPE = "__rea_soft_float";
   private static final Pattern FPU_REGISTER = Pattern.compile("f\\d+(_\\d+)?");
@@ -44,14 +44,14 @@ public final class ReaGhidraMipsSoftFloat extends GhidraScript {
     String processor = currentProgram.getLanguage().getProcessor().toString();
     if (!processor.equals("MIPS") || currentProgram.getDefaultPointerSize() != 4)
       throw new IllegalStateException(
-          "REA soft-float storage requires a 32-bit MIPS program, not " + processor);
+          "magnt soft-float storage requires a 32-bit MIPS program, not " + processor);
     CompilerSpec spec = currentProgram.getCompilerSpec();
     PrototypeModel base = spec.getDefaultCallingConvention();
     new SpecExtension(currentProgram)
         .addReplaceCompilerSpecExtension(softFloatPrototype(base, spec), monitor);
     PrototypeModel soft = currentProgram.getCompilerSpec().getCallingConvention(PROTOTYPE);
     if (soft == null)
-      throw new IllegalStateException("REA soft-float prototype was not installed");
+      throw new IllegalStateException("magnt soft-float prototype was not installed");
     requireIntegerStorage(
         soft.getStorageLocations(
             currentProgram,
@@ -88,7 +88,7 @@ public final class ReaGhidraMipsSoftFloat extends GhidraScript {
         REPORT_KEY,
         "{\"policy\":\"" + POLICY + "\",\"functions\":" + functions +
             ",\"definitions\":" + definitions + "}");
-    println("REA MIPS soft-float prototype: functions=" + functions + " definitions=" + definitions);
+    println("magnt MIPS soft-float prototype: functions=" + functions + " definitions=" + definitions);
   }
 
   private static String softFloatPrototype(PrototypeModel base, CompilerSpec spec) throws Exception {
@@ -130,13 +130,13 @@ public final class ReaGhidraMipsSoftFloat extends GhidraScript {
   private static void requireIntegerStorage(VariableStorage[] storage, String owner) {
     for (VariableStorage item : storage) {
       if (item.isBadStorage() || item.isUnassignedStorage())
-        throw new IllegalStateException("REA soft-float storage unresolved for " + owner);
+        throw new IllegalStateException("magnt soft-float storage unresolved for " + owner);
       List<Register> registers = item.getRegisters();
       if (registers == null) continue;
       for (Register register : registers) {
         if (FPU_REGISTER.matcher(register.getName()).matches())
           throw new IllegalStateException(
-              "REA soft-float storage still uses " + register.getName() + " for " + owner);
+              "magnt soft-float storage still uses " + register.getName() + " for " + owner);
       }
     }
   }

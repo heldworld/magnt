@@ -23,7 +23,7 @@ import { AGENTENV_BRIDGE_SOURCES } from "./AgentEnvBridgeSources.js";
 
 const CONTROLLER = fileURLToPath(AGENTENV_BRIDGE_SOURCES.capture);
 const FETCH_BATCH_BYTES = 8 * 1024 * 1024;
-export const BUILD_REA_TIMEOUT_S = 1800;
+export const BUILD_MAGNT_TIMEOUT_S = 1800;
 
 export const parseBuildComputerJson = (
   bytes: Uint8Array,
@@ -101,7 +101,7 @@ export const runBuildController = async (
           limit: LINUX_SINGLE_ARGUMENT_BYTES,
           unit: "bytes",
           narrowing:
-            "Use a REA runtime whose controller source fits in one Linux argument.",
+            "Use a magnt runtime whose controller source fits in one Linux argument.",
         },
       ),
     );
@@ -143,7 +143,7 @@ export const runBuildController = async (
     // Reported below with what the command wrote.
   }
   throw new Error(
-    `REA's build controller (${command}) ${result.timed_out ? "timed out" : `exited ${String(result.exit_code)}`} without answering: ${result.stderr.slice(-2048) || result.stdout.slice(-2048)}`,
+    `magnt's build controller (${command}) ${result.timed_out ? "timed out" : `exited ${String(result.exit_code)}`} without answering: ${result.stderr.slice(-2048) || result.stdout.slice(-2048)}`,
   );
 };
 
@@ -204,17 +204,17 @@ export const runRea = async (
         argv: [...argv],
         stdout: options.stdout,
         files: { ...options.files },
-        timeout_s: options.timeoutS ?? BUILD_REA_TIMEOUT_S,
+        timeout_s: options.timeoutS ?? BUILD_MAGNT_TIMEOUT_S,
       },
       {
-        timeoutS: options.timeoutS ?? BUILD_REA_TIMEOUT_S,
+        timeoutS: options.timeoutS ?? BUILD_MAGNT_TIMEOUT_S,
         signal: options.signal,
       },
     ),
   );
   if (answer.exit_code === undefined || answer.stdout_bytes === undefined)
     throw new Error(
-      answer.error ?? `rea ${argv[0] ?? ""} did not finish in the computer.`,
+      answer.error ?? `magnt ${argv[0] ?? ""} did not finish in the computer.`,
     );
   return {
     stdoutBytes: answer.stdout_bytes,

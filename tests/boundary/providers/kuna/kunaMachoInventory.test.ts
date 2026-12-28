@@ -38,9 +38,9 @@ const PROCEDURES = [
 ];
 
 const OMITTED =
-  "Kuna's inventory also lists 5 entries in Mach-O data regions (Mach-O header and load commands: 1; __TEXT,__const: 1; __DATA,__data: 2; __DATA,__bss: 1): the header, or sections whose attributes declare no instructions. REA leaves them out of the procedure inventory. For entries in sections mapped by executable segments, the absence of instruction flags leaves code status uncertain. address_name and xrefs still accept their addresses.";
+  "Kuna's inventory also lists 5 entries in Mach-O data regions (Mach-O header and load commands: 1; __TEXT,__const: 1; __DATA,__data: 2; __DATA,__bss: 1): the header, or sections whose attributes declare no instructions. magnt leaves them out of the procedure inventory. For entries in sections mapped by executable segments, the absence of instruction flags leaves code status uncertain. address_name and xrefs still accept their addresses.";
 const UNPLACED =
-  "1 Kuna inventory entry lies outside every Mach-O section and the header, so REA cannot tell whether it is code or data and keeps it.";
+  "1 Kuna inventory entry lies outside every Mach-O section and the header, so magnt cannot tell whether it is code or data and keeps it.";
 
 it("keeps code, stubs and import slots but omits Mach-O data symbols from procedures", async () => {
   const { kuna, open } = await machoSession("rea-kuna-macho-inventory-");
@@ -61,7 +61,7 @@ it("keeps code, stubs and import slots but omits Mach-O data symbols from proced
       { address: "0x100000400", value: "main" },
     ]);
     expect(searched.limitations).toContain(
-      "Kuna's inventory also lists 1 entry in Mach-O data regions (__DATA,__data: 1): the header, or sections whose attributes declare no instructions. REA classifies it as data and leaves it out of the procedure inventory. address_name and xrefs still accept its address.",
+      "Kuna's inventory also lists 1 entry in Mach-O data regions (__DATA,__data: 1): the header, or sections whose attributes declare no instructions. magnt classifies it as data and leaves it out of the procedure inventory. address_name and xrefs still accept its address.",
     );
     expect(searched.limitations).not.toContain(UNPLACED);
     const executableSearch = await run(client, "search_procedures", {
@@ -75,7 +75,7 @@ it("keeps code, stubs and import slots but omits Mach-O data symbols from proced
       expect.stringContaining("Regex mode uses ECMAScript Unicode semantics"),
     );
     expect(executableSearch.limitations).toContain(
-      "Kuna's inventory also lists 1 entry in Mach-O data regions (__TEXT,__const: 1): the header, or sections whose attributes declare no instructions. REA leaves it out of the procedure inventory. For entries in sections mapped by executable segments, the absence of instruction flags leaves code status uncertain. address_name and xrefs still accept its address.",
+      "Kuna's inventory also lists 1 entry in Mach-O data regions (__TEXT,__const: 1): the header, or sections whose attributes declare no instructions. magnt leaves it out of the procedure inventory. For entries in sections mapped by executable segments, the absence of instruction flags leaves code status uncertain. address_name and xrefs still accept its address.",
     );
     const unmatched = await run(client, "search_procedures", {
       pattern: "helper",
@@ -126,7 +126,7 @@ it("keeps code, stubs and import slots but omits Mach-O data symbols from proced
     if (executableData.ok) throw new Error("Expected a data refusal");
     expect(executableData.error).toMatchObject({
       userMessage:
-        "table (0x1000004a0) lies in __TEXT,__const, a Mach-O section whose attributes declare no instructions, so REA's Kuna lane does not treat it as a procedure. Its segment is executable, so that declaration alone does not prove the bytes are not code. address_name and xrefs accept its address.",
+        "table (0x1000004a0) lies in __TEXT,__const, a Mach-O section whose attributes declare no instructions, so magnt's Kuna lane does not treat it as a procedure. Its segment is executable, so that declaration alone does not prove the bytes are not code. address_name and xrefs accept its address.",
     });
     expect(
       projectAnalysisError(executableData.error).remediation.action,
@@ -137,7 +137,7 @@ it("keeps code, stubs and import slots but omits Mach-O data symbols from proced
       (await run(client, "address_name", { address: "0x1000004a0" }))
         .limitations,
     ).toContain(
-      "Kuna lists table in its function inventory, but 0x1000004a0 lies in __TEXT,__const, a Mach-O section whose attributes declare no instructions, so REA treats the name as a data label. Its segment is executable, so that declaration alone does not prove the bytes are not code.",
+      "Kuna lists table in its function inventory, but 0x1000004a0 lies in __TEXT,__const, a Mach-O section whose attributes declare no instructions, so magnt treats the name as a data label. Its segment is executable, so that declaration alone does not prove the bytes are not code.",
     );
     const plainData = await client.execute("procedure_address", {
       procedure: "global_count",
@@ -214,7 +214,7 @@ it("keeps the executable-segment caveat when a refused name is shared by data en
         .action;
       if (executable) {
         expect(refused.error.userMessage).toBe(
-          "shared names 3 Kuna entries that lie in Mach-O data regions (0x1000004a0, 0x100008000, 0x100008008), so REA's Kuna lane treats none of them as a procedure. At least one lies in an executable segment, where a section declaration alone does not prove the bytes are not code. address_name and xrefs accept their addresses.",
+          "shared names 3 Kuna entries that lie in Mach-O data regions (0x1000004a0, 0x100008000, 0x100008008), so magnt's Kuna lane treats none of them as a procedure. At least one lies in an executable segment, where a section declaration alone does not prove the bytes are not code. address_name and xrefs accept their addresses.",
         );
         expect(remediation).toContain(
           "To decode one as code, open the target with the Ghidra provider.",
@@ -359,7 +359,7 @@ it("keeps every entry with an explicit limitation when the section table is unre
       MACHO_FUNCTIONS.length + MACHO_INVENTORY_ENTRIES.length,
     );
     const unreadable = listed.limitations.find((limitation) =>
-      /^REA could not read the target's Mach-O section table \(.+\), so Kuna's inventory is kept unclassified and may include data symbols\.$/u.test(
+      /^magnt could not read the target's Mach-O section table \(.+\), so Kuna's inventory is kept unclassified and may include data symbols\.$/u.test(
         limitation,
       ),
     );

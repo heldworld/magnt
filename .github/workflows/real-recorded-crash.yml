@@ -51,7 +51,7 @@ jobs:
           trap 'rm -rf -- "$apt_archives"' EXIT
           chmod 0755 "$apt_archives"
           archive_options=(-o "Dir::Cache::archives=$apt_archives")
-          os_release="${REA_OS_RELEASE:-/etc/os-release}"
+          os_release="${MAGNT_OS_RELEASE:-/etc/os-release}"
           is_ubuntu_noble=false
           if [ -r "$os_release" ]; then
             . "$os_release"
@@ -90,7 +90,7 @@ jobs:
               fail_acquisition "$status"
             fi
             echo "Recorded-crash APT ${stage} failed (exit ${status}); retrying with the Ubuntu Azure archive" >&2
-            sources_root="${REA_APT_SOURCES_ROOT:-/etc/apt}"
+            sources_root="${MAGNT_APT_SOURCES_ROOT:-/etc/apt}"
             for source in "${sources_root}/sources.list" "${sources_root}/sources.list.d/ubuntu.sources"; do
               if [ -f "$source" ]; then
                 sed -i.azure.bak -E 's#https?://(archive|security)\.ubuntu\.com/ubuntu(/|[[:space:]]|$)#http://azure.archive.ubuntu.com/ubuntu\2#g' "$source"
@@ -138,11 +138,11 @@ jobs:
             "${core_decoder_root}/bin/uv" sync --project "${core_pwndbg_root}" \
             --frozen --no-editable --no-default-groups --python /usr/bin/python3 --no-managed-python
           test -z "$(git -C "${core_pwndbg_root}" status --porcelain --untracked-files=no)"
-          echo "REA_PWNTOOLS_PYTHON=${core_decoder_root}/bin/python" >> "${GITHUB_ENV}"
-          echo "REA_PWNDBG_GDB=$(command -v gdb)" >> "${GITHUB_ENV}"
-          echo "REA_PWNDBG_GDBINIT=${core_pwndbg_root}/gdbinit.py" >> "${GITHUB_ENV}"
-          echo "REA_PWNDBG_VENV_PATH=${core_pwndbg_venv}" >> "${GITHUB_ENV}"
-          echo "REA_VERIFY_STRACE_COMMAND=$(command -v strace)" >> "${GITHUB_ENV}"
+          echo "MAGNT_PWNTOOLS_PYTHON=${core_decoder_root}/bin/python" >> "${GITHUB_ENV}"
+          echo "MAGNT_PWNDBG_GDB=$(command -v gdb)" >> "${GITHUB_ENV}"
+          echo "MAGNT_PWNDBG_GDBINIT=${core_pwndbg_root}/gdbinit.py" >> "${GITHUB_ENV}"
+          echo "MAGNT_PWNDBG_VENV_PATH=${core_pwndbg_venv}" >> "${GITHUB_ENV}"
+          echo "MAGNT_VERIFY_STRACE_COMMAND=$(command -v strace)" >> "${GITHUB_ENV}"
       - name: Build the exact package
         run: npm run build:cached
       - name: Install the exact package with locked runtime dependencies
@@ -153,5 +153,5 @@ jobs:
       - name: Verify installed CLI and MCP against the source-owned recording
         shell: bash
         env:
-          REA_VERIFY_SERVER_COMMAND: ${{ steps.installed.outputs.command }}
-        run: node scripts/verify-recorded-crash.mjs "$REA_VERIFY_SERVER_COMMAND"
+          MAGNT_VERIFY_SERVER_COMMAND: ${{ steps.installed.outputs.command }}
+        run: node scripts/verify-recorded-crash.mjs "$MAGNT_VERIFY_SERVER_COMMAND"

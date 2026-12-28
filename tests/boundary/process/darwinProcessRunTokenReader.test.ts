@@ -354,7 +354,7 @@ it.skipIf(process.platform === "win32")(
     );
     expect(failure.compileTimeout?.limit).toEqual({
       control_kind: "environment",
-      environment: "REA_SWIFTC_COMPILE_TIMEOUT_MS",
+      environment: "MAGNT_SWIFTC_COMPILE_TIMEOUT_MS",
       effective_value: 3_000,
       unit: "ms",
       minimum: 1,
@@ -665,7 +665,7 @@ it
           })
         : createSystemProcessOwnershipHost(
             "darwin",
-            { ...process.env, REA_DARWIN_MODULE_CACHE_PATH: cachePath },
+            { ...process.env, MAGNT_DARWIN_MODULE_CACHE_PATH: cachePath },
             { darwinCompiler: compiler },
           );
     let executable: string | undefined;
@@ -700,7 +700,7 @@ it.skipIf(process.platform === "win32")(
     );
     vi.stubEnv("CLANG_MODULE_CACHE_PATH", join(directory, "ambient-cache"));
     const hostEnvironment = { ...process.env };
-    delete hostEnvironment.REA_DARWIN_MODULE_CACHE_PATH;
+    delete hostEnvironment.MAGNT_DARWIN_MODULE_CACHE_PATH;
     const fakeCompiler = await writeCacheRecordingCompiler(directory);
     const host = createSystemProcessOwnershipHost("darwin", hostEnvironment, {
       darwinCompiler: { kind: "xcrun", executable: fakeCompiler.executable },
@@ -727,9 +727,9 @@ it.skipIf(process.platform === "win32")(
     const cachePath = join(directory, "modules");
     const host = createSystemProcessOwnershipHost("darwin", {
       ...process.env,
-      REA_DARWIN_SWIFTC_PATH: fakeCompiler.executable,
+      MAGNT_DARWIN_SWIFTC_PATH: fakeCompiler.executable,
       SDKROOT: sdkRoot,
-      REA_DARWIN_MODULE_CACHE_PATH: cachePath,
+      MAGNT_DARWIN_MODULE_CACHE_PATH: cachePath,
     });
     try {
       await host.prepare?.(AbortSignal.timeout(15_000));
@@ -752,7 +752,7 @@ it.skipIf(process.platform === "win32")(
     const fakeCompiler = await writeCacheRecordingCompiler(directory);
     const host = createSystemProcessOwnershipHost("darwin", {
       ...process.env,
-      REA_DARWIN_SWIFTC_PATH: fakeCompiler.executable,
+      MAGNT_DARWIN_SWIFTC_PATH: fakeCompiler.executable,
       SDKROOT: "",
     });
     try {
@@ -760,7 +760,9 @@ it.skipIf(process.platform === "win32")(
         host.prepare?.(AbortSignal.timeout(15_000)),
       ).rejects.toMatchObject({
         name: "DarwinProcessOwnershipInspectionError",
-        message: expect.stringContaining("REA_DARWIN_SWIFTC_PATH and SDKROOT"),
+        message: expect.stringContaining(
+          "MAGNT_DARWIN_SWIFTC_PATH and SDKROOT",
+        ),
       });
       expect(await existsPath(fakeCompiler.statePath)).toBe(false);
     } finally {
@@ -777,7 +779,7 @@ it.skipIf(process.platform === "win32")(
     );
     const host = createSystemProcessOwnershipHost("darwin", {
       ...process.env,
-      REA_DARWIN_SWIFTC_PATH: join(directory, "missing-swiftc"),
+      MAGNT_DARWIN_SWIFTC_PATH: join(directory, "missing-swiftc"),
       SDKROOT: join(directory, "MacOSX.sdk"),
     });
     try {
@@ -785,7 +787,7 @@ it.skipIf(process.platform === "win32")(
         host.prepare?.(AbortSignal.timeout(15_000)),
       ).rejects.toMatchObject({
         message: expect.stringContaining(
-          "selected Swift compiler (REA_DARWIN_SWIFTC_PATH)",
+          "selected Swift compiler (MAGNT_DARWIN_SWIFTC_PATH)",
         ),
         compilerOutcome: expect.objectContaining({
           outcome: "spawn_failed",
@@ -814,8 +816,8 @@ it.skipIf(!onDarwin)(
     ]);
     const host = createSystemProcessOwnershipHost("darwin", {
       ...process.env,
-      REA_DARWIN_MODULE_CACHE_PATH: cachePath,
-      REA_DARWIN_SWIFTC_PATH: compilerPath.trim(),
+      MAGNT_DARWIN_MODULE_CACHE_PATH: cachePath,
+      MAGNT_DARWIN_SWIFTC_PATH: compilerPath.trim(),
       SDKROOT: sdkRoot.trim(),
     });
     try {
@@ -1536,7 +1538,7 @@ it.skipIf(!onDarwin)(
     );
     const { stdout } = await execFileAsync(executable, [], {
       encoding: "utf8",
-      env: { ...process.env, REA_PROCESS_RUN_ID: "rea-snapshot-probe" },
+      env: { ...process.env, MAGNT_PROCESS_RUN_ID: "rea-snapshot-probe" },
       timeout: 10_000,
     });
     const invalidated = {
@@ -1586,15 +1588,15 @@ it.skipIf(!onDarwin)(
     const children: Awaited<ReturnType<typeof startNodeChild>>[] = [];
     try {
       const decoy = await startNodeChild({
-        DECOY: "words REA_PROCESS_RUN_ID=synthetic-decoy",
+        DECOY: "words MAGNT_PROCESS_RUN_ID=synthetic-decoy",
       });
       children.push(decoy);
       const owned = await startNodeChild({
-        REA_PROCESS_RUN_ID: "synthetic-owned",
+        MAGNT_PROCESS_RUN_ID: "synthetic-owned",
       });
       children.push(owned);
       const titleMutated = await startNodeChild(
-        { REA_PROCESS_RUN_ID: "synthetic-title-mutated" },
+        { MAGNT_PROCESS_RUN_ID: "synthetic-title-mutated" },
         process.execPath,
         ["-e", 'process.title = "npm run check"; setInterval(() => {}, 1_000)'],
       );
@@ -1657,14 +1659,14 @@ it.skipIf(!onDarwin)(
           process.execPath,
           [
             "-e",
-            `if(process.env.PROBE_TITLE!=='-') process.title=process.env.PROBE_TITLE;process.send({ready:true,stillOwned:process.env.REA_PROCESS_RUN_ID==='probe-owned'});setInterval(()=>{},1000)`,
+            `if(process.env.PROBE_TITLE!=='-') process.title=process.env.PROBE_TITLE;process.send({ready:true,stillOwned:process.env.MAGNT_PROCESS_RUN_ID==='probe-owned'});setInterval(()=>{},1000)`,
             "arg1",
             "arg2",
             "arg3",
           ],
           {
             env: {
-              REA_PROCESS_RUN_ID: "probe-owned",
+              MAGNT_PROCESS_RUN_ID: "probe-owned",
               PROBE_TITLE: "n".repeat(length),
               PATH: process.env.PATH,
             },
@@ -1736,7 +1738,7 @@ it.skipIf(!onDarwin)(
           throw new Error("test executable is missing");
         children.push(
           await startNodeChild(
-            { REA_PROCESS_RUN_ID: `synthetic-padding-${String(index)}` },
+            { MAGNT_PROCESS_RUN_ID: `synthetic-padding-${String(index)}` },
             executable,
             ["-e", "setInterval(() => {}, 1_000)", "", "FOO=bar"],
             index === 0 ? "" : undefined,

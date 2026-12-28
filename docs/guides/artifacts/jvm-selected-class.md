@@ -1,6 +1,6 @@
 # Reconstruct source for one JVM class
 
-Start with the exact `.class` file you want to understand. REA can show
+Start with the exact `.class` file you want to understand. magnt can show
 what the compiler stored, including a method's original bytes. Its optional
 Vineflower provider can also suggest Java source. Keep both results so you
 can check a missing or surprising method against the class.
@@ -28,7 +28,7 @@ base entry for `sample/Example`. Run the examples from `/work`. Choose a new
 output directory with an existing parent outside the source directory.
 
 ```sh
-rea extract-artifact /work/archives/classes.jar \
+magnt extract-artifact /work/archives/classes.jar \
   --jar-class '{"internal_name":"sample/Example","java_release":8}' \
   --output-root /work/input --json
 ```
@@ -55,7 +55,7 @@ In this example the path is `/work/input/sample/Example.class`. Record its
 inspecting the class. A readable archive path alone cannot establish which
 class the bytes declare. Report the damaged entry separately.
 
-Before exporting, run `rea inspect-artifact ./input/sample/Example.class --json`
+Before exporting, run `magnt inspect-artifact ./input/sample/Example.class --json`
 or use `inspect_artifact` on the opened class in MCP. Find the root occurrence
 in the `inventory_artifact` substep and check its `format_metadata`. For a
 class compiled with `javac --release 8`, expect `major_version` 52 and
@@ -71,7 +71,7 @@ Suppose a JAR contains `Hello.class` and
 name and check `normalized_result.artifacts[0].relative_path`.
 
 ```sh
-rea extract-artifact demo.jar --jar-class '{"internal_name":"Hello","java_release":17}' \
+magnt extract-artifact demo.jar --jar-class '{"internal_name":"Hello","java_release":17}' \
   --output-root /work/selected --json
 ```
 
@@ -101,9 +101,9 @@ To examine the earlier implementation separately, select Java 8 in a
 fresh directory.
 
 ```sh
-rea extract-artifact demo.jar --jar-class '{"internal_name":"Demo","java_release":8}' \
+magnt extract-artifact demo.jar --jar-class '{"internal_name":"Demo","java_release":8}' \
   --output-root "$PWD/selected8" --json
-rea inspect-jvm-members ./selected8/Demo.class --table methods --name count --json
+magnt inspect-jvm-members ./selected8/Demo.class --table methods --name count --json
 ```
 
 A recovered `count()I` declaration describes only the base class. Keep the
@@ -115,8 +115,8 @@ For example, `sample/Example` has two methods called `read`. Select the
 one that takes an `int` and returns an `int` by its descriptor, `(I)I`.
 
 ```sh
-rea inspect-jvm-members ./input/sample/Example.class --table methods --name read --json
-rea inspect-jvm-members ./input/sample/Example.class --table methods --name read --descriptor '(I)I' --include-bytecode --json
+magnt inspect-jvm-members ./input/sample/Example.class --table methods --name read --json
+magnt inspect-jvm-members ./input/sample/Example.class --table methods --name read --descriptor '(I)I' --include-bytecode --json
 ```
 
 With MCP, open that same file with `open_binary`, then call
@@ -138,7 +138,7 @@ Keep the declaration index and descriptor with the result. Follow
 is nonzero, inspect the unfiltered rows before concluding that a method is
 missing.
 
-| What REA reports               | What to keep                                                                                                                                 |
+| What magnt reports             | What to keep                                                                                                                                 |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `bytecode.status` is `present` | The class-file offset, length, hex and SHA-256 of the original code array. The code digest excludes exception handlers and other attributes. |
 | `absent`                       | The declaration and flags. An abstract or native method can legitimately lack a `Code` attribute.                                            |
@@ -184,13 +184,13 @@ for extraction and method inspection. Include `application` for
 before exporting. Ask before choosing tools or dependencies for someone else.
 Keep the input class and the target archive unexecuted.
 
-For an exact selection, give REA the extracted class. An archive prefix such
+For an exact selection, give magnt the extracted class. An archive prefix such
 as `sample/Example` can also select `sample/ExampleHelper`. Use absolute paths,
 an existing parent directory and a new destination for each attempt.
 
 ```sh
-rea inspect-jvm-decompiler --json
-rea decompile-jvm-artifact /work/input/sample/Example.class /work/inferred --json
+magnt inspect-jvm-decompiler --json
+magnt decompile-jvm-artifact /work/input/sample/Example.class /work/inferred --json
 ```
 
 Include the `jvm` family if your MCP client limits which tools are available.
@@ -240,13 +240,13 @@ running the decompiler again.
 For a second view with a known dependency, use a different destination.
 
 ```sh
-rea decompile-jvm-artifact /work/input/sample/Example.class /work/with-library \
+magnt decompile-jvm-artifact /work/input/sample/Example.class /work/with-library \
   --classpath /work/deps/library.jar --json
 ```
 
 Repeat `--classpath` for each explicit dependency. In MCP, change
 `output_directory` and add `"classpath": ["/work/deps/library.jar"]`.
-Check the recorded dependency digests. REA reports a missing file and
+Check the recorded dependency digests. magnt reports a missing file and
 stops the export. An unrelated JAR can still give the same output
 as an omitted library without a warning.
 
@@ -254,7 +254,7 @@ as an omitted library without a warning.
 
 The examples below also use an optional comparison with
 [Vineflower 1.12.0](https://github.com/Vineflower/vineflower/releases/tag/1.12.0)
-on JDK 21 outside REA. This lets you change decompiler options that REA
+on JDK 21 outside magnt. This lets you change decompiler options that magnt
 keeps fixed. Use a trusted tool JAR and an empty output directory. Only the
 decompiler belongs after `java -jar`.
 
@@ -265,7 +265,7 @@ java -Xmx384m -XX:ActiveProcessorCount=2 -jar ./tools/vineflower-1.12.0.jar --fo
 For this direct invocation, add `--add-external=./deps/library.jar` before
 the input to supply the library. Record all options and read the diagnostics.
 Vineflower 1.12.0 can skip a missing library with a warning and still exit
-successfully. Keep this output separate from the REA export.
+successfully. Keep this output separate from the magnt export.
 
 ## Check what was recovered
 
@@ -297,7 +297,7 @@ the repository root, compile the fixture into a fresh directory. The
 
 ```sh
 javac --release 8 -g:none -d ./input tests/fixtures/jvm/Word.java
-rea inspect-jvm-members ./input/sample/Word.class --table methods --name compareTo --include-bytecode --json
+magnt inspect-jvm-members ./input/sample/Word.class --table methods --name compareTo --include-bytecode --json
 ```
 
 In `normalized_result.items`, compare `descriptor`, `access_flag_names`
@@ -307,7 +307,7 @@ descriptor `(Ljava/lang/Object;)I` and flags `bridge` and `synthetic`.
 Its bytecode casts the argument to `Word` and calls the typed method.
 
 In the direct comparison, Vineflower 1.12.0 showed only the typed method.
-To inspect the bridge outside REA, keep `--remove-synthetic=0` and add
+To inspect the bridge outside magnt, keep `--remove-synthetic=0` and add
 `--remove-bridge=0` before the input path. Use a fresh output directory.
 In this example, the reconstructed bridge declared a parameter named
 `param1` but used `var1` in its body. Keep the original bytes and record
@@ -317,7 +317,7 @@ the mismatch even if the decompiler reports success.
 
 `kotlin/Pair` declares `getFirst()Ljava/lang/Object;`.
 Vineflower 1.12.0 can represent that getter as a `first` property in
-`Pair.kt` in the direct comparison. REA requests Java with `--kt-enable=0`.
-To reproduce that choice outside REA, add the same option before the input
+`Pair.kt` in the direct comparison. magnt requests Java with `--kt-enable=0`.
+To reproduce that choice outside magnt, add the same option before the input
 and choose another empty output directory. Keep both views
 and check the getter's original bytes before reporting a missing method.

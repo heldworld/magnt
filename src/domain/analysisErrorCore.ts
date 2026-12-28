@@ -658,11 +658,12 @@ export type OwnerCancellationKind =
 const OWNER_CANCELLATION_MESSAGES: Readonly<
   Record<OwnerCancellationKind, string>
 > = {
-  "owner-closed": "REA closed the owner of this operation before it completed",
+  "owner-closed":
+    "magnt closed the owner of this operation before it completed",
   "startup-owner-closed":
-    "REA closed the owner of this operation before it completed",
-  "deadline-elapsed": "An internal REA bound on this operation elapsed",
-  "no-longer-needed": "REA stopped work whose result is no longer needed",
+    "magnt closed the owner of this operation before it completed",
+  "deadline-elapsed": "An internal magnt bound on this operation elapsed",
+  "no-longer-needed": "magnt stopped work whose result is no longer needed",
 };
 
 export class OwnerCancellation extends Error {

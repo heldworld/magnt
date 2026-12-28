@@ -6,7 +6,7 @@ import { encodeJvmEnvironmentArgument } from "#dist/ghidra/GhidraJavaOptions.js"
  * Environment overrides for a verifier's direct POSIX Ghidra launch, such as
  * `support/analyzeHeadless`. Ghidra then keeps its user settings
  * (`application.log`, `preferences`, `java_home.save`, `osgi/`), caches and
- * temporary files below `root`, as REA's own launcher does for its sessions,
+ * temporary files below `root`, as magnt's own launcher does for its sessions,
  * and leaves the analysis user's Ghidra settings unchanged. The JVM reads
  * `user.home` from the account database rather than `HOME`, so the launch
  * also passes it through `JDK_JAVA_OPTIONS`, after any caller options.

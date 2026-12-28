@@ -45,12 +45,12 @@ export async function verifyProjectCoverage(run) {
     throw new Error(`Ghidra is unavailable: ${JSON.stringify(installation)}`);
   if (process.platform === "win32")
     throw new Error(
-      "REA selected Ghidra projects are supported on POSIX hosts.",
+      "magnt selected Ghidra projects are supported on POSIX hosts.",
     );
   const scriptRoot = fileURLToPath(
     new URL("../tests/conformance/ghidra/", import.meta.url),
   );
-  const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
   const fixture = await VerifierFixture.open({
     prefix: "rea-ghidra-project-coverage-",
     private: false,
@@ -64,9 +64,9 @@ export async function verifyProjectCoverage(run) {
     PATH: process.env.PATH ?? "/usr/bin:/bin",
     JAVA_HOME: installation.javaHome,
     GHIDRA_INSTALL_DIR: installation.installDir,
-    REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
-    REA_LOG_LEVEL: "silent",
-    REA_PROCESS_RUN_ID: run.run_id,
+    MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_LOG_LEVEL: "silent",
+    MAGNT_PROCESS_RUN_ID: run.run_id,
   };
   const hash = (data) => createHash("sha256").update(data).digest("hex");
   async function manifest(directory) {
@@ -131,7 +131,7 @@ export async function verifyProjectCoverage(run) {
   return await withVerifierFixture(fixture, async () => {
     await mkdir(projects);
     await command(
-      process.env.REA_CC ?? "cc",
+      process.env.MAGNT_CC ?? "cc",
       [
         "-O0",
         "-g",
@@ -171,7 +171,7 @@ export async function verifyProjectCoverage(run) {
         ])
           assert.match(
             result.stdout.text,
-            new RegExp(`REA_PROJECT_SEED ${seed} `),
+            new RegExp(`MAGNT_PROJECT_SEED ${seed} `),
           );
     }
     const before = {
@@ -228,8 +228,8 @@ export async function verifyProjectCoverage(run) {
         ...env,
         ...(selected
           ? {
-              REA_GHIDRA_PROJECT_PATH: join(projects, `${mode}.gpr`),
-              REA_GHIDRA_PROGRAM_NAME: "fixture",
+              MAGNT_GHIDRA_PROJECT_PATH: join(projects, `${mode}.gpr`),
+              MAGNT_GHIDRA_PROGRAM_NAME: "fixture",
             }
           : {}),
       });
@@ -501,7 +501,7 @@ export async function verifyProjectCoverage(run) {
       if (mode === "fresh") {
         const activeImport = await connect({
           ...env,
-          REA_ANALYSIS_PROVIDER: "ghidra",
+          MAGNT_ANALYSIS_PROVIDER: "ghidra",
         });
         await withVerifierCleanup(async () => {
           await call(activeImport, "open_binary", { path: target });

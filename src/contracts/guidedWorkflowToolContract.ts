@@ -10,7 +10,7 @@ export const GUIDED_WORKFLOWS_TOOL_CONTRACT = {
   cli: true,
   ...toolContractMetadata("guided_workflows", toolEffects()),
   description:
-    "List or render REA's existing guided workflows. Rendering returns guidance only; it does not inspect targets, start analysis, or change session state.",
+    "List or render magnt's existing guided workflows. Rendering returns guidance only; it does not inspect targets, start analysis, or change session state.",
   kind: "application",
   inputSchema: guidedWorkflowsInputSchema,
   outputSchema: guidedWorkflowsOutputSchema,

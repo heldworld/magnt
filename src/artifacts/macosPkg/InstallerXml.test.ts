@@ -10,7 +10,7 @@ const distribution = (installKBytes: string): Buffer =>
   Buffer.from(
     `<?xml version="1.0" encoding="UTF-8"?>
 <installer-gui-script minSpecVersion="2">
-  <pkg-ref id="com.rea.fixture" version="1.0.0" installKBytes="${installKBytes}">#A.pkg</pkg-ref>
+  <pkg-ref id="com.magnt.fixture" version="1.0.0" installKBytes="${installKBytes}">#A.pkg</pkg-ref>
 </installer-gui-script>`,
     "utf8",
   );
@@ -315,7 +315,7 @@ it("counts nested bundles and listed scripts against the record allowance", () =
 
 it("refuses PackageInfo XML that exceeds the bundle/record allowance", () => {
   const xml = Buffer.from(
-    `<pkg-info identifier="com.rea.many">${"<bundle/>".repeat(5)}</pkg-info>`,
+    `<pkg-info identifier="com.magnt.many">${"<bundle/>".repeat(5)}</pkg-info>`,
     "utf8",
   );
   const okWithinLimit = parsePackageInfoXml(xml, { remainingRecords: 6 });
@@ -391,7 +391,7 @@ it("refuses Distribution XML that exceeds the metadata record allowance", () => 
 it("admits larger PackageInfo metadata when caller-scaled record and XML-node allowances are raised", () => {
   const bundleCount = MACOS_PKG_MAX_METADATA_RECORDS + 100;
   const xml = Buffer.from(
-    `<pkg-info identifier="com.rea.large">${"<bundle/>".repeat(bundleCount)}</pkg-info>`,
+    `<pkg-info identifier="com.magnt.large">${"<bundle/>".repeat(bundleCount)}</pkg-info>`,
     "utf8",
   );
   const defaultParsed = parsePackageInfoXml(xml);

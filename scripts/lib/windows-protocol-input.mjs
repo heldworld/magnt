@@ -181,7 +181,7 @@ async function verifyNativePendingWrite(native, workspace, quote) {
     );
     assert.throws(
       () => native.call("process_stdin_write", [{}, Buffer.from("forged")]),
-      /does not belong to REA/u,
+      /does not belong to magnt/u,
     );
   } finally {
     native.call("process_close", [child.handle]);

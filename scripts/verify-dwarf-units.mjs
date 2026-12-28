@@ -24,7 +24,7 @@ const commandExists = (name) =>
 
 const compiler = ["clang", "gcc"].find((name) => commandExists(name));
 const dumper = [
-  process.env.REA_DWARFDUMP,
+  process.env.MAGNT_DWARFDUMP,
   "llvm-dwarfdump",
   "/opt/homebrew/opt/llvm/bin/llvm-dwarfdump",
   "/usr/bin/llvm-dwarfdump",

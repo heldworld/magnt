@@ -722,7 +722,7 @@ it.skipIf(process.platform === "win32")(
       details: {
         limit: {
           control_kind: "environment",
-          environment: "REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
+          environment: "MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
           effective_value: 100,
         },
       },
@@ -833,7 +833,7 @@ it.skipIf(process.platform === "win32")(
       {
         settings: [
           {
-            setting: "REA_GHIDRA_CHECKPOINT_DIR",
+            setting: "MAGNT_GHIDRA_CHECKPOINT_DIR",
             constraint: "directory unreadable",
           },
         ],

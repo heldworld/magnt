@@ -37,7 +37,10 @@ async function connect() {
     clientIdentity: { name: "retained-evidence-test", version: "1" },
     schemaValidator: schemaValidation,
     serverOptions: {
-      environment: { ...process.env, REA_MCP_INPUT_SCHEMA_PROFILE: "compact" },
+      environment: {
+        ...process.env,
+        MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      },
     },
   });
   return { client, session };

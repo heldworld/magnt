@@ -888,7 +888,7 @@ export class AdbProvider {
           capturedOutput,
           userMessage: `pm path for ${packageName} reported an APK path that cannot be written as a file on this host: ${displayDevicePath(first.device_path)} (${first.reason})${otherCount > 0 ? ` and ${String(otherCount)} other path(s)` : ""}. No APK was pulled.`,
           remediationAction:
-            "Review details.diagnostics for the refused device paths and details.captured_output for the retained pm path output. REA does not rename device-reported APK paths; correct the device path policy before retrying.",
+            "Review details.diagnostics for the refused device paths and details.captured_output for the retained pm path output. magnt does not rename device-reported APK paths; correct the device path policy before retrying.",
           diagnostics: {
             package_name: packageName,
             rejected_paths: parsed.rejectedPaths.map(
@@ -925,7 +925,7 @@ export class AdbProvider {
             capturedOutput,
             userMessage: `pm path for ${packageName} reported multiple APK paths with the same local file name ${displayDevicePath(entry.file_name)}; no APK was pulled.`,
             remediationAction:
-              "Review details.diagnostics and details.captured_output for the conflicting device paths. REA does not rename device-reported paths; correct Package Manager's path response before retrying.",
+              "Review details.diagnostics and details.captured_output for the conflicting device paths. magnt does not rename device-reported paths; correct Package Manager's path response before retrying.",
             diagnostics: {
               package_name: packageName,
               file_name: entry.file_name,
@@ -977,7 +977,7 @@ export class AdbProvider {
             capturedOutput,
             userMessage: `pm path for ${packageName} reported a directory, not an APK file: ${displayDevicePath(entry.device_path)}. No APK was pulled.`,
             remediationAction:
-              "Review details.captured_output for the pm path response. REA pulls only APK files; inspect the directory with list_adb_directory and pull a selected file with pull_adb_file.",
+              "Review details.captured_output for the pm path response. magnt pulls only APK files; inspect the directory with list_adb_directory and pull a selected file with pull_adb_file.",
             diagnostics: {
               package_name: packageName,
               device_path: entry.device_path,
@@ -1014,7 +1014,7 @@ export class AdbProvider {
           {
             userMessage: `The package output directory already exists: ${packageDirectory}`,
             remediationAction:
-              "Choose an output_directory that does not already contain this package, or remove that directory if it is yours, then retry. REA does not overwrite local files.",
+              "Choose an output_directory that does not already contain this package, or remove that directory if it is yours, then retry. magnt does not overwrite local files.",
             conformsToInputContract: true,
           },
           [
@@ -1342,7 +1342,7 @@ export class AdbProvider {
           {
             path: ["device_path"],
             reason: "invalid_value",
-            message: `The device path ${JSON.stringify(input.device_path)} does not name a file that can be written on this host (${derived.reason}); REA never renames a device-reported file.`,
+            message: `The device path ${JSON.stringify(input.device_path)} does not name a file that can be written on this host (${derived.reason}); magnt never renames a device-reported file.`,
           },
         ]),
       );
@@ -1845,7 +1845,7 @@ export class AdbProvider {
     return this.#withRuntimeRoot(
       operation,
       { serial: input.serial, output_directory: directory.value },
-      { parent: directory.value, prefix: ".rea-screen-" },
+      { parent: directory.value, prefix: ".magnt-screen-" },
       signal,
       async (stage, resources) => {
         let publicationCloseFailure: ScreenPublicationCloseFailure | undefined;
@@ -1946,7 +1946,7 @@ export class AdbProvider {
     let publishedPath: string | undefined;
     try {
       stagingDirectory = await mkdtemp(
-        appendCallerPath(directory.value, ".rea-bugreport-"),
+        appendCallerPath(directory.value, ".magnt-bugreport-"),
       );
     } catch (cause) {
       return err(

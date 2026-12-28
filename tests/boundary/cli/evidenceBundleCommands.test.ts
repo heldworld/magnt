@@ -347,7 +347,7 @@ const expectDirectoryExportRefusal = async (
 ) => {
   const result = await cli.run({
     arguments: ["evidence-export", source, path, ...flags, "--json"],
-    environment: { REA_LOG_LEVEL: "silent" },
+    environment: { MAGNT_LOG_LEVEL: "silent" },
   });
   expect(result.exitCode).toBe(1);
   expect(result.stderr).toBe("");
@@ -438,7 +438,7 @@ cliTest(
     await writeFile(path, bom);
     const result = await cli.run({
       arguments: ["evidence-export", path, output, "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(result.exitCode).toBe(1);
     expect(result.json).toMatchObject({
@@ -479,7 +479,7 @@ cliTest.for([
   const result = await cli.run({
     arguments: [...arguments_, "--json"],
     environment: {
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
       NODE_OPTIONS: `--max-old-space-size=2048 --import=data:text/javascript;base64,${Buffer.from(preload).toString("base64")}`,
     },
   });

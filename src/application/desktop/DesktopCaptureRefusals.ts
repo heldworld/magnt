@@ -34,7 +34,7 @@ export const DESKTOP_OPERATION = "capture_desktop_application";
 
 export const DESKTOP_PROVIDER = {
   id: "rea-desktop",
-  name: "REA desktop application capture",
+  name: "magnt desktop application capture",
   version: "1",
 } as const;
 
@@ -115,14 +115,14 @@ export const alreadyOpen = (
 export const windowsUnreadable = () =>
   unavailable(
     "display_unreadable",
-    "The X11 client list could not be read with xprop, so REA cannot tell whether the application is already open.",
+    "The X11 client list could not be read with xprop, so magnt cannot tell whether the application is already open.",
     "Check that DISPLAY names the running X11 session and that this user may connect to it (XAUTHORITY), then retry.",
   );
 
 export const clientListMissing = () =>
   unavailable(
     "window_manager_unsupported",
-    "The window manager does not publish _NET_CLIENT_LIST, so REA cannot list the application's windows. Desktop capture requires an EWMH-compliant window manager.",
+    "The window manager does not publish _NET_CLIENT_LIST, so magnt cannot list the application's windows. Desktop capture requires an EWMH-compliant window manager.",
     "Run the capture in a desktop session whose window manager supports EWMH, such as xfwm4, Mutter, KWin or Openbox.",
   );
 
@@ -167,7 +167,7 @@ export const checkDesktopCaptureHost = async (
       "DISPLAY is not set, so there is no X11 display to launch the application on.",
       "Run the command from a terminal in the X11 desktop session, or set DISPLAY.",
     );
-  const xprop = host.environment.REA_XPROP_COMMAND ?? "xprop";
+  const xprop = host.environment.MAGNT_XPROP_COMMAND ?? "xprop";
   if (
     (await host.desktop.resolveProgram(
       xprop,
@@ -178,7 +178,7 @@ export const checkDesktopCaptureHost = async (
     throw unavailable(
       "executable_missing",
       `${xprop} was not found, so windows cannot be observed.`,
-      "Install x11-utils (it provides xprop), or set REA_XPROP_COMMAND to an xprop executable.",
+      "Install x11-utils (it provides xprop), or set MAGNT_XPROP_COMMAND to an xprop executable.",
     );
   const home = host.environment.HOME;
   if (home === undefined || !isAbsolute(home))

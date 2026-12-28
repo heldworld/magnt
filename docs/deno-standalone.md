@@ -3,8 +3,8 @@
 `inspect-artifact` inventories a `deno compile` executable. `extract-artifact` writes the embedded virtual files through the existing safe output tree. Neither operation runs the executable or the Deno runtime.
 
 ```sh
-rea inspect-artifact ./app --json
-rea extract-artifact ./app --json
+magnt inspect-artifact ./app --json
+magnt extract-artifact ./app --json
 ```
 
 In MCP, open the executable with `open_binary`, then call `inspect_artifact`. Use `detail: "summary"` for a large virtual filesystem and `inspect_analysis_view` to page retained Evidence.
@@ -19,7 +19,7 @@ occurrence and can give complete coverage.
 If the sections store different file data, `inspect-artifact --json`
 returns `unsupported_target` with `details.format: "deno-standalone"`
 and `details.failure_kind: "malformed"`. The reason identifies the
-conflicting declarations. REA cannot select one section by its position
+conflicting declarations. magnt cannot select one section by its position
 or combine the files from both.
 
 The PE probe follows the DOS header's PE offset and reads the declared header
@@ -40,7 +40,7 @@ Root metadata reports the carrier, entry point, argv, V8 flags, permission optio
 A virtual filesystem that cannot be listed reports `vfs_listing` as `unsupported` and leaves inventory and extraction coverage unknown, because its files are not examined.
 
 A listed filesystem can also have unknown coverage. Run
-`rea inspect-artifact ./app --detail complete --json` and find the
+`magnt inspect-artifact ./app --detail complete --json` and find the
 `inventory_artifact` substep. In its `evidence.normalized_result`, compare
 `coverage.status` with the root occurrence's `format_metadata`. For example,
 these three ELF carriers have no remote modules and each inventory contains
@@ -64,7 +64,7 @@ The error reports the section-relative offset and the available and required
 bytes. A declared payload length that overruns the section is malformed.
 
 For the eight-byte `d3n0l4nd` markers, compare the remaining bytes with
-the expected prefix. For example, `rea inspect-artifact app --json`
+the expected prefix. For example, `magnt inspect-artifact app --json`
 distinguishes these three-byte endings in a confirmed Deno section.
 
 | Bytes left | Marker position    | Reported error                                                   |
@@ -79,7 +79,7 @@ start of that marker within the section.
 
 A confirmed section that cannot be parsed fails closed and does not fall through to a plain native inventory. An Intel Mach-O sentinel inside a confirmed trailer payload is data of that payload, so an Intel Deno executable stored as a virtual file does not replace the app that stores it. Trailers side by side with different bytes fail closed. A file is confirmed only by its carrier name, so an unrelated native file with malformed tables keeps its native inventory. That inventory does not establish that the file holds no Deno section.
 
-Named allowances are in [Deno compile sections](#deno-compile-sections). Synthetic tests cover the carriers and malformed declarations. Run `npm run verify:deno:standalone` for a local Deno compile of the host and, when the compiler can produce them, Linux, Windows, and Intel macOS targets. Deno is a fixture producer only and is not installed by REA. The produced executable is not run.
+Named allowances are in [Deno compile sections](#deno-compile-sections). Synthetic tests cover the carriers and malformed declarations. Run `npm run verify:deno:standalone` for a local Deno compile of the host and, when the compiler can produce them, Linux, Windows, and Intel macOS targets. Deno is a fixture producer only and is not installed by magnt. The produced executable is not run.
 
 Layout reference: Deno `cli/lib/standalone/binary.rs` and `cli/lib/standalone/virtual_fs.rs` at 2.9.8, with libsui 0.16.4 section placement.
 

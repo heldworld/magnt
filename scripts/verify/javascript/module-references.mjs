@@ -63,12 +63,15 @@ const referenceView = {
 };
 const transport = await createOwnedMcpStdioTransport({
   command: process.execPath,
-  arguments: [fileURLToPath(new URL("../../rea.mjs", import.meta.url)), "mcp"],
+  arguments: [
+    fileURLToPath(new URL("../../magnt.mjs", import.meta.url)),
+    "mcp",
+  ],
   hostEnvironment: getDefaultEnvironment(),
   env: {
     PATH: process.env.PATH ?? "/usr/bin:/bin",
-    REA_LOG_LEVEL: "silent",
-    REA_ANALYSIS_PROVIDER: "auto",
+    MAGNT_LOG_LEVEL: "silent",
+    MAGNT_ANALYSIS_PROVIDER: "auto",
   },
   expectedCommand: null,
   sweepTokenOwnedProcesses: true,

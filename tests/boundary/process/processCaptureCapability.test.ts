@@ -88,7 +88,7 @@ describe("process capture capability diagnostics", () => {
         code: "capability_unavailable",
         details: { operation: "capture_process_scenario" },
         remediation: {
-          action: "Run REA on a glibc-based Linux distribution or on macOS.",
+          action: "Run magnt on a glibc-based Linux distribution or on macOS.",
         },
       });
     },

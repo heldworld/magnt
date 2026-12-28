@@ -25,11 +25,11 @@ import { completeEvidenceCliArguments } from "../../lib/complete-evidence.mjs";
 import { withLoggedVerifierMcpClient } from "../../lib/verifier-mcp-owner.mjs";
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const apk = process.env.REA_ANDROID_TEST_APK;
-const jar = process.env.REA_JADX_MCP_JAR;
+const apk = process.env.MAGNT_ANDROID_TEST_APK;
+const jar = process.env.MAGNT_JADX_MCP_JAR;
 if (apk === undefined || jar === undefined)
   throw new Error(
-    "verify:android requires REA_ANDROID_TEST_APK and REA_JADX_MCP_JAR. Run npm run fixtures:android and select the downloaded files; see docs/guides/android/android-analysis.md.",
+    "verify:android requires MAGNT_ANDROID_TEST_APK and MAGNT_JADX_MCP_JAR. Run npm run fixtures:android and select the downloaded files; see docs/guides/android/android-analysis.md.",
   );
 await access(apk);
 await access(jar);
@@ -57,8 +57,9 @@ const { java, jvmArguments } = configuration;
 const execute = promisify(execFile);
 await execute(java, ["-version"], { timeout: 10_000 });
 const entrypoint =
-  process.env.REA_ANDROID_ENTRYPOINT ?? resolve(repository, "scripts/rea.mjs");
-const environment = { ...process.env, REA_JADX_MCP_JAR: resolve(jar) };
+  process.env.MAGNT_ANDROID_ENTRYPOINT ??
+  resolve(repository, "scripts/magnt.mjs");
+const environment = { ...process.env, MAGNT_JADX_MCP_JAR: resolve(jar) };
 const path = resolve(apk);
 const bridge = resolve(
   dirname(entrypoint),
@@ -328,9 +329,9 @@ const report = {
   metadata_without_code_generation: true,
   stable_overload_selection: true,
 };
-if (process.env.REA_ANDROID_REPORT !== undefined)
+if (process.env.MAGNT_ANDROID_REPORT !== undefined)
   await writeFile(
-    process.env.REA_ANDROID_REPORT,
+    process.env.MAGNT_ANDROID_REPORT,
     JSON.stringify(report, null, 2) + "\n",
   );
 console.log(JSON.stringify(report, null, 2));

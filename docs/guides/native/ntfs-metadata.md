@@ -1,13 +1,13 @@
 # Acquired NTFS metadata and change journals
 
 Use offline acquisitions of the logical `$MFT` stream and `$UsnJrnl:$J`
-stream from the same volume. REA reads the selected files without mounting a
+stream from the same volume. magnt reads the selected files without mounting a
 volume, following data runs, querying Windows, or replaying journal operations.
 Pairing the acquisitions is the caller's responsibility.
 
 ```bash
-rea inspect-artifact ./MFT --json
-rea inspect-ntfs-journal ./MFT ./UsnJrnl-J --max-rows 50 --json
+magnt inspect-artifact ./MFT --json
+magnt inspect-ntfs-journal ./MFT ./UsnJrnl-J --max-rows 50 --json
 ```
 
 Recognition of an MFT stream reads its leading `FILE` magic and record header.
@@ -88,7 +88,7 @@ source offsets, exact signed values, total and omitted counts, and
 ### Check the sequence number on a V2 event
 
 Suppose the acquired MFT contains a verified record at slot 0 with
-sequence number 2. Run `rea inspect-ntfs-journal MFT UsnJrnl-J --json`
+sequence number 2. Run `magnt inspect-ntfs-journal MFT UsnJrnl-J --json`
 and compare the following V2 references in `rows[].event`.
 
 | `fileReference` (decimal text) | Slot | Sequence | `mft.file.kind` |
@@ -114,7 +114,7 @@ If you also have the matching journal, use that index in the paired
 workflow. For a 16-byte journal, start at its end to skip the journal rows.
 
 ```sh
-rea inspect-ntfs-journal ./MFT ./UsnJrnl-J --start-file-offset 16 --mft-record-start 32 --mft-record-limit 1 --json
+magnt inspect-ntfs-journal ./MFT ./UsnJrnl-J --start-file-offset 16 --mft-record-start 32 --mft-record-limit 1 --json
 ```
 
 Here `mftMetadata.record_headers[0]` has `index: 32`, `fileOffset: 32768`
@@ -141,7 +141,7 @@ For example, if the journal is 64 bytes long, request the first MFT record
 without replaying the event.
 
 ```sh
-rea inspect-ntfs-journal ./MFT ./UsnJrnl-J --start-file-offset 64 --mft-record-start 0 --mft-record-limit 1 --json
+magnt inspect-ntfs-journal ./MFT ./UsnJrnl-J --start-file-offset 64 --mft-record-start 0 --mft-record-limit 1 --json
 ```
 
 For another MFT detail page, select a limit from 1 to 32 and pass

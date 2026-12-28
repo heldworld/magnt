@@ -1151,7 +1151,7 @@ describe("evidence bundle process-capture payloads", () => {
       createEvidence(subject, PROCESS_PROVIDER, capture),
       createEvidence(
         subject,
-        { ...PROCESS_PROVIDER, name: "REA deterministic process harness" },
+        { ...PROCESS_PROVIDER, name: "magnt deterministic process harness" },
         capture,
       ),
       createEvidence(

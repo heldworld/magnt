@@ -303,7 +303,7 @@ export async function verifyGhidraBoundaries(
     entrypoint,
     env,
   });
-  const longSelector = "REA_MISSING_" + "x".repeat(32768);
+  const longSelector = "MAGNT_MISSING_" + "x".repeat(32768);
   for (const selected of [
     longSelector,
     `${longSelector}:0x1`,
@@ -456,7 +456,7 @@ export async function verifyGhidraBoundaries(
     [strings[0]],
   );
   const marker = strings.find(
-    (item) => item.value === "REA_GHIDRA_INVENTORY_ENTRY",
+    (item) => item.value === "MAGNT_GHIDRA_INVENTORY_ENTRY",
   );
   assert.ok(marker);
   await verifyGhidraSearchFacts(call, {
@@ -485,7 +485,7 @@ export async function verifyGhidraBoundaries(
   assert.deepEqual(
     await call("search_strings", {
       detail: "complete",
-      pattern: `REA_GHIDRA_ABSENT_${randomUUID()}`,
+      pattern: `MAGNT_GHIDRA_ABSENT_${randomUUID()}`,
     }),
     [],
   );

@@ -23,7 +23,7 @@ const observe = async (
   const partial = omit.nodes === true || omit.occurrences === true;
   return createEvidence(
     artifactInventorySubject(path, inventory),
-    { id: "rea-artifact-graph", name: "REA artifact graph", version: "1" },
+    { id: "rea-artifact-graph", name: "magnt artifact graph", version: "1" },
     {
       operation: "inventory_artifact",
       parameters: {},

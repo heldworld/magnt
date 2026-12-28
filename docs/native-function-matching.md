@@ -69,7 +69,7 @@ replacement:
 For these two reasons, verify the intended offset and address space, then
 select a consistent read or omit it if you can compare without the bytes.
 Two different offsets or two conflicting explicit spaces contradict the
-request. REA marks that failure with `retry_class: "never"`.
+request. magnt marks that failure with `retry_class: "never"`.
 
 For a matched function, its `evidence_links` include the selected byte reads
 that covered its body. Request the `function-matches` view with
@@ -152,18 +152,18 @@ cannot produce a structural candidate. Empty leaf-function buckets are excluded.
 dossier link preserves the full supporting facts. Group membership does not
 assert that every member pair is a candidate or equivalent.
 
-CLI uses the same service and JSON input. `rea list-procedures` produces each
+CLI uses the same service and JSON input. `magnt list-procedures` produces each
 `list_procedures` inventory. `search --kind procedures` returns a pattern-filtered
 `search_procedures` result, which matching refuses as an inventory.
 
 ```bash
-rea list-procedures left.exe --provider ghidra \
+magnt list-procedures left.exe --provider ghidra \
   --detail summary --evidence_output left-bundle.json --json
-rea list-procedures right.exe --provider ghidra \
+magnt list-procedures right.exe --provider ghidra \
   --detail summary --evidence_output right-bundle.json --json
 # request.json: {"left": {"kind": "retained-evidence", "evidence_id": "<left parent_evidence_id>"},
 #                "right": {"kind": "retained-evidence", "evidence_id": "<right parent_evidence_id>"}}
-rea match-native-functions request.json \
+magnt match-native-functions request.json \
   --source-bundle left-bundle.json --source-bundle right-bundle.json \
   --evidence_output matching-bundle.json --json > matching-reply.json
 ```
@@ -179,7 +179,7 @@ rows, so the default output is not always a matchable inventory.
 For a budgeted CLI result with `delivery.next`, use `delivery.evidence_id`
 as the `retained-evidence` reference and pass the bundle at
 `delivery.next.arguments.source.path` with `--source-bundle`. Follow
-`delivery.next` with `rea inspect-analysis-view` to page that record. If the
+`delivery.next` with `magnt inspect-analysis-view` to page that record. If the
 summary also exceeds the budget, the CLI keeps the delivery facts and omits the
 summary. If the CLI could not save the bundle, rerun with
 `--detail summary --evidence_output FILE` for a portable bundle or with
@@ -209,7 +209,7 @@ jq '{source: {kind: "evidence-file", path: .evidence_bundle.path,
               evidence_id: .summary.normalized_result.parent_evidence_id},
      view: {kind: "function-matches", collection: "functions",
             states: ["matched"], sides: ["left"], fields: ["name"]}}' matching-reply.json |
-  rea inspect-analysis-view - --json
+  magnt inspect-analysis-view - --json
 ```
 
 Representation admission is bounded before cloning selected observations
@@ -231,13 +231,13 @@ a bound on total process RSS.
 The allowance defaults to 96 MiB and is the runtime setting
 `native.matching_representation_bytes`, from 1 byte to 1 GiB. On MCP, call
 `update_analysis_settings` with that setting and retry; it applies to the next
-operation without restarting REA. For CLI or future REA processes, set
-`REA_NATIVE_MATCHING_REPRESENTATION_BYTES` in the launch environment; `rea
+operation without restarting magnt. For CLI or future magnt processes, set
+`MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES` in the launch environment; `magnt
 setup` copies it into client registrations. An invalid launch value is refused
 by matching only, and a runtime value repairs it. A refusal carries
 `details.limit` with the effective value, its source and bounds. Raising the
-allowance lets matching retain more in the REA process. The 1 GiB maximum is
-an REA policy, not a host-capacity claim, and peak heap during a request can
+allowance lets matching retain more in the magnt process. The 1 GiB maximum is
+a magnt policy, not a host-capacity claim, and peak heap during a request can
 exceed the allowance.
 
 Summary delivery happens after complete matching Evidence is constructed and

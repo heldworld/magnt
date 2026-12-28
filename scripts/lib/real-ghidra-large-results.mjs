@@ -18,7 +18,7 @@ export async function verifyGhidraLargeResults({
 }) {
   const exec = (command, args, options) =>
     commands.exec(command, args, options);
-  const compiler = process.env.REA_CC ?? "cc";
+  const compiler = process.env.MAGNT_CC ?? "cc";
   try {
     await exec(compiler, ["--version"], { env, timeout: 30000 });
   } catch (cause) {
@@ -36,7 +36,7 @@ export async function verifyGhidraLargeResults({
   try {
     await exec(
       compiler,
-      ["-O0", `-DREA_PAYLOAD_BYTES=${length}`, source, "-o", path],
+      ["-O0", `-DMAGNT_PAYLOAD_BYTES=${length}`, source, "-o", path],
       { env, timeout: 30000 },
     );
     const bytes = await readFile(path);
@@ -64,7 +64,7 @@ export async function verifyGhidraLargeResults({
     assert.equal(expected.at(-1), 0xa5);
     const before = await call("binary_session");
     const missingSelector =
-      "REA_MISSING_" +
+      "MAGNT_MISSING_" +
       '"'.repeat(Math.ceil(STDIO_DEFAULT_MAX_BUFFER_SIZE / 4) + 64 * 1024);
     const lookupError = await reject("procedure_address", {
       procedure: missingSelector,
@@ -88,7 +88,7 @@ export async function verifyGhidraLargeResults({
       detail: "complete",
     });
     const comment =
-      "REA_BIG_COMMENT:" +
+      "MAGNT_BIG_COMMENT:" +
       "x".repeat(Math.ceil(STDIO_DEFAULT_MAX_BUFFER_SIZE / 4));
     const annotationError = await reject("annotate_native_function", {
       procedure: entry.address,
@@ -145,7 +145,7 @@ export async function verifyGhidraLargeResults({
     );
     assert.ok(originalError);
     assert.equal(originalError.operation, "mcp_tool_error");
-    assert.equal(originalError.provider.id, "rea-mcp");
+    assert.equal(originalError.provider.id, "magnt-mcp");
     assert.equal(originalError.subject.identity.kind, "unknown");
     assert.equal(originalError.parameters.tool_name, "procedure_address");
     assert.equal(originalError.normalized_result.error.code, "invalid_request");

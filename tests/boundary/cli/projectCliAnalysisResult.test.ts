@@ -259,7 +259,7 @@ it("renders a generated per-call budget recovery in the command's spelling and k
     );
 
   expect(action(refusal())).toBe(
-    "inspect_pe_resources reached its max_file_bytes budget of 4096 bytes. Pass a larger --max-file-bytes on the next rea inspect-pe-resources run (at least 5000 bytes; range 64..8192 bytes), then retry.",
+    "inspect_pe_resources reached its max_file_bytes budget of 4096 bytes. Pass a larger --max-file-bytes on the next magnt inspect-pe-resources run (at least 5000 bytes; range 64..8192 bytes), then retry.",
   );
   expect(projectAnalysisError(refusal()).remediation.action).toContain(
     "Pass a larger max_file_bytes on the next inspect_pe_resources call",
@@ -287,7 +287,9 @@ it("spells an input refusal with the CLI command and drops the MCP catalog claus
     ]),
   );
   const cliProjected = projectCliCommandOutput(projected, context);
-  expect(cliProjected.remediation.action).toContain("rea inspect-pe-resources");
+  expect(cliProjected.remediation.action).toContain(
+    "magnt inspect-pe-resources",
+  );
   expect(cliProjected.remediation.action).not.toContain("inspect_pe_resources");
   expect(cliProjected.remediation.action).not.toContain("tools/list");
 });
@@ -353,13 +355,13 @@ it("renders related_cli_flags and related_cli_commands from the CLI command regi
   ).toMatchObject({
     details: {
       related_cli_commands: {
-        analyze_function: "rea function",
-        procedure_pseudo_code: "rea decompile",
-        search_procedures: "rea search --kind procedures",
-        inspect_plist: "rea inspect-plist",
-        inspect_wasm_artifact: "rea inspect-wasm-artifact",
-        inspect_native_load_image: "rea inspect-native-load-image",
-        analyze_javascript_application: "rea analyze-javascript-application",
+        analyze_function: "magnt function",
+        procedure_pseudo_code: "magnt decompile",
+        search_procedures: "magnt search --kind procedures",
+        inspect_plist: "magnt inspect-plist",
+        inspect_wasm_artifact: "magnt inspect-wasm-artifact",
+        inspect_native_load_image: "magnt inspect-native-load-image",
+        analyze_javascript_application: "magnt analyze-javascript-application",
       },
     },
   });
@@ -481,15 +483,15 @@ it("names a target failure's alternative operations and providers in each adapte
       action: renderTargetFailureRecovery(facts, {
         operation: (op) =>
           op === "inspect_artifact"
-            ? "rea inspect-artifact"
-            : "rea inspect-desktop-application",
+            ? "magnt inspect-artifact"
+            : "magnt inspect-desktop-application",
         provider: (providerId) => `--provider ${providerId}`,
       }),
     },
   });
-  expect(cliProjected.remediation.action).toContain("rea inspect-artifact");
+  expect(cliProjected.remediation.action).toContain("magnt inspect-artifact");
   expect(cliProjected.remediation.action).toContain(
-    "rea inspect-desktop-application",
+    "magnt inspect-desktop-application",
   );
   expect(cliProjected.remediation.action).toContain("--provider ghidra");
 });
@@ -515,7 +517,7 @@ it("rewrites target recovery when cleanup drops the retry hint", () => {
   expect(projected.retry_class).not.toBe("same_call");
   expect(projected.remediation.action).toContain("inspect_artifact");
   const cliProjected = projectCliCommandOutput(projected, context);
-  expect(cliProjected.remediation.action).toContain("rea inspect-artifact");
+  expect(cliProjected.remediation.action).toContain("magnt inspect-artifact");
   expect(cliProjected.remediation.action).not.toContain("inspect_artifact");
 });
 
@@ -548,13 +550,13 @@ it("omits MCP-only alternative operations from CLI target failure recovery", () 
         format: "evidence",
       },
       {
-        operation: () => "rea inspect-analysis-view",
+        operation: () => "magnt inspect-analysis-view",
         provider: (providerId) => `--provider ${providerId}`,
       },
     ),
   );
   expect(cliProjected.remediation.action).toContain(
-    "rea inspect-analysis-view",
+    "magnt inspect-analysis-view",
   );
   expect(cliProjected.remediation.action).not.toContain("get_evidence_bundle");
   expect(cliProjected.remediation.action).not.toContain(
@@ -584,13 +586,13 @@ it("retains mapped CLI alternatives beside MCP-only target recovery operations",
   );
   const cliProjected = projectCliCommandOutput(projected, context);
   expect(cliProjected.remediation.action).toContain(
-    "Use rea evidence-export for this target.",
+    "Use magnt evidence-export for this target.",
   );
   expect(cliProjected.remediation.action).not.toContain(
     "Choose another operation or provider",
   );
   expect(cliProjected.remediation.action).toContain(
-    "rea inspect-analysis-view",
+    "magnt inspect-analysis-view",
   );
   expect(cliProjected.remediation.action).not.toContain("get_evidence_bundle");
   expect(cliProjected.remediation.action).not.toContain(
@@ -693,7 +695,7 @@ it.each([
     expect(action).toContain("--provider ghidra");
     expect(action).toContain('select path "/selected/target"');
     for (const flag of flags) expect(action).toContain(flag);
-    expect(action).toContain("then retry the next rea search-bytes run");
+    expect(action).toContain("then retry the next magnt search-bytes run");
     expect(action).not.toContain("search_bytes");
   },
 );

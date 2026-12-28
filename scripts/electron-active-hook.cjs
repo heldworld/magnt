@@ -1219,9 +1219,9 @@ const boundaries = createElectronActiveBoundaryPatches({
 });
 
 const restoreApplicationArgv = () => {
-  const handoff = process.env.REA_ELECTRON_CAPTURE_ARGV;
+  const handoff = process.env.MAGNT_ELECTRON_CAPTURE_ARGV;
   if (handoff === undefined) return;
-  delete process.env.REA_ELECTRON_CAPTURE_ARGV;
+  delete process.env.MAGNT_ELECTRON_CAPTURE_ARGV;
   const plan = JSON.parse(handoff);
   if (
     plan === null ||

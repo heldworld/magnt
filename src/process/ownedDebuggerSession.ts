@@ -104,7 +104,7 @@ export const debuggerAdmissionRecovery = (
   const change =
     facts.update_mode === "runtime"
       ? `It can be changed at runtime with update_analysis_settings.`
-      : `Set ${admission.setting} in the environment that starts REA to a positive decimal integer from ${String(admission.minimum)} to ${String(admission.maximum)}, then restart REA.`;
+      : `Set ${admission.setting} in the environment that starts magnt to a positive decimal integer from ${String(admission.minimum)} to ${String(admission.maximum)}, then restart magnt.`;
   return `The effective ${identity} value is ${String(admission.value)} ${admission.unit} (source ${admission.source}; default ${String(admission.defaultValue)} ${admission.unit}, floor ${String(admission.minimum)} ${admission.unit}, maximum ${String(admission.maximum)} ${admission.unit}). ${change}`;
 };
 

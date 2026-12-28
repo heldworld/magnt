@@ -506,9 +506,9 @@ export class HopperApplicationLauncher implements BridgeLauncher {
           new HopperStartError({
             ownerRunId: acquisition.owner.runId,
             userMessage: applicationLease
-              ? `Linux Hopper is already active in REA session ${acquisition.owner.runId}; it cannot open ${this.options.targetPath} in another session. This build forwards new launches to the existing application. Use the owning REA session to switch targets, or close it before retrying.`
-              : `This Hopper target is already open in REA session ${acquisition.owner.runId}. ` +
-                "Use that REA session or close it before opening this target again.",
+              ? `Linux Hopper is already active in magnt session ${acquisition.owner.runId}; it cannot open ${this.options.targetPath} in another session. This build forwards new launches to the existing application. Use the owning magnt session to switch targets, or close it before retrying.`
+              : `This Hopper target is already open in magnt session ${acquisition.owner.runId}. ` +
+                "Use that magnt session or close it before opening this target again.",
           }),
         );
       return ok(acquisition.lease);
@@ -614,15 +614,15 @@ export const bridgeBootstrapSource = (
     Number.isSafeInteger(limit.maximumBytes) &&
     limit.maximumBytes >= MINIMUM_BRIDGE_MAX_REQUEST_BYTES &&
     limit.maximumBytes <= MAXIMUM_BRIDGE_MAX_REQUEST_BYTES
-      ? `REA_BRIDGE_MAX_REQUEST_BYTES = ${String(limit.maximumBytes)}`
+      ? `MAGNT_BRIDGE_MAX_REQUEST_BYTES = ${String(limit.maximumBytes)}`
       : undefined;
   return [
-    `REA_SOCKET = ${JSON.stringify(session.socketPath)}`,
-    `REA_TOKEN = ${JSON.stringify(session.token)}`,
-    `REA_RUN_ID = ${JSON.stringify(session.runId)}`,
-    `REA_TARGET_PATH = ${JSON.stringify(loadedPath)}`,
-    `REA_OWNS_PROCESS_LIFETIME = ${ownsProcessLifetime ? "True" : "False"}`,
-    `REA_RECONNECT_TIMEOUT_SECONDS = ${HOPPER_SHUTDOWN_TIMEOUT_MS / 1_000}`,
+    `MAGNT_SOCKET = ${JSON.stringify(session.socketPath)}`,
+    `MAGNT_TOKEN = ${JSON.stringify(session.token)}`,
+    `MAGNT_RUN_ID = ${JSON.stringify(session.runId)}`,
+    `MAGNT_TARGET_PATH = ${JSON.stringify(loadedPath)}`,
+    `MAGNT_OWNS_PROCESS_LIFETIME = ${ownsProcessLifetime ? "True" : "False"}`,
+    `MAGNT_RECONNECT_TIMEOUT_SECONDS = ${HOPPER_SHUTDOWN_TIMEOUT_MS / 1_000}`,
     ...(injectedLimit === undefined ? [] : [injectedLimit]),
     `exec(compile(open(${JSON.stringify(options.bridgeScriptPath)}, 'rb').read(), ${JSON.stringify(options.bridgeScriptPath)}, 'exec'))`,
     "",
@@ -724,7 +724,7 @@ const unverifiableLinuxLauncher: LinuxHopperLauncherVerification["inspect"] =
       err(
         Object.assign(
           new Error(
-            "Linux Hopper launcher verification is not configured; REA does not run an unverified launcher.",
+            "Linux Hopper launcher verification is not configured; magnt does not run an unverified launcher.",
           ),
           { reason: "verification_unavailable" },
         ),

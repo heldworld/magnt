@@ -35,7 +35,7 @@ const HANDSHAKE_BYTES = 64 * 1024;
 const STDERR_BYTES = 16 * 1024;
 const TEARDOWN_MS = 120_000;
 const RUNNER_REMEDIATION =
-  "Put agent-env on PATH, or set REA_AGENT_ENV_COMMAND to the absolute path of the agent-env program of an agentenv-framework install (a venv, uv tool or pipx), then restart REA. rea doctor --provider desktop_build checks the build host.";
+  "Put agent-env on PATH, or set MAGNT_AGENT_ENV_COMMAND to the absolute path of the agent-env program of an agentenv-framework install (a venv, uv tool or pipx), then restart magnt. magnt doctor --provider desktop_build checks the build host.";
 
 const handshakeSchema = z.union([
   z.strictObject({
@@ -80,11 +80,11 @@ export const agentEnvInterpreter = async (
   operation: string,
   resources?: ArtifactResourceScope,
 ): Promise<string> => {
-  const command = environment.REA_AGENT_ENV_COMMAND;
+  const command = environment.MAGNT_AGENT_ENV_COMMAND;
   if (command === undefined || !isAbsolute(command))
     throw unavailable(
       operation,
-      "Build computers need REA_AGENT_ENV_COMMAND, the absolute path of agentenv's agent-env program, or agent-env on PATH; REA runs its helper with that runner's Python.",
+      "Build computers need MAGNT_AGENT_ENV_COMMAND, the absolute path of agentenv's agent-env program, or agent-env on PATH; magnt runs its helper with that runner's Python.",
     );
   let program: string;
   let head: string;
@@ -95,7 +95,7 @@ export const agentEnvInterpreter = async (
     if (cause instanceof ArtifactFileCleanupFailure) throw cause;
     throw unavailable(
       operation,
-      `REA_AGENT_ENV_COMMAND ${command} cannot be read.`,
+      `MAGNT_AGENT_ENV_COMMAND ${command} cannot be read.`,
       cause,
     );
   }
@@ -109,7 +109,7 @@ export const agentEnvInterpreter = async (
     if (isExecutableFileSync(candidate)) return candidate;
   throw unavailable(
     operation,
-    `REA_AGENT_ENV_COMMAND ${command} names no Python: its first line names no python interpreter and no python3 sits beside it.`,
+    `MAGNT_AGENT_ENV_COMMAND ${command} names no Python: its first line names no python interpreter and no python3 sits beside it.`,
   );
 };
 
@@ -128,9 +128,9 @@ export const removeSandbox = async (
 ): Promise<string | undefined> => {
   const filters = sandboxFilters(sandbox);
   const manual = `Run docker rm -f ${filters.map((filter) => `$(docker ps -aq --filter '${filter}')`).join(" ")}.`;
-  const docker = environment.REA_DOCKER_COMMAND;
+  const docker = environment.MAGNT_DOCKER_COMMAND;
   if (docker === undefined || !isAbsolute(docker))
-    return `agentenv's teardown did not confirm sandbox ${sandbox} is gone, and REA_DOCKER_COMMAND is not an absolute path to remove its containers. ${manual}`;
+    return `agentenv's teardown did not confirm sandbox ${sandbox} is gone, and MAGNT_DOCKER_COMMAND is not an absolute path to remove its containers. ${manual}`;
   const options = { env: environment, timeout: TEARDOWN_MS };
   try {
     const containers = new Set<string>();
@@ -192,7 +192,7 @@ export class ComputerHelper {
         diagnosticRetention: "tail",
       },
     );
-    // A helper that already exited must not crash REA when its stdin closes.
+    // A helper that already exited must not crash magnt when its stdin closes.
     spawned.process.stdin?.on("error", () => undefined);
     this.#handshake = new Promise((resolve) => {
       const ended = () => resolve(undefined);
@@ -300,7 +300,7 @@ export class ComputerHelper {
       if (this.#stopped === attempt) this.#stopped = undefined;
       return {
         verified: false,
-        reason: `REA's agentenv helper did not stop: ${stopped}`,
+        reason: `magnt's agentenv helper did not stop: ${stopped}`,
         resources: [
           `process group ${String(this.spawned.ownership.processGroupId)}`,
         ],
@@ -313,7 +313,7 @@ export class ComputerHelper {
     if (sandbox === undefined)
       return {
         verified: false,
-        reason: `REA's agentenv helper ended (exit ${String(exit)}) before naming its sandbox; look for its container with docker ps -a --filter name=agent- and docker ps -a --filter label=agentenv.sandbox.`,
+        reason: `magnt's agentenv helper ended (exit ${String(exit)}) before naming its sandbox; look for its container with docker ps -a --filter name=agent- and docker ps -a --filter label=agentenv.sandbox.`,
         resources: ["an unnamed agentenv sandbox"],
       };
     const failure = await removeSandbox(this.environment, sandbox);

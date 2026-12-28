@@ -8,7 +8,7 @@ import {
 
 const fixture = () => ({
   manifest: {
-    name: "rea-agents",
+    name: "magnt",
     version: "6.8.0",
     dependencies: { runtime: "1.0.0" },
     devDependencies: { builder: "1.0.0" },
@@ -16,16 +16,16 @@ const fixture = () => ({
     scripts: {
       prepare: "node scripts/prepare.mjs",
       prepack: "node scripts/prepack.mjs",
-      start: "node scripts/rea.mjs mcp",
+      start: "node scripts/magnt.mjs mcp",
     },
   },
   lock: {
-    name: "rea-agents",
+    name: "magnt",
     version: "6.8.0",
     lockfileVersion: 3,
     packages: {
       "": {
-        name: "rea-agents",
+        name: "magnt",
         version: "6.8.0",
         dependencies: { runtime: "1.0.0" },
         devDependencies: { builder: "1.0.0" },
@@ -53,18 +53,18 @@ it("preserves locked runtime facts and optional dependencies without mutating so
   // @ts-expect-error The projected manifest declares no prepare script.
   expect(packed.packageJson.scripts?.prepare).toBeUndefined();
   expect(packed.packageJson).toEqual({
-    name: "rea-agents",
+    name: "magnt",
     version: "6.8.0",
     dependencies: { runtime: "1.0.0" },
     scripts: {
       prepack: "node scripts/prepack.mjs",
-      start: "node scripts/rea.mjs mcp",
+      start: "node scripts/magnt.mjs mcp",
     },
     bundleDependencies: ["runtime"],
   });
   expect(packed.shrinkwrap.packages).toEqual({
     "": {
-      name: "rea-agents",
+      name: "magnt",
       version: "6.8.0",
       dependencies: { runtime: "1.0.0" },
     },
@@ -152,11 +152,11 @@ const xzBinary = (os: string, integrity: string): Record<string, unknown> => ({
 });
 
 const platformLock = () => ({
-  name: "rea-agents",
+  name: "magnt",
   version: "6.8.0",
   lockfileVersion: 3,
   packages: {
-    "": { name: "rea-agents", version: "6.8.0" } as Record<string, unknown>,
+    "": { name: "magnt", version: "6.8.0" } as Record<string, unknown>,
     "node_modules/pty": {
       version: "1.0.0",
       optionalDependencies: { "pty-darwin-arm64": "1.0.0" },

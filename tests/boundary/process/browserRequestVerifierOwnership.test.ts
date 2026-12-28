@@ -138,7 +138,7 @@ process.stdout.write(JSON.stringify({ pids, live, roots, failure }));
             TMPDIR: tmp,
             OWNER_TMP: tmp,
             OWNER_ROOT_PREFIX: rootPrefix,
-            REA_WEB_SOURCE_MAP_COMPILER: compiler,
+            MAGNT_WEB_SOURCE_MAP_COMPILER: compiler,
             OWNER_CLI: cli,
             OWNER_BROWSER_ENTRY: browser,
             OWNER_READY: ready,

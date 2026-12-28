@@ -41,7 +41,7 @@ target resolution decides whether the unresolved header permits admission.
 Expose provider APIs when they add a useful capability that existing tools
 cannot express.
 
-Compose a workflow when repeated use demonstrates a multi-source outcome REA
+Compose a workflow when repeated use demonstrates a multi-source outcome magnt
 can join without hiding caller choices or uncertainty. Batch homogeneous reads
 when that removes repeated work while preserving per-item outcomes. Keep prompts
 optional and avoid prescribing call sequences that a direct tool can replace.
@@ -55,7 +55,7 @@ satisfy. A plan without execution does not establish runtime behavior.
 
 Before defining a new provider-backed tool, state the analyst's question, what
 they already have, the intended result and authority, and what must stay
-unknown. Try the nearest REA workflow, then the native provider or a plain
+unknown. Try the nearest magnt workflow, then the native provider or a plain
 script. Name the gap and what a new or extended contract adds. An upstream
 capability alone does not justify a new tool or equal support on every
 provider.
@@ -152,7 +152,7 @@ tool. Treat a dead end there as a defect.
 - **Return facts, not a bare refusal.** For an unrecognised input, return what
   is known: size, digest, leading bytes and any bounded signature candidates.
   Keep `unrecognised`, `malformed` and `unsupported` distinct.
-- **Recognise every format a dedicated tool parses.** If REA can read a format,
+- **Recognise every format a dedicated tool parses.** If magnt can read a format,
   first-contact inspection names that tool instead of rejecting the file.
 - **Derive next probes from the owner's parsed facts.** Rank them and list only
   operations that apply. A file can be several things at once, such as an
@@ -208,11 +208,11 @@ An error description is not a repair instruction. Do not make each consumer
 guess the fix from diagnostic text or invent another list of prerequisites.
 
 When the repair is the person's decision, such as installing software,
-accepting a license or changing something outside REA, the recovery gives the
+accepting a license or changing something outside magnt, the recovery gives the
 agent what it needs to explain the choice in plain words: what the tool is,
 what setting it up installs, and the step to take. It tells the agent to ask
 the person before acting. The owning contract supplies that description, so it
-stays accurate. When no tool can run, also say what REA can still do without it.
+stays accurate. When no tool can run, also say what magnt can still do without it.
 
 Make the producer state recovery and retry semantics, and make the error type
 require them. Each refusal carries its remediation and whether the unchanged
@@ -493,7 +493,7 @@ supplies the timeout as the dialect's `interruption`, so classification never
 rereads a cancellation's reason as a timeout. A provider whose cleanup report
 has its own shape supplies `readCleanup` or `commandCleanup`; otherwise the
 unresolved cleanup is attached to the reported failure. The
-`rea/provider-failure-classifier` lint rule keeps new
+`magnt/provider-failure-classifier` lint rule keeps new
 `(cause: unknown) => AnalysisError` functions out of `src/` except in that
 owner; existing ones are counted in a baseline that may only shrink.
 

@@ -36,7 +36,7 @@ else:
     const service = new SignalRecordingService(
       new SigrokRecordingProvider({
         ...process.env,
-        REA_SIGROK_COMMAND: command,
+        MAGNT_SIGROK_COMMAND: command,
       }),
     );
     onTestFinished(() => service.close());
@@ -84,7 +84,7 @@ else:
       runner,
       `import { SignalRecordingService } from ${JSON.stringify(serviceModule)};
 import { SigrokRecordingProvider } from ${JSON.stringify(providerModule)};
-const service = new SignalRecordingService(new SigrokRecordingProvider({ ...process.env, REA_SIGROK_COMMAND: ${JSON.stringify(command)} }));
+const service = new SignalRecordingService(new SigrokRecordingProvider({ ...process.env, MAGNT_SIGROK_COMMAND: ${JSON.stringify(command)} }));
 try {
   const result = await service.decode({ path: ${JSON.stringify(path)}, decoders: 'uart' });
   if (!result.ok) throw result.error;

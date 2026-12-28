@@ -72,12 +72,12 @@ export async function waitForNpmRelease(
   } catch (cause) {
     if (!signal.aborted) throw cause;
     throw new Error(
-      `npm registry visibility deadline reached for rea-agents@${version} after ${windowMinutes} minutes. Re-run the failed verification after the version becomes visible.`,
+      `npm registry visibility deadline reached for magnt@${version} after ${windowMinutes} minutes. Re-run the failed verification after the version becomes visible.`,
       { cause },
     );
   }
   throw new Error(
-    `rea-agents@${version} was not visible on npm after ${attempts} attempts over ${windowMinutes} minutes. Re-run the failed verification after the version becomes visible.`,
+    `magnt@${version} was not visible on npm after ${attempts} attempts over ${windowMinutes} minutes. Re-run the failed verification after the version becomes visible.`,
   );
 }
 
@@ -97,7 +97,7 @@ async function main() {
   if (process.env.GITHUB_STEP_SUMMARY !== undefined) {
     await appendFile(
       process.env.GITHUB_STEP_SUMMARY,
-      `npm: rea-agents@${version} is published, matches the qualified tarball, and is selected by ${published.tag}.\n`,
+      `npm: magnt@${version} is published, matches the qualified tarball, and is selected by ${published.tag}.\n`,
     );
   }
   process.stdout.write(`${JSON.stringify({ version, ...published })}\n`);

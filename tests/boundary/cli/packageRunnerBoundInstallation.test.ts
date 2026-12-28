@@ -24,7 +24,7 @@ import type { TestProcesses } from "../../support/process/processFixture.js";
 
 const registrationSchema = z.object({
   mcpServers: z.object({
-    rea: z.object({ command: z.string(), args: z.array(z.string()) }),
+    magnt: z.object({ command: z.string(), args: z.array(z.string()) }),
   }),
 });
 
@@ -52,7 +52,7 @@ const runOfflineSetup = async (
       "--yes",
       `--package=file:${resolve(".")}`,
       "--",
-      "rea",
+      "magnt",
       "setup",
       "--client",
       "omp",
@@ -88,7 +88,7 @@ cliTest.skipIf(process.platform === "win32")(
     const configPath = join(home, ".omp", "agent", "mcp.json");
     const original = await readFile(configPath, "utf8");
     const registration = registrationSchema.parse(JSON.parse(original))
-      .mcpServers.rea;
+      .mcpServers.magnt;
     const alias = registration.args[0];
     expect(alias).toBeDefined();
     if (alias === undefined) throw new Error("Missing registered entrypoint");
@@ -115,7 +115,7 @@ cliTest.skipIf(process.platform === "win32")(
       JSON.stringify({
         name: PRODUCT_IDENTITY.packageName,
         version: PRODUCT_IDENTITY.packageVersion,
-        bin: { rea: "candidate.cjs" },
+        bin: { magnt: "candidate.cjs" },
       }),
     );
     await writeFile(
@@ -125,7 +125,7 @@ cliTest.skipIf(process.platform === "win32")(
     );
     await symlink(
       `../${PRODUCT_IDENTITY.packageName}/candidate.cjs`,
-      join(project, "node_modules", ".bin", "rea"),
+      join(project, "node_modules", ".bin", "magnt"),
     );
     await writeFile(join(project, ".npmrc"), "registry=http://127.0.0.1:9/\n");
     const clientEnvironment = {
@@ -201,7 +201,7 @@ cliTest.skipIf(process.platform === "win32")(
       await runOfflineSetup(processes, trusted, environment);
       return registrationSchema.parse(
         JSON.parse(await readFile(configPath, "utf8")),
-      ).mcpServers.rea;
+      ).mcpServers.magnt;
     };
     const connect = async (registration: {
       command: string;
@@ -266,8 +266,8 @@ cliTest.skipIf(process.platform === "win32")(
     const home = await createTestTempDirectory("rea-amp-command-");
     const bin = join(home, `bin 'quoted' "double"`);
     await mkdir(bin);
-    const alias = join(bin, "rea");
-    await symlink(resolve("scripts/rea.mjs"), alias);
+    const alias = join(bin, "magnt");
+    await symlink(resolve("scripts/magnt.mjs"), alias);
     const result = await processes.run(
       process.execPath,
       [alias, "mcp", "add", "--agent", "amp"],
@@ -285,7 +285,7 @@ cliTest.skipIf(process.platform === "win32")(
     const settings = z
       .object({
         "amp.mcpServers": z.object({
-          rea: z.object({ command: z.string(), args: z.array(z.string()) }),
+          magnt: z.object({ command: z.string(), args: z.array(z.string()) }),
         }),
       })
       .parse(
@@ -293,9 +293,9 @@ cliTest.skipIf(process.platform === "win32")(
           await readFile(join(home, ".config", "amp", "settings.json"), "utf8"),
         ),
       );
-    expect(settings["amp.mcpServers"].rea.args).toEqual([alias, "mcp"]);
+    expect(settings["amp.mcpServers"].magnt.args).toEqual([alias, "mcp"]);
     const start = await processes.run(
-      settings["amp.mcpServers"].rea.command,
+      settings["amp.mcpServers"].magnt.command,
       [alias, "--version"],
       { cwd: home },
     );

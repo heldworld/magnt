@@ -34,7 +34,7 @@ export type JavaScriptArtifactFileKind =
   | "hermes-bytecode";
 
 export const hermesBytecodeLimitation = (path: string): string =>
-  `${path} is Hermes bytecode, not JavaScript source. REA does not decompile or disassemble Hermes bytecode, so the application logic it holds was not analyzed and remains unknown, not absent.`;
+  `${path} is Hermes bytecode, not JavaScript source. magnt does not decompile or disassemble Hermes bytecode, so the application logic it holds was not analyzed and remains unknown, not absent.`;
 
 export interface JavaScriptArtifactFile {
   readonly path: string;

@@ -89,7 +89,7 @@ it("applies the Windows application CPU limit only to the application check", as
     ...process.env,
     TURBO_HASH: undefined,
     GOMAXPROCS: "2",
-    REA_WINDOWS_APPLICATION_TYPECHECK_GOMAXPROCS: "4",
+    MAGNT_WINDOWS_APPLICATION_TYPECHECK_GOMAXPROCS: "4",
   };
   for (const args of [
     ["--noEmit"],
@@ -303,7 +303,7 @@ it.each([undefined, "typescript@stale"])(
       env: {
         ...process.env,
         TURBO_HASH: "compiler-task",
-        REA_TYPESCRIPT_COMPILER: identity,
+        MAGNT_TYPESCRIPT_COMPILER: identity,
       },
     });
     expect(result.error).toBeUndefined();

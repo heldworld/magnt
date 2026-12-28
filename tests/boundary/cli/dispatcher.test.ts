@@ -37,7 +37,7 @@ const installCliRuntime = async (
     workspace.path("node_modules"),
     "junction",
   );
-  await copyScriptsWithImports(["scripts/rea.mjs"], workspace.root);
+  await copyScriptsWithImports(["scripts/magnt.mjs"], workspace.root);
   await Promise.all([
     workspace.write(
       "package.json",
@@ -73,12 +73,12 @@ describe("version report dispatch", () => {
       const invoke = (arguments_: readonly string[], invalidLogLevel = false) =>
         processes.run(
           process.execPath,
-          [workspace.path("scripts/rea.mjs"), ...arguments_],
+          [workspace.path("scripts/magnt.mjs"), ...arguments_],
           {
             cwd: workspace.root,
             env: {
               ...process.env,
-              REA_LOG_LEVEL: invalidLogLevel ? "invalid-level" : "silent",
+              MAGNT_LOG_LEVEL: invalidLogLevel ? "invalid-level" : "silent",
             },
           },
         );
@@ -103,7 +103,7 @@ describe("version report dispatch", () => {
       const invalidConfiguration = await invoke(["--version", "--json"], true);
       expect(invalidConfiguration.exitCode).toBe(1);
       expect(invalidConfiguration.stdout).toBe("");
-      expect(invalidConfiguration.stderr).toContain("REA_LOG_LEVEL");
+      expect(invalidConfiguration.stderr).toContain("MAGNT_LOG_LEVEL");
       expect(invalidConfiguration.stderr).not.toContain(
         "analysis command runtime was loaded",
       );
@@ -123,12 +123,12 @@ describe("doctor configuration dispatch", () => {
       const invoke = (args: readonly string[], completion = "") =>
         processes.run(
           process.execPath,
-          [workspace.path("scripts/rea.mjs"), ...args],
+          [workspace.path("scripts/magnt.mjs"), ...args],
           {
             cwd: workspace.root,
             env: {
               ...process.env,
-              REA_LOG_LEVEL: "invalid-level",
+              MAGNT_LOG_LEVEL: "invalid-level",
               COMPLETE: completion,
             },
           },
@@ -183,14 +183,16 @@ describe("doctor configuration dispatch", () => {
         const result = await invoke(args);
         expect(result.exitCode, JSON.stringify(args)).toBe(1);
         expect(result.stdout, JSON.stringify(args)).toBe("");
-        expect(result.stderr, JSON.stringify(args)).toContain("REA_LOG_LEVEL");
+        expect(result.stderr, JSON.stringify(args)).toContain(
+          "MAGNT_LOG_LEVEL",
+        );
         expect(result.stderr, JSON.stringify(args)).not.toContain(imported);
       }
 
       const completion = await invoke(["doctor"], "bash");
       expect(completion.exitCode).toBe(1);
       expect(completion.stdout).toBe("");
-      expect(completion.stderr).toContain("REA_LOG_LEVEL");
+      expect(completion.stderr).toContain("MAGNT_LOG_LEVEL");
       expect(completion.stderr).not.toContain(imported);
     },
   );
@@ -214,7 +216,7 @@ describe("runtime admission dispatch", () => {
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "--version"],
+        [workspace.path("scripts/magnt.mjs"), "--version"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(1);
@@ -248,7 +250,7 @@ describe("runtime admission dispatch", () => {
         );
         const result = await processes.run(
           process.execPath,
-          [workspace.path("scripts/rea.mjs"), "fixture"],
+          [workspace.path("scripts/magnt.mjs"), "fixture"],
           { cwd: workspace.root },
         );
         expect(result.exitCode).toBe(0);
@@ -270,7 +272,7 @@ describe("executable dispatcher", () => {
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(1);
@@ -302,7 +304,7 @@ describe("executable dispatcher", () => {
       const invoke = async (args: readonly string[]): Promise<unknown> => {
         const { exitCode, stdout } = await processes.run(
           process.execPath,
-          [join(scripts, "rea.mjs"), ...args],
+          [join(scripts, "magnt.mjs"), ...args],
           { cwd: workspace.root },
         );
         expect(exitCode).toBe(0);
@@ -362,7 +364,7 @@ describe("executable dispatcher", () => {
   workspaceCliTest.for(["directory", "parent file"] as const)(
     "reports a malformed compiled runtime with a %s",
     async (kind, { processes, workspace }) => {
-      await copyScriptsWithImports(["scripts/rea.mjs"], workspace.root);
+      await copyScriptsWithImports(["scripts/magnt.mjs"], workspace.root);
       await workspace.write(
         "package.json",
         JSON.stringify({ type: "module", version: "1.0.0" }),
@@ -372,11 +374,11 @@ describe("executable dispatcher", () => {
       else await workspace.write("dist/cli-runtime", "incomplete");
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "--help"],
+        [workspace.path("scripts/magnt.mjs"), "--help"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(1);
-      expect(result.stderr).toContain("reinstall rea-agents");
+      expect(result.stderr).toContain("reinstall magnt");
       expect(result.stderr).not.toContain("ERR_UNSUPPORTED_DIR_IMPORT");
     },
   );
@@ -384,7 +386,7 @@ describe("executable dispatcher", () => {
   workspaceCliTest(
     "explains how to restore a missing compiled runtime",
     async ({ processes, workspace }) => {
-      await copyScriptsWithImports(["scripts/rea.mjs"], workspace.root);
+      await copyScriptsWithImports(["scripts/magnt.mjs"], workspace.root);
       await workspace.write(
         "package.json",
         JSON.stringify({ type: "module", version: "1.0.0" }),
@@ -393,17 +395,17 @@ describe("executable dispatcher", () => {
       for (const args of [["mcp"], ["mcp", "doctor"], ["--help"]]) {
         const result = await processes.run(
           process.execPath,
-          [workspace.path("scripts/rea.mjs"), ...args],
+          [workspace.path("scripts/magnt.mjs"), ...args],
           { cwd: workspace.root },
         );
         expect(result).toMatchObject({
           exitCode: 1,
           stderr: expect.stringContaining(
-            "REA's compiled runtime is missing. Run `npm ci && npm run build:cached` in",
+            "magnt's compiled runtime is missing. Run `npm ci && npm run build:cached` in",
           ),
         });
         expect(result.stderr).toContain(
-          "If this is an installed package, reinstall rea-agents.",
+          "If this is an installed package, reinstall magnt.",
         );
         expect(result).toMatchObject({
           stderr: expect.not.stringContaining("ERR_MODULE_NOT_FOUND"),
@@ -429,7 +431,7 @@ export const createCli = () => ({
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(1);
@@ -448,7 +450,7 @@ export const createCli = () => ({
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(status === 130 ? 130 : 1);
@@ -470,7 +472,7 @@ export const createCli = () => ({
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(cleanupFails ? 1 : 141);
@@ -504,7 +506,7 @@ export const createCli = () => ({
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(
@@ -531,7 +533,7 @@ export const createCli = () => ({
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(1);
@@ -550,7 +552,7 @@ export const createCli = () => ({
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(1);
@@ -568,7 +570,7 @@ export const createCli = () => ({
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode).toBe(141);
@@ -591,7 +593,7 @@ describe("project-scoped Amp registration dispatch", () => {
       const result = await processes.run(
         process.execPath,
         [
-          workspace.path("scripts/rea.mjs"),
+          workspace.path("scripts/magnt.mjs"),
           "mcp",
           "add",
           "--no-global",
@@ -600,7 +602,7 @@ describe("project-scoped Amp registration dispatch", () => {
         ],
         {
           cwd: workspace.root,
-          env: { ...process.env, REA_LOG_LEVEL: "silent" },
+          env: { ...process.env, MAGNT_LOG_LEVEL: "silent" },
         },
       );
       expect(result.exitCode, result.stderr).toBe(1);
@@ -617,7 +619,7 @@ describe("project-scoped Amp registration dispatch", () => {
       const result = await processes.run(
         process.execPath,
         [
-          workspace.path("scripts/rea.mjs"),
+          workspace.path("scripts/magnt.mjs"),
           "mcp",
           "add",
           "--no-global",
@@ -627,7 +629,7 @@ describe("project-scoped Amp registration dispatch", () => {
         ],
         {
           cwd: workspace.root,
-          env: { ...process.env, REA_LOG_LEVEL: "silent" },
+          env: { ...process.env, MAGNT_LOG_LEVEL: "silent" },
         },
       );
       expect(result.exitCode, result.stderr).toBe(0);
@@ -643,17 +645,17 @@ describe("project-scoped Amp registration dispatch", () => {
       const invoke = (arguments_: readonly string[]) =>
         processes.run(
           process.execPath,
-          [workspace.path("scripts/rea.mjs"), ...arguments_],
+          [workspace.path("scripts/magnt.mjs"), ...arguments_],
           {
             cwd: workspace.root,
-            env: { ...process.env, REA_LOG_LEVEL: "silent" },
+            env: { ...process.env, MAGNT_LOG_LEVEL: "silent" },
           },
         );
       const registration = ["mcp", "add", "--no-global", "--agent", "amp"];
       const jsonLines = await invoke([...registration, "--format", "jsonl"]);
       expect(jsonLines.exitCode, jsonLines.stderr).toBe(1);
       expect(JSON.parse(jsonLines.stdout)).toEqual({
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "error",
         ok: false,
         result: {
@@ -706,7 +708,7 @@ describe("executable dispatcher exit", () => {
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode, result.stderr).toBe(3);
@@ -722,7 +724,7 @@ describe("executable dispatcher exit", () => {
       );
       const result = await processes.run(
         process.execPath,
-        [workspace.path("scripts/rea.mjs"), "fixture"],
+        [workspace.path("scripts/magnt.mjs"), "fixture"],
         { cwd: workspace.root },
       );
       expect(result.exitCode, result.stderr).toBe(4);

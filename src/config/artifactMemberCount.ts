@@ -18,9 +18,9 @@ import { ConfigurationError } from "../domain/configurationErrors.js";
 
 export const ZIP_MEMBER_COUNT_PARAMETER = "artifact_limits.zip.member_count";
 
-const CONSTRAINT = `REA_ARTIFACT_MEMBER_COUNT must be a decimal integer from 1 to ${String(MAXIMUM_ARTIFACT_READER_COUNT)} members; the default is ${String(DEFAULT_ARTIFACT_MEMBER_COUNT)}.`;
+const CONSTRAINT = `MAGNT_ARTIFACT_MEMBER_COUNT must be a decimal integer from 1 to ${String(MAXIMUM_ARTIFACT_READER_COUNT)} members; the default is ${String(DEFAULT_ARTIFACT_MEMBER_COUNT)}.`;
 
-const memberCountRecovery = `On a running MCP session, call update_analysis_settings for ${ARTIFACT_MEMBER_COUNT_SETTING}, then retry. For CLI or future REA processes, correct REA_ARTIFACT_MEMBER_COUNT in the launch environment.`;
+const memberCountRecovery = `On a running MCP session, call update_analysis_settings for ${ARTIFACT_MEMBER_COUNT_SETTING}, then retry. For CLI or future magnt processes, correct MAGNT_ARTIFACT_MEMBER_COUNT in the launch environment.`;
 
 export const artifactMemberCountSchema = positiveDecimalIntegerSchema(
   1,
@@ -36,7 +36,7 @@ export const runtimeArtifactMemberCount = (
     read?.().overrides[ARTIFACT_MEMBER_COUNT_SETTING] ??
     currentAnalysisSettingOverride(ARTIFACT_MEMBER_COUNT_SETTING);
   if (override !== undefined) return { value: override, source: "runtime" };
-  const raw = environment.REA_ARTIFACT_MEMBER_COUNT;
+  const raw = environment.MAGNT_ARTIFACT_MEMBER_COUNT;
   if (raw === undefined)
     return { value: DEFAULT_ARTIFACT_MEMBER_COUNT, source: "default" };
   const parsed = artifactMemberCountSchema.safeParse(raw);
@@ -45,7 +45,7 @@ export const runtimeArtifactMemberCount = (
       remediationAction: memberCountRecovery,
       settings: [
         {
-          setting: "REA_ARTIFACT_MEMBER_COUNT",
+          setting: "MAGNT_ARTIFACT_MEMBER_COUNT",
           constraint: CONSTRAINT,
           update_mode: "runtime",
           pending_restart: false,

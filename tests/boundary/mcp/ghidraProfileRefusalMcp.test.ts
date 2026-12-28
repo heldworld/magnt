@@ -68,7 +68,7 @@ const openRawArm = async (environment: NodeJS.ProcessEnv = {}) => {
 
 it("returns configuration diagnostics when a language override conflicts with the admitted profile", async () => {
   const { result, clients } = await openRawArm({
-    REA_GHIDRA_LANGUAGE_ID: "ARM:LE:32:v7",
+    MAGNT_GHIDRA_LANGUAGE_ID: "ARM:LE:32:v7",
   });
   expect(clients).toBe(0);
   const { error } = parseMcpToolError(result);
@@ -76,7 +76,7 @@ it("returns configuration diagnostics when a language override conflicts with th
     code: "configuration_invalid",
     message: expect.stringContaining(REFUSAL),
     details: {
-      settings: [{ setting: "REA_GHIDRA_LANGUAGE_ID", constraint: REFUSAL }],
+      settings: [{ setting: "MAGNT_GHIDRA_LANGUAGE_ID", constraint: REFUSAL }],
     },
   });
 });
@@ -86,14 +86,16 @@ it("reports the fixed seed file limit before starting a Ghidra client", async ()
   const path = join(directory, "seeds.tsv");
   await writeFile(path, "");
   await truncate(path, MAX_GHIDRA_SEED_BYTES + 1);
-  const { result, clients } = await openRawArm({ REA_GHIDRA_SEED_FILE: path });
+  const { result, clients } = await openRawArm({
+    MAGNT_GHIDRA_SEED_FILE: path,
+  });
   expect(clients).toBe(0);
   const { error } = parseMcpToolError(result);
   expect(error).toMatchObject({
     code: "resource_constraint",
     retry_class: "never",
     details: {
-      diagnostics: { setting: "REA_GHIDRA_SEED_FILE", path },
+      diagnostics: { setting: "MAGNT_GHIDRA_SEED_FILE", path },
       reported_limits: {
         maximum_bytes: MAX_GHIDRA_SEED_BYTES,
         observed_bytes: String(MAX_GHIDRA_SEED_BYTES + 1),

@@ -44,10 +44,12 @@ export const firmwareFixture = async (
     {
       ...process.env,
       ...environment,
-      REA_BINWALK_COMMAND: commands.binwalk,
-      REA_UNBLOB_COMMAND: commands.unblob,
-      REA_FIRMWARE_FIXTURE_MODE: mode,
-      ...(banner === undefined ? {} : { REA_FIRMWARE_FIXTURE_VERSION: banner }),
+      MAGNT_BINWALK_COMMAND: commands.binwalk,
+      MAGNT_UNBLOB_COMMAND: commands.unblob,
+      MAGNT_FIRMWARE_FIXTURE_MODE: mode,
+      ...(banner === undefined
+        ? {}
+        : { MAGNT_FIRMWARE_FIXTURE_VERSION: banner }),
     },
     async (options) => {
       const spawned = await spawnOwnedProviderProcess(options);

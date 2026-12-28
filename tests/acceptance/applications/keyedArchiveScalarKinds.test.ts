@@ -20,8 +20,8 @@ const readKeyedArchiveCli = async (
   const output = await cli.run({
     arguments: ["inspect-keyed-archive", path, ...arguments_, "--json"],
     environment: {
-      REA_LOG_LEVEL: "silent",
-      REA_ANALYSIS_PROVIDER: "auto",
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_ANALYSIS_PROVIDER: "auto",
     },
   });
   expect(output.exitCode, output.stderr).toBe(0);

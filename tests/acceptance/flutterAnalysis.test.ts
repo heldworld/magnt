@@ -24,7 +24,7 @@ import { cliTest } from "../support/cli/cliFixture.js";
 
 const connectLocalToolsMcp = lazyLocalToolsMcp();
 const connectProfileMcp = lazyLocalToolsMcp({
-  REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
 });
 
 cliTest(

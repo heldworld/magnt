@@ -12,7 +12,7 @@ const launcher = fileURLToPath(
 );
 
 const pluginFixture = async (runtime: string) => {
-  const workspace = await createTestTempDirectory("rea-plugin-");
+  const workspace = await createTestTempDirectory("magnt-plugin-");
   const root = join(workspace, "plugin with spaces");
   await mkdir(root);
   await mkdir(join(root, "scripts"));
@@ -21,10 +21,10 @@ const pluginFixture = async (runtime: string) => {
   await copyFile(launcher, entry);
   await writeFile(
     join(root, "package.json"),
-    JSON.stringify({ name: "rea-agents", version: "6.8.0", type: "module" }),
+    JSON.stringify({ name: "magnt", version: "6.8.0", type: "module" }),
   );
   await writeFile(join(root, "dist/mcp/main.js"), "");
-  await writeFile(join(root, "scripts/rea.mjs"), runtime);
+  await writeFile(join(root, "scripts/magnt.mjs"), runtime);
   return { root, entry };
 };
 
@@ -63,7 +63,7 @@ it("runs the matching runtime in-process and preserves cwd, stdio, and exit stat
     process.stdin.pipe(process.stdout);
     process.stdin.on("end", () => { process.exitCode = 7; });
   `);
-  const caller = await createTestTempDirectory("rea-plugin-caller-");
+  const caller = await createTestTempDirectory("magnt-plugin-caller-");
   const cwd = join(caller, "caller with spaces");
   await mkdir(cwd);
   await writeFile(join(root, ".git"), "gitdir: /fixture/worktree");
@@ -92,7 +92,7 @@ it.each([["latest"], ["6.8.0&echo wrong"], ["6.8.0", "extra"], []])(
     expect(await closed).toEqual({
       code: 1,
       stdout: "",
-      stderr: "REA plugin requires one exact rea-agents@VERSION pin.\n",
+      stderr: "magnt plugin requires one exact magnt@VERSION pin.\n",
     });
   },
 );
@@ -107,7 +107,7 @@ it("rejects a mismatched runtime instead of downloading another package", async 
     code: 1,
     stdout: "",
     stderr:
-      "REA plugin version pin does not match its installed rea-agents package; reinstall the plugin.\n",
+      "magnt plugin version pin does not match its installed magnt package; reinstall the plugin.\n",
   });
 });
 
@@ -126,12 +126,12 @@ it.each(["missing", "a regular file"])(
       code: 1,
       stdout: "",
       stderr:
-        "REA plugin runtime is missing; reinstall the plugin, or run npm ci && npm run build:cached in a source checkout.\n",
+        "magnt plugin runtime is missing; reinstall the plugin, or run npm ci && npm run build:cached in a source checkout.\n",
     });
   },
 );
 
-it.each(["scripts/rea.mjs", "dist/mcp/main.js"])(
+it.each(["scripts/magnt.mjs", "dist/mcp/main.js"])(
   "reports an incomplete plugin when %s is a directory",
   async (path) => {
     const { root, entry } = await pluginFixture(
@@ -162,7 +162,7 @@ it("preserves runtime startup failures", async () => {
 });
 
 it.skipIf(process.platform === "win32")(
-  "leaves signal cleanup with the running REA runtime",
+  "leaves signal cleanup with the running magnt runtime",
   async () => {
     const { root, entry } = await pluginFixture(`
     process.on("SIGTERM", () => { process.stderr.write("cleaned"); process.exit(0); });
@@ -202,7 +202,7 @@ processTest(
       '["-l","a b"]',
     ]);
     expect(result.exitCode, result.stderr).toBe(0);
-    const { env } = JSON.parse(result.stdout).mcpServers.rea;
+    const { env } = JSON.parse(result.stdout).mcpServers.magnt;
     expect(env.HOPPER_TARGET_KIND).toBe("database");
     expect(JSON.parse(env.HOPPER_LOADER_ARGS_JSON)).toEqual(["-l", "a b"]);
   },

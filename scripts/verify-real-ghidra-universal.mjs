@@ -38,7 +38,7 @@ const verifierRun = createVerifierRun();
 const commands = await createVerifierCommands();
 const run = (command, args, options = {}) =>
   commands.exec(command, args, { timeout: 60000, ...options });
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const source = fileURLToPath(
   new URL("../tests/conformance/ghidra/inventory.c", import.meta.url),
 );
@@ -52,7 +52,7 @@ const verifyUniversal = async () => {
   const workspace = fixture.path;
   const runtime = join(workspace, "runtime");
   await mkdir(runtime);
-  const clang = process.env.REA_CLANG ?? "clang";
+  const clang = process.env.MAGNT_CLANG ?? "clang";
   const twoSlices = join(workspace, "universal");
   await run(clang, [
     "-O0",
@@ -71,8 +71,8 @@ const verifyUniversal = async () => {
 
   const environment = {
     ...process.env,
-    REA_ANALYSIS_PROVIDER: "ghidra",
-    REA_LOG_LEVEL: "silent",
+    MAGNT_ANALYSIS_PROVIDER: "ghidra",
+    MAGNT_LOG_LEVEL: "silent",
     TMPDIR: runtime,
   };
   const { requestOptions } = resolveGhidraVerifierTimeouts(environment);
@@ -208,8 +208,8 @@ const verifyUniversal = async () => {
           {
             env: {
               ...environment,
-              REA_GHIDRA_PROJECT_PATH: join(projects, `${architecture}.gpr`),
-              REA_GHIDRA_PROGRAM_NAME: basename(targetPath),
+              MAGNT_GHIDRA_PROJECT_PATH: join(projects, `${architecture}.gpr`),
+              MAGNT_GHIDRA_PROGRAM_NAME: basename(targetPath),
             },
             timeout: requestOptions.timeout,
           },

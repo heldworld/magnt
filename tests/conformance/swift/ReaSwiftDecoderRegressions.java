@@ -52,7 +52,7 @@ public class ReaSwiftDecoderRegressions extends HeadlessScript {
         assertCapacityOmission(copied, 0);
         assertCapacityOmission(copied, 8192);
         require(getScriptArgs().length == 1, "Expected owned result path");
-        Files.writeString(Path.of(getScriptArgs()[0]), "REA_SWIFT_DECODER_SAFEGUARDS_OK\n");
+        Files.writeString(Path.of(getScriptArgs()[0]), "MAGNT_SWIFT_DECODER_SAFEGUARDS_OK\n");
     }
 
     private void assertCapacityOmission(Function function, long remaining) throws Exception {

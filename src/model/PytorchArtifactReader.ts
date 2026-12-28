@@ -225,7 +225,7 @@ const interpret = (
         .map(([name, calls]) => `${String(calls)} tensor(s) with ${name}`)
         .join(
           ", ",
-        )}; REA does not read these tensors, so they have no tensor rows. Tensors stored inside them have their own rows.`,
+        )}; magnt does not read these tensors, so they have no tensor rows. Tensors stored inside them have their own rows.`,
     );
   return {
     rows,
@@ -402,7 +402,7 @@ export const readPickleFile = async (
   } else {
     if (headerEnd < size)
       limitations.push(
-        `${String(size - headerEnd)} byte(s) follow the pickle's STOP; an unpickler reads only the first stream and REA did not interpret them.`,
+        `${String(size - headerEnd)} byte(s) follow the pickle's STOP; an unpickler reads only the first stream and magnt did not interpret them.`,
       );
     limitations.push(
       "A standalone pickle carries no storage bytes; storage sizes and tensor file offsets are unknown.",
@@ -732,7 +732,7 @@ const readPytorchArchive = async (
   );
   if (constantsEntry !== undefined)
     limitations.push(
-      `REA skipped ${constantsEntry.path}. Tensor and storage coverage excludes that stream.`,
+      `magnt skipped ${constantsEntry.path}. Tensor and storage coverage excludes that stream.`,
     );
   limitations.push(
     "Storage bytes are ZIP records, so tensor file_offset is null; data_offset is relative to the storage record and source_offset is relative to data.pkl.",

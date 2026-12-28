@@ -65,8 +65,8 @@ const createPcapToolFixture = async (root: string) => {
     { mode: 0o755 },
   );
   const environment = {
-    REA_TSHARK_COMMAND: tshark,
-    REA_CAPINFOS_COMMAND: capinfos,
+    MAGNT_TSHARK_COMMAND: tshark,
+    MAGNT_CAPINFOS_COMMAND: capinfos,
   };
   return { path, marker, environment };
 };
@@ -79,7 +79,7 @@ it.runIf(process.platform === "linux")(
     const complete = await promisify(execFile)(
       process.execPath,
       [
-        join(import.meta.dirname, "../../../scripts/rea.mjs"),
+        join(import.meta.dirname, "../../../scripts/magnt.mjs"),
         "inspect-pcap-capture",
         path,
         "--json",
@@ -185,7 +185,7 @@ it.runIf(process.platform === "linux")(
       JSON.stringify({ source: { kind: "inline", evidence: parent }, view }),
     );
     const portable = await promisify(execFile)(process.execPath, [
-      join(import.meta.dirname, "../../../scripts/rea.mjs"),
+      join(import.meta.dirname, "../../../scripts/magnt.mjs"),
       "inspect-analysis-view",
       workflow,
       "--json",

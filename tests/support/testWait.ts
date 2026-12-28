@@ -16,5 +16,5 @@ export const waitFor = <T>(
   callback: () => T | Promise<T>,
   options: WaitForOptions = {},
 ): Promise<T> =>
-  // oxlint-disable-next-line rea/project-wait-deadline -- the owning helper.
+  // oxlint-disable-next-line magnt/project-wait-deadline -- the owning helper.
   vi.waitFor(callback, { ...options, timeout: testWaitDeadline() });

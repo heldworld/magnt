@@ -34,7 +34,7 @@ export class WindowsNativeProjectionError extends Error {
     options?: ErrorOptions & { readonly cleanupPending?: boolean },
   ) {
     super(
-      `REA could not prove its private native folder ${root} (failed check: ${check}): ${detail}`,
+      `magnt could not prove its private native folder ${root} (failed check: ${check}): ${detail}`,
       options,
     );
     this.name = "WindowsNativeProjectionError";
@@ -48,10 +48,10 @@ export class WindowsNativeProjectionError extends Error {
   }
 }
 
-const WINDOWS_NATIVE_PROJECTION_ROOT_VARIABLE = "REA_NATIVE_PROJECTION_ROOT";
+const WINDOWS_NATIVE_PROJECTION_ROOT_VARIABLE = "MAGNT_NATIVE_PROJECTION_ROOT";
 const WINDOWS_NATIVE_PROJECTION_DIGEST_VARIABLE =
-  "REA_NATIVE_PROJECTION_DIGEST";
-const WINDOWS_NATIVE_PROJECTION_FILE_VARIABLE = "REA_NATIVE_PROJECTION_FILE";
+  "MAGNT_NATIVE_PROJECTION_DIGEST";
+const WINDOWS_NATIVE_PROJECTION_FILE_VARIABLE = "MAGNT_NATIVE_PROJECTION_FILE";
 
 const FILESYSTEM_EXIT_CODE = 4;
 const OWNER_EXIT_CODE = 5;
@@ -427,7 +427,7 @@ export const projectWindowsNativeArtifact = (
 ): string => {
   const root = join(
     environment.homedir(),
-    ".rea",
+    ".magnt",
     "cache",
     "native",
     "windows",

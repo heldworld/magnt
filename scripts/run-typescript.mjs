@@ -49,14 +49,14 @@ const main = async () => {
   const compiler = resolveTypeScriptCompiler();
   if (
     process.env.TURBO_HASH !== undefined &&
-    process.env.REA_TYPESCRIPT_COMPILER !== compiler.identity
+    process.env.MAGNT_TYPESCRIPT_COMPILER !== compiler.identity
   )
     throw new Error(
       "Compiler identity is missing or stale. Run Turbo through scripts/run-turbo.mjs.",
     );
   if (process.argv[2] === "--application-typecheck") {
     process.argv.splice(2, 1);
-    const limit = process.env.REA_WINDOWS_APPLICATION_TYPECHECK_GOMAXPROCS;
+    const limit = process.env.MAGNT_WINDOWS_APPLICATION_TYPECHECK_GOMAXPROCS;
     if (process.platform === "win32" && limit) process.env.GOMAXPROCS = limit;
   }
   const args = process.argv.slice(2);

@@ -86,7 +86,7 @@ export const hopperSetupSupport = (
   const advice = unsupportedHopperHostAdvice(host);
   return {
     supported: false,
-    remediation: `${advice.reason} Run rea setup without --install-hopper. ${advice.alternative}.`,
+    remediation: `${advice.reason} Run magnt setup without --install-hopper. ${advice.alternative}.`,
   };
 };
 

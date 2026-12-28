@@ -97,7 +97,7 @@ cliTest(
 
     const archiveOutput = await cli.run({
       arguments: ["inspect-keyed-archive", archivePath, "--json"],
-      environment: { HOME: root, USERPROFILE: root, REA_LOG_LEVEL: "silent" },
+      environment: { HOME: root, USERPROFILE: root, MAGNT_LOG_LEVEL: "silent" },
     });
     expect(archiveOutput.exitCode, archiveOutput.stderr).toBe(0);
     const archiveResult = keyedArchiveResultSchema.parse(
@@ -117,7 +117,7 @@ cliTest(
 
     const malformedOutput = await cli.run({
       arguments: ["inspect-keyed-archive", malformedArchivePath, "--json"],
-      environment: { HOME: root, USERPROFILE: root, REA_LOG_LEVEL: "silent" },
+      environment: { HOME: root, USERPROFILE: root, MAGNT_LOG_LEVEL: "silent" },
     });
     expect(malformedOutput.exitCode).not.toBe(0);
 
@@ -126,7 +126,10 @@ cliTest(
     await writeFile(malformedNib, malformedBytes);
     const ibOutput = await cli.run({
       arguments: ["decode-interface-builder", malformedApp, "--json"],
-      environment: { REA_LOG_LEVEL: "silent", REA_ANALYSIS_PROVIDER: "auto" },
+      environment: {
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_ANALYSIS_PROVIDER: "auto",
+      },
     });
     expect(ibOutput.exitCode, ibOutput.stderr).toBe(0);
     const ibResult = interfaceBuilderAnalysisSchema.parse(
@@ -166,8 +169,8 @@ cliTest(
     const { call } = await connectLocalToolsMcp({
       HOME: root,
       USERPROFILE: root,
-      REA_LOG_LEVEL: "silent",
-      REA_ANALYSIS_PROVIDER: "auto",
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_ANALYSIS_PROVIDER: "auto",
     });
     expect((await call("open_binary", { path: archivePath })).isError).not.toBe(
       true,
@@ -233,8 +236,8 @@ cliTest(
     const environment = {
       HOME: root,
       USERPROFILE: root,
-      REA_LOG_LEVEL: "silent",
-      REA_ANALYSIS_PROVIDER: "auto",
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_ANALYSIS_PROVIDER: "auto",
     };
 
     const cliOutput = await cli.run({

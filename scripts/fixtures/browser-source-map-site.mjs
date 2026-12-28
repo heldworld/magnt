@@ -5,10 +5,10 @@ import { access } from "node:fs/promises";
 import { isAbsolute } from "node:path";
 
 export async function startBrowserSourceMapSite(options = {}) {
-  const command = process.env.REA_WEB_SOURCE_MAP_COMPILER;
+  const command = process.env.MAGNT_WEB_SOURCE_MAP_COMPILER;
   if (!command || !isAbsolute(command))
     throw new Error(
-      "verify:browser:source-maps requires absolute REA_WEB_SOURCE_MAP_COMPILER pointing to isolated esbuild 0.25.10 lib/main.js",
+      "verify:browser:source-maps requires absolute MAGNT_WEB_SOURCE_MAP_COMPILER pointing to isolated esbuild 0.25.10 lib/main.js",
     );
   await access(command);
   const compiler = await import(pathToFileURL(command).href);

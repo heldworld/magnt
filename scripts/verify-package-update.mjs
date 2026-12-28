@@ -52,12 +52,12 @@ export async function verifyPackageUpdate({
   const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
   const integrity = await archiveIntegrity(tarball);
   let archive;
-  const entry = join(packageRoot, "scripts", "rea.mjs");
+  const entry = join(packageRoot, "scripts", "magnt.mjs");
   const home = join(workspace, "update-home");
   const homeEnvironment = packageVerifierHomeEnvironment(home, environment);
   const codexPath = join(homeEnvironment.CODEX_HOME, "config.toml");
   const originalConfig =
-    '[mcp_servers.rea]\ncommand = "npx"\nargs = ["-y", "rea-agents@0.0.0", "mcp"]\n';
+    '[mcp_servers.magnt]\ncommand = "npx"\nargs = ["-y", "magnt@0.0.0", "mcp"]\n';
   await mkdir(dirname(codexPath), { recursive: true });
   await writeFile(codexPath, originalConfig);
   let fixtureFailure;
@@ -86,7 +86,7 @@ export async function verifyPackageUpdate({
       request.url.startsWith("/") ? `${registry}${request.url}` : request.url,
     );
     const { pathname } = requested;
-    if (pathname === "/rea-agents") {
+    if (pathname === "/magnt") {
       response.setHeader("Content-Type", "application/json");
       response.end(
         JSON.stringify({

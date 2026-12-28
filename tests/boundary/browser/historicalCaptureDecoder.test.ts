@@ -93,7 +93,7 @@ linux("refuses a directory configured as the mitmdump executable", async () => {
   await mkdir(command);
 
   await expect(
-    new MitmproxyCaptureAdapter({ REA_MITMDUMP_COMMAND: command }).command(
+    new MitmproxyCaptureAdapter({ MAGNT_MITMDUMP_COMMAND: command }).command(
       join(root, "request.json"),
       join(root, "runtime"),
     ),
@@ -111,7 +111,7 @@ linux("allows a symlink to a regular mitmdump executable", async () => {
   await symlink(target, command);
 
   await expect(
-    new MitmproxyCaptureAdapter({ REA_MITMDUMP_COMMAND: command }).command(
+    new MitmproxyCaptureAdapter({ MAGNT_MITMDUMP_COMMAND: command }).command(
       join(root, "request.json"),
       join(root, "runtime"),
     ),
@@ -120,7 +120,7 @@ linux("allows a symlink to a regular mitmdump executable", async () => {
 
 it("refuses an unsupported host before reading the mitmdump configuration", async () => {
   const refusal: unknown = await new MitmproxyCaptureAdapter(
-    { REA_MITMDUMP_COMMAND: "/opt/mitmdump" },
+    { MAGNT_MITMDUMP_COMMAND: "/opt/mitmdump" },
     "darwin",
   )
     .command("/unused/request.json", "/unused/runtime")
@@ -141,16 +141,16 @@ it("keeps the admitted decoder environment across adapter preparation and refres
   const observedPath = join(root, "observed.json");
   const text = JSON.stringify(historicalHar());
   await writeFile(path, text);
-  const environment = { ...process.env, REA_CAPTURE_TEST_VALUE: "first" };
+  const environment = { ...process.env, MAGNT_CAPTURE_TEST_VALUE: "first" };
   let runtimePath: string | undefined;
   const decoder = harDecoder(
     async (_, selectedRuntime) => {
       await Promise.resolve();
-      environment.REA_CAPTURE_TEST_VALUE = "changed-during-preparation";
+      environment.MAGNT_CAPTURE_TEST_VALUE = "changed-during-preparation";
       return nodeCommand(
         `
             const fs = require("node:fs");
-            fs.writeFileSync(process.argv[1], JSON.stringify(process.env.REA_CAPTURE_TEST_VALUE));
+            fs.writeFileSync(process.argv[1], JSON.stringify(process.env.MAGNT_CAPTURE_TEST_VALUE));
             fs.writeFileSync(process.argv[2], process.argv[3]);
           `,
         observedPath,
@@ -170,7 +170,7 @@ it("keeps the admitted decoder environment across adapter preparation and refres
     },
   );
   for (const selected of ["first", "second"]) {
-    environment.REA_CAPTURE_TEST_VALUE = selected;
+    environment.MAGNT_CAPTURE_TEST_VALUE = selected;
     const result = await decoder.inspect(harInput(path));
     expect(result.ok).toBe(true);
     expect(JSON.parse(await readFile(observedPath, "utf8"))).toBe(selected);
@@ -197,7 +197,7 @@ it.skipIf(process.platform === "win32")(
         `#!${process.execPath}
 const fs = require("node:fs");
 const request = JSON.parse(fs.readFileSync(process.argv.find(a => a.startsWith("rea_request_path=")).slice("rea_request_path=".length), "utf8"));
-fs.writeFileSync(${JSON.stringify(observedPath)}, JSON.stringify({ command: ${JSON.stringify(command)}, host: process.env.REA_CAPTURE_TEST_VALUE }));
+fs.writeFileSync(${JSON.stringify(observedPath)}, JSON.stringify({ command: ${JSON.stringify(command)}, host: process.env.MAGNT_CAPTURE_TEST_VALUE }));
 fs.writeFileSync(request.reply_path, ${JSON.stringify(JSON.stringify({ ok: true, value }))});
 `,
         { mode: 0o700 },
@@ -216,11 +216,11 @@ fs.writeFileSync(request.reply_path, ${JSON.stringify(JSON.stringify({ ok: true,
     onTestFinished(() => {
       vi.restoreAllMocks();
     });
-    const adapterEnvironment = { REA_MITMDUMP_COMMAND: first };
+    const adapterEnvironment = { MAGNT_MITMDUMP_COMMAND: first };
     const hostEnvironment = {
       ...process.env,
-      REA_MITMDUMP_COMMAND: "independent-host-setting",
-      REA_CAPTURE_TEST_VALUE: "first-host",
+      MAGNT_MITMDUMP_COMMAND: "independent-host-setting",
+      MAGNT_CAPTURE_TEST_VALUE: "first-host",
     };
     let runtimePath: string | undefined;
     const decoder = closedAfterTest(
@@ -228,8 +228,9 @@ fs.writeFileSync(request.reply_path, ${JSON.stringify(JSON.stringify({ ok: true,
         [new MitmproxyCaptureAdapter(adapterEnvironment)],
         hostEnvironment,
         async () => {
-          adapterEnvironment.REA_MITMDUMP_COMMAND = second;
-          hostEnvironment.REA_CAPTURE_TEST_VALUE = "changed-during-preparation";
+          adapterEnvironment.MAGNT_MITMDUMP_COMMAND = second;
+          hostEnvironment.MAGNT_CAPTURE_TEST_VALUE =
+            "changed-during-preparation";
           const runtime = await PrivateRuntimeRoot.create({
             prefix: "rea-mitmproxy-environment-",
           });
@@ -242,8 +243,8 @@ fs.writeFileSync(request.reply_path, ${JSON.stringify(JSON.stringify({ ok: true,
       [first, "first-host"],
       [second, "second-host"],
     ] as const) {
-      adapterEnvironment.REA_MITMDUMP_COMMAND = selectedCommand;
-      hostEnvironment.REA_CAPTURE_TEST_VALUE = selectedHost;
+      adapterEnvironment.MAGNT_MITMDUMP_COMMAND = selectedCommand;
+      hostEnvironment.MAGNT_CAPTURE_TEST_VALUE = selectedHost;
       const result = await decoder.inspect(
         inspectWebNetworkCaptureInputSchema.parse({
           capture_path: capturePath,
@@ -734,7 +735,7 @@ it.each([
       expect(projected.remediation.action).toContain(
         "do not recreate a completed report from a refused decode",
       );
-      expect(projected.remediation.action).not.toContain("rea doctor");
+      expect(projected.remediation.action).not.toContain("magnt doctor");
       expect(error.partialObservation).toMatchObject({
         kind: "file-snapshot-hash",
         path,

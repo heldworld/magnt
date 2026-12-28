@@ -4,7 +4,7 @@
 offline. Dumps circulate in three byte orders. Big-endian `.z64` starts with
 `80 37 12 40`. 16-bit byte-swapped `.v64` starts with `37 80 40 12`. 32-bit
 little-endian `.n64` starts with `40 12 37 80`. The file name does not matter.
-For files of at least 64 bytes, REA also checks that the image length is
+For files of at least 64 bytes, magnt also checks that the image length is
 a whole number of the order's swap unit (any length for `.z64`, even for
 `.v64`, a multiple of 4 for `.n64`, as in mupen64plus-core), and the boot
 address is 4-byte aligned and lies in KSEG0 or KSEG1 (`0x80000000` through
@@ -22,7 +22,7 @@ that normalization:
 - `source_order`: `z64`, `v64` or `n64`, the order of the file that was read.
 - `rom_bytes`, `pi_dom1_config` (normalized `0x80371240`), `clock_rate` and
   `boot_address`.
-- `libultra_release`: the raw word at `0x0C`. REA does not map it to a
+- `libultra_release`: the raw word at `0x0C`. magnt does not map it to a
   libultra version name.
 - `crc`: `match`, `mismatch` or `not-checked`, with the declared pair and the
   computed pair when one was produced.
@@ -150,8 +150,8 @@ the file size, at least 256 MiB.
 ## CLI
 
 ```sh
-rea inspect-artifact ./game.z64 --detail summary --evidence_output n64-evidence.json --json
-rea extract-artifact ./game.z64 --json
+magnt inspect-artifact ./game.z64 --detail summary --evidence_output n64-evidence.json --json
+magnt extract-artifact ./game.z64 --json
 ```
 
 The same commands read a `.v64` or `.n64` dump. `program.z64` in the extract
@@ -159,23 +159,23 @@ is the big-endian image.
 
 ## Opening the program image
 
-REA does not load `program.z64` as MIPS. The MIPS Ghidra lane admits ELF
+magnt does not load `program.z64` as MIPS. The MIPS Ghidra lane admits ELF
 images. `raw-binary` admits `x86`, `x86_64`, `arm`, `arm64`, `6502`, `m68k`
 and `8051`, and `base_address` is available only with an ARM M-profile
 `architecture_variant`. Routing a raw console image through an installed
 Ghidra language is the open design in
 [#5657](https://github.com/morluto/rea/issues/5657).
 
-`program.z64` is the whole cartridge in big-endian order. REA reports the
+`program.z64` is the whole cartridge in big-endian order. magnt reports the
 header's `boot_address`, often `0x80000400`. Confirm where the loader maps
 the code before using that address to place it in a disassembler.
 
 To read the game code in a loader that accepts a raw big-endian MIPS image:
 
-1. Run `rea inspect-artifact ./game.z64 --detail complete --json`. In the
+1. Run `magnt inspect-artifact ./game.z64 --detail complete --json`. In the
    `inventory_artifact` substep, read `format_metadata.boot_address` on the
    root occurrence. For example, the JSON number `2147484672` is `0x80000400`.
-2. Run `rea extract-artifact ./game.z64 --output-root /absolute/new-directory --json`
+2. Run `magnt extract-artifact ./game.z64 --output-root /absolute/new-directory --json`
    with a fresh output directory. Locate `program.z64` in `artifacts` by its
    `relative_path`. The extraction result omits the boot address.
 3. Check the size of `program.z64` before mapping it. Reading the first

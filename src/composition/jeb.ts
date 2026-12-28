@@ -13,7 +13,7 @@ export const createJebAnalysisProvider = (
   connectionFactory?: JebMcpConnectionFactory,
 ): JebAnalysisPort => {
   const requestTimeout = parseJebMcpTimeoutMs(
-    environment.REA_JEB_MCP_TIMEOUT_MS,
+    environment.MAGNT_JEB_MCP_TIMEOUT_MS,
   );
   const build = (): JebAnalysisPort => {
     try {
@@ -32,9 +32,9 @@ export const createJebAnalysisProvider = (
       const constraint =
         typeof cause.cause === "string" ? cause.cause : cause.message;
       return unconfiguredJebProvider(
-        new ConfigurationError("Invalid REA environment configuration", {
+        new ConfigurationError("Invalid magnt environment configuration", {
           cause,
-          settings: [{ setting: "REA_JEB_MCP_URL", constraint }],
+          settings: [{ setting: "MAGNT_JEB_MCP_URL", constraint }],
         }),
       );
     }
@@ -63,7 +63,7 @@ export const createJebAnalysisProvider = (
 const unconfiguredJebProvider = (
   error: ConfigurationError,
 ): JebAnalysisPort => {
-  const setting = error.settings[0]?.setting ?? "REA_JEB_MCP_URL";
+  const setting = error.settings[0]?.setting ?? "MAGNT_JEB_MCP_URL";
   return {
     inspectAvailability: () =>
       Promise.resolve({

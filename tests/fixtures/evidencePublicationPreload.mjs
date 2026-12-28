@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 import { basename } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
-const input = JSON.parse(process.env.REA_TEST_EVIDENCE_PUBLICATION ?? "null");
+const input = JSON.parse(process.env.MAGNT_TEST_EVIDENCE_PUBLICATION ?? "null");
 assert.ok(
   input && typeof input.prefix === "string" && typeof input.marker === "string",
 );

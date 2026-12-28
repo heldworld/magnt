@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
@@ -28,13 +28,13 @@ public class ReaDecodeProbe extends GhidraScript {
             for (int operand = 0; operand < instruction.getNumOperands(); operand++)
                 operands.add(instruction.getDefaultOperandRepresentation(operand)
                     .toLowerCase(Locale.ROOT));
-            println("REA_DECODE " + address + " " + text + " operands=" + operands);
+            println("MAGNT_DECODE " + address + " " + text + " operands=" + operands);
             require(decoded.equals(expected[0] + "/" + expected[1])
                 && (expected.length == 2 || operands.contains(expected[2])),
                 "Expected " + args[index] + " at " + address + ", decoded " + text);
             address = address.add(instruction.getLength());
         }
-        println("REA_DECODE_OK " + String.join(" ", args));
+        println("MAGNT_DECODE_OK " + String.join(" ", args));
     }
 
     private static void require(boolean condition, String label) {

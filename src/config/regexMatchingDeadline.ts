@@ -7,7 +7,8 @@ import { positiveDecimalIntegerSchema } from "../domain/positiveDecimalInteger.j
 
 import { currentAnalysisSettingOverride } from "../domain/analysisOperationSnapshot.js";
 
-export const REGEX_MATCHING_DEADLINE_SETTING = "REA_REGEX_MATCHING_DEADLINE_MS";
+export const REGEX_MATCHING_DEADLINE_SETTING =
+  "MAGNT_REGEX_MATCHING_DEADLINE_MS";
 
 export interface RegexMatchingDeadline {
   readonly deadlineMs: number;
@@ -57,7 +58,7 @@ export const regexMatchingDeadlineRecovery = (
 ): string =>
   [
     regexMatchingDeadlineFacts(deadline),
-    `Set ${REGEX_MATCHING_DEADLINE_SETTING} in the environment that starts the next REA invocation. It must be a positive decimal integer from 1 to ${String(MAX_NODE_TIMER_DELAY_MS)}.`,
+    `Set ${REGEX_MATCHING_DEADLINE_SETTING} in the environment that starts the next magnt invocation. It must be a positive decimal integer from 1 to ${String(MAX_NODE_TIMER_DELAY_MS)}.`,
     "The worker old-generation heap does not raise this deadline.",
   ].join(" ");
 

@@ -28,24 +28,24 @@ import { WABT_OPERATION_TIMEOUT_MS } from "./lib/wabt-verifier-timeouts.mjs";
 import { verifyWabtCleanup } from "./lib/verify-wabt-cleanup.mjs";
 import { completeEvidenceClient } from "./lib/complete-evidence.mjs";
 
-const directory = process.env.REA_WABT_BIN_DIRECTORY;
+const directory = process.env.MAGNT_WABT_BIN_DIRECTORY;
 if (!isAbsolute(directory ?? "")) {
   if (process.argv.includes("--require-tools"))
     throw new Error(
-      "Supply absolute REA_WABT_BIN_DIRECTORY containing WABT 1.0.42 tools.",
+      "Supply absolute MAGNT_WABT_BIN_DIRECTORY containing WABT 1.0.42 tools.",
     );
   console.log(
     JSON.stringify({
       status: "skipped",
       reason:
-        "WABT real-tool lane requires caller-supplied REA_WABT_BIN_DIRECTORY; no tools installed.",
+        "WABT real-tool lane requires caller-supplied MAGNT_WABT_BIN_DIRECTORY; no tools installed.",
     }),
   );
   process.exit(0);
 }
 const entrypoint =
   process.argv.slice(2).find((arg) => !arg.startsWith("--")) ??
-  fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const execute = promisify(execFile);
 const environment = Object.fromEntries(
   Object.entries(process.env).filter(([, value]) => typeof value === "string"),

@@ -78,7 +78,7 @@ const externalToolchain = async (
     join(toolchain, "Info.plist"),
     `<?xml version="1.0"?>
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>org.rea.audit.selected</string>
+<key>CFBundleIdentifier</key><string>org.magnt.audit.selected</string>
 <key>CompatibilityVersion</key><integer>2</integer>
 </dict></plist>`,
   );
@@ -88,7 +88,7 @@ const externalToolchain = async (
     DEVELOPER_DIR: undefined,
     SDKROOT: undefined,
     EXTERNAL_TOOLCHAINS_DIR: toolchains,
-    TOOLCHAINS: "org.rea.audit.selected",
+    TOOLCHAINS: "org.magnt.audit.selected",
     xcrun_nocache: "1",
   };
   await requireExternalToolchainSelection(
@@ -150,7 +150,7 @@ writeFileSync(config.result_path, JSON.stringify({
 for (const path of [config.observation_path, config.stdout_capture_path, config.stderr_capture_path])
   writeFileSync(path, '');
 writeFileSync(${JSON.stringify(readyPath)}, JSON.stringify({
-  pid: process.pid, run_id: process.env.REA_PROCESS_RUN_ID, config_path: configPath
+  pid: process.pid, run_id: process.env.MAGNT_PROCESS_RUN_ID, config_path: configPath
 }));
 setTimeout(() => process.exit(0), 10000);
 `,

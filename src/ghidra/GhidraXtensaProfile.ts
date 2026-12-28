@@ -6,19 +6,19 @@ import type {
 import type { JsonValue } from "../domain/jsonValue.js";
 
 const ADMITTED =
-  "REA opens an Xtensa ELF in Ghidra only when its .xtensa.info section declares PC-relative literals (USE_ABSOLUTE_LITERALS=0) and the windowed (ABI=0) or call0 (ABI=1) ABI. No setting changes this check.";
+  "magnt opens an Xtensa ELF in Ghidra only when its .xtensa.info section declares PC-relative literals (USE_ABSOLUTE_LITERALS=0) and the windowed (ABI=0) or call0 (ABI=1) ABI. No setting changes this check.";
 
 const refusal = (reason: string): string => `${reason} ${ADMITTED}`;
 
 const NO_SECTION =
-  "This Xtensa ELF has no .xtensa.info section, so it does not declare its literal addressing or ABI. GNU as writes this section and GNU ld keeps it in the linked file; another toolchain or a later edit can leave it out. REA does not assume PC-relative literals without it.";
+  "This Xtensa ELF has no .xtensa.info section, so it does not declare its literal addressing or ABI. GNU as writes this section and GNU ld keeps it in the linked file; another toolchain or a later edit can leave it out. magnt does not assume PC-relative literals without it.";
 
 const literalsUnsupportedReason = (
   literals: XtensaLiteralDeclaration | undefined,
 ): string | null => {
   if (literals === undefined)
     return refusal(
-      "REA did not inspect this Xtensa ELF's .xtensa.info declarations, so its literal addressing is unknown.",
+      "magnt did not inspect this Xtensa ELF's .xtensa.info declarations, so its literal addressing is unknown.",
     );
   switch (literals.status) {
     case "declared":
@@ -29,13 +29,13 @@ const literalsUnsupportedReason = (
           );
     case "unrecognized":
       return refusal(
-        `This Xtensa ELF declares USE_ABSOLUTE_LITERALS=${literals.value} in .xtensa.info. REA recognizes only 0 and 1, so it cannot tell how the L32R literals are addressed.`,
+        `This Xtensa ELF declares USE_ABSOLUTE_LITERALS=${literals.value} in .xtensa.info. magnt recognizes only 0 and 1, so it cannot tell how the L32R literals are addressed.`,
       );
     case "absent":
       return refusal(NO_SECTION);
     case "unavailable":
       return refusal(
-        `REA could not read this Xtensa ELF's .xtensa.info declarations: ${literals.reason} Its literal addressing remains unknown.`,
+        `magnt could not read this Xtensa ELF's .xtensa.info declarations: ${literals.reason} Its literal addressing remains unknown.`,
       );
   }
 };
@@ -45,20 +45,20 @@ const abiUnsupportedReason = (
 ): string | null => {
   if (abi === undefined)
     return refusal(
-      "REA did not inspect this Xtensa ELF's .xtensa.info declarations, so its ABI is unknown.",
+      "magnt did not inspect this Xtensa ELF's .xtensa.info declarations, so its ABI is unknown.",
     );
   switch (abi.status) {
     case "declared":
       return null;
     case "unrecognized":
       return refusal(
-        `This Xtensa ELF declares ABI=${abi.value} in .xtensa.info. REA recognizes only 0 (windowed) and 1 (call0), so it cannot tell which calling convention the code uses.`,
+        `This Xtensa ELF declares ABI=${abi.value} in .xtensa.info. magnt recognizes only 0 (windowed) and 1 (call0), so it cannot tell which calling convention the code uses.`,
       );
     case "absent":
       return refusal(NO_SECTION);
     case "unavailable":
       return refusal(
-        `REA could not read this Xtensa ELF's .xtensa.info declarations: ${abi.reason} Its ABI remains unknown.`,
+        `magnt could not read this Xtensa ELF's .xtensa.info declarations: ${abi.reason} Its ABI remains unknown.`,
       );
   }
 };
@@ -95,7 +95,7 @@ export const ghidraXtensaLanguageUnsupportedReason = (
   languageId === undefined ||
   languageId.startsWith("Xtensa:")
     ? null
-    : `REA_GHIDRA_LANGUAGE_ID selects ${languageId}, but this file is an Xtensa ELF and REA prepares its code with Ghidra's Xtensa language. Unset REA_GHIDRA_LANGUAGE_ID to use the language that the file declares.`;
+    : `MAGNT_GHIDRA_LANGUAGE_ID selects ${languageId}, but this file is an Xtensa ELF and magnt prepares its code with Ghidra's Xtensa language. Unset MAGNT_GHIDRA_LANGUAGE_ID to use the language that the file declares.`;
 
 export const ghidraXtensaProfileParameters = (
   target: BinaryTarget,
@@ -130,7 +130,7 @@ export const ghidraXtensaLoopLimitations = (
   report === undefined || report.loops === 0
     ? []
     : [
-        `Xtensa code repeats short stretches with the loop, loopgtz and loopnez instructions. Ghidra 12.2 shows such a stretch without the repeat. After analysis, REA connected the end of ${report.repeating} of ${report.loops} loops to their start.${report.repeating === report.loops ? "" : " It leaves out loops that change their own bounds or end in an instruction that would break the connection. A result for a function with one of those says so."} Pseudocode for a connected loop can test bit 4 of a processor-state value beside the counter. That bit marks exception mode and is 0 in ordinary code.`,
+        `Xtensa code repeats short stretches with the loop, loopgtz and loopnez instructions. Ghidra 12.2 shows such a stretch without the repeat. After analysis, magnt connected the end of ${report.repeating} of ${report.loops} loops to their start.${report.repeating === report.loops ? "" : " It leaves out loops that change their own bounds or end in an instruction that would break the connection. A result for a function with one of those says so."} Pseudocode for a connected loop can test bit 4 of a processor-state value beside the counter. That bit marks exception mode and is 0 in ordinary code.`,
       ];
 
 export interface GhidraXtensaCall0Report {
@@ -155,12 +155,12 @@ export const ghidraXtensaCall0Limitations = (
 ): readonly string[] =>
   expected
     ? [
-        "Call0 ABI (ABI=1 in .xtensa.info): after auto-analysis on the initial import, REA assigns Ghidra's __call0 prototype to every function, including external functions (thunks follow their targets), and to every function definition, based on the file's declaration. New callback definitions without an explicit convention inherit this policy. Checkpoint restoration preserves recorded conventions and caller edits. With __call0, Ghidra assumes that a12-a15 keep their values across a call and that a8-a11 may change, as call0 specifies. Ghidra's default Xtensa prototype assumes that a8-a11 keep theirs and does not assume it for a12-a15.",
-        "Some calls still use Ghidra's default prototype. Measured by REA: a call to an address where the program has no function, such as an ESP8266 mask-ROM routine outside the image; in REA's fixture the value kept in a12 was correct, but the pseudocode copied it to a variable before the call. Derived from Ghidra's sources, not reproduced by REA: a call through an untyped function pointer also uses the default prototype; at these calls, pseudocode can reuse a value in a8-a11 that the callee changed; and parameters and stack frames that auto-analysis inferred before REA assigned __call0 can reflect the default prototype. Check values held in a8-a15 across such calls, and inferred parameters, against the disassembly.",
+        "Call0 ABI (ABI=1 in .xtensa.info): after auto-analysis on the initial import, magnt assigns Ghidra's __call0 prototype to every function, including external functions (thunks follow their targets), and to every function definition, based on the file's declaration. New callback definitions without an explicit convention inherit this policy. Checkpoint restoration preserves recorded conventions and caller edits. With __call0, Ghidra assumes that a12-a15 keep their values across a call and that a8-a11 may change, as call0 specifies. Ghidra's default Xtensa prototype assumes that a8-a11 keep theirs and does not assume it for a12-a15.",
+        "Some calls still use Ghidra's default prototype. Measured by magnt: a call to an address where the program has no function, such as an ESP8266 mask-ROM routine outside the image; in magnt's fixture the value kept in a12 was correct, but the pseudocode copied it to a variable before the call. Derived from Ghidra's sources, not reproduced by magnt: a call through an untyped function pointer also uses the default prototype; at these calls, pseudocode can reuse a value in a8-a11 that the callee changed; and parameters and stack frames that auto-analysis inferred before magnt assigned __call0 can reflect the default prototype. Check values held in a8-a15 across such calls, and inferred parameters, against the disassembly.",
         ...(report === undefined
           ? []
           : [
-              `Call0 prototype outcome: REA assigned __call0 to ${report.functions} functions (external functions included; thunks follow their targets) and ${report.definitions} function definitions.`,
+              `Call0 prototype outcome: magnt assigned __call0 to ${report.functions} functions (external functions included; thunks follow their targets) and ${report.definitions} function definitions.`,
             ]),
       ]
     : [];
@@ -170,6 +170,6 @@ export const ghidraXtensaExistingProjectLimitations = (
 ): readonly string[] =>
   isGhidraXtensaCall0Target(target)
     ? [
-        "Call0 ABI (ABI=1 in .xtensa.info): this session reads an existing Ghidra project (REA_GHIDRA_PROJECT_PATH) read-only, so REA did not assign Ghidra's __call0 prototype and has not checked each function's prototype. Ghidra's default Xtensa prototype assumes that a8-a11 keep their values across a call and does not assume it for a12-a15, while call0 keeps a12-a15 and lets the callee change a8-a11. Check values held in a8-a15 across a call against the disassembly, or unset REA_GHIDRA_PROJECT_PATH to analyze a fresh import, where REA assigns __call0.",
+        "Call0 ABI (ABI=1 in .xtensa.info): this session reads an existing Ghidra project (MAGNT_GHIDRA_PROJECT_PATH) read-only, so magnt did not assign Ghidra's __call0 prototype and has not checked each function's prototype. Ghidra's default Xtensa prototype assumes that a8-a11 keep their values across a call and does not assume it for a12-a15, while call0 keeps a12-a15 and lets the callee change a8-a11. Check values held in a8-a15 across a call against the disassembly, or unset MAGNT_GHIDRA_PROJECT_PATH to analyze a fresh import, where magnt assigns __call0.",
       ]
     : [];

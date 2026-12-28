@@ -1,51 +1,51 @@
 # Installation and setup
 
-Run REA, connect your selected agents, and check the tools needed for your task.
+Run magnt, connect your selected agents, and check the tools needed for your task.
 Setup previews configuration changes and asks for approval before applying them.
-New to REA? The [step-by-step guide on rea.tools](https://rea.tools/get-started/)
+New to magnt? The [step-by-step guide on rea.tools](https://rea.tools/get-started/)
 walks through setup for your computer and agent. Check [host compatibility](../reference/supported-targets.md#host-compatibility)
 for Node.js versions on older Macs, Windows on ARM, WSL2 and provider requirements.
 
 | Task                                  | Section                                                                                                                                                           |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Connect an agent                      | [Start setup](#start-setup), then [review changes](#review-setup-changes)                                                                                         |
-| Run REA without registering MCP       | [One-off CLI use](#one-off-cli-use)                                                                                                                               |
+| Run magnt without registering MCP     | [One-off CLI use](#one-off-cli-use)                                                                                                                               |
 | Install with Nix                      | [Nix profile](#nixos) or [NixOS configuration](#declarative-nixos-installation)                                                                                   |
 | Install a Claude Code/Codex plugin    | [Agent plugins and marketplaces](#agent-plugins-and-marketplaces)                                                                                                 |
 | Install the Cursor Marketplace plugin | [Cursor Marketplace](#cursor-marketplace)                                                                                                                         |
-| Run unreleased code                   | [Run REA from a checkout](#run-rea-from-a-checkout)                                                                                                               |
+| Run unreleased code                   | [Run magnt from a checkout](#run-rea-from-a-checkout)                                                                                                             |
 | Diagnose one task                     | [Scoped readiness checks](#check-readiness-for-your-task)                                                                                                         |
 | Configure an analysis engine          | [Hopper](#hopper), [Ghidra](#ghidra), the [IDA guide](../providers/ida-provider.md), [Binary Ninja](../providers/binary-ninja.md), or [Kuna](../kuna-provider.md) |
-| Update or remove REA                  | [Maintenance](#diagnose-update-and-remove)                                                                                                                        |
+| Update or remove magnt                | [Maintenance](#diagnose-update-and-remove)                                                                                                                        |
 | Resolve a client-specific problem     | [Client configuration](client-configuration.md)                                                                                                                   |
 
 ## Start setup
 
 ```bash
-npx rea-agents setup
+npx magnt setup
 ```
 
-REA can inspect files on its own. For deeper analysis of compiled programs,
+magnt can inspect files on its own. For deeper analysis of compiled programs,
 it uses a separate tool such as [Ghidra](#ghidra).
 
-npm may ask to download REA before setup starts. REA then asks you to
+npm may ask to download magnt before setup starts. magnt then asks you to
 [review and approve its setup plan](#review-setup-changes).
 
 During package resolution, npm may print a deprecation warning for `prebuild-install`
 from transitive native dependencies (such as Frida). This warning originates from
-the upstream dependency tree and does not affect REA or indicate setup failure.
+the upstream dependency tree and does not affect magnt or indicate setup failure.
 
-For the latest published release, use `npx rea-agents@latest setup`.
+For the latest published release, use `npx magnt@latest setup`.
 [Package-runner and global-installation options](#package-runners-and-global-installation)
 cover explicit versions, Bun, runtime requirements, and the curl wrapper.
 
-If you use npx, replace `rea` at the start of the commands below with the
-same npx launcher, such as `npx rea-agents` or `npx rea-agents@latest`.
+If you use npx, replace `magnt` at the start of the commands below with the
+same npx launcher, such as `npx magnt` or `npx magnt@latest`.
 
 ## Review setup changes
 
 Setup preselects agents it detects or has already registered. Select the ones
-you want to use. It adds REA to those agents and installs the bundled workflow
+you want to use. It adds magnt to those agents and installs the bundled workflow
 unless you choose `--skill=false`. With no agent selected, setup can install
 just the [shared skill](#skill-destinations).
 
@@ -55,12 +55,12 @@ also save paths for an existing Ghidra installation. Press Ctrl-C before
 approval to leave the plan unapplied.
 
 Setup keeps unrelated settings and valid overrides. It stops before writing
-if the configuration is unsafe or it cannot verify that an existing `rea`
-entry belongs to REA. For an old npm cache path, follow the
+if the configuration is unsafe or it cannot verify that an existing `magnt`
+entry belongs to magnt. For an old npm cache path, follow the
 [stale registration repair](#repair-a-stale-package-runner-registration).
 If a file changes while setup is running, check the
 reported path and rerun setup. After an interrupted or failed apply, read the
-reported outcomes before retrying. Setup keeps the first `.rea.backup` and names
+reported outcomes before retrying. Setup keeps the first `.magnt.backup` and names
 the recovery copy when it needs to save newer bytes. Quit clients before
 editing their configuration.
 
@@ -76,14 +76,14 @@ analysis tool. Then [check readiness for your task](#check-readiness-for-your-ta
 To preview specific changes, repeat `--client` for each agent:
 
 ```bash
-rea setup --client codex --client cursor --skill=false --dry-run
+magnt setup --client codex --client cursor --skill=false --dry-run
 ```
 
-For scripts, `rea setup --json` reports the plan without applying it and
+For scripts, `magnt setup --json` reports the plan without applying it and
 includes a compact `.doctor` summary. Use `--yes --client <client-id>` to
 apply to named clients, or `--yes --all-detected` for every detected
 client. Using both scope options combines them. With neither scope flag,
-`--yes` selects only existing REA-owned registrations. Add
+`--yes` selects only existing magnt-owned registrations. Add
 `--install-hopper` to approve a Hopper install in a script.
 
 Setup writes prompts and progress to stderr. Use `--accessible` for
@@ -105,12 +105,12 @@ registrations. Repeat it to include several destinations. For example, this
 previews a Codex registration and a Claude Code skill:
 
 ```bash
-rea setup --client codex --skill-client claude_code --dry-run
+magnt setup --client codex --skill-client claude_code --dry-run
 ```
 
 Add `--skill-client codex` to include the Codex skill. To refresh just the
-Claude Code skill, run `rea setup --skill-client claude_code --yes --json`.
-Use `rea doctor --skill --json` to check the installed copies.
+Claude Code skill, run `magnt setup --skill-client claude_code --yes --json`.
+Use `magnt doctor --skill --json` to check the installed copies.
 `doctor.scope.skill_clients` shows which copies setup checked, and
 `identity.skill.state` reports readiness.
 
@@ -121,16 +121,16 @@ recovery, check the named files and backups before retrying.
 
 ## Check readiness for your task
 
-Run `npx rea-agents doctor` after `npx rea-agents setup`. If you installed
-the `rea` command, run `rea doctor`. Doctor checks your installation
+Run `npx magnt doctor` after `npx magnt setup`. If you installed
+the `magnt` command, run `magnt doctor`. Doctor checks your installation
 without changing it. You can also ask your agent to run the check.
 
-| What to check                      | Command                                                  |
-| ---------------------------------- | -------------------------------------------------------- |
-| One analysis engine                | `rea doctor --provider ghidra --json`                    |
-| One agent registration             | `rea doctor --client codex --json`                       |
-| Installed workflow instructions    | `rea doctor --skill --json`                              |
-| Agent and analysis engine together | `rea doctor --client qwen_code --provider ghidra --json` |
+| What to check                      | Command                                                    |
+| ---------------------------------- | ---------------------------------------------------------- |
+| One analysis engine                | `magnt doctor --provider ghidra --json`                    |
+| One agent registration             | `magnt doctor --client codex --json`                       |
+| Installed workflow instructions    | `magnt doctor --skill --json`                              |
+| Agent and analysis engine together | `magnt doctor --client qwen_code --provider ghidra --json` |
 
 See the [client IDs](#supported-agents) and [available providers](cli.md#choose-a-provider).
 To check a desktop build workflow, use `--provider desktop_build` with the
@@ -144,7 +144,7 @@ checks. In an explicit scope, `scope_checks` determine `healthy` and the exit
 status. `--target` adds a target check. Use a scope option as well to limit
 the rest of the report.
 
-Before opening a compiled program, run `npx rea-agents doctor --json` or ask
+Before opening a compiled program, run `npx magnt doctor --json` or ask
 your agent to run it. A healthy Android setup with JADX alone cannot analyze
 a Windows `.exe`. Check `native_analysis.available_providers` for tools
 that passed the provider and startup checks. A problem with one provider
@@ -166,7 +166,7 @@ check the `ghidra-installation` row for the path and remediation. An
 `unknown` registration environment check can mean the client file omits an
 environment setting present in your terminal. That check alone does not make
 the report unhealthy. Preview
-`rea setup --client <client-id> --skill=false --dry-run` from that terminal
+`magnt setup --client <client-id> --skill=false --dry-run` from that terminal
 to see whether setup can save the setting.
 
 To check what the running agent can actually use, call `binary_session`
@@ -179,16 +179,16 @@ If more than one engine can open a native target, choose one with
 
 ### Linux owned-process prerequisite
 
-On Linux, REA's shared process supervisor requires a procps-compatible `ps`
+On Linux, magnt's shared process supervisor requires a procps-compatible `ps`
 for ownership checks before launching a child. Ghidra, JADX, firmware tools
-and static JavaScript/Electron analysis use these checks. REA runs the first
+and static JavaScript/Electron analysis use these checks. magnt runs the first
 executable of `/bin/ps`, `/usr/bin/ps` and `/run/current-system/sw/bin/ps`
 (NixOS), and searches its own `PATH` only when none exists, so a wrapper or
-agent `PATH` cannot replace the system `ps`. On macOS REA always runs
+agent `PATH` cannot replace the system `ps`. On macOS magnt always runs
 `/bin/ps`. Install your distribution's `procps` or `procps-ng` package before
 running those workflows. A missing or incompatible command causes a refusal
 before the supervised child starts; its message and `ps_command` and
-`ps_source` diagnostics name the `ps` REA ran.
+`ps_source` diagnostics name the `ps` magnt ran.
 
 The public error code varies by caller: `capability_unavailable`,
 `provider_unavailable` or `execution_failure`. Some provider adapters report
@@ -199,7 +199,7 @@ provider-specific recovery advice.
 readiness check reaches the owned-child launch, such as Ghidra's Java probe,
 JADX and Apktool, report themselves unavailable with a reason naming the
 missing `ps`. A provider that fails an earlier configuration check, such as
-JADX without `REA_JADX_MCP_JAR`, keeps that reason. The other providers keep
+JADX without `MAGNT_JADX_MCP_JAR`, keeps that reason. The other providers keep
 their own status. `open_binary` keeps the refusal described above.
 
 ## Diagnose, update, and remove
@@ -207,22 +207,22 @@ their own status. `open_binary` keeps the refusal described above.
 Add `--json` to [your Doctor command](#check-readiness-for-your-task) for
 structured results.
 
-To refresh a registration you created with npx, run `npx rea-agents@latest setup`.
-Review the setup plan before approving it. Use `rea update` for an npm or Bun
+To refresh a registration you created with npx, run `npx magnt@latest setup`.
+Review the setup plan before approving it. Use `magnt update` for an npm or Bun
 global installation. For other installations, follow
 [the update instructions for your installation](#update-the-owning-installation).
 
-- Run `rea uninstall` to remove REA-owned user registrations and managed skills.
-- Run `rea uninstall --project DIR` to remove REA-owned registrations from
+- Run `magnt uninstall` to remove magnt-owned user registrations and managed skills.
+- Run `magnt uninstall --project DIR` to remove magnt-owned registrations from
   supported project files in that directory. This keeps user registrations,
   ancestor files and skills in place.
-- Run `rea uninstall --purge-data` to remove user registrations, managed
-  skills, and selected REA caches and state. This user-scope option clears
-  `~/.rea/cache`, `~/.rea/state`, and some provider caches. REA keeps a
-  custom `REA_KUNA_CACHE_DIR` and retains cache paths that are symlinks.
+- Run `magnt uninstall --purge-data` to remove user registrations, managed
+  skills, and selected magnt caches and state. This user-scope option clears
+  `~/.magnt/cache`, `~/.magnt/state`, and some provider caches. magnt keeps a
+  custom `MAGNT_KUNA_CACHE_DIR` and retains cache paths that are symlinks.
   The selected caches include the compiled Ghidra bridge cache at
-  `~/Library/Caches/rea/ghidra-bridge` on macOS or
-  `${XDG_CACHE_HOME:-~/.cache}/rea/ghidra-bridge` on Linux.
+  `~/Library/Caches/magnt/ghidra-bridge` on macOS or
+  `${XDG_CACHE_HOME:-~/.cache}/magnt/ghidra-bridge` on Linux.
   The default [retained-Evidence cache](../reference/limits-and-recovery.md#agent-result-budget)
   stays in place.
 
@@ -230,7 +230,7 @@ Uninstall keeps the installed package, analysis engines, Node.js, saved
 provider settings, Evidence, captures, unrelated skills and other MCP servers.
 If uninstall reports a registration as `retained`, check the saved launcher.
 If you already removed the package, restore it at the same path and rerun
-`rea uninstall`. REA leaves registrations it cannot verify in place.
+`magnt uninstall`. magnt leaves registrations it cannot verify in place.
 
 If uninstall reports malformed or unreadable client configuration, fix the
 named file and retry. After a partial failure, check the outcome of each
@@ -243,31 +243,31 @@ If an `ERR_MODULE_NOT_FOUND` path includes `_npx/<key>/node_modules`, repair
 that npm package-runner entry. `npm cache verify` checks downloads and cannot
 restore an extracted installation.
 
-1. Stop REA and the clients using the affected entry. In the failing shell,
-   run `npm cache npx ls` and `npm cache npx info REA_CACHE_KEY`. Replace
-   `REA_CACHE_KEY` with the key from the error and confirm the path and
+1. Stop magnt and the clients using the affected entry. In the failing shell,
+   run `npm cache npx ls` and `npm cache npx info MAGNT_CACHE_KEY`. Replace
+   `MAGNT_CACHE_KEY` with the key from the error and confirm the path and
    package version. These subcommands require npm with `cache npx` support.
-2. Run `npm cache npx rm REA_CACHE_KEY`, then rerun the affected version with
-   registry access using `npx --yes rea-agents@VERSION doctor --json`. In
+2. Run `npm cache npx rm MAGNT_CACHE_KEY`, then rerun the affected version with
+   registry access using `npx --yes magnt@VERSION doctor --json`. In
    Windows PowerShell use `npm.cmd` and `npx.cmd` if script execution is
    blocked.
 3. Once doctor can start, restart the affected client. If the cached launcher
    is stale, follow the [registration repair](#repair-a-stale-package-runner-registration).
 
 This clears only the named entry. If a fresh installation still fails, report
-the error and REA, Node.js, and npm versions. On Windows, also check security
+the error and magnt, Node.js, and npm versions. On Windows, also check security
 software's protection history for a quarantined file.
 
 ### Update the owning installation
 
-Run `rea update` from the npm or Bun global installation you want to update.
+Run `magnt update` from the npm or Bun global installation you want to update.
 If npm uses a different prefix from the Linux curl installer, run
-`npm_config_prefix="$HOME/.local" rea update` or substitute your install
+`npm_config_prefix="$HOME/.local" magnt update` or substitute your install
 prefix. Bun needs version 1.2.17 or later. Update a Nix installation
-[through Nix](#nixos), then run `rea setup` again.
+[through Nix](#nixos), then run `magnt setup` again.
 
 The updater uses the manager's configured registry and verifies the new CLI
-version after installation. If progress output fails, run `rea --version`
+version after installation. If progress output fails, run `magnt --version`
 before retrying. The package manager may have finished.
 
 Updates leave dependency lifecycle scripts disabled. Check the
@@ -282,17 +282,17 @@ affected agents after approving it.
 ## One-off CLI use
 
 For a one-off inspection, run the CLI from a trusted working directory
-outside the target project and any REA source checkout. Package runners may
-select a project-local executable before REA starts; see
+outside the target project and any magnt source checkout. Package runners may
+select a project-local executable before magnt starts; see
 [Package runners and global installation](#package-runners-and-global-installation).
 This does not change agent registrations:
 
 ```bash
-npx rea-agents@latest inspect-artifact /absolute/path/to/archive.zip --json
+npx magnt@latest inspect-artifact /absolute/path/to/archive.zip --json
 ```
 
 This reads the selected artifact without configuring an MCP client. npm may
-prompt to install the REA package for the command; package installation is
+prompt to install the magnt package for the command; package installation is
 separate from MCP registration. See [CLI and Evidence](cli.md) for other
 single-command inspections.
 
@@ -301,41 +301,41 @@ or several related tool calls. A setup-created MCP registration persists after
 the client session ends; stopping the session does not remove the registration.
 For opt-in Claude Code use, follow the [project/profile instructions](#limit-rea-to-one-project-or-agent-profile)
 and remove the scoped entry explicitly afterward. Other clients have their
-own registration and removal steps; REA does not promise automatic temporary
+own registration and removal steps; magnt does not promise automatic temporary
 attachment and configuration restoration across clients.
 
 ## NixOS
 
-With flakes enabled on x86_64 or aarch64 Linux, you can install REA
+With flakes enabled on x86_64 or aarch64 Linux, you can install magnt
 and its Node.js runtime straight from this repository. The flake follows
 the default branch, which can include changes since the last npm release.
 To try it without installing it in your profile, run
 `nix run github:morluto/rea -- --version`.
 
 For a personal installation, run these commands as your usual user.
-If you have another copy of REA, check `command -v rea` before setup.
+If you have another copy of magnt, check `command -v magnt` before setup.
 Use the launcher from the profile you want your agents to follow.
-To switch profiles, run the new profile's `bin/rea setup` by its full path.
+To switch profiles, run the new profile's `bin/magnt setup` by its full path.
 Running `doctor` from that profile shows the same full path in its repair
 command even if your shell still finds the old profile first.
 The two profiles may contain the same package today and upgrade separately
-later. The `rea` and `rea-agents` names in one profile are interchangeable.
+later. The `magnt` and `magnt` names in one profile are interchangeable.
 
 ```sh
 nix profile add github:morluto/rea
-rea setup
+magnt setup
 ```
 
 Review the proposed changes, then restart the clients you selected.
 
-To update that profile entry, run `nix profile upgrade rea` and then
-`rea setup`. If you gave the package a different name, use the name
+To update that profile entry, run `nix profile upgrade magnt` and then
+`magnt setup`. If you gave the package a different name, use the name
 shown by `nix profile list`.
 
-When you run setup from a Nix profile or the NixOS system path, REA
+When you run setup from a Nix profile or the NixOS system path, magnt
 registers that executable directly if it can verify the packaged launcher.
 If you start setup through a symlink to the profile's `bin` directory,
-REA saves the command in the selected profile. Removing the directory
+magnt saves the command in the selected profile. Removing the directory
 link later leaves the saved command usable.
 Running setup from the same package in the Nix store keeps the verified
 profile command. A different package can still trigger a refresh.
@@ -345,22 +345,22 @@ Restart the client to pick up a changed generation.
 
 To undo a profile upgrade, check `nix profile history` first. The command
 `nix profile rollback` restores the previous generation of the entire
-profile, including other packages. Check `rea --version` and rerun
-`rea setup` from that profile to refresh the bundled skill.
+profile, including other packages. Check `magnt --version` and rerun
+`magnt setup` from that profile to refresh the bundled skill.
 
 Setup refreshes the bundled skill and any older registrations.
 If Nix already removed the previous package,
-`rea setup` recognizes a saved pair of REA Node.js and CLI store paths.
-Preview the refresh with `rea setup --dry-run` before applying it.
+`magnt setup` recognizes a saved pair of magnt Node.js and CLI store paths.
+Preview the refresh with `magnt setup --dry-run` before applying it.
 
 An older registration can also name a symlink you have since removed,
-such as `~/.local/bin/rea`. Setup leaves it alone if it cannot verify
+such as `~/.local/bin/magnt`. Setup leaves it alone if it cannot verify
 the launcher. If you recognize the link, restore it to the selected
 profile and run that profile's setup command, for example
-`~/.nix-profile/bin/rea setup`. Check that the client now names the
+`~/.nix-profile/bin/magnt setup`. Check that the client now names the
 profile command before removing the link again.
 
-Both `rea` and `rea-agents` use the packaged Node.js
+Both `magnt` and `magnt` use the packaged Node.js
 runtime and procps, including when an agent starts with a minimal search path.
 Bring your own analysis tools. The package omits the optional Frida binding.
 Hopper installation and individual providers need separate host checks.
@@ -372,103 +372,103 @@ depends on missing helpers.
 
 ### Declarative NixOS installation
 
-Add `inputs.rea.url = "github:morluto/rea";` to your system flake. Include
-`rea` in its output arguments and add the following entries to the
+Add `inputs.magnt.url = "github:morluto/rea";` to your system flake. Include
+`magnt` in its output arguments and add the following entries to the
 `modules` list of your `nixosSystem`.
 
 ```nix
-rea.nixosModules.default
-{ programs.rea.enable = true; }
+magnt.nixosModules.default
+{ programs.magnt.enable = true; }
 ```
 
 Rebuild the system using your usual NixOS workflow. This puts both commands
 on the system path. It leaves home directories and client configuration
-alone. Each user can run `rea setup` to select their agents. Set
-`programs.rea.package` to use a different REA derivation. To update the
-default package, run `nix flake update rea` in the system flake, rebuild
+alone. Each user can run `magnt setup` to select their agents. Set
+`programs.magnt.package` to use a different magnt derivation. To update the
+default package, run `nix flake update magnt` in the system flake, rebuild
 and rerun setup.
 
 To install for one user, add the package to that user's NixOS configuration.
-This example assumes your module has `pkgs` and the `rea` flake input in
+This example assumes your module has `pkgs` and the `magnt` flake input in
 scope. Replace `alice` with the account name.
 
 ```nix
-users.users.alice.packages = [ rea.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+users.users.alice.packages = [ magnt.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 ```
 
-After rebuilding, run `rea setup` as that user. The saved command follows
+After rebuilding, run `magnt setup` as that user. The saved command follows
 the user's profile under `/etc/profiles/per-user` when that is the launcher
 on the search path.
 
-To test the module from a REA checkout without changing your system, run
+To test the module from a magnt checkout without changing your system, run
 `nix build .#nixos-test --no-link -L`. This optional check boots a NixOS
 guest with 3 GiB of RAM. It runs setup twice as an ordinary user, starts
 the saved MCP command with an empty tool search path, inspects an ELF file
 and checks that updates stay with Nix. A second user checks the per-user
 launcher. A third user runs setup through a temporary symlink, removes
-it and runs `nix profile upgrade rea` against a local test flake. The
+it and runs `nix profile upgrade magnt` against a local test flake. The
 saved commands must still work after the upgrade and rollback. The
 guest uses `--impure` to select prebuilt packages from its offline store.
 A normal installation does not need that flag.
-The guest also activates a NixOS specialisation with a different REA
+The guest also activates a NixOS specialisation with a different magnt
 package and returns to the booted system. The first user's saved MCP
 command must launch the selected package after each switch.
-A fourth user removes an XDG profile entry before uninstalling REA.
-The guest checks that rolling back the profile lets `rea uninstall` remove
+A fourth user removes an XDG profile entry before uninstalling magnt.
+The guest checks that rolling back the profile lets `magnt uninstall` remove
 the three client registrations while preserving an unrelated server.
 The first run can download the NixOS system and QEMU. Software
 emulation works when KVM is unavailable.
 
 ### Home Manager
 
-Add the same `rea` input to your flake. In the `modules` list of your
-`homeManagerConfiguration`, enable REA for that user.
+Add the same `magnt` input to your flake. In the `modules` list of your
+`homeManagerConfiguration`, enable magnt for that user.
 
 ```nix
-rea.homeModules.default
-{ programs.rea.enable = true; }
+magnt.homeModules.default
+{ programs.magnt.enable = true; }
 ```
 
-The module adds REA to `home.packages` and leaves your client files alone.
-Set `programs.rea.package` to use a different derivation. With Home Manager
-inside NixOS, import `rea.homeModules.default` in the user's home module.
+The module adds magnt to `home.packages` and leaves your client files alone.
+Set `programs.magnt.package` to use a different derivation. With Home Manager
+inside NixOS, import `magnt.homeModules.default` in the user's home module.
 
-Before running setup, compare `command -v rea` with the launcher you
+Before running setup, compare `command -v magnt` with the launcher you
 want your clients to follow.
 
-| Home Manager installation                                  | Launcher                                                    |
-| ---------------------------------------------------------- | ----------------------------------------------------------- |
-| NixOS with `home-manager.useUserPackages = true`           | `/etc/profiles/per-user/$USER/bin/rea`                      |
-| User profile with Nix's `use-xdg-base-directories` enabled | `${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile/bin/rea` |
-| Default user profile                                       | `$HOME/.nix-profile/bin/rea`                                |
+| Home Manager installation                                  | Launcher                                                      |
+| ---------------------------------------------------------- | ------------------------------------------------------------- |
+| NixOS with `home-manager.useUserPackages = true`           | `/etc/profiles/per-user/$USER/bin/magnt`                      |
+| User profile with Nix's `use-xdg-base-directories` enabled | `${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile/bin/magnt` |
+| Default user profile                                       | `$HOME/.nix-profile/bin/magnt`                                |
 
-If your shell finds `/run/current-system/sw/bin/rea` first, run the user
+If your shell finds `/run/current-system/sw/bin/magnt` first, run the user
 profile's launcher by its full path. For example, run
-`"$HOME/.nix-profile/bin/rea" setup` for the default profile. A saved
+`"$HOME/.nix-profile/bin/magnt" setup` for the default profile. A saved
 user command stays on that path even if you later remove the user
 package and the shell finds the system copy.
 
 You can also add the package directly. Pass the input to your home
-module with `extraSpecialArgs = { inherit rea; };`.
+module with `extraSpecialArgs = { inherit magnt; };`.
 
 ```nix
-{ pkgs, rea, ... }:
+{ pkgs, magnt, ... }:
 
 {
-  home.packages = [ rea.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+  home.packages = [ magnt.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 }
 ```
 
-Apply the configuration, check `command -v rea` and run `rea setup` as
+Apply the configuration, check `command -v magnt` and run `magnt setup` as
 your user. When you use the Home Manager profile launcher, the saved MCP
 command follows the profile across generations. After switching packages
 or returning to an earlier generation, restart the client to pick up the
-selected REA and Node runtime. Rerun setup to refresh the bundled skill.
+selected magnt and Node runtime. Rerun setup to refresh the bundled skill.
 
-From a REA checkout, run
+From a magnt checkout, run
 `nix build --no-link -L --file nix/test-home-manager.nix vm` to test
 both Home Manager setups in a NixOS guest. The guest switches the
-managed user to a different REA package while a system copy is on the
+managed user to a different magnt package while a system copy is on the
 search path. It then removes the user's copy. The shell finds the system
 copy, but the saved MCP command still points to the missing user launcher.
 Restoring the original configuration makes the saved command work again
@@ -481,12 +481,12 @@ From the repository root, build the package and check the installed commands.
 ```sh
 nix build . -L
 nix run . -- --version
-./result/bin/rea mcp doctor --json
+./result/bin/magnt mcp doctor --json
 ```
 
 To keep this checkout's version, run `nix profile add .` and then run
-`rea setup` from the profile. When you run `./result/bin/rea setup`
-directly, REA records the verified package and runtime in the Nix store.
+`magnt setup` from the profile. When you run `./result/bin/magnt setup`
+directly, magnt records the verified package and runtime in the Nix store.
 Removing the build link no longer breaks that command while both store
 paths exist. To follow profile upgrades, run setup from the profile
 instead. If a saved command still mentions `result`, rerun setup before
@@ -494,9 +494,9 @@ removing the link.
 
 ### Remove a Nix installation
 
-To switch profiles, run setup from the new profile. To remove REA from
-your agents, run `rea uninstall` while the saved launcher still works.
-This removes [REA-owned user registrations and skills](#diagnose-update-and-remove)
+To switch profiles, run setup from the new profile. To remove magnt from
+your agents, run `magnt uninstall` while the saved launcher still works.
+This removes [magnt-owned user registrations and skills](#diagnose-update-and-remove)
 across clients. It leaves the Nix package installed.
 
 If you enabled Nix's `use-xdg-base-directories` setting, the profile
@@ -505,23 +505,23 @@ directory, use `~/.local/state/nix/profile/bin`. Run uninstall from the
 same profile you used for setup.
 
 For a personal installation, check the entry name with `nix profile list`
-and run `nix profile remove rea` if the name is `rea`. For a declarative
+and run `nix profile remove magnt` if the name is `magnt`. For a declarative
 installation, remove the module setting or per-user package and rebuild.
 
-If you removed the package first, restore REA at the same profile path
-before running `rea uninstall`. Without that launcher, another copy of REA
-can leave client registrations behind. If you used `rea uninstall --json`,
+If you removed the package first, restore magnt at the same profile path
+before running `magnt uninstall`. Without that launcher, another copy of magnt
+can leave client registrations behind. If you used `magnt uninstall --json`,
 check each client for `retained` even when the overall status is `complete`.
 Rerun uninstall after restoring the launcher, then remove the package.
 
 ### Updating the Nix package
 
 Nix uses the URLs and integrity hashes in `package-lock.json`. Commit the
-lockfile with dependency changes. A REA version bump alone needs no Nix
+lockfile with dependency changes. A magnt version bump alone needs no Nix
 hash update. Nix skips downloads for optional packages that exclude the
 target operating system, CPU or C library. The complete lockfile stays
 available to npm during the offline install. The installed check compares
-the selection with the platform rules in REA's pinned npm.
+the selection with the platform rules in magnt's pinned npm.
 
 Edits to `src` tests and fixtures excluded by
 `tsconfig.build.json` or to CI helpers under `scripts/ci` leave the package
@@ -530,19 +530,19 @@ source unchanged. The toolchain still reads the npm integrity pin from
 
 Run `nix flake check -L` on each supported Linux architecture
 to build the package and test the installed commands. The build checks the
-Cursor skill against its source, then runs REA's package checks on the
+Cursor skill against its source, then runs magnt's package checks on the
 unpacked files. If an asset is missing, check both the source file list in
 `nix/package.nix` and the `files` list in `package.json`.
 
-## Limit REA to one project or agent profile
+## Limit magnt to one project or agent profile
 
-Claude Code setup normally adds REA to every project in the active profile.
-The options below limit which sessions discover REA. Filesystem and network
+Claude Code setup normally adds magnt to every project in the active profile.
+The options below limit which sessions discover magnt. Filesystem and network
 access still follow the account's permissions.
 
 If you already ran setup for the default profile and want to remove that
-copy, back up `~/.claude.json` and the REA skill. With `CLAUDE_CONFIG_DIR`
-unset, run `claude mcp remove --scope user rea` and remove the REA-managed
+copy, back up `~/.claude.json` and the magnt skill. With `CLAUDE_CONFIG_DIR`
+unset, run `claude mcp remove --scope user magnt` and remove the magnt-managed
 `~/.claude/skills/reverse-engineer-anything` directory. Keep unrelated
 registrations and skills.
 
@@ -550,12 +550,12 @@ registrations and skills.
 On Linux or macOS, run:
 
 ```bash
-export CLAUDE_CONFIG_DIR="$HOME/.claude-rea"
-npx rea-agents setup --client claude_code
+export CLAUDE_CONFIG_DIR="$HOME/.claude-magnt"
+npx magnt setup --client claude_code
 claude
 ```
 
-In PowerShell, use `$env:CLAUDE_CONFIG_DIR = Join-Path $HOME ".claude-rea"`
+In PowerShell, use `$env:CLAUDE_CONFIG_DIR = Join-Path $HOME ".claude-magnt"`
 in place of the `export` line. Keep that variable set for profile checks,
 updates, and removal. Close the terminal to return to your normal environment.
 Setup writes the registration to `$CLAUDE_CONFIG_DIR/.claude.json` and the
@@ -563,18 +563,18 @@ skill to its `skills` directory. A new profile may need
 [Claude Code authentication](https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts).
 
 Run `claude mcp list` in that terminal to verify the registration, or run
-`npx rea-agents doctor --client claude_code --skill --json` to check the skill
-too. To update the profile, run `npx rea-agents@latest setup --client claude_code` there, review the
-plan, and restart Claude Code. To remove it, back up the profile's REA skill,
-run `claude mcp remove --scope user rea`, and remove
+`npx magnt doctor --client claude_code --skill --json` to check the skill
+too. To update the profile, run `npx magnt@latest setup --client claude_code` there, review the
+plan, and restart Claude Code. To remove it, back up the profile's magnt skill,
+run `claude mcp remove --scope user magnt`, and remove
 `$CLAUDE_CONFIG_DIR/skills/reverse-engineer-anything`.
 
-**One project.** Install REA without selecting Claude Code in setup. With
+**One project.** Install magnt without selecting Claude Code in setup. With
 `CLAUDE_CONFIG_DIR` unset, run this from the project directory. Substitute the
 absolute runtime and script paths from your installation or a setup dry run.
 
 ```bash
-claude mcp add --scope local rea -- "/absolute/path/to/node" "/absolute/path/to/rea/scripts/rea.mjs" mcp
+claude mcp add --scope local magnt -- "/absolute/path/to/node" "/absolute/path/to/magnt/scripts/magnt.mjs" mcp
 ```
 
 On Windows use absolute Windows paths and quote paths with spaces. Claude Code
@@ -582,9 +582,9 @@ stores `local` entries for that directory in `~/.claude.json`. Its `project`
 scope writes a shareable `.mcp.json` into the repository. The local
 registration does not install the bundled skill.
 
-Run `claude mcp list` from the project to check the registration. REA's
+Run `claude mcp list` from the project to check the registration. magnt's
 `doctor`, `update`, and `uninstall` manage user-level Claude Code entries.
-To remove a local entry, run `claude mcp remove --scope local rea` from that
+To remove a local entry, run `claude mcp remove --scope local magnt` from that
 project with the profile variable unset. To update it, back up the entry and
 its overrides, remove it, then add it with the new absolute paths. Restore
 its environment using `mcp add --env NAME=value` and retain other metadata
@@ -601,13 +601,13 @@ For a Windows x64 package with its own Node.js runtime, see
 [Windows portable preparation](portable-windows.md). The destination needs
 any analysis engines your task uses.
 
-### Run REA from a checkout
+### Run magnt from a checkout
 
 Build the checkout with the Node.js version in `.nvmrc`.
 
 ```bash
 git clone https://github.com/morluto/rea.git
-cd rea
+cd magnt
 npm ci --include=dev
 npm run build:cached
 ```
@@ -616,8 +616,8 @@ Use `npm run build:direct` on hosts such as FreeBSD without a Turborepo binary.
 [Windows source checkouts](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#windows-source-checkouts)
 need an extra step for the native addon.
 
-Run `npm link` to put the checkout's `rea` on `PATH`, or run
-`node /absolute/path/to/rea/scripts/rea.mjs` with your command. Run setup
+Run `npm link` to put the checkout's `magnt` on `PATH`, or run
+`node /absolute/path/to/magnt/scripts/magnt.mjs` with your command. Run setup
 through that same entrypoint to register the checkout. Run package-runner
 commands outside it to avoid npm selecting the local package.
 
@@ -634,7 +634,7 @@ npx skills add morluto/rea --skill reverse-engineer-anything
 
 This installs the agent instructions and references. Follow the skill's
 [connection guide](https://github.com/morluto/rea/blob/main/.agents/skills/reverse-engineer-anything/SKILL.md#connect-only-when-needed)
-when a task needs MCP. If you run REA setup, use `--skill=false` to keep the
+when a task needs MCP. If you run magnt setup, use `--skill=false` to keep the
 separately installed copy under its own manager.
 
 Check [task readiness](#check-readiness-for-your-task) if a tool is missing,
@@ -642,7 +642,7 @@ or run a [one-off CLI command](#one-off-cli-use) while MCP is unavailable.
 
 ## Supported agents
 
-Setup can configure these clients for REA's local MCP server. Grok Bot uses a manual
+Setup can configure these clients for magnt's local MCP server. Grok Bot uses a manual
 hosted connector; see [its configuration](client-configuration.md#other-client-settings).
 
 | Client                    | `--client` value        |
@@ -694,8 +694,8 @@ hosted connector; see [its configuration](client-configuration.md#other-client-s
 
 Some clients require a minimum release.
 `droid`, `dsh`, `kimi`, `qoder`, `trae`, `workbuddy` and `zcode` require
-`rea-agents@6.5.0` or later. `freebuff` requires 6.8.0 or later; older releases
-reject `rea setup --client freebuff` as an unsupported client. `lm_studio`
+`magnt@6.5.0` or later. `freebuff` requires 6.8.0 or later; older releases
+reject `magnt setup --client freebuff` as an unsupported client. `lm_studio`
 requires a release after 6.8.0. `cline_vscode`, `cline_vscode_insiders`,
 `cline_vscodium`, `cline_cursor`, `cline_windsurf`, `kiro`, `mastracode`, `zed`,
 `amp`, `mcporter`, `fx`, `junie`, `goose` and `kilo` require a release after
@@ -708,19 +708,19 @@ configuration paths, profiles, trust policies, and schema-limit workarounds.
 
 ### Mistral Vibe CLI
 
-`rea setup --client vibe` manages a named `[[mcp_servers]]` stdio entry in
-`~/.vibe/config.toml` (or `$VIBE_HOME/config.toml`). To register REA manually
-when `rea` is on `PATH`:
+`magnt setup --client vibe` manages a named `[[mcp_servers]]` stdio entry in
+`~/.vibe/config.toml` (or `$VIBE_HOME/config.toml`). To register magnt manually
+when `magnt` is on `PATH`:
 
 ```bash
-vibe mcp add rea --transport stdio --command rea --arg mcp
+vibe mcp add magnt --transport stdio --command magnt --arg mcp
 ```
 
 Setup writes user-level configuration only (not project `.vibe/config.toml` or
 remote admin configuration). When `enable_mcp = false` is set in `config.toml`
 (or `VIBE_ENABLE_MCP` disables MCP), Vibe blocks MCP tools and native
 registration commands; setup refuses to report a usable registration and
-`rea doctor` explains why it is unavailable. See
+`magnt doctor` explains why it is unavailable. See
 [Mistral Vibe CLI configuration](client-configuration.md#mistral-vibe-cli) for
 details and limits.
 
@@ -730,7 +730,7 @@ See [the Cordis patch and launcher setup](client-configuration.md#deepseek-harne
 
 ### llama.cpp
 
-llama-server can launch REA through its native stdio MCP configuration. This is
+llama-server can launch magnt through its native stdio MCP configuration. This is
 a manual connection, not an automatic setup client ID. See the
 [local model setup](client-configuration.md#llamacpp).
 
@@ -740,21 +740,21 @@ See [OpenCode, Grok Build, and Grok Bot settings](client-configuration.md#other-
 
 ## Hopper
 
-Hopper is separate commercial software. REA can use its free demo or an
-existing paid license. REA reuses an existing installation and leaves it
-installed when you uninstall REA.
+Hopper is separate commercial software. magnt can use its free demo or an
+existing paid license. magnt reuses an existing installation and leaves it
+installed when you uninstall magnt.
 
-Run `rea setup` to review and approve installation. For an unattended install
-you have approved, run `rea setup --yes --install-hopper`. Verify the result:
+Run `magnt setup` to review and approve installation. For an unattended install
+you have approved, run `magnt setup --yes --install-hopper`. Verify the result:
 
 ```sh
-rea doctor --provider hopper --json
+magnt doctor --provider hopper --json
 ```
 
 - **macOS.** Automatic installation supports macOS 12 and later, subject to
   the Hopper release's own minimum. Setup verifies the official DMG and
   installs the app under `~/Applications`. Complete Hopper's demo or license
-  prompt before using REA. If setup reports `incompatible_host_version`,
+  prompt before using magnt. If setup reports `incompatible_host_version`,
   use a compatible existing Hopper build with `HOPPER_LAUNCHER_PATH` or
   update macOS.
 - **Linux x86-64.** Automatic installation supports Ubuntu 24.04+, Fedora 41+,
@@ -764,12 +764,12 @@ rea doctor --provider hopper --json
 
 On Linux, setup checks the publisher signature and launcher digest before
 installing the official package. Approved setup retains the archive, key and
-metadata in `${XDG_CACHE_HOME:-$HOME/.cache}/rea/hopper-releases/` for offline
+metadata in `${XDG_CACHE_HOME:-$HOME/.cache}/magnt/hopper-releases/` for offline
 verification. To repair a damaged owned cache entry, rerun setup and review
 the repair plan. An older installed build without retained evidence may need
 an approved update when the feed only provides the current package.
 
-REA starts its own private Xvfb display for the Linux demo. If the package is
+magnt starts its own private Xvfb display for the Linux demo. If the package is
 installed but the provider is unavailable, check `hopper-demo-runtime` in
 doctor. On Ubuntu, Hopper needs a shared Python library matching the system
 interpreter. Approved setup can install the matching package. On a minimal
@@ -792,10 +792,10 @@ absolute launcher path reported by doctor:
 
 ```bash
 export HOPPER_LAUNCHER_PATH=/absolute/path/to/Hopper
-rea doctor --provider hopper --json
+magnt doctor --provider hopper --json
 ```
 
-Run `rea setup` and restart the agent if its registration needs the new path.
+Run `magnt setup` and restart the agent if its registration needs the new path.
 On Linux, inspect the library dependencies of your installed Hopper launcher
 if the file exists but won't start:
 
@@ -803,9 +803,9 @@ if the file exists but won't start:
 ldd /absolute/path/to/Hopper | grep 'not found'
 ```
 
-If Hopper opens but REA never connects, check for a pending demo, license, or
+If Hopper opens but magnt never connects, check for a pending demo, license, or
 loader dialog. Hopper's startup allowance defaults to 120 seconds. For a large
-target, set `REA_HOPPER_STARTUP_TIMEOUT_MS` in REA's environment or update
+target, set `MAGNT_HOPPER_STARTUP_TIMEOUT_MS` in magnt's environment or update
 `hopper.startup_timeout_ms` for the next MCP startup. Allow for the client's
 tool-call deadline too. See
 [analysis settings](../reference/limits-and-recovery.md#runtime-settings-through-mcp).
@@ -814,7 +814,7 @@ On macOS, check the reported reason before retrying:
 
 - **Automation denied.** Under **Privacy & Security → Automation**, authorize
   the app macOS identifies as responsible. If the client disclaims responsibility
-  and leaves the request attributed to its runtime, start REA from an
+  and leaves the request attributed to its runtime, start magnt from an
   authorizable client such as Claude Code or Terminal. A hardened app needs
   the Apple Events entitlement before macOS can prompt.
 - **Launcher argument encoding.** Use launcher paths and loader arguments
@@ -826,59 +826,59 @@ On macOS, check the reported reason before retrying:
   Match the library's architecture to Hopper's. Doctor can inspect the file.
   Verify startup to establish what Hopper actually loads. See
   [the Python startup report](https://github.com/morluto/rea/issues/7954).
-- **Saved `.hop` database.** macOS Hopper won't start the REA bridge through
+- **Saved `.hop` database.** macOS Hopper won't start the magnt bridge through
   its database-open route. Use the original executable. Only supported Linux
   demo launches can open a saved database.
 
-REA opens its own Hopper document rather than attaching to a GUI document.
+magnt opens its own Hopper document rather than attaching to a GUI document.
 Linux reserves one demo application per user. If a competing session owns it,
 use or close the named session before starting another. On macOS the
 `Executing Python Script...` overlay can remain visible while the bridge is
 connected. Use `close_binary` when finished. Export Evidence first if you need
-it after ending the REA process.
+it after ending the magnt process.
 
-On explicit close or target switch, REA closes its document. A normal MCP
+On explicit close or target switch, magnt closes its document. A normal MCP
 shutdown leaves an ordinary macOS document open, while a document backed by a
 prepared image closes with that image. The owned Linux demo stops on close.
-If REA reports `cleanup_incomplete`, inspect the named resources and retry
+If magnt reports `cleanup_incomplete`, inspect the named resources and retry
 `close_binary` on the same connection. If the matching bridge never becomes
 available, inspect and close the reported Hopper document before ending that
 connection.
 
-For a universal Mach-O, Hopper receives the slice REA selected. Evidence
+For a universal Mach-O, Hopper receives the slice magnt selected. Evidence
 offsets refer to the original container. If selection is unresolved, use an
 explicitly extracted thin image. To override the loader, set
-`HOPPER_LOADER_ARGS_JSON` to an array of strings in REA's environment.
+`HOPPER_LOADER_ARGS_JSON` to an array of strings in magnt's environment.
 An empty array uses the derived arguments. See
 [Hopper analysis behavior](../guides/native/native-investigation.md#hopper-analysis-behavior).
 
 ### Hopper in CI
 
-REA's unattended Linux path is validated against Hopper's offered demo mode.
-A paid license is not required for that path, and REA does not read, install, or
+magnt's unattended Linux path is validated against Hopper's offered demo mode.
+A paid license is not required for that path, and magnt does not read, install, or
 automate license credentials. Licensed Hopper installations remain supported,
 but license activation is an operator-owned prerequisite rather than part of
-REA setup.
+magnt setup.
 
 macOS requires Hopper's first-run UI to be completed in the same user session
-that will run REA: choose the demo mode or activate an existing license before
+that will run magnt: choose the demo mode or activate an existing license before
 starting an unattended job. Ephemeral macOS runners therefore need a
 pre-provisioned user session or a deliberate interactive bootstrap step.
 
 When Hopper cannot start in CI, run
-`rea doctor --provider hopper --json` in the failing runner.
+`magnt doctor --provider hopper --json` in the failing runner.
 Structured failures distinguish private-display dependencies, an unsupported
 demo dialog or build, process-ownership conflicts, and an early lifecycle exit.
 Once launcher authentication succeeds, an absent first-run dialog is reported as
 `demo_dialog_absent` rather than a build or publisher rejection. The watcher
-waits 10 seconds by default. Set `REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS` in the
-environment that starts REA to a positive decimal integer of milliseconds from
+waits 10 seconds by default. Set `MAGNT_HOPPER_DEMO_DIALOG_TIMEOUT_MS` in the
+environment that starts magnt to a positive decimal integer of milliseconds from
 1 to 2147483647 when a slower host needs a longer window. An invalid value is
 `invalid_dialog_timeout`: the error names that setting, shows the rejected
 value and its source, lists the allowed range, and asks you to correct the
-setting and restart REA.
+setting and restart magnt.
 If a private-display probe times out or is cancelled and its process cleanup
-fails, REA retains that exact probe owner and reports `cleanup_incomplete`.
+fails, magnt retains that exact probe owner and reports `cleanup_incomplete`.
 Session close retries the probe before releasing its cleanup marker; doctor
 uses its own retained resource scope for the same retry. A probe timeout whose
 process has already been released remains an ordinary startup diagnostic.
@@ -889,7 +889,7 @@ copying license secrets into logs, or killing unrelated Hopper processes.
 
 Use your own Ghidra installation on Linux or macOS (x64 or arm64), or see
 [experimental Windows x64 support](../providers/windows-ghidra-p0.md).
-REA requires Ghidra 12.x starting at 12.2, a 64-bit full JDK in the range
+magnt requires Ghidra 12.x starting at 12.2, a 64-bit full JDK in the range
 declared by that Ghidra release, and a native decompiler for the host. The
 bridge was verified with Ghidra 12.2 and JDK 25. Match the JDK to the host OS
 and CPU, including on Apple silicon. Linux also needs
@@ -900,8 +900,8 @@ On Linux or macOS, extract Ghidra and install the JDK, then run:
 ```bash
 export GHIDRA_INSTALL_DIR=/absolute/path/to/ghidra_12.2_PUBLIC
 export JAVA_HOME=/absolute/path/to/jdk-25 # optional if java/javac are on PATH
-rea doctor --provider ghidra --json
-rea setup
+magnt doctor --provider ghidra --json
+magnt setup
 ```
 
 On Windows, set the paths in PowerShell:
@@ -909,8 +909,8 @@ On Windows, set the paths in PowerShell:
 ```powershell
 $env:GHIDRA_INSTALL_DIR = "C:\tools\ghidra_12.2_PUBLIC"
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-25"
-rea doctor --provider ghidra --json
-rea setup
+magnt doctor --provider ghidra --json
+magnt setup
 ```
 
 Review the setup plan and restart the agents it changes. Setup can save the
@@ -923,7 +923,7 @@ If doctor reports a problem, check the named prerequisite.
   `Ghidra/application.properties` and `support/analyzeHeadless` (or
   `analyzeHeadless.bat`). Restore damaged properties from the selected release.
   An explicit `GHIDRA_INSTALL_DIR` takes precedence even if it fails validation.
-  With the setting unset, REA can find a Ghidra tree from `ghidra` or
+  With the setting unset, magnt can find a Ghidra tree from `ghidra` or
   `ghidraRun` on `PATH` without running the launcher.
 - **Java.** Set `JAVA_HOME` to a matching full JDK that includes `javac`. On
   macOS, the Homebrew formula's `libexec/openjdk.jdk/Contents/Home` is one
@@ -955,7 +955,7 @@ The first Ghidra-backed query starts import and analysis. It has a 330-second
 startup allowance by default. For a slow CLI import, allow more time:
 
 ```sh
-REA_GHIDRA_STARTUP_TIMEOUT_MS=1800000 rea analyze /absolute/path/to/app.exe --provider ghidra --json
+MAGNT_GHIDRA_STARTUP_TIMEOUT_MS=1800000 magnt analyze /absolute/path/to/app.exe --provider ghidra --json
 ```
 
 For MCP, use `ghidra.startup_timeout_ms` in `update_analysis_settings` and
@@ -964,7 +964,7 @@ before retrying. See
 [first-query deadlines and recovery](../reference/mcp-contracts.md#ghidra-first-query-deadlines-and-recovery)
 for restart and close/reopen behavior.
 
-To limit a single decompile, use `REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS`.
+To limit a single decompile, use `MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS`.
 Under MCP, use `ghidra.decompile_timeout_seconds` for newly accepted calls.
 A bulk operation can attempt several functions in sequence. Split it into
 smaller batches or allow enough time for all attempts. See
@@ -973,12 +973,12 @@ smaller batches or allow enough time for all attempts. See
 An active MCP session reuses its Program across queries. For repeated CLI
 commands, use an [owned checkpoint](#automatically-checkpoint-an-owned-ghidra-program)
 for supported stock imports, or [reuse an existing project](#reuse-an-existing-ghidra-project)
-for a Program analyzed with custom settings. A REA `--snapshot` retains
+for a Program analyzed with custom settings. A magnt `--snapshot` retains
 query results, so a query it lacks still needs the provider.
 
 ### Missing macOS native decompiler
 
-If `rea doctor --json` reports `native_decompiler` as missing on macOS x64 or
+If `magnt doctor --json` reports `native_decompiler` as missing on macOS x64 or
 arm64, the official release archive does not ship a macOS decompiler. Ghidra
 12.2's `ghidra_12.2_PUBLIC_20261016.zip` includes only `os/linux_x86_64` and
 `os/win_x86_64`, the same gap tracked in
@@ -994,7 +994,7 @@ decompiler_dir="$GHIDRA_INSTALL_DIR/Ghidra/Features/Decompiler/os/mac_x86_64"
 mkdir -p "$decompiler_dir"
 test ! -e "$decompiler_dir/decompile" && test ! -L "$decompiler_dir/decompile" &&
   install -m 755 ghidra_opt "$decompiler_dir/decompile"
-rea doctor --json
+magnt doctor --json
 ```
 
 The copy step requires the destination to be absent and preserves an existing
@@ -1003,7 +1003,7 @@ decompiler. This recipe is specific to macOS x64: the
 explicitly selects `-arch x86_64` on Darwin. For a Gradle
 build, follow the matching release's
 [native component instructions](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/GhidraDocs/GettingStarted.md#building-native-components).
-REA accepts the matching executable under either `os/<platform>/` or
+magnt accepts the matching executable under either `os/<platform>/` or
 `build/os/<platform>/`; it does not build the component during setup or diagnosis.
 
 ### macOS arm64 native decompiler
@@ -1021,13 +1021,13 @@ decompiler_dir="$GHIDRA_INSTALL_DIR/Ghidra/Features/Decompiler/os/mac_arm_64"
 mkdir -p "$decompiler_dir"
 test ! -e "$decompiler_dir/decompile" && test ! -L "$decompiler_dir/decompile" &&
   install -m 755 ghidra_opt "$decompiler_dir/decompile"
-rea doctor --json
+magnt doctor --json
 ```
 
 Verified on Ghidra 12.2 on macOS 26.3 arm64 with Apple clang 21: the build
 produced a Mach-O arm64 `ghidra_opt`, the doctor check
 `ghidra-native_decompiler` turned healthy with "reports mach-o arm64, which
-matches darwin/arm64", and `rea decompile` on an arm64 Mach-O returned
+matches darwin/arm64", and `magnt decompile` on an arm64 Mach-O returned
 decompiled C through the headless provider. The JDK is not needed for the make
 step, only for the Ghidra provider. The Darwin block also sets
 `ADDITIONAL_FLAGS=-mmacosx-version-min=10.6 -w`, which Apple clang 21 accepts.
@@ -1039,11 +1039,11 @@ If your toolchain rejects that deployment-target flag, retry the make with
 On Linux or macOS, choose an absolute directory private to your user:
 
 ```bash
-export REA_GHIDRA_CHECKPOINT_DIR=/absolute/rea-checkpoints
-rea decompile /absolute/target/app --procedure entry --provider ghidra --json
+export MAGNT_GHIDRA_CHECKPOINT_DIR=/absolute/rea-checkpoints
+magnt decompile /absolute/target/app --procedure entry --provider ghidra --json
 ```
 
-For MCP, set the same variable in the server environment and restart REA.
+For MCP, set the same variable in the server environment and restart magnt.
 The first successful import saves a packed Program (`.gzf`). Later sessions
 restore it without auto-analysis. Normal close saves changed metadata.
 Recovery reaches the last successful save. First-time auto-analysis must
@@ -1054,7 +1054,7 @@ Windows, special loader profiles, existing projects, or analysis overrides
 including custom language, analyzer, seed, and extension settings. Target
 bytes and the analysis profile, including an admitted sibling dSYM, identify
 the saved Program. Results say whether they created fresh analysis or loaded
-a checkpoint. A REA query snapshot is separate. After saving metadata changes,
+a checkpoint. A magnt query snapshot is separate. After saving metadata changes,
 reopen without an older snapshot if its analysis identity no longer matches.
 
 Each session restores a private copy. Edit a target in one session at a time.
@@ -1069,8 +1069,8 @@ A failed write leaves the last saved Program available. Fix the reported
 storage problem and retry close. If the checkpoint is damaged or cannot be
 verified, preserve it for repair or select a fresh directory.
 
-Save waits default to 30,000 ms. Set `REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS` to
-an integer from 50 to 600,000 ms and restart REA to change the wait. Keep it
+Save waits default to 30,000 ms. Set `MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS` to
+an integer from 50 to 600,000 ms and restart magnt to change the wait. Keep it
 within the client's tool-call deadline. Doctor reports invalid values.
 
 To verify real Ghidra behavior from a source checkout, run
@@ -1080,30 +1080,30 @@ To verify real Ghidra behavior from a source checkout, run
 ### Reuse an existing Ghidra project
 
 For repeated investigations, select an expanded local project marker with
-`REA_GHIDRA_PROJECT_PATH=/absolute/projects/app-analysis.gpr`. Both CLI and MCP
-use this shared selection. `REA_GHIDRA_PROGRAM_NAME` selects one exact program
+`MAGNT_GHIDRA_PROJECT_PATH=/absolute/projects/app-analysis.gpr`. Both CLI and MCP
+use this shared selection. `MAGNT_GHIDRA_PROGRAM_NAME` selects one exact program
 in the project root; when omitted it defaults to the selected target's filename.
 Paths, globs and command flags are not program names. The matching `.rep`
 directory must be present; restore `.grez` archives with Ghidra first.
 
 When a Ghidra launch setting is invalid, such as a project path that is not a
-`.gpr` marker, REA still starts and its other tools work. This covers
-`GHIDRA_INSTALL_DIR`, `JAVA_HOME` and the `REA_GHIDRA_*` project, checkpoint,
-import and analysis settings. REA applies none of them until the invalid one is
+`.gpr` marker, magnt still starts and its other tools work. This covers
+`GHIDRA_INSTALL_DIR`, `JAVA_HOME` and the `MAGNT_GHIDRA_*` project, checkpoint,
+import and analysis settings. magnt applies none of them until the invalid one is
 corrected: Ghidra is unavailable with `open_options_invalid`, never a fresh
 import in place of the selected project. `binary_session`, an explicit Ghidra
-request and `rea doctor` name the setting. Automatic selection can still use
+request and `magnt doctor` name the setting. Automatic selection can still use
 another ready engine; each result's `provider_selection` then records that Ghidra
-was refused. Correct the setting and restart REA. Invalid settings shared by the
+was refused. Correct the setting and restart magnt. Invalid settings shared by the
 whole server still stop startup.
 
 Ghidra opens a project only for the user recorded as its owner, and a project
-copied from another user account or machine keeps that owner. REA reports this
-refusal as `configuration_invalid` for `REA_GHIDRA_PROJECT_PATH` and names the
+copied from another user account or machine keeps that owner. magnt reports this
+refusal as `configuration_invalid` for `MAGNT_GHIDRA_PROJECT_PATH` and names the
 recorded owner. To use the project, have its owner archive it in Ghidra
 (**File > Archive Current Project**) and restore the archive as the user that
-runs REA (**File > Restore Project**). The restoring user owns the restored
-project. REA does not change the recorded owner.
+runs magnt (**File > Restore Project**). The restoring user owns the restored
+project. magnt does not change the recorded owner.
 
 For a `.gzf` packed program, first import it into a new Ghidra project in an
 existing, caller-selected directory. A packed program is not a `.grez` project
@@ -1114,29 +1114,29 @@ archive:
   -import "/absolute/program.gzf" -noanalysis
 ```
 
-Select the resulting `new-project.gpr` with `REA_GHIDRA_PROJECT_PATH`. If the
+Select the resulting `new-project.gpr` with `MAGNT_GHIDRA_PROJECT_PATH`. If the
 imported program name differs from the selected target's filename, set
-`REA_GHIDRA_PROGRAM_NAME` to the name reported by Ghidra's import. REA then
+`MAGNT_GHIDRA_PROGRAM_NAME` to the name reported by Ghidra's import. magnt then
 opens its own read-only project copy; it does not import the packed program.
 
 ```bash
-export REA_ANALYSIS_PROVIDER=ghidra
-export REA_GHIDRA_PROJECT_PATH=/absolute/projects/app-analysis.gpr
-export REA_GHIDRA_PROGRAM_NAME=app
-rea decompile /absolute/target/app --procedure entry --provider ghidra --json
+export MAGNT_ANALYSIS_PROVIDER=ghidra
+export MAGNT_GHIDRA_PROJECT_PATH=/absolute/projects/app-analysis.gpr
+export MAGNT_GHIDRA_PROGRAM_NAME=app
+magnt decompile /absolute/target/app --procedure entry --provider ghidra --json
 ```
 
 Set the same variables in the MCP server environment and restart/reconnect;
-`open_binary` still selects the original target file. `rea setup` retains these
+`open_binary` still selects the original target file. `magnt setup` retains these
 explicit settings in a saved registration. Fresh import remains the default
 when the project setting is absent. This route supports native ELF, PE and
 Mach-O programs on POSIX without provider-pinned import preparation; Windows,
 raw/DOS/DOL and special pinned-language import profiles require fresh import.
 
-REA fingerprints only the selected `.gpr`/`.rep` pair, copies it into its owned
+magnt fingerprints only the selected `.gpr`/`.rep` pair, copies it into its owned
 runtime, verifies the copied content against the committed analysis profile,
 and runs `-process <program> -noanalysis -readOnly`. Ghidra never opens or saves
-the original database; REA reads selected files only for fingerprinting and copying.
+the original database; magnt reads selected files only for fingerprinting and copying.
 This mode does not copy unrelated sibling projects, rerun repair scripts, or
 admit bridge database edits. Cleanup removes the owned copy.
 The bridge checks the program's recorded import SHA-256 against the admitted
@@ -1148,7 +1148,7 @@ reopen the target to resolve a new profile after intentionally changing it.
 
 The profile records the caller path, resolved project/name, program and content
 fingerprint. Original analysis settings and completeness remain **unknown**;
-prior annotations or edits are caller-project state, not fresh REA discoveries.
+prior annotations or edits are caller-project state, not fresh magnt discoveries.
 For supported header-selected MIPS ELF targets, the profile also binds the
 selected target's ELF metadata; it does not claim a fresh-import MIPS lane was
 used for the saved project.
@@ -1158,7 +1158,7 @@ with known omissions remains partial and also reports the unknown project histor
 Observed call edges are still available: a path to an observed caller or callee
 can be reached, but a missing path is unknown when the project's prior analysis
 cannot establish completeness.
-Saved REA seed/analyzer reports remain historical facts in retained source Evidence;
+Saved magnt seed/analyzer reports remain historical facts in retained source Evidence;
 they are not interpreted as overrides applied by this session.
 Project content participates in snapshot identity, so different project states
 cannot reuse the same profile's cached observations.
@@ -1166,12 +1166,12 @@ cannot reuse the same profile's cached observations.
 If a function selector is missing, use `list_procedures` or `search_procedures`
 to inspect the selected project's observed inventory. A missing entry does not
 prove the function is absent from the executable. To explicitly compare with a
-fresh import, start another REA process without `REA_GHIDRA_PROJECT_PATH` and
-`REA_GHIDRA_PROGRAM_NAME`; the fresh analysis will not include the selected
+fresh import, start another magnt process without `MAGNT_GHIDRA_PROJECT_PATH` and
+`MAGNT_GHIDRA_PROGRAM_NAME`; the fresh analysis will not include the selected
 project's annotations.
 
 To prepare a new project explicitly, use your existing Ghidra installation in a
-new directory you own (this writes that project; REA does not save it for you):
+new directory you own (this writes that project; magnt does not save it for you):
 
 ```bash
 mkdir /absolute/new-projects
@@ -1190,11 +1190,11 @@ Use the [heap/CPU controls](#ghidra-heap-and-cpu-controls) appropriate to the ta
 Ghidra detects the language from the executable header. To set it (for example, Borland C++ PE images):
 
 ```bash
-export REA_GHIDRA_LANGUAGE_ID="x86:LE:32:default"
-export REA_GHIDRA_COMPILER_SPEC_ID="borlandcpp"   # optional; requires a language
+export MAGNT_GHIDRA_LANGUAGE_ID="x86:LE:32:default"
+export MAGNT_GHIDRA_COMPILER_SPEC_ID="borlandcpp"   # optional; requires a language
 ```
 
-REA passes `-processor`/`-cspec`, checks both against the installation's `.ldefs`, and records them in the analysis profile. DOS imports reject an override.
+magnt passes `-processor`/`-cspec`, checks both against the installation's `.ldefs`, and records them in the analysis profile. DOS imports reject an override.
 
 Language definitions must be well-formed XML encoded as UTF-8 or BOM-marked UTF-16, with any encoding declaration matching the bytes. Literal Unicode replacement characters (U+FFFD) are accepted; malformed source bytes are rejected.
 
@@ -1203,45 +1203,45 @@ Ghidra imports little-endian ARM ELF files, including Cortex-M
 state, and its ELF loader marks code as Thumb only where `$t` mapping symbols
 or odd function-symbol addresses say so. Cortex-M cores run only Thumb code, so
 the gap matters mainly for code without those markers, such as stripped images
-and handlers reached only through the vector table. REA has no M-profile ARM
+and handlers reached only through the vector table. magnt has no M-profile ARM
 lane. As an unverified interim, select an M-profile language, which decodes in
 Thumb state by default. For ARMv6-M, ARMv7-M and ARMv7E-M cores:
 
 ```bash
-export REA_GHIDRA_LANGUAGE_ID="ARM:LE:32:Cortex"
+export MAGNT_GHIDRA_LANGUAGE_ID="ARM:LE:32:Cortex"
 ```
 
-For ARMv8-M cores, use `ARM:LE:32:v8-m` instead. REA has not verified either
+For ARMv8-M cores, use `ARM:LE:32:v8-m` instead. magnt has not verified either
 language for Cortex-M analysis. While the variable is set, it applies to every
-Ghidra import in the REA server:
+Ghidra import in the magnt server:
 
 - raw-binary, DOS, GameCube DOL and PSP opens are refused, as are opens in
   lanes that reject a different language, such as RISC-V;
-- REA asks Ghidra to import everything else in the selected ARM language,
+- magnt asks Ghidra to import everything else in the selected ARM language,
   including x86, x86-64, arm64, PowerPC and Hexagon ELF files and PE and
   Mach-O files, because it does not check that the override's processor
   matches the target.
 
-Restart REA without the variable before you analyze other targets. A future
+Restart magnt without the variable before you analyze other targets. A future
 M-profile lane may refuse it; remove the setting then.
 
 To seed code that auto-analysis cannot reach (computed jumps, pointers in data):
 
 ```bash
-export REA_GHIDRA_SEED_FILE=/absolute/path/to/seeds.tsv
+export MAGNT_GHIDRA_SEED_FILE=/absolute/path/to/seeds.tsv
 ```
 
 Each line is `address<TAB>kind[<TAB>name]`, where kind is `function`, `code` or `label` (a label needs a name). Addresses are `0x` hex in the default space; `#` lines are comments. A pre-script applies seeds before auto-analysis: functions from the highest address down, then code, then labels. The seed digest is part of the analysis profile, and the session fails if the applied seeds differ. Result limitations report the outcome counts; a seed fails when it overlaps an instruction Ghidra already decoded.
 
 Label seeds can name mapped uninitialized storage such as `.bss`; function and code seeds require initialized bytes.
 
-When Ghidra has no function for a requested procedure, the error's remediation names this seed recovery. A `resolve_containing_procedure` result of `not_in_procedure` carries it as a limitation, and an `inspect_native_instruction` result with status `not-in-listing` carries the `code` seed variant. None of these establishes that the address holds code. Seeds apply only to a fresh import, so a session with `REA_GHIDRA_PROJECT_PATH` or `REA_GHIDRA_CHECKPOINT_DIR` names the setting to unset first.
+When Ghidra has no function for a requested procedure, the error's remediation names this seed recovery. A `resolve_containing_procedure` result of `not_in_procedure` carries it as a limitation, and an `inspect_native_instruction` result with status `not-in-listing` carries the `code` seed variant. None of these establishes that the address holds code. Seeds apply only to a fresh import, so a session with `MAGNT_GHIDRA_PROJECT_PATH` or `MAGNT_GHIDRA_CHECKPOINT_DIR` names the setting to unset first.
 
 To skip a named Ghidra auto-analyzer (for example, when default auto-analysis
 stalls in one analyzer on a Swift/Objective-C arm64 Mach-O):
 
 ```bash
-export REA_GHIDRA_DISABLED_ANALYZERS="Objective-C Message Analyzer"
+export MAGNT_GHIDRA_DISABLED_ANALYZERS="Objective-C Message Analyzer"
 ```
 
 The value is a comma-separated list of exact Ghidra analyzer names. A pre-script
@@ -1254,7 +1254,7 @@ ASCII letter or digit and contains only ASCII letters, digits, spaces, periods,
 underscores, hyphens, and parentheses; at most 32 names are admitted, each at
 most 120 characters.
 
-The setting applies to every import in the REA server, but Ghidra registers
+The setting applies to every import in the magnt server, but Ghidra registers
 format-specific analyzers, such as `Objective-C Message Analyzer` or
 `Demangler Swift`, only for programs they can analyze. A name that the Ghidra
 installation provides but did not register for the selected program is not
@@ -1265,18 +1265,18 @@ that no installed analyzer provides, or an option that remains enabled, aborts
 the headless import before auto-analysis and the bridge, so a misspelled override
 cannot produce a session claiming that the analyzer was disabled. An unknown
 name is reported as `configuration_invalid` with a
-`REA_GHIDRA_DISABLED_ANALYZERS` settings entry that names the analyzer. Changing the
+`MAGNT_GHIDRA_DISABLED_ANALYZERS` settings entry that names the analyzer. Changing the
 environment requires restarting the server; reopening a target alone keeps the
 current setting. For Windows PE resource analysis, the exact name is
 `WindowsResourceReference`. Disabling an analyzer skips the facts it would have
 produced.
 
 To change one option of an analyzer instead of disabling it, set
-`REA_GHIDRA_ANALYZER_OPTIONS` to a JSON object keyed by exact analyzer name and
+`MAGNT_GHIDRA_ANALYZER_OPTIONS` to a JSON object keyed by exact analyzer name and
 then exact option name:
 
 ```bash
-export REA_GHIDRA_ANALYZER_OPTIONS='{"Non-Returning Functions - Discovered":{"Repair Flow Damage":false},"Decompiler Switch Analysis":{"Analysis Decompiler Timeout (sec)":30}}'
+export MAGNT_GHIDRA_ANALYZER_OPTIONS='{"Non-Returning Functions - Discovered":{"Repair Flow Damage":false},"Decompiler Switch Analysis":{"Analysis Decompiler Timeout (sec)":30}}'
 ```
 
 Names are the ones Ghidra shows in its Analysis Options, such as
@@ -1293,8 +1293,8 @@ A pre-script resolves every entry against the options Ghidra registered for the
 program before it sets any, so one rejected entry changes nothing. It aborts the
 import before auto-analysis when an analyzer is not installed, an option is not
 registered for the program, an option type cannot be set, or a value does not
-fit, and REA reports `configuration_invalid` with a
-`REA_GHIDRA_ANALYZER_OPTIONS` settings entry that names the analyzer and option.
+fit, and magnt reports `configuration_invalid` with a
+`MAGNT_GHIDRA_ANALYZER_OPTIONS` settings entry that names the analyzer and option.
 Each value is read back after it is set. Options of an installed analyzer that
 Ghidra did not register for the program are not applicable: the import
 continues and result limitations name them. The analysis profile commits the
@@ -1303,28 +1303,28 @@ options, sorted by analyzer and then option, in
 `+analyzer-options`, so analysis with different options never shares a profile
 or cache entry. A session whose reported options differ from the committed
 profile fails to open. Like disabled analyzers, these options apply only to a
-fresh import: they cannot be combined with `REA_GHIDRA_PROJECT_PATH` or
-`REA_GHIDRA_CHECKPOINT_DIR`, and changing them requires restarting the server.
+fresh import: they cannot be combined with `MAGNT_GHIDRA_PROJECT_PATH` or
+`MAGNT_GHIDRA_CHECKPOINT_DIR`, and changing them requires restarting the server.
 
 Ghidra's Objective-C Message Analyzer can log
 `Required Objective-C data type not found in data type manager` /
 `Try adding libobjc.dylib` when a Mach-O links Objective-C runtime symbols but
 defines no class metadata (thin Cocoa glue in a C++ binary is a common case).
 That text is non-fatal Ghidra analyzer output: auto-analysis continues, and the
-analyzer simply skips `objc_msgSend` call-target recovery. REA's headless import
+analyzer simply skips `objc_msgSend` call-target recovery. magnt's headless import
 does not accept a "add this library" option, and on modern macOS
 `/usr/lib/libobjc.A.dylib` exists only in the dyld shared cache, so there is no
-on-disk library to add. Treat the line as a coverage limitation, not an REA
+on-disk library to add. Treat the line as a coverage limitation, not a magnt
 failure; check the session's `failure_kind` (and related provider errors) for
 any real abort. To silence that analyzer, set
-`REA_GHIDRA_DISABLED_ANALYZERS="Objective-C Message Analyzer"`. For large
+`MAGNT_GHIDRA_DISABLED_ANALYZERS="Objective-C Message Analyzer"`. For large
 executables that miss the startup deadline instead, raise
-`REA_GHIDRA_STARTUP_TIMEOUT_MS` and the [Ghidra heap](#ghidra-heap-and-cpu-controls).
+`MAGNT_GHIDRA_STARTUP_TIMEOUT_MS` and the [Ghidra heap](#ghidra-heap-and-cpu-controls).
 
 ### Ghidra heap and CPU controls
 
 Set resource controls in the environment that launches the CLI or MCP server,
-before opening a new Ghidra session. On Linux and macOS, REA chooses the first
+before opening a new Ghidra session. On Linux and macOS, magnt chooses the first
 nonempty setting in this order: `GHIDRA_HEADLESS_MAXMEM`, `GHIDRA_MAXMEM`, then
 `2G`. The chosen value becomes the JVM's `-Xmx` argument. Use a JVM heap-size
 value such as `512M` or `2G`; an invalid value causes Java startup to fail.
@@ -1343,7 +1343,7 @@ In PowerShell:
 $env:GHIDRA_HEADLESS_MAXMEM = "512M"
 ```
 
-An MCP client must pass this setting to its REA server process; changing an
+An MCP client must pass this setting to its magnt server process; changing an
 unrelated terminal's environment does not reconfigure an existing server or
 JVM. A 512 MiB heap was verified with small native fixtures, but larger targets
 can require more memory. The Java heap limit does not bound JVM RSS, Node's
@@ -1352,13 +1352,13 @@ waiting time independently of these memory settings. A startup timeout reports
 the heap the launch used and the setting that selected it; free host memory
 alone does not show whether that heap slowed analysis.
 
-REA clears `_JAVA_OPTIONS`, `JAVA_TOOL_OPTIONS`, `JDK_JAVA_OPTIONS`, and
+magnt clears `_JAVA_OPTIONS`, `JAVA_TOOL_OPTIONS`, `JDK_JAVA_OPTIONS`, and
 `GHIDRA_JAVA_OPTIONS` inherited from the caller, and owns
 `GHIDRA_HEADLESS_JAVA_OPTIONS`. Custom flags injected through these variables
-are not supported configuration. On Windows, REA replaces `JDK_JAVA_OPTIONS`
+are not supported configuration. On Windows, magnt replaces `JDK_JAVA_OPTIONS`
 with its own isolated home/temp settings and `-XX:-UsePerfData`; on Linux and
 macOS it supplies isolated paths directly to Java. For an identified HotSpot
-VM on Linux or macOS, REA also passes `-XX:-UsePerfData` to the launch helpers
+VM on Linux or macOS, magnt also passes `-XX:-UsePerfData` to the launch helpers
 and the analysis JVM. This keeps Java from leaving shared performance files
 outside the temporary directory. JVM monitoring tools that rely on these
 files cannot use them for these processes. Use the supported heap
@@ -1367,10 +1367,10 @@ settings above instead of adding a second `-Xmx` through an injection variable.
 The Linux/macOS launch sets `-XX:ParallelGCThreads=2` and
 `-XX:CICompilerCount=2`; the supported Windows headless script also sets these
 counts. These constrain particular JVM thread pools, not all analysis threads
-or CPU usage. REA does not pass Ghidra's `-max-cpu` option or expose a general
+or CPU usage. magnt does not pass Ghidra's `-max-cpu` option or expose a general
 Ghidra CPU limit. For MIPS programs it sets one analysis thread to
 [keep results repeatable](../providers/ghidra-mips.md#repeatable-results). When needed, apply host CPU affinity and scheduling controls
-to the REA process and verify the resulting JVM's affinity. Select CPUs allowed
+to the magnt process and verify the resulting JVM's affinity. Select CPUs allowed
 on the host; do not assume CPU numbers from another machine are valid.
 
 Verify controls at their consumer after the first Ghidra-backed query starts
@@ -1381,7 +1381,7 @@ contains the launch arguments and `/proc/<jvm-pid>/status` reports
 `Cpus_allowed_list` and `VmRSS`. Inspect only the process belonging to this
 session and retain the resource flags needed for the measurement rather than
 copying full command lines or environments into reports. Heap and affinity
-settings affect cost and latency; they are not part of REA's semantic analysis
+settings affect cost and latency; they are not part of magnt's semantic analysis
 profile identity. See [real-provider testing](../development/testing.md) for bounded
 verification workflows.
 
@@ -1390,7 +1390,7 @@ verification workflows.
 Unexpected CLI and MCP failures include the cause in
 `details.diagnostics.failure_cause`. On macOS, inspect the compiler outcome
 if ownership-helper preparation fails. If compilation times out, adjust
-`REA_SWIFTC_COMPILE_TIMEOUT_MS` in the launch environment and restart REA.
+`MAGNT_SWIFTC_COMPILE_TIMEOUT_MS` in the launch environment and restart magnt.
 That deadline is separate from the Java prerequisite probe. See
 [Ghidra first-query recovery](../reference/mcp-contracts.md#ghidra-first-query-deadlines-and-recovery).
 
@@ -1404,20 +1404,20 @@ and MCP server under an ordinary user.
 
 ## Agent plugins and marketplaces
 
-REA's npm package is the shared Claude Code and Codex plugin artifact. It
+magnt's npm package is the shared Claude Code and Codex plugin artifact. It
 contains `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and the
 canonical generated `skills/` tree. Both manifests select `./skills` and run a plain Node bootstrap pinned to
 that exact package version. The client must have a supported standalone `node`
 on its PATH. Claude expands its documented `CLAUDE_PLUGIN_ROOT` in the script
 argument; Codex resolves `cwd: "."` from the installed plugin root before
 launching the relative script. The bootstrap verifies the package version and runs its bundled runtime in
-the same process, preserving stdio and REA's provider/worker cleanup. It does
+the same process, preserving stdio and magnt's provider/worker cleanup. It does
 not start another package runner or download a different runtime. The existing release skill
 generator also pins CLI recovery commands to the same version.
 
 The repository's single-plugin marketplaces are declared in
 `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`.
-Both select an exact `rea-agents` npm version instead of mutable source-checkout
+Both select an exact `magnt` npm version instead of mutable source-checkout
 contents. Release Please updates their selectors alongside the plugin manifests.
 Claude Code and Codex do not need plugin-only publication or generated skill
 files committed to Git. The Cursor Marketplace plugin is the exception in
@@ -1442,26 +1442,26 @@ In Claude Code:
 
 ```text
 /plugin marketplace add morluto/rea
-/plugin install rea@rea
+/plugin install magnt@magnt
 ```
 
-In Codex CLI, add the marketplace and install REA:
+In Codex CLI, add the marketplace and install magnt:
 
 ```bash
 codex plugin marketplace add morluto/rea
-codex plugin add rea@rea
+codex plugin add magnt@magnt
 ```
 
 Each release updates both manifest versions and their pinned server version
 together, which is when installed copies refresh the bundled skill and move to
-the new server. A plugin does not run `rea setup`, so provider
+the new server. A plugin does not run `magnt setup`, so provider
 configuration still follows the sections above. Use the plugin or a
-`rea setup` registration for a client, not both, to avoid two `rea` servers.
+`magnt setup` registration for a client, not both, to avoid two `magnt` servers.
 
-`rea doctor` does not see plugin-owned state. Its client and skill checks read
-only the registrations and skill locations that `rea setup` manages, so for a
-plugin-only install `rea doctor --client <id>` and `rea doctor --skill` report
-`missing` and recommend `rea setup`. Do not follow that remediation. Check the
+`magnt doctor` does not see plugin-owned state. Its client and skill checks read
+only the registrations and skill locations that `magnt setup` manages, so for a
+plugin-only install `magnt doctor --client <id>` and `magnt doctor --skill` report
+`missing` and recommend `magnt setup`. Do not follow that remediation. Check the
 plugin with the client instead (`claude plugin list` and `/mcp` in Claude
 Code, `codex plugin list` in Codex, Cursor's plugin settings for a Marketplace
 install).
@@ -1471,13 +1471,13 @@ For analysis engines, ask the connected server: have the agent call
 server the plugin started can use, with reasons and remediation. See
 [MCP contracts](../reference/mcp-contracts.md).
 
-A plugin does not put `rea` on your `PATH`. To check an engine from a
+A plugin does not put `magnt` on your `PATH`. To check an engine from a
 terminal, use the package runner at the version the plugin pins:
 
 <!-- x-release-please-start-version -->
 
 ```bash
-npx -y rea-agents@7.1.0 doctor --provider ghidra --json
+npx -y magnt@7.1.0 doctor --provider ghidra --json
 ```
 
 <!-- x-release-please-end -->
@@ -1490,8 +1490,8 @@ The server inherits the client's environment, so a setting such as
 ### Cursor Marketplace
 
 Cursor's Marketplace installs this public repository as one plugin. The
-install includes both the `reverse-engineer-anything` skill and the `rea` MCP
-server. REA does not publish an MCP-only "Add to Cursor" install link, because
+install includes both the `reverse-engineer-anything` skill and the `magnt` MCP
+server. magnt does not publish an MCP-only "Add to Cursor" install link, because
 that link would register the server without the skill.
 
 The manifest is `.cursor-plugin/plugin.json`. Cursor discovers `mcp.json` at
@@ -1508,9 +1508,9 @@ therefore runs the published package instead of a local build:
 ```json
 {
   "mcpServers": {
-    "rea": {
+    "magnt": {
       "command": "npx",
-      "args": ["-y", "rea-agents@7.1.0", "mcp"]
+      "args": ["-y", "magnt@7.1.0", "mcp"]
     }
   }
 }
@@ -1521,40 +1521,40 @@ therefore runs the published package instead of a local build:
 Release Please updates that pin with `.cursor-plugin/plugin.json` and
 `package.json`. The skill text can describe capabilities newer than the pinned
 server until the next release; follow the connected server's tool list. The
-same pin is what `rea doctor --provider <id>` should use when you inspect an
+same pin is what `magnt doctor --provider <id>` should use when you inspect an
 engine from a terminal, as shown above.
 
 A Marketplace install gives you:
 
 - the `reverse-engineer-anything` skill and its references
-- an `rea` MCP server launched with `npx -y rea-agents@<pinned version> mcp`
-  (Cursor shows it as `plugin-rea-rea`)
-- the shared plugin logo at `assets/rea-plugin.png`
+- an `magnt` MCP server launched with `npx -y magnt@<pinned version> mcp`
+  (Cursor shows it as `plugin-rea-magnt`)
+- the shared plugin logo at `assets/magnt-plugin.png`
 
-It does not install analysis engines, put `rea` on `PATH`, or write
-`~/.cursor/mcp.json`. `rea setup --client cursor` remains the direct
+It does not install analysis engines, put `magnt` on `PATH`, or write
+`~/.cursor/mcp.json`. `magnt setup --client cursor` remains the direct
 registration path and still writes that file plus the setup-owned skill. Use
 the Marketplace plugin or that registration, not both, so Cursor does not
-start two `rea` servers.
+start two `magnt` servers.
 
 Node.js and npm must be available to Cursor. The plugin does not install them.
 Restart Cursor after the plugin is listed. If tools stay missing, read the
-plugin server's launch error. `rea doctor --client cursor` does not see
+plugin server's launch error. `magnt doctor --client cursor` does not see
 Marketplace state and can report `missing`; do not run setup to repair a
 plugin-only install.
 
 ## MCP Registry
 
-REA is published in the official MCP Registry as `io.github.morluto/rea`. Registry
-clients can discover the server and install the existing public `rea-agents` npm
+magnt is published in the official MCP Registry as `io.github.heldworld/magnt`. Registry
+clients can discover the server and install the existing public `magnt` npm
 package; the Registry entry does not introduce a second distribution artifact.
 
-For a client that supports Registry discovery, search for `io.github.morluto/rea`
+For a client that supports Registry discovery, search for `io.github.heldworld/magnt`
 and select the npm package. The published metadata launches the existing stdio
 server through `npx` with the `mcp` command.
 
-For supported clients, prefer `rea setup`: it records the absolute JavaScript
-runtime and entry script of the REA installation performing setup. Client starts
+For supported clients, prefer `magnt setup`: it records the absolute JavaScript
+runtime and entry script of the magnt installation performing setup. Client starts
 then use that installation directly, keeping the client's working directory
 without running npm or Bun package resolution there. Registry clients control
 their own package acquisition; Registry metadata cannot name local absolute paths.
@@ -1565,9 +1565,9 @@ installation (use the command shown in a setup dry-run):
 ```json
 {
   "mcpServers": {
-    "rea": {
+    "magnt": {
       "command": "/absolute/path/to/node",
-      "args": ["/absolute/path/to/rea/scripts/rea.mjs", "mcp"]
+      "args": ["/absolute/path/to/magnt/scripts/magnt.mjs", "mcp"]
     }
   }
 }
@@ -1582,47 +1582,47 @@ If the saved launcher stops working after a package or runtime is removed, see
 
 ## Package runners and global installation
 
-Package runners can read project configuration. Acquire REA from a trusted
-working directory outside the target project and any REA source checkout, and
-pass absolute target paths to analysis commands. To run REA from its checkout,
+Package runners can read project configuration. Acquire magnt from a trusted
+working directory outside the target project and any magnt source checkout, and
+pass absolute target paths to analysis commands. To run magnt from its checkout,
 use the [source checkout instructions](#run-rea-from-a-checkout).
-REA cannot validate package acquisition that happens before its entrypoint starts.
+magnt cannot validate package acquisition that happens before its entrypoint starts.
 To request the latest release explicitly, use:
 
 ```bash
-npx rea-agents@latest setup
+npx magnt@latest setup
 ```
 
-REA runs the version npm selects. To update older agent registrations, run the
+magnt runs the version npm selects. To update older agent registrations, run the
 latest-version command and review its setup plan. For unattended package
-downloads, add `--yes` before the package name; this does not approve REA's
+downloads, add `--yes` before the package name; this does not approve magnt's
 setup changes.
 
 For an intentional rollback, make the package request explicit:
 
 ```bash
-npm exec --yes --package=rea-agents@2.4.0 -- rea setup
+npm exec --yes --package=magnt@2.4.0 -- magnt setup
 ```
 
 Setup binds persistent MCP registrations to the installation that performed setup.
 Running current setup later migrates recognized legacy package-runner registrations
 through the normal reviewed setup transaction.
 
-With Bun, `bunx rea-agents setup` (or `bunx rea-agents@latest setup`) is the
+With Bun, `bunx magnt setup` (or `bunx magnt@latest setup`) is the
 equivalent acquisition entry point. Managed registrations use the selected Bun
-executable and REA entry script directly. Windows registrations likewise use
+executable and magnt entry script directly. Windows registrations likewise use
 absolute runtime and script paths, without a package-runner command shim.
 
 On macOS 12 through 13.4, choose Node.js 22.x (>=22.23.4).
 [Official Node.js 24 and 26 builds](../reference/supported-targets.md#host-compatibility)
 require macOS 13.5 or newer.
 
-REA supports Node.js 22.x (>=22.23.4), 24.x (>=24.22.1), and 26.12.1+. Node.js 23, 25, earlier 26.x releases, and prereleases are unsupported. It uses the npm already paired with that runtime and never upgrades Node.js, npm, or Homebrew.
+magnt supports Node.js 22.x (>=22.23.4), 24.x (>=24.22.1), and 26.12.1+. Node.js 23, 25, earlier 26.x releases, and prereleases are unsupported. It uses the npm already paired with that runtime and never upgrades Node.js, npm, or Homebrew.
 
-When REA runs on Bun, the `rea doctor` `node` check reports the Bun version and
+When magnt runs on Bun, the `magnt doctor` `node` check reports the Bun version and
 the Node.js compatibility version Bun declares, and passes when that
 compatibility version is in the supported range. Bun does not enforce the V8
-heap flags REA gives its owned helper processes, so Evidence that reports those
+heap flags magnt gives its owned helper processes, so Evidence that reports those
 limits on Node.js records them as unavailable under Bun. On Windows, the owned
 Job Object of each JavaScript helper (source analyzer, source-map codec and HAR
 decoder) instead limits its committed memory to that helper's heap budget plus
@@ -1631,68 +1631,68 @@ the matching bundled Windows native artifact; an artifact without the control
 refuses to start the helper rather than running it unlimited. CI tests Node.js
 only.
 
-Running `npm install rea-agents` without `--global` installs the executable only
-in the current project's `node_modules/.bin`; it does not make `rea` available
+Running `npm install magnt` without `--global` installs the executable only
+in the current project's `node_modules/.bin`; it does not make `magnt` available
 on the shell `PATH`. Use the setup command above for the guided setup
-journey, `npx -y rea-agents@latest` for unattended one-off commands, or install globally
-with `npm install --global rea-agents` for a shell-visible `rea` command.
+journey, `npx -y magnt@latest` for unattended one-off commands, or install globally
+with `npm install --global magnt` for a shell-visible `magnt` command.
 
-To keep your REA installation outside the package-runner cache, install it
+To keep your magnt installation outside the package-runner cache, install it
 globally and run setup from that installation.
 
 ```bash
-npm install --global rea-agents
-rea setup
+npm install --global magnt
+magnt setup
 ```
 
 Review the plan, approve the changes, and restart the selected clients.
 Installing the global package alone leaves existing registrations in place.
-Use `rea update` to update the global installation. Each client still has its own
-REA process and analysis state.
+Use `magnt update` to update the global installation. Each client still has its own
+magnt process and analysis state.
 
 ### Repair a stale package-runner registration
 
-Setup saves the selected runtime and REA script so the client launches them
+Setup saves the selected runtime and magnt script so the client launches them
 directly. Keep both paths installed, including the cache entry when setup runs
 through a package runner. Removing either path can stop the server from
 starting. A different package version, cache folder, or runtime can change
 which installation setup selects.
 
-If the REA cache entry from an earlier `npx rea-agents setup` or
-`bunx rea-agents setup` is gone, doctor can identify the stale registration.
+If the magnt cache entry from an earlier `npx magnt setup` or
+`bunx magnt setup` is gone, doctor can identify the stale registration.
 Run the repair command from a trusted folder outside the project you plan to
-analyze and any REA checkout.
+analyze and any magnt checkout.
 
 ```bash
-npx rea-agents@latest setup
+npx magnt@latest setup
 ```
 
 You can ask your agent to run the command. Setup backs up the configuration
 when it replaces the stale registration. After you approve the plan, restart
 the affected client.
 
-If the launcher still points to another installed copy of REA, setup can
+If the launcher still points to another installed copy of magnt, setup can
 refresh it when the saved script matches that package's declared CLI entry.
 If doctor cannot identify a missing installation, setup leaves the registration
 in place. Restore the same installation. If you can confirm the registration
-belongs to REA, you can remove that entry and then run setup.
+belongs to magnt, you can remove that entry and then run setup.
 
-### npm workspace errors before REA starts
+### npm workspace errors before magnt starts
 
-An `npx` launch can inspect the caller's npm project before executing REA. For
+An `npx` launch can inspect the caller's npm project before executing magnt. For
 example, a direct dependency whose override conflicts with its declared spec
-can cause npm's `EOVERRIDE`, even when the requested REA package is already
-cached. This is a package-runner failure: REA has not started and cannot return
+can cause npm's `EOVERRIDE`, even when the requested magnt package is already
+cached. This is a package-runner failure: magnt has not started and cannot return
 an MCP error. [#3690](https://github.com/morluto/rea/issues/3690) reproduced it
 outside OpenCode as well as through that client's workspace-default launch.
 
 Use the direct global-installation setup flow above to replace the affected
-package-runner registration, then restart the client. If REA is already installed
-globally, run that installed `rea setup --client <client-id> --dry-run`, review
+package-runner registration, then restart the client. If magnt is already installed
+globally, run that installed `magnt setup --client <client-id> --dry-run`, review
 the direct launcher in the plan, and apply the approved scope. Installing a
 global copy alone does not change an existing registration. Keep the client's
 working directory: changing it to bypass npm inspection can change the meaning
-of relative target paths. A direct REA entrypoint preserves that directory
+of relative target paths. A direct magnt entrypoint preserves that directory
 without asking npm to resolve the workspace's dependency graph.
 
 ### Global installation wrapper
@@ -1703,7 +1703,7 @@ Replace the version to install a different release.
 
 ```bash
 rea_version=6.10.1
-curl -fsSL "https://raw.githubusercontent.com/morluto/rea/rea-agents-${rea_version}/install.sh" -o rea-install.sh &&
+curl -fsSL "https://raw.githubusercontent.com/morluto/rea/magnt-${rea_version}/install.sh" -o rea-install.sh &&
   less rea-install.sh &&
   bash rea-install.sh --version "$rea_version"
 ```
@@ -1719,7 +1719,7 @@ stdout and stderr are terminals, and you did not pass `--no-setup` or
 If the wrapper prints a command to run setup later, use the executable path it
 shows, followed by `setup`, from an interactive terminal. Version 6.10.1 prints
 that path without shell quoting. If it contains spaces, quote the path, for
-example `"$HOME/.local/bin/rea" setup` if that is the path shown. Bare `rea`
+example `"$HOME/.local/bin/magnt" setup` if that is the path shown. Bare `magnt`
 can resolve to an older installation or be missing from `PATH`.
 
 The default-branch URL tracks `main` and is not a pinned release. Use it only

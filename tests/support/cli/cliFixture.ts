@@ -142,8 +142,8 @@ const sharedProcessCanServe = ({
   (environment?.NODE_OPTIONS === undefined ||
     environment.NODE_OPTIONS ===
       environment[REGISTRATION_GUARD_NODE_OPTIONS_ENV]) &&
-  !enablesLogging(environment?.REA_LOG_LEVEL) &&
-  !logsByDefault(arguments_, environment?.REA_LOG_LEVEL);
+  !enablesLogging(environment?.MAGNT_LOG_LEVEL) &&
+  !logsByDefault(arguments_, environment?.MAGNT_LOG_LEVEL);
 
 const logsByDefault = (
   arguments_: readonly string[],
@@ -180,11 +180,11 @@ export const createTestCli = (
       delivery === "budgeted"
         ? written
         : await completeEvidenceCliArguments(written, cwd);
-    const rea = [resolve("scripts/rea.mjs"), ...arguments_];
+    const magnt = [resolve("scripts/magnt.mjs"), ...arguments_];
     const { command, arguments: commandArguments } =
       terminal === true
-        ? terminalStdoutInvocation(process.execPath, rea)
-        : { command: process.execPath, arguments: rea };
+        ? terminalStdoutInvocation(process.execPath, magnt)
+        : { command: process.execPath, arguments: magnt };
     const result = await processes.run(command, commandArguments, {
       cwd: cwd ?? process.cwd(),
       env: cliProcessEnvironment(environment, compileCache, home),

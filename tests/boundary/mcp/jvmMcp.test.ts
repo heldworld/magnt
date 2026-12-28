@@ -36,7 +36,7 @@ it("advertises JVM schemas and preserves caller inputs and source provenance thr
     { kind: "session", session },
     {
       jvmAnalysis: provider,
-      environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
+      environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
     },
   );
   const client = await linkFixtureClient(server, {

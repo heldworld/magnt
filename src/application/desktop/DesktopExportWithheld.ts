@@ -76,7 +76,7 @@ const readConsent = async (path: string | undefined) => {
     : undefined;
   if (consent?.success !== true)
     throw refuse(
-      `The consent file ${path} is not a consent record REA writes.`,
+      `The consent file ${path} is not a consent record magnt writes.`,
       "consent",
       "Pass the consent.json record_build_consent's records were written to.",
     );
@@ -103,7 +103,7 @@ const refuseWithheldCopies = (
   });
   if (copies.length > 0)
     throw refuse(
-      `The seed holds withheld bytes under another name: ${copies.join(", ")}, so REA wrote no bundle.`,
+      `The seed holds withheld bytes under another name: ${copies.join(", ")}, so magnt wrote no bundle.`,
       "withhold",
       "Trash each copy in the app or the file manager before marking seed and capture again, or name it in withhold too, then export again.",
     );
@@ -128,7 +128,7 @@ export const planWithheld = async (
   );
   if (!files.ok)
     throw refuse(
-      `REA cannot withhold the sign-in state: ${files.error}.`,
+      `magnt cannot withhold the sign-in state: ${files.error}.`,
       "withhold",
       `Mark ${SIGN_IN_START} before signing in and ${SIGN_IN_END} after it, and name only files under the owned paths.`,
     );
@@ -143,7 +143,7 @@ export const planWithheld = async (
   );
   if (unmatched.length > 0)
     throw refuse(
-      `${unmatched.join(", ")} names no file the seed holds, so REA cannot tell what to withhold.`,
+      `${unmatched.join(", ")} names no file the seed holds, so magnt cannot tell what to withhold.`,
       "withhold",
       "Name each file, or the folder holding it, as the draft's files list them.",
     );
@@ -217,7 +217,7 @@ export const refuseSignInDconf = (
     .map(([key]) => key);
   if (changed.length > 0)
     throw refuse(
-      `The app's dconf keys ${changed.join(", ")} changed between ${from} and ${to}, and the seed holds them, but REA withholds files, not dconf keys, so it wrote no bundle.`,
+      `The app's dconf keys ${changed.join(", ")} changed between ${from} and ${to}, and the seed holds them, but magnt withholds files, not dconf keys, so it wrote no bundle.`,
       "withhold",
       "If the person consents to ship them, record it with record_build_consent, kind seed_sign_in, and export with seed_sign_in; otherwise capture again on a new build computer, signing out of the app before marking seed.",
     );

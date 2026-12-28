@@ -17,7 +17,7 @@ import { createTestTempDirectory } from "../../../tests/fixtures/temporaryDirect
 import type { ControlledComputer } from "../../ports/BuildComputerControl.js";
 import { exportBuild } from "./DesktopBuildExport.js";
 
-const FOLDER = ".rea-build/c";
+const FOLDER = ".magnt-build/c";
 
 const answering = (value: unknown) => ({
   exit_code: 0,

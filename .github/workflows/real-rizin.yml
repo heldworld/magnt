@@ -94,10 +94,10 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Run the decoder and map input gate
         env:
-          REA_REQUIRE_RIZIN: ${{ matrix.version }}
+          MAGNT_REQUIRE_RIZIN: ${{ matrix.version }}
         run: npm run test:focused -- tests/boundary/providers/RizinDecoderInputs.test.ts
       - name: Run the Linux inferior TTY gate
         if: matrix.version == '0.7.4'
         env:
-          REA_REQUIRE_RIZIN: ${{ matrix.version }}
+          MAGNT_REQUIRE_RIZIN: ${{ matrix.version }}
         run: npm run test:focused -- tests/boundary/providers/RizinInferiorTty.test.ts

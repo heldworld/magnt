@@ -265,7 +265,7 @@ it.each([
       HOME: root,
       USERPROFILE: root,
       XDG_CACHE_HOME: join(root, ".cache"),
-      REA_AGENT_RESULT_BUDGET_BYTES: "4096",
+      MAGNT_AGENT_RESULT_BUDGET_BYTES: "4096",
     });
     const run = () => serve([command, root, "--json"]) as Promise<Output>;
     const first = await run();
@@ -302,7 +302,7 @@ it("leaves permissions and expired reports alone under a linked cache parent", a
   const { serve } = await workspace({
     HOME: cache,
     XDG_CACHE_HOME: cache,
-    REA_AGENT_RESULT_BUDGET_BYTES: "4096",
+    MAGNT_AGENT_RESULT_BUDGET_BYTES: "4096",
   });
   const result = (await serve([
     "inspect-artifact",
@@ -324,7 +324,7 @@ it("retains nothing with --no-retain or a zero setting", async () => {
   expect(off.evidence_bundle).toBeUndefined();
   expect(await files(flagged.directory)).toEqual([]);
 
-  const seeded = await workspace({ REA_CLI_RETAINED_EVIDENCE_BYTES: "0" });
+  const seeded = await workspace({ MAGNT_CLI_RETAINED_EVIDENCE_BYTES: "0" });
   const zero = await seeded.run();
   expect(zero.delivery).toMatchObject({ retained: "not-retained" });
   expect(await files(seeded.directory)).toEqual([]);
@@ -350,7 +350,7 @@ it("skips both digests when complete Evidence exceeds the cache cap", async () =
     recordDigest.mockRestore();
     bundleDigest.mockRestore();
   });
-  const small = await workspace({ REA_CLI_RETAINED_EVIDENCE_BYTES: "1024" });
+  const small = await workspace({ MAGNT_CLI_RETAINED_EVIDENCE_BYTES: "1024" });
   const capped = await small.run();
   expect(capped.delivery).toMatchObject({
     retained: "not-retained",
@@ -731,7 +731,7 @@ it("retains an over-budget partial observation from a failed CLI run, pages it, 
   expect(noRetainFailure.details.diagnostics?.evidence_bundle).toBeUndefined();
   expect(await files(optedOut.directory)).toEqual([]);
 
-  const zeroCap = await setup({ REA_CLI_RETAINED_EVIDENCE_BYTES: "0" });
+  const zeroCap = await setup({ MAGNT_CLI_RETAINED_EVIDENCE_BYTES: "0" });
   const zeroReply = await zeroCap.run();
   const zeroFailure = zeroReply.json as FailureOutput;
   expect(zeroFailure.details[PARTIAL_OBSERVATION_DELIVERY]).toMatchObject({
@@ -772,7 +772,7 @@ it("retains an over-budget partial observation from a failed CLI run, pages it, 
   ).toEqual(expect.any(String));
   expect(blockedFailure.details.diagnostics?.evidence_bundle).toBeUndefined();
 
-  const smallCap = await setup({ REA_CLI_RETAINED_EVIDENCE_BYTES: "1024" });
+  const smallCap = await setup({ MAGNT_CLI_RETAINED_EVIDENCE_BYTES: "1024" });
   const cappedReply = await smallCap.run();
   const cappedFailure = cappedReply.json as FailureOutput;
   expect(

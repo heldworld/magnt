@@ -51,7 +51,7 @@ RAW_REPOSITORY_ROUTES = {
 }
 PNG_END_CHUNK = b"\x00\x00\x00\x00IEND\xae\x42\x60\x82"
 SITE_TEXT_URL = re.compile(
-    r"https?://(?:rea\.tools|morluto\.github\.io)/[^\s<>\"'`]+", re.IGNORECASE
+    r"https?://(?:magnt\.tools|morluto\.github\.io)/[^\s<>\"'`]+", re.IGNORECASE
 )
 
 
@@ -118,7 +118,7 @@ def checked_reference(reference, label, errors, *, obsolete_hint=""):
     except ValueError as error:
         errors.append(f"{label}: invalid URL {reference!r}: {error}")
         return None
-    if url.hostname == LEGACY_ORIGIN and (url.path == "/rea" or url.path.startswith("/rea/")):
+    if url.hostname == LEGACY_ORIGIN and (url.path == "/magnt" or url.path.startswith("/magnt/")):
         errors.append(f"{label}: obsolete website URL: {reference}{obsolete_hint}")
         return None
     return reference, url, url_path_requires_directory(url.path)
@@ -581,7 +581,7 @@ def check_search_metadata(site, pages, unreadable=(), *, resolve_target=None, ed
         previews.add(preview)
         expected_og = {
             "og:type": "article" if route.startswith("blog/") and route != "blog/" else "website",
-            "og:site_name": "REA",
+            "og:site_name": "magnt",
             "og:title": title,
             "og:description": description,
             "og:url": url,

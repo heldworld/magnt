@@ -58,7 +58,7 @@ else if (args.includes("hold")) {
 const fixture = async () => {
   const root = await createTestTempDirectory("rea-adb-server-lifetime-");
   const adb = await adbFixture(root);
-  const provider = new AdbProvider({ environment: { REA_ADB_PATH: adb } });
+  const provider = new AdbProvider({ environment: { MAGNT_ADB_PATH: adb } });
   onTestFinished(async () => {
     await provider.close();
     for (const name of ["server", "replacement-server", "descendant"])

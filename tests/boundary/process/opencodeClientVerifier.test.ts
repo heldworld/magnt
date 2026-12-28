@@ -65,14 +65,14 @@ it.each(["v1", "v2"])(
       PATH: "fixture-path",
       KEEP_ME: "preserved",
       OPENCODE_CONFIG_DIR: profile,
-      REA_MCP_TOOL_CATALOG_PROFILE: "full",
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: "full",
       XDG_CONFIG_HOME: join(lab, "config"),
       XDG_CACHE_HOME: join(lab, "cache"),
       XDG_DATA_HOME: join(lab, "data"),
       XDG_STATE_HOME: join(lab, "state"),
       APPDATA: join(lab, "appdata", "roaming"),
       LOCALAPPDATA: join(lab, "appdata", "local"),
-      REA_PROCESS_RUN_ID: "fixture-run",
+      MAGNT_PROCESS_RUN_ID: "fixture-run",
     });
     expect(environment.OPENCODE_PURE).toBe(
       dialect === "v1" ? "true" : undefined,
@@ -196,9 +196,9 @@ it("refuses discovered plugins before invoking the selected client", async () =>
       TMPDIR: root,
       TMP: root,
       TEMP: root,
-      REA_VERIFY_RUNTIME_ROOT: repo,
-      REA_VERIFY_OPENCODE_DIALECT: "v2",
-      REA_VERIFY_OPENCODE_COMMAND: join(root, "client-must-not-start"),
+      MAGNT_VERIFY_RUNTIME_ROOT: repo,
+      MAGNT_VERIFY_OPENCODE_DIALECT: "v2",
+      MAGNT_VERIFY_OPENCODE_COMMAND: join(root, "client-must-not-start"),
     },
   });
   expect(result.error).toBeUndefined();

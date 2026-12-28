@@ -18,8 +18,8 @@ export const nativeKunaIncomingSites = async ({
 }) => {
   const installed = await inspectKunaInstallation(
     {
-      REA_KUNA_COMMAND: executable,
-      REA_KUNA_CACHE_DIR: cacheRoot,
+      MAGNT_KUNA_COMMAND: executable,
+      MAGNT_KUNA_CACHE_DIR: cacheRoot,
     },
     { platform: HOST_PLATFORM.platform, resourceScope },
   );

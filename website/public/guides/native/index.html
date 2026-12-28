@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Native Binary Analysis — REA</title>
+    <title>Native Binary Analysis — magnt</title>
     <meta
       name="description"
-      content="Recover a native calculation with REA: inspect instructions, follow a caller, read constants and check reconstructed C."
+      content="Recover a native calculation with magnt: inspect instructions, follow a caller, read constants and check reconstructed C."
     />
     <!-- website:theme:start -->
     <meta name="theme-color" content="#0b0e11" />
@@ -91,12 +91,12 @@
     <link rel="alternate" hreflang="x-default" href="https://rea.tools/guides/native/" />
     <!-- website:languages:end -->
     <meta property="og:type" content="website" />
-    <link rel="apple-touch-icon" href="../../assets/rea-icon.png" />
-    <meta property="og:site_name" content="REA" />
+    <link rel="apple-touch-icon" href="../../assets/magnt-icon.png" />
+    <meta property="og:site_name" content="magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:title" content="Native Binary Analysis — REA" />
+    <meta property="og:title" content="Native Binary Analysis — magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:description" content="Recover a native calculation with REA: inspect instructions, follow a caller, read constants and check reconstructed C." />
+    <meta property="og:description" content="Recover a native calculation with magnt: inspect instructions, follow a caller, read constants and check reconstructed C." />
     <!-- prettier-ignore -->
     <meta property="og:url" content="https://rea.tools/guides/native/" />
     <!-- prettier-ignore -->
@@ -110,20 +110,20 @@
     <!-- prettier-ignore -->
     <meta
       property="og:image:alt"
-      content="Native Binary Analysis — REA"
+      content="Native Binary Analysis — magnt"
     />
-    <link rel="icon" sizes="192x192" href="../../assets/rea-icon.png" />
+    <link rel="icon" sizes="192x192" href="../../assets/magnt-icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- prettier-ignore -->
-    <meta name="twitter:title" content="Native Binary Analysis — REA" />
+    <meta name="twitter:title" content="Native Binary Analysis — magnt" />
     <!-- prettier-ignore -->
-    <meta name="twitter:description" content="Recover a native calculation with REA: inspect instructions, follow a caller, read constants and check reconstructed C." />
+    <meta name="twitter:description" content="Recover a native calculation with magnt: inspect instructions, follow a caller, read constants and check reconstructed C." />
     <!-- prettier-ignore -->
     <meta name="twitter:image" content="https://rea.tools/assets/share/dx-ball-sound-pan-investigation.png" />
     <!-- prettier-ignore -->
     <meta
       name="twitter:image:alt"
-      content="Native Binary Analysis — REA"
+      content="Native Binary Analysis — magnt"
     />
     <!-- website:sharing:end -->
     <link rel="icon" href="../../assets/favicon.svg?v=3" type="image/svg+xml" />
@@ -135,8 +135,8 @@
     <!-- prettier-ignore -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="../../" aria-label="REA home"
-          ><span class="brand-name">REA</span
+        <a class="brand" href="../../" aria-label="magnt home"
+          ><span class="brand-name">magnt</span
           ><span class="brand-caption" data-i18n-skip>Reverse Engineer Anything</span></a
         >
         <nav class="navigation" aria-label="Main navigation">
@@ -160,8 +160,8 @@
           <a
             class="nav-github"
             href="https://github.com/morluto/rea"
-            aria-label="REA on GitHub"
-            title="REA on GitHub"
+            aria-label="magnt on GitHub"
+            title="magnt on GitHub"
           >
             <svg
               width="22"
@@ -192,8 +192,8 @@
           <a
             class="nav-discord"
             href="https://discord.gg/GkcryMnJDM"
-            aria-label="Join REA on Discord"
-            title="Join REA on Discord"
+            aria-label="Join magnt on Discord"
+            title="Join magnt on Discord"
           >
             <svg
               width="22"
@@ -211,8 +211,8 @@
           <a
             class="nav-x"
             href="https://x.com/intent/follow?screen_name=reatools"
-            aria-label="Follow REA on X"
-            title="Follow REA on X"
+            aria-label="Follow magnt on X"
+            title="Follow magnt on X"
           >
             <svg
               width="18"
@@ -248,7 +248,7 @@
           <ul>
             <li><a href="#example">The example</a></li>
             <li><a href="#ask">Ask your agent</a></li>
-            <li><a href="#follow">Read the REA results</a></li>
+            <li><a href="#follow">Read the magnt results</a></li>
             <li><a href="#result">Recover and check</a></li>
             <li><a href="#try">Use your own binary</a></li>
           </ul>
@@ -262,7 +262,7 @@
             </p>
             <p>
               The starting function, <code>0x00406400</code>, has a short
-              decompiler result: a call to <code>__ftol()</code>. REA also
+              decompiler result: a call to <code>__ftol()</code>. magnt also
               returns its instructions and callers, which give the agent a way
               to investigate the missing arithmetic.
             </p>
@@ -327,8 +327,8 @@
                 <code>pan = (x × 1.5625 − 500.0) × scale</code>
               </p>
               <figcaption>
-                REA supplies the instructions, call relationship and bytes. The
-                agent interprets them together.
+                magnt supplies the instructions, call relationship and bytes.
+                The agent interprets them together.
               </figcaption>
             </figure>
           </section>
@@ -337,7 +337,7 @@
             <p>
               After
               <a href="../../get-started/#agent"
-                >connecting REA to your agent</a
+                >connecting magnt to your agent</a
               >
               and
               <a href="../../get-started/#native"
@@ -346,12 +346,12 @@
             </p>
             <details class="evidence-details">
               <summary>Which analysis tool should I use?</summary>
-              <p>REA needs one of these to read native programs:</p>
+              <p>magnt needs one of these to read native programs:</p>
               <ul>
                 <li>
-                  <strong>Hopper</strong> (macOS or Linux): REA's setup detects
-                  it or offers to install it. On macOS, open Hopper once and
-                  choose demo mode or activate a license before your first
+                  <strong>Hopper</strong> (macOS or Linux): magnt's setup
+                  detects it or offers to install it. On macOS, open Hopper once
+                  and choose demo mode or activate a license before your first
                   analysis. Automated Linux setup requires x86_64; use Ghidra on
                   Linux arm64.
                 </li>
@@ -391,14 +391,14 @@
               <p class="terminal-prompt">
                 <span class="prompt-symbol" aria-hidden="true">›</span
                 ><span id="native-prompt"
-                  >Use REA to find how DX-Ball calculates sound panning. Explain
-                  the calculation and show the code.</span
+                  >Use magnt to find how DX-Ball calculates sound panning.
+                  Explain the calculation and show the code.</span
                 ><span class="terminal-cursor" aria-hidden="true"></span>
               </p>
             </div>
             <p class="caption">
               Example prompt. Give your agent the path to your local DX-Ball
-              1.07 executable. REA doesn't include DX-Ball, so use your own
+              1.07 executable. magnt doesn't include DX-Ball, so use your own
               copy, or ask the same kind of question about another small Windows
               program you have.
             </p>
@@ -422,11 +422,11 @@
             </details>
           </section>
           <section class="article-section" id="follow">
-            <h2>Read the REA results</h2>
+            <h2>Read the magnt results</h2>
             <h3>Read the input</h3>
             <div class="code-block">
               <div class="code-header">
-                <span>REA instruction excerpt · 0x406409</span>
+                <span>magnt instruction excerpt · 0x406409</span>
               </div>
               <pre><code>MOV EAX, dword ptr [EBP + 0x8]
 MOV dword ptr [EBP + -0xc], EAX
@@ -440,14 +440,14 @@ FILD dword ptr [EBP + -0xc]</code></pre>
             <h3 class="small-heading">Follow the caller</h3>
             <div class="code-block">
               <div class="code-header">
-                <span>REA caller excerpt · 0x411f5b</span>
+                <span>magnt caller excerpt · 0x411f5b</span>
               </div>
               <pre><code>ADD EAX, 0x14
 PUSH EAX
 CALL 0x00406400</code></pre>
             </div>
             <p>
-              REA identifies the brick-hit caller. Its earlier instructions
+              magnt identifies the brick-hit caller. Its earlier instructions
               multiply the tile coordinate by 30; adding <code>0x14</code> (20)
               gives the brick's screen position.
             </p>
@@ -455,7 +455,8 @@ CALL 0x00406400</code></pre>
             <div class="code-block">
               <div class="code-header">
                 <span
-                  >REA byte results · interpreted as little-endian doubles</span
+                  >magnt byte results · interpreted as little-endian
+                  doubles</span
                 >
               </div>
               <pre><code>0x420068  000000000000f93f  → 1.5625
@@ -484,7 +485,7 @@ return (DxBallInt)pan;</code></pre>
               center of the screen at the center of the stereo field.
             </p>
             <p>
-              The agent used REA's findings to write the C. Separate checks
+              The agent used magnt's findings to write the C. Separate checks
               compared 3,205 inputs against the original x86 function and
               reproduced all 63 compiled bytes of the complete function.
             </p>
@@ -519,7 +520,7 @@ return (DxBallInt)pan;</code></pre>
                   Copy
                 </button>
               </div>
-              <pre><code id="native-command">npx -y rea-agents@latest function /absolute/path/to/program main \
+              <pre><code id="native-command">npx -y magnt@latest function /absolute/path/to/program main \
   --provider ghidra --json</code></pre>
             </div>
             <p>
@@ -544,7 +545,7 @@ return (DxBallInt)pan;</code></pre>
         <div class="footer-grid">
           <div class="footer-about">
             <a class="footer-brand" href="../../"
-              ><span class="brand-name">REA</span
+              ><span class="brand-name">magnt</span
               ><span class="footer-caption" data-i18n-skip>Reverse Engineer Anything</span></a
             >
             <p>Understand how any app works, with your coding agent. Free and open source for macOS, Windows and Linux.</p>

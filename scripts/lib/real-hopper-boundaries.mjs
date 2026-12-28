@@ -22,7 +22,7 @@ import {
 } from "./real-hopper-search.mjs";
 import { completeEvidenceCliArguments } from "./complete-evidence.mjs";
 
-const dispatcher = fileURLToPath(new URL("../rea.mjs", import.meta.url));
+const dispatcher = fileURLToPath(new URL("../magnt.mjs", import.meta.url));
 
 export async function verifyHopperBoundaryContracts(
   client,
@@ -115,7 +115,7 @@ export async function verifyHopperBoundaryContracts(
       );
       assert.equal(await call("current_document"), activeDocument);
     }
-    for (const label of [undefined, "", "REA boundary bookmark 测试"]) {
+    for (const label of [undefined, "", "magnt boundary bookmark 测试"]) {
       assert.equal(
         await call("set_bookmark", {
           address,
@@ -141,7 +141,7 @@ export async function verifyHopperBoundaryContracts(
     assert.equal(
       await call("set_bookmark", {
         address,
-        name: "REA boundary bookmark before clear",
+        name: "magnt boundary bookmark before clear",
       }),
       true,
     );
@@ -150,7 +150,7 @@ export async function verifyHopperBoundaryContracts(
     );
     assert.deepEqual(beforeClear, {
       address,
-      name: "REA boundary bookmark before clear",
+      name: "magnt boundary bookmark before clear",
     });
     assert.equal(await call("set_bookmark", { address, name: "" }), true);
     const afterClear = (await call("list_bookmarks")).find(
@@ -158,7 +158,7 @@ export async function verifyHopperBoundaryContracts(
     );
     assert.deepEqual(afterClear, { address, name: null });
 
-    const replacementName = "REA boundary bookmark replacement";
+    const replacementName = "magnt boundary bookmark replacement";
     assert.equal(
       await call("set_bookmark", { address, name: replacementName }),
       true,
@@ -185,13 +185,13 @@ export async function verifyHopperBoundaryContracts(
       ["set_comment", "comment"],
       ["set_inline_comment", "inline_comment"],
     ]) {
-      const comment = "REA boundary comment 测试";
+      const comment = "magnt boundary comment 测试";
       assert.equal(await call(setter, { address, comment }), true);
       assert.equal(await call(getter, { address }), comment);
       assert.equal(await call(setter, { address, comment: "" }), true);
       assert.equal(await call(getter, { address }), null);
     }
-    const inline = "REA inline\nsecond line";
+    const inline = "magnt inline\nsecond line";
     const exact = await call("set_inline_comment", {
       address,
       comment: inline,
@@ -494,7 +494,7 @@ export async function verifyHopperLifecycleAndCli(
       document: secondDocument,
     });
     await call("open_binary", { path: primary });
-    const query = "REA_C_LEAF __rea_missing_phrase__";
+    const query = "MAGNT_C_LEAF __rea_missing_phrase__";
     const expectedTrace = await call("trace_feature", {
       detail: "complete",
       query,

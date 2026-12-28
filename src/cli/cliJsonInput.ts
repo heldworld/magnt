@@ -100,7 +100,7 @@ export const parseCliJsonInput = async (
           );
     const finalized = finalizedResult(
       await runOwned(async () => parsed, {
-        providerId: "rea",
+        providerId: "magnt",
         operation,
         signal,
         diagnostics: () => undefined,

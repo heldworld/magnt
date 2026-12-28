@@ -22,7 +22,10 @@ import { writeFixtureFiles } from "../../support/workspace/writeFixtureFiles.js"
 import { cliTest, type TestCli } from "../../support/cli/cliFixture.js";
 // distinct-adapter: CLI checks unrepresentable bundle entries and skipped executable-root symlink subtrees as partial discovery. MCP boundary checks dylib resolution for an opened app bundle with changed-target rejection, universal Mach-O architecture slices and non-Mach-O target refusal.
 
-const ENVIRONMENT = { REA_LOG_LEVEL: "silent", REA_ANALYSIS_PROVIDER: "auto" };
+const ENVIRONMENT = {
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "auto",
+};
 
 const dylibJsonRequest = (input: string, ...options: string[]) => ({
   arguments: ["trace-dylib-resolution", input, ...options, "--json"],

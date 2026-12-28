@@ -89,7 +89,7 @@ cliTest.skipIf(process.platform === "win32")(
       arguments: ["list-cutter-sessions", "--json"],
       environment: {
         ...process.env,
-        REA_CUTTER_BRIDGE_DIR: root,
+        MAGNT_CUTTER_BRIDGE_DIR: root,
       },
     });
     expect(resultInvocation.exitCode, resultInvocation.stderr).toBe(0);
@@ -107,7 +107,7 @@ it("retains exact failed descriptors and keeps aggregate status until every clos
   const root = await createTestTempDirectory("rea-cutter-descriptor-owners-");
   await Promise.all([descriptor(root, 1), descriptor(root, 2)]);
   fault.root = root;
-  const client = new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: root });
+  const client = new CutterBridgeClient({ MAGNT_CUTTER_BRIDGE_DIR: root });
   try {
     const original = await client
       .listSessions()
@@ -166,7 +166,7 @@ it("shutdown waits for descriptor finalization before retrying retained cleanup"
   fault.onClose = async () => {
     await descriptorClose.hold();
   };
-  const client = new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: root });
+  const client = new CutterBridgeClient({ MAGNT_CUTTER_BRIDGE_DIR: root });
   const reading = client.listSessions();
   let shutdown: Promise<void> | undefined;
   try {
@@ -203,7 +203,7 @@ it.each([null, "primitive abort", new Error("selected abort")])(
     fault.root = root;
     const controller = new AbortController();
     fault.onOpen = () => controller.abort(reason);
-    const client = new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: root });
+    const client = new CutterBridgeClient({ MAGNT_CUTTER_BRIDGE_DIR: root });
     try {
       const failure = await client
         .listSessions({ signal: controller.signal })
@@ -243,7 +243,7 @@ it("does not assign a peer's later cancellation to a descriptor that already fai
     }
     await peerClose.hold();
   };
-  const client = new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: root });
+  const client = new CutterBridgeClient({ MAGNT_CUTTER_BRIDGE_DIR: root });
   const reading = client
     .listSessions({ signal: controller.signal })
     .catch((cause: unknown) => cause);
@@ -295,7 +295,7 @@ it.each(["command", "completion"] as const)(
     );
     await descriptor(root, 1);
     fault.root = root;
-    const client = new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: root });
+    const client = new CutterBridgeClient({ MAGNT_CUTTER_BRIDGE_DIR: root });
     try {
       const original =
         operation === "command"

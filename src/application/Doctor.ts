@@ -193,7 +193,9 @@ export type DoctorProviderProbeHost = Pick<
 export type StaticDoctorProviderSettings = Readonly<
   Partial<
     Record<
-      "HOPPER_LAUNCHER_PATH" | "REA_ILSPY_CMD_PATH" | "REA_WABT_BIN_DIRECTORY",
+      | "HOPPER_LAUNCHER_PATH"
+      | "MAGNT_ILSPY_CMD_PATH"
+      | "MAGNT_WABT_BIN_DIRECTORY",
       DoctorProviderSetting
     >
   >
@@ -273,7 +275,7 @@ export const runDoctorOwned = async (
       const cleanupError =
         typeof cleanup === "string"
           ? new ProviderCleanupError(
-              "rea",
+              "magnt",
               [],
               { reason: cleanup },
               { operation: "doctor" },
@@ -441,7 +443,7 @@ const inspectConfiguredScope = async (
     platform: host.platform,
     launcher:
       host.packageRunner === undefined
-        ? ["rea"]
+        ? ["magnt"]
         : host.packageRunner === "npx"
           ? ["npx", "-y", PRODUCT_IDENTITY.registrationPackageSpecifier]
           : ["bunx", PRODUCT_IDENTITY.registrationPackageSpecifier],
@@ -534,7 +536,7 @@ const registrationAppleEventsChecks = (
                 name: `registration_apple_events:${client}`,
                 ok: true,
                 classification: "healthy" as const,
-                detail: `${displayName} starts MCP servers through a helper that can prevent macOS from allowing Hopper automation. For Hopper work in Claude Code, run rea setup --client claude_code. You can ask an agent with terminal access to run it and show you the setup plan before you approve it.`,
+                detail: `${displayName} starts MCP servers through a helper that can prevent macOS from allowing Hopper automation. For Hopper work in Claude Code, run magnt setup --client claude_code. You can ask an agent with terminal access to run it and show you the setup plan before you approve it.`,
               },
             ];
       });
@@ -584,7 +586,7 @@ const registrationEnvironmentDetail = (
       : [`It records other values for ${differing.join(", ")}.`]),
     ...(unresolved.length === 0
       ? []
-      : [`REA could not resolve its ${unresolved.join(", ")}.`]),
+      : [`magnt could not resolve its ${unresolved.join(", ")}.`]),
   ].join(" ");
 
 const registrationEnvironmentChecks = (
@@ -609,7 +611,7 @@ const registrationEnvironmentChecks = (
             )
             .map(({ provider }) => provider),
         },
-        remediation: `Preview rea setup --client ${client} --skill=false --dry-run from this terminal, apply it to record these settings and restart the client, or read binary_session result.tool_availability in the client.`,
+        remediation: `Preview magnt setup --client ${client} --skill=false --dry-run from this terminal, apply it to record these settings and restart the client, or read binary_session result.tool_availability in the client.`,
       },
     ];
   });
@@ -640,7 +642,8 @@ const doctorReportWithCleanup = (
     ...(typeof cleanup === "string"
       ? {}
       : { details: { cleanup_failure: projectAnalysisError(cleanup) } }),
-    remediation: "Resolve the reported cleanup failure, then rerun rea doctor.",
+    remediation:
+      "Resolve the reported cleanup failure, then rerun magnt doctor.",
   };
   return {
     ...report,
@@ -727,7 +730,7 @@ const collectDoctorIdentity = async (
       live_server: {
         state: "unknown",
         remediation:
-          "Call binary_session in the active client to inspect the running server identity; a registration whose saved scope omits the session family cannot report it, so include session through rea setup --tool-families and restart first.",
+          "Call binary_session in the active client to inspect the running server identity; a registration whose saved scope omits the session family cannot report it, so include session through magnt setup --tool-families and restart first.",
       },
       installations: {
         paths: launchers.map(({ path }) => path),
@@ -790,19 +793,19 @@ const skillIdentityRemediation = (
   identity: InstalledSkillIdentity | undefined,
 ): string => {
   if (identity === undefined)
-    return "Run rea setup --skill-client shared --skill to install the shared REA skill.";
+    return "Run magnt setup --skill-client shared --skill to install the shared magnt skill.";
   const issues = identity.issues;
   if (issues !== undefined && issues.length > 0)
     return issues
       .map(({ path, detail, kind, client }) => {
         const repair =
           kind === "stale" || kind === "missing"
-            ? `Run rea setup --skill-client ${client ?? "shared"} --skill to repair this copy.`
+            ? `Run magnt setup --skill-client ${client ?? "shared"} --skill to repair this copy.`
             : "Repair the selected path/profile before rerunning setup, or use --skill=false to configure clients without installing the skill.";
         return `${detail} (${path}). ${repair}`;
       })
       .join(" ");
-  return "Run rea setup to update the installed REA skill.";
+  return "Run magnt setup to update the installed magnt skill.";
 };
 
 const skillIdentityCheck = (
@@ -819,8 +822,8 @@ const skillIdentityCheck = (
       issues !== undefined && issues.length > 0
         ? `Selected skill identity is ${state}: ${issues.map(({ path }) => path).join(", ")}.`
         : identity === undefined
-          ? "Installed REA skill identity is missing."
-          : "Installed REA skill identity is stale.",
+          ? "Installed magnt skill identity is missing."
+          : "Installed magnt skill identity is stale.",
     remediation: skillIdentityRemediation(identity),
   };
 };
@@ -1099,9 +1102,9 @@ export const systemDoctorHost = (
       nativeConfiguration: inspectNativeAnalysisConfiguration(
         snapshotEnvironment(probeEnvironment, platform),
       ),
-      ...(probeEnvironment.REA_ILSPY_CMD_PATH === undefined
+      ...(probeEnvironment.MAGNT_ILSPY_CMD_PATH === undefined
         ? {}
-        : { configuredIlspyCmdPath: probeEnvironment.REA_ILSPY_CMD_PATH }),
+        : { configuredIlspyCmdPath: probeEnvironment.MAGNT_ILSPY_CMD_PATH }),
       executable: executableFileExists,
       linuxHopperLinkerCheck: (path) =>
         inspectLinuxHopperLinker(
@@ -1264,7 +1267,7 @@ export const systemDoctorHost = (
     async installationLaunchers() {
       try {
         const command = platform === "win32" ? "where" : "which";
-        const arguments_ = platform === "win32" ? ["rea"] : ["-a", "rea"];
+        const arguments_ = platform === "win32" ? ["magnt"] : ["-a", "magnt"];
         const paths = uniqueLines(
           (await hostExecFileOutput(command, arguments_, commandEnvironment))
             .stdout,
@@ -1302,7 +1305,7 @@ export const systemDoctorHost = (
           "doctor resources",
         );
         const failure = new ProviderCleanupError(
-          "rea",
+          "magnt",
           observation.resources,
           { reason: observation.reason },
           { cause, operation: "doctor" },
@@ -1416,7 +1419,7 @@ const inspectLinuxHopperLinker = async (
         ? {}
         : {
             remediation:
-              "Install the missing shared libraries reported by ldd for this Hopper launcher, then rerun rea doctor.",
+              "Install the missing shared libraries reported by ldd for this Hopper launcher, then rerun magnt doctor.",
             details: { path, stdout: linked.stdout, stderr: linked.stderr },
           }),
     };
@@ -1429,7 +1432,7 @@ const inspectLinuxHopperLinker = async (
       classification: "unknown",
       detail: `${path}: ${errorMessage(cause)}`,
       remediation:
-        "Ensure ldd can inspect the selected Hopper launcher, then rerun rea doctor.",
+        "Ensure ldd can inspect the selected Hopper launcher, then rerun magnt doctor.",
       details: {
         path,
         ...(output === undefined
@@ -1446,7 +1449,7 @@ const uncomposedLinuxDemoRuntimeCheck = (): Promise<DoctorCheck> =>
     ok: false,
     classification: "config_drift",
     detail: "Linux Hopper private-display diagnostics were not composed",
-    remediation: "Run rea doctor through the production CLI adapter.",
+    remediation: "Run magnt doctor through the production CLI adapter.",
   });
 
 const uniqueLines = (value: string): string[] => [

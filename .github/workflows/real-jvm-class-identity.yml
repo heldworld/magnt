@@ -121,7 +121,7 @@ jobs:
             "$jdk/bin/javap" -verbose classes/java/lang/String.class | grep -F 'major version: 65'
           )
           if [[ "$RUNNER_OS" == Windows ]]; then root="$(cygpath -w "$root")"; fi
-          echo "REA_TEST_JVM_CLASSES=$root" >> "$GITHUB_ENV"
+          echo "MAGNT_TEST_JVM_CLASSES=$root" >> "$GITHUB_ENV"
       - name: Extract checksum-pinned Kotlin and Scala class files
         run: |
           jdk="${!JDK_VARIABLE:?missing runner JDK 21}"
@@ -153,10 +153,10 @@ jobs:
             b7822c4225243215f185925724a6edff92cf18777a136cc738276c4446fac76c \
             scala/Some.class
           if [[ "$RUNNER_OS" == Windows ]]; then root="$(cygpath -w "$root")"; fi
-          echo "REA_TEST_JVM_LIBRARIES=$root" >> "$GITHUB_ENV"
+          echo "MAGNT_TEST_JVM_LIBRARIES=$root" >> "$GITHUB_ENV"
       - run: npm ci
       - name: Check fixture handoff
-        run: node -e 'require("node:fs").accessSync(require("node:path").join(process.env.REA_TEST_JVM_CLASSES, "classes/java/lang/String.class"))'
+        run: node -e 'require("node:fs").accessSync(require("node:path").join(process.env.MAGNT_TEST_JVM_CLASSES, "classes/java/lang/String.class"))'
       - name: Verify compiled class identity through CLI and MCP
         if: runner.os != 'Windows'
         run: npm run test:focused -- tests/acceptance/applications/jvmAdmissionIdentity.test.ts
@@ -168,8 +168,8 @@ jobs:
       - name: Compare external source views with the original class fixtures
         run: |
           jdk="${!JDK_VARIABLE:?missing runner JDK 21}"
-          classes="$REA_TEST_JVM_CLASSES"
-          pair="$REA_TEST_JVM_LIBRARIES/kotlin/Pair.class"
+          classes="$MAGNT_TEST_JVM_CLASSES"
+          pair="$MAGNT_TEST_JVM_LIBRARIES/kotlin/Pair.class"
           work="$RUNNER_TEMP/rea-jvm-source"
           if [[ "$RUNNER_OS" == Windows ]]; then
             jdk="$(cygpath -u "$jdk")"

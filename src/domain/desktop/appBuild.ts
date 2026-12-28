@@ -52,10 +52,10 @@ const NODE_TARBALLS = [
 ] as const;
 const LAUNCHER_PACKAGE = "libgtk-3-bin";
 const DCONF_PACKAGE = "dconf-cli";
-const REA_INSTALL_SCRIPT = "install-rea.sh";
-export const BUILD_PACKAGE_FILE = "/opt/rea/package.deb";
+const MAGNT_INSTALL_SCRIPT = "install-magnt.sh";
+export const BUILD_PACKAGE_FILE = "/opt/magnt/package.deb";
 const ELECTRON_LAUNCH_SCRIPT = "prepare-electron-launch.sh";
-const REA_PAYLOAD = "rea-payload.tar";
+const MAGNT_PAYLOAD = "rea-payload.tar";
 
 const aptPackageSchema = z
   .string()
@@ -151,7 +151,7 @@ export const buildSourceSchema = z.discriminatedUnion("kind", [
       )
       .optional()
       .describe(
-        "Each environment variable a withheld file's setting reads, as the export's withheld_files names it, mapped to the handle of the secret holding its value; REA supplies the value to the deploy and no result shows it. Build host control names are reserved.",
+        "Each environment variable a withheld file's setting reads, as the export's withheld_files names it, mapped to the handle of the secret holding its value; magnt supplies the value to the deploy and no result shows it. Build host control names are reserved.",
       ),
   }),
 ]);
@@ -202,9 +202,9 @@ const downloadDeclaration = (
 const renderReaInstallScript = (
   packageFile: string | undefined,
 ): string => `#!/bin/sh
-# Build-only layer, run as root with the network off: unpack Node.js and REA into /opt/rea and put both on PATH.
+# Build-only layer, run as root with the network off: unpack Node.js and magnt into /opt/magnt and put both on PATH.
 set -eu
-mkdir -p /opt/rea/payload${
+mkdir -p /opt/magnt/payload${
   packageFile === undefined
     ? ""
     : `
@@ -216,29 +216,29 @@ from pathlib import Path
 import tarfile
 
 ${PYTHON_BUILD_ARCHIVE}
-payload = Path("/opt/rea/payload")
-with tarfile.open("${REA_PAYLOAD}") as archive:
+payload = Path("/opt/magnt/payload")
+with tarfile.open("${MAGNT_PAYLOAD}") as archive:
     archive.extractall(payload, filter="tar")
     entry, _, problem = inspect_rea_archive(archive)
     if problem is not None:
         raise SystemExit(problem)
 launcher = payload / entry
 if not launcher.is_file() or not launcher.resolve().is_relative_to(payload.resolve()):
-    raise SystemExit("The selected scripts/rea.mjs did not extract as a regular file.")
+    raise SystemExit("The selected scripts/magnt.mjs did not extract as a regular file.")
 
 for name in glob.glob("node-*.tar.xz"):
     with tarfile.open(name) as archive:
-        archive.extractall("/opt/rea", filter="tar")
+        archive.extractall("/opt/magnt", filter="tar")
 print(launcher)
 PY
 )
-ln -sf /opt/rea/node-v${BUILD_NODE_VERSION}-linux-*/bin/node /usr/local/bin/node
+ln -sf /opt/magnt/node-v${BUILD_NODE_VERSION}-linux-*/bin/node /usr/local/bin/node
 # The archive's top folder is caller-chosen and may contain spaces. The launcher
 # runs a fixed path so the shell does not split that folder before Node opens it.
-ln -sfn "$launcher" /opt/rea/rea.mjs
-printf '#!/bin/sh\\nexec /usr/local/bin/node /opt/rea/rea.mjs "$@"\\n' > /usr/local/bin/rea
-chmod 755 /usr/local/bin/rea
-rm -f node-*.tar.xz ${REA_PAYLOAD}
+ln -sfn "$launcher" /opt/magnt/magnt.mjs
+printf '#!/bin/sh\\nexec /usr/local/bin/node /opt/magnt/magnt.mjs "$@"\\n' > /usr/local/bin/magnt
+chmod 755 /usr/local/bin/magnt
+rm -f node-*.tar.xz ${MAGNT_PAYLOAD}
 `;
 
 const buildInstall = (
@@ -310,7 +310,7 @@ const buildInstall = (
           ),
         ]),
     ...(payload.kind === "download"
-      ? [downloadDeclaration(payload.url, payload.sha256, REA_PAYLOAD)]
+      ? [downloadDeclaration(payload.url, payload.sha256, MAGNT_PAYLOAD)]
       : []),
   ];
   return {
@@ -330,7 +330,7 @@ const buildInstall = (
     download,
     downloads,
     scripts: [
-      REA_INSTALL_SCRIPT,
+      MAGNT_INSTALL_SCRIPT,
       ...(packageFile === null ? [] : [INSTALL_SCRIPT]),
       ...(download === undefined ? [] : [DOWNLOAD_INSTALL_SCRIPT]),
       ...(request.electron === true ? [ELECTRON_LAUNCH_SCRIPT] : []),
@@ -357,10 +357,10 @@ if [ -z "$desktop" ]; then
   echo "No installed desktop entry $entry.desktop was found, so its command cannot be adjusted for Electron." >&2
   exit 1
 fi
-launcher=$(readlink /opt/rea/rea.mjs)
-policy="\${launcher%/scripts/rea.mjs}/dist/domain/desktop/appExportInstall.js"
+launcher=$(readlink /opt/magnt/magnt.mjs)
+policy="\${launcher%/scripts/magnt.mjs}/dist/domain/desktop/appExportInstall.js"
 if [ ! -f "$policy" ]; then
-  echo "The REA archive must include dist/domain/desktop/appExportInstall.js so an Electron app can use REA's launch policy." >&2
+  echo "The magnt archive must include dist/domain/desktop/appExportInstall.js so an Electron app can use magnt's launch policy." >&2
   exit 1
 fi
 /usr/local/bin/node --input-type=module - "$policy" "$desktop" <<'JS'
@@ -370,7 +370,7 @@ import { pathToFileURL } from "node:url";
 
 const policy = await import(pathToFileURL(process.argv[2]).href);
 if (typeof policy.adjustInstalledDesktopText !== "function") {
-  console.error("REA's desktop launch policy did not load from the archive.");
+  console.error("magnt's desktop launch policy did not load from the archive.");
   process.exit(1);
 }
 const desktop = process.argv[3];
@@ -401,10 +401,10 @@ const renderBuildModule = (
   const sources = aptSources({
     aptSources: install.key === undefined ? [] : [install.key.source],
   });
-  return `"""${entry} as an agentenv computer app for building an environment with REA.
+  return `"""${entry} as an agentenv computer app for building an environment with magnt.
 
-Rendered by REA's start_build_computer: the app installed from the request, opened on demand, and REA with Node.js
-${BUILD_NODE_VERSION} in /opt/rea. It is for building only; keep it local and never publish it.
+Rendered by magnt's start_build_computer: the app installed from the request, opened on demand, and magnt with Node.js
+${BUILD_NODE_VERSION} in /opt/magnt. It is for building only; keep it local and never publish it.
 """
 
 from agentenv_protocol.computer import AptSource, ComputerAppEnvironment, Download, Launch, Packages, Ready, RunScript, computer_app, linux
@@ -440,7 +440,7 @@ export const renderBuildBundle = (
     file("env.toml", renderEnvToml(plan)),
     file(appModuleFile(name), renderBuildModule(request, entry, plan, install)),
     file(
-      REA_INSTALL_SCRIPT,
+      MAGNT_INSTALL_SCRIPT,
       renderReaInstallScript(install.packageFile?.path ?? undefined),
     ),
   ];
@@ -454,7 +454,7 @@ export const renderBuildBundle = (
   if (install.key !== undefined)
     files.push(file(install.key.source.keyFile, install.key.bytes));
   if (payload.kind === "file")
-    files.push(file(REA_PAYLOAD, { copyFrom: payload.path }));
+    files.push(file(MAGNT_PAYLOAD, { copyFrom: payload.path }));
   files.push({ path: "tasks/smoke.json", content: renderSmokeTask(plan) });
   return { name, files };
 };

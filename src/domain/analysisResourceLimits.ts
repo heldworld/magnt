@@ -120,7 +120,7 @@ export const MAXIMUM_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES = Math.floor(
 
 /**
  * Bytes reserved for debugger control replies (Rizin cleanup readback and
- * GDB startup or detach MI). This is not `REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES`:
+ * GDB startup or detach MI). This is not `MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES`:
  * a caller cap below this budget must not truncate those required replies.
  */
 export const DEBUGGER_CONTROL_REPLY_BYTES = 16 * 1024 * 1024;

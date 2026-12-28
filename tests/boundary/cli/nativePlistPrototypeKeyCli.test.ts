@@ -31,8 +31,8 @@ describe.skipIf(process.platform !== "darwin")(
         const result = await cli.run({
           arguments: ["inspect-plist", app, "--json"],
           environment: {
-            REA_LOG_LEVEL: "silent",
-            REA_ANALYSIS_PROVIDER: "auto",
+            MAGNT_LOG_LEVEL: "silent",
+            MAGNT_ANALYSIS_PROVIDER: "auto",
           },
         });
         expect(result.exitCode).toBe(0);

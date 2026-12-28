@@ -1658,7 +1658,7 @@ describe("captured script source retention", () => {
     expect(recorded).toEqual([capture.evidence_id]);
 
     const full = new AnalysisCapabilityUnavailableError(
-      "rea",
+      "magnt",
       "export_web_scripts",
       "The session's Evidence retention allowance is full.",
     );

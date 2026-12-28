@@ -4803,7 +4803,7 @@ describe("ReleaseExposureReader Node shebang scripts", () => {
     ["#!/usr/bin/env -S --split-string 'node --no-warnings'"],
     ["#!/usr/bin/env -S -S '-u NODE_OPTIONS' node"],
     ["#!/usr/bin/env -S -S 'MODE=production' node"],
-    ["#!/usr/bin/env -S -S 'LABEL=${REA_AUDIT_LABEL} node --version'"],
+    ["#!/usr/bin/env -S -S 'LABEL=${MAGNT_AUDIT_LABEL} node --version'"],
     ["#!/usr/bin/env -S -u NODE_OPTIONS node"],
     ["#!/usr/bin/env -u NODE_OPTIONS node"],
     ["#!/usr/bin/env -C /srv/app node"],
@@ -4991,9 +4991,9 @@ describe("ReleaseExposureReader env -S interpreter expansion", () => {
   it.each([
     ["#!/usr/bin/env -S ${NODE_BIN}"],
     ['#!/usr/bin/env -S "${NODE_BIN}" --no-warnings'],
-    ['#!/usr/bin/env -S -S "LABEL=${REA_AUDIT_LABEL} node --version"'],
+    ['#!/usr/bin/env -S -S "LABEL=${MAGNT_AUDIT_LABEL} node --version"'],
     [
-      '#!/usr/bin/env -S --split-string="LABEL=${REA_AUDIT_LABEL} node --version"',
+      '#!/usr/bin/env -S --split-string="LABEL=${MAGNT_AUDIT_LABEL} node --version"',
     ],
     ["#!/usr/bin/env -S -S \"'${NODE_BIN}'\""],
     ["#!/usr/bin/env -S MODE=production /opt/${RUNTIME}"],

@@ -26,10 +26,10 @@ it("uses the same canonical option flags as command help", () => {
     operations: [],
     source: { kind: "host" },
   };
-  const help = formatCommandHelp("rea sample", {
+  const help = formatCommandHelp("magnt sample", {
     options: command.definition.options,
   });
-  const manifest = formatLlmsFull("rea", [command]);
+  const manifest = formatLlmsFull("magnt", [command]);
 
   expect(help).toContain("--block-size <number>");
   expect(help).toContain("--dry-run");
@@ -55,7 +55,7 @@ it("marks required option flags in the full Markdown manifest", () => {
     source: { kind: "host" },
   };
 
-  const manifest = formatLlmsFull("rea", [command]);
+  const manifest = formatLlmsFull("magnt", [command]);
   expect(manifest).toContain(
     "| `--source-file` | `string` |  | **Required.** Source path |",
   );
@@ -82,7 +82,7 @@ it("renders distinct union types in full manifest argument and option tables", (
     source: { kind: "host" },
   };
 
-  const manifest = formatLlmsFull("rea", [command]);
+  const manifest = formatLlmsFull("magnt", [command]);
   expect(manifest).toContain("| `input` | `string or null` | yes |");
   expect(manifest).toContain("| `--limit` | `number or string or null` |");
   expect(manifest).toContain("| `--provider` | `string` |");
@@ -133,7 +133,7 @@ it("renders option defaults as JSON when text would lose their shape", () => {
     source: { kind: "host" },
   };
 
-  const manifest = formatLlmsFull("rea", [command]);
+  const manifest = formatLlmsFull("magnt", [command]);
   expect(manifest).toContain(
     '| `--encodings` | `array` | `["utf-8","utf-16le"]` |',
   );

@@ -15,7 +15,7 @@ import { createMcpSchemaValidation } from "../../fixtures/mcpSchemaValidation.js
 import { linkFixtureClient } from "../../support/mcp/mcpFixture.js";
 
 const connectImportSession = async () => {
-  const root = await createTestTempDirectory("rea-mcp-import-lifecycle-");
+  const root = await createTestTempDirectory("magnt-mcp-import-lifecycle-");
   const session = createTestBinarySession(() => {
     throw new Error("Evidence import must not start a binary provider");
   });
@@ -167,7 +167,7 @@ it("admits a later import after close_binary while retaining the earlier bundle"
 });
 
 it("reports newly committed Unknown revisions and counts a repeated import once", async () => {
-  const root = await createTestTempDirectory("rea-mcp-import-counts-");
+  const root = await createTestTempDirectory("magnt-mcp-import-counts-");
   const source = createTestBinarySession(() => {
     throw new Error("Evidence import must not start a binary provider");
   });

@@ -54,15 +54,15 @@ const runtime = join(workspace, "runtime");
 await mkdir(runtime);
 const path = join(workspace, "image.bin");
 await writeFile(path, bytes);
-const entrypoint = join(root, "scripts", "rea.mjs");
+const entrypoint = join(root, "scripts", "magnt.mjs");
 const env = {
   ...process.env,
   TMPDIR: runtime,
   TMP: runtime,
   TEMP: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_PROCESS_RUN_ID: run.run_id,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
 };
 const commands = await createVerifierCommands();
 const { client, transport, readStderr } = createGhidraVerifierMcpSession(

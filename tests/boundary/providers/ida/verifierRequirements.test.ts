@@ -29,7 +29,7 @@ it.each(["native", "modern"] as const)(
         runId: `rea-ida-verifier-options-${randomUUID()}`,
         cwd: process.cwd(),
         hostEnvironment: process.env,
-        env: { REA_IDA_MCP_CONFIG: config },
+        env: { MAGNT_IDA_MCP_CONFIG: config },
       },
       { timeoutMs: 90_000, diagnosticBytes: 16_384, acceptNonZeroExit: true },
     );

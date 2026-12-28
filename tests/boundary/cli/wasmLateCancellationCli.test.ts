@@ -63,7 +63,7 @@ it("delivers a completed WASM comparison after final-turn CLI cancellation", asy
     issues: [],
     entries: [],
   });
-  const cli = { name: "rea", serve: async () => undefined };
+  const cli = { name: "magnt", serve: async () => undefined };
   registerWasmCommands(cli, silentLogger, {});
   const command = cliCommand(cli, "compare-wasm-interfaces");
   if (command?.source.kind !== "document")

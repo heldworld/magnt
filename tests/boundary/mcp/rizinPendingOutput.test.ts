@@ -26,7 +26,7 @@ test.each([
   async (mode) => {
     const injected = createInjectedProcess({
       onWrite: (text, control) => {
-        if (!text.includes("!echo __REA_COMMAND_COMPLETE_")) return;
+        if (!text.includes("!echo __MAGNT_COMMAND_COMPLETE_")) return;
         setImmediate(() => {
           control.output("complete prefix\0");
           if (mode.startsWith("drained-")) {
@@ -46,7 +46,8 @@ test.each([
     });
     const manager = createRizinTestManager(
       {
-        REA_DEBUGGER_COMMAND_DEADLINE_MS: mode === "deadline" ? "100" : "2000",
+        MAGNT_DEBUGGER_COMMAND_DEADLINE_MS:
+          mode === "deadline" ? "100" : "2000",
       },
       {
         spawnProcess: injected.spawnProcess,
@@ -104,7 +105,7 @@ const executeCommand = async (
 ) => {
   const { control, spawnProcess } = createInjectedProcess({
     onWrite: (text, control) => {
-      const marker = /!echo (__REA_COMMAND_COMPLETE_\w+)/u.exec(text)?.[1];
+      const marker = /!echo (__MAGNT_COMMAND_COMPLETE_\w+)/u.exec(text)?.[1];
       if (marker !== undefined) onCommand(control, marker);
     },
   });
@@ -157,7 +158,9 @@ test.each([
         else controller.abort();
       },
       {
-        environment: { REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: String(maximum) },
+        environment: {
+          MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: String(maximum),
+        },
         signal: controller.signal,
       },
     );
@@ -198,7 +201,7 @@ test("rejects an unfinished unsolicited frame before command dispatch", async ()
   expect(dispatched).toBe(false);
 });
 
-test.each(["_", "__REA_", "marker-prefix"])(
+test.each(["_", "__MAGNT_", "marker-prefix"])(
   "preserves ambiguous diagnostic suffix %s on interruption",
   async (suffix) => {
     let expected = "";
@@ -334,8 +337,8 @@ test("publishes the bounded prefix when an oversized frame has no terminator", a
       ),
     {
       environment: {
-        REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "20",
-        REA_DEBUGGER_COMMAND_DEADLINE_MS: "100",
+        MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "20",
+        MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "100",
       },
     },
   );

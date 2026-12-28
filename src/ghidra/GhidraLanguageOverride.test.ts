@@ -138,8 +138,8 @@ const provider = (environment: Record<string, string>) => {
 describe("Ghidra language override configuration", () => {
   it("accepts a language with an optional compiler spec", () => {
     const parsed = parseConfig({
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
-      REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
     });
     if (!parsed.ok) throw parsed.error;
     expect(parsed.value.ghidraLanguageOverride).toEqual({
@@ -147,7 +147,7 @@ describe("Ghidra language override configuration", () => {
       compilerSpecId: "borlandcpp",
     });
     const languageOnly = parseConfig({
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:16:Real Mode",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:16:Real Mode",
     });
     if (!languageOnly.ok) throw languageOnly.error;
     expect(languageOnly.value.ghidraLanguageOverride).toEqual({
@@ -161,7 +161,7 @@ describe("Ghidra language override configuration", () => {
     "M16C/60:LE:16:default",
     "M16C/80:LE:16:default",
   ])("accepts the stock Ghidra language ID %s", (languageId) => {
-    const parsed = parseConfig({ REA_GHIDRA_LANGUAGE_ID: languageId });
+    const parsed = parseConfig({ MAGNT_GHIDRA_LANGUAGE_ID: languageId });
     if (!parsed.ok) throw parsed.error;
     expect(parsed.value.ghidraLanguageOverride).toEqual({ languageId });
   });
@@ -169,14 +169,14 @@ describe("Ghidra language override configuration", () => {
   it.each(["ARM:BELE:32:v8", "/x86:LE:32:default", "x86:LE:32:default "])(
     "still refuses the malformed language ID %j",
     (languageId) => {
-      const parsed = parseEnvironment({ REA_GHIDRA_LANGUAGE_ID: languageId });
+      const parsed = parseEnvironment({ MAGNT_GHIDRA_LANGUAGE_ID: languageId });
       expect(parsed.ok).toBe(false);
     },
   );
 
   it("requires a language for a compiler spec, as analyzeHeadless does", () => {
     const parsed = parseEnvironment({
-      REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
     });
     if (parsed.ok) throw new Error("Expected a configuration error");
     expect(projectAnalysisError(parsed.error)).toMatchObject({
@@ -184,8 +184,8 @@ describe("Ghidra language override configuration", () => {
       details: {
         settings: [
           {
-            setting: "REA_GHIDRA_COMPILER_SPEC_ID",
-            constraint: "requires REA_GHIDRA_LANGUAGE_ID",
+            setting: "MAGNT_GHIDRA_COMPILER_SPEC_ID",
+            constraint: "requires MAGNT_GHIDRA_LANGUAGE_ID",
           },
         ],
       },
@@ -193,13 +193,13 @@ describe("Ghidra language override configuration", () => {
   });
 
   it.each([
-    ["REA_GHIDRA_LANGUAGE_ID", "x86 LE 32"],
-    ["REA_GHIDRA_LANGUAGE_ID", "x86:LE:32: default"],
-    ["REA_GHIDRA_LANGUAGE_ID", "x86:XE:32:default"],
-    ["REA_GHIDRA_COMPILER_SPEC_ID", "borland cpp"],
+    ["MAGNT_GHIDRA_LANGUAGE_ID", "x86 LE 32"],
+    ["MAGNT_GHIDRA_LANGUAGE_ID", "x86:LE:32: default"],
+    ["MAGNT_GHIDRA_LANGUAGE_ID", "x86:XE:32:default"],
+    ["MAGNT_GHIDRA_COMPILER_SPEC_ID", "borland cpp"],
   ])("rejects malformed %s %j without echoing it", (setting, value) => {
     const parsed = parseEnvironment({
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
       [setting]: value,
     });
     if (parsed.ok) throw new Error("Expected a configuration error");
@@ -239,7 +239,7 @@ describe("Ghidra language catalog", () => {
       "Ghidra/Processors/x86/data/languages/broken.ldefs",
     );
     const configured = provider({
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
     });
     await writeFile(
       path,
@@ -253,7 +253,7 @@ describe("Ghidra language catalog", () => {
           provider_id: "ghidra",
           operation: "resolve_analysis_profile",
           diagnostics: {
-            setting: "REA_GHIDRA_LANGUAGE_ID",
+            setting: "MAGNT_GHIDRA_LANGUAGE_ID",
             code: "language_definition_invalid",
             path,
             parse_kind: "malformed",
@@ -274,7 +274,7 @@ describe("Ghidra language catalog", () => {
 
   it("distinguishes an undefined language from one hidden by the definition size limit", async () => {
     const languageId = "x86:LE:31:default";
-    const configured = provider({ REA_GHIDRA_LANGUAGE_ID: languageId });
+    const configured = provider({ MAGNT_GHIDRA_LANGUAGE_ID: languageId });
     const path = join(
       installDir,
       "Ghidra/Processors/x86/data/languages/large.ldefs",
@@ -288,7 +288,7 @@ describe("Ghidra language catalog", () => {
       details: {
         settings: [
           {
-            setting: "REA_GHIDRA_LANGUAGE_ID",
+            setting: "MAGNT_GHIDRA_LANGUAGE_ID",
             constraint: `is not a language defined by Ghidra ${SUPPORTED_GHIDRA_VERSION}`,
           },
         ],
@@ -297,7 +297,7 @@ describe("Ghidra language catalog", () => {
     await writeFile(path, definition.padEnd(maximum + 1));
     try {
       const known = await provider({
-        REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+        MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
       }).resolveAnalysisProfile(pe);
       if (!known.ok) throw known.error;
       expect(known.value.profile?.parameters.language_id).toBe(
@@ -323,7 +323,7 @@ describe("Ghidra language catalog", () => {
           },
           diagnostics: {
             path,
-            setting: "REA_GHIDRA_LANGUAGE_ID",
+            setting: "MAGNT_GHIDRA_LANGUAGE_ID",
             oversized_definition_count: 1,
           },
         },
@@ -350,8 +350,8 @@ describe("Ghidra language override profile", () => {
     await writeFile(definition, MIPS_LDEFS);
     try {
       const resolved = await provider({
-        REA_GHIDRA_LANGUAGE_ID: "MIPS:LE:32:default",
-        REA_GHIDRA_COMPILER_SPEC_ID: "default",
+        MAGNT_GHIDRA_LANGUAGE_ID: "MIPS:LE:32:default",
+        MAGNT_GHIDRA_COMPILER_SPEC_ID: "default",
       }).resolveAnalysisProfile(legacyMips);
       if (!resolved.ok) throw resolved.error;
       expect(resolved.value.profile?.parameters).toMatchObject({
@@ -366,7 +366,7 @@ describe("Ghidra language override profile", () => {
 
   it("records the language default when no compiler spec is configured", async () => {
     const resolved = await provider({
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
     }).resolveAnalysisProfile(pe);
     if (!resolved.ok) throw resolved.error;
     const parameters = resolved.value.profile?.parameters ?? {};
@@ -379,8 +379,8 @@ describe("Ghidra language override profile", () => {
   it("keeps header auto-detection and a distinct digest without an override", async () => {
     const automatic = await provider({}).resolveAnalysisProfile(pe);
     const configured = await provider({
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
-      REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
     }).resolveAnalysisProfile(pe);
     if (!automatic.ok) throw automatic.error;
     if (!configured.ok) throw configured.error;
@@ -411,8 +411,8 @@ describe("Ghidra language override profile", () => {
 
   it("refuses an undefined compiler before launching Ghidra", async () => {
     const resolved = await provider({
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
-      REA_GHIDRA_COMPILER_SPEC_ID: "golang",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "golang",
     }).resolveAnalysisProfile(pe);
     if (resolved.ok) throw new Error("Expected a configuration error");
     expect(projectAnalysisError(resolved.error)).toMatchObject({
@@ -420,7 +420,7 @@ describe("Ghidra language override profile", () => {
       details: {
         settings: [
           {
-            setting: "REA_GHIDRA_COMPILER_SPEC_ID",
+            setting: "MAGNT_GHIDRA_COMPILER_SPEC_ID",
             constraint:
               "must be one of the selected language's compiler specs: windows, gcc, borlandcpp",
           },
@@ -434,16 +434,16 @@ describe("Ghidra language override profile", () => {
     async (format) => {
       const target = fixedImportTarget(format);
       const resolved = await provider({
-        REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
-        REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
+        MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+        MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
       }).resolveAnalysisProfile(target);
       if (resolved.ok) throw new Error("Expected an override policy conflict");
       expect(projectAnalysisError(resolved.error)).toMatchObject({
         code: "configuration_invalid",
         details: {
           settings: [
-            { setting: "REA_GHIDRA_LANGUAGE_ID" },
-            { setting: "REA_GHIDRA_COMPILER_SPEC_ID" },
+            { setting: "MAGNT_GHIDRA_LANGUAGE_ID" },
+            { setting: "MAGNT_GHIDRA_COMPILER_SPEC_ID" },
           ],
         },
       });

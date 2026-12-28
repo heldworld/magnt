@@ -39,7 +39,7 @@ it("matches the ECMAScript whitespace set for XML-valid characters and preserves
   expect(pythonViews(texts)).toEqual(texts.map((text) => xmlView(text)));
 });
 
-it("keeps leaf text and xml:space-preserved text, reads a plain DOCTYPE as REA does, and refuses an unbound prefix", () => {
+it("keeps leaf text and xml:space-preserved text, reads a plain DOCTYPE as magnt does, and refuses an unbound prefix", () => {
   const texts = [
     "<prefs><entry>\ufeff</entry></prefs>",
     "<prefs><entry>\u0085</entry></prefs>",

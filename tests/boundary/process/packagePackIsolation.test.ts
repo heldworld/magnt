@@ -44,7 +44,7 @@ async function checkPackIsolation({
         version: "6.0.0",
         mcpName,
         scripts: { prepack: "node prepack.cjs" },
-        bin: { rea: "scripts/rea.mjs", "rea-agents": "scripts/rea.mjs" },
+        bin: { magnt: "scripts/magnt.mjs" },
         dependencies: {},
       }),
     ),
@@ -144,7 +144,7 @@ process.stdout.write(JSON.stringify({ failure }));
 
 it.each([
   {
-    name: "rea-agents",
+    name: "magnt",
     mcpName: "invalid-owner",
     extractPlugin: true,
     runnerOS: "macOS",
@@ -152,7 +152,7 @@ it.each([
   },
   {
     name: "unexpected-package",
-    mcpName: "io.github.morluto/rea",
+    mcpName: "io.github.heldworld/magnt",
     extractPlugin: false,
     runnerOS: "Linux",
     expectedFailure: "Packed package name differs from the product identity",

@@ -41,7 +41,7 @@ const healthLimitations = (
   cancelGrace: GhidraCancelGrace | undefined,
 ): readonly string[] => [
   "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
-  "Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).",
+  "Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set MAGNT_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting magnt (restart MCP after changing its startup environment).",
   `Cancelling an active Ghidra read request stops only that request when Ghidra answers it ${cancelGraceClause(cancelGrace)}. Cancelling an active edit (${[...GHIDRA_MUTATING_OPERATIONS].join(", ")}), or a read Ghidra does not answer in time, terminates the ephemeral database and discards session annotations; the selected target remains open and the next provider query imports the original artifact again.`,
 ];
 
@@ -64,13 +64,13 @@ export const ghidraHealthLimitations = (
     ? [
         "This session opens a caller-selected existing Ghidra project through a private copy, without import, auto-analysis or repair scripts. Original analysis completeness and settings are unknown.",
         "The original project is never opened by Ghidra or modified. The private copy is read-only to bridge operations and deleted on close; original executable bytes are never written.",
-        "The analysis profile records the selected project content fingerprint and program name. The imported program SHA-256 must match the admitted target; the project may contain caller annotations or earlier edits, which are not fresh REA discoveries.",
+        "The analysis profile records the selected project content fingerprint and program name. The imported program SHA-256 must match the admitted target; the project may contain caller annotations or earlier edits, which are not fresh magnt discoveries.",
       ]
     : source === "owned-checkpoint"
       ? [
-          "Ghidra Program checkpoint mode is enabled (REA_GHIDRA_CHECKPOINT_DIR). Opening the same target/profile automatically restores saved analysis, names, comments and types; no separate save or restore tool is needed. Restored analysis is retained state, not a fresh discovery.",
-          "REA saves initial completed analysis and metadata changes on normal close (close_binary in MCP). A failed save retains the live session for close retry. Sessions can share a target; a save is refused when another session saved first, and its edits must be reapplied after reopening. Cancellation or process failure can lose changes after the last successful save; unfinished initial auto-analysis is not resumable.",
-          "The live project is a temporary working copy. Checkpoints persist in REA_GHIDRA_CHECKPOINT_DIR; source executables and caller-selected source projects are not modified.",
+          "Ghidra Program checkpoint mode is enabled (MAGNT_GHIDRA_CHECKPOINT_DIR). Opening the same target/profile automatically restores saved analysis, names, comments and types; no separate save or restore tool is needed. Restored analysis is retained state, not a fresh discovery.",
+          "magnt saves initial completed analysis and metadata changes on normal close (close_binary in MCP). A failed save retains the live session for close retry. Sessions can share a target; a save is refused when another session saved first, and its edits must be reapplied after reopening. Cancellation or process failure can lose changes after the last successful save; unfinished initial auto-analysis is not resumable.",
+          "The live project is a temporary working copy. Checkpoints persist in MAGNT_GHIDRA_CHECKPOINT_DIR; source executables and caller-selected source projects are not modified.",
         ]
       : healthLimitations(cancelGrace);
 
@@ -111,15 +111,15 @@ export const ghidraEmptyInstructionOutgoingLimitation =
 const seedSessionRestriction: Readonly<Record<GhidraSessionSource, string>> = {
   "fresh-import": "",
   "existing-project":
-    " without REA_GHIDRA_PROJECT_PATH and REA_GHIDRA_PROGRAM_NAME, because seeds apply only to a fresh import",
+    " without MAGNT_GHIDRA_PROJECT_PATH and MAGNT_GHIDRA_PROGRAM_NAME, because seeds apply only to a fresh import",
   "owned-checkpoint":
-    " without REA_GHIDRA_CHECKPOINT_DIR, because checkpoints do not admit seeds",
+    " without MAGNT_GHIDRA_CHECKPOINT_DIR, because checkpoints do not admit seeds",
 };
 
 export const ghidraFunctionSeedRecovery = (
   source: GhidraSessionSource,
 ): string =>
-  `Code that auto-analysis did not reach, such as a handler entered only through a runtime-filled dispatch table, has no Ghidra function. To analyze it from a known entry address, declare that address as a \`function\` seed in REA_GHIDRA_SEED_FILE for a new REA process${seedSessionRestriction[source]}; that session's seed outcome limitation counts created and failed function seeds.`;
+  `Code that auto-analysis did not reach, such as a handler entered only through a runtime-filled dispatch table, has no Ghidra function. To analyze it from a known entry address, declare that address as a \`function\` seed in MAGNT_GHIDRA_SEED_FILE for a new magnt process${seedSessionRestriction[source]}; that session's seed outcome limitation counts created and failed function seeds.`;
 
 export const ghidraNotInProcedureLimitation = (
   source: GhidraSessionSource,
@@ -129,7 +129,7 @@ export const ghidraNotInProcedureLimitation = (
 export const ghidraNotInListingLimitation = (
   source: GhidraSessionSource,
 ): string =>
-  `Ghidra's listing has no instruction or defined data at this address in this session, so no decode was attempted; this is not proof that the bytes are not code. If they are initialized code that auto-analysis did not reach, declare the address as a \`code\` seed, or a \`function\` seed for an entry point, in REA_GHIDRA_SEED_FILE for a new REA process${seedSessionRestriction[source]}; that session's seed outcome limitation counts decoded, failed and unmapped seeds.`;
+  `Ghidra's listing has no instruction or defined data at this address in this session, so no decode was attempted; this is not proof that the bytes are not code. If they are initialized code that auto-analysis did not reach, declare the address as a \`code\` seed, or a \`function\` seed for an entry point, in MAGNT_GHIDRA_SEED_FILE for a new magnt process${seedSessionRestriction[source]}; that session's seed outcome limitation counts decoded, failed and unmapped seeds.`;
 
 export const ghidraSessionCommonLimitations = (
   source: GhidraSessionSource = "fresh-import",
@@ -200,7 +200,7 @@ export const ghidraOperationLimitations = (
     case "search_instructions":
       return [
         "Searches instructions in Ghidra's Listing in address order; bytes that auto-analysis did not disassemble are not searched, so an empty result does not establish that a constant or instruction is absent. Scalars come from decoded immediate operand objects; constants built across several instructions (for example movz/movk or lui/addi pairs) or loaded from data are not reconstructed. The decompiler is not used.",
-        "Each page examines at most ghidra.instruction_search_max_instructions instructions (REA_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS, default 1000000). A page that reaches it returns its matches with truncated true and a next_cursor; continue with that cursor or raise the setting with update_analysis_settings. A cursor resumes the same target, profile, query and scope; procedure names are read live on each page.",
+        "Each page examines at most ghidra.instruction_search_max_instructions instructions (MAGNT_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS, default 1000000). A page that reaches it returns its matches with truncated true and a next_cursor; continue with that cursor or raise the setting with update_analysis_settings. A cursor resumes the same target, profile, query and scope; procedure names are read live on each page.",
         "An unbounded search covers loaded, initialized, non-overlay memory and lists skipped blocks; start/end select any address space, including an overlay. Regex mode uses Java Pattern semantics.",
       ];
     case "derive_byte_signature":
@@ -277,7 +277,7 @@ export const ghidraOperationLimitations = (
         "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
         "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
         "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
-        "The Java bridge serializes one function request per Program. Decompilation runs until completion or caller cancellation unless REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS sets a per-function limit. That limit stops the requested decompile without requesting session closure; caller cancellation requests session closure.",
+        "The Java bridge serializes one function request per Program. Decompilation runs until completion or caller cancellation unless MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS sets a per-function limit. That limit stops the requested decompile without requesting session closure; caller cancellation requests session closure.",
       ];
     default:
       return [];
@@ -370,7 +370,7 @@ export const existingProjectCapabilities = (
         userMessage:
           "This Ghidra project session is read-only; the requested edit was not applied.",
         remediation:
-          "Continue inspecting the selected project. To make session-only edits, start a separate REA session with REA_GHIDRA_PROJECT_PATH and REA_GHIDRA_PROGRAM_NAME unset, then open a fresh Ghidra import. It is a separate ephemeral analysis and does not preserve the selected project's state.",
+          "Continue inspecting the selected project. To make session-only edits, start a separate magnt session with MAGNT_GHIDRA_PROJECT_PATH and MAGNT_GHIDRA_PROGRAM_NAME unset, then open a fresh Ghidra import. It is a separate ephemeral analysis and does not preserve the selected project's state.",
       };
     return { ...capability, limitations };
   });
@@ -390,7 +390,7 @@ export const windowsP0Capabilities = (
           reason: "Windows Ghidra P0 does not admit database mutation.",
           availabilityCode: "unsupported_host",
           remediation:
-            "Windows Ghidra P0 is read-only. No configuration flag enables database edits. Continue read-only analysis here, or run a separate REA session inside WSL2/Linux with Linux Ghidra and a supported Linux JDK, then reopen the target as a fresh import for annotations. Run the MCP server inside that runtime too; changing the Windows registration does not enable mutation.",
+            "Windows Ghidra P0 is read-only. No configuration flag enables database edits. Continue read-only analysis here, or run a separate magnt session inside WSL2/Linux with Linux Ghidra and a supported Linux JDK, then reopen the target as a fresh import for annotations. Run the MCP server inside that runtime too; changing the Windows registration does not enable mutation.",
           limitations,
         });
       return readiness.available

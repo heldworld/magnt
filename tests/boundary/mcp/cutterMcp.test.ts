@@ -219,7 +219,10 @@ it("preserves live Cutter command Evidence and parity through the MCP boundary",
     { kind: "session", session },
     {
       logger: silentLogger,
-      providerEnvironment: { ...process.env, REA_CUTTER_BRIDGE_DIR: directory },
+      providerEnvironment: {
+        ...process.env,
+        MAGNT_CUTTER_BRIDGE_DIR: directory,
+      },
     },
   );
   const client = await linkFixtureClient(server, {

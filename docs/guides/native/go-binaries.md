@@ -12,7 +12,7 @@ was decoded. Failed cleanup stays incomplete until its exact owner confirms
 release; cancellation keeps the caller's reason.
 
 ```bash
-rea inspect-go-binary /absolute/path/to/application --json
+magnt inspect-go-binary /absolute/path/to/application --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -93,7 +93,7 @@ The same parent projects a CycloneDX 1.6 document with
 One-shot CLI summaries save complete Evidence before returning the projection:
 
 ```bash
-rea inspect-go-binary ./application --detail summary --evidence_output ./go-evidence.json --json
+magnt inspect-go-binary ./application --detail summary --evidence_output ./go-evidence.json --json
 ```
 
 `--evidence_output` is required for CLI summary delivery and never overwrites an
@@ -177,7 +177,7 @@ and Mach-O `LC_DYLD_CHAINED_FIXUPS` pointer encodings are noted in `limitations`
 
 ### Count string locations and references
 
-REA groups headers by the file offset and byte length of the referenced
+magnt groups headers by the file offset and byte length of the referenced
 slice. Equal text can therefore appear in several rows. For example, suppose
 two headers point to the four bytes `ping` at offset 8192 and a third points
 to another copy at offset 8196. The result has two `items` with the same
@@ -210,7 +210,7 @@ headers. A descriptor or string may also cross adjacent loader mappings when
 their virtual ranges cover every requested byte and identify one contiguous
 file range. Gaps, conflicting file aliases and nonempty zero-fill overlap remain
 invalid. Discovery policy and the aggregate 1 MiB string-content limit are
-unchanged. These are static reads over REA's native mapping facts; they do not
+unchanged. These are static reads over magnt's native mapping facts; they do not
 establish Windows/Linux loading or parity with Go's standard reader, whose
 [Go 1.24.0 ELF/PE readers](https://github.com/golang/go/blob/go1.24.0/src/debug/buildinfo/buildinfo.go#L445)
 read within individual segments or sections. The historical two-word string
@@ -218,7 +218,7 @@ descriptor follows the
 [Go 1.17.13 reader](https://github.com/golang/go/blob/go1.17.13/src/cmd/go/internal/version/version.go#L212).
 
 A universal (FAT) Mach-O needs `architecture` (`x86`, `x86_64`, `arm`, `arm64`,
-`arm64e` or `arm64e.x1`; CLI `--architecture`). REA reads its own FAT table, without `lipo`,
+`arm64e` or `arm64e.x1`; CLI `--architecture`). magnt reads its own FAT table, without `lipo`,
 rejects a table whose slices overlap, and validates the selected slice's range,
 alignment and Mach-O header CPU against the table. The result keeps the
 universal file as `artifact` (its SHA-256 and size), adds `selected_slice` with
@@ -232,7 +232,7 @@ slice; `arm64e` and `arm64e.x1` each read only a slice of that subtype, as
 the slice's subtype: `arm64` reads the `arm64` (or `arm64v8`) slice,
 `arm64e` the `arm64e` slice, `arm64e.x1` the `arm64e.x1` slice, and `x86_64`
 the canonical `x86_64` slice. Capability bits are ignored when subtypes are
-compared. REA does not choose a slice by preference. When no slice or several
+compared. magnt does not choose a slice by preference. When no slice or several
 slices carry the named subtype, the request fails on `architecture` and names
 any other value that selects exactly one verified slice. Other subtypes,
 such as `x86_64h` and the `x86` (i386) and 32-bit `arm` subtypes, have no value
@@ -254,7 +254,7 @@ architecture table was cut short rather than corrupted: `details.failure_kind` i
 `details.required_bytes` is the length that header or table needs, so
 acquire the complete file again. A CAFEBABE file whose architecture count
 reads as a Java class-file version is not read as a truncated
-universal file. A FAT form outside REA's coverage, such as an
+universal file. A FAT form outside magnt's coverage, such as an
 alignment exponent above 52, is `unsupported_target` with `details.failure_kind`
 `unsupported`. The same rules apply to `inspect_rust_binary`,
 `inspect_dwarf_units` and `inspect_native_initializers`.
@@ -321,7 +321,7 @@ hyphens, such as `--max-build-info-bytes 2097152`. Inferred-string controls
 require `include_string_literals: true`. Omitted controls keep the defaults
 and stay omitted in request Evidence. Error recovery names the exhausted
 parameter and effective bytes; increase that parameter on the next call,
-without restarting REA. The original complete artifact and its identity are
+without restarting magnt. The original complete artifact and its identity are
 preserved. An unchanged retry cannot increase a deterministic allowance.
 
 The shared native container reader separately bounds its ELF directory and

@@ -159,7 +159,7 @@ it.each(["hopper", "ghidra", "ida", "kuna", "binary-ninja"])(
     const target = await open();
     const unselectedSource = createEvidence(
       target,
-      { id: "rea", name: "REA", version: null },
+      { id: "magnt", name: "magnt", version: null },
       {
         operation: "derived_fixture",
         parameters: {},
@@ -458,7 +458,7 @@ it("preserves native selection when a named query is rebound without reusing the
   );
   expect(
     materialized.value.limitations.some((text) =>
-      text.includes('REA resolved "entry"'),
+      text.includes('magnt resolved "entry"'),
     ),
   ).toBe(true);
   const addressRecord = session

@@ -32,7 +32,7 @@ def _install_host_stubs():
 
 
 _install_host_stubs()
-MODULE_PATH = Path(__file__).parents[2] / "bridge" / "cutter" / "rea_bridge.py"
+MODULE_PATH = Path(__file__).parents[2] / "bridge" / "cutter" / "magnt_bridge.py"
 spec = importlib.util.spec_from_file_location("rea_cutter_bridge_test", MODULE_PATH)
 bridge = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = bridge
@@ -774,7 +774,7 @@ class ProtocolProducerTest(unittest.TestCase):
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        os.environ["REA_CUTTER_BRIDGE_DIR"] = self.temp.name
+        os.environ["MAGNT_CUTTER_BRIDGE_DIR"] = self.temp.name
         self.dispatcher = Dispatcher()
         self.server = bridge._BridgeServer(self.dispatcher)
         bridge.SOCKET_TIMEOUT_SECONDS = 0.1
@@ -787,7 +787,7 @@ class ProtocolProducerTest(unittest.TestCase):
     def tearDown(self):
         self.server.stop()
         self.server.join(timeout=2)
-        os.environ.pop("REA_CUTTER_BRIDGE_DIR", None)
+        os.environ.pop("MAGNT_CUTTER_BRIDGE_DIR", None)
         self.temp.cleanup()
 
     def exchange(self, request):
@@ -1054,13 +1054,13 @@ class RequestFrameLimitTest(unittest.TestCase):
         message = str(bridge._hello_frame_limit_exceeded(bridge.HELLO_FRAME_MAX_BYTES))
         self.assertIn("fixed %d-byte payload limit" % bridge.HELLO_FRAME_MAX_BYTES, message)
         self.assertIn("Send a smaller hello", message)
-        self.assertNotIn("REA_BRIDGE_MAX_REQUEST_BYTES", message)
+        self.assertNotIn("MAGNT_BRIDGE_MAX_REQUEST_BYTES", message)
 
     def test_recovery_for_the_configured_request_limit(self):
         message = str(bridge._frame_limit_exceeded())
         self.assertIn("%d-byte payload limit" % bridge.MAX_FRAME_BYTES, message)
-        self.assertIn("Set REA_BRIDGE_MAX_REQUEST_BYTES", message)
-        self.assertIn("restart REA", message)
+        self.assertIn("Set MAGNT_BRIDGE_MAX_REQUEST_BYTES", message)
+        self.assertIn("restart magnt", message)
 
     def test_payload_limit_excludes_the_line_terminator(self):
         payload = b"{}" + b" " * (bridge.MAX_FRAME_BYTES - 2)
@@ -1094,7 +1094,7 @@ def _load_cutter_bridge(suffix, raw):
     """Import a fresh plugin module under one explicit ceiling."""
     name = "rea_cutter_bridge_limit_%s" % suffix
     sys.modules.pop(name, None)
-    setting = "REA_BRIDGE_MAX_REQUEST_BYTES"
+    setting = "MAGNT_BRIDGE_MAX_REQUEST_BYTES"
     previous = os.environ.get(setting)
     if raw is None:
         os.environ.pop(setting, None)
@@ -1153,7 +1153,7 @@ class BridgeRequestCeilingTest(unittest.TestCase):
             lowered._BridgeServer._receive_frame(
                 _BufferedSocket(accepted + b" " + b"\n")
             )
-        self.assertIn("REA_BRIDGE_MAX_REQUEST_BYTES", str(lowered_error.exception))
+        self.assertIn("MAGNT_BRIDGE_MAX_REQUEST_BYTES", str(lowered_error.exception))
         raised = _load_cutter_bridge("raised", str(17 * 1024 * 1024))
         self.assertEqual(raised.MAX_FRAME_BYTES, 17 * 1024 * 1024)
         self.assertEqual(raised._authenticated_frame_timeout_seconds(), 17)
@@ -1250,7 +1250,7 @@ class BridgeRequestCeilingTest(unittest.TestCase):
         self.assertIsNone(response["current_file"])
         self.assertNotIn("cutter_version", response)
         self.assertIn("unknown", response["message"])
-        self.assertIn("REA_BRIDGE_MAX_REQUEST_BYTES", response["message"])
+        self.assertIn("MAGNT_BRIDGE_MAX_REQUEST_BYTES", response["message"])
         short = dict(status)
         short["current_file"] = "/tmp/fresh.bin"
         short["cutter_version"] = "v" * 4000
@@ -1292,7 +1292,7 @@ class BridgeRequestCeilingTest(unittest.TestCase):
         self.assertIsNone(response["current_file"])
         self.assertIsNone(response["output"])
         self.assertTrue(response["output_truncated"])
-        self.assertIn("REA_BRIDGE_MAX_REQUEST_BYTES", response["message"])
+        self.assertIn("MAGNT_BRIDGE_MAX_REQUEST_BYTES", response["message"])
         short = dict(value)
         short["current_file"] = "/tmp/fresh.bin"
         short["output"] = "A" * 10000
@@ -1339,7 +1339,7 @@ class BridgeRequestCeilingTest(unittest.TestCase):
         for raw in ("7463", "536870888", "0", "-1", "abc", "016777216", "٨١٩٢"):
             with self.assertRaises(RuntimeError) as caught:
                 _load_cutter_bridge("invalid_%s" % raw, raw)
-            self.assertIn("REA_BRIDGE_MAX_REQUEST_BYTES", str(caught.exception))
+            self.assertIn("MAGNT_BRIDGE_MAX_REQUEST_BYTES", str(caught.exception))
 
 
 if __name__ == "__main__":

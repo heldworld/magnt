@@ -75,7 +75,7 @@ import { err, ok, type Result } from "../domain/result.js";
 import type { AnalysisSnapshot } from "../domain/analysisSnapshot.js";
 import type { AnalysisExecution } from "../ports/AnalysisProvider.js";
 import { createAnalysisExecutionEvidence } from "../domain/analysisObservation.js";
-import { REA_WORKFLOW_PROVIDER } from "../domain/investigationProviders.js";
+import { MAGNT_WORKFLOW_PROVIDER } from "../domain/investigationProviders.js";
 import { workflowAnalysisProfile } from "./WorkflowAnalysisProfile.js";
 import type { AnalysisProviderSelector } from "../domain/providerSelection.js";
 import { executeWithNativeSymbolSelection } from "./NativeSymbolSelection.js";
@@ -507,7 +507,7 @@ const runAnalysis = async (
           operation: tool,
           parameters: arguments_,
           provider: isWorkflowEvidenceTool(tool)
-            ? REA_WORKFLOW_PROVIDER
+            ? MAGNT_WORKFLOW_PROVIDER
             : routeProviderIdentity(route, tool),
           evidenceProfile,
         });

@@ -31,7 +31,7 @@ const AUTHORED_APKTOOL =
   process.platform === "win32" ? "C:\\authored\\apktool" : "/authored/apktool";
 const provider = () =>
   new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: AUTHORED_APKTOOL },
+    environment: { MAGNT_APKTOOL_COMMAND: AUTHORED_APKTOOL },
   });
 const version = {
   stdout: { text: "2.9.3\n", bytes: 6, observedBytes: 6 },

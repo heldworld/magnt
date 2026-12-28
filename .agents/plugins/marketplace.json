@@ -1,14 +1,14 @@
 {
-  "name": "rea",
+  "name": "magnt",
   "interface": {
-    "displayName": "REA"
+    "displayName": "magnt"
   },
   "plugins": [
     {
-      "name": "rea",
+      "name": "magnt",
       "source": {
         "source": "npm",
-        "package": "rea-agents",
+        "package": "magnt",
         "version": "7.1.0"
       },
       "policy": {

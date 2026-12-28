@@ -198,9 +198,9 @@ cliTest(
       "COPY --chown=node:node manifest.json evidence.json /env/",
     );
     expect(lines.indexOf("USER node")).toBeGreaterThan(lines.indexOf(install));
-    expect(dockerfile).not.toContain("rea-agents.tgz");
+    expect(dockerfile).not.toContain("magnt.tgz");
     expect(lines.at(-1)).toBe(
-      'CMD ["rea","environment-serve","/env/manifest.json","--evidence","/env/evidence.json"]',
+      'CMD ["magnt","environment-serve","/env/manifest.json","--evidence","/env/evidence.json"]',
     );
     const verifier = await readFile(
       join(directory, "artifacts/check_grafana-example/verify.py"),
@@ -336,9 +336,7 @@ cliTest.skipIf(process.platform === "win32")(
     });
     expect(
       Buffer.compare(
-        await readFile(
-          join(physical, "bundle/envs/grafana-example/rea-agents.tgz"),
-        ),
+        await readFile(join(physical, "bundle/envs/grafana-example/magnt.tgz")),
         bytes,
       ),
     ).toBe(0);

@@ -84,12 +84,12 @@ describe("typed refusals", () => {
       applies_at: "next_startup",
     });
     expect(projected.remediation.action).toContain(
-      "Restart REA with a larger Node --max-old-space-size",
+      "Restart magnt with a larger Node --max-old-space-size",
     );
     expect(
       projectAnalysisError(error, "invocation").remediation.action,
     ).toContain(
-      "Start the next REA invocation with a larger Node --max-old-space-size",
+      "Start the next magnt invocation with a larger Node --max-old-space-size",
     );
     expect(projected.remediation.action).not.toContain(
       "update_analysis_settings",
@@ -165,7 +165,7 @@ describe("typed refusals", () => {
     );
     expect(
       projectAnalysisError(error, "invocation").remediation.action,
-    ).toContain("Set REA_ASAR_MAX_LISTING_BYTES for the next invocation");
+    ).toContain("Set MAGNT_ASAR_MAX_LISTING_BYTES for the next invocation");
   });
 
   it.each(["request", "default", "runtime"] as const)(
@@ -363,7 +363,7 @@ describe("setting-backed per-call budgets", () => {
 
   it("names the launch environment for a one-invocation caller", () => {
     expect(refused(limit, "invocation")).toBe(
-      `${perCall} To raise it for later invocations, set REA_PWNTOOLS_MAX_INPUT_BYTES in the environment that starts them.`,
+      `${perCall} To raise it for later invocations, set MAGNT_PWNTOOLS_MAX_INPUT_BYTES in the environment that starts them.`,
     );
   });
 
@@ -460,7 +460,7 @@ describe("per-call parameter budgets", () => {
       callerLifetime: "invocation" as const,
       control: (parameter: string) =>
         parameter === "max_file_bytes" ? "--max-file-bytes" : parameter,
-      call: (operation: string) => `the next rea ${operation} run`,
+      call: (operation: string) => `the next magnt ${operation} run`,
     };
     const cliAtMaximum = runWithAnalysisRefusalSpelling(
       cliSpelling,
@@ -495,12 +495,12 @@ describe("per-call parameter budgets", () => {
         {
           callerLifetime: "invocation",
           control: () => "--max-file-bytes",
-          call: (operation) => `the next rea ${operation} run`,
+          call: (operation) => `the next magnt ${operation} run`,
         },
         project,
       ),
     ).toContain(
-      "Pass a smaller --max-file-bytes on the next rea inspect_elf_notes run (range 64..4096 bytes), then retry.",
+      "Pass a smaller --max-file-bytes on the next magnt inspect_elf_notes run (range 64..4096 bytes), then retry.",
     );
   });
 
@@ -526,7 +526,7 @@ describe("per-call parameter budgets", () => {
         {
           limit: {
             control_kind: "environment",
-            environment: "REA_EXAMPLE_BYTES",
+            environment: "MAGNT_EXAMPLE_BYTES",
             effective_value: 1,
             unit: "bytes",
             minimum: 1,
@@ -534,7 +534,7 @@ describe("per-call parameter budgets", () => {
             default_value: 1,
             applies_at: "next_startup",
           },
-          remediationAction: "Raise REA_EXAMPLE_BYTES above 1.",
+          remediationAction: "Raise MAGNT_EXAMPLE_BYTES above 1.",
         },
       ),
     );
@@ -542,10 +542,10 @@ describe("per-call parameter budgets", () => {
     expect(projected.details).not.toHaveProperty("refusal");
     expect(projected.details?.limit).toMatchObject({
       control_kind: "environment",
-      environment: "REA_EXAMPLE_BYTES",
+      environment: "MAGNT_EXAMPLE_BYTES",
     });
     expect(projected.remediation.action).toBe(
-      "Raise REA_EXAMPLE_BYTES above 1.",
+      "Raise MAGNT_EXAMPLE_BYTES above 1.",
     );
   });
 
@@ -589,7 +589,7 @@ it.each(["reattributed", "redacted"] as const)(
       {
         limit: {
           control_kind: "environment",
-          environment: "REA_EXAMPLE_BYTES",
+          environment: "MAGNT_EXAMPLE_BYTES",
           effective_value: 1,
           unit: "bytes",
           minimum: 1,
@@ -597,16 +597,16 @@ it.each(["reattributed", "redacted"] as const)(
           default_value: 1,
           applies_at: "next_startup",
         },
-        remediationAction: "Raise REA_EXAMPLE_BYTES above 1.",
+        remediationAction: "Raise MAGNT_EXAMPLE_BYTES above 1.",
       },
     );
     const projected = projectAnalysisError(transport(environment));
     expect(projected.remediation.action).toBe(
-      "Raise REA_EXAMPLE_BYTES above 1.",
+      "Raise MAGNT_EXAMPLE_BYTES above 1.",
     );
     expect(projected.details?.limit).toMatchObject({
       control_kind: "environment",
-      environment: "REA_EXAMPLE_BYTES",
+      environment: "MAGNT_EXAMPLE_BYTES",
     });
     expect(projected.details).not.toHaveProperty("refusal");
     const occupied = new AnalysisResourceConstraintError(

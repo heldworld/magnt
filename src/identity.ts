@@ -13,19 +13,19 @@ export const releasePackageUrl = (version: string): string => {
 const REGISTRATION_PACKAGE = releasePackageUrl(PACKAGE_METADATA.version);
 
 export const PRODUCT_IDENTITY = {
-  displayName: "REA",
+  displayName: "magnt",
   packageName: PACKAGE_METADATA.name,
   repositoryUrl: REPOSITORY_URL,
   releasesUrl: RELEASES_URL,
   packageSpecifier: `${RELEASES_URL}/latest/download/${PACKAGE_METADATA.name}.tgz`,
   registrationPackageSpecifier: REGISTRATION_PACKAGE,
   packageVersion: PACKAGE_METADATA.version,
-  cliBinary: "rea",
+  cliBinary: "magnt",
   mcpCommand: `npx -y ${REGISTRATION_PACKAGE} mcp`,
-  mcpServerKey: "rea",
+  mcpServerKey: "magnt",
   skillName: "reverse-engineer-anything",
   skillVersion: PACKAGE_METADATA.skillVersion,
-  configFileName: "rea.json",
+  configFileName: "magnt.json",
 } as const;
 
 export const SDK_IDENTITY = {

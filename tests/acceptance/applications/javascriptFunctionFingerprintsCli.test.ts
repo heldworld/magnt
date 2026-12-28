@@ -31,7 +31,7 @@ cliTest(
     );
     const analyzed = await cli.run({
       arguments: javascriptDirectoryCliArguments(application),
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(analyzed.exitCode, analyzed.stderr).toBe(0);
     const evidence = toolContract(
@@ -108,7 +108,7 @@ cliTest(
         );
         const cliTrace = await cli.run({
           arguments: ["trace-javascript-semantics", requestPath, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(cliTrace.exitCode, cliTrace.stderr).toBe(0);
         const cliEvidence = toolContract(

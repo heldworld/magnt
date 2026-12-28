@@ -39,7 +39,7 @@ cliTest(
     }
     expect(await readFile(config, "utf8")).toBe(original);
     for (const path of [
-      config + ".rea.backup",
+      config + ".magnt.backup",
       join(home, ".omp", "agent"),
       join(home, ".agents", "skills"),
     ])

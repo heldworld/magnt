@@ -1,6 +1,6 @@
 # Python packaged applications
 
-REA statically inventories PyInstaller executables with an appended CArchive.
+magnt statically inventories PyInstaller executables with an appended CArchive.
 `inspect_artifact` and `extract_artifact` share the same reader through CLI and
 MCP. They read archive bytes without launching the application. Bytecode
 source decompilation, encrypted PYZ recovery, zipapp and PEX analysis are outside
@@ -29,7 +29,7 @@ always retains its stored spelling in occurrence `source_path` and
 `format_metadata.source_name`. For PYZ rows, that source is the exact module or
 data key in the PYZ table, not a reconstructed filesystem name;
 `format_metadata.container_name` identifies the containing PYZ image. If the
-carrier dialect is unconfirmed, REA preserves backslashes verbatim instead of
+carrier dialect is unconfirmed, magnt preserves backslashes verbatim instead of
 inferring POSIX semantics.
 `relative_offset` is relative to the CArchive start for CArchive rows, or to
 the decoded PYZ image for PYZ rows. A CArchive directory record starts at
@@ -73,7 +73,7 @@ Type `d` entries are multipackage dependencies. They are also metadata, under
 The reader preserves the raw reference and splits its first colon into
 `dependency_archive` and `dependency_member`. `dependency_status` remains
 `unresolved`, or `invalid-reference` with unknown parts for malformed references.
-`external_dependency_count` summarizes these declarations. REA does not open
+`external_dependency_count` summarizes these declarations. magnt does not open
 another executable or claim its contents are available. A real file with the
 same logical path as metadata remains independently extractable.
 Both declaration types require empty payloads and no compression. Their query
@@ -109,8 +109,8 @@ cost less overall; prefer compact delivery when the full member graph would
 overwhelm the answer.
 
 ```bash
-rea inspect-artifact /absolute/path/hello --detail summary --evidence_output /absolute/new/evidence.json --json
-rea extract-artifact /absolute/path/hello --json
+magnt inspect-artifact /absolute/path/hello --detail summary --evidence_output /absolute/new/evidence.json --json
+magnt extract-artifact /absolute/path/hello --json
 ```
 
 ## Decoding and evidence limits
@@ -183,7 +183,7 @@ headers; member digests cover the resulting derived files. These headers do not
 establish successful execution or decompilation.
 
 To explain a size difference, run
-`rea inspect-artifact ./app --detail complete --json`. In the
+`magnt inspect-artifact ./app --detail complete --json`. In the
 `inventory_artifact` substep's `evidence.normalized_result`, match the
 script occurrence to a node by `artifact_id`. Compare the occurrence's
 `declared_size` and `format_metadata.bytecode_header` with the node's
@@ -221,7 +221,7 @@ signature, or with a different signature, has no admitted cookie. A complete
 common header whose declared package dimensions are invalid is `malformed`.
 These cookie diagnostics describe the reader. Check
 `normalized_result.subject.root_format` before interpreting
-`rea inspect-artifact ./app --detail complete --json`. For example, a
+`magnt inspect-artifact ./app --detail complete --json`. For example, a
 minimal ELF executable ending in just the eight signature bytes can
 still be inspected as `elf` with a root-only inventory. If the same
 eight bytes follow a valid CArchive cookie, the search continues past

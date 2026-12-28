@@ -38,7 +38,7 @@ const registration = async (value: unknown) => {
 
 const provider = (path?: string) => {
   const config = parseConfig(
-    path === undefined ? {} : { REA_BINARY_NINJA_MCP_CONFIG: path },
+    path === undefined ? {} : { MAGNT_BINARY_NINJA_MCP_CONFIG: path },
   );
   if (!config.ok) throw config.error;
   return new BinaryNinjaProvider(config.value);
@@ -123,12 +123,12 @@ it("reports malformed headers as unavailable and observes a repaired registratio
   expect(availability).toMatchObject({
     status: "unavailable",
     code: "open_options_invalid",
-    remediation: expect.stringContaining("REA_BINARY_NINJA_MCP_CONFIG"),
+    remediation: expect.stringContaining("MAGNT_BINARY_NINJA_MCP_CONFIG"),
     diagnostics: {
       configured: true,
       registration_path: path,
       configuration_details: {
-        settings: [{ setting: "REA_BINARY_NINJA_MCP_CONFIG" }],
+        settings: [{ setting: "MAGNT_BINARY_NINJA_MCP_CONFIG" }],
       },
     },
   });
@@ -161,7 +161,7 @@ describe("Binary Ninja provider", () => {
     async (delivery) => {
       const { target, bytes } = await createBinaryNinjaTarget();
       const config = parseConfig({
-        REA_BINARY_NINJA_MCP_CONFIG: await registration({
+        MAGNT_BINARY_NINJA_MCP_CONFIG: await registration({
           url: "http://127.0.0.1:24642/mcp",
         }),
       });
@@ -171,7 +171,7 @@ describe("Binary Ninja provider", () => {
         {
           address: "0x402000",
           type: "AsciiString",
-          bytes: Buffer.from("REA_UTF8_"),
+          bytes: Buffer.from("MAGNT_UTF8_"),
         },
       ];
       const candidate = new BinaryNinjaProvider(config.value, () => producer);
@@ -221,7 +221,7 @@ describe("Binary Ninja provider", () => {
         const prefix = [
           {
             address: "0x402000",
-            value: "REA_UTF8_",
+            value: "MAGNT_UTF8_",
             string: {
               encoding: "ASCII",
               encoding_status: "observed",
@@ -352,7 +352,7 @@ describe("Binary Ninja provider", () => {
       url: "http://127.0.0.1:24642/mcp",
       headers: { Authorization: "Bearer initial" },
     });
-    const config = parseConfig({ REA_BINARY_NINJA_MCP_CONFIG: path });
+    const config = parseConfig({ MAGNT_BINARY_NINJA_MCP_CONFIG: path });
     if (!config.ok) throw config.error;
     const credentials: string[] = [];
     const candidate = new BinaryNinjaProvider(config.value, (registration) => {
@@ -503,9 +503,9 @@ const regexFixture = async (deadlineMs = 5000) => {
   const { target, bytes } = await createBinaryNinjaTarget();
   const path = await registration({ url: "http://127.0.0.1:24642/mcp" });
   const config = parseConfig({
-    REA_BINARY_NINJA_MCP_CONFIG: path,
-    REA_REGEX_MATCHING_DEADLINE_MS: String(deadlineMs),
-    REA_REGEX_WORKER_HEAP_REQUEST_MIB: "64",
+    MAGNT_BINARY_NINJA_MCP_CONFIG: path,
+    MAGNT_REGEX_MATCHING_DEADLINE_MS: String(deadlineMs),
+    MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: "64",
   });
   if (!config.ok) throw config.error;
   const producer = new RecordingBinaryNinjaMcp(target, bytes);

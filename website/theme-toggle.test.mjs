@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 const origin = "https://rea.tools";
 const openThemePage = async (t, translations, body = null) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -181,7 +181,7 @@ await test("the theme switch initializes when the script loads after DOMContentL
 
 await test("dark-theme homepage content stays readable when printed", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -190,7 +190,7 @@ await test("dark-theme homepage content stays readable when printed", async (t) 
     '<!doctype html><html lang="en" data-theme="dark"><head>' +
     '<link rel="stylesheet" href="/assets/styles.css"></head><body>' +
     '<main class="home-page"><section class="home-intro"><div class="home-art"></div>' +
-    '<h1>REA</h1><p class="lede">Read the guide.</p>' +
+    '<h1>magnt</h1><p class="lede">Read the guide.</p>' +
     '<div class="community-links"><a href="/community">Community</a></div></section>' +
     '<div class="home-announcement"><a href="/news">News</a></div>' +
     '<div class="home-setup">Install</div>' +
@@ -300,7 +300,7 @@ await test("restoring the same stored choice keeps a page-only theme", async (t)
 
 await test("the home page navigation is omitted from printed output", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -309,9 +309,9 @@ await test("the home page navigation is omitted from printed output", async (t) 
     '<!doctype html><html lang="en"><head>' +
     '<link rel="stylesheet" href="/assets/styles.css"></head><body>' +
     '<main class="home-page"><details class="home-page-nav" data-home-nav open>' +
-    '<summary>On this page</summary><nav><a href="#setup">Set up REA</a></nav>' +
-    '</details><section class="section" id="setup"><h2>Set up REA</h2>' +
-    "<p>Install REA.</p></section></main></body></html>";
+    '<summary>On this page</summary><nav><a href="#setup">Set up magnt</a></nav>' +
+    '</details><section class="section" id="setup"><h2>Set up magnt</h2>' +
+    "<p>Install magnt.</p></section></main></body></html>";
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
@@ -350,7 +350,7 @@ await test("the home page navigation is omitted from printed output", async (t) 
 
 await test("the contributor search is omitted from printed output", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -401,7 +401,7 @@ await test("the contributor search is omitted from printed output", async (t) =>
 
 await test("the dinosaur demo controls are omitted from printed output", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -465,7 +465,7 @@ await test("the dinosaur demo controls are omitted from printed output", async (
 
 await test("printing Aegis keeps the calculation and captions without the interactive controls", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -501,7 +501,7 @@ await test("printing Aegis keeps the calculation and captions without the intera
 
 await test("printing omits interactive buttons and keeps the home demo result", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -583,7 +583,7 @@ await test("canceling a theme switch leaves the page and saved choice intact", a
 
 await test("RTL homepages keep the expert rule equation in reading order", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -629,7 +629,7 @@ await test("RTL homepages keep the expert rule equation in reading order", async
 
 await test("RTL homepages keep the home percent rule equation in reading order", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();

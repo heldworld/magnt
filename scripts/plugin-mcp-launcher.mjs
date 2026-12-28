@@ -9,20 +9,17 @@ try {
     extra.length !== 0 ||
     !/^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/u.test(version ?? "")
   )
-    throw new Error("requires one exact rea-agents@VERSION pin");
+    throw new Error("requires one exact magnt@VERSION pin");
 
   const bundledPackage = JSON.parse(
     await readFile(new URL("../package.json", import.meta.url), "utf8"),
   );
-  if (
-    bundledPackage.name !== "rea-agents" ||
-    bundledPackage.version !== version
-  )
+  if (bundledPackage.name !== "magnt" || bundledPackage.version !== version)
     throw new Error(
-      "version pin does not match its installed rea-agents package; reinstall the plugin",
+      "version pin does not match its installed magnt package; reinstall the plugin",
     );
 
-  for (const path of ["./rea.mjs", "../dist/mcp/main.js"]) {
+  for (const path of ["./magnt.mjs", "../dist/mcp/main.js"]) {
     const file = await stat(new URL(path, import.meta.url)).catch((cause) => {
       if (cause?.code !== "ENOENT" && cause?.code !== "ENOTDIR") throw cause;
       return undefined;
@@ -33,15 +30,15 @@ try {
       );
   }
 } catch (cause) {
-  process.stderr.write(`REA plugin ${cause.message}.\n`);
+  process.stderr.write(`magnt plugin ${cause.message}.\n`);
   process.exitCode = 1;
 }
 
 if (process.exitCode !== 1) {
   process.argv = [
     process.execPath,
-    fileURLToPath(new URL("./rea.mjs", import.meta.url)),
+    fileURLToPath(new URL("./magnt.mjs", import.meta.url)),
     "mcp",
   ];
-  await import("./rea.mjs");
+  await import("./magnt.mjs");
 }

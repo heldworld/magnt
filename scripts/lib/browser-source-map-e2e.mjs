@@ -24,7 +24,7 @@ const { BROWSER_DEVTOOLS_STARTUP_TIMEOUT_MS } = await importVerifierSource(
 
 export async function verifyBrowserSourceMap(
   executable,
-  entrypoint = fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+  entrypoint = fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
 ) {
   let site;
   let root;
@@ -48,7 +48,7 @@ export async function verifyBrowserSourceMap(
     commands = await createPackageVerifierCommands({ workspace: root });
     const env = {
       ...process.env,
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
       HOPPER_LAUNCHER_PATH: "/rea-unconfigured-provider/hopper",
     };
     const cli = async (...args) => {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Build RL environments with REA</title>
+    <title>Build RL environments with magnt</title>
     <meta
       name="description"
       content="Turn a recorded web app session into a runnable environment for training and testing AI agents."
@@ -91,10 +91,10 @@
     <link rel="alternate" hreflang="x-default" href="https://rea.tools/guides/rl-environments/" />
     <!-- website:languages:end -->
     <meta property="og:type" content="website" />
-    <link rel="apple-touch-icon" href="../../assets/rea-icon.png" />
-    <meta property="og:site_name" content="REA" />
+    <link rel="apple-touch-icon" href="../../assets/magnt-icon.png" />
+    <meta property="og:site_name" content="magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:title" content="Build RL environments with REA" />
+    <meta property="og:title" content="Build RL environments with magnt" />
     <!-- prettier-ignore -->
     <meta property="og:description" content="Turn a recorded web app session into a runnable environment for training and testing AI agents." />
     <!-- prettier-ignore -->
@@ -110,12 +110,12 @@
     <!-- prettier-ignore -->
     <meta
       property="og:image:alt"
-      content="Build RL environments with REA"
+      content="Build RL environments with magnt"
     />
-    <link rel="icon" sizes="192x192" href="../../assets/rea-icon.png" />
+    <link rel="icon" sizes="192x192" href="../../assets/magnt-icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- prettier-ignore -->
-    <meta name="twitter:title" content="Build RL environments with REA" />
+    <meta name="twitter:title" content="Build RL environments with magnt" />
     <!-- prettier-ignore -->
     <meta name="twitter:description" content="Turn a recorded web app session into a runnable environment for training and testing AI agents." />
     <!-- prettier-ignore -->
@@ -123,7 +123,7 @@
     <!-- prettier-ignore -->
     <meta
       name="twitter:image:alt"
-      content="Build RL environments with REA"
+      content="Build RL environments with magnt"
     />
     <!-- website:sharing:end -->
     <link rel="icon" href="../../assets/favicon.svg?v=3" type="image/svg+xml" />
@@ -135,8 +135,8 @@
     <!-- prettier-ignore -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="../../" aria-label="REA home"
-          ><span class="brand-name">REA</span
+        <a class="brand" href="../../" aria-label="magnt home"
+          ><span class="brand-name">magnt</span
           ><span class="brand-caption" data-i18n-skip>Reverse Engineer Anything</span></a
         >
         <nav class="navigation" aria-label="Main navigation">
@@ -160,8 +160,8 @@
           <a
             class="nav-github"
             href="https://github.com/morluto/rea"
-            aria-label="REA on GitHub"
-            title="REA on GitHub"
+            aria-label="magnt on GitHub"
+            title="magnt on GitHub"
           >
             <svg
               width="22"
@@ -192,8 +192,8 @@
           <a
             class="nav-discord"
             href="https://discord.gg/GkcryMnJDM"
-            aria-label="Join REA on Discord"
-            title="Join REA on Discord"
+            aria-label="Join magnt on Discord"
+            title="Join magnt on Discord"
           >
             <svg
               width="22"
@@ -211,8 +211,8 @@
           <a
             class="nav-x"
             href="https://x.com/intent/follow?screen_name=reatools"
-            aria-label="Follow REA on X"
-            title="Follow REA on X"
+            aria-label="Follow magnt on X"
+            title="Follow magnt on X"
           >
             <svg
               width="18"
@@ -251,7 +251,7 @@
         <nav class="contents" aria-label="On this page">
           <p>On this page</p>
           <ul>
-            <li><a href="#workflow">What REA builds</a></li>
+            <li><a href="#workflow">What magnt builds</a></li>
             <li><a href="#prepare">Before you start</a></li>
             <li><a href="#record">Record with your agent</a></li>
             <li><a href="#build">Use a saved recording</a></li>
@@ -263,12 +263,12 @@
         </nav>
         <article class="article">
           <section class="article-section" id="workflow">
-            <h2>What REA builds</h2>
+            <h2>What magnt builds</h2>
             <p>
               An agent can practice finding an issue, creating a folder, or
-              editing a record without running the original app. REA builds the
-              tools the agent calls, the local data those tools use, and a basic
-              test that checks the environment starts and responds.
+              editing a record without running the original app. magnt builds
+              the tools the agent calls, the local data those tools use, and a
+              basic test that checks the environment starts and responds.
             </p>
             <figure class="workflow-figure">
               <ol class="flow-steps">
@@ -281,7 +281,7 @@
                   >
                 </li>
                 <li>
-                  <span class="flow-label">02 · Build with REA</span
+                  <span class="flow-label">02 · Build with magnt</span
                   ><span class="flow-node">Create tools and local state</span
                   ><span class="flow-note"
                     >Export a runnable AgentEnv folder with the recording and a
@@ -308,18 +308,20 @@
           <section class="article-section" id="prepare">
             <h2>Before you start</h2>
             <p>
-              <a href="../../get-started/">Set up REA with your coding agent</a
+              <a href="../../get-started/"
+                >Set up magnt with your coding agent</a
               >. To record an app, have a Chrome-family browser and a running
               test instance where the agent may create, edit, and delete data.
-              REA records the app you provide; you start it and prepare its test
-              data.
+              magnt records the app you provide; you start it and prepare its
+              test data.
             </p>
             <p>
               To run the exported environment, install the
               <a href="https://github.com/scaleapi/agentenv-framework#install"
                 >AgentEnv framework</a
               >
-              and start Docker. REA's compatibility check uses AgentEnv version
+              and start Docker. magnt's compatibility check uses AgentEnv
+              version
               <code>0.9.1431</code> with Python 3.12.
             </p>
           </section>
@@ -347,8 +349,8 @@
               <p class="terminal-prompt">
                 <span class="prompt-symbol" aria-hidden="true">›</span
                 ><span id="environment-prompt"
-                  >Use REA to build an AgentEnv environment from my test web app
-                  at <code>http://127.0.0.1:3000</code>. Cover listing,
+                  >Use magnt to build an AgentEnv environment from my test web
+                  app at <code>http://127.0.0.1:3000</code>. Cover listing,
                   creating, renaming, and deleting folders. You may create and
                   remove test folders; leave existing data unchanged. Sign in as
                   admin using the password in <code>APP_PASSWORD</code>. Use the
@@ -361,8 +363,8 @@
             </div>
             <p class="caption">
               Example prompt. Replace the URL, operations, account, and paths.
-              Set <code>APP_PASSWORD</code> in the environment that starts REA's
-              MCP server so the password stays out of the prompt.
+              Set <code>APP_PASSWORD</code> in the environment that starts
+              magnt's MCP server so the password stays out of the prompt.
             </p>
             <p>
               Your agent inspects the app, records a session, checks the
@@ -389,10 +391,10 @@
                   Copy
                 </button>
               </div>
-              <pre><code id="environment-build">npx -y rea-agents@latest environment-build ./session.har ./my-env --name my-env --json</code></pre>
+              <pre><code id="environment-build">npx -y magnt@latest environment-build ./session.har ./my-env --name my-env --json</code></pre>
             </div>
             <p>
-              You can also pass capture Evidence JSON saved by REA's
+              You can also pass capture Evidence JSON saved by magnt's
               <code>capture-browser-scenario</code> or HAR inspection. Evidence
               is the saved recording with its source information. The build
               reads local data and writes the folder without contacting the app.
@@ -551,7 +553,7 @@
         <div class="footer-grid">
           <div class="footer-about">
             <a class="footer-brand" href="../../"
-              ><span class="brand-name">REA</span
+              ><span class="brand-name">magnt</span
               ><span class="footer-caption" data-i18n-skip>Reverse Engineer Anything</span></a
             >
             <p>Understand how any app works, with your coding agent. Free and open source for macOS, Windows and Linux.</p>

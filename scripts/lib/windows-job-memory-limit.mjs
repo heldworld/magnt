@@ -36,7 +36,7 @@ export async function verifyWindowsJobMemoryLimit(packageRoot, workspace) {
     null,
   ])
     assert.throws(() => launch(BOUNDED, false, invalid), {
-      code: "ERR_REA_WINDOWS_NATIVE",
+      code: "ERR_MAGNT_WINDOWS_NATIVE",
       win32Code: 87,
     });
 

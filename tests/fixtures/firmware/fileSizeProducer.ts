@@ -66,7 +66,7 @@ with open(report, 'w') as handle:
   const launches: Awaited<ReturnType<typeof firmwareFixture>>["launches"] = [];
   const service = new FirmwareAnalysisService(
     createFirmwareAnalysisProvider(
-      { ...process.env, REA_UNBLOB_COMMAND: command },
+      { ...process.env, MAGNT_UNBLOB_COMMAND: command },
       async (options) => {
         const spawned = await spawnOwnedProviderProcess(options);
         launches.push({

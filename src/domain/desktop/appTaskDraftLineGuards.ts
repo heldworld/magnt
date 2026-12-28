@@ -229,7 +229,7 @@ export const addedLineChecks = (
             {
               code: "read_as_text" as const,
               file,
-              message: `REA could not locate XML attributes in ${String(unexamined.size)} added line(s) of ~/${file}, so no checks are suggested for them; inspect the changed text and add checks manually.`,
+              message: `magnt could not locate XML attributes in ${String(unexamined.size)} added line(s) of ~/${file}, so no checks are suggested for them; inspect the changed text and add checks manually.`,
             },
           ]),
       ...(unnamed === 0

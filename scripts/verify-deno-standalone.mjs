@@ -53,7 +53,7 @@ root.releaseAfter(() => commands.close());
 const cli = async (binary) =>
   JSON.parse(
     (
-      await run(process.execPath, ["scripts/rea.mjs", ...binary], {
+      await run(process.execPath, ["scripts/magnt.mjs", ...binary], {
         env: {
           ...process.env,
           TMPDIR: root.path,
@@ -108,7 +108,7 @@ await withVerifierFixture(root, async () => {
   await writeFile(app, sourceText);
   await writeFile(asset, assetText);
   await writeFile(join(root.path, longModule), longModuleText);
-  await writeFile(envFile, `REA_DENO_TOKEN=${secret}\n`);
+  await writeFile(envFile, `MAGNT_DENO_TOKEN=${secret}\n`);
   const hostBinary = join(root.path, "app-host");
   await run("deno", [
     "compile",
@@ -143,7 +143,7 @@ await withVerifierFixture(root, async () => {
   assert.equal(rootMetadata.env_var_count, 1);
   assert.deepEqual(rootMetadata.env_vars, [
     {
-      name: "REA_DENO_TOKEN",
+      name: "MAGNT_DENO_TOKEN",
       value: secret,
       value_byte_length: Buffer.byteLength(secret),
     },

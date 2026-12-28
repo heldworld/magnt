@@ -39,7 +39,7 @@ const connect = async (name: string, agentBudgetBytes?: number) => {
       ? undefined
       : {
           environment: {
-            REA_AGENT_RESULT_BUDGET_BYTES: String(agentBudgetBytes),
+            MAGNT_AGENT_RESULT_BUDGET_BYTES: String(agentBudgetBytes),
           },
         },
   );

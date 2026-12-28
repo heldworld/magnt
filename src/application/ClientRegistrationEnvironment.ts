@@ -59,11 +59,11 @@ interface ResolvedClientRegistrationEnvironmentDetails extends ClientRegistratio
 }
 
 const TIMEOUT_INPUT_SETTINGS: ReadonlySet<string> = new Set([
-  "REA_ANALYSIS_PROVIDER",
-  "REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
-  "REA_GHIDRA_STARTUP_TIMEOUT_MS",
-  "REA_HOPPER_STARTUP_TIMEOUT_MS",
-  "REA_JEB_MCP_TIMEOUT_MS",
+  "MAGNT_ANALYSIS_PROVIDER",
+  "MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
+  "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
+  "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
+  "MAGNT_JEB_MCP_TIMEOUT_MS",
 ]);
 
 const environmentSchema = clientConfigurationRecordSchema.transform(
@@ -87,7 +87,7 @@ export class ClientRegistrationEnvironmentShapeError extends ConfigurationError 
     field: string,
     readonly invalidKeys: readonly string[],
   ) {
-    super("Invalid REA server environment", {
+    super("Invalid magnt server environment", {
       settings: (invalidKeys.length === 0
         ? [field]
         : invalidKeys.map((key) => `${field}.${key}`)
@@ -104,7 +104,7 @@ export class ClientRegistrationEnvironmentShapeError extends ConfigurationError 
  * Clients that expand `$VAR` and `${VAR}` in a recorded `env` value from the
  * environment the client itself runs with.
  *
- * REA does not replicate that expansion — it would have to predict a child's
+ * magnt does not replicate that expansion — it would have to predict a child's
  * environment — but it must not report the literal text as the value either, or
  * a consumer that searches for an inherited `PATH` searches for a literal
  * `${PATH}` entry instead.
@@ -419,7 +419,7 @@ const registrationTimeoutInputs = (
     ...(jeb.ok &&
     jeb.value.source === "setting" &&
     jeb.value.value !== null &&
-    environment.REA_JEB_MCP_TIMEOUT_MS !== undefined
+    environment.MAGNT_JEB_MCP_TIMEOUT_MS !== undefined
       ? { jebMcpTimeoutMs: jeb.value.value }
       : {}),
   };
@@ -445,7 +445,7 @@ const environmentDetails = (
   )
     ? undefined
     : {
-        analysisProvider: configuration.REA_ANALYSIS_PROVIDER,
+        analysisProvider: configuration.MAGNT_ANALYSIS_PROVIDER,
         ...registrationTimeoutInputs(runtimeEnvironment),
       },
 });

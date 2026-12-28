@@ -110,7 +110,7 @@ it
     gates.holdHashClose = phase === "hash-close";
     gates.holdIdentityRead = phase === "identity-read";
     const inspection = inspectKunaInstallation(
-      { REA_KUNA_COMMAND: executable },
+      { MAGNT_KUNA_COMMAND: executable },
       {
         platform: HOST_PLATFORM.platform,
         resourceScope,

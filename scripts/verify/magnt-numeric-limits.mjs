@@ -11,7 +11,7 @@ const NUMERIC_LIMIT_DECLARATION = "src/domain/numericLimitRegistry.ts";
 const registryPath = join(root, NUMERIC_LIMIT_DECLARATION);
 const ENVIRONMENT_PROPERTY = "env";
 const ENVIRONMENT_TOKEN = new RegExp(`\\b${ENVIRONMENT_PROPERTY}\\b`, "u");
-const LIMIT_NAME_PREFIX = "REA_";
+const LIMIT_NAME_PREFIX = "MAGNT_";
 const LIMIT_NAME_PATTERN = new RegExp(`^${LIMIT_NAME_PREFIX}[A-Z0-9_]+$`, "u");
 
 const listFiles = async (dir) => {
@@ -883,7 +883,7 @@ export const parseRuntimeSettingEnvironments = (source) => {
     const name = literalText(unwrapExpression(environments[0]));
     if (exactLimit(name) === undefined)
       throw new Error(
-        "Analysis setting environment must be a static REA_ name",
+        "Analysis setting environment must be a static MAGNT_ name",
       );
     names.add(name);
   }
@@ -918,7 +918,7 @@ export const parseDocumentedNumericLimits = (markdown) => {
     const heading = lines.findIndex((line) => line.trim() === `## ${title}`);
     if (heading < 0)
       throw new Error(
-        `docs/reference/rea-limit-inventory.md is missing "## ${title}"`,
+        `docs/reference/magnt-limit-inventory.md is missing "## ${title}"`,
       );
     let index = heading + 1;
     while (index < lines.length && !lines[index].startsWith("|")) {
@@ -1061,7 +1061,7 @@ export const compareDocumentedNumericLimits = (rows, bounds, names) => {
         ? `${bound.name} (${bound.aliases.join(", ")})`
         : bound.name;
     failures.push(
-      `${label}: code exports default ${showLimitValue(bound.defaultValue)}, floor ${showLimitValue(bound.minimum)}, maximum ${showLimitValue(bound.maximum)}, but docs/reference/rea-limit-inventory.md has no row`,
+      `${label}: code exports default ${showLimitValue(bound.defaultValue)}, floor ${showLimitValue(bound.minimum)}, maximum ${showLimitValue(bound.maximum)}, but docs/reference/magnt-limit-inventory.md has no row`,
     );
   }
   return failures;
@@ -1133,19 +1133,19 @@ const restartOnlyBounds = (owners) => {
   const seconds = reconnectSeconds / 1000;
   const restart = [
     bound(
-      "REA_DEBUGGER_MAX_PENDING_COMMANDS",
+      "MAGNT_DEBUGGER_MAX_PENDING_COMMANDS",
       exportedNumber(owners.limits, "DEFAULT_DEBUGGER_MAX_PENDING_COMMANDS"),
       exportedNumber(owners.limits, "MINIMUM_DEBUGGER_MAX_PENDING_COMMANDS"),
       exportedNumber(owners.limits, "MAXIMUM_DEBUGGER_MAX_PENDING_COMMANDS"),
     ),
     bound(
-      "REA_DEBUGGER_MAX_SESSIONS",
+      "MAGNT_DEBUGGER_MAX_SESSIONS",
       exportedNumber(owners.limits, "DEFAULT_DEBUGGER_MAX_SESSIONS"),
       exportedNumber(owners.limits, "MINIMUM_DEBUGGER_MAX_SESSIONS"),
       exportedNumber(owners.limits, "MAXIMUM_DEBUGGER_MAX_SESSIONS"),
     ),
     bound(
-      "REA_GHIDRA_CANCEL_GRACE_MS",
+      "MAGNT_GHIDRA_CANCEL_GRACE_MS",
       exportedNumber(
         owners.ghidraCancelGrace,
         "DEFAULT_GHIDRA_CANCEL_GRACE_MS",
@@ -1160,7 +1160,7 @@ const restartOnlyBounds = (owners) => {
       ),
     ),
     bound(
-      "REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
+      "MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
       exportedNumber(
         owners.ghidraCheckpointSaveWait,
         "DEFAULT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
@@ -1175,7 +1175,7 @@ const restartOnlyBounds = (owners) => {
       ),
     ),
     bound(
-      "REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS",
+      "MAGNT_HOPPER_DEMO_DIALOG_TIMEOUT_MS",
       exportedNumber(
         owners.hopperStartup,
         "DEFAULT_HOPPER_DEMO_DIALOG_TIMEOUT_MS",
@@ -1187,25 +1187,25 @@ const restartOnlyBounds = (owners) => {
       exportedNumber(owners.limits, "MAX_NODE_TIMER_DELAY_MS"),
     ),
     bound(
-      "REA_JADX_ACTIVE_PROCESSOR_COUNT",
+      "MAGNT_JADX_ACTIVE_PROCESSOR_COUNT",
       owners.jadx.JADX_JVM_DEFAULT,
       exportedNumber(owners.jadx, "JADX_JVM_NUMERIC_MINIMUM"),
       exportedNumber(owners.jadx, "JADX_ACTIVE_PROCESSOR_COUNT_MAXIMUM"),
     ),
     bound(
-      "REA_JADX_HEAP_MIB",
+      "MAGNT_JADX_HEAP_MIB",
       owners.jadx.JADX_JVM_DEFAULT,
       exportedNumber(owners.jadx, "JADX_JVM_NUMERIC_MINIMUM"),
       exportedNumber(owners.jadx, "JADX_HEAP_MIB_MAXIMUM"),
     ),
     bound(
-      "REA_KUNA_CACHE_MAX_BYTES",
+      "MAGNT_KUNA_CACHE_MAX_BYTES",
       exportedNumber(owners.kuna, "DEFAULT_KUNA_CACHE_MAX_BYTES"),
       exportedNumber(owners.kuna, "MINIMUM_KUNA_CACHE_MAX_BYTES"),
       exportedNumber(owners.kuna, "MAXIMUM_KUNA_CACHE_MAX_BYTES"),
     ),
     bound(
-      "REA_KUNA_JOBS",
+      "MAGNT_KUNA_JOBS",
       exportedNumber(owners.kuna, "SERIAL_KUNA_JOBS"),
       exportedNumber(owners.kuna, "SERIAL_KUNA_JOBS"),
       exportedNumber(owners.kuna, "MAXIMUM_KUNA_JOBS"),
@@ -1214,27 +1214,27 @@ const restartOnlyBounds = (owners) => {
     phaseBound(phases.firstCatalog),
     phaseBound(phases.initialize),
     bound(
-      "REA_MCP_MAX_INPUT_ELEMENTS",
+      "MAGNT_MCP_MAX_INPUT_ELEMENTS",
       exportedNumber(owners.mcpInput, "DEFAULT_MCP_MAX_INPUT_ELEMENTS"),
       exportedNumber(owners.mcpInput, "MINIMUM_MCP_MAX_INPUT_ELEMENTS"),
       exportedNumber(owners.mcpInput, "MAXIMUM_MCP_MAX_INPUT_ELEMENTS"),
     ),
     bound(
-      "REA_MCP_MAX_RESPONSE_BYTES",
+      "MAGNT_MCP_MAX_RESPONSE_BYTES",
       exportedNumber(owners.sdk, "STDIO_DEFAULT_MAX_BUFFER_SIZE"),
       exportedNumber(owners.limits, "MINIMUM_RESPONSE_BYTES"),
       exportedNumber(owners.mcpResponse, "MAXIMUM_RESPONSE_BYTES"),
     ),
     phaseBound(phases.toolsList),
     bound(
-      "REA_MCP_TOOLS_LIST_PAGE_BYTES",
+      "MAGNT_MCP_TOOLS_LIST_PAGE_BYTES",
       exportedNumber(owners.limits, "DEFAULT_MCP_TOOLS_LIST_PAGE_BYTES"),
       exportedNumber(owners.limits, "MINIMUM_MCP_TOOLS_LIST_PAGE_BYTES"),
       exportedNumber(owners.limits, "MAXIMUM_MCP_TOOLS_LIST_PAGE_BYTES"),
     ),
-    bound("REA_RECONNECT_TIMEOUT_SECONDS", seconds, seconds, seconds),
+    bound("MAGNT_RECONNECT_TIMEOUT_SECONDS", seconds, seconds, seconds),
     bound(
-      "REA_SWIFTC_COMPILE_TIMEOUT_MS",
+      "MAGNT_SWIFTC_COMPILE_TIMEOUT_MS",
       exportedNumber(
         owners.startupTimeout,
         "DEFAULT_SWIFTC_COMPILE_TIMEOUT_MS",
@@ -1374,7 +1374,7 @@ if (direct) {
   )) {
     if (!runtime.has(name) && !listed.has(name))
       failures.push(
-        `${name} in ${file.path} is neither an analysis setting nor docs/reference/rea-limit-inventory.md via src/domain/numericLimitRegistry.ts`,
+        `${name} in ${file.path} is neither an analysis setting nor docs/reference/magnt-limit-inventory.md via src/domain/numericLimitRegistry.ts`,
       );
   }
   for (const name of listed.keys()) {
@@ -1445,14 +1445,14 @@ if (direct) {
   try {
     checkout =
       JSON.parse(await readFile(join(root, "package.json"), "utf8")).name ===
-      "rea-agents";
+      "magnt";
   } catch (cause) {
     if (cause?.code !== "ENOENT") throw cause;
   }
   if (checkout) {
     try {
       const inventory = await readFile(
-        join(root, "docs/reference/rea-limit-inventory.md"),
+        join(root, "docs/reference/magnt-limit-inventory.md"),
         "utf8",
       );
       const exported = await loadExportedNumericLimitBounds();
@@ -1471,15 +1471,15 @@ if (direct) {
     }
   } else
     console.log(
-      "Documented limit values skipped: this copy is not the REA checkout.",
+      "Documented limit values skipped: this copy is not the magnt checkout.",
     );
 
   if (failures.length > 0) {
-    console.error(`Numeric REA_ limit check failed:\n${failures.join("\n")}`);
+    console.error(`Numeric MAGNT_ limit check failed:\n${failures.join("\n")}`);
     process.exit(1);
   }
   console.log(
-    `Numeric REA_ limits: ${runtime.size} runtime, ${listed.size} restart-only, ${discovered.size} discovered.`,
+    `Numeric MAGNT_ limits: ${runtime.size} runtime, ${listed.size} restart-only, ${discovered.size} discovered.`,
   );
   console.log(
     "Read-site kinds describe syntax only; Node lint does not verify reachability, invocation frequency or complete reader coverage.",

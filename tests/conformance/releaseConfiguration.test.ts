@@ -66,8 +66,8 @@ describe("release configuration", () => {
     };
 
     expect(packageJson).toMatchObject({
-      name: "rea-agents",
-      mcpName: "io.github.morluto/rea",
+      name: "magnt",
+      mcpName: "io.github.heldworld/magnt",
     });
     expect(serverJson).toMatchObject({
       name: packageJson.mcpName,
@@ -114,7 +114,7 @@ describe("plugin manifests", () => {
           {
             source: {
               source: "npm",
-              package: "rea-agents",
+              package: "magnt",
               version: pkg.version,
             },
           },
@@ -146,13 +146,13 @@ describe("Cursor Marketplace release pin", () => {
     expect(await readJson(cursorPluginManifest)).toMatchObject({
       version: packageJson.version,
       skills: ".cursor-plugin/skills",
-      logo: "assets/rea-plugin.png",
+      logo: "assets/magnt-plugin.png",
     });
     expect(await readJson(cursorPluginServer)).toEqual({
       mcpServers: {
-        rea: {
+        magnt: {
           command: "npx",
-          args: ["-y", `rea-agents@${packageJson.version}`, "mcp"],
+          args: ["-y", `magnt@${packageJson.version}`, "mcp"],
         },
       },
     });
@@ -203,7 +203,7 @@ it("advances the version exposed in metadata, installation examples, and plugin 
   const cursorAfter = updated.get(cursorSkill);
   expect(cursorAfter).toBeDefined();
   const pins = (text: string) =>
-    [...text.matchAll(/rea-agents@(\d+\.\d+\.\d+(?:-[\w.-]+)?)/gu)].map(
+    [...text.matchAll(/magnt@(\d+\.\d+\.\d+(?:-[\w.-]+)?)/gu)].map(
       (match) => match[1],
     );
   expect(pins(cursorBefore)).toEqual([
@@ -211,7 +211,7 @@ it("advances the version exposed in metadata, installation examples, and plugin 
     packageJson.version,
   ]);
   expect(pins(cursorAfter ?? "")).toEqual([nextVersion, nextVersion]);
-  expect(cursorAfter).toContain("rea-agents@latest setup");
+  expect(cursorAfter).toContain("magnt@latest setup");
   const unrelated = "\nNode 24.22.1 is an independent prerequisite.\n";
   expect(new Generic({ version }).updateContent(cursorBefore + unrelated)).toBe(
     cursorAfter + unrelated,
@@ -224,7 +224,7 @@ it("advances the version exposed in metadata, installation examples, and plugin 
   await mkdir(cursorSource, { recursive: true });
   await writeFile(
     join(cursorRoot, "package.json"),
-    JSON.stringify({ name: "rea-agents", version: nextVersion }),
+    JSON.stringify({ name: "magnt", version: nextVersion }),
   );
   await writeFile(
     join(cursorSource, "SKILL.md"),
@@ -239,8 +239,8 @@ it("advances the version exposed in metadata, installation examples, and plugin 
   const installationBefore = await readFile(installation, "utf8");
   const installationAfter = updated.get(installation) ?? "";
   for (const example of [
-    /npx -y rea-agents@(\S+) doctor --provider ghidra --json/gu,
-    /"command":\s*"npx",\s*"args":\s*\["-y",\s*"rea-agents@([^"]+)",\s*"mcp"\]/gu,
+    /npx -y magnt@(\S+) doctor --provider ghidra --json/gu,
+    /"command":\s*"npx",\s*"args":\s*\["-y",\s*"magnt@([^"]+)",\s*"mcp"\]/gu,
   ]) {
     expect(
       [...installationBefore.matchAll(example)].map((match) => match[1]),
@@ -256,22 +256,20 @@ it("advances the version exposed in metadata, installation examples, and plugin 
     for (const [block] of content.matchAll(
       /<!-- x-release-please-start-version -->[\s\S]*?<!-- x-release-please-end -->/gu,
     ))
-      expect(new Set(block.match(/rea-agents@[^\s"`]+/gu))).toEqual(
-        new Set([`rea-agents@${pin}`]),
+      expect(new Set(block.match(/magnt@[^\s"`]+/gu))).toEqual(
+        new Set([`magnt@${pin}`]),
       );
   }
   const actionsExample = updated.get(
-    "examples/github-actions/rea-analysis.yml",
+    "examples/github-actions/magnt-analysis.yml",
   );
   expect(parse(actionsExample ?? "")).toMatchObject({
     jobs: {
       analyze: {
         steps: expect.arrayContaining([
           expect.objectContaining({
-            name: "Install pinned REA",
-            run: expect.stringContaining(
-              `--save-exact rea-agents@${nextVersion}`,
-            ),
+            name: "Install pinned magnt",
+            run: expect.stringContaining(`--save-exact magnt@${nextVersion}`),
           }),
         ]),
       },
@@ -285,12 +283,12 @@ it("advances the version exposed in metadata, installation examples, and plugin 
     JSON.parse(updated.get(path) ?? "null") as unknown;
   expect(updatedJson("server.json")).toMatchObject({
     version: nextVersion,
-    packages: [{ identifier: "rea-agents", version: nextVersion }],
+    packages: [{ identifier: "magnt", version: nextVersion }],
   });
   expect(updatedJson(".claude-plugin/plugin.json")).toMatchObject({
     version: nextVersion,
     mcpServers: {
-      rea: {
+      magnt: {
         args: [
           "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-mcp-launcher.mjs",
           nextVersion,
@@ -303,7 +301,7 @@ it("advances the version exposed in metadata, installation examples, and plugin 
   });
   expect(updatedJson(pluginServerConfig)).toMatchObject({
     mcpServers: {
-      rea: {
+      magnt: {
         args: ["./scripts/plugin-mcp-launcher.mjs", nextVersion],
       },
     },
@@ -314,9 +312,9 @@ it("advances the version exposed in metadata, installation examples, and plugin 
   });
   expect(updatedJson(cursorPluginServer)).toMatchObject({
     mcpServers: {
-      rea: {
+      magnt: {
         command: "npx",
-        args: ["-y", `rea-agents@${nextVersion}`, "mcp"],
+        args: ["-y", `magnt@${nextVersion}`, "mcp"],
       },
     },
   });
@@ -329,7 +327,7 @@ it("advances the version exposed in metadata, installation examples, and plugin 
         {
           source: {
             source: "npm",
-            package: "rea-agents",
+            package: "magnt",
             version: nextVersion,
           },
         },
@@ -345,7 +343,7 @@ describe("plugin release pins", () => {
 
     expect(await readJson(pluginServerConfig)).toMatchObject({
       mcpServers: {
-        rea: {
+        magnt: {
           command: "node",
           args: ["./scripts/plugin-mcp-launcher.mjs", packageJson.version],
           cwd: ".",
@@ -395,7 +393,7 @@ describe("plugin release pins", () => {
   it("carries the owned Codex startup timeout in the companion server entry", async () => {
     expect(await readJson(pluginServerConfig)).toMatchObject({
       mcpServers: {
-        rea: {
+        magnt: {
           startup_timeout_sec: MCP_STARTUP_POLICY.clientStartupTimeoutMs / 1000,
         },
       },

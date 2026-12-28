@@ -4,7 +4,7 @@ import { err, ok, type Result } from "../domain/result.js";
 import { PRODUCT_IDENTITY, RELEASE_TAG_PREFIX } from "../identity.js";
 import { errorMessage } from "../kernel/errorMessage.js";
 
-export const RELEASES_URL_VARIABLE = "REA_RELEASES_URL";
+export const RELEASES_URL_VARIABLE = "MAGNT_RELEASES_URL";
 
 const LOOKUP_TIMEOUT_MS = 10_000;
 const RELEASE_TAG_PATH = "/releases/tag/";
@@ -41,7 +41,7 @@ const releasedVersion = (
   return version === null
     ? err({
         kind: "invalid-metadata",
-        detail: `the latest release tag ${JSON.stringify(tag)} does not name a REA version`,
+        detail: `the latest release tag ${JSON.stringify(tag)} does not name a magnt version`,
       })
     : ok(version);
 };

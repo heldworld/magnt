@@ -85,16 +85,16 @@ it("does not attribute a spawn failure to a mismatched path", () => {
 it.each([
   [{ code: "EACCES" }, "tool.exe", "not_executable", "EACCES"],
   [
-    { code: "ERR_REA_WINDOWS_NATIVE", win32Code: 193 },
+    { code: "ERR_MAGNT_WINDOWS_NATIVE", win32Code: 193 },
     "tool.dll",
     "not_executable",
     "EFTYPE",
   ],
   [
-    { code: "ERR_REA_WINDOWS_NATIVE", win32Code: 216 },
+    { code: "ERR_MAGNT_WINDOWS_NATIVE", win32Code: 216 },
     "tool.exe",
     "failed",
-    "ERR_REA_WINDOWS_NATIVE",
+    "ERR_MAGNT_WINDOWS_NATIVE",
   ],
 ] as const)(
   "classifies a Windows executable launch failure %j",

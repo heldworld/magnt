@@ -156,7 +156,7 @@ for (const scenario of [
         expect(output.exitCode).toBe(1);
         const record = z
           .object({
-            $rea: z.literal("jsonl/v1"),
+            $magnt: z.literal("jsonl/v1"),
             type: z.literal("error"),
             result: z.unknown(),
           })

@@ -59,7 +59,7 @@ if (!(await compiledRuntimeExists(packageRoot, runtimeFiles))) {
   args.length === 1 &&
   args[0] === "--version" &&
   process.env.COMPLETE === undefined &&
-  process.env.REA_LOG_LEVEL === undefined &&
+  process.env.MAGNT_LOG_LEVEL === undefined &&
   (await compiledRuntimeExists(packageRoot, [
     "dist/generatedPackageMetadata.js",
   ]))

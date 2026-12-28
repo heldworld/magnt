@@ -47,7 +47,7 @@ await withVerifierFixture(fixture, async () => {
   ]);
   await writeFile(
     join(app, "Contents", "Info.plist"),
-    '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>Fixture</string><key>CFBundleIdentifier</key><string>dev.rea.asset-fixture</string></dict></plist>',
+    '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>Fixture</string><key>CFBundleIdentifier</key><string>dev.magnt.asset-fixture</string></dict></plist>',
   );
   await exec("/usr/bin/xcrun", [
     "actool",

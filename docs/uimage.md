@@ -63,7 +63,7 @@ padding, so `image-1.bin` starts at 80. The complete `payload.bin`
 covers all 18 bytes from offset 64, including the table and padding.
 
 ```sh
-rea inspect-artifact ./multi.img --detail complete --json
+magnt inspect-artifact ./multi.img --detail complete --json
 ```
 
 In the `inventory_artifact` substep, find the occurrence whose
@@ -71,7 +71,7 @@ In the `inventory_artifact` substep, find the occurrence whose
 Set `component_id` to its `occurrence_id` and choose a fresh directory.
 
 ```sh
-rea extract-artifact ./multi.img --occurrence-id "$component_id" --output-root "$PWD/selected" --json
+magnt extract-artifact ./multi.img --occurrence-id "$component_id" --output-root "$PWD/selected" --json
 ```
 
 This writes only `selected/image-1.bin`. Extracting all three entries
@@ -98,12 +98,12 @@ policy. For a payload CRC32 mismatch, the default policy fails with
 the discrepancy visible, run:
 
 ```sh
-rea inspect-artifact firmware.bin --integrity-policy record-and-continue --json
+magnt inspect-artifact firmware.bin --integrity-policy record-and-continue --json
 ```
 
 Check the root occurrence for `format_metadata.crc_verified: false` and
 the `crc32` entry for `.` in `integrity_contradictions`. A verified hash
-on `payload.bin` describes the bytes REA read. It does not resolve the
+on `payload.bin` describes the bytes magnt read. It does not resolve the
 disagreement with the declared CRC32.
 
 With the same policy, a malformed multi-image or script size table can
@@ -131,9 +131,9 @@ remains owned for retry.
 Prefer a retained summary when only a few facts are needed:
 
 ```sh
-rea inspect-artifact firmware.bin --detail summary \
+magnt inspect-artifact firmware.bin --detail summary \
   --evidence_output firmware.evidence.json --json
-rea extract-artifact firmware.bin --json
+magnt extract-artifact firmware.bin --json
 ```
 
 With MCP, `inspect_artifact` with `detail: "summary"` retains the complete

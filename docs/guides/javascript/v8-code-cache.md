@@ -7,8 +7,8 @@ the file, never starts a V8 runtime, never installs bytenode, and never invokes 
 decompiler.
 
 ```bash
-rea inspect-v8-code-cache /absolute/path/to/module.jsc --json
-rea inspect-v8-code-cache /absolute/path/to/module.jsc --min-string-bytes 8 --json
+magnt inspect-v8-code-cache /absolute/path/to/module.jsc --json
+magnt inspect-v8-code-cache /absolute/path/to/module.jsc --min-string-bytes 8 --json
 ```
 
 The MCP tool is `inspect_v8_code_cache` with the same inputs and the same retained
@@ -147,7 +147,7 @@ producer flags. Use `header.source_length` for the length after masking those fl
 
 For example, on Node.js 24.24.0, compiling the source `"🍐"` (including
 the quotes, with no newline) gives the following results from
-`rea inspect-v8-code-cache module.jsc --json` under `normalized_result`.
+`magnt inspect-v8-code-cache module.jsc --json` under `normalized_result`.
 
 | Cache producer       | Raw word at offset 8     | `header.producer`  | `header.source_length` |
 | -------------------- | ------------------------ | ------------------ | ---------------------- |
@@ -243,9 +243,9 @@ and identical payload digests.
   `*.jsc` misses this extensionless file.
 
   ```bash
-  rea extract-artifact ./application --detail complete --json > extraction.json
+  magnt extract-artifact ./application --detail complete --json > extraction.json
   root=$(jq -er '.normalized_result.output_root' extraction.json)
-  rea inspect-v8-code-cache "$root/__node_sea__/code-cache" --json
+  magnt inspect-v8-code-cache "$root/__node_sea__/code-cache" --json
   ```
 
 - For a standalone cache, go directly to `inspect_v8_code_cache`.
@@ -253,7 +253,7 @@ and identical payload digests.
   because the generic artifact reader does not recognize its format.
   For example, the same `vm.Script.createCachedData()` output can fail
   generic inspection as both `module.jsc` and `module.bin` while
-  `rea inspect-v8-code-cache module.jsc --json` reports its header and
+  `magnt inspect-v8-code-cache module.jsc --json` reports its header and
   payload. If only the first 20 bytes survive, the dedicated command
   reports a truncated header and the 24-byte minimum.
 - This tool is in the same family as `inspect_python_pyc`, `inspect_erlang_beam`, and

@@ -12,7 +12,7 @@ import {
 export const PLAYWRIGHT_TRACE_OPERATION = "inspect_playwright_trace" as const;
 export const PLAYWRIGHT_TRACE_PROVIDER = {
   id: "rea-playwright-trace",
-  name: "REA offline Playwright trace inventory",
+  name: "magnt offline Playwright trace inventory",
   version: "1",
 } as const;
 const TRACE_REPORTED_RECORD_DEPTH = 4;

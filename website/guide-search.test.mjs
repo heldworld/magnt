@@ -5,7 +5,7 @@ import { chromium } from "playwright-core";
 
 await test("guide search retries, reuses its index and opens the matching heading", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const origin = "https://rea.tools";
@@ -102,7 +102,7 @@ await test("guide search retries, reuses its index and opens the matching headin
 
 await test("Turkish guide search finds lowercase tool names and keeps Turkish casing", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const origin = "https://rea.tools";
@@ -195,7 +195,7 @@ await test("Turkish guide search finds lowercase tool names and keeps Turkish ca
 
 await test("Spanish guide search matches unaccented vowels", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ locale: "es-ES" });
@@ -232,7 +232,7 @@ await test("Spanish guide search matches unaccented vowels", async (t) => {
 
 await test("French guide search matches unaccented queries", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ locale: "fr-FR" });
@@ -264,7 +264,7 @@ await test("French guide search matches unaccented queries", async (t) => {
 
 await test("guide search displays results for a restored query", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ locale: "ar-EG" });
@@ -334,7 +334,7 @@ await test("guide search displays results for a restored query", async (t) => {
 
 await test("guide labels are normalized once per locale across searches", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -390,7 +390,7 @@ await test("guide labels are normalized once per locale across searches", async 
 
 await test("typed straight quotes match an opening single quotation mark", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -433,7 +433,7 @@ await test("typed straight quotes match an opening single quotation mark", async
 
 await test("Arabic guide search matches headings with optional vowel marks", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -484,7 +484,7 @@ await test("Arabic guide search matches headings with optional vowel marks", asy
 
 await test("Persian guide search finds headings without typing a half-space", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -533,7 +533,7 @@ await test("Persian guide search finds headings without typing a half-space", as
 
 await test("the beginner guide keeps the last contents link reachable on short screens", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({
@@ -569,13 +569,13 @@ await test("the beginner guide keeps the last contents link reachable on short s
 
 await test("guide search opens matching setup and FAQ disclosures", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const origin = "https://rea.tools";
   for (const [locale, prefix, edition, setupQuery, privacyQuery] of [
     ["en", "", "", "working folder", "upload my app"],
-    ["tr", "/rea", "/tr", "çalışma klasörü", "uygulamamı bir yere"],
+    ["tr", "/magnt", "/tr", "çalışma klasörü", "uygulamamı bir yere"],
   ]) {
     await t.test(locale, async () => {
       const page = await browser.newPage({ locale });

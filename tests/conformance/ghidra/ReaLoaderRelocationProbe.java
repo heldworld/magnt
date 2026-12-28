@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -409,7 +409,7 @@ public final class ReaLoaderRelocationProbe extends GhidraScript {
         report.add("limitations", GSON_ARRAY(limitations));
         report.add("checks", checks);
         report.addProperty("scope", "real Linux ELF importer relocation and production bridge private methods; no target execution and no source FileBytes mutation");
-        println("REA_LOADER_RELOCATION_PROBE_JSON " + report);
+        println("MAGNT_LOADER_RELOCATION_PROBE_JSON " + report);
     }
 
     private static JsonArray GSON_ARRAY(List<String> values) {

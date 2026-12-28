@@ -356,7 +356,7 @@ export const buildCaptureFakes = async (
       ? {}
       : { exportArgs: options.exportArgs }),
   });
-  const rea = await fakeBuildComputerRea(outputs);
+  const magnt = await fakeBuildComputerRea(outputs);
   const chosen = options.selected;
   const written =
     chosen === undefined
@@ -366,11 +366,11 @@ export const buildCaptureFakes = async (
     chosen === undefined || written === undefined
       ? {}
       : {
-          FAKE_REA_STATE_PATH: join(rea.home, chosen.path),
-          FAKE_REA_SELECTED_CAPTURE: written.capture,
-          FAKE_REA_SELECTED_DRAFT: written.draft,
-          FAKE_REA_SELECTED_EXPORT: written.export,
-          FAKE_REA_SELECTED_BUNDLE: written.bundle,
+          FAKE_MAGNT_STATE_PATH: join(magnt.home, chosen.path),
+          FAKE_MAGNT_SELECTED_CAPTURE: written.capture,
+          FAKE_MAGNT_SELECTED_DRAFT: written.draft,
+          FAKE_MAGNT_SELECTED_EXPORT: written.export,
+          FAKE_MAGNT_SELECTED_BUNDLE: written.bundle,
         };
   const { computer, runner } = await buildComputerFakes({
     ...(options.screenshotDelaysMs === undefined
@@ -380,18 +380,18 @@ export const buildCaptureFakes = async (
       ? {}
       : { jpegScreenshotData: options.jpegScreenshotData }),
     exec: {
-      home: rea.home,
-      bin: rea.bin,
-      env: { ...rea.env, ...selected, ...options.env },
+      home: magnt.home,
+      bin: magnt.bin,
+      env: { ...magnt.env, ...selected, ...options.env },
       dropReplies: options.dropReplies ?? [],
     },
   });
   const payload = join(runner.state, "rea-prod.tar.xz");
-  await writeFile(payload, "a packed REA build");
+  await writeFile(payload, "a packed magnt build");
   const client = await connectBuildServer({
     ...runner.environment,
-    REA_BUILD_COMPUTER_REA_ARCHIVE: payload,
+    MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: payload,
     ...options.serverEnv,
   });
-  return { rea, outputs, computer, client };
+  return { magnt, outputs, computer, client };
 };

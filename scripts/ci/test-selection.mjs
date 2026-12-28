@@ -172,7 +172,7 @@ const isPresentationOwner = (path) =>
   !isTest(path) &&
   /^src\/(?:server|contracts|main|cli)\/|^src\/(?:main|cli)\.ts$/u.test(path);
 const LAUNCHES_BUILT_RUNTIME =
-  /scripts\/rea\.mjs|["'`]scripts["'`]\s*,\s*["'`]rea\.mjs["'`]|\bdist\/(?:main|cli)\.js|["'`]dist["'`]\s*,\s*["'`](?:main|cli)\.js/u;
+  /scripts\/magnt\.mjs|["'`]scripts["'`]\s*,\s*["'`]magnt\.mjs["'`]|\bdist\/(?:main|cli)\.js|["'`]dist["'`]\s*,\s*["'`](?:main|cli)\.js/u;
 const isCheckerInput = (path) =>
   /\.d\.m?ts$/u.test(path) ||
   path === "scripts/lib/module-layers.baseline.json" ||

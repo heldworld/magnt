@@ -75,7 +75,7 @@ const inspectedInventory = (raw: unknown) => {
   return parseArtifactInventorySubstep(report);
 };
 
-const realFixtureRoot = process.env.REA_TEST_JVM_CLASSES;
+const realFixtureRoot = process.env.MAGNT_TEST_JVM_CLASSES;
 
 const memberPage = (value: unknown, sha256: string) => {
   const evidence = parseEvidence(value);
@@ -348,7 +348,7 @@ cliTest.skipIf(realFixtureRoot === undefined)(
   },
 );
 
-const libraryRoot = process.env.REA_TEST_JVM_LIBRARIES;
+const libraryRoot = process.env.MAGNT_TEST_JVM_LIBRARIES;
 const java8Root =
   realFixtureRoot === undefined ? undefined : join(realFixtureRoot, "8");
 

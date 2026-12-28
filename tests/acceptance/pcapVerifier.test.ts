@@ -31,12 +31,12 @@ it.skipIf(
       );
       const environment = {
         ...process.env,
-        REA_TSHARK_COMMAND: "/usr/bin/tshark",
-        REA_CAPINFOS_COMMAND: "/usr/bin/capinfos",
+        MAGNT_TSHARK_COMMAND: "/usr/bin/tshark",
+        MAGNT_CAPINFOS_COMMAND: "/usr/bin/capinfos",
       };
       const cli = await execute(
         process.execPath,
-        ["scripts/rea.mjs", "inspect-pcap-capture", capture, "--json"],
+        ["scripts/magnt.mjs", "inspect-pcap-capture", capture, "--json"],
         { env: environment, timeout: 60_000, maxBuffer: 8 * 1024 * 1024 },
       );
       const result = pcapResultSchemas.inspect_pcap_capture.parse(

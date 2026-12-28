@@ -7,8 +7,8 @@ Gradle `.module` file. It reads the file without running Maven or Gradle,
 resolving a dependency tree, or contacting a repository.
 
 ```bash
-rea inspect-maven-gradle-metadata /absolute/path/to/pom.xml --json
-rea inspect-maven-gradle-metadata /absolute/path/to/demo-1.2.3.module --json
+magnt inspect-maven-gradle-metadata /absolute/path/to/pom.xml --json
+magnt inspect-maven-gradle-metadata /absolute/path/to/demo-1.2.3.module --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -21,19 +21,19 @@ requires an absolute filesystem path and preserves that exact selection:
 }
 ```
 
-REA classifies files by their content. A Maven `<project>` uses a Maven POM
-namespace or legacy unqualified elements. REA reads the 4.0.0 and
+magnt classifies files by their content. A Maven `<project>` uses a Maven POM
+namespace or legacy unqualified elements. magnt reads the 4.0.0 and
 [4.1.0](https://maven.apache.org/whatsnewinmaven4.html) POM models. A project
 in another `http://maven.apache.org/POM/` model namespace is
 `unsupported_target`, and so is a project in a Maven POM namespace whose
 `modelVersion` names another model. A legacy unqualified project that declares
-another `modelVersion` is read with the 4.0.0 model rules. REA reads structural
+another `modelVersion` is read with the 4.0.0 model rules. magnt reads structural
 declarations in the project's namespace. A POM is read as UTF-8, as UTF-16
 with a byte order mark, or as ISO-8859-1 when its XML declaration says so; a
 POM that declares another encoding is `unsupported_target`. A Gradle metadata
 object starts with
 `formatVersion`.
-Version `1.1` can omit `component` and `variants`. For other revisions, REA
+Version `1.1` can omit `component` and `variants`. For other revisions, magnt
 also requires a `component` object or `variants` array as format evidence.
 [Gradle Module Metadata 1.1 specification](https://github.com/gradle/gradle/blob/v9.2.1/platforms/documentation/docs/src/docs/design/gradle-module-metadata-latest-specification.md#contents)
 
@@ -83,7 +83,7 @@ is `true`; when the credential span cannot be located, `value` is `null`.
 `dependency_management` comes from `<dependencyManagement>`. A managed
 dependency with `type` `pom` and `scope` `import` is a BOM import
 (`bom_import: true`). Maven 4 also imports a managed dependency with `type`
-`bom`, whatever its scope. REA marks that row as a BOM import only in a 4.1.0
+`bom`, whatever its scope. magnt marks that row as a BOM import only in a 4.1.0
 model POM, which Maven 3 cannot build. In a 4.0.0 model POM, such a row stays
 `bom_import: false`, as Maven 3 reads it, and no limitation is added. The model
 version is `modelVersion` when declared, otherwise the namespace version. Each
@@ -114,14 +114,14 @@ version in `component` or `available-at` must be strings. Other JSON types,
 including explicit `null`, are malformed. Omitted coordinates remain `null`.
 
 When a dependency selects a specific artifact, Gradle records the selection
-in `thirdPartyCompatibility.artifactSelector`. REA copies the selector's
+in `thirdPartyCompatibility.artifactSelector`. magnt copies the selector's
 `classifier` and `type` to the dependency row as written, corresponding to
 `<classifier>` and `<type>` in a POM. The selector must be an object. The
 `classifier` and `type` must be strings when present.
 
 Before merging apparent duplicates in `normalized_result.dependencies`,
 compare `classifier` and `type` even within one variant. For example,
-`rea inspect-maven-gradle-metadata demo.module --json` can report two
+`magnt inspect-maven-gradle-metadata demo.module --json` can report two
 `runtimeElements` rows for `org.lwjgl:lwjgl:3.3.3` with type `jar`.
 The classifiers `natives-linux` and `natives-macos-arm64` distinguish
 two platform requests. Removing both artifact selectors leaves two
@@ -130,7 +130,7 @@ how many different artifacts the declarations request.
 
 A dependency can also select a variant by capability, for example a
 library's test fixtures or the build of a plugin for one Gradle version.
-REA copies `requestedCapabilities` to the dependency row as
+magnt copies `requestedCapabilities` to the dependency row as
 `requested_capabilities`, and a variant's own `capabilities` to its entry in
 `gradle.variants`. Each entry has `group`, `name` and `version`. The version
 is `null` when the file omits it, as a request without a version does. Compare
@@ -166,18 +166,18 @@ located, `url` is `null`.
 
 A Gradle publication can declare the same component coordinates in several
 `.module` files. For example, a platform-specific file can point back to the
-root publication through `component.url`. REA records that spelling in
+root publication through `component.url`. magnt records that spelling in
 `gradle.component_metadata.url` and applies the same transport credential
 redaction as for variant links. It reads only the selected file.
 `component_metadata: null` means the component object omitted its URL.
 An absent field means the location was unreported, including in older Evidence.
 
 For unfamiliar Gradle format versions with a recognizable metadata structure,
-REA interprets familiar fields using the 1.1 rules and reports the limitation.
+magnt interprets familiar fields using the 1.1 rules and reports the limitation.
 Complete byte coverage means the whole file was examined. Declarations specific
 to an unfamiliar format version may still be unreported.
 
-`unresolved` lists property references from the declarations REA reads,
+`unresolved` lists property references from the declarations magnt reads,
 including coordinates, packaging and each dependency's version, scope,
 type, classifier and optional, plus missing
 coordinates that a parent would normally supply and other missing coordinates. These are explicit
@@ -198,7 +198,7 @@ was removed or its version resolved.
 
 ### Read a Gradle rich version
 
-For a dependency or constraint, REA fills `version` from the first
+For a dependency or constraint, magnt fills `version` from the first
 non-null field among `requires`, `strictly` and `prefers`, in that order.
 `version_kind` describes that one string. Check `gradle_version` for the
 full declaration before comparing two dependencies.
@@ -267,7 +267,7 @@ omitted. Modules, 4.1.0 `subprojects`, and the 4.1.0 `root` attribute are not
 reported. Maven 4 can fill omitted parent coordinates from the POM at the
 parent's `relativePath`, whatever the model version. In a 4.1.0 model POM, it
 can also infer an omitted parent version and omitted dependency and managed
-dependency group IDs and versions from other projects in the build. REA does
+dependency group IDs and versions from other projects in the build. magnt does
 not apply that inference, and those omissions stay in `unresolved`. The result
 for a 4.1.0 model POM states this limitation. For any POM with a parent, the
 result states that the parent POM was not read. Gradle variant attributes other

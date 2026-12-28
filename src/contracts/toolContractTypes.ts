@@ -33,10 +33,10 @@ export const TOOL_KINDS = [
 
 export type ToolKind = (typeof TOOL_KINDS)[number];
 
-export const REA_MCP_META_KEY = "io.github.heldworld/rea";
+export const MAGNT_MCP_META_KEY = "io.github.heldworld/magnt";
 
 export type ToolFamilyMeta = {
-  readonly [REA_MCP_META_KEY]: { readonly family: ToolFamilyId };
+  readonly [MAGNT_MCP_META_KEY]: { readonly family: ToolFamilyId };
 };
 
 export interface ToolContract<

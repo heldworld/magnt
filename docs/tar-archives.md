@@ -6,15 +6,15 @@ release tarballs (`.tar`, `.tar.gz`, `.tgz`) and Unity `.unitypackage` files,
 which are gzip-compressed tar archives of `<guid>/asset`, `<guid>/asset.meta`
 and `<guid>/pathname` members.
 
-REA checks file bytes regardless of the file name. A tar inventory starts
+magnt checks file bytes regardless of the file name. A tar inventory starts
 with a 512-byte ustar or GNU header with a valid checksum. It can also start
 with the volume label that GNU `tar -V` writes. That block has typeflag `V`,
 a valid checksum, no magic and zeros from the magic field to its end. A validated
 header takes precedence over a ZIP, iNES or PlayStation signature in the
 first member name. If bytes in another archive resemble a damaged tar header,
-REA continues checking the other formats before reporting a tar error.
+magnt continues checking the other formats before reporting a tar error.
 
-For a gzip member (RFC 1952), REA checks the first decompressed block. A gzip stream
+For a gzip member (RFC 1952), magnt checks the first decompressed block. A gzip stream
 that does not hold tar is not claimed. A gzip header that sets any reserved
 flag bit (`0x20`, `0x40` or `0x80`) is not claimed as tar, even when its
 decompressed payload holds a tar archive.
@@ -30,8 +30,8 @@ value that is not UTF-8 is read as Latin-1 with a limitation giving its raw
 bytes, whether or not the header declares `hdrcharset=BINARY`; GNU tar
 writes such names without it. A named `SCHILY.xattr.*` record can contain
 arbitrary attribute bytes, as in archives written by bsdtar (libarchive).
-REA checks the record framing and skips the attribute without displaying or
-restoring it. REA also accepts Latin-1 in `GNU.sparse.name`. It does not report
+magnt checks the record framing and skips the attribute without displaying or
+restoring it. magnt also accepts Latin-1 in `GNU.sparse.name`. It does not report
 the values of `GNU.dumpdir`, `GNU.volume.label` and `GNU.volume.filename`, so
 they can hold any bytes. Other pax values must be UTF-8. Member contents are
 hashed and classified like ZIP members, so an ELF, Godot PCK or
@@ -106,7 +106,7 @@ archives separately to inventory both files.
 
 ## Partial, malformed and truncated archives
 
-If an uncompressed file ends inside the first 512-byte header, REA can
+If an uncompressed file ends inside the first 512-byte header, magnt can
 still identify tar once the complete dialect marker is present (263 bytes
 for ustar or 265 for GNU). If the numeric fields and stored checksum are
 readable, the header takes precedence over a format signature in the first
@@ -114,7 +114,7 @@ member name. A marker alone is a fallback after checking the other formats.
 For example, an ar member can contain `ustar` at byte 257 of the archive.
 
 Inspection reports a truncated header at offset 0 with the available byte
-count and the 512 bytes required. REA can verify the checksum only with
+count and the 512 bytes required. magnt can verify the checksum only with
 the full header. Retrieve the complete archive before retrying. Padding
 the header cannot recover its missing fields.
 
@@ -155,7 +155,7 @@ Hard links, character and block devices, FIFOs, sparse members and vendor
 typeflags are reported as traversal omissions, which make coverage `unknown`.
 The reader recognizes GNU typeflag `S` and the pax keys `GNU.sparse.*`,
 `SCHILY.realsize` and `SUN.holesdata`. Stored bytes alone can omit holes or
-include padding where a reader should return zeros. REA skips the stored
+include padding where a reader should return zeros. magnt skips the stored
 payload and continues with the next member. A GNU volume label and the
 archive's own `./` root carry no occurrence. Pre-POSIX (v7) headers without
 the ustar magic are unsupported. So are the continuation headers
@@ -163,7 +163,7 @@ that start the second and later volumes of a `tar -M` set.
 
 A GNU incremental backup (`tar -g`) also lists the names each folder held: in GNU
 format after a typeflag `D` folder record, in POSIX format in the pax record
-`GNU.dumpdir`. REA reports the folders but not these lists. They can
+`GNU.dumpdir`. magnt reports the folders but not these lists. They can
 record renames and name unchanged files that the archive does not contain, so a
 limitation counts them and coverage is `unknown`.
 
@@ -194,7 +194,7 @@ in hexadecimal.
 Save the inventory to a new Evidence bundle in the current directory.
 
 ```sh
-rea inspect-artifact Pixelorama-Linux-64bit.tar.gz --detail summary \
+magnt inspect-artifact Pixelorama-Linux-64bit.tar.gz --detail summary \
   --evidence_output release.evidence.json --json
 ```
 
@@ -203,7 +203,7 @@ A new CLI process needs both the bundle and the record to read. Replace
 command above to page the archive and its members by logical path.
 
 ```sh
-rea inspect-analysis-view '{
+magnt inspect-analysis-view '{
   "source": {"kind":"evidence-file","path":"release.evidence.json","evidence_id":"PARENT_ID"},
   "view": {"kind":"inventory","collection":"occurrences","fields":["logical_path"],"offset":0,"limit":20}
 }' --json
@@ -215,7 +215,7 @@ For each subsequent page, set `offset` to the previous response's
 To extract a Unity package into a fresh output directory, run
 
 ```sh
-rea extract-artifact UniVRM-0.131.4_efd2.unitypackage --json
+magnt extract-artifact UniVRM-0.131.4_efd2.unitypackage --json
 ```
 
 ## Verification scope

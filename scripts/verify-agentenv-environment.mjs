@@ -18,17 +18,17 @@ const RUN_BUDGET_MS = 22 * 60_000;
 const FIRST_ATTEMPT_MS = 15 * 60_000;
 const MIN_RETRY_MS = 5 * 60_000;
 
-for (const key of ["REA_AGENT_ENV_COMMAND", "REA_DOCKER_COMMAND"])
+for (const key of ["MAGNT_AGENT_ENV_COMMAND", "MAGNT_DOCKER_COMMAND"])
   if (!isAbsolute(process.env[key] ?? ""))
     throw new Error(
       `verify:agentenv:environment requires absolute ${key}; see docs/development/testing.md. No dependencies are installed by this verifier.`,
     );
-const agentEnv = process.env.REA_AGENT_ENV_COMMAND;
-const docker = process.env.REA_DOCKER_COMMAND;
+const agentEnv = process.env.MAGNT_AGENT_ENV_COMMAND;
+const docker = process.env.MAGNT_DOCKER_COMMAND;
 const IMAGE_STORE_HELPER = /^agentenv-registry(?:-\d+)?$/u;
 await Promise.all([access(agentEnv), access(docker)]);
 const entrypoint =
-  process.argv[2] ?? fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  process.argv[2] ?? fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const checkout = resolve(dirname(entrypoint), "..");
 const run = createVerifierRun();
 const runtime = await VerifierFixture.open({
@@ -113,7 +113,7 @@ try {
     "envs/grafana-example/env.toml",
     "envs/grafana-example/evidence.json",
     "envs/grafana-example/manifest.json",
-    "envs/grafana-example/rea-agents.tgz",
+    "envs/grafana-example/magnt.tgz",
     "tasks/smoke.json",
   ]);
   const shipped = JSON.parse(
@@ -128,8 +128,8 @@ try {
     join(bundle, "envs/grafana-example/Dockerfile"),
     "utf8",
   );
-  assert.ok(dockerfile.includes("COPY rea-agents.tgz /tmp/"));
-  assert.ok(dockerfile.includes("/tmp/rea-agents.tgz"));
+  assert.ok(dockerfile.includes("COPY magnt.tgz /tmp/"));
+  assert.ok(dockerfile.includes("/tmp/magnt.tgz"));
   cases++;
   const started = Date.now();
   const deadline = started + RUN_BUDGET_MS;

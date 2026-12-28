@@ -103,12 +103,12 @@ const bridgeServer = (
 const clientFor = (bridgeDirectory: string): CutterBridgeClient =>
   process.platform === "win32"
     ? new CutterBridgeClient(
-        { REA_CUTTER_BRIDGE_DIR: bridgeDirectory },
+        { MAGNT_CUTTER_BRIDGE_DIR: bridgeDirectory },
         {
           windowsPrivateReader: windowsDescriptorReaderFixture(),
         },
       )
-    : new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: bridgeDirectory });
+    : new CutterBridgeClient({ MAGNT_CUTTER_BRIDGE_DIR: bridgeDirectory });
 
 const writeDescriptor = async (port: number): Promise<void> => {
   if (directory === undefined) throw new Error("Test directory is unavailable");

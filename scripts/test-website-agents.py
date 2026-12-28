@@ -307,14 +307,14 @@ class AgentPublishingChecks(unittest.TestCase):
             page = site / "guides/demo/index.html"
             page.parent.mkdir(parents=True)
             page.write_text('<html><head></head><body><main><section class="article-section" id="demo">'
-                            '<h2>Run</h2><p><kbd>Ctrl</kbd><kbd>+C</kbd> <code>rea</code><!-- hint --><samp>.exe</samp></p>'
+                            '<h2>Run</h2><p><kbd>Ctrl</kbd><kbd>+C</kbd> <code>magnt</code><!-- hint --><samp>.exe</samp></p>'
                             '<p><samp>out</samp><code>.txt </code></p><pre><kbd>x</kbd><samp>y</samp></pre>'
                             '</section></main></body></html>')
             prepare_markdown(site)
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 rendered = BeautifulSoup(render_markdown(parse_markdown(content)), "html.parser")
-                self.assertEqual([item.text for item in rendered.select("p code")], ["Ctrl+C", "rea.exe", "out.txt "])
+                self.assertEqual([item.text for item in rendered.select("p code")], ["Ctrl+C", "magnt.exe", "out.txt "])
                 self.assertEqual(rendered.select_one("pre code").text, "xy\n")
 
     def test_adjacent_code_visibility_in_section_copy(self):
@@ -509,7 +509,7 @@ class AgentPublishingChecks(unittest.TestCase):
             source = root / ".agents/skills/reverse-engineer-anything"
             source.mkdir(parents=True)
             (source / "SKILL.md").write_text(
-                '---\nname: reverse-engineer-anything\ndescription: >-\n  Inspect programs:\n  preserve evidence.\nmetadata:\n  version: "1"\n---\n# REA\n'
+                '---\nname: reverse-engineer-anything\ndescription: >-\n  Inspect programs:\n  preserve evidence.\nmetadata:\n  version: "1"\n---\n# magnt\n'
             )
             (source / "references").mkdir()
             reference = source / "references/evidence.md"
@@ -556,7 +556,7 @@ class AgentPublishingChecks(unittest.TestCase):
             source = root / ".agents/skills/reverse-engineer-anything"
             source.mkdir(parents=True)
             (source / "SKILL.md").write_text(
-                '---\nname: reverse-engineer-anything\ndescription: First.\ndescription: Second.\nmetadata:\n  version: "1"\n---\n# REA\n'
+                '---\nname: reverse-engineer-anything\ndescription: First.\ndescription: Second.\nmetadata:\n  version: "1"\n---\n# magnt\n'
             )
             site = root / "site"
             with self.assertRaisesRegex(ValueError, "Map keys must be unique"):
@@ -1350,14 +1350,14 @@ class AgentPublishingChecks(unittest.TestCase):
                 rendered = BeautifulSoup(MarkdownIt().render(source), "html.parser")
                 self.assertRegex(rendered.li.get_text(), r"Troubleshoot\s+Check the connection\.")
                 self.assertEqual(rendered.li.a["href"], "https://rea.tools/faq/")
-                self.assertIn("REA", rendered.get_text())
+                self.assertIn("magnt", rendered.get_text())
 
     def test_guide_index_includes_only_anchored_onboarding_disclosures(self):
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory)
             for route, lang, label in [
                 ("get-started", "en", "Working folder"),
-                ("de/faq", "de", "Speichert REA meine App?"),
+                ("de/faq", "de", "Speichert magnt meine App?"),
                 ("guides/a", "en", "Other guide"),
             ]:
                 page = site / route / "index.html"
@@ -1380,7 +1380,7 @@ class AgentPublishingChecks(unittest.TestCase):
             ])
             localized = json.loads((site / "de/guide-search.json").read_text())
             self.assertEqual(localized[0]["sections"], [
-                ["Setup", "setup"], ["Speichert REA meine App?", "a%2Fb"],
+                ["Setup", "setup"], ["Speichert magnt meine App?", "a%2Fb"],
             ])
 
     def test_markdown_preserves_content_and_resources_without_publishing_excluded_pages(self):
@@ -1388,7 +1388,7 @@ class AgentPublishingChecks(unittest.TestCase):
             site = Path(directory)
             page = site / "zh-CN/guides/test/index.html"
             page.parent.mkdir(parents=True)
-            page.write_text('''<html><head><title>REA: test</title></head><body>
+            page.write_text('''<html><head><title>magnt: test</title></head><body>
               <nav>Outside navigation</nav><main><aside>Shortened display paths.</aside>
               <h1>Inspect a program</h1><nav>Contents navigation</nav>
               <div class="toolbar home-page-nav"><button>Nested control</button>Home page navigation</div>

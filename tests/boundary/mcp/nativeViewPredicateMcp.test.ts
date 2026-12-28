@@ -80,7 +80,10 @@ it.each(["compact"] as const)(
     const server = createServer(
       { kind: "session", session },
       {
-        environment: { ...process.env, REA_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+        environment: {
+          ...process.env,
+          MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+        },
       },
     );
     const validation = createMcpSchemaValidation();

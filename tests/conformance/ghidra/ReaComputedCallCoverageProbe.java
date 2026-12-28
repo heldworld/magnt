@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -91,7 +91,7 @@ public class ReaComputedCallCoverageProbe extends GhidraScript {
             if (target.equals(selected)) require(contains(incoming.getAsJsonArray("value"), canonical(directCaller)), "Known direct caller survives");
             else require(incoming.getAsJsonArray("value").isEmpty(), "No alternate caller is invented");
         }
-        println("REA_COMPUTED_CALL_COVERAGE_OK slot=observed-complete-discovery-unknown register=partial direct=complete callers=discovery-unknown");
+        println("MAGNT_COMPUTED_CALL_COVERAGE_OK slot=observed-complete-discovery-unknown register=partial direct=complete callers=discovery-unknown");
     }
 
     private Instruction requireCall(Address entry, boolean computed) {
@@ -118,7 +118,7 @@ public class ReaComputedCallCoverageProbe extends GhidraScript {
         } catch (InvocationTargetException failure) {
             throw new IllegalStateException("procedure_callees failed at " + procedure, failure.getCause());
         }
-        println("REA_COMPUTED_CALL_COVERAGE " + canonical(procedure) + " " + result);
+        println("MAGNT_COMPUTED_CALL_COVERAGE " + canonical(procedure) + " " + result);
         return result;
     }
 

@@ -31,7 +31,7 @@ import {
 import { programCandidates } from "./ProgramLookup.js";
 
 const DCONF_NOT_INSTALLED =
-  "dconf is not installed (dconf-cli); set REA_DCONF_COMMAND";
+  "dconf is not installed (dconf-cli); set MAGNT_DCONF_COMMAND";
 const DCONF_TIMEOUT_MS = 30_000;
 const DCONF_MAX_BUFFER = 16 * 1024 * 1024;
 
@@ -212,7 +212,7 @@ export const dumpDconfDatabase = async (
             code: hostErrno(cause),
           });
         }
-        const command = environment.REA_DCONF_COMMAND ?? "dconf";
+        const command = environment.MAGNT_DCONF_COMMAND ?? "dconf";
         const startedIn = process.cwd();
         const direct = command.includes("/") || command.includes(sep);
         const candidates = direct

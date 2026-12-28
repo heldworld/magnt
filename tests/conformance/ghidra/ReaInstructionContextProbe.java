@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
@@ -62,7 +62,7 @@ public class ReaInstructionContextProbe extends GhidraScript {
         } finally {
             programField.set(bridge, original);
         }
-        println("REA_ARM_CONTEXT_OK arm=0 thumb=1 unavailable=null (injected provider value)");
+        println("MAGNT_ARM_CONTEXT_OK arm=0 thumb=1 unavailable=null (injected provider value)");
     }
 
     private void checkMips(GhidraScript bridge) throws Exception {
@@ -84,7 +84,7 @@ public class ReaInstructionContextProbe extends GhidraScript {
         inspect.setAccessible(true);
         check(inspect, bridge, standard, "0", 4, "03008224", "ISA_MODE");
         check(inspect, bridge, compressed, "1", 2, "5a6a", "ISA_MODE");
-        println("REA_MIPS_CONTEXT_OK standard=0 mips16=1");
+        println("MAGNT_MIPS_CONTEXT_OK standard=0 mips16=1");
     }
 
     private static void check(Method inspect, Object bridge, Address address, String mode,

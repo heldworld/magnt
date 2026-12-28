@@ -1,8 +1,8 @@
 # Analysis settings, limits, and recovery
 
-Use this guide to inspect and change REA analysis budgets, and to recover from
+Use this guide to inspect and change magnt analysis budgets, and to recover from
 a resource limit. See the [MCP contracts](mcp-contracts.md#editable-analysis-settings),
-the [limit inventory](rea-limit-inventory.md), and the
+the [limit inventory](magnt-limit-inventory.md), and the
 [verification report](../verification/runtime-analysis-settings.md).
 
 ## Runtime settings through MCP
@@ -48,7 +48,7 @@ A write does not extend active work, relaunch a provider, clear retained
 cleanup, or invalidate successful Evidence.
 
 Expanded ASAR listing admission defaults to 64 MiB and has its own launch seed,
-`REA_ASAR_MAX_LISTING_BYTES`. Raising `asar.max_header_bytes` alone cannot admit
+`MAGNT_ASAR_MAX_LISTING_BYTES`. Raising `asar.max_header_bytes` alone cannot admit
 expanded paths and entries that exceed this separate budget. The listing bound
 uses exact safe-integer byte accounting; the host heap and transport constraints
 remain independent. A lower runtime value is enforced on the next listing even
@@ -56,9 +56,9 @@ when the archive header was already examined.
 
 Ghidra value-flow controls default to 3,000 operations, 64 inputs per operation,
 and 12,000 edges. They accept positive Java integer counts and use the respective
-`REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS`,
-`REA_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION`, and
-`REA_GHIDRA_VALUE_FLOW_MAX_EDGES` launch seeds. Truncation names the exhausted
+`MAGNT_GHIDRA_VALUE_FLOW_MAX_OPERATIONS`,
+`MAGNT_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION`, and
+`MAGNT_GHIDRA_VALUE_FLOW_MAX_EDGES` launch seeds. Truncation names the exhausted
 control. Completed Evidence remains accessible, but a new function dossier is
 observed with the accepted controls instead of replaying an earlier projection.
 
@@ -68,9 +68,9 @@ observed with the accepted controls instead of replaying an earlier projection.
 
 The native decompiler payload control is separate from those projections and
 from decompile time. Its launch seed is
-`REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB`. Accepted explicit values are 1..2047 MiB:
+`MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB`. Accepted explicit values are 1..2047 MiB:
 the supported Ghidra implementation shifts that value into a signed integer byte
-capacity. Omission or runtime `null` keeps the provider's own default; REA does
+capacity. Omission or runtime `null` keeps the provider's own default; magnt does
 not guess that default from a different provider version. Changing payload
 options takes effect before the next native decompile.
 
@@ -148,7 +148,7 @@ and maximum 20,000, which bounds retained Evidence) from the zero-based
 1,000 providers, 1,000 threads with lost events and 1,000 diagnostics. A
 `listing-limit-reached` or `diagnostic-limit-reached` diagnostic reports a
 shortened list. Totals still cover the whole file unless a
-`tracking-limit-reached` diagnostic appears. REA tracks at most 100,000 event
+`tracking-limit-reached` diagnostic appears. magnt tracks at most 100,000 event
 types, 4,194,304 characters of their names and 100,000 capture threads. Entries
 past those limits are left out and coverage is `partial`. The optional
 `max_exception_payload_bytes` accepts 1 byte through 4 MiB and bounds the
@@ -373,26 +373,26 @@ rejected.
 | `file_bytes`          | The largest file the producer may write                                                                                              |
 | `cpu_seconds`         | The producer's CPU time                                                                                                              |
 
-| Operations                                                   | Fields and defaults                                                                                                                                                                           |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `inspect_packet_capture`, `decode_signal_recording`          | `input_bytes` 32 MiB, `output_bytes` 4 MiB, `command_timeout_ms` 30000, `address_space_bytes` 1 GiB, `file_bytes` 64 MiB, `cpu_seconds` 30                                                    |
-| `inspect_packet_fields`                                      | No `input_bytes`; `output_bytes` 32 MiB, `command_timeout_ms` 30000, `address_space_bytes` 1 GiB, `file_bytes` 64 MiB, `cpu_seconds` 30                                                       |
-| `inspect_signal_decoders`                                    | No `input_bytes`; `output_bytes` 4 MiB, `command_timeout_ms` 30000, `address_space_bytes` 1 GiB, `file_bytes` 64 MiB, `cpu_seconds` 30                                                        |
-| `inspect_binary_layout`, `inspect_recorded_crash` (pwntools) | `input_bytes` 32 MiB (or `REA_PWNTOOLS_MAX_INPUT_BYTES`), `output_bytes` 64 MiB, `diagnostic_bytes` 1 MiB, `address_space_bytes` 3 GiB, `file_bytes` follows `output_bytes`, `cpu_seconds` 30 |
-| `inspect_evm_interface`                                      | `input_bytes` 4 MiB, `output_bytes` 16 MiB, `diagnostic_bytes` 1 MiB, `address_space_bytes` 3 GiB, `file_bytes` follows `output_bytes` (16 MiB), `cpu_seconds` 30                             |
-| `inspect_rust_binary`                                        | `input_bytes` 2 GiB, `output_bytes` 8 MiB. Dependency JSON uses `max_compressed_dependency_bytes` (1 MiB), `max_inflated_dependency_bytes` (8 MiB) and `max_dependency_inflate_ratio` (64)    |
-| `inspect_sqlite_database`                                    | `input_bytes` 2 GiB (the database and WAL copied to the private snapshot)                                                                                                                     |
-| `inspect_pcap_capture`                                       | `input_bytes` 2 GiB (the streamed capture snapshot), `output_bytes` 8 MiB of combined stdout and stderr per TShark JSON pass, at most 128 MiB (the fixed decoded-JSON allowance)              |
-| `decode_android_resources`                                   | `output_bytes` 4 MiB of retained `apktool d` stdout and stderr, at most the JavaScript string limit                                                                                           |
-| `decompile_jvm_artifact`                                     | `diagnostic_bytes` 4 MiB of retained Vineflower stdout and stderr, at most 64 MiB                                                                                                             |
-| `inspect_asset_catalog`                                      | `output_bytes` 64 MiB for each assetutil stream and the JSON retained across all catalogs, at most 128 MiB (the in-process decode bound)                                                      |
+| Operations                                                   | Fields and defaults                                                                                                                                                                             |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inspect_packet_capture`, `decode_signal_recording`          | `input_bytes` 32 MiB, `output_bytes` 4 MiB, `command_timeout_ms` 30000, `address_space_bytes` 1 GiB, `file_bytes` 64 MiB, `cpu_seconds` 30                                                      |
+| `inspect_packet_fields`                                      | No `input_bytes`; `output_bytes` 32 MiB, `command_timeout_ms` 30000, `address_space_bytes` 1 GiB, `file_bytes` 64 MiB, `cpu_seconds` 30                                                         |
+| `inspect_signal_decoders`                                    | No `input_bytes`; `output_bytes` 4 MiB, `command_timeout_ms` 30000, `address_space_bytes` 1 GiB, `file_bytes` 64 MiB, `cpu_seconds` 30                                                          |
+| `inspect_binary_layout`, `inspect_recorded_crash` (pwntools) | `input_bytes` 32 MiB (or `MAGNT_PWNTOOLS_MAX_INPUT_BYTES`), `output_bytes` 64 MiB, `diagnostic_bytes` 1 MiB, `address_space_bytes` 3 GiB, `file_bytes` follows `output_bytes`, `cpu_seconds` 30 |
+| `inspect_evm_interface`                                      | `input_bytes` 4 MiB, `output_bytes` 16 MiB, `diagnostic_bytes` 1 MiB, `address_space_bytes` 3 GiB, `file_bytes` follows `output_bytes` (16 MiB), `cpu_seconds` 30                               |
+| `inspect_rust_binary`                                        | `input_bytes` 2 GiB, `output_bytes` 8 MiB. Dependency JSON uses `max_compressed_dependency_bytes` (1 MiB), `max_inflated_dependency_bytes` (8 MiB) and `max_dependency_inflate_ratio` (64)      |
+| `inspect_sqlite_database`                                    | `input_bytes` 2 GiB (the database and WAL copied to the private snapshot)                                                                                                                       |
+| `inspect_pcap_capture`                                       | `input_bytes` 2 GiB (the streamed capture snapshot), `output_bytes` 8 MiB of combined stdout and stderr per TShark JSON pass, at most 128 MiB (the fixed decoded-JSON allowance)                |
+| `decode_android_resources`                                   | `output_bytes` 4 MiB of retained `apktool d` stdout and stderr, at most the JavaScript string limit                                                                                             |
+| `decompile_jvm_artifact`                                     | `diagnostic_bytes` 4 MiB of retained Vineflower stdout and stderr, at most 64 MiB                                                                                                               |
+| `inspect_asset_catalog`                                      | `output_bytes` 64 MiB for each assetutil stream and the JSON retained across all catalogs, at most 128 MiB (the in-process decode bound)                                                        |
 
 #### Session default for producer output
 
 `inspect_packet_capture`, `decode_signal_recording` and
 `inspect_signal_decoders` share one session-adjustable default for
 `producer_limits.output_bytes`: the registered setting `producer.output_bytes`
-(launch seed `REA_PRODUCER_OUTPUT_BYTES`, default 4 MiB, range
+(launch seed `MAGNT_PRODUCER_OUTPUT_BYTES`, default 4 MiB, range
 1..9007199254740991 bytes). Change it with `update_analysis_settings`, for
 example `{"changes":[{"setting":"producer.output_bytes","action":"set","value":16777216}]}`;
 it applies to the next operation without restart. An explicit
@@ -404,7 +404,7 @@ and the setting. `inspect_packet_fields` keeps its own 32 MiB glossary default
 and is not covered by the setting. `decode_android_resources` and
 `inspect_asset_catalog` use the same setting. While it is unset they keep
 their own defaults (4 MiB and 64 MiB). An explicit runtime value or
-`REA_PRODUCER_OUTPUT_BYTES` supplies the omitted field and is clamped to each
+`MAGNT_PRODUCER_OUTPUT_BYTES` supplies the omitted field and is clamped to each
 producer's maximum (the JavaScript string limit, and 128 MiB). A per-call
 `producer_limits.output_bytes` still wins and is rejected above that maximum.
 
@@ -446,8 +446,8 @@ delivery pagination never substitutes for producer selection. Capture limits
 must be selected before an experiment: another experiment cannot recover bytes
 that were dropped from a previous live observation.
 
-Overrides belong to one REA runtime, survive target close/open, and disappear
-when REA exits. Connections sharing that runtime share its overrides. No files,
+Overrides belong to one magnt runtime, survive target close/open, and disappear
+when magnt exits. Connections sharing that runtime share its overrides. No files,
 ambient environment, registrations or upstream software are edited. Overrides
 are runtime-wide, not scoped to a target or an individual connection.
 
@@ -459,7 +459,7 @@ base64 answer and file envelopes exceed it, `details.refusal.kind` is
 `host_capacity`. Its `representation` is `wire`. The `effective_value` and
 `required_value` count wire bytes. The `derivation` records the heap-quarter
 source, observed bytes and copy count.
-The refusal keeps `retry_class: "change_first"`. Restart REA with a larger
+The refusal keeps `retry_class: "change_first"`. Restart magnt with a larger
 Node `--max-old-space-size` (or use it for the next CLI invocation), then retry
 when the resulting allowance covers the answer. This is a launch-derived
 capacity, not a fixed release ceiling or an `update_analysis_settings` control.
@@ -470,7 +470,7 @@ files under the same allowance before starting a solve or recording.
 For these reads, `representation` is `file`. The required size counts bytes
 in the named file, before any encoding.
 Sizes above JavaScript's safe integer range are exact decimal strings.
-Choose a smaller exported bundle or restart REA with a larger Node heap.
+Choose a smaller exported bundle or restart magnt with a larger Node heap.
 Waiting for another analysis to finish cannot change this allowance.
 
 Check the ASAR inventory error before raising a limit. When
@@ -532,8 +532,8 @@ Evidence identity, so the CLI never adds to it. Instead, the CLI renders the
 flags in its own `--full-output` envelope as `meta.cli_controls`, a map from
 each recorded contract field to the option that sets it on that command. The
 bare result is the record itself and gains no CLI field.
-`control_kind: "environment"` names the `environment` variable REA reads when
-it starts (`REA_SWIFTC_COMPILE_TIMEOUT_MS`): `applies_at` is `next_startup`,
+`control_kind: "environment"` names the `environment` variable magnt reads when
+it starts (`MAGNT_SWIFTC_COMPILE_TIMEOUT_MS`): `applies_at` is `next_startup`,
 or `next_invocation` for a one-shot invocation. Both carry `effective_value`,
 `unit`, `minimum`, `maximum` and `default_value`. `update_analysis_settings`
 changes neither. A limit without `control_kind` is a registered setting.
@@ -581,19 +581,19 @@ cleanup or changing the identity of the provider session.
 ### Invalid launch configuration
 
 Launch validation has two relevant boundaries. Settings validated by global
-configuration parsing can prevent REA from starting; an MCP setter cannot
+configuration parsing can prevent magnt from starting; an MCP setter cannot
 repair a server that is not running. Correct the launch environment or
-registration, use `rea doctor` for its configuration checks, and start REA again.
+registration, use `magnt doctor` for its configuration checks, and start magnt again.
 
 Provider-local validation can leave MCP available. For example, an invalid
-`REA_JADX_OPERATION_TIMEOUT_MS` is inspectable with `source: "invalid"`, a
+`MAGNT_JADX_OPERATION_TIMEOUT_MS` is inspectable with `source: "invalid"`, a
 `configuration_error`, and omitted `value` and `launch_value`. A valid runtime
 override repairs the effective JADX timeout without editing that launch seed.
 Inspection then reports the runtime value while retaining the launch error.
 Reset exposes the invalid launch state again; it does not repair or replace it
 with the built-in default. Provider availability and execution must resolve the
 same effective setting so readiness changes along with repair and reset.
-`REA_NATIVE_MATCHING_REPRESENTATION_BYTES` is validated the same way, by
+`MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES` is validated the same way, by
 `match_native_functions` alone.
 
 ## Agent result budget
@@ -605,27 +605,27 @@ bytes per token. The budget applies to tools with a
 the only size that chooses between complete and summary delivery. An MCP
 session summarizes only when it retains Evidence, advertises
 `inspect_analysis_view`, and admits its paging arguments. Otherwise it delivers
-the complete Evidence when the transport budget allows it. Its launch seed, `REA_AGENT_RESULT_BUDGET_BYTES`, also
+the complete Evidence when the transport budget allows it. Its launch seed, `MAGNT_AGENT_RESULT_BUDGET_BYTES`, also
 sets it for one-shot CLI invocations; an invalid seed leaves delivery
 unbudgeted (complete, as before) rather than falling back to the default,
 and settings inspection reports it. The stdio frame limit,
-`REA_MCP_MAX_RESPONSE_BYTES`, stays a separate transport safety net.
+`MAGNT_MCP_MAX_RESPONSE_BYTES`, stays a separate transport safety net.
 
 Each of these refusals binds the limit it enforced. A tool result above the
 stdio response budget reports `details.limit` with
-`control_kind: "environment"` and `environment: "REA_MCP_MAX_RESPONSE_BYTES"`
+`control_kind: "environment"` and `environment: "MAGNT_MCP_MAX_RESPONSE_BYTES"`
 (its effective value, 10 MiB floor, range and `applies_at: "next_startup"`).
 An MCP argument bag above the input element allowance reports
-`control_kind: "environment"` and `environment: "REA_MCP_MAX_INPUT_ELEMENTS"`
+`control_kind: "environment"` and `environment: "MAGNT_MCP_MAX_INPUT_ELEMENTS"`
 (count, default 1,024). A retained Evidence reference field takes three input
 elements, including the field name. An `inspect_analysis_view` request with an
 Evidence-file or retained source takes at least five, including `source` and
 `view`. Use these options when the complete retry fits the allowance. If you
 have the original bundle, the refusal names `import_evidence_bundle` when the
 connection offers it and explains how to load it if needed. At smaller
-allowances, reduce the request or restart REA with a larger allowance.
+allowances, reduce the request or restart magnt with a larger allowance.
 
-A tool result that would exceed REA's reserved
+A tool result that would exceed magnt's reserved
 single-string limit reports the fixed allowance "The MCP response
 single-string allowance" as `details.refusal` (`kind: "fixed_ceiling"`,
 `unit: "code_units"`); neither the response budget nor the input element
@@ -635,7 +635,7 @@ crossed bound in its message and data instead. When paging cannot fit the
 connection's input allowance, the refusal offers bundle export if the tool is
 available and keeps the Evidence URI in its data.
 
-When complete Evidence fits, REA returns it inline. For larger results,
+When complete Evidence fits, magnt returns it inline. For larger results,
 the delivery facts describe how to recover the complete result:
 
 - MCP retains the complete Evidence in the session. When the summary fits
@@ -684,33 +684,33 @@ the delivery facts describe how to recover the complete result:
   If the page boundary falls inside a JSON string, that newline makes the
   reconstructed record invalid.
 - For clients that read MCP resources, the summary also carries a
-  `resource_link` to `rea://evidence/<evidence_id>`, named
+  `resource_link` to `magnt://evidence/<evidence_id>`, named
   `complete-evidence`, whose `size` is the complete record's UTF-8 JSON
   bytes. `resources/read` returns the record's exact JSON in one read, the
-  same text the cursor pages. The `rea://evidence/{evidence_id}` template
+  same text the cursor pages. The `magnt://evidence/{evidence_id}` template
   appears in `resources/templates/list`, not `resources/list`, and reads any
   record the session retains. An ID the session does not retain (unknown,
   from another session, or cleared by `reset_investigation`) is refused with
   `-32602`. A record whose escaped read is too large for one response on
-  the connection (`REA_MCP_MAX_RESPONSE_BYTES`, or REA's single-string
+  the connection (`MAGNT_MCP_MAX_RESPONSE_BYTES`, or magnt's single-string
   limit) gets no link, and a read of it is refused with `-32600`.
   `data.next` names a paging call or bundle export when the session offers
   that recovery. Bundle export requires a destination path. `data.constraint`
   names the limit it crossed:
-  `receive-buffer` for the response budget, or `string-length` for REA's
+  `receive-buffer` for the response budget, or `string-length` for magnt's
   single-string limit, which no response budget raises. The link and the
   read use the same check.
 - On the CLI, an over-budget result can include `summary` and `delivery`.
   When the summary exceeds the budget, the output omits `summary` and keeps
   the delivery facts and any bundle receipt. Follow `delivery.next` when
-  present to page the complete record with `rea inspect-analysis-view`.
+  present to page the complete record with `magnt inspect-analysis-view`.
 - Use `--evidence_output` to save complete Evidence at a chosen path. Without
   that option, the one-shot CLI normally saves it in its private
   retained-Evidence cache with `delivery.retained: "cache-file"`. A saved
   bundle's `evidence_bundle` receipt gives the path, size and `record_sha256`,
   the digest of the complete record inside the bundle. Composed commands
   also save the source records the bundle needs.
-  - **Location:** `rea/evidence` under the user cache directory
+  - **Location:** `magnt/evidence` under the user cache directory
     (`~/Library/Caches` on macOS, `XDG_CACHE_HOME` or `~/.cache` elsewhere).
     The directory is created `0700` and must be a real directory the user
     owns, never a symbolic link; files are created exclusively as `0600` by
@@ -720,18 +720,18 @@ the delivery facts describe how to recover the complete result:
     paths that semantic Evidence IDs leave out. The separate
     `record_sha256` receipt still hashes only the complete parent record.
     A repeat with the same bundle reuses the file and never rewrites it. A repeat run, or a
-    `rea inspect-analysis-view` read of the file, renews its age. Each
+    `magnt inspect-analysis-view` read of the file, renews its age. Each
     retention removes records unused for 7 days, then the least recently
     used until the cache fits `delivery.cli_retained_evidence_bytes`
     (default 268,435,456 bytes, launch seed
-    `REA_CLI_RETAINED_EVIDENCE_BYTES`), skipping any record used since it
+    `MAGNT_CLI_RETAINED_EVIDENCE_BYTES`), skipping any record used since it
     was listed. A record or bundle larger than the cache is not kept.
   - **Opt out:** `--no-retain` for one run, or
-    `REA_CLI_RETAINED_EVIDENCE_BYTES=0` for every run that environment
+    `MAGNT_CLI_RETAINED_EVIDENCE_BYTES=0` for every run that environment
     reaches. An invalid seed also retains nothing, and settings inspection
     reports it. The MCP server ignores this setting: its session retains
     over-budget Evidence instead. That session retention has its own
-    allowance, one quarter of the V8 heap that the REA process had
+    allowance, one quarter of the V8 heap that the magnt process had
     available when its session started, which `binary_session` reports as
     `maximum_representation_bytes` beside `retained_representation_bytes`.
     `reset_investigation` empties the retained records but keeps the
@@ -773,7 +773,7 @@ retained in the same private cache as a successful over-budget result
 (`retained: "cache-file"`), with `details.diagnostics.evidence_bundle`
 reporting its `path`, `bytes`, and `record_sha256` and `next` paging that
 file. When retention is off (`--no-retain` or
-`REA_CLI_RETAINED_EVIDENCE_BYTES=0`) or fails, nothing is written and `rerun`
+`MAGNT_CLI_RETAINED_EVIDENCE_BYTES=0`) or fails, nothing is written and `rerun`
 names the arguments to add (with `retention_failure` when a write failed);
 cancelled failures do not write to the cache.
 
@@ -806,7 +806,7 @@ or representation reason.
 
 Inspection's separate
 [constraints](https://github.com/morluto/rea/blob/main/src/server/analysisSettingsConstraints.ts)
-describe operator-owned, external, and fixed controls. REA can report its
+describe operator-owned, external, and fixed controls. magnt can report its
 configured response budget and parent heap limit; client deadlines and receive
 buffers remain explicitly unknown. These are not entries accepted by the
 runtime setter. Raising a worker heap request cannot raise the parent heap,
@@ -957,12 +957,12 @@ reads counted before a refusal, omits it and reports the bound in
 - On the CLI, the per-call step names the command's flag and command; MCP
   names the contract field and tool.
 
-An environment control is not an adjustable budget. REA never raises a limit
+An environment control is not an adjustable budget. magnt never raises a limit
 on its own or retries a refused request automatically.
 
 A measured exhaustion or occupied admission is not a refusal. It declares
 `measuredExhaustion: true` and keeps the resource kind's recovery. The
-`rea/typed-resource-refusal` lint rule rejects an
+`magnt/typed-resource-refusal` lint rule rejects an
 `AnalysisResourceConstraintError` that names none of these.
 
 ## Recovery text
@@ -973,7 +973,7 @@ The string the caller sees includes:
 - the effective value and unit
 - the source when known (`default`, `setting`, `runtime`, or `request`)
 - the default, the maximum, and the floor when the setting has one
-- the next action, including where to set it ("in the environment that starts REA")
+- the next action, including where to set it ("in the environment that starts magnt")
 - whether a restart is required
 - what the change does not raise
 
@@ -998,12 +998,12 @@ request to change it.
 - Dropped MCP connection: retry the call once only when it is safe to repeat
   or known not to have started. If it may already have changed the target, or
   it fails again, tell the user and ask them to restart the MCP client. Do not
-  start with `rea doctor`
+  start with `magnt doctor`
   ([#6353](https://github.com/morluto/rea/pull/6353)).
-- REA could not start its connection: retry once. If it fails again, tell the
-  user and ask them to restart the MCP client, then run `rea doctor`. Do not
-  retry a startup that returns the same unchanged result: tell the user REA
-  could not start, ask them to restart the MCP client, then run `rea doctor`.
+- magnt could not start its connection: retry once. If it fails again, tell the
+  user and ask them to restart the MCP client, then run `magnt doctor`. Do not
+  retry a startup that returns the same unchanged result: tell the user magnt
+  could not start, ask them to restart the MCP client, then run `magnt doctor`.
 - Unexpected process-command failure: do not repeat the command. Tell the user
   the reported reason and ask them to check the scenario or capture files it
   read; if they are valid, report the failure with its diagnostics. Doctor does
@@ -1014,12 +1014,12 @@ request to change it.
   ([#6357](https://github.com/morluto/rea/pull/6357)).
 - `resource_constraint` for capacity, when `retryable` is true: wait for the
   active admission to finish, then retry within the reported limits. Do not
-  restart REA to free the slot.
+  restart magnt to free the slot.
 - `configuration_invalid`: when MCP remains available and the failure belongs
   to a curated provider-local setting, inspect and set a valid runtime override.
-  Otherwise correct the named setting in the environment that starts REA, then
-  start REA again. Run `rea doctor` for the
-  `runtime-configuration:` check. Re-run `rea setup` for that client when the
+  Otherwise correct the named setting in the environment that starts magnt, then
+  start magnt again. Run `magnt doctor` for the
+  `runtime-configuration:` check. Re-run `magnt setup` for that client when the
   setting is on the registration allowlist, then reconnect so the new process
   sees it.
 - `invalid_request`: follow the specific recovery and reported issue. Inspect
@@ -1030,17 +1030,17 @@ request to change it.
   unchanged call when the response says it cannot succeed unchanged.
 
 A restart is required to adopt a changed launch environment or registration.
-The curated runtime settings above require no REA restart. It is not the first step for a transient
+The curated runtime settings above require no magnt restart. It is not the first step for a transient
 MCP drop, a capacity wait, or retained cleanup.
 
 ## Adding a runtime setting
 
 1. Identify the enforcing owner and the real resource constraint. A hardcoded
-   limit becomes an `REA_` runtime setting with a default, a floor, and a
+   limit becomes a `MAGNT_` runtime setting with a default, a floor, and a
    maximum. Its errors name the setting, the effective value, the source, and
    the range. A fixed ceiling is the exception and needs a stated format,
    protocol, or representation reason; that error names the limit and the
-   effective value. A registry entry must not advertise authority REA lacks.
+   effective value. A registry entry must not advertise authority magnt lacks.
 2. Define the value type and named numeric bounds with the domain owner. Add the
    ID and metadata to `analysisSettings.ts` and `analysisSettingDefinitions.ts`.
    Reuse those bounds in runtime validation, launch parsing, and error metadata.
@@ -1133,7 +1133,7 @@ and static-evidence span (`eraseblock_bytes`, default 16 MiB, range 1 byte to
 64 MiB) and the physical eraseblock count (`eraseblock_count`, default 262,144,
 range 1 to 1,048,576). A refusal reports `details.reader_limit` for that
 parameter; within its maximum (`can_increase: true`), raise it on the next
-call to retry without restarting REA. The static payload CRC budget
+call to retry without restarting magnt. The static payload CRC budget
 remains derived from twice the admitted image length.
 
 `artifact_limits.auditd_log.file_bytes` and
@@ -1213,7 +1213,7 @@ representation ceilings with no runtime override. The aggregate instruction
 bytes also count toward `artifact_limits.expanded_bytes`. See
 [Lua precompiled chunks](../guides/artifacts/lua-bytecode.md).
 
-`artifact.member_count` (launch seed `REA_ARTIFACT_MEMBER_COUNT`, default
+`artifact.member_count` (launch seed `MAGNT_ARTIFACT_MEMBER_COUNT`, default
 100,000, range 1 to 2,147,483,647) is the session default for the per-call
 member counts `bun.module_count`, `dotnet_bundle.entry_count`,
 `node_sea.asset_count`, `deno.vfs_entries`, `zip.member_count`, `ar.header_count`, and
@@ -1231,10 +1231,10 @@ inventory, Playwright trace import, SAZ decoding, PyTorch checkpoint
 inspection, and JVM debug inspection of a JAR use this session setting
 to admit central-directory records. A refusal reports the effective count
 as `artifact.member_count`, with `parameter` unset. Raise the count with `update_analysis_settings`, or correct
-`REA_ARTIFACT_MEMBER_COUNT` for a CLI process. Android JNI library inventory
+`MAGNT_ARTIFACT_MEMBER_COUNT` for a CLI process. Android JNI library inventory
 uses the same session count. When that count stops the scan, the report stays
 partial and names that count, the unexamined remainder, and recovery through
-`update_analysis_settings` or `REA_ARTIFACT_MEMBER_COUNT`.
+`update_analysis_settings` or `MAGNT_ARTIFACT_MEMBER_COUNT`.
 `inspect_analysis_settings` includes this setting for `identify_flutter_build`,
 `inspect_dart_aot`, `inspect_playwright_trace`, `inspect_web_network_capture`,
 `inspect_android_jni_bindings`, and `inspect_jvm_debug_metadata`.

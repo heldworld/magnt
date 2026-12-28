@@ -29,10 +29,10 @@ const fixture = async (
     kind === "signal" ? SigrokRecordingProvider : TsharkCaptureProvider;
   const provider = new Provider(
     {
-      REA_SIGROK_COMMAND: command,
-      REA_SIGROK_PRLIMIT_COMMAND: command,
-      REA_TSHARK_COMMAND: command,
-      REA_TSHARK_PRLIMIT_COMMAND: command,
+      MAGNT_SIGROK_COMMAND: command,
+      MAGNT_SIGROK_PRLIMIT_COMMAND: command,
+      MAGNT_TSHARK_COMMAND: command,
+      MAGNT_TSHARK_PRLIMIT_COMMAND: command,
     },
     async () => {
       throw new Error("Must not launch a producer");

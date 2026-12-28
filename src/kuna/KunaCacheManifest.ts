@@ -97,7 +97,7 @@ const manifestSchema = z
       context.addIssue({
         code: "custom",
         path: ["producer"],
-        message: "Export cache entry was produced by another REA release",
+        message: "Export cache entry was produced by another magnt release",
       });
     if (
       key !==

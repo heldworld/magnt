@@ -133,7 +133,7 @@ const noReadyProviderRecovery = (
           )
           .join(
             " ",
-          )} Ask the person which one, if any, they want set up. If they agree, set it up, rerun \`rea setup\` so the client registration records its location, restart the client, and retry.`;
+          )} Ask the person which one, if any, they want set up. If they agree, set it up, rerun \`magnt setup\` so the client registration records its location, restart the client, and retry.`;
   return `${choices} ${WITHOUT_PROVIDER}`;
 };
 
@@ -152,15 +152,15 @@ const providerSelectionUserMessage = (
 ): string => {
   switch (options.reason) {
     case "ambiguous":
-      return "Multiple analysis providers support this target. Choose one with provider_id, --provider, or REA_ANALYSIS_PROVIDER.";
+      return "Multiple analysis providers support this target. Choose one with provider_id, --provider, or MAGNT_ANALYSIS_PROVIDER.";
     case "unknown_provider":
       return `The requested analysis provider is unknown. Choose one of: ${options.candidateIds.join(", ") || "no configured providers"}.`;
     case "provider_unavailable":
       if (!providerAvailabilityOnly(options.rejections))
-        return "The selected analysis provider is unavailable. Review the reported local diagnostics or run `rea doctor`, then retry.";
+        return "The selected analysis provider is unavailable. Review the reported local diagnostics or run `magnt doctor`, then retry.";
       return options.requestedProviderId === "auto"
         ? "No analysis tool that can open this file is set up on this computer yet."
-        : "Provider selection failed local readiness checks. No target-support refusal was reported. Review the local provider diagnostics or run `rea doctor`, then retry.";
+        : "Provider selection failed local readiness checks. No target-support refusal was reported. Review the local provider diagnostics or run `magnt doctor`, then retry.";
     case "target_unsupported":
       return withTargetRecovery(
         "The selected analysis provider does not support this target.",

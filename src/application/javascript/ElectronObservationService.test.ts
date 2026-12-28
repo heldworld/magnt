@@ -91,7 +91,7 @@ it.each(["transport-closed", "incomplete"] as const)(
     if (incomplete) expect(result.error.cleanupIncomplete).toBe(true);
     const limitation = incomplete
       ? "CDP transport cleanup remains incomplete."
-      : "REA closed its CDP transport; this does not imply target shutdown.";
+      : "magnt closed its CDP transport; this does not imply target shutdown.";
     const evidence = parseEvidence(result.error.partialObservation);
     expect(evidence.raw_result).toEqual(source);
     expect(evidence).toMatchObject({

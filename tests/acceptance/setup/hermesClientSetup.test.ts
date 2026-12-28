@@ -56,7 +56,7 @@ for (const [version, keyStyle] of [
       const profile = join(home, "hermes");
       const config = join(profile, "config.yaml");
       const environment = {
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
         ON: "on",
         YES: "yes",
         NO: "no",
@@ -76,7 +76,7 @@ for (const [version, keyStyle] of [
         "timestamp: 2026-10-14T00:00:00.123456+08:00\n";
       const original =
         settings +
-        `mcp_servers:\n  rea:\n    command: npx\n${ownedPackageArgsLine}\n    env:\n` +
+        `mcp_servers:\n  magnt:\n    command: npx\n${ownedPackageArgsLine}\n    env:\n` +
         Object.entries(environment)
           .map(
             ([key, value]) =>
@@ -102,7 +102,7 @@ for (const [version, keyStyle] of [
       expect((await run(setup)).json).toMatchObject({ status: "ready" });
       const configured = await readFile(config, "utf8");
       expect(parse(configured, { version })).toMatchObject({
-        mcp_servers: { rea: { env: environment, enabled: true } },
+        mcp_servers: { magnt: { env: environment, enabled: true } },
       });
       if (keyStyle === "plain") {
         for (const text of [original, configured])
@@ -113,11 +113,11 @@ for (const [version, keyStyle] of [
         expect(
           parse(configured.slice(directive.length), { version: "1.1" }),
         ).toMatchObject({
-          mcp_servers: { rea: { env: environment, enabled: true } },
+          mcp_servers: { magnt: { env: environment, enabled: true } },
         });
       }
       expect(configured.startsWith(settings)).toBe(true);
-      expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+      expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
       expect(
         (await run(["doctor", "--client", "hermes", "--json"])).json,
       ).toMatchObject({
@@ -142,7 +142,7 @@ cliTest(
     const original = [
       "# Caller configuration",
       "mcp_servers:",
-      "  rea: # Registration explanation",
+      "  magnt: # Registration explanation",
       "    command: npx # Launcher explanation",
       ownedPackageArgsLine,
       "    env:",
@@ -174,7 +174,7 @@ cliTest(
       ]),
     });
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(access(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
 
@@ -187,7 +187,7 @@ cliTest(
     const configured = await readFile(config, "utf8");
     expect(parse(configured)).toMatchObject({
       mcp_servers: {
-        rea: {
+        magnt: {
           command: expect.stringMatching(/\S/u),
           args: expect.arrayContaining(["mcp"]),
           enabled: true,
@@ -201,12 +201,12 @@ cliTest(
       },
     });
     expect(parse(configured)).not.toMatchObject({
-      mcp_servers: { rea: { command: "rea" } },
+      mcp_servers: { magnt: { command: "magnt" } },
     });
     expect(configured).toContain("# Curated for this client.");
     expect(configured).toContain("# Registration explanation");
     expect(configured).toContain("# Launcher explanation");
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     expect(
       (await run(["doctor", "--client", "hermes", "--skill=false", "--json"]))
         .json,
@@ -220,7 +220,7 @@ cliTest(
       appliedActions: [],
     });
     expect(await readFile(config, "utf8")).toBe(configured);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
@@ -241,8 +241,8 @@ cliTest(
         cwd: home,
         environment: {
           USERPROFILE: home,
-          REA_CLIENT_PROFILE_HOME: home,
-          HERMES_HOME: " ${REA_CLIENT_PROFILE_HOME}/profile ",
+          MAGNT_CLIENT_PROFILE_HOME: home,
+          HERMES_HOME: " ${MAGNT_CLIENT_PROFILE_HOME}/profile ",
         },
       });
     const planned = await run(hermesSetupArgs("--dry-run"));
@@ -265,10 +265,10 @@ cliTest(
       model: "custom",
       mcp_servers: {
         other: { command: "other-server" },
-        rea: { enabled: true },
+        magnt: { enabled: true },
       },
     });
-    expect(await readFile(config + ".rea.backup", "utf8")).toBe(original);
+    expect(await readFile(config + ".magnt.backup", "utf8")).toBe(original);
     expect(await readFile(skill, "utf8")).toContain(
       "reverse-engineer-anything",
     );
@@ -335,11 +335,11 @@ cliTest(
     expect(applied.exitCode, applied.stdout).toBe(0);
     expect(parse(await readFile(config, "utf8"))).toMatchObject({
       mcp_servers: {
-        rea: { enabled: true },
+        magnt: { enabled: true },
         other: { command: "other-server" },
       },
     });
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     const skill = join(
       profile,
       "skills",
@@ -377,7 +377,7 @@ cliTest(
     expect(parse(await readFile(config, "utf8"))).toEqual(parse(original));
     await expect(access(skill)).rejects.toMatchObject({ code: "ENOENT" });
     expect(await readFile(rootConfig, "utf8")).toBe("model: root-model\n");
-    await expect(access(`${rootConfig}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${rootConfig}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
     await expect(
@@ -398,7 +398,7 @@ for (const name of ["missing", "deleted"]) {
       const deletionDirectory = join(root, "profiles", ".deleted");
       const tombstone = join(deletionDirectory, name);
       const original =
-        "model: custom\nmcp_servers: {rea: {command: rea, args: [mcp]}}\n";
+        "model: custom\nmcp_servers: {magnt: {command: magnt, args: [mcp]}}\n";
       if (name === "deleted") {
         await mkdir(join(root, "profiles", name), { recursive: true });
         await writeFile(config, original);
@@ -438,7 +438,7 @@ for (const name of ["missing", "deleted"]) {
           });
           const unavailable = await run(setup);
           expect(await readFile(config, "utf8")).toBe(original);
-          await expect(access(`${config}.rea.backup`)).rejects.toMatchObject({
+          await expect(access(`${config}.magnt.backup`)).rejects.toMatchObject({
             code: "ENOENT",
           });
           expect(unavailable.exitCode).not.toBe(0);
@@ -451,7 +451,7 @@ for (const name of ["missing", "deleted"]) {
 
           const removal = await run(["uninstall", "--json"]);
           expect(await readFile(config, "utf8")).toBe(original);
-          await expect(access(`${config}.rea.backup`)).rejects.toMatchObject({
+          await expect(access(`${config}.magnt.backup`)).rejects.toMatchObject({
             code: "ENOENT",
           });
           expect(removal.exitCode).not.toBe(0);
@@ -523,8 +523,8 @@ cliTest.skipIf(process.platform === "win32")(
         cwd: home,
         environment: {
           USERPROFILE: home,
-          HERMES_HOME: "$REA_HERMES_PROFILE",
-          REA_HERMES_PROFILE: override,
+          HERMES_HOME: "$MAGNT_HERMES_PROFILE",
+          MAGNT_HERMES_PROFILE: override,
         },
       });
     const planned = await run(hermesSetupArgs("--dry-run"));
@@ -547,10 +547,10 @@ cliTest.skipIf(process.platform === "win32")(
       model: "custom",
       mcp_servers: {
         other: { command: "other-server" },
-        rea: { enabled: true },
+        magnt: { enabled: true },
       },
     });
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     expect(await readFile(skill, "utf8")).toContain(
       "name: reverse-engineer-anything",
     );

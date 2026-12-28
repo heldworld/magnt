@@ -138,7 +138,7 @@ export const defaultClientRegistrationBlocker = (
   environment: Readonly<NodeJS.ProcessEnv>,
 ): string | undefined => {
   if (command.length === 0)
-    return "REA could not determine persistent paths for the current runtime and REA entrypoint. Run the installed REA CLI from outside the session directory, then retry.";
+    return "magnt could not determine persistent paths for the current runtime and magnt entrypoint. Run the installed magnt CLI from outside the session directory, then retry.";
   if (platform === "win32")
     return packagePrivateLauncherBlocker(
       command,

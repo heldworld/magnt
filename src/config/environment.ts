@@ -50,13 +50,13 @@ const ghidraEnvironmentShape = {
     .min(1)
     .refine(isAbsolute, "JAVA_HOME must be absolute")
     .optional(),
-  REA_GHIDRA_NATIVEAOT_JAR: z
+  MAGNT_GHIDRA_NATIVEAOT_JAR: z
     .string()
     .min(1)
-    .refine(isAbsolute, "REA_GHIDRA_NATIVEAOT_JAR must be absolute")
+    .refine(isAbsolute, "MAGNT_GHIDRA_NATIVEAOT_JAR must be absolute")
     .optional(),
-  REA_GHIDRA_PROJECT_PATH: ghidraProjectPathSchema.optional(),
-  REA_GHIDRA_CHECKPOINT_DIR: z
+  MAGNT_GHIDRA_PROJECT_PATH: ghidraProjectPathSchema.optional(),
+  MAGNT_GHIDRA_CHECKPOINT_DIR: z
     .string()
     .min(1)
     .refine(
@@ -64,36 +64,36 @@ const ghidraEnvironmentShape = {
       "must be an absolute POSIX directory path",
     )
     .optional(),
-  REA_GHIDRA_PROGRAM_NAME: ghidraProgramNameSchema.optional(),
-  REA_GHIDRA_LANGUAGE_ID: ghidraLanguageIdSchema.optional(),
-  REA_GHIDRA_COMPILER_SPEC_ID: ghidraCompilerSpecIdSchema.optional(),
-  REA_GHIDRA_DISABLED_ANALYZERS: ghidraDisabledAnalyzersSchema.optional(),
-  REA_GHIDRA_ANALYZER_OPTIONS: ghidraAnalyzerOptionsSchema.optional(),
-  REA_GHIDRA_SEED_FILE: z
+  MAGNT_GHIDRA_PROGRAM_NAME: ghidraProgramNameSchema.optional(),
+  MAGNT_GHIDRA_LANGUAGE_ID: ghidraLanguageIdSchema.optional(),
+  MAGNT_GHIDRA_COMPILER_SPEC_ID: ghidraCompilerSpecIdSchema.optional(),
+  MAGNT_GHIDRA_DISABLED_ANALYZERS: ghidraDisabledAnalyzersSchema.optional(),
+  MAGNT_GHIDRA_ANALYZER_OPTIONS: ghidraAnalyzerOptionsSchema.optional(),
+  MAGNT_GHIDRA_SEED_FILE: z
     .string()
     .min(1)
-    .refine(isAbsolute, "REA_GHIDRA_SEED_FILE must be absolute")
+    .refine(isAbsolute, "MAGNT_GHIDRA_SEED_FILE must be absolute")
     .optional(),
-  REA_GHIDRA_DIAGNOSTICS_DIR: z
+  MAGNT_GHIDRA_DIAGNOSTICS_DIR: z
     .string()
     .min(1)
-    .refine(isAbsolute, "REA_GHIDRA_DIAGNOSTICS_DIR must be absolute")
+    .refine(isAbsolute, "MAGNT_GHIDRA_DIAGNOSTICS_DIR must be absolute")
     .optional(),
 };
 
 const idaEnvironmentShape = {
-  REA_IDA_MCP_CONFIG: z
+  MAGNT_IDA_MCP_CONFIG: z
     .string()
     .min(1)
-    .refine(isAbsolute, "REA_IDA_MCP_CONFIG must be absolute")
+    .refine(isAbsolute, "MAGNT_IDA_MCP_CONFIG must be absolute")
     .optional(),
 };
 
 const binaryNinjaEnvironmentShape = {
-  REA_BINARY_NINJA_MCP_CONFIG: z
+  MAGNT_BINARY_NINJA_MCP_CONFIG: z
     .string()
     .min(1)
-    .refine(isAbsolute, "REA_BINARY_NINJA_MCP_CONFIG must be absolute")
+    .refine(isAbsolute, "MAGNT_BINARY_NINJA_MCP_CONFIG must be absolute")
     .optional(),
 };
 
@@ -102,19 +102,19 @@ const environmentSchema = z.object({
   ...idaEnvironmentShape,
   ...binaryNinjaEnvironmentShape,
   ...debuggerSessionLimitEnvironmentShape,
-  REA_ANALYSIS_PROVIDER: analysisProviderSelectorSchema.default("auto"),
-  REA_MCP_MAX_RESPONSE_BYTES: mcpResponseBudgetSchema.optional(),
-  REA_MCP_MAX_INPUT_ELEMENTS: mcpInputBudgetSchema.optional(),
-  REA_MCP_INITIALIZE_BUDGET_MS: mcpInitializeBudgetMsSchema.optional(),
-  REA_MCP_TOOLS_LIST_BUDGET_MS: mcpToolsListBudgetMsSchema.optional(),
-  REA_MCP_TOOLS_LIST_PAGE_BYTES: mcpToolsListPageBytesSchema.optional(),
-  REA_MCP_FIRST_CATALOG_BUDGET_MS: mcpFirstCatalogBudgetMsSchema.optional(),
-  REA_MCP_DOCTOR_DEADLINE_MS: mcpDoctorDeadlineMsSchema.optional(),
-  REA_MCP_INPUT_SCHEMA_PROFILE: mcpInputSchemaProfileSchema.optional(),
-  REA_MCP_TOOL_FAMILIES: mcpToolFamiliesSchema.optional(),
-  REA_MCP_OUTPUT_SCHEMA_PROFILE: mcpOutputSchemaProfileSchema.optional(),
-  REA_MCP_TOOL_CATALOG_PROFILE: mcpToolCatalogProfileSchema.optional(),
-  REA_JEB_MCP_URL: z
+  MAGNT_ANALYSIS_PROVIDER: analysisProviderSelectorSchema.default("auto"),
+  MAGNT_MCP_MAX_RESPONSE_BYTES: mcpResponseBudgetSchema.optional(),
+  MAGNT_MCP_MAX_INPUT_ELEMENTS: mcpInputBudgetSchema.optional(),
+  MAGNT_MCP_INITIALIZE_BUDGET_MS: mcpInitializeBudgetMsSchema.optional(),
+  MAGNT_MCP_TOOLS_LIST_BUDGET_MS: mcpToolsListBudgetMsSchema.optional(),
+  MAGNT_MCP_TOOLS_LIST_PAGE_BYTES: mcpToolsListPageBytesSchema.optional(),
+  MAGNT_MCP_FIRST_CATALOG_BUDGET_MS: mcpFirstCatalogBudgetMsSchema.optional(),
+  MAGNT_MCP_DOCTOR_DEADLINE_MS: mcpDoctorDeadlineMsSchema.optional(),
+  MAGNT_MCP_INPUT_SCHEMA_PROFILE: mcpInputSchemaProfileSchema.optional(),
+  MAGNT_MCP_TOOL_FAMILIES: mcpToolFamiliesSchema.optional(),
+  MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: mcpOutputSchemaProfileSchema.optional(),
+  MAGNT_MCP_TOOL_CATALOG_PROFILE: mcpToolCatalogProfileSchema.optional(),
+  MAGNT_JEB_MCP_URL: z
     .string()
     .superRefine((value, context) => {
       const parsed = parseJebMcpEndpoint(value);
@@ -128,20 +128,20 @@ const environmentSchema = z.object({
         });
     })
     .optional(),
-  REA_SWIFTC_COMPILE_TIMEOUT_MS: providerStartupTimeoutSchema.default(
+  MAGNT_SWIFTC_COMPILE_TIMEOUT_MS: providerStartupTimeoutSchema.default(
     DEFAULT_SWIFTC_COMPILE_TIMEOUT_MS,
   ),
-  REA_ILSPY_CMD_PATH: z
+  MAGNT_ILSPY_CMD_PATH: z
     .string()
     .min(1)
-    .refine(isAbsolute, "REA_ILSPY_CMD_PATH must be absolute")
+    .refine(isAbsolute, "MAGNT_ILSPY_CMD_PATH must be absolute")
     .optional(),
   HOPPER_LAUNCHER_PATH: z.string().min(1).optional(),
   HOPPER_TARGET_PATH: z.string().min(1).optional(),
   HOPPER_TARGET_KIND: z.enum(["executable", "database"]).default("executable"),
   HOPPER_LOADER_ARGS_JSON: z.string().optional(),
-  REA_LOG_LEVEL: processStartConfigurationSchema.shape.REA_LOG_LEVEL,
-  REA_REFERENCE_SECRET_PATTERNS_JSON: z.string().default("[]"),
+  MAGNT_LOG_LEVEL: processStartConfigurationSchema.shape.MAGNT_LOG_LEVEL,
+  MAGNT_REFERENCE_SECRET_PATTERNS_JSON: z.string().default("[]"),
 });
 
 const configurationSettingFromIssue = (issue: {
@@ -175,11 +175,11 @@ export const parseJebMcpTimeoutMs = (
   const parsed = providerStartupTimeoutSchema.safeParse(value);
   if (parsed.success) return ok(parsed.data);
   return err(
-    new ConfigurationError("Invalid REA environment configuration", {
+    new ConfigurationError("Invalid magnt environment configuration", {
       cause: parsed.error,
       settings: [
         {
-          setting: "REA_JEB_MCP_TIMEOUT_MS",
+          setting: "MAGNT_JEB_MCP_TIMEOUT_MS",
           constraint:
             parsed.error.issues[0]?.message ?? "must be a valid timeout",
         },
@@ -190,7 +190,7 @@ export const parseJebMcpTimeoutMs = (
 
 export type Environment = Omit<
   z.infer<typeof environmentSchema>,
-  "HOPPER_LOADER_ARGS_JSON" | "REA_REFERENCE_SECRET_PATTERNS_JSON"
+  "HOPPER_LOADER_ARGS_JSON" | "MAGNT_REFERENCE_SECRET_PATTERNS_JSON"
 > & {
   readonly loaderArgs: readonly string[];
   readonly referenceSecretPatterns: readonly string[];
@@ -216,7 +216,7 @@ export const parseEnvironmentValues = (
     }));
   if (invalidEntries.length > 0)
     return err(
-      new ConfigurationError("Invalid REA environment configuration", {
+      new ConfigurationError("Invalid magnt environment configuration", {
         settings: invalidEntries,
       }),
     );
@@ -229,7 +229,7 @@ export const parseEnvironmentValues = (
       configurationSettingFromIssue(issue),
     );
     return err(
-      new ConfigurationError("Invalid REA environment configuration", {
+      new ConfigurationError("Invalid magnt environment configuration", {
         cause: parsed.error,
         settings,
       }),
@@ -237,14 +237,14 @@ export const parseEnvironmentValues = (
   }
   const {
     HOPPER_LOADER_ARGS_JSON: encodedLoaderArgs,
-    REA_REFERENCE_SECRET_PATTERNS_JSON: encodedSecretPatterns,
+    MAGNT_REFERENCE_SECRET_PATTERNS_JSON: encodedSecretPatterns,
     ...env
   } = parsed.data;
   const loaderArgs = parseLoaderArgs(encodedLoaderArgs);
   if (!loaderArgs.ok) return loaderArgs;
   const secretPatterns = parseStringArray(
     encodedSecretPatterns,
-    "REA_REFERENCE_SECRET_PATTERNS_JSON",
+    "MAGNT_REFERENCE_SECRET_PATTERNS_JSON",
   );
   if (!secretPatterns.ok) return secretPatterns;
   return ok({
@@ -261,14 +261,14 @@ export const parseEnvironment = (
   const parsed = parseEnvironmentValues(environment, unresolvedSettings);
   if (!parsed.ok) return parsed;
   const env = parsed.value;
-  if (env.REA_GHIDRA_CHECKPOINT_DIR !== undefined) {
+  if (env.MAGNT_GHIDRA_CHECKPOINT_DIR !== undefined) {
     const conflicts = [
-      "REA_GHIDRA_PROJECT_PATH",
-      "REA_GHIDRA_SEED_FILE",
-      "REA_GHIDRA_NATIVEAOT_JAR",
-      "REA_GHIDRA_LANGUAGE_ID",
-      "REA_GHIDRA_DISABLED_ANALYZERS",
-      "REA_GHIDRA_ANALYZER_OPTIONS",
+      "MAGNT_GHIDRA_PROJECT_PATH",
+      "MAGNT_GHIDRA_SEED_FILE",
+      "MAGNT_GHIDRA_NATIVEAOT_JAR",
+      "MAGNT_GHIDRA_LANGUAGE_ID",
+      "MAGNT_GHIDRA_DISABLED_ANALYZERS",
+      "MAGNT_GHIDRA_ANALYZER_OPTIONS",
     ].filter((key) => Reflect.get(env, key) !== undefined);
     if (conflicts.length > 0)
       return err(
@@ -277,27 +277,27 @@ export const parseEnvironment = (
           {
             settings: conflicts.map((setting) => ({
               setting,
-              constraint: "cannot be combined with REA_GHIDRA_CHECKPOINT_DIR",
+              constraint: "cannot be combined with MAGNT_GHIDRA_CHECKPOINT_DIR",
             })),
           },
         ),
       );
   }
-  const project = env.REA_GHIDRA_PROJECT_PATH;
+  const project = env.MAGNT_GHIDRA_PROJECT_PATH;
   const incompatible =
     project === undefined
-      ? env.REA_GHIDRA_PROGRAM_NAME === undefined ||
-        unresolvedSettings.has("REA_GHIDRA_PROJECT_PATH")
+      ? env.MAGNT_GHIDRA_PROGRAM_NAME === undefined ||
+        unresolvedSettings.has("MAGNT_GHIDRA_PROJECT_PATH")
         ? []
-        : ["REA_GHIDRA_PROGRAM_NAME"]
+        : ["MAGNT_GHIDRA_PROGRAM_NAME"]
       : (
           [
-            "REA_GHIDRA_LANGUAGE_ID",
-            "REA_GHIDRA_COMPILER_SPEC_ID",
-            "REA_GHIDRA_SEED_FILE",
-            "REA_GHIDRA_DISABLED_ANALYZERS",
-            "REA_GHIDRA_ANALYZER_OPTIONS",
-            "REA_GHIDRA_NATIVEAOT_JAR",
+            "MAGNT_GHIDRA_LANGUAGE_ID",
+            "MAGNT_GHIDRA_COMPILER_SPEC_ID",
+            "MAGNT_GHIDRA_SEED_FILE",
+            "MAGNT_GHIDRA_DISABLED_ANALYZERS",
+            "MAGNT_GHIDRA_ANALYZER_OPTIONS",
+            "MAGNT_GHIDRA_NATIVEAOT_JAR",
           ] as const
         ).filter((setting) => env[setting] !== undefined);
   if (incompatible.length > 0)
@@ -307,22 +307,22 @@ export const parseEnvironment = (
           setting,
           constraint:
             project === undefined
-              ? "requires REA_GHIDRA_PROJECT_PATH"
+              ? "requires MAGNT_GHIDRA_PROJECT_PATH"
               : "Import and analysis overrides cannot be combined with an existing project",
         })),
       }),
     );
   if (
-    env.REA_GHIDRA_COMPILER_SPEC_ID !== undefined &&
-    env.REA_GHIDRA_LANGUAGE_ID === undefined &&
-    !unresolvedSettings.has("REA_GHIDRA_LANGUAGE_ID")
+    env.MAGNT_GHIDRA_COMPILER_SPEC_ID !== undefined &&
+    env.MAGNT_GHIDRA_LANGUAGE_ID === undefined &&
+    !unresolvedSettings.has("MAGNT_GHIDRA_LANGUAGE_ID")
   )
     return err(
-      new ConfigurationError("Invalid REA environment configuration", {
+      new ConfigurationError("Invalid magnt environment configuration", {
         settings: [
           {
-            setting: "REA_GHIDRA_COMPILER_SPEC_ID",
-            constraint: "requires REA_GHIDRA_LANGUAGE_ID",
+            setting: "MAGNT_GHIDRA_COMPILER_SPEC_ID",
+            constraint: "requires MAGNT_GHIDRA_LANGUAGE_ID",
           },
         ],
       }),

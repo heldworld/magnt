@@ -52,16 +52,16 @@ const createFixture = async () => {
     const tool = process.argv[2];
     const version = process.argv[3] === "--version";
     const snapshot_sha256 = version ? null : require("node:crypto").createHash("sha256").update(fs.readFileSync("module.wasm")).digest("hex");
-    fs.appendFileSync(process.env.REA_WABT_TEST_TRACE, JSON.stringify({ tool, pid: process.pid, version, cwd: process.cwd(), run_id: process.env.REA_PROCESS_RUN_ID, snapshot_sha256 }) + "\\n");
+    fs.appendFileSync(process.env.MAGNT_WABT_TEST_TRACE, JSON.stringify({ tool, pid: process.pid, version, cwd: process.cwd(), run_id: process.env.MAGNT_PROCESS_RUN_ID, snapshot_sha256 }) + "\\n");
     if (version) {
       process.stdout.write("1.0.42\\n");
-      if (tool === "wasm-validate" && process.env.REA_WABT_TEST_REVOKE_COMMAND)
-        fs.chmodSync(process.env.REA_WABT_TEST_REVOKE_COMMAND, 0);
+      if (tool === "wasm-validate" && process.env.MAGNT_WABT_TEST_REVOKE_COMMAND)
+        fs.chmodSync(process.env.MAGNT_WABT_TEST_REVOKE_COMMAND, 0);
     }
-    else if (tool === "wasm-objdump") { process.stdout.write(fs.readFileSync(process.env.REA_WABT_TEST_DUMP)); }
+    else if (tool === "wasm-objdump") { process.stdout.write(fs.readFileSync(process.env.MAGNT_WABT_TEST_DUMP)); }
     else if (tool === "wasm2wat") {
-      const decode = () => process.stdout.write(fs.readFileSync(process.env.REA_WABT_TEST_WAT));
-      if (fs.existsSync(process.env.REA_WABT_TEST_HOLD)) {
+      const decode = () => process.stdout.write(fs.readFileSync(process.env.MAGNT_WABT_TEST_WAT));
+      if (fs.existsSync(process.env.MAGNT_WABT_TEST_HOLD)) {
         setTimeout(decode, 4000);
       } else { decode(); }
     }
@@ -74,18 +74,18 @@ const createFixture = async () => {
         join(directory, tool),
         decoy
           ? "#!/bin/sh\nprintf 'unselected-decoy\\n'\n"
-          : `#!/bin/sh\nexec "$REA_WABT_TEST_NODE" "$REA_WABT_TEST_RUNNER" "${tool}" "$@"\n`,
+          : `#!/bin/sh\nexec "$MAGNT_WABT_TEST_NODE" "$MAGNT_WABT_TEST_RUNNER" "${tool}" "$@"\n`,
         { mode: 0o700 },
       );
   };
   const environment = {
     ...process.env,
-    REA_WABT_TEST_NODE: process.execPath,
-    REA_WABT_TEST_RUNNER: runner,
-    REA_WABT_TEST_DUMP: fixtureUrl("objdump.txt"),
-    REA_WABT_TEST_WAT: fixtureUrl("decoded.wat"),
-    REA_WABT_TEST_HOLD: hold,
-    REA_WABT_TEST_TRACE: trace,
+    MAGNT_WABT_TEST_NODE: process.execPath,
+    MAGNT_WABT_TEST_RUNNER: runner,
+    MAGNT_WABT_TEST_DUMP: fixtureUrl("objdump.txt"),
+    MAGNT_WABT_TEST_WAT: fixtureUrl("decoded.wat"),
+    MAGNT_WABT_TEST_HOLD: hold,
+    MAGNT_WABT_TEST_TRACE: trace,
     TMPDIR: scratch,
     TMP: scratch,
     TEMP: scratch,
@@ -119,7 +119,7 @@ cliTest.skipIf(process.platform === "win32")(
         ],
         environment: {
           ...fixture.environment,
-          REA_WABT_BIN_DIRECTORY: selected,
+          MAGNT_WABT_BIN_DIRECTORY: selected,
         },
       });
     const control = await invoke(10_000);
@@ -198,8 +198,8 @@ cliTest.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
         arguments: ["inspect-wasm-artifact", fixture.artifact, "--json"],
         environment: {
           ...fixture.environment,
-          REA_WABT_BIN_DIRECTORY: selected,
-          REA_WABT_TEST_REVOKE_COMMAND: revoked,
+          MAGNT_WABT_BIN_DIRECTORY: selected,
+          MAGNT_WABT_TEST_REVOKE_COMMAND: revoked,
         },
       });
       expect(invocation.exitCode, invocation.stderr).toBe(1);
@@ -252,7 +252,10 @@ cliTest.skipIf(process.platform === "win32")(
     }
     const invocation = await cli.run({
       arguments: ["inspect-wasm-artifact", fixture.artifact, "--json"],
-      environment: { ...fixture.environment, REA_WABT_BIN_DIRECTORY: selected },
+      environment: {
+        ...fixture.environment,
+        MAGNT_WABT_BIN_DIRECTORY: selected,
+      },
     });
     expect(
       invocation.exitCode,
@@ -289,7 +292,7 @@ cliTest.skipIf(process.platform === "win32")(
       arguments: ["inspect-wasm-artifact", fixture.artifact, "--json"],
       environment: {
         ...fixture.environment,
-        REA_WABT_BIN_DIRECTORY: `${fixture.root}/alias/../tools`,
+        MAGNT_WABT_BIN_DIRECTORY: `${fixture.root}/alias/../tools`,
       },
     });
     expect(

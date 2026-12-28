@@ -194,14 +194,14 @@ export class EvidenceMcpServerCore extends RequestTrackingMcpServer {
     if (alwaysAggregateHook !== undefined)
       throw new AggregateError(
         failures,
-        alwaysAggregateHook.failureMessage ?? "REA server cleanup failed",
+        alwaysAggregateHook.failureMessage ?? "magnt server cleanup failed",
       );
     if (failures.length === 1) throw failures[0];
     const message =
       [...this.closeHooks]
         .reverse()
         .find((hook) => hook.failureMessage !== undefined)?.failureMessage ??
-      "REA server cleanup failed";
+      "magnt server cleanup failed";
     throw new AggregateError(failures, message);
   }
 
@@ -528,7 +528,7 @@ export class EvidenceMcpServerCore extends RequestTrackingMcpServer {
         : "The structured content does not match the tool's output schema.",
       {
         remediationAction:
-          "Do not retry this call. Keep the original input and report the tool name and error to the REA maintainer.",
+          "Do not retry this call. Keep the original input and report the tool name and error to the magnt maintainer.",
       },
     );
     return this.delivery.toErrorToolResult(

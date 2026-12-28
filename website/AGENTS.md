@@ -28,7 +28,7 @@ for asset notes and the source of case-study claims.
   description once; derive sharing fields and canonicals from them. Use
   `new-page` for a reading-page scaffold, then add its index link. Keep a draft's
   visible label and `noindex` until the content is ready.
-- Show what REA returns and how the agent uses it. Preserve source attribution,
+- Show what magnt returns and how the agent uses it. Preserve source attribution,
   target identity and verification scope.
 - Blog articles teach methods, decisions and workflows through concrete cases.
   Lead with the takeaway. Essays can develop a personal argument through
@@ -42,7 +42,7 @@ for asset notes and the source of case-study claims.
   matching sharing metadata; keep navigation relative. The sitemap is generated
   from HTML automatically. Mark example applications `noindex` in the head and
   keep them crawlable. Maintain the SVG sharing source, not the generated PNG.
-- Check both local root and `/rea/` paths, mobile layouts, expanded details,
+- Check both local root and `/magnt/` paths, mobile layouts, expanded details,
   copying and downloads. Check light and dark themes, including a manual switch
   to light that persists across pages. Run `python3 scripts/website.py check`,
   using the Python environment described in the README. It rejects drift rather than silently

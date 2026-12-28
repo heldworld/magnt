@@ -13,7 +13,7 @@ import { scenarioProfiles } from "./browser-scenario-verifier.mjs";
 import { withVerifierCleanup } from "./verifier-cleanup.mjs";
 import { completeEvidenceToolArguments } from "./complete-evidence.mjs";
 
-const secretVariable = "REA_BROWSER_FINGERPRINT_VERIFIER_SECRET";
+const secretVariable = "MAGNT_BROWSER_FINGERPRINT_VERIFIER_SECRET";
 const secret = "rea-storage-fingerprint-private";
 const utf8Digest = (value) => createHash("sha256").update(value).digest("hex");
 const literal = (value) => ({ source: "literal", value });
@@ -137,7 +137,7 @@ export async function verifyScenarioStorageFingerprints(
   const profilesBefore = await scenarioProfiles();
   process.env[secretVariable] = secret;
   const transport = browserVerifierMcpTransport(
-    fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+    fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
     process.env,
   );
   const client = browserVerifierMcpClient("browser-storage-fingerprints-e2e");

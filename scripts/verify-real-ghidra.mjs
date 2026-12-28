@@ -119,10 +119,10 @@ const pePath = join(fixtureRoot, "rea-ghidra-cross-x86_64.exe");
 const peImportLibraryPath = join(fixtureRoot, "rea-ghidra-cross-x86_64.lib");
 const machObjectPath = join(fixtureRoot, "rea-ghidra-cross-x86_64.o");
 const malformedPath = join(fixtureRoot, "rea-ghidra-malformed");
-const compiler = process.env.REA_CC ?? "cc";
-const clang = process.env.REA_CLANG ?? "clang";
-const lld = process.env.REA_LLD ?? "ld.lld";
-const lldLink = process.env.REA_LLD_LINK ?? "lld-link";
+const compiler = process.env.MAGNT_CC ?? "cc";
+const clang = process.env.MAGNT_CLANG ?? "clang";
+const lld = process.env.MAGNT_LLD ?? "ld.lld";
+const lldLink = process.env.MAGNT_LLD_LINK ?? "lld-link";
 const lane = crossFormat
   ? "cross-format"
   : aarch64JumpTableOnly
@@ -226,7 +226,7 @@ await withVerifierFixture(fixtures, async () => {
           );
           await commands.exec(clang, [
             ...(format === "elf" ? ["--target=aarch64-linux-gnu"] : []),
-            `-DREA_ENTRY_BYTES=${entrySize}`,
+            `-DMAGNT_ENTRY_BYTES=${entrySize}`,
             "-c",
             relativeSource,
             "-o",
@@ -243,7 +243,7 @@ await withVerifierFixture(fixtures, async () => {
         ...[0, 2, 10].map((selectorBias) => ({
           source: "../tests/conformance/ghidra/relative-switch-signed.S",
           variant: `relative-signed-${selectorBias}`,
-          flags: [`-DREA_SELECTOR_BIAS=${selectorBias}`],
+          flags: [`-DMAGNT_SELECTOR_BIAS=${selectorBias}`],
         })),
         {
           source: "../tests/conformance/ghidra/masked-byte-switch.S",
@@ -488,7 +488,7 @@ async function verifyNativeApiCli(
   const { stdout } = await commands.exec(
     process.execPath,
     [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       "inspect-native-api",
       targetPath,
       denseSwitch.address,

@@ -170,7 +170,7 @@ export const traceNativeValues = async (
     if (evidenceId === undefined)
       return err(
         new AnalysisCapabilityUnavailableError(
-          "rea",
+          "magnt",
           "trace_native_values",
           "The function observation has no Evidence retention owner.",
         ).retainPartialObservation(partialEvidence()),

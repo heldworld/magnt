@@ -65,7 +65,7 @@ const fixture = async (duringCollection?: (root: string) => Promise<void>) => {
       stderr: Buffer.alloc(0),
     };
   });
-  const provider = new AdbProvider({ environment: { REA_ADB_PATH: binary } });
+  const provider = new AdbProvider({ environment: { MAGNT_ADB_PATH: binary } });
   return {
     root,
     provider,
@@ -285,7 +285,7 @@ test("keeps a bugreport error unresolved until digest and staging owners recover
   });
   vi.mocked(rm).mockImplementation(async (path, options) => {
     if (
-      basename(String(path)).startsWith(".rea-bugreport-") &&
+      basename(String(path)).startsWith(".magnt-bugreport-") &&
       ++stagingRemovalAttempts === 1
     )
       throw new Error("controlled staging removal fault");

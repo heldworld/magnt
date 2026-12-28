@@ -22,7 +22,7 @@ export const TOOL_REGISTRATION_OWNERS = new Map([
   ],
   [
     "src/server/environment/environmentMcpServer.ts",
-    "The agent environment server serves its own catalog, not REA's.",
+    "The agent environment server serves its own catalog, not magnt's.",
   ],
 ]);
 

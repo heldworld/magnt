@@ -1050,7 +1050,7 @@ export class FlutterBuildProvider {
           locations: [{ kind: "artifact-path", path }],
           limitations: [
             "The APK is read through an owned read-only snapshot; concurrent changes to the original cannot mix into this observation",
-            "The snapshot hash identifies a Dart SDK build only against an external mapping dataset; REA performs no lookup",
+            "The snapshot hash identifies a Dart SDK build only against an external mapping dataset; magnt performs no lookup",
             "Unlabeled Dart version values are identified by their printable-string shape, not a symbol or other source identity; a matching unrelated string may be reported and a null value means no supported pattern was found",
             "Engine build IDs come only from ELF-declared PT_NOTE/SHT_NOTE records; conflicting or incompletely examined notes preserve candidates and report partial coverage",
             ...[...facts].flatMap(([abi, value]) => [
@@ -1308,7 +1308,7 @@ export class FlutterBuildProvider {
             ...snapshotFacts.limitations,
             ...pool.limitsReached.map(
               (limit) =>
-                `String-pool admission reached pool_policy.${limit}=${String(poolPolicy[limit])}. Retry with a narrower pool_policy.contains or increase ${limit}; string_pool.limits records the control and no REA restart is required. Counts remain lower bounds and overflowed runs are omitted. APK, library and response limits are unchanged`,
+                `String-pool admission reached pool_policy.${limit}=${String(poolPolicy[limit])}. Retry with a narrower pool_policy.contains or increase ${limit}; string_pool.limits records the control and no magnt restart is required. Counts remain lower bounds and overflowed runs are omitted. APK, library and response limits are unchanged`,
             ),
             ...(pool.dartUriCount > poolPolicy.uri_limit
               ? [

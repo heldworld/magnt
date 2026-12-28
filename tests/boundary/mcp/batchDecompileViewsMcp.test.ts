@@ -123,8 +123,8 @@ const connect = async (
     options.execute ?? provider(calls, options.bodies ?? BODIES),
     {
       environment: {
-        REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+        MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
       },
       schemaValidator: schemaValidation,
       ...(options.budget === undefined

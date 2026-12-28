@@ -15,7 +15,7 @@ const selectors = [
 
 const selectorRunOptions = (command: string, selection: readonly string[]) => ({
   arguments: [command, "does-not-exist", ...selection, "--format", "json"],
-  environment: { REA_LOG_LEVEL: "silent" },
+  environment: { MAGNT_LOG_LEVEL: "silent" },
 });
 
 describe("CLI analysis selector boundaries", () => {
@@ -29,7 +29,7 @@ describe("CLI analysis selector boundaries", () => {
           "--file-offset=0x210",
           "--json",
         ],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(selected.json).toMatchObject({ code: "target_unavailable" });
       const conflicting = await cli.run({
@@ -40,7 +40,7 @@ describe("CLI analysis selector boundaries", () => {
           "--file-offset=0x210",
           "--json",
         ],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(conflicting.json).toMatchObject({
         code: "invalid_request",
@@ -89,7 +89,7 @@ cliTest(
         "--procedure=-[Widget run]",
         "--json",
       ],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(result.exitCode).not.toBe(0);
     expect(result.json).toMatchObject({ code: "target_unavailable" });
@@ -131,7 +131,7 @@ cliTest(
           "--format",
           "json",
         ],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(result.exitCode, label).not.toBe(0);
       expect(result.json, label).toMatchObject(expected);
@@ -163,7 +163,7 @@ cliTest(
     ] as const) {
       const result = await cli.run({
         arguments: [...selection, "--json"],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(result.json, JSON.stringify(selection)).toMatchObject({ code });
     }

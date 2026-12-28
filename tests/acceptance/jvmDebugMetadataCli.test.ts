@@ -254,7 +254,7 @@ cliTest(
     ];
     const cliRefusal = await cli.run({
       arguments: argumentsForJar,
-      environment: { REA_ARTIFACT_MEMBER_COUNT: "1" },
+      environment: { MAGNT_ARTIFACT_MEMBER_COUNT: "1" },
     });
     const { call } = await connectLocalToolsMcp();
     const setLimit = async (value: number) => {
@@ -296,7 +296,7 @@ cliTest(
     await setLimit(2);
     const admitted = await cli.run({
       arguments: argumentsForJar,
-      environment: { REA_ARTIFACT_MEMBER_COUNT: "2" },
+      environment: { MAGNT_ARTIFACT_MEMBER_COUNT: "2" },
     });
     expect(admitted.exitCode, admitted.stdout + admitted.stderr).toBe(0);
     const mcp = await call("inspect_jvm_debug_metadata", {
@@ -432,7 +432,7 @@ cliTest(
   },
 );
 
-const real_root = process.env.REA_TEST_JVM_ARCHIVES;
+const real_root = process.env.MAGNT_TEST_JVM_ARCHIVES;
 const readJavapMethods = (text: string) =>
   text
     .replaceAll("\r\n", "\n")

@@ -102,7 +102,7 @@ if ([apksigner, aapt2, androidJar, keytool].includes(undefined)) {
 
 const entrypoint =
   process.argv.slice(2).find((arg) => !arg.startsWith("--")) ??
-  fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 
 const run = async (tool, args) =>
   execute(tool, args, {
@@ -279,9 +279,9 @@ try {
   await writeFile(
     join(workspace, "AndroidManifest.xml"),
     `<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tools.rea.fixture">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tools.magnt.fixture">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
-  <application android:label="rea"/>
+  <application android:label="magnt"/>
 </manifest>
 `,
   );
@@ -316,7 +316,7 @@ try {
     "-keysize",
     "2048",
     "-dname",
-    "CN=REA Lane One",
+    "CN=magnt Lane One",
   ]);
   await key("k2", [
     "-keyalg",
@@ -324,7 +324,7 @@ try {
     "-groupname",
     "secp256r1",
     "-dname",
-    "CN=REA Lane Two",
+    "CN=magnt Lane Two",
   ]);
   const ks = (name) => [
     "--ks",
@@ -356,9 +356,9 @@ try {
   await writeFile(
     join(workspace, "LegacyManifest.xml"),
     `<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tools.rea.legacy">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tools.magnt.legacy">
   <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29"/>
-  <application android:label="rea"/>
+  <application android:label="magnt"/>
 </manifest>
 `,
   );
@@ -401,7 +401,7 @@ try {
     assert.deepEqual(
       signer.certificates.map((c) => c.sha256_fingerprint),
       await oracleJarSigners(apk),
-      "REA v1 certificates must equal keytool -printcert -jarfile",
+      "magnt v1 certificates must equal keytool -printcert -jarfile",
     );
     assert.equal(signer.signer_infos[0]?.certificate_sha256, expected);
     assert.ok(signer.certificate?.subject, "v1 signer subject");
@@ -466,7 +466,7 @@ try {
   assert.deepEqual(
     reaLineage,
     lineageOracle,
-    "REA lineage must equal apksigner lineage (order + digests)",
+    "magnt lineage must equal apksigner lineage (order + digests)",
   );
   assert.equal(rotatedReport.posture.schemes_agree_on_signer, false);
   assert.equal(rotatedReport.posture.signer_change_declared_by_rotation, true);
@@ -593,7 +593,7 @@ try {
   assert.equal(
     stampedReport.source_stamp.certificate?.sha256_fingerprint,
     fullOracle.signerSha256,
-    "REA must read the declared stamp certificate (k1)",
+    "magnt must read the declared stamp certificate (k1)",
   );
 
   const tampered = join(workspace, "tampered.apk");
@@ -613,7 +613,7 @@ try {
   assert.equal(
     tamperedReport.posture.self_consistent,
     false,
-    "REA must report the tampered APK as not self-consistent",
+    "magnt must report the tampered APK as not self-consistent",
   );
 
   const forged = join(workspace, "forged-digest.apk");

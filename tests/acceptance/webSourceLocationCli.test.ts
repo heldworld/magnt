@@ -16,7 +16,7 @@ import { testWaitDeadline } from "../support/testWait.js";
 
 // distinct-adapter: CLI checks byte flags and retries the owned codec. MCP checks retained summaries and process capability diagnostics.
 
-const silentCliEnv = { REA_LOG_LEVEL: "silent" } as const;
+const silentCliEnv = { MAGNT_LOG_LEVEL: "silent" } as const;
 const defaultMcp = lazyLocalToolsMcp();
 
 const traceCliArgs = (
@@ -172,7 +172,7 @@ const expectInvalidSourceLocation = (
 
 const expectSourceLocationLimitations = (json: unknown) => {
   const limitation =
-    "Source names and sourceRoot are reported declarations. REA derives resolved URLs using WHATWG URL resolution; the pinned upstream codec decodes mappings. No original source is fetched or executed.";
+    "Source names and sourceRoot are reported declarations. magnt derives resolved URLs using WHATWG URL resolution; the pinned upstream codec decodes mappings. No original source is fetched or executed.";
   expect(json).toMatchObject({
     limitations: expect.arrayContaining([limitation]),
     normalized_result: { limitations: expect.arrayContaining([limitation]) },
@@ -262,8 +262,8 @@ cliTest(
       ],
       cwd: root,
       environment: {
-        REA_LOG_LEVEL: "silent",
-        REA_BROWSER_EXECUTABLE: "relative-unconfigured-browser",
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_BROWSER_EXECUTABLE: "relative-unconfigured-browser",
         CLANG_MODULE_CACHE_PATH: map,
       },
     });
@@ -302,7 +302,7 @@ cliTest(
     expectSourceLocationLimitations(response.json);
     const { client, call } = await connectLocalToolsMcp({
       CLANG_MODULE_CACHE_PATH: map,
-      REA_BROWSER_EXECUTABLE: "relative-unconfigured-browser",
+      MAGNT_BROWSER_EXECUTABLE: "relative-unconfigured-browser",
     });
     const input = {
       manifest_path: manifest,
@@ -349,7 +349,7 @@ cliTest(
         "0",
         "--json",
       ],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(invalid.exitCode).toBe(1);
     expectInvalidSourceLocation(

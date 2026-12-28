@@ -59,7 +59,7 @@ const clientOutcomeSchema = z.discriminatedUnion("status", [
   z.object({ ...labels, status: z.literal("not_started") }),
 ]);
 export const mcpRegistrationReportSchema = z.object({
-  name: z.literal("rea"),
+  name: z.literal("magnt"),
   command: z.string().min(1),
   args: z.array(z.string()),
   ok: z.boolean(),

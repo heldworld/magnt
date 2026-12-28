@@ -44,7 +44,7 @@ const render = (flags: readonly string[], cta?: CallToAction): string => {
 
 const cta: CallToAction = {
   description: "Inspect the declared flags.",
-  commands: [{ command: "rea doctor --help" }],
+  commands: [{ command: "magnt doctor --help" }],
 };
 
 it("counts the argument failure exactly as it would be printed", () => {
@@ -121,7 +121,7 @@ it.for([
 
     expect(output).toMatch(/^[^\r\n]+\n$/u);
     expect(JSON.parse(output)).toEqual({
-      $rea: "jsonl/v1",
+      $magnt: "jsonl/v1",
       type: "error",
       ok: false,
       result: failure,

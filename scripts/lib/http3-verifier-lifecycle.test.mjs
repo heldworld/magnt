@@ -414,7 +414,7 @@ test("cleanup verifies and retires a separately owned producer group", async () 
     ["--eval", "setInterval(() => {}, 1000)"],
     {
       detached: true,
-      env: { ...process.env, REA_PROCESS_RUN_ID: runId },
+      env: { ...process.env, MAGNT_PROCESS_RUN_ID: runId },
       stdio: "ignore",
     },
   );

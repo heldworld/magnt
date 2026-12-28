@@ -137,7 +137,7 @@ describe("analysis-view page refusal recovery", () => {
       },
       rawResult: null,
       sealedResult: true,
-      provider: { id: "rea", name: "REA", version: "1" },
+      provider: { id: "magnt", name: "magnt", version: "1" },
       artifact: null,
       subject: UNKNOWN_EVIDENCE_SUBJECT,
       parameters: {},

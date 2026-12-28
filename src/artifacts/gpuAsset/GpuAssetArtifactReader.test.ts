@@ -477,7 +477,7 @@ describe("GLB headers", () => {
       kind: "glb",
       version: 2,
       asset_version: "2.0",
-      asset_generator: "rea fixture",
+      asset_generator: "magnt fixture",
       counts: {
         accessors: 1,
         buffers: 1,

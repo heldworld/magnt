@@ -35,7 +35,7 @@ class FakeUpdateHost implements UpdateHost {
   installationResult: UpdateInstallation | undefined = {
     manager: "npm",
     prefix: "/fixture",
-    packageRoot: "/fixture/lib/node_modules/rea-agents",
+    packageRoot: "/fixture/lib/node_modules/magnt",
   };
   installResult: Result<void, string> = ok(undefined);
   verified: Result<string, string> = ok("3.3.0");
@@ -79,7 +79,7 @@ class FakeUpdateHost implements UpdateHost {
     Promise.resolve(this.cleanupFailure);
 }
 
-describe("REA update", () => {
+describe("magnt update", () => {
   it("identifies an already-current installation without mutation", async () => {
     const host = new FakeUpdateHost();
     expect(await runUpdate("3.3.0", host)).toEqual({
@@ -96,7 +96,7 @@ describe("REA update", () => {
   });
 });
 
-describe("REA update optional native readiness", () => {
+describe("magnt update optional native readiness", () => {
   it.each(["3.2.1", "3.3.0"])(
     "reports an unavailable optional provider without failing an update from %s",
     async (version) => {
@@ -108,7 +108,7 @@ describe("REA update optional native readiness", () => {
           status: "unavailable",
           reason: "module-load-failed",
           detail: "Could not locate the bindings file.",
-          remediation: "Run the recovery command, then rerun rea update.",
+          remediation: "Run the recovery command, then rerun magnt update.",
         },
       ];
       const result = await runUpdate(version, host);
@@ -146,7 +146,7 @@ describe("REA update optional native readiness", () => {
   });
 });
 
-describe("REA update outcomes", () => {
+describe("magnt update outcomes", () => {
   it("preserves update status while marking incomplete resource cleanup as failure", async () => {
     const host = new FakeUpdateHost();
     host.cleanupFailure = "Regular file remains open: /fixture/skill/SKILL.md";
@@ -200,7 +200,7 @@ describe("REA update outcomes", () => {
     host.installationResult = {
       manager: "bun",
       globalDirectory: "/home/user/.bun/install/global",
-      packageRoot: "/home/user/.bun/install/global/node_modules/rea-agents",
+      packageRoot: "/home/user/.bun/install/global/node_modules/magnt",
     };
     expect(await runUpdate("3.2.1", host, "structured")).toMatchObject({
       status: "updated",
@@ -236,12 +236,12 @@ describe("REA update outcomes", () => {
 
   it("preserves executable verification diagnostics after npm succeeded", async () => {
     const host = new FakeUpdateHost();
-    host.verified = err("ENOENT /fixture/scripts/rea.mjs");
+    host.verified = err("ENOENT /fixture/scripts/magnt.mjs");
     const result = await runUpdate("3.2.1", host);
     expect(result).toMatchObject({ status: "failed", reason: "verification" });
     expect(result).toHaveProperty(
       "remediation",
-      expect.stringContaining("ENOENT /fixture/scripts/rea.mjs"),
+      expect.stringContaining("ENOENT /fixture/scripts/magnt.mjs"),
     );
     expect(host.maintenanceInspected).toBe(false);
   });
@@ -251,14 +251,14 @@ describe("REA update outcomes", () => {
     host.maintenance = {
       status: "planned",
       scope: { clients: ["codex"], skill: false },
-      command: ["rea", "setup", "--client", "codex", "--skill=false"],
+      command: ["magnt", "setup", "--client", "codex", "--skill=false"],
       plannedActions: [
         {
           id: "configure_client:codex",
           kind: "configure_client",
           label: "Codex",
           target: "/home/.codex/config.toml",
-          detail: "Refresh REA",
+          detail: "Refresh magnt",
           external: false,
           operation: "update",
         },
@@ -302,7 +302,7 @@ describe("update maintenance notices", () => {
     const result = await runUpdate("3.2.1", host);
     expect(result).toMatchObject({ status: "updated" });
     expect(result.status === "updated" && result.remediation).toBe(
-      "REA is updated. Restart agents running this installation to load the new version. REA did not maintain one client whose registration it cannot update: mcporter (config/mcporter.json): Set an absolute MCPORTER_CONFIG.",
+      "magnt is updated. Restart agents running this installation to load the new version. magnt did not maintain one client whose registration it cannot update: mcporter (config/mcporter.json): Set an absolute MCPORTER_CONFIG.",
     );
   });
 });
@@ -321,7 +321,11 @@ describe("update failures and version boundaries", () => {
 
   it.each([
     ["unavailable", "HTTP 503", "network connection"],
-    ["unpublished", "no published release", "no REA release to update to yet"],
+    [
+      "unpublished",
+      "no published release",
+      "no magnt release to update to yet",
+    ],
     ["invalid-metadata", 'the tag "nightly"', "could not read"],
   ] as const)(
     "explains an %s release lookup without installing",
@@ -387,19 +391,19 @@ describe("update failures and version boundaries", () => {
     expect(result).toHaveProperty(
       "remediation",
       expect.stringContaining(
-        `If you set up REA with npx, run npm install --global ${PRODUCT_IDENTITY.packageSpecifier} to get the latest version, then run rea setup`,
+        `If you set up magnt with npx, run npm install --global ${PRODUCT_IDENTITY.packageSpecifier} to get the latest version, then run magnt setup`,
       ),
     );
     expect(result).toHaveProperty(
       "remediation",
       expect.stringContaining(
-        'If you used the Linux curl installer, run npm_config_prefix="$HOME/.local" rea update.',
+        'If you used the Linux curl installer, run npm_config_prefix="$HOME/.local" magnt update.',
       ),
     );
     expect(result).toHaveProperty(
       "remediation",
       expect.stringContaining(
-        "Use the prefix you installed REA into if it differs from $HOME/.local.",
+        "Use the prefix you installed magnt into if it differs from $HOME/.local.",
       ),
     );
     expect(host.installedVersions).toEqual([]);
@@ -407,12 +411,12 @@ describe("update failures and version boundaries", () => {
 
   it("reports actual npm failures and skips verification", async () => {
     const host = new FakeUpdateHost();
-    host.installResult = err("EACCES /fixture/lib/node_modules/rea-agents");
+    host.installResult = err("EACCES /fixture/lib/node_modules/magnt");
     const result = await runUpdate("3.2.1", host);
     expect(result).toMatchObject({ status: "failed", reason: "install" });
     expect(result).toHaveProperty(
       "remediation",
-      expect.stringContaining("EACCES /fixture/lib/node_modules/rea-agents"),
+      expect.stringContaining("EACCES /fixture/lib/node_modules/magnt"),
     );
     expect(host.verifiedInstallation).toBeUndefined();
   });
@@ -430,7 +434,7 @@ describe("npm installation ownership", () => {
 
   it("identifies the global prefix and package root", async () => {
     const npmRoot = resolve("/usr/local/lib/node_modules");
-    const packageRoot = join(npmRoot, "rea-agents");
+    const packageRoot = join(npmRoot, "magnt");
     await expect(
       detectNpmInstallation(packageRoot, host(npmRoot)),
     ).resolves.toEqual({
@@ -443,7 +447,7 @@ describe("npm installation ownership", () => {
   it("honors a custom prefix only when npm reports the same package root", async () => {
     const prefix = resolve("/home/user/.local");
     const npmRoot = join(prefix, "lib", "node_modules");
-    const packageRoot = join(npmRoot, "rea-agents");
+    const packageRoot = join(npmRoot, "magnt");
     await expect(
       detectNpmInstallation(packageRoot, host(npmRoot, prefix)),
     ).resolves.toEqual({ manager: "npm", prefix, packageRoot });
@@ -458,7 +462,7 @@ describe("npm installation ownership", () => {
       const prefix = resolve("/home/user/.local");
       const npmRoot = join(prefix, "lib", "node_modules");
       await expect(
-        detectNpmInstallation(join(npmRoot, "rea-agents"), {
+        detectNpmInstallation(join(npmRoot, "magnt"), {
           ...host(npmRoot, prefix),
           [probe]: () => Promise.reject(new Error("fixture npm probe failed")),
         }),
@@ -467,9 +471,9 @@ describe("npm installation ownership", () => {
   );
 
   it.each([
-    "/work/rea",
-    "/work/node_modules/rea-agents",
-    "/cache/_npx/abc/node_modules/rea-agents",
+    "/work/magnt",
+    "/work/node_modules/magnt",
+    "/cache/_npx/abc/node_modules/magnt",
   ])("rejects unrelated invocation %s", async (packageRoot) => {
     await expect(
       detectNpmInstallation(packageRoot, host("/usr/local/lib/node_modules")),
@@ -482,17 +486,14 @@ describe("npm installation ownership", () => {
       canonicalPath: (): Promise<string> => Promise.reject(new Error("EACCES")),
     };
     await expect(
-      detectNpmInstallation(
-        "/home/.local/lib/node_modules/rea-agents",
-        failing,
-      ),
+      detectNpmInstallation("/home/.local/lib/node_modules/magnt", failing),
     ).resolves.toBeUndefined();
   });
 });
 
 describe("Bun installation ownership", () => {
   const globalDirectory = "/home/user/.bun/install/global";
-  const packageRoot = `${globalDirectory}/node_modules/rea-agents`;
+  const packageRoot = `${globalDirectory}/node_modules/magnt`;
   const host = (
     manifests: readonly string[] = [`${globalDirectory}/package.json`],
   ): BunInstallationHost => ({
@@ -522,11 +523,11 @@ describe("Bun installation ownership", () => {
         "outer",
         "global",
         "node_modules",
-        "rea-agents",
+        "magnt",
       );
       await mkdir(selectedPackage, { recursive: true });
       await writeFile(`${selected}/package.json`, "{}");
-      await mkdir(join(directory, "global", "node_modules", "rea-agents"), {
+      await mkdir(join(directory, "global", "node_modules", "magnt"), {
         recursive: true,
       });
       await writeFile(join(directory, "global", "package.json"), "{}");
@@ -562,9 +563,9 @@ describe("Bun installation ownership", () => {
   });
 
   it.each([
-    "/home/user/project/node_modules/rea-agents",
-    "/usr/local/lib/node_modules/rea-agents",
-    "/home/user/.bun/install/cache/rea-agents@6.4.0@@@1",
+    "/home/user/project/node_modules/magnt",
+    "/usr/local/lib/node_modules/magnt",
+    "/home/user/.bun/install/cache/magnt@6.4.0@@@1",
   ])("rejects package root %s outside the global project", async (root) => {
     await expect(
       detectBunInstallation(root, globalDirectory, host()),

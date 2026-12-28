@@ -18,8 +18,8 @@ it("retains NSO segments while qualifying unexplained tails through compiled MCP
   const path = join(root, "main.bin");
   const image = buildNso();
   const { call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "session,artifact",
-    REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_TOOL_FAMILIES: "session,artifact",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
   });
   for (const [tail, status] of [
     [Buffer.alloc(0), "complete"],
@@ -79,8 +79,8 @@ it("gives one retry size for successive NSO segment refusals", async () => {
     }),
   );
   const { call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "session,artifact",
-    REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_TOOL_FAMILIES: "session,artifact",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
   });
   await callOk(call, "open_binary", { path });
   try {

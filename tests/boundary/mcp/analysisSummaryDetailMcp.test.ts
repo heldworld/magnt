@@ -239,7 +239,7 @@ it("keeps each fact example tied to its parent and source selection", async () =
 
 it("offers the example only once the reader is loaded on this connection", async () => {
   const client = await connect(true, {
-    environment: { REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold" },
+    environment: { MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold" },
   });
   const input = await application();
   const load = async (name: string) => {
@@ -270,7 +270,7 @@ it("offers the example only once the reader is loaded on this connection", async
 
 it("omits the retained example when the reader is excluded", async () => {
   const client = await connect(true, {
-    environment: { REA_MCP_TOOL_FAMILIES: "electron" },
+    environment: { MAGNT_MCP_TOOL_FAMILIES: "electron" },
   });
   const reply = await client.callTool({
     name: contract.name,

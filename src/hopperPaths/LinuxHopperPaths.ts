@@ -1,9 +1,9 @@
 import { appendCallerPath } from "../filesystem/callerPath.js";
 
 const linuxHopperLauncherPath = (home: string): string =>
-  appendCallerPath(home, ".local/share/rea/hopper/bin/Hopper", "linux");
+  appendCallerPath(home, ".local/share/magnt/hopper/bin/Hopper", "linux");
 
-export const REA_MANAGED_LINUX_HOPPER_LAUNCHER = "/opt/hopper/bin/Hopper";
+export const MAGNT_MANAGED_LINUX_HOPPER_LAUNCHER = "/opt/hopper/bin/Hopper";
 
 const systemLinuxHopperLauncherCandidates: readonly string[] = [
   "/opt/hopper-v4/bin/hopper",
@@ -13,7 +13,7 @@ const systemLinuxHopperLauncherCandidates: readonly string[] = [
 export const linuxHopperLauncherCandidates = (
   home: string | undefined,
 ): readonly string[] => [
-  REA_MANAGED_LINUX_HOPPER_LAUNCHER,
+  MAGNT_MANAGED_LINUX_HOPPER_LAUNCHER,
   ...(home === undefined
     ? []
     : [linuxHopperLauncherPath(home), ...systemLinuxHopperLauncherCandidates]),

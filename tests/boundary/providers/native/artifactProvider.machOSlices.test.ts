@@ -284,7 +284,7 @@ describe("artifact Mach-O slice integrity", () => {
     });
   });
 
-  // #4280: record-and-continue keeps going with REA's FAT parse as the authority.
+  // #4280: record-and-continue keeps going with magnt's FAT parse as the authority.
   const disagreeingLipo = async (integrity: "fail" | "record-and-continue") => {
     const root = await createTestTempDirectory("rea-slices-record-");
     const binary = join(root, "fat");
@@ -336,7 +336,7 @@ describe("artifact Mach-O slice integrity", () => {
         status: "unknown",
         limitations: [
           expect.stringMatching(
-            /^Integrity limitation: lipo slice metadata disagrees with the Mach-O FAT table \(.*arm64.*offset=8193.*\)\. Slices were enumerated from REA's FAT table parse/u,
+            /^Integrity limitation: lipo slice metadata disagrees with the Mach-O FAT table \(.*arm64.*offset=8193.*\)\. Slices were enumerated from magnt's FAT table parse/u,
           ),
         ],
       },

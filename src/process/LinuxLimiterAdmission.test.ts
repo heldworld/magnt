@@ -8,8 +8,8 @@ const HELP = " --as --fsize --cpu --core\n";
 
 const admit = (configured: string) =>
   admitLinuxLimiter({
-    environment: { REA_TEST_PRLIMIT_COMMAND: configured },
-    configurationKey: "REA_TEST_PRLIMIT_COMMAND",
+    environment: { MAGNT_TEST_PRLIMIT_COMMAND: configured },
+    configurationKey: "MAGNT_TEST_PRLIMIT_COMMAND",
     subject: "running the test tool",
     operation: "test_operation",
     provider: "test-provider",
@@ -26,7 +26,7 @@ const admit = (configured: string) =>
 const refusal = (configured: string) => ({
   _tag: "AnalysisCapabilityUnavailableError",
   diagnostics: {
-    configuration_key: "REA_TEST_PRLIMIT_COMMAND",
+    configuration_key: "MAGNT_TEST_PRLIMIT_COMMAND",
     configured,
   },
 });

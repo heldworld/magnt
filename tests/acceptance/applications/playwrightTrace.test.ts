@@ -20,7 +20,7 @@ import { lifecycleResultOf } from "../../../src/contracts/toolOutputSchemaPrimit
 import { evidenceRecordSelectionSchema } from "../../../src/domain/evidenceRecordSummary.js";
 
 const traceMcp = lazyLocalToolsMcp({
-  REA_MCP_TOOL_FAMILIES: "application,session",
+  MAGNT_MCP_TOOL_FAMILIES: "application,session",
   PLAYWRIGHT_BROWSERS_PATH: "/rea-no-browser-required",
 });
 

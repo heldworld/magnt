@@ -67,8 +67,8 @@ import {
 
 const SCENARIO_SECRET_VALUE = "rea-browser-verifier-secret";
 const SCENARIO_URL_SECRET_VALUE = "rea-browser-url-verifier-secret";
-process.env.REA_BROWSER_VERIFIER_SECRET = SCENARIO_SECRET_VALUE;
-process.env.REA_BROWSER_VERIFIER_URL = SCENARIO_URL_SECRET_VALUE;
+process.env.MAGNT_BROWSER_VERIFIER_SECRET = SCENARIO_SECRET_VALUE;
+process.env.MAGNT_BROWSER_VERIFIER_URL = SCENARIO_URL_SECRET_VALUE;
 const verifierRun = createVerifierRun();
 
 await requireOrdinaryWindowsVerifierCaller();
@@ -498,8 +498,8 @@ async function verifyPublicBundle(endpoint, target, origin) {
   ]);
   assertBundleAnalysis(evidence.normalized_result);
   const transport = browserVerifierMcpTransport(
-    fileURLToPath(new URL("./rea.mjs", import.meta.url)),
-    { PATH: process.env.PATH ?? "", REA_LOG_LEVEL: "silent" },
+    fileURLToPath(new URL("./magnt.mjs", import.meta.url)),
+    { PATH: process.env.PATH ?? "", MAGNT_LOG_LEVEL: "silent" },
   );
   const client = browserVerifierMcpClient("browser-bundle-e2e");
   try {
@@ -591,7 +591,7 @@ async function verifyPageScopedTransport(provider, proxy, origin) {
 
 async function browserExecutable() {
   const candidates = [
-    process.env.REA_BROWSER_EXECUTABLE,
+    process.env.MAGNT_BROWSER_EXECUTABLE,
     process.argv[2],
     "/usr/bin/google-chrome-stable",
     "/usr/bin/google-chrome",
@@ -610,7 +610,7 @@ async function browserExecutable() {
     }
   }
   throw new Error(
-    "No Chrome-family executable found; set REA_BROWSER_EXECUTABLE to run real-browser verification",
+    "No Chrome-family executable found; set MAGNT_BROWSER_EXECUTABLE to run real-browser verification",
   );
 }
 

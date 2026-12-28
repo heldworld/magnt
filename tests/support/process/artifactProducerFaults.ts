@@ -73,7 +73,10 @@ export const createArtifactProducerFaults = ({
       expectedCommand: process.execPath,
       ...(limiterProbes
         ? {
-            env: { ...input.env, REA_FIXTURE_LIMITER: basename(input.command) },
+            env: {
+              ...input.env,
+              MAGNT_FIXTURE_LIMITER: basename(input.command),
+            },
           }
         : {}),
     });

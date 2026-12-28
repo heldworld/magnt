@@ -160,7 +160,7 @@ it("summarizes an over-budget failure within the budget and keeps every fact ret
   const link = (reply.content as { type: string; uri?: string }[]).find(
     (block) => block.type === "resource_link",
   );
-  expect(link?.uri).toBe(`rea://evidence/${delivery.evidence_id}`);
+  expect(link?.uri).toBe(`magnt://evidence/${delivery.evidence_id}`);
 });
 
 let connection: ReturnType<typeof connect> | undefined;

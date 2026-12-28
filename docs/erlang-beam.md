@@ -7,7 +7,7 @@ It reads the file without executing bytecode and does not require an Erlang
 installation or BEAM emulator.
 
 ```bash
-rea inspect-erlang-beam /absolute/path/to/app.beam --json
+magnt inspect-erlang-beam /absolute/path/to/app.beam --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -55,7 +55,7 @@ any padding to a four-byte boundary. Request both ranges for the same
 occurrence.
 
 ```sh
-rea inspect-erlang-beam demo.beam --detail summary --evidence_output chunks.json \
+magnt inspect-erlang-beam demo.beam --detail summary --evidence_output chunks.json \
   --view '{"kind":"beam","collection":"chunks","names":["AtU8"],"fields":["location","payload"]}' --json
 ```
 
@@ -212,10 +212,10 @@ source's examined chunks and parser budgets.
 CLI summary delivery requires a destination for the complete Evidence bundle:
 
 ```sh
-rea inspect-erlang-beam /artifacts/app.beam --detail summary \
+magnt inspect-erlang-beam /artifacts/app.beam --detail summary \
   --view '{"kind":"beam","collection":"exports","names":["module_info"],"fields":["function","arity"]}' \
   --evidence_output /reports/app-beam.evidence.json --json
-rea inspect-analysis-view '{"source":{"kind":"evidence-file","path":"/reports/app-beam.evidence.json"},"view":{"kind":"beam","collection":"imports","modules":["erlang"]}}' --json
+magnt inspect-analysis-view '{"source":{"kind":"evidence-file","path":"/reports/app-beam.evidence.json"},"view":{"kind":"beam","collection":"imports","modules":["erlang"]}}' --json
 ```
 
 The bundle retains the complete report. Subsequent MCP queries may use
@@ -240,7 +240,7 @@ and has no lambdas. A view filtered to the single export still fails at
 example, keep the filter and allow both rows on the next call.
 
 ```sh
-rea inspect-erlang-beam ./app.beam --max-table-rows 2 --detail summary \
+magnt inspect-erlang-beam ./app.beam --max-table-rows 2 --detail summary \
   --view '{"kind":"beam","collection":"exports","names":["main"]}' \
   --evidence_output ./main.evidence.json --json
 ```

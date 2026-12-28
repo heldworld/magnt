@@ -33,7 +33,7 @@ const packageFileLimitations = (
   ...(file.unreadDependencies.length === 0
     ? []
     : [
-        `REA could not read a package name from these dependencies, so the computer does not install them: ${file.unreadDependencies.join(", ")}.`,
+        `magnt could not read a package name from these dependencies, so the computer does not install them: ${file.unreadDependencies.join(", ")}.`,
       ]),
   ...providerLimitations(installed.package_file),
 ];

@@ -59,26 +59,26 @@ const run = (overrides: Partial<CiRun> = {}) =>
     path: ".github/workflows/ci.yml@main",
     head_sha: sha("a"),
     head_branch: "feature",
-    repository: { full_name: "owner/rea" },
+    repository: { full_name: "owner/magnt" },
     pull_requests: [
-      { base: { sha: sha("b"), repo: { full_name: "owner/rea" } } },
+      { base: { sha: sha("b"), repo: { full_name: "owner/magnt" } } },
     ],
     ...overrides,
   });
 it("requires string commit identities for main and pull request attribution", () => {
   const main = { ...run({ event: "push", head_branch: "main" }) };
-  expect(isEligibleMainRun(main, "main", "owner/rea")).toBe(true);
+  expect(isEligibleMainRun(main, "main", "owner/magnt")).toBe(true);
   expect(
-    isEligibleMainRun({ ...main, head_sha: [sha("a")] }, "main", "owner/rea"),
+    isEligibleMainRun({ ...main, head_sha: [sha("a")] }, "main", "owner/magnt"),
   ).toBe(false);
   const pull = { ...run() };
-  expect(pullRequestBaseSha(pull, "owner/rea")).toBe(sha("b"));
-  const base = { repo: { full_name: "owner/rea" }, sha: [sha("b")] };
+  expect(pullRequestBaseSha(pull, "owner/magnt")).toBe(sha("b"));
+  const base = { repo: { full_name: "owner/magnt" }, sha: [sha("b")] };
   expect(
-    pullRequestBaseSha({ ...pull, pull_requests: [{ base }] }, "owner/rea"),
+    pullRequestBaseSha({ ...pull, pull_requests: [{ base }] }, "owner/magnt"),
   ).toBeNull();
   expect(
-    pullRequestBaseSha({ ...pull, pull_requests: [null] }, "owner/rea"),
+    pullRequestBaseSha({ ...pull, pull_requests: [null] }, "owner/magnt"),
   ).toBeNull();
 });
 
@@ -86,16 +86,16 @@ it("requires consistent identity for a workflow run's compact base repository", 
   const base = (repo: { id?: number; full_name?: string }) =>
     pullRequestBaseSha(
       run({
-        repository: { id: 42, full_name: "owner/rea" },
+        repository: { id: 42, full_name: "owner/magnt" },
         pull_requests: [{ base: { sha: sha("b"), repo } }],
       }),
-      "owner/rea",
+      "owner/magnt",
     );
   expect(base({ id: 42 })).toBe(sha("b"));
   expect(base({ id: 41 })).toBeNull();
   expect(base({})).toBeNull();
-  expect(base({ id: 42, full_name: "other/rea" })).toBeNull();
-  expect(base({ id: 41, full_name: "owner/rea" })).toBeNull();
+  expect(base({ id: 42, full_name: "other/magnt" })).toBeNull();
+  expect(base({ id: 41, full_name: "owner/magnt" })).toBeNull();
 });
 
 const job = (overrides: Partial<CiJob> = {}) => ({
@@ -106,7 +106,7 @@ const job = (overrides: Partial<CiJob> = {}) => ({
 });
 
 const comparison = (): Parameters<typeof classifyFailure>[0] => ({
-  repository: "owner/rea",
+  repository: "owner/magnt",
   defaultBranch: "main",
   run: run(),
   job: job(),
@@ -296,7 +296,7 @@ it("reuses complete collector pages for the requested attempt and falls back to 
   });
   const path = join(runDirectory, "jobs.json");
   await writeFile(path, JSON.stringify([{ total_count: 1, jobs: [job] }]));
-  await expect(api.getJobs("owner/rea", 10, 2)).resolves.toEqual([job]);
+  await expect(api.getJobs("owner/magnt", 10, 2)).resolves.toEqual([job]);
   const full = Array.from({ length: 100 }, (_, index) => ({
     ...job,
     id: index + 1,
@@ -308,7 +308,7 @@ it("reuses complete collector pages for the requested attempt and falls back to 
       { total_count: 101, jobs: [{ ...job, id: 101 }] },
     ]),
   );
-  await expect(api.getJobs("owner/rea", 10, 2)).resolves.toHaveLength(101);
+  await expect(api.getJobs("owner/magnt", 10, 2)).resolves.toHaveLength(101);
   expect(requests).toEqual([]);
 
   for (const page of [
@@ -324,14 +324,14 @@ it("reuses complete collector pages for the requested attempt and falls back to 
     { total_count: 1, jobs: [{ ...job, id: null }] },
   ]) {
     await writeFile(path, JSON.stringify([page]));
-    await expect(api.getJobs("owner/rea", 10, 2)).resolves.toEqual([remote]);
+    await expect(api.getJobs("owner/magnt", 10, 2)).resolves.toEqual([remote]);
     expect(requests.pop()).toBe(
-      "repos/owner/rea/actions/runs/10/attempts/2/jobs?per_page=100&page=1",
+      "repos/owner/magnt/actions/runs/10/attempts/2/jobs?per_page=100&page=1",
     );
   }
-  await expect(api.getJobs("owner/rea", 10, 3)).rejects.toThrow(/attempt/u);
+  await expect(api.getJobs("owner/magnt", 10, 3)).rejects.toThrow(/attempt/u);
   expect(requests).toEqual([
-    "repos/owner/rea/actions/runs/10/attempts/3/jobs?per_page=100&page=1",
+    "repos/owner/magnt/actions/runs/10/attempts/3/jobs?per_page=100&page=1",
   ]);
 });
 
@@ -352,7 +352,7 @@ it("shares immutable blob reads within a failure report without spending the req
   const paths = Array.from({ length: 50 }, (_, i) => `src/file-${i}.ts`);
   for (let i = 0; i < 3; i++) {
     const result = await api.getBlobIdentity(
-      "owner/rea",
+      "owner/magnt",
       sha("a"),
       sha("b"),
       paths,
@@ -362,11 +362,11 @@ it("shares immutable blob reads within a failure report without spending the req
   expect(calls).toHaveLength(100);
   const path = "src/file-0.ts";
   expect(
-    await api.getBlobIdentity("owner/rea", sha("a"), sha("c"), [path]),
+    await api.getBlobIdentity("owner/magnt", sha("a"), sha("c"), [path]),
   ).toEqual({ [path]: false });
   expect(calls).toHaveLength(101);
-  await api.getBlobIdentity("other/rea", sha("a"), sha("b"), [path]);
-  await client().getBlobIdentity("owner/rea", sha("a"), sha("b"), [path]);
+  await api.getBlobIdentity("other/magnt", sha("a"), sha("b"), [path]);
+  await client().getBlobIdentity("owner/magnt", sha("a"), sha("b"), [path]);
   expect(calls).toHaveLength(105);
 });
 
@@ -386,7 +386,7 @@ it("keeps the request budget for later failures after a decisive source mismatch
     const files = paths.map((_, i) => `src/changed-${group}-${i}.ts`);
     const diagnostics = files.map((path) => ({ ...diagnostic, path }));
     const blobs = await api.getBlobIdentity(
-      "owner/rea",
+      "owner/magnt",
       sha("c"),
       sha("b"),
       files,
@@ -404,7 +404,7 @@ it("keeps the request budget for later failures after a decisive source mismatch
     });
   }
   const matched = await api.getBlobIdentity(
-    "owner/rea",
+    "owner/magnt",
     sha("c"),
     sha("b"),
     paths,
@@ -424,7 +424,7 @@ it("retries failed blob reads and never caches mutable refs", async () => {
     },
   });
   const compare = (ref: string) =>
-    api.getBlobIdentity("owner/rea", ref, ref, ["src/example.ts"]);
+    api.getBlobIdentity("owner/magnt", ref, ref, ["src/example.ts"]);
   await expect(compare(sha("a"))).rejects.toThrow("temporary failure");
   await expect(compare(sha("a"))).resolves.toEqual({ "src/example.ts": true });
   expect(calls).toBe(2);
@@ -477,12 +477,12 @@ it("reserves blob requests for failures that fit the comparison path limit", asy
     getBlobIdentity,
   };
   const report = await reportCiFailures({
-    repository: "owner/rea",
+    repository: "owner/magnt",
     defaultBranch: "main",
     api,
     outputDirectory: directory,
     batchManifest: {
-      repository: "owner/rea",
+      repository: "owner/magnt",
       runs: [10, 11, 12, 13, 20].map((id) => ({
         id,
         runAttempt: 1,
@@ -507,7 +507,7 @@ it("writes informational JSON and Markdown from the supplied manifest using only
   const directory = await createTestTempDirectory("rea-ci-failure-test-");
   const calls: string[] = [];
   const manifest = {
-    repository: "owner/rea",
+    repository: "owner/magnt",
     truncation: [],
     coverage: { exhaustive: false },
     runs: [
@@ -554,7 +554,7 @@ it("writes informational JSON and Markdown from the supplied manifest using only
     },
   };
   const report = await reportCiFailures({
-    repository: "owner/rea",
+    repository: "owner/magnt",
     defaultBranch: "main",
     batchManifest: manifest,
     api,
@@ -614,7 +614,11 @@ it.each(["failure", "timed_out"])(
         };
       },
     });
-    const index = await api.listRecentFailures("owner/rea", createdAt, branch);
+    const index = await api.listRecentFailures(
+      "owner/magnt",
+      createdAt,
+      branch,
+    );
     expect(index.truncated).toBe(true);
     expect(
       index.runs.filter((item) => item.event === "push").map((item) => item.id),
@@ -661,7 +665,7 @@ it("recovers the default branch when unrelated pushes fill the live index", asyn
       };
     },
   });
-  const index = await api.listRecentFailures("owner/rea", created, "main");
+  const index = await api.listRecentFailures("owner/magnt", created, "main");
   expect(index.truncated).toBe(true);
   expect(index.runs.some((item) => item.headBranch === "main")).toBe(true);
   expect(calls).toHaveLength(3);
@@ -698,7 +702,7 @@ it.each(["already covered", "unrelated pushes", "lookup failed"])(
         };
       },
     });
-    const index = await api.listRecentFailures("owner/rea", created, "main");
+    const index = await api.listRecentFailures("owner/magnt", created, "main");
     expect(index.runs).toHaveLength(100);
     expect(requests).toBe(scenario === "already covered" ? 2 : 3);
     expect(index.errors).toEqual(
@@ -721,7 +725,7 @@ it("reports live CI failures that fall outside the timing sample once per attemp
       expect(method).toBe("GET");
       const url = new URL(`https://api.github.com/${endpoint}`);
       const attempt =
-        /^\/repos\/owner\/rea\/actions\/runs\/(\d+)\/attempts\/(\d+)$/u.exec(
+        /^\/repos\/owner\/magnt\/actions\/runs\/(\d+)\/attempts\/(\d+)$/u.exec(
           url.pathname,
         );
       if (attempt) {
@@ -729,7 +733,7 @@ it("reports live CI failures that fall outside the timing sample once per attemp
         return run({ id: Number(attempt[1]), run_attempt: Number(attempt[2]) });
       }
       expect(url.pathname).toBe(
-        "/repos/owner/rea/actions/workflows/ci.yml/runs",
+        "/repos/owner/magnt/actions/workflows/ci.yml/runs",
       );
       indexCalls.push(endpoint);
       const query = url.searchParams;
@@ -745,22 +749,25 @@ it("reports live CI failures that fall outside the timing sample once per attemp
           { ...failure, id: 51, created_at: "2027-02-30T00:00:00Z" },
           { ...failure, id: 52, created_at: { toString: null, valueOf: null } },
           { ...failure, id: 21, run_attempt: 2 },
-          { ...failure, id: 30, repository: { full_name: "another/rea" } },
+          { ...failure, id: 30, repository: { full_name: "another/magnt" } },
           { ...failure, id: 31, created_at: "2026-12-15T11:59:59.000Z" },
           { ...failure, id: 32, path: ".github/workflows/release.yml" },
         ],
       };
     },
   });
-  const failureIndex = await api.listRecentFailures("owner/rea", createdAfter);
+  const failureIndex = await api.listRecentFailures(
+    "owner/magnt",
+    createdAfter,
+  );
   expect(indexCalls).toHaveLength(2);
   expect(failureIndex.runs.map(({ id }) => id)).toEqual([10, 21]);
   const jobCalls: [number, number][] = [];
   const report = await reportCiFailures({
-    repository: "owner/rea",
+    repository: "owner/magnt",
     defaultBranch: "main",
     batchManifest: {
-      repository: "owner/rea",
+      repository: "owner/magnt",
       runs: [
         {
           id: 10,
@@ -848,7 +855,7 @@ it.each([
     const prRun = run({
       head_sha: prHeadSha,
       pull_requests: [
-        { base: { sha: mainSha, repo: { full_name: "owner/rea" } } },
+        { base: { sha: mainSha, repo: { full_name: "owner/magnt" } } },
       ],
     });
     const evidence = (sourceSha: string, prHead?: string) => ({
@@ -883,10 +890,10 @@ it.each([
       },
     };
     const result = await reportCiFailures({
-      repository: "owner/rea",
+      repository: "owner/magnt",
       defaultBranch: "main",
       batchManifest: {
-        repository: "owner/rea",
+        repository: "owner/magnt",
         runs: [
           ...(incorrectMainHints
             ? [
@@ -942,7 +949,7 @@ it.each([
 
 it("keeps all twenty PR comparisons within budget across five main commits", async () => {
   const outputDirectory = await createTestTempDirectory("rea-ci-proof-budget-");
-  const repository = "owner/rea";
+  const repository = "owner/magnt";
   const commit = (id: number) => id.toString(16).padStart(40, "0");
   const calls: string[] = [];
   const client = createGitHubApi({
@@ -1027,13 +1034,13 @@ it("retries failed comparisons and separates repositories and ancestry direction
   });
   const a = sha("a"),
     b = sha("b");
-  await expect(client.getAncestry("owner/rea", a, b)).rejects.toThrow(
+  await expect(client.getAncestry("owner/magnt", a, b)).rejects.toThrow(
     "temporary failure",
   );
-  await client.getAncestry("owner/rea", a, b);
-  await client.getAncestry("owner/rea", a, b);
-  await client.getAncestry("other/rea", a, b);
-  await client.getAncestry("owner/rea", b, a);
+  await client.getAncestry("owner/magnt", a, b);
+  await client.getAncestry("owner/magnt", a, b);
+  await client.getAncestry("other/magnt", a, b);
+  await client.getAncestry("owner/magnt", b, a);
   expect(calls).toHaveLength(4);
 });
 
@@ -1053,13 +1060,13 @@ it("retries failed commit reads and isolates the same SHA by repository", async 
       run({ event: "push", repository: { full_name: repository } }),
       context(sha("a")),
     );
-  await expect(verify("owner/rea")).rejects.toThrow("temporary failure");
-  await expect(verify("owner/rea")).resolves.toBe(true);
-  await expect(verify("owner/rea")).resolves.toBe(true);
-  await expect(verify("other/rea")).resolves.toBe(false);
+  await expect(verify("owner/magnt")).rejects.toThrow("temporary failure");
+  await expect(verify("owner/magnt")).resolves.toBe(true);
+  await expect(verify("owner/magnt")).resolves.toBe(true);
+  await expect(verify("other/magnt")).resolves.toBe(false);
   expect(calls).toEqual(
     ["owner", "owner", "other"].map(
-      (owner) => `repos/${owner}/rea/commits/${sha("a")}`,
+      (owner) => `repos/${owner}/magnt/commits/${sha("a")}`,
     ),
   );
 });
@@ -1070,7 +1077,7 @@ it("proves checkout merge parents in base-then-PR-head order and rejects false i
   const mergeSha = sha("c");
   const prRun = run({
     head_sha: headSha,
-    repository: { id: 42, full_name: "owner/rea" },
+    repository: { id: 42, full_name: "owner/magnt" },
     pull_requests: [{ base: { sha: baseSha, repo: { id: 42 } } }],
   });
   const reversed = sha("d");
@@ -1090,27 +1097,27 @@ it("proves checkout merge parents in base-then-PR-head order and rejects false i
   });
   const mergeContext = context(mergeSha, undefined, headSha);
   expect(
-    await api.verifyExecutionSource("owner/rea", prRun, mergeContext),
+    await api.verifyExecutionSource("owner/magnt", prRun, mergeContext),
   ).toBe(true);
   const otherBase = run({
     head_sha: headSha,
     pull_requests: [
-      { base: { sha: sha("f"), repo: { full_name: "owner/rea" } } },
+      { base: { sha: sha("f"), repo: { full_name: "owner/magnt" } } },
     ],
   });
   expect(
-    await api.verifyExecutionSource("owner/rea", otherBase, mergeContext),
+    await api.verifyExecutionSource("owner/magnt", otherBase, mergeContext),
   ).toBe(false);
-  expect(calls).toEqual([`repos/owner/rea/commits/${mergeSha}`]);
+  expect(calls).toEqual([`repos/owner/magnt/commits/${mergeSha}`]);
 
   expect(
-    await api.verifyExecutionSource("owner/rea", prRun, {
+    await api.verifyExecutionSource("owner/magnt", prRun, {
       ...mergeContext,
       sourceSha: reversed,
     }),
   ).toBe(false);
   expect(
-    await api.verifyExecutionSource("owner/rea", prRun, {
+    await api.verifyExecutionSource("owner/magnt", prRun, {
       ...mergeContext,
       prHeadSha: sha("e"),
     }),
@@ -1206,7 +1213,9 @@ it.each([
       },
       apiRequest: async (_method, endpoint) => {
         const url = new URL(endpoint, "https://api.github.com");
-        expect(url.pathname).toBe("/repos/owner/rea/actions/runs/10/artifacts");
+        expect(url.pathname).toBe(
+          "/repos/owner/magnt/actions/runs/10/artifacts",
+        );
         expect(url.searchParams.get("per_page")).toBe("1");
         const name = url.searchParams.get("name");
         queries.push(name ?? "");
@@ -1229,21 +1238,23 @@ it.each([
     });
     const runRecord = { id: 10, run_attempt: attempt, head_sha: sha("a") };
     await expect(
-      api.getStaticEvidence("owner/rea", runRecord, {
+      api.getStaticEvidence("owner/magnt", runRecord, {
         name: "Deep static checks",
       }),
     ).rejects.toThrow("stop-before-download");
     await expect(
-      api.getStaticEvidence("owner/rea", runRecord, { name: "Static checks" }),
+      api.getStaticEvidence("owner/magnt", runRecord, {
+        name: "Static checks",
+      }),
     ).rejects.toThrow("stop-before-download");
     expect(
-      await api.getStaticEvidence("owner/rea", runRecord, {
+      await api.getStaticEvidence("owner/magnt", runRecord, {
         name: "Test shard (1)",
       }),
     ).toBeNull();
     await expect(
       api.getStaticEvidence(
-        "owner/rea",
+        "owner/magnt",
         { ...runRecord, run_attempt: 3 },
         {
           name: "Static checks",
@@ -1256,8 +1267,8 @@ it.each([
       "static-check-reports-attempt-3",
     ]);
     expect(downloads).toEqual([
-      "https://api.github.com/repos/owner/rea/actions/artifacts/2/zip",
-      "https://api.github.com/repos/owner/rea/actions/artifacts/1/zip",
+      "https://api.github.com/repos/owner/magnt/actions/artifacts/2/zip",
+      "https://api.github.com/repos/owner/magnt/actions/artifacts/1/zip",
     ]);
   },
 );
@@ -1266,7 +1277,7 @@ it("rejects artifact redirects that could send the bearer token to a non-HTTPS h
   const calls: string[] = [];
   await expect(
     readStaticCheckArtifact({
-      repository: "owner/rea",
+      repository: "owner/magnt",
       artifactId: 12,
       token: "fixture-token",
       fetchImpl: (async (url: string | URL | Request) => {
@@ -1279,13 +1290,13 @@ it("rejects artifact redirects that could send the bearer token to a non-HTTPS h
     }),
   ).rejects.toThrow("static_artifact_redirect_invalid");
   expect(calls).toEqual([
-    "https://api.github.com/repos/owner/rea/actions/artifacts/12/zip",
+    "https://api.github.com/repos/owner/magnt/actions/artifacts/12/zip",
   ]);
 });
 
 it("keeps verified static failure attribution across repository casing", () => {
   const input = comparison();
-  const owner = { full_name: "Owner/REA" };
+  const owner = { full_name: "Owner/magnt" };
   const result = classifyFailure({
     ...input,
     run: run({
@@ -1322,14 +1333,14 @@ it("reads a full attempt through its final failed job and rejects inconsistent p
           ? { total_count: total, jobs: first }
           : last;
       },
-    }).getJobs("owner/rea", 10, 2);
+    }).getJobs("owner/magnt", 10, 2);
   await expect(read(100, null)).resolves.toEqual(first);
   expect(requests).toHaveLength(1);
   await expect(
     read(101, { total_count: 101, jobs: [failed] }),
   ).resolves.toEqual([...first, failed]);
   expect(requests.at(-1)).toBe(
-    "repos/owner/rea/actions/runs/10/attempts/2/jobs?per_page=100&page=2",
+    "repos/owner/magnt/actions/runs/10/attempts/2/jobs?per_page=100&page=2",
   );
   await expect(
     read(101, {
@@ -1378,7 +1389,7 @@ it("rejects incomplete live job evidence after a collector miss", async () => {
       token: "fixture-token",
       apiRequest: async () => page,
     });
-    await expect(api.getJobs("owner/rea", 10, 2)).rejects.toThrow(problem);
+    await expect(api.getJobs("owner/magnt", 10, 2)).rejects.toThrow(problem);
   }
 });
 
@@ -1392,14 +1403,14 @@ it("does not fetch a different run or attempt by coercing malformed IDs", async 
     },
   });
   for (const invalid of ["1e2", "0x10", " 1", "1.0", "01"]) {
-    await expect(api.getRun("owner/rea", invalid, 1)).rejects.toThrow(
+    await expect(api.getRun("owner/magnt", invalid, 1)).rejects.toThrow(
       /positive safe integers/u,
     );
-    await expect(api.getJobs("owner/rea", invalid, 1)).rejects.toThrow(
+    await expect(api.getJobs("owner/magnt", invalid, 1)).rejects.toThrow(
       /positive safe integers/u,
     );
     await expect(
-      api.getJobs("owner/rea", 10, invalid as unknown as number),
+      api.getJobs("owner/magnt", 10, invalid as unknown as number),
     ).rejects.toThrow(/positive safe integers/u);
   }
   expect(calls).toEqual([]);
@@ -1438,10 +1449,10 @@ it.each(["run", "job"] as const)(
       getBlobIdentity: unexpected,
     };
     const result = await reportCiFailures({
-      repository: "owner/rea",
+      repository: "owner/magnt",
       defaultBranch: "main",
       batchManifest: {
-        repository: "owner/rea",
+        repository: "owner/magnt",
         runs: [
           {
             id: 10,
@@ -1485,7 +1496,7 @@ it("rejects coerced artifact IDs before attempting a download", async () => {
     let requested = false;
     await expect(
       readStaticCheckArtifact({
-        repository: "owner/rea",
+        repository: "owner/magnt",
         artifactId: artifactId as unknown as number,
         token: "fixture-token",
         fetchImpl: (async () => {
@@ -1515,7 +1526,7 @@ it("marks inconsistent live failure inventories partial without losing usable ru
           : { total_count: 0, workflow_runs: [] };
       },
     });
-    const index = await api.listRecentFailures("owner/rea", createdAt);
+    const index = await api.listRecentFailures("owner/magnt", createdAt);
     expect(index.runs.map(({ id }) => id)).toEqual([10]);
     expect(index.truncated).toBe(page.total_count !== 1);
   }
@@ -1541,7 +1552,7 @@ it("keeps a complete live failure inventory complete at the 100-run page limit",
         : { total_count: 0, workflow_runs: [] };
     },
   });
-  const index = await api.listRecentFailures("owner/rea", createdAt);
+  const index = await api.listRecentFailures("owner/magnt", createdAt);
   expect(index.runs).toHaveLength(100);
   expect(index.truncated).toBe(false);
 });
@@ -1552,7 +1563,7 @@ it.each([true, false])(
     const outputDirectory = await createTestTempDirectory(
       "rea-ci-blob-budget-",
     );
-    const repository = "owner/rea";
+    const repository = "owner/magnt";
     const calls: string[] = [];
     const client = createGitHubApi({
       token: "fixture",
@@ -1632,7 +1643,7 @@ it("skips the failure index when the manifest cutoff is not a GitHub timestamp",
   await writeFile(
     manifest,
     JSON.stringify({
-      repository: "owner/rea",
+      repository: "owner/magnt",
       selection: { createdAfter: "2026-12-16" },
       runs: [],
     }),
@@ -1649,7 +1660,7 @@ it("skips the failure index when the manifest cutoff is not a GitHub timestamp",
       env: workflowFixtureEnvironment({
         GH_TOKEN: "fixture",
         PATH: root,
-        CI_REPOSITORY: "owner/rea",
+        CI_REPOSITORY: "owner/magnt",
         CI_DEFAULT_BRANCH: "main",
         CI_TIMING_MANIFEST: manifest,
         CI_FAILURES_DIRECTORY: output,
@@ -1674,12 +1685,12 @@ it("skips main verification when there are no PR failures to compare", async () 
     },
   });
   const report = await reportCiFailures({
-    repository: "owner/rea",
+    repository: "owner/magnt",
     defaultBranch: "main",
     api,
     outputDirectory: directory,
     batchManifest: {
-      repository: "owner/rea",
+      repository: "owner/magnt",
       runs: Array.from({ length: 100 }, (_, index) => ({
         id: index + 1,
         runAttempt: 1,
@@ -1710,7 +1721,7 @@ it("releases redirect and error streams even when cancellation rejects", async (
     );
   await expect(
     readStaticCheckArtifact({
-      repository: "owner/rea",
+      repository: "owner/magnt",
       artifactId: 12,
       token: "fixture-token",
       fetchImpl: async (url) =>

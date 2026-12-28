@@ -303,7 +303,7 @@ it("refuses, at compile time, a contract that would change the reply", () => {
 
 describe("Hopper health reply", () => {
   const health = {
-    name: "REA Hopper bridge",
+    name: "magnt Hopper bridge",
     version: "1.0.0",
     process_id: 42,
     run_id: "run-1",
@@ -313,7 +313,7 @@ describe("Hopper health reply", () => {
     expect(parseHopperServerInfo(health, "run-1")).toEqual({
       ok: true,
       value: {
-        name: "REA Hopper bridge",
+        name: "magnt Hopper bridge",
         version: "1.0.0",
         processId: 42,
         maxRequestBytes: DEFAULT_BRIDGE_MAX_REQUEST_BYTES,

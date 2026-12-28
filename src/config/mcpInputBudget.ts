@@ -8,7 +8,7 @@ export const MINIMUM_MCP_MAX_INPUT_ELEMENTS = 1;
 
 export const MAXIMUM_MCP_MAX_INPUT_ELEMENTS = Number.MAX_SAFE_INTEGER;
 
-const setting = "REA_MCP_MAX_INPUT_ELEMENTS";
+const setting = "MAGNT_MCP_MAX_INPUT_ELEMENTS";
 const constraint = `${setting} must be a positive decimal safe integer counting combined array elements and object members; the default is ${String(DEFAULT_MCP_MAX_INPUT_ELEMENTS)}.`;
 
 export const mcpInputElementLimit = (

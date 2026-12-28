@@ -7,7 +7,7 @@ on:
       - native/windows/src/process.cc
       - scripts/lib/verifier-source-loader.mjs
       - scripts/verify-jvm.mjs
-      - scripts/rea.mjs
+      - scripts/magnt.mjs
       - .github/actions/windows-cross-compiler/action.yml
       - scripts/lib/owned-mcp-stdio.mjs
       - scripts/lib/mcp-verifier-results.mjs
@@ -148,6 +148,6 @@ jobs:
           LAUNCHER
             chmod 700 "$launcher"
           fi
-          echo "REA_VINEFLOWER_COMMAND=$launcher" >> "$GITHUB_ENV"
+          echo "MAGNT_VINEFLOWER_COMMAND=$launcher" >> "$GITHUB_ENV"
       - name: Verify local source export with both public adapters
         run: npm run verify:jvm

@@ -11,7 +11,7 @@ const run = async (arguments_: readonly string[]): Promise<unknown> => {
   const { stdout } = await execute(
     process.execPath,
     [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       ...(await completeEvidenceCliArguments(arguments_)),
       "--json",
     ],

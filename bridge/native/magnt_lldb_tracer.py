@@ -1,6 +1,6 @@
 """Bounded native call observation executed inside LLDB's embedded Python.
 
-REA imports this module into `lldb --batch` and runs `rea_trace <config.json>`.
+magnt imports this module into `lldb --batch` and runs `rea_trace <config.json>`.
 It launches one owned process, stops at the requested functions and
 Objective-C methods, records each entry from registers and memory reads only,
 continues, and kills the process once it exits, the event or aggregate resource
@@ -819,7 +819,7 @@ def trace(debugger, config):
         _TRACE_CONTEXT = context
         for breakpoints in created:
             for breakpoint in breakpoints:
-                breakpoint.SetScriptCallbackFunction("rea_lldb_tracer.breakpoint_hit")
+                breakpoint.SetScriptCallbackFunction("magnt_lldb_tracer.breakpoint_hit")
         other_stops = []
         outcome = None
         deadline = started + config["duration_ms"] / 1000
@@ -951,4 +951,4 @@ def run(debugger, command, result, internal_dict):
 
 
 def __lldb_init_module(debugger, internal_dict):
-    debugger.HandleCommand("command script add -f rea_lldb_tracer.run rea_trace")
+    debugger.HandleCommand("command script add -f magnt_lldb_tracer.run rea_trace")

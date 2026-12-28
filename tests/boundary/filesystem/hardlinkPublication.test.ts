@@ -159,7 +159,9 @@ it.each(publicationCodes)(
       });
       expect(resources.hasPending).toBe(true);
       expect(
-        (await readdir(root)).filter((name) => name.startsWith(".rea-write-")),
+        (await readdir(root)).filter((name) =>
+          name.startsWith(".magnt-write-"),
+        ),
       ).toHaveLength(1);
       await resources.retryCleanup();
       expect(projectAnalysisError(redacted)).toMatchObject({

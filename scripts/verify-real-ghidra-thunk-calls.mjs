@@ -47,7 +47,7 @@ assert.equal(installation.status, "available", JSON.stringify(installation));
 assert.equal(installation.providerVersion, SUPPORTED_GHIDRA_VERSION);
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const run = createVerifierRun();
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const fixtures = fileURLToPath(
   new URL("../tests/conformance/ghidra", import.meta.url),
 );
@@ -65,9 +65,9 @@ await mkdir(runtime);
 const env = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   TMPDIR: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_PROCESS_RUN_ID: run.run_id,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
   GHIDRA_INSTALL_DIR: process.env.GHIDRA_INSTALL_DIR,
   ...(process.env.JAVA_HOME === undefined
     ? {}
@@ -155,7 +155,9 @@ async function coverageProbe(targetDigest) {
     const output = `${snapshot.stdout.text}\n${snapshot.stderr.text}`;
     assert.equal(snapshot.exitCode, 0, output);
     const reports = [
-      ...output.matchAll(/REA_THUNK_CALL_COVERAGE_PROBE_JSON (\{[^\r\n]*\})/gu),
+      ...output.matchAll(
+        /MAGNT_THUNK_CALL_COVERAGE_PROBE_JSON (\{[^\r\n]*\})/gu,
+      ),
     ];
     assert.equal(reports.length, 1, output);
     const probe = JSON.parse(reports[0][1]);
@@ -193,7 +195,7 @@ await withVerifierFixture(workspaceFixture, async () => {
   let primaryFailure;
   try {
     await execOwned(
-      process.env.REA_CC ?? "cc",
+      process.env.MAGNT_CC ?? "cc",
       ["-shared", "-fPIC", "-O0", "-fno-inline", source, "-o", targetPath],
       { timeout: 60000 },
     );

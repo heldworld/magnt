@@ -54,7 +54,7 @@ else if (args[0] === "-s" && args[2] === "shell" && args[3] === "test") {
       },
       {
         adbDeviceAnalysis: new AdbProvider({
-          environment: { REA_ADB_PATH: adbPath },
+          environment: { MAGNT_ADB_PATH: adbPath },
         }),
       },
     );
@@ -166,7 +166,7 @@ it
       },
       {
         adbDeviceAnalysis: new AdbProvider({
-          environment: { REA_ADB_PATH: fakeAdb.binary },
+          environment: { MAGNT_ADB_PATH: fakeAdb.binary },
         }),
       },
     );
@@ -228,7 +228,7 @@ it.skipIf(process.platform === "win32").each([
       },
       {
         adbDeviceAnalysis: new AdbProvider({
-          environment: { REA_ADB_PATH: fakeAdb.binary },
+          environment: { MAGNT_ADB_PATH: fakeAdb.binary },
         }),
       },
     );
@@ -325,7 +325,7 @@ it
       },
       {
         adbDeviceAnalysis: new AdbProvider({
-          environment: { REA_ADB_PATH: binary },
+          environment: { MAGNT_ADB_PATH: binary },
         }),
       },
     );
@@ -463,7 +463,7 @@ it.skipIf(process.platform === "win32")(
       },
       {
         adbDeviceAnalysis: new AdbProvider({
-          environment: { REA_ADB_PATH: fakeAdb.binary },
+          environment: { MAGNT_ADB_PATH: fakeAdb.binary },
         }),
       },
     );

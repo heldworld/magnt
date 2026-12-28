@@ -31,7 +31,7 @@ it("keeps the startup diagnostic and reports retained resources when cleanup fai
       command: process.execPath,
       args: [resolve("tests/fixtures/mcpDoctorExit.mjs")],
       cwd: process.cwd(),
-      environment: { ...process.env, REA_MCP_DOCTOR_DEADLINE_MS: "5000" },
+      environment: { ...process.env, MAGNT_MCP_DOCTOR_DEADLINE_MS: "5000" },
     });
 
     expect(result).toMatchObject({

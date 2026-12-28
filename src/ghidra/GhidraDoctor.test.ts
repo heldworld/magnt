@@ -321,7 +321,7 @@ describe("Windows Ghidra doctor authority", () => {
       classification: "missing_dependency",
       detail: "Authored native artifact unavailable diagnostic",
       remediation: expect.stringContaining(
-        "matching published Windows x64 REA package",
+        "matching published Windows x64 magnt package",
       ),
     });
   });
@@ -546,7 +546,7 @@ describe("Windows Ghidra temporary directory check", () => {
       code: "temp_directory_unwritable",
       classification: "runtime_failure",
       remediation: expect.stringMatching(
-        /TMP and TEMP.*allowed tree.*no dot-prefixed element.*restart REA/iu,
+        /TMP and TEMP.*allowed tree.*no dot-prefixed element.*restart magnt/iu,
       ),
       details: { directory: "C:\\sandbox\\tmp", system_code: "EPERM" },
     });
@@ -618,10 +618,13 @@ const unavailableAuthority = {
 } as const;
 
 it.each([
-  { name: "selects", environment: { REA_GHIDRA_PROJECT_PATH: "C:\\p\\a.gpr" } },
+  {
+    name: "selects",
+    environment: { MAGNT_GHIDRA_PROJECT_PATH: "C:\\p\\a.gpr" },
+  },
   { name: "omits", environment: {} },
 ] as const)(
-  "reads REA_GHIDRA_PROJECT_PATH from the registration when it $name a project on Windows",
+  "reads MAGNT_GHIDRA_PROJECT_PATH from the registration when it $name a project on Windows",
   async ({ environment }) => {
     const authority = vi
       .spyOn(nativeLoader, "systemWindowsNativeAuthority")
@@ -637,7 +640,7 @@ it.each([
     const check = projected.checks.find(
       ({ name }) => name === "existing_project",
     );
-    if ("REA_GHIDRA_PROJECT_PATH" in environment)
+    if ("MAGNT_GHIDRA_PROJECT_PATH" in environment)
       expect(check).toMatchObject({ ok: false, code: "unsupported_host" });
     else expect(check).toBeUndefined();
   },
@@ -713,7 +716,7 @@ it.each([
     );
     const config = parseConfig({
       GHIDRA_INSTALL_DIR: INSTALL,
-      ...(project ? { REA_GHIDRA_PROJECT_PATH: "/projects/target.gpr" } : {}),
+      ...(project ? { MAGNT_GHIDRA_PROJECT_PATH: "/projects/target.gpr" } : {}),
     });
     if (!config.ok) throw config.error;
     const provider = new GhidraProvider(
@@ -779,7 +782,7 @@ describe("projectGhidraDoctorInspection Java remediation candidates", () => {
     const javaCheck = projected.checks.find((check) => check.name === "java");
     expect(javaCheck?.ok).toBe(false);
     expect(javaCheck?.remediation).toBe(
-      "Set JAVA_HOME to a compatible installed JDK before starting REA: /opt/homebrew/Cellar/openjdk/27.0.1/libexec/openjdk.jdk/Contents/Home (JDK 27.0.1).",
+      "Set JAVA_HOME to a compatible installed JDK before starting magnt: /opt/homebrew/Cellar/openjdk/27.0.1/libexec/openjdk.jdk/Contents/Home (JDK 27.0.1).",
     );
     expect(javaCheck?.details).toMatchObject({
       compatible_jdks: [

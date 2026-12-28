@@ -10,8 +10,8 @@ import {
   tool,
 } from "./esp-image-tools.mjs";
 
-const idf = process.env.REA_ESP_IDF_PATH;
-const python = process.env.REA_ESPTOOL_PYTHON ?? "python3";
+const idf = process.env.MAGNT_ESP_IDF_PATH;
+const python = process.env.MAGNT_ESPTOOL_PYTHON ?? "python3";
 const generator = () =>
   join(idf, "components", "partition_table", "gen_esp32part.py");
 const environment = () => ({ ...process.env, IDF_PATH: idf });
@@ -19,7 +19,7 @@ const environment = () => ({ ...process.env, IDF_PATH: idf });
 export const checkEspIdf = async () => {
   if (idf === undefined)
     throw new Error(
-      "verify:esp-flash needs an ESP-IDF checkout for gen_esp32part.py and otatool.py; set REA_ESP_IDF_PATH",
+      "verify:esp-flash needs an ESP-IDF checkout for gen_esp32part.py and otatool.py; set MAGNT_ESP_IDF_PATH",
     );
   try {
     await access(generator());
@@ -33,7 +33,7 @@ export const checkEspIdf = async () => {
     return `v${part("MAJOR")}.${part("MINOR")}.${part("PATCH")}`;
   } catch (failure) {
     throw new Error(
-      `verify:esp-flash needs gen_esp32part.py, otatool.py and tools/cmake/version.cmake under REA_ESP_IDF_PATH (${idf}). ${failure.message}`,
+      `verify:esp-flash needs gen_esp32part.py, otatool.py and tools/cmake/version.cmake under MAGNT_ESP_IDF_PATH (${idf}). ${failure.message}`,
       { cause: failure },
     );
   }

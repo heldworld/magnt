@@ -23,7 +23,7 @@ it("opens a GameCube DOL and reports its target through the advertised lifecycle
     session: createTestBinarySession(createCacheProvider([])),
     serverOptions: {
       logger: silentLogger,
-      environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
+      environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
     },
   });
   const { tools } = await client.listTools();

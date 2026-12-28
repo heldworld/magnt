@@ -1,6 +1,6 @@
 # Apktool resource decoding
 
-REA decodes Android resource tables and the binary manifest through the
+magnt decodes Android resource tables and the binary manifest through the
 caller's Apktool launcher. Supply Apktool and Java before using the decoder.
 For DEX or Java/Kotlin analysis, see [Static Android APK analysis](android-analysis.md).
 
@@ -12,13 +12,13 @@ launcher can find. Select the launcher through the environment:
 ```sh
 # Optional: absolute path to the apktool launcher (upstream wrapper or a
 # java -jar script); without it, apktool resolves from PATH.
-export REA_APKTOOL_COMMAND=/absolute/path/apktool
+export MAGNT_APKTOOL_COMMAND=/absolute/path/apktool
 ```
 
-Readiness is `rea inspect-apktool-client`: it runs `apktool --version` and
+Readiness is `magnt inspect-apktool-client`: it runs `apktool --version` and
 reports the resolved launcher, its selection source, and its version. A
 missing launcher reports `capability_unavailable` with the
-`REA_APKTOOL_COMMAND` remediation rather than attempting an installation.
+`MAGNT_APKTOOL_COMMAND` remediation rather than attempting an installation.
 `binary_session` uses the same host probe for tool availability; it does not
 validate a particular APK or guarantee that the selected input can be decoded.
 
@@ -44,7 +44,7 @@ downstream backports, or overall safety. Windows applicability uses the selected
 local host; an opaque wrapper may run another engine. A missing warning means
 only that none of these version/host windows matched. Verify the selected
 decoder's patches before decoding untrusted APKs; the compatibility floor above
-is not a security recommendation. REA does not fetch advisories at runtime.
+is not a security recommendation. magnt does not fetch advisories at runtime.
 
 On Windows, a `.bat` or `.cmd` launcher (such as Chocolatey's `apktool.bat`)
 runs through an explicit `cmd.exe /d /s /c` call. That call has no AutoRun,
@@ -53,23 +53,23 @@ contains a quote, a line break, or a percent expansion is not passed to
 `cmd.exe`. Inspection reports `not_configured`. Decoding reports
 `configuration_invalid`. A percent span that appears only after the quoted
 tokens are joined is refused the same way. Quoted `&`, `^`, and `!` are
-passed through. If REA's temporary decode paths contain a quote, a line
+passed through. If magnt's temporary decode paths contain a quote, a line
 break, or a percent expansion, decoding through a batch launcher reports
 `configuration_invalid`.
 
 ## Answer an analyst question
 
 ```sh
-rea inspect-apktool-client
-rea decode-android-resources /targets/Example.apk
-rea decode-android-resources /targets/Example.apk --locale de
-rea decode-android-resources /targets/Example.apk --locales de --locales pt-BR
-rea decode-android-resources /targets/Example.apk --locales de --locales pt-BR --string-tables-only
-rea decode-android-resources /targets/Example.apk --no-strings
-rea decode-android-resources /targets/Example.apk --include-resource-ids --no-strings --detail complete
-rea decode-android-resources /targets/Example.apk --decode-timeout-ms 900000
-rea decode-android-resources /targets/Example.apk --string-offset 2000 --string-limit 100 --string-tables-only
-rea decode-android-resources /targets/Example.apk --max-string-table-bytes 16777216 --max-total-string-table-bytes 67108864
+magnt inspect-apktool-client
+magnt decode-android-resources /targets/Example.apk
+magnt decode-android-resources /targets/Example.apk --locale de
+magnt decode-android-resources /targets/Example.apk --locales de --locales pt-BR
+magnt decode-android-resources /targets/Example.apk --locales de --locales pt-BR --string-tables-only
+magnt decode-android-resources /targets/Example.apk --no-strings
+magnt decode-android-resources /targets/Example.apk --include-resource-ids --no-strings --detail complete
+magnt decode-android-resources /targets/Example.apk --decode-timeout-ms 900000
+magnt decode-android-resources /targets/Example.apk --string-offset 2000 --string-limit 100 --string-tables-only
+magnt decode-android-resources /targets/Example.apk --max-string-table-bytes 16777216 --max-total-string-table-bytes 67108864
 ```
 
 Equivalent MCP methods are `inspect_apktool_client` and
@@ -113,7 +113,7 @@ multi-table shape charges both copies of primary strings. `max_string_table_byte
 share the physical read and parsed page. Raise the relevant read budget to
 retry an oversized table; a larger string limit or timeout does not raise it.
 These controls take nonnegative safe-integer offsets and positive safe-integer
-budgets, apply on the next decode, and require no REA restart. Process memory
+budgets, apply on the next decode, and require no magnt restart. Process memory
 and response transport capacity still apply.
 
 Set `include_resource_ids: true` (CLI `--include-resource-ids`) to read
@@ -183,10 +183,10 @@ its ID, and `string/title` in that order. Read one ID at a time, even when
 string decoding is disabled.
 
 ```sh
-rea decode-android-resources ./sample.apk --include-resource-ids --no-strings \
+magnt decode-android-resources ./sample.apk --include-resource-ids --no-strings \
   --detail summary --evidence_output ids.json \
   --view '{"kind":"android-resources","facet":"resource_ids","limit":1}' --json
-rea inspect-analysis-view '{"source":{"kind":"evidence-file","path":"ids.json"},"view":{"kind":"android-resources","facet":"resource_ids","offset":1,"limit":1}}' --json
+magnt inspect-analysis-view '{"source":{"kind":"evidence-file","path":"ids.json"},"view":{"kind":"android-resources","facet":"resource_ids","offset":1,"limit":1}}' --json
 ```
 
 The first page returns `accent` and `coverage.next_offset: 1`. The next
@@ -220,7 +220,7 @@ On the CLI, `--detail summary` and `--view` require `--evidence_output`.
   keep their own spelling (`'7'` versus `7`). The `package_name` field
   follows the [decoded manifest rules](android-analysis.md#manifest-component-projection)
   and preserves the decoded attribute value. If a complete decoded manifest has
-  no package attribute, REA uses the name recorded in tagged Apktool 2 metadata
+  no package attribute, magnt uses the name recorded in tagged Apktool 2 metadata
   (current name, then original name) or Apktool 3 resource metadata when present.
   An explicitly empty package attribute or a missing or truncated manifest
   leaves the package name unknown.
@@ -254,7 +254,7 @@ On the CLI, `--detail summary` and `--view` require `--evidence_output`.
   Other table directories, including combined qualifiers such as
   `values-en-rUS-v21` and `values-mcc310-fr`, are named in limitations with
   their source spelling. They are not advertised as selectable locales;
-  REA does not infer Android's runtime resource matching. Non-regular
+  magnt does not infer Android's runtime resource matching. Non-regular
   strings-table paths are disclosed with partial coverage. Discovery uses
   the same bounded traversal as the file count; filesystem failures remain
   failures rather than being interpreted as missing tables.
@@ -305,8 +305,8 @@ On the CLI, `--detail summary` and `--view` require `--evidence_output`.
 - When Apktool's JVM reports `java.lang.OutOfMemoryError`, the decode surfaces
   as `resource_constraint` for memory, or for capacity when it could not
   create a native thread. This holds even if the stack trace overflows the
-  capture budget, because REA watches for the report while output streams.
-  REA does not set Apktool's heap; raise the launcher JVM's `-Xmx` or decode a
+  capture budget, because magnt watches for the report while output streams.
+  magnt does not set Apktool's heap; raise the launcher JVM's `-Xmx` or decode a
   smaller APK.
 
 ## Real verification

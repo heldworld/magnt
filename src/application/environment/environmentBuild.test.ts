@@ -398,7 +398,7 @@ describe("buildEnvironment cancellation and input checks", () => {
     "refuses an unreadable package tarball on a dry run as a build does",
     async () => {
       const root = await createTestTempDirectory("rea-environment-build-tgz-");
-      const tarball = join(root, "rea-agents.tgz");
+      const tarball = join(root, "magnt.tgz");
       await writeFile(tarball, "packed");
       await chmod(tarball, 0o000);
       try {
@@ -696,7 +696,7 @@ const dryRunTarball = async (
   content: string | Buffer = "packed",
 ) => {
   const root = await createTestTempDirectory("rea-build-tarball-");
-  const tarball = join(root, "rea-agents.tgz");
+  const tarball = join(root, "magnt.tgz");
   await writeFile(tarball, content);
   const input = await buildInput(root, undefined, {
     dryRun: true,

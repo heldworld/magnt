@@ -307,8 +307,8 @@ describe("browser observation sensitive surfaces and retention", () => {
       redacted: false,
     });
     expect(sanitizeEndpointCandidate(malformed)).toBe(malformed);
-    expect(sanitizeEndpointCandidate("/api/search?q=rea#results")).toBe(
-      "/api/search?q=rea#results",
+    expect(sanitizeEndpointCandidate("/api/search?q=magnt#results")).toBe(
+      "/api/search?q=magnt#results",
     );
   });
 });
@@ -324,7 +324,7 @@ it.each([
   ],
   ["https://api.example.test/?to=a@b", "https://api.example.test/?to=a@b"],
   ["user:secret@api.example.test", "user:secret@api.example.test"],
-  ["/api/search?q=rea#results", "/api/search?q=rea#results"],
+  ["/api/search?q=magnt#results", "/api/search?q=magnt#results"],
 ])(
   "removes URL userinfo from text that opens with an authority: %s",
   (text, expected) => {

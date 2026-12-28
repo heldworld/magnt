@@ -13,11 +13,11 @@ const packageJson = await readJson("package.json");
 const serverJson = await readJson("server.json");
 const registryPackage = serverJson.packages?.[0];
 
-if (packageJson.name !== "rea-agents") fail("unexpected npm package name");
+if (packageJson.name !== "magnt") fail("unexpected npm package name");
 if (typeof packageJson.version !== "string")
   fail("package.json is missing a string version");
-if (packageJson.mcpName !== "io.github.morluto/rea")
-  fail("package.json mcpName does not identify io.github.morluto/rea");
+if (packageJson.mcpName !== "io.github.heldworld/magnt")
+  fail("package.json mcpName does not identify io.github.heldworld/magnt");
 if (serverJson.name !== packageJson.mcpName)
   fail("server.json name does not match package.json mcpName");
 if (serverJson.version !== packageJson.version)
@@ -36,8 +36,8 @@ if (registryPackage.version !== packageJson.version)
   fail("server.json package version does not match package.json version");
 if (registryPackage.runtimeHint !== "npx")
   fail("server.json package must declare the npx runtime");
-if (packageJson.bin?.[registryPackage.identifier] !== "scripts/rea.mjs")
-  fail("the npm package command must resolve to scripts/rea.mjs");
+if (packageJson.bin?.[registryPackage.identifier] !== "scripts/magnt.mjs")
+  fail("the npm package command must resolve to scripts/magnt.mjs");
 if (registryPackage.transport?.type !== "stdio")
   fail("server.json package must declare stdio transport");
 if (

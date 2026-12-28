@@ -62,7 +62,7 @@ const fixture = (version = "12.2", coverage?: RelationshipCoverage) => {
     (options) => ({
       start: async () =>
         ok({
-          name: "REA Ghidra bridge",
+          name: "magnt Ghidra bridge",
           run_id: "11111111-1111-4111-8111-111111111111",
           profile_digest: options.profileDigest,
           provider: { id: "ghidra", version },
@@ -326,7 +326,7 @@ describe("Ghidra relationship coverage replay", () => {
         liveCoverage,
       );
       expect(execution.value.limitations.join(" ")).not.toContain(
-        "local REA analysis snapshot",
+        "local magnt analysis snapshot",
       );
       expect(replay.calls).toEqual([
         ...(admittedOperation === undefined ? [] : [admittedOperation]),
@@ -347,7 +347,7 @@ describe("Ghidra snapshot profile admission", () => {
       }),
     },
     {
-      change: "another REA release",
+      change: "another magnt release",
       producer: (current: ProducerIdentity) => ({
         ...current,
         rea_version: "0.0.0-earlier",
@@ -420,7 +420,7 @@ describe("Ghidra snapshot cache", () => {
         if (!cached.ok) throw cached.error;
         expect(cached.value.result).toEqual(result);
         expect(cached.value.limitations).toContainEqual(
-          expect.stringContaining("local REA analysis snapshot"),
+          expect.stringContaining("local magnt analysis snapshot"),
         );
       }
     };

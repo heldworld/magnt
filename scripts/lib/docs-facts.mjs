@@ -124,7 +124,7 @@ export const LIVING_PROSE_ROOTS = [
 const SKIPPED_PROSE = /^docs\/(?:releases|verification|\.vitepress\/dist)\//u;
 const PROSE_FILE = /\.(?:md|html)$/u;
 const LITERAL_TOOL_COUNT =
-  /\b[1-9]\d*(?:,\d{3})*\s+(?:(?:REA|public|MCP|canonical|registered|advertised|available)\s+)*tools\b/giu;
+  /\b[1-9]\d*(?:,\d{3})*\s+(?:(?:magnt|public|MCP|canonical|registered|advertised|available)\s+)*tools\b/giu;
 
 export const isLivingProsePath = (path) =>
   PROSE_FILE.test(path) &&

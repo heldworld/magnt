@@ -123,7 +123,7 @@ for (const format of ["dotnet-bundle", "pyinstaller"] as const) {
       XDG_CONFIG_HOME: workspace.path("config"),
       XDG_CACHE_HOME: workspace.path("cache"),
       XDG_STATE_HOME: workspace.path("state"),
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
       HOPPER_LAUNCHER_PATH: workspace.path("unavailable-hopper"),
       GHIDRA_INSTALL_DIR: workspace.path("unavailable-ghidra"),
     };
@@ -137,7 +137,7 @@ for (const format of ["dotnet-bundle", "pyinstaller"] as const) {
     );
     const transport = new StdioClientTransport({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
       env: environment,
       stderr: "pipe",
     });
@@ -238,7 +238,7 @@ test("reports excessive bundle path depth as a public CLI limit", async ({
 
   const result = await cli.run({
     arguments: ["inspect-artifact", path, "--json"],
-    environment: { REA_LOG_LEVEL: "silent" },
+    environment: { MAGNT_LOG_LEVEL: "silent" },
   });
   expect(result.exitCode, result.stderr).toBe(1);
   expect(result.json).toMatchObject({

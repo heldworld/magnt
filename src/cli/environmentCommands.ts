@@ -56,7 +56,7 @@ const infoLogger = (
   environment: Readonly<NodeJS.ProcessEnv>,
   logger: Logger,
 ): Logger =>
-  environment.REA_LOG_LEVEL === undefined &&
+  environment.MAGNT_LOG_LEVEL === undefined &&
   DEFAULT_INFO_LOGGING_COMMANDS.has(command)
     ? createLogger("cli", "info")
     : logger;
@@ -493,7 +493,7 @@ const registerBuildCommand = (
         packageTarball: localPathStringSchema
           .optional()
           .describe(
-            "Packed rea-agents tarball (npm pack) copied into the env folder and installed by the Dockerfile instead of the release package pinned to this version",
+            "Packed magnt tarball (npm pack) copied into the env folder and installed by the Dockerfile instead of the release package pinned to this version",
           ),
         dryRun: z
           .boolean()
@@ -649,7 +649,7 @@ const registerExportCommand = (cli: CliInstance, logger: Logger): void => {
       packageTarball: localPathStringSchema
         .optional()
         .describe(
-          "Packed rea-agents tarball (npm pack) copied into the env folder and installed by the Dockerfile instead of the release package pinned to this version",
+          "Packed magnt tarball (npm pack) copied into the env folder and installed by the Dockerfile instead of the release package pinned to this version",
         ),
       name: z
         .string()

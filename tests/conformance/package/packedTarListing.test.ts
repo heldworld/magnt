@@ -8,13 +8,13 @@ import {
 
 const packedBridges = [
   "package/bridge/hopper_bridge.py",
-  "package/bridge/cutter/rea_bridge.py",
+  "package/bridge/cutter/magnt_bridge.py",
   "package/bridge/ghidra/ReaGhidraBridge.java",
   "package/bridge/ghidra/ReaGhidraBundleActivator.java",
 ];
 
 const listing = (lineEnding: string) =>
-  ["package/package.json", ...packedBridges, "package/skills/rea/SKILL.md"]
+  ["package/package.json", ...packedBridges, "package/skills/magnt/SKILL.md"]
     .map((member) => `${member}${lineEnding}`)
     .join("");
 

@@ -79,7 +79,7 @@ it.each(["compact"] as const)(
     const dump = espFlashDump({ bootloader: { at: 0x1000, bytes: esp32 } });
     await writeFile(path, dump.subarray(0x1000));
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_INPUT_SCHEMA_PROFILE: profile,
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
     });
     let outputRoot: string | undefined;
     try {

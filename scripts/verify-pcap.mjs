@@ -39,7 +39,7 @@ Object.assign(environment, {
   TMP: root,
   TEMP: root,
 });
-const entrypoint = resolve("scripts/rea.mjs");
+const entrypoint = resolve("scripts/magnt.mjs");
 const execute = promisify(execFile);
 const client = completeEvidenceClient(
   new Client({ name: "pcap-real-verifier", version: "1" }),

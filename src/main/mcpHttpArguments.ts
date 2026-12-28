@@ -32,7 +32,7 @@ const MCP_HTTP_OPTIONS = z.object({
 });
 
 const MCP_HTTP_ALIAS = { help: "h" } as const;
-const MCP_HTTP_COMMAND = "rea mcp --http";
+const MCP_HTTP_COMMAND = "magnt mcp --http";
 const MCP_HTTP_DESCRIPTION =
   "Serve the MCP server over streamable HTTP for one local client";
 

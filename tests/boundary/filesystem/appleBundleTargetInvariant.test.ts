@@ -26,7 +26,7 @@ afterEach(() => {
 });
 
 it.each(["Fixture.app", "Fixture.bundle"])(
-  "reports an invariant violation while reading %s's Info.plist as a REA defect, not a bundle failure",
+  "reports an invariant violation while reading %s's Info.plist as a magnt defect, not a bundle failure",
   async (name) => {
     const root = await createTestTempDirectory("rea-bundle-invariant-");
     const bundle = join(root, name);

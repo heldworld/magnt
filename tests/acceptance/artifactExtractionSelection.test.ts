@@ -24,7 +24,7 @@ import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
 import { createMcpSchemaValidation } from "../fixtures/mcpSchemaValidation.js";
 
 const execute = promisify(execFile);
-const cli = fileURLToPath(new URL("../../scripts/rea.mjs", import.meta.url));
+const cli = fileURLToPath(new URL("../../scripts/magnt.mjs", import.meta.url));
 
 const setup = async () => {
   const root = await createTestTempDirectory(
@@ -42,8 +42,8 @@ const setup = async () => {
     PATH: process.env.PATH ?? "",
     HOME: root,
     USERPROFILE: root,
-    REA_LOG_LEVEL: "silent",
-    REA_ANALYSIS_PROVIDER: "auto",
+    MAGNT_LOG_LEVEL: "silent",
+    MAGNT_ANALYSIS_PROVIDER: "auto",
   };
   const run = async (command: string, flags: readonly string[] = []) => {
     const { stdout } = await execute(
@@ -99,7 +99,7 @@ it("publishes the same selected occurrences through CLI and MCP and rejects inva
     args: [cli, "mcp"],
     env: {
       ...data.environment,
-      REA_MCP_TOOL_FAMILIES: "artifact,session",
+      MAGNT_MCP_TOOL_FAMILIES: "artifact,session",
     },
     stderr: "pipe",
   });

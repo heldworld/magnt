@@ -47,7 +47,7 @@ export async function createRecordedCore(options) {
     options,
   );
   await fixtureCommand(
-    options.environment.REA_PWNDBG_GDB,
+    options.environment.MAGNT_PWNDBG_GDB,
     [
       "-nx",
       "-nh",

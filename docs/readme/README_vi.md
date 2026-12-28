@@ -1,39 +1,39 @@
 <div align="center">
 
-<img src="../assets/rea-logo.png" alt="Logo REA: Kỹ thuật dịch ngược cho mọi thứ" width="200">
+<img src="../assets/magnt-logo.png" alt="Logo magnt: Kỹ thuật dịch ngược cho mọi thứ" width="200">
 
-# REA: Kỹ thuật dịch ngược cho mọi thứ
+# magnt: Kỹ thuật dịch ngược cho mọi thứ
 
 **Thấy một tính năng bạn thích? Hiểu cách nó hoạt động, đến tận mức mã nhị phân.**
 
-Hãy hỏi tác nhân lập trình của bạn về một ứng dụng, trò chơi hay trang web. REA giúp nó nhìn vào bên trong,<br />
+Hãy hỏi tác nhân lập trình của bạn về một ứng dụng, trò chơi hay trang web. magnt giúp nó nhìn vào bên trong,<br />
 giải thích cách một tính năng hoạt động, đưa ra bằng chứng và làm một phiên bản cho dự án của bạn.
 
 [![Số sao GitHub](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![Lượt tải npm hằng tháng](https://img.shields.io/npm/dm/rea-agents?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/rea-agents)
+[![Lượt tải npm hằng tháng](https://img.shields.io/npm/dm/magnt?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/magnt)
 [![Giấy phép MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · **Tiếng Việt** · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
 
-<a href="https://rea.tools/vi/get-started/"><img alt="Bắt đầu" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Tham gia cùng chúng tôi trên Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="Theo dõi REA trên X" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="https://rea.tools/vi/get-started/"><img alt="Bắt đầu" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Tham gia cùng chúng tôi trên Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="Theo dõi magnt trên X" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
 
 <br />
 
-<img src="../assets/readme/hero.jpg" alt="Tác nhân lập trình của bạn hỏi REA xem /usr/bin/true làm gì. REA mở chương trình trong Hopper, tìm điểm bắt đầu tại 0x100000368 và cho thấy hai lệnh: mov w0, #0x0 và ret. Chương trình báo thành công rồi thoát." width="1000" />
+<img src="../assets/readme/hero.jpg" alt="Tác nhân lập trình của bạn hỏi magnt xem /usr/bin/true làm gì. magnt mở chương trình trong Hopper, tìm điểm bắt đầu tại 0x100000368 và cho thấy hai lệnh: mov w0, #0x0 và ret. Chương trình báo thành công rồi thoát." width="1000" />
 
-<sub>REA mở một chương trình thật trong Hopper cho tác nhân. Câu trả lời đi kèm những lệnh làm cơ sở cho nó.</sub>
+<sub>magnt mở một chương trình thật trong Hopper cho tác nhân. Câu trả lời đi kèm những lệnh làm cơ sở cho nó.</sub>
 
 </div>
 
-## REA làm gì
+## magnt làm gì
 
 Bạn thấy một tính năng trong ứng dụng và muốn có nó trong sản phẩm của mình?
-Hãy nhờ tác nhân của bạn điều tra bằng REA. Tác nhân có thể kiểm tra ứng dụng
+Hãy nhờ tác nhân của bạn điều tra bằng magnt. Tác nhân có thể kiểm tra ứng dụng
 mà không cần mã nguồn, giải thích cách tính năng hoạt động, đưa ra bằng chứng
 và làm một phiên bản cho dự án của bạn.
 
-REA kết nối tác nhân của bạn với các công cụ kiểm tra tệp nhị phân mã máy, ứng
+magnt kết nối tác nhân của bạn với các công cụ kiểm tra tệp nhị phân mã máy, ứng
 dụng JavaScript và Electron, assembly .NET và trang web. Bạn cũng có thể dùng
 các công cụ đó từ terminal. Việc phân tích chạy trên máy tính của bạn, và mỗi
 kết luận đều đi kèm bằng chứng cùng những giới hạn của nó.
@@ -42,7 +42,7 @@ kết luận đều đi kèm bằng chứng cùng những giới hạn của nó
 
 **[Làm theo hướng dẫn thiết lập trên rea.tools](https://rea.tools/vi/get-started/)**.
 Hướng dẫn đi qua từng bước cho máy tính và tác nhân của bạn, và cho bạn một
-đoạn lời nhắn để dán vào, nhờ tác nhân thiết lập REA giúp bạn.
+đoạn lời nhắn để dán vào, nhờ tác nhân thiết lập magnt giúp bạn.
 
 Bạn chưa từng dùng agent AI? Hãy bắt đầu với [hướng dẫn cho người mới](https://rea.tools/vi/guides/new-to-ai-agents/). Lần đầu nghe thuật ngữ này? Đọc [kỹ thuật đảo ngược là gì](https://rea.tools/vi/guides/what-is-reverse-engineering/).
 
@@ -50,7 +50,7 @@ Khi đã cài [Node.js](https://rea.tools/vi/get-started/#install-node), hãy ch
 lệnh này trong một thư mục đáng tin cậy, nằm ngoài dự án bạn định phân tích:
 
 ```bash
-npx rea-agents setup
+npx magnt setup
 ```
 
 Chọn tác nhân của bạn, chấp thuận kế hoạch thiết lập, rồi khởi động lại tác
@@ -59,10 +59,10 @@ dùng Hopper, Ghidra, IDA hoặc Kuna nếu bạn có sẵn; bước thiết l�
 Hopper cho bạn sau khi hỏi ý kiến. Sau đó hãy thử
 [cuộc điều tra đầu tiên của bạn](https://rea.tools/vi/first-investigation/).
 
-Để cập nhật về sau, chỉ cần chạy lại `npx rea-agents@latest setup`, hoặc nhờ
-tác nhân cập nhật REA. Chỉ tải REA từ kho mã này, từ
+Để cập nhật về sau, chỉ cần chạy lại `npx magnt@latest setup`, hoặc nhờ
+tác nhân cập nhật magnt. Chỉ tải magnt từ kho mã này, từ
 [rea.tools](https://rea.tools/vi/) hoặc từ
-[gói npm rea-agents](https://www.npmjs.com/package/rea-agents).
+[gói npm magnt](https://www.npmjs.com/package/magnt).
 
 Bước thiết lập hoạt động với các [tác nhân được hỗ trợ](../getting-started/installation.md#supported-agents);
 những tác nhân khác hỗ trợ máy chủ MCP cục bộ có thể dùng
@@ -73,7 +73,7 @@ khắc phục sự cố.
 ## Các ví dụ tiêu biểu
 
 Mỗi ví dụ bắt đầu bằng một câu hỏi gửi tác nhân. Hãy đọc bài nghiên cứu để xem
-bằng chứng REA đưa ra và cách kết quả được kiểm chứng.
+bằng chứng magnt đưa ra và cách kết quả được kiểm chứng.
 
 ### Trò chơi khủng long: thay đổi tốc độ chạy
 
@@ -124,29 +124,29 @@ Tìm cách trò chơi PC-98 này rải một vòng đạn và nhắm nó vào ng
 
 [Xem tất cả nghiên cứu điển hình](https://rea.tools/vi/showcase/)
 
-Bạn đã dùng REA cho điều gì đó thú vị? Hãy chia sẻ trong một
+Bạn đã dùng magnt cho điều gì đó thú vị? Hãy chia sẻ trong một
 [issue](https://github.com/morluto/rea/issues) hoặc một
 [pull request](https://github.com/morluto/rea/pulls), kèm đối tượng, câu hỏi của
 bạn và những gì bạn tìm ra.
 
-## Cách REA hoạt động
+## Cách magnt hoạt động
 
 1. **Bạn hỏi** tác nhân về một ứng dụng, trò chơi hay trang web trên máy tính
    của bạn.
-2. **REA nhìn vào bên trong** giúp tác nhân, dùng các công cụ như Hopper, Ghidra
+2. **magnt nhìn vào bên trong** giúp tác nhân, dùng các công cụ như Hopper, Ghidra
    hoặc IDA, và tìm ra đoạn mã đứng sau tính năng.
 3. **Tác nhân đọc bằng chứng**: đoạn mã, nơi nó được dùng và những gì vẫn chưa
-   biết. Tác nhân có thể hỏi REA thêm.
+   biết. Tác nhân có thể hỏi magnt thêm.
 4. **Tác nhân dùng những gì đã học** để giải thích tính năng, hoặc để làm và
    kiểm thử một phiên bản cho dự án của bạn.
 
-Tác nhân kết nối với REA qua MCP, và công cụ dòng lệnh chạy đúng các bước đó.
+Tác nhân kết nối với magnt qua MCP, và công cụ dòng lệnh chạy đúng các bước đó.
 
 <a id="current-status"></a>
 
 ## Những gì bạn có thể phân tích
 
-REA hỗ trợ tệp nhị phân mã máy, ứng dụng JavaScript và Electron, trang web,
+magnt hỗ trợ tệp nhị phân mã máy, ứng dụng JavaScript và Electron, trang web,
 assembly .NET, ứng dụng Android, firmware, cùng hoạt động khi chạy và hoạt động
 mạng đã được ghi lại. Xem
 [các đối tượng được hỗ trợ và yêu cầu](../reference/supported-targets.md) và
@@ -164,7 +164,7 @@ và hệ điều hành của bạn. Xem
 ## Đi kèm thêm
 
 - **Một công cụ dòng lệnh.** Chạy cùng kiểu phân tích từ terminal, ví dụ
-  `npx -y rea-agents@latest analyze-javascript-application /path/to/app --json`.
+  `npx -y magnt@latest analyze-javascript-application /path/to/app --json`.
   Xem [hướng dẫn CLI và Evidence](../getting-started/cli.md).
 - **Môi trường luyện tập cho tác nhân.** Tạo một bản sao cục bộ của phiên duyệt
   web đã ghi lại hoặc của một ứng dụng Linux trên máy tính, để tác nhân luyện
@@ -199,25 +199,25 @@ Báo cáo lỗ hổng bảo mật theo [SECURITY.md](../../SECURITY.md).
 
 ## Đóng góp
 
-Chúng tôi rất mong bạn giúp phát triển REA! [Mở issue](https://github.com/morluto/rea/issues)
+Chúng tôi rất mong bạn giúp phát triển magnt! [Mở issue](https://github.com/morluto/rea/issues)
 để báo lỗi hoặc đề xuất tính năng, hoặc
 [gửi pull request](https://github.com/morluto/rea/pulls) để cải thiện mã hay
 tài liệu. Xem [CONTRIBUTING.md](../../CONTRIBUTING.md) về thiết lập môi trường
 phát triển và các bước kiểm tra, và
 [hướng dẫn kiểm thử](../development/testing.md) về các luồng xác minh.
 
-Cảm ơn tất cả những ai đang dùng REA, báo lỗi, thử nghiệm bản dựng và đóng góp
+Cảm ơn tất cả những ai đang dùng magnt, báo lỗi, thử nghiệm bản dựng và đóng góp
 bản sửa lỗi.
 
 <a href="https://rea.tools/vi/contributors/">
-  <img src="../../website/public/contributors/avatars.png" alt="Những người đóng góp cho REA" />
+  <img src="../../website/public/contributors/avatars.png" alt="Những người đóng góp cho magnt" />
 </a>
 
 <a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="Lịch sử sao GitHub của REA" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
+    <img alt="Lịch sử sao GitHub của magnt" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
   </picture>
 </a>
 
@@ -226,17 +226,17 @@ bản sửa lỗi.
 Xem [DISCLAIMER.md](../../DISCLAIMER.md) để biết hướng dẫn sử dụng có trách nhiệm.
 
 Lập trường của dự án về việc sử dụng trái phép hoặc trái pháp luật áp dụng cho
-mọi phiên bản REA, mọi kênh phân phối và mọi nền tảng; mỗi bản sao vẫn giữ các
+mọi phiên bản magnt, mọi kênh phân phối và mọi nền tảng; mỗi bản sao vẫn giữ các
 giấy phép áp dụng cho nó.
 
-REA dành cho nghiên cứu, giáo dục, khả năng tương tác, bảo tồn phần mềm và phân
+magnt dành cho nghiên cứu, giáo dục, khả năng tương tác, bảo tồn phần mềm và phân
 tích phần mềm bạn sở hữu hoặc được phép kiểm tra, trong khuôn khổ pháp luật.
 
 ## Giấy phép
 
 [MIT](../../LICENSE)
 
-Mã do REA viết được cấp phép theo MIT. Tài liệu của bên thứ ba vẫn giữ giấy
+Mã do magnt viết được cấp phép theo MIT. Tài liệu của bên thứ ba vẫn giữ giấy
 phép và thông báo bản quyền riêng; xem
 [Thông báo về bên thứ ba](../../THIRD_PARTY_NOTICES.md) để biết danh sách thành
 phần phụ thuộc, các văn bản giấy phép được giữ nguyên và điều khoản của công cụ
@@ -244,7 +244,7 @@ bên ngoài.
 
 **Bạn phải có được hợp pháp và được phép sử dụng các công cụ thương mại**, bao
 gồm IDA Pro / trình dịch ngược Hex-Rays, Hopper và JEB, theo giấy phép áp dụng
-của chúng. REA không cấp giấy phép, khóa hay quyền kích hoạt cho bất kỳ công cụ
+của chúng. magnt không cấp giấy phép, khóa hay quyền kích hoạt cho bất kỳ công cụ
 nào. Bản dùng thử và bản demo vẫn tuân theo điều khoản của nhà cung cấp, bao gồm
 các giới hạn về người dùng, tính năng, tự động hóa và chia sẻ kết quả. Không
 được phép dùng bản bẻ khóa, khóa bị đánh cắp, chia sẻ khóa trái phép hoặc vượt

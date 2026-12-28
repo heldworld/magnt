@@ -499,7 +499,7 @@ const availabilityFor = (context: AvailabilityContext): Availability => {
   if (failure !== undefined)
     return {
       reason: "provider_unavailable",
-      remediation: `Adapter ${failure.providerId} could not load: ${failure.reason}. Repair the adapter installation and restart REA; other capabilities remain available.`,
+      remediation: `Adapter ${failure.providerId} could not load: ${failure.reason}. Repair the adapter installation and restart magnt; other capabilities remain available.`,
     };
   const workflowAvailability = workflowAvailabilityFor(context);
   if (workflowAvailability !== null) return workflowAvailability;
@@ -554,14 +554,14 @@ const workflowAvailabilityFor = (
       ? { reason: "available", remediation: null }
       : ownerProbeAvailability(
           policy.jvmAnalysisAvailability,
-          "Provide a local Vineflower executable on PATH or set REA_VINEFLOWER_COMMAND to its absolute path. Check it with inspect_jvm_decompiler.",
+          "Provide a local Vineflower executable on PATH or set MAGNT_VINEFLOWER_COMMAND to its absolute path. Check it with inspect_jvm_decompiler.",
         );
   if (name === "trace_web_module_imports")
     return webModuleImportAvailability(policy);
   if (name === "inspect_wasm_artifact")
     return configuredProviderAvailability(
       policy.wasmArtifactEnabled,
-      `Supply ${WABT_RELEASE_LINE} via absolute REA_WABT_BIN_DIRECTORY. No active binary target is required; tools are checked at execution.`,
+      `Supply ${WABT_RELEASE_LINE} via absolute MAGNT_WABT_BIN_DIRECTORY. No active binary target is required; tools are checked at execution.`,
     );
   if (kind === "android-provider")
     return policy.androidAnalysisAvailability?.status === "available"
@@ -583,7 +583,7 @@ const workflowAvailabilityFor = (
       policy.adbAnalysisAvailability,
       toolSetupRemediation(
         "adb",
-        "Set REA_ADB_PATH to a caller-supplied adb executable or make adb available on PATH. This checks the client version only; device and serial availability depend on the request.",
+        "Set MAGNT_ADB_PATH to a caller-supplied adb executable or make adb available on PATH. This checks the client version only; device and serial availability depend on the request.",
       ),
     );
   if (kind === "apktool-provider")
@@ -591,7 +591,7 @@ const workflowAvailabilityFor = (
       policy.apktoolAnalysisAvailability,
       toolSetupRemediation(
         "apktool",
-        "Set REA_APKTOOL_COMMAND to a caller-supplied Apktool executable or make Apktool 2.7.0 or newer available on PATH.",
+        "Set MAGNT_APKTOOL_COMMAND to a caller-supplied Apktool executable or make Apktool 2.7.0 or newer available on PATH.",
       ),
     );
   if (kind === "jeb-provider") {
@@ -609,7 +609,7 @@ const workflowAvailabilityFor = (
       availability,
       toolSetupRemediation(
         "jeb",
-        "Start a JEB client serving MCP (GUI client, or headless via its programmatic launcher) and point REA_JEB_MCP_URL at it (default http://127.0.0.1:8425/mcp). REA does not install or launch JEB.",
+        "Start a JEB client serving MCP (GUI client, or headless via its programmatic launcher) and point MAGNT_JEB_MCP_URL at it (default http://127.0.0.1:8425/mcp). magnt does not install or launch JEB.",
       ),
     );
   }
@@ -639,7 +639,7 @@ const workflowAvailabilityFor = (
   if (kind === "runtime-provider")
     return configuredProviderAvailability(
       policy.v8InspectorObservationEnabled,
-      "Start REA with its JavaScript runtime provider available.",
+      "Start magnt with its JavaScript runtime provider available.",
     );
   if (kind === "session")
     return (
@@ -650,7 +650,7 @@ const workflowAvailabilityFor = (
 
 export const UNCONFIGURED_JADX_REMEDIATION = toolSetupRemediation(
   "jadx",
-  "Set REA_JADX_MCP_JAR to a caller-supplied jadx-headless-mcp JAR (rea doctor --provider jadx names its download URL and SHA-256) and provide a full JDK on Linux, macOS, or Windows x64 with its matching bundled native controls.",
+  "Set MAGNT_JADX_MCP_JAR to a caller-supplied jadx-headless-mcp JAR (magnt doctor --provider jadx names its download URL and SHA-256) and provide a full JDK on Linux, macOS, or Windows x64 with its matching bundled native controls.",
 );
 
 const firmwareRemediation = (
@@ -666,7 +666,7 @@ const firmwareRemediation = (
 
 const PWNTOOLS_REMEDIATION = toolSetupRemediation(
   "pwntools",
-  "On Linux x64, set absolute REA_PWNTOOLS_PYTHON to caller-supplied Python with pwntools 4.15.0. No active binary target is required.",
+  "On Linux x64, set absolute MAGNT_PWNTOOLS_PYTHON to caller-supplied Python with pwntools 4.15.0. No active binary target is required.",
 );
 
 const HOST_FEATURES: Readonly<
@@ -687,7 +687,7 @@ const HOST_FEATURES: Readonly<
     enabled: (policy) => policy.javascriptRecoveryEnabled,
     remediation: toolSetupRemediation(
       "wakaru",
-      "On Linux x64, provide an absolute REA_WAKARU_COMMAND for Wakaru ^1.13.0 (verified with 1.14.0) and util-linux prlimit; see docs/guides/javascript/javascript-recovery.md#install-wakaru. No binary target is required.",
+      "On Linux x64, provide an absolute MAGNT_WAKARU_COMMAND for Wakaru ^1.13.0 (verified with 1.14.0) and util-linux prlimit; see docs/guides/javascript/javascript-recovery.md#install-wakaru. No binary target is required.",
     ),
   },
   binaryLayout: {
@@ -702,14 +702,14 @@ const HOST_FEATURES: Readonly<
     enabled: (policy) => policy.packetCaptureEnabled,
     remediation: toolSetupRemediation(
       "tshark",
-      "On Linux, supply TShark 4.x or 5.x on PATH or through absolute REA_TSHARK_COMMAND, and util-linux prlimit (REA_TSHARK_PRLIMIT_COMMAND, default /usr/bin/prlimit). No active binary target or hardware is required; the tool is checked at execution.",
+      "On Linux, supply TShark 4.x or 5.x on PATH or through absolute MAGNT_TSHARK_COMMAND, and util-linux prlimit (MAGNT_TSHARK_PRLIMIT_COMMAND, default /usr/bin/prlimit). No active binary target or hardware is required; the tool is checked at execution.",
     ),
   },
   signalRecording: {
     enabled: (policy) => policy.signalRecordingEnabled,
     remediation: toolSetupRemediation(
       "sigrok",
-      "On Linux, supply sigrok-cli 0.7.2 via absolute REA_SIGROK_COMMAND and util-linux prlimit (REA_SIGROK_PRLIMIT_COMMAND, default /usr/bin/prlimit). No active binary target or hardware is required; the tool is checked at execution.",
+      "On Linux, supply sigrok-cli 0.7.2 via absolute MAGNT_SIGROK_COMMAND and util-linux prlimit (MAGNT_SIGROK_PRLIMIT_COMMAND, default /usr/bin/prlimit). No active binary target or hardware is required; the tool is checked at execution.",
     ),
   },
   evmInterface: {
@@ -775,7 +775,7 @@ const webModuleImportAvailability = (
           missing_operations: ["native-module-resolver"],
           remediation: toolSetupRemediation(
             "chromium",
-            "Provide an absolute REA_BROWSER_EXECUTABLE supporting import.meta.resolve; no binary target is required.",
+            "Provide an absolute MAGNT_BROWSER_EXECUTABLE supporting import.meta.resolve; no binary target is required.",
           ),
         },
   ],
@@ -837,8 +837,8 @@ const electronProviderAvailability = (
       ? policy.electronAutomationEnabled
       : policy.electronObservationEnabled,
     scenario
-      ? "Start REA with the Electron scenario provider available."
-      : "Start REA with its Electron observation provider available.",
+      ? "Start magnt with the Electron scenario provider available."
+      : "Start magnt with its Electron observation provider available.",
   );
 };
 
@@ -852,8 +852,8 @@ const browserProviderAvailability = (
   return configuredProviderAvailability(
     scenario ? policy.browserScenarioEnabled : policy.browserObservationEnabled,
     scenario
-      ? "Start REA with its browser scenario provider available."
-      : "Start REA with its browser observation provider available.",
+      ? "Start magnt with its browser scenario provider available."
+      : "Start magnt with its browser observation provider available.",
   );
 };
 

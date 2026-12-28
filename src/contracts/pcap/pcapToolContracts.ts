@@ -24,7 +24,7 @@ export const PCAP_TOOL_CONTRACTS = [
       }),
     ),
     description:
-      "Inspect the caller-selected tshark and capinfos binaries: selected commands, selection sources, and versions. Both tools must be usable. Reads no capture file. REA never installs the Wireshark suite; select binaries with REA_TSHARK_COMMAND and REA_CAPINFOS_COMMAND (absolute) or from PATH.",
+      "Inspect the caller-selected tshark and capinfos binaries: selected commands, selection sources, and versions. Both tools must be usable. Reads no capture file. magnt never installs the Wireshark suite; select binaries with MAGNT_TSHARK_COMMAND and MAGNT_CAPINFOS_COMMAND (absolute) or from PATH.",
     kind: "pcap-provider",
     inputSchema: pcapInputSchemas.inspect_pcap_client,
     outputSchema: evidenceResultOf(pcapResultSchemas.inspect_pcap_client),

@@ -6,7 +6,7 @@ reports the SysV ar container, parsed control identity and relationships, which
 maintainer scripts are present, and a bounded data.tar file inventory.
 
 ```bash
-rea inspect-deb-package /absolute/path/to/hello_2.03-1_all.deb --json
+magnt inspect-deb-package /absolute/path/to/hello_2.03-1_all.deb --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -46,12 +46,12 @@ A separate limitation counts nonzero bytes left after a compressed stream. For
 gzip, these are the bytes after the last gzip member. For Zstandard, they
 are the bytes after the last complete frame, including any one to three bytes
 that start another frame marker. A full marker followed by a cut frame is a
-truncated stream. REA inventories the archive and reports `partial` coverage
+truncated stream. magnt inventories the archive and reports `partial` coverage
 when nonzero bytes follow a stream. `dpkg-deb` can still list and extract a
 package with a few such bytes after gzip. Zero bytes in that place do not
 affect coverage.
 
-REA reads only the first paragraph of the `control` file. The resulting
+magnt reads only the first paragraph of the `control` file. The resulting
 `control` holds Package, Version (epoch, upstream, revision), Architecture,
 Maintainer, Installed-Size, Section, Priority, Homepage, the Description
 synopsis, Source, Multi-Arch, and Essential. Relationship fields
@@ -65,7 +65,7 @@ version parts, and internal whitespace. For example, `Depends: libold (>= 1:) | 
 retains `libnew` and reports an unreadable alternative for `libold` because
 its upstream version is empty. Coverage is `partial`.
 
-REA checks `Package`, `Version`, and `Architecture` in the first paragraph.
+magnt checks `Package`, `Version`, and `Architecture` in the first paragraph.
 Each missing or empty identity field produces a `malformed` issue and makes
 coverage `partial`. Values in later paragraphs cannot fill these gaps.
 
@@ -184,7 +184,7 @@ inline name length and keep just one byte after the header.
 
 - With `#1/4096`, `inspect-deb-package --json` reports `unsupported_target`
   with `details.failure_kind: "truncated"`.
-- With `#1/4097`, REA reports `resource_constraint` before checking the extent.
+- With `#1/4097`, magnt reports `resource_constraint` before checking the extent.
   Check `details.reported_limits.boundary` for `ar_member_name_bytes`.
   Increasing `--max-ar-members` cannot raise the fixed name limit.
 
@@ -212,7 +212,7 @@ the sum of extracted file sizes gives this number. For example, a
 This command allows the full stream for that package.
 
 ```sh
-rea inspect-deb-package ./demo.deb --max-data-bytes 10240 --json
+magnt inspect-deb-package ./demo.deb --max-data-bytes 10240 --json
 ```
 
 Fixed reader allowances (4096 bytes for one resolved ar member name, 8 PAX

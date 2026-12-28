@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import com.google.gson.JsonObject;
 import ghidra.app.decompiler.DecompInterface;
@@ -70,7 +70,7 @@ public class ReaParameterListProbe extends GhidraScript {
         } finally {
             ((DecompInterface) decompiler.get(bridge)).dispose();
         }
-        println("REA_PARAMETER_LIST_OK default=recovered void=signature varargs=variadic one=signature used=recovered one_varargs=variadic");
+        println("MAGNT_PARAMETER_LIST_OK default=recovered void=signature varargs=variadic one=signature used=recovered one_varargs=variadic");
     }
 
     private List<Instruction> instructions(Function function) {
@@ -109,7 +109,7 @@ public class ReaParameterListProbe extends GhidraScript {
         JsonObject api = (JsonObject) invoke(boundary, bridge, function, results, instructions(function));
         JsonObject values = (JsonObject) invoke(flow, bridge, results);
         String label = function.getSignature().getPrototypeString();
-        println("REA_PARAMETER_LIST " + label + " " + api.get("parameter_list") +
+        println("MAGNT_PARAMETER_LIST " + label + " " + api.get("parameter_list") +
             " parameters=" + api.getAsJsonArray("parameters").size());
         require(api.get("available").getAsBoolean(), "Available API boundary for " + label);
         JsonObject list = api.getAsJsonObject("parameter_list");

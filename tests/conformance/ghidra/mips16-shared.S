@@ -15,7 +15,7 @@ rea_mips16_probe:
     jrc $31
 .end rea_mips16_probe
 .size rea_mips16_probe, . - rea_mips16_probe
-.ifndef REA_MIPS_SYMBOL_RELATIVE
+.ifndef MAGNT_MIPS_SYMBOL_RELATIVE
 .hidden rea_mips16_probe
 .endif
 

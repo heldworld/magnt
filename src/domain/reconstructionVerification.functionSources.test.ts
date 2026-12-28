@@ -79,7 +79,7 @@ const plural = {
 };
 const provider = {
   id: "rea-function-comparison",
-  name: "REA function comparison",
+  name: "magnt function comparison",
   version: "1",
 };
 const baselineResult = compareFunctions(

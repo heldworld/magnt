@@ -37,7 +37,7 @@ const mode = ${JSON.stringify(mode)};
 const inputFileArgument = process.argv.find((argument) => argument.startsWith('--input-file='));
 const snapshotName = inputFileArgument?.slice('--input-file='.length);
 if (mode !== 'input-operand' && inputFileArgument !== undefined && inputFileArgument !== ${JSON.stringify(`--input-file=./${snapshotName}`)}) throw Error('wrong snapshot name');
-if (!process.argv.includes('--')) console.log(process.argv.includes('--help') ? ' --as[=limits] --fsize[=limits] --cpu[=limits] --core[=limits]' : mode === 'foreign-limiter' ? 'prlimit (fixture) 1.0' : process.env.REA_FIXTURE_LIMITER + ' from util-linux 2.39.3');
+if (!process.argv.includes('--')) console.log(process.argv.includes('--help') ? ' --as[=limits] --fsize[=limits] --cpu[=limits] --core[=limits]' : mode === 'foreign-limiter' ? 'prlimit (fixture) 1.0' : process.env.MAGNT_FIXTURE_LIMITER + ' from util-linux 2.39.3');
 else if (process.argv.includes('--version')) {
   if (mode === 'invalid-version-stdout') process.stdout.write(Buffer.concat([Buffer.from('sigrok-cli 0.7.2\\nlibsigrokdecode 0.5.3\\n'), Buffer.from([0xff])]));
   else console.log(mode === 'bad-version' ? 'sigrok-cli 0.7.1' : 'sigrok-cli 0.7.2\\nlibsigrokdecode 0.5.3');
@@ -110,7 +110,7 @@ const fixture = async (
   if (mode === "limiter-refused") {
     await writeFile(
       limiter,
-      "if (!process.argv.includes('--')) console.log(process.argv.includes('--help') ? ' --as --fsize --cpu --core' : process.env.REA_FIXTURE_LIMITER + ' from util-linux 2.39.3'); else { console.error('prlimit: failed to execute sigrok-cli'); process.exitCode = 1; }\n",
+      "if (!process.argv.includes('--')) console.log(process.argv.includes('--help') ? ' --as --fsize --cpu --core' : process.env.MAGNT_FIXTURE_LIMITER + ' from util-linux 2.39.3'); else { console.error('prlimit: failed to execute sigrok-cli'); process.exitCode = 1; }\n",
     );
     await chmod(limiter, 0o700);
   }
@@ -129,8 +129,8 @@ const fixture = async (
     {
       ...process.env,
       ...launchEnvironment,
-      REA_SIGROK_COMMAND: configuredCommand,
-      REA_SIGROK_PRLIMIT_COMMAND:
+      MAGNT_SIGROK_COMMAND: configuredCommand,
+      MAGNT_SIGROK_PRLIMIT_COMMAND:
         mode === "limiter-refused" ? limiter : configuredCommand,
     },
     faults.launcher,
@@ -987,7 +987,7 @@ it.each([
 
 it("refuses unsupported hosts before launching or allocating a workspace", async () => {
   const provider = new SigrokRecordingProvider(
-    { REA_SIGROK_COMMAND: process.execPath },
+    { MAGNT_SIGROK_COMMAND: process.execPath },
     async () => {
       throw new Error("Must not launch");
     },
@@ -1009,7 +1009,7 @@ it("refuses unsupported hosts before launching or allocating a workspace", async
   const unavailable = error as { remediationAction?: string };
   expect(unavailable.remediationAction).toBeDefined();
   expect(unavailable.remediationAction).toContain("Linux");
-  expect(unavailable.remediationAction).not.toContain("REA_SIGROK_COMMAND");
+  expect(unavailable.remediationAction).not.toContain("MAGNT_SIGROK_COMMAND");
 });
 
 it("preserves complete Evidence when aborted during post-run integrity checks", async () => {
@@ -1074,7 +1074,7 @@ it("preserves termination signal and effective file ceiling as a resource failur
     capturedOutput: { signal: "SIGXFSZ", stderr: "before file limit\n" },
   });
   expect(analysisErrorRemediationAction(error)).toContain(
-    "REA retains the tighter inherited limit",
+    "magnt retains the tighter inherited limit",
   );
 });
 
@@ -1272,9 +1272,9 @@ it("applies a runtime producer.output_bytes override below the per-call field", 
   await f.service.close();
 });
 
-it("seeds producer.output_bytes from REA_PRODUCER_OUTPUT_BYTES and refuses an invalid seed until a runtime value repairs it", async () => {
+it("seeds producer.output_bytes from MAGNT_PRODUCER_OUTPUT_BYTES and refuses an invalid seed until a runtime value repairs it", async () => {
   const seeded = await fixture("overflow", false, undefined, {
-    REA_PRODUCER_OUTPUT_BYTES: "1024",
+    MAGNT_PRODUCER_OUTPUT_BYTES: "1024",
   });
   const refused = expectResultError(await seeded.service.inspectDecoders({}));
   expect(projectAnalysisError(refused).details?.limit).toMatchObject({
@@ -1285,7 +1285,7 @@ it("seeds producer.output_bytes from REA_PRODUCER_OUTPUT_BYTES and refuses an in
   await seeded.service.close();
 
   const invalid = await fixture("overflow", false, undefined, {
-    REA_PRODUCER_OUTPUT_BYTES: "0",
+    MAGNT_PRODUCER_OUTPUT_BYTES: "0",
   });
   const rejected = expectResultError(await invalid.service.inspectDecoders({}));
   expect(rejected).toMatchObject({ _tag: "ConfigurationError" });
@@ -1443,7 +1443,7 @@ it("classifies completed nonzero version probes as configuration failures for bo
     const error = expectResultError(await task());
     expect(projectAnalysisError(error)).toMatchObject({
       code: "capability_unavailable",
-      message: expect.stringContaining("REA_SIGROK_COMMAND"),
+      message: expect.stringContaining("MAGNT_SIGROK_COMMAND"),
       details: {
         captured_output: {
           exit_code: 1,
@@ -1498,7 +1498,7 @@ it("refuses a limiter that is not util-linux prlimit before running sigrok-cli",
       ok: false,
       error: {
         _tag: "AnalysisCapabilityUnavailableError",
-        diagnostics: { configuration_key: "REA_SIGROK_PRLIMIT_COMMAND" },
+        diagnostics: { configuration_key: "MAGNT_SIGROK_PRLIMIT_COMMAND" },
         capturedOutput: { stdout: "prlimit (fixture) 1.0\n" },
       },
     });

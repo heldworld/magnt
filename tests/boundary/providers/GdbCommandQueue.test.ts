@@ -92,7 +92,7 @@ it("serializes live commands and keeps cancelled placeholders within the GDB que
   const manager = new GdbSessionManager({
     spawnProcess: fixtureOwner.spawnProcess,
     platform: "linux",
-    environment: { REA_GDB_COMMAND: provider },
+    environment: { MAGNT_GDB_COMMAND: provider },
   });
   managers.push(manager);
   const {
@@ -202,7 +202,7 @@ it("admits one close past a full GDB command queue and bounds a second concurren
   const manager = new GdbSessionManager({
     spawnProcess: fixtureOwner.spawnProcess,
     platform: "linux",
-    environment: { REA_GDB_COMMAND: provider },
+    environment: { MAGNT_GDB_COMMAND: provider },
   });
   managers.push(manager);
   const {

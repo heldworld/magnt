@@ -297,7 +297,7 @@ cliTest(
     );
     const budgeted = await cli.run({
       delivery: "budgeted",
-      environment: { REA_AGENT_RESULT_BUDGET_BYTES: "16384" },
+      environment: { MAGNT_AGENT_RESULT_BUDGET_BYTES: "16384" },
       arguments: ["inspect-artifact", source, "--json"],
     });
     expect(budgeted.exitCode, budgeted.stderr).toBe(0);
@@ -314,7 +314,7 @@ cliTest(
     });
     const complete = await cli.run({
       delivery: "budgeted",
-      environment: { REA_AGENT_RESULT_BUDGET_BYTES: "4096" },
+      environment: { MAGNT_AGENT_RESULT_BUDGET_BYTES: "4096" },
       arguments: ["inspect-artifact", source, "--detail", "complete", "--json"],
     });
     expect(readArtifactInspection(complete).graph.manifest.root_format).toBe(

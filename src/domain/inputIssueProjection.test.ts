@@ -118,14 +118,14 @@ describe("input issue projection", () => {
   it("projects reserved process environment key constraints at the key path", () => {
     const input = {
       executable: "/usr/bin/true",
-      environment: { REA_PROCESS_RUN_ID: "caller-value" },
+      environment: { MAGNT_PROCESS_RUN_ID: "caller-value" },
     };
     expect(projectRejectedInput(processScenarioSchema, input)).toEqual([
       {
-        path: ["environment", "REA_PROCESS_RUN_ID"],
+        path: ["environment", "MAGNT_PROCESS_RUN_ID"],
         reason: "invalid_format",
         expected: "regex",
-        message: "REA_PROCESS_RUN_ID is reserved by the process adapter",
+        message: "MAGNT_PROCESS_RUN_ID is reserved by the process adapter",
       },
     ]);
   });

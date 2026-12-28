@@ -3,14 +3,14 @@ import { expect } from "vitest";
 import { cliTest } from "../../support/cli/cliFixture.js";
 
 const invalidLogLevelMessage =
-  'REA configuration is invalid: REA_LOG_LEVEL: Invalid option: expected one of "trace"|"debug"|"info"|"warn"|"error"|"fatal"|"silent".\n';
+  'magnt configuration is invalid: MAGNT_LOG_LEVEL: Invalid option: expected one of "trace"|"debug"|"info"|"warn"|"error"|"fatal"|"silent".\n';
 
 cliTest(
-  "reports REA_LOG_LEVEL=INFO as invalid configuration",
+  "reports MAGNT_LOG_LEVEL=INFO as invalid configuration",
   async ({ cli }) => {
     const help = await cli.run({
       arguments: ["--help"],
-      environment: { REA_LOG_LEVEL: "INFO" },
+      environment: { MAGNT_LOG_LEVEL: "INFO" },
     });
     expect(help.exitCode).toBe(1);
     expect(help.stdout).toBe("");
@@ -18,7 +18,7 @@ cliTest(
 
     const doctor = await cli.run({
       arguments: ["--json", "doctor", "--provider", "hopper"],
-      environment: { REA_LOG_LEVEL: "INFO" },
+      environment: { MAGNT_LOG_LEVEL: "INFO" },
     });
     expect(doctor.exitCode, doctor.stderr).toBe(1);
     expect(doctor.stderr).toBe("");
@@ -26,17 +26,17 @@ cliTest(
       healthy: false,
       scope_checks: expect.arrayContaining([
         expect.objectContaining({
-          name: "runtime-configuration:REA_LOG_LEVEL",
+          name: "runtime-configuration:MAGNT_LOG_LEVEL",
           ok: false,
           classification: "config_drift",
-          detail: expect.stringContaining("REA_LOG_LEVEL"),
+          detail: expect.stringContaining("MAGNT_LOG_LEVEL"),
         }),
       ]),
     });
 
     const client = await cli.run({
       arguments: ["--json", "doctor", "--client", "codex"],
-      environment: { REA_LOG_LEVEL: "INFO" },
+      environment: { MAGNT_LOG_LEVEL: "INFO" },
     });
     expect(client.exitCode, client.stderr).toBe(1);
     expect(client.stderr).toBe("");
@@ -45,13 +45,13 @@ cliTest(
       scope: { mode: "explicit", clients: ["codex"], providers: [] },
       scope_checks: expect.arrayContaining([
         expect.objectContaining({
-          name: "runtime-configuration:REA_LOG_LEVEL",
+          name: "runtime-configuration:MAGNT_LOG_LEVEL",
           ok: false,
         }),
       ]),
       informational_checks: expect.not.arrayContaining([
         expect.objectContaining({
-          name: "runtime-configuration:REA_LOG_LEVEL",
+          name: "runtime-configuration:MAGNT_LOG_LEVEL",
         }),
       ]),
     });
@@ -68,7 +68,7 @@ cliTest(
     ] as const) {
       const invocation = {
         arguments: arguments_,
-        environment: { REA_LOG_LEVEL: "loud", COMPLETE: completion },
+        environment: { MAGNT_LOG_LEVEL: "loud", COMPLETE: completion },
       };
       const fresh = await cli.run({ ...invocation, freshProcess: true });
       const shared = await cli.run(invocation);

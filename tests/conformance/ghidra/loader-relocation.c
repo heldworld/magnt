@@ -4,14 +4,14 @@ __attribute__((used, visibility("default")))
 const rea_loader_word rea_loader_value = 0x11111111u;
 
 #if defined(__ELF__)
-#define REA_LOADER_POINTER_SECTION ".data.rel.ro"
+#define MAGNT_LOADER_POINTER_SECTION ".data.rel.ro"
 #elif defined(__APPLE__)
-#define REA_LOADER_POINTER_SECTION "__DATA_CONST,__const"
+#define MAGNT_LOADER_POINTER_SECTION "__DATA_CONST,__const"
 #else
 #error "The loader-relocation fixture requires an ELF or Mach-O compiler"
 #endif
 
-__attribute__((used, visibility("default"), section(REA_LOADER_POINTER_SECTION)))
+__attribute__((used, visibility("default"), section(MAGNT_LOADER_POINTER_SECTION)))
 const rea_loader_word *volatile const rea_loader_pointer = &rea_loader_value;
 
 extern const rea_loader_word rea_external_const;
@@ -54,4 +54,4 @@ __attribute__((used, visibility("default"))) void rea_loader_start(void) {
   }
 }
 
-#undef REA_LOADER_POINTER_SECTION
+#undef MAGNT_LOADER_POINTER_SECTION

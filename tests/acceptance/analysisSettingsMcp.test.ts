@@ -211,7 +211,7 @@ it.each(["0", "2147483648"])(
   "keeps invalid JADX launch timeout %s local and repairable through MCP",
   async (timeout) => {
     const { client, call } = await connectLocalToolsMcp({
-      REA_JADX_OPERATION_TIMEOUT_MS: timeout,
+      MAGNT_JADX_OPERATION_TIMEOUT_MS: timeout,
     });
     try {
       await callOk(call, "binary_session", {});
@@ -242,7 +242,7 @@ it.each(["0", "2147483648"])(
             configuration_error: {
               code: "configuration_invalid",
               details: {
-                settings: [{ setting: "REA_JADX_OPERATION_TIMEOUT_MS" }],
+                settings: [{ setting: "MAGNT_JADX_OPERATION_TIMEOUT_MS" }],
               },
             },
           },
@@ -325,7 +325,7 @@ it("lowers, restores and seeds the native matching allowance over MCP", async ()
   }
   const seeded = await connectLocalToolsMcp({
     ...INLINE_EVIDENCE_MCP_ENVIRONMENT,
-    REA_NATIVE_MATCHING_REPRESENTATION_BYTES: "4096",
+    MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES: "4096",
   });
   try {
     expect(
@@ -342,7 +342,7 @@ it("lowers, restores and seeds the native matching allowance over MCP", async ()
           launch_value: 4096,
           default_value: DEFAULT_NATIVE_MATCHING_REPRESENTATION_BYTES,
           source: "setting",
-          environment: "REA_NATIVE_MATCHING_REPRESENTATION_BYTES",
+          environment: "MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES",
         },
       ],
     });
@@ -357,7 +357,7 @@ it("lowers, restores and seeds the native matching allowance over MCP", async ()
   }
   const invalid = await connectLocalToolsMcp({
     ...INLINE_EVIDENCE_MCP_ENVIRONMENT,
-    REA_NATIVE_MATCHING_REPRESENTATION_BYTES: "0",
+    MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES: "0",
   });
   try {
     await callOk(invalid.call, "binary_session", {});
@@ -389,7 +389,7 @@ it("lowers, restores and seeds the native matching allowance over MCP", async ()
         action: expect.stringContaining("update_analysis_settings"),
       },
       details: {
-        settings: [{ setting: "REA_NATIVE_MATCHING_REPRESENTATION_BYTES" }],
+        settings: [{ setting: "MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES" }],
       },
     });
     const repaired = await invalid.call("update_analysis_settings", {
@@ -435,9 +435,9 @@ it("starts with invalid runtime seeds and recovers ASAR and capture work on the 
     }),
   );
   const { client, call } = await connectLocalToolsMcp({
-    REA_ASAR_MAX_HEADER_BYTES: "invalid",
-    REA_ASAR_MAX_LISTING_BYTES: "9007199254740992",
-    REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "invalid",
+    MAGNT_ASAR_MAX_HEADER_BYTES: "invalid",
+    MAGNT_ASAR_MAX_LISTING_BYTES: "9007199254740992",
+    MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "invalid",
   });
   const expectSettingRefusal = (
     result: Awaited<ReturnType<typeof call>>,
@@ -476,19 +476,19 @@ it("starts with invalid runtime seeds and recovers ASAR and capture work on the 
     });
     expectSettingRefusal(
       await call("inspect_artifact", {}),
-      "REA_ASAR_MAX_HEADER_BYTES",
+      "MAGNT_ASAR_MAX_HEADER_BYTES",
     );
     await callOk(call, "update_analysis_settings", { changes: [header] });
     expectSettingRefusal(
       await call("inspect_artifact", {}),
-      "REA_ASAR_MAX_LISTING_BYTES",
+      "MAGNT_ASAR_MAX_LISTING_BYTES",
     );
     expectSettingRefusal(
       await call("inspect_web_network_capture", {
         capture_path: capture,
         format: "har",
       }),
-      "REA_CAPTURE_DECODER_OLD_GENERATION_MIB",
+      "MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB",
     );
     await callOk(call, "update_analysis_settings", { changes });
     expect((await call("inspect_artifact", {})).isError).not.toBe(true);
@@ -512,9 +512,9 @@ it.skipIf(process.platform === "win32")(
     const archive = join(root, "small.asar");
     await writeFile(archive, asarHeaderBytes(JSON.stringify({ files: {} })));
     const { client, call } = await connectLocalToolsMcp({
-      REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "invalid",
-      REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "invalid",
-      REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "invalid",
+      MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "invalid",
+      MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "invalid",
+      MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "invalid",
     });
     try {
       await callOk(call, "open_binary", { path: archive });

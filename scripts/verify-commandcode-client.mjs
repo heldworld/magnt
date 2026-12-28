@@ -26,23 +26,23 @@ assert(
   process.platform !== "win32",
   "This verifier requires a disposable POSIX account; Windows is unverified",
 );
-const account = process.env.REA_VERIFY_COMMANDCODE_ACCOUNT_HOME;
+const account = process.env.MAGNT_VERIFY_COMMANDCODE_ACCOUNT_HOME;
 assert(
   account && isAbsolute(account) && account === homedir(),
-  "Run as a disposable account whose actual OS home matches REA_VERIFY_COMMANDCODE_ACCOUNT_HOME; do not override HOME",
+  "Run as a disposable account whose actual OS home matches MAGNT_VERIFY_COMMANDCODE_ACCOUNT_HOME; do not override HOME",
 );
 assert.equal(
-  await readFile(join(account, ".rea-client-verification"), "utf8"),
-  "Disposable REA client verification account\n",
+  await readFile(join(account, ".magnt-client-verification"), "utf8"),
+  "Disposable magnt client verification account\n",
 );
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const runtimeRoot = process.env.REA_VERIFY_RUNTIME_ROOT ?? repo;
+const runtimeRoot = process.env.MAGNT_VERIFY_RUNTIME_ROOT ?? repo;
 const { TOOL_CONTRACTS, toolContract } = await importSelectedRuntime(
   runtimeRoot,
   "contracts/toolContracts.js",
   ["TOOL_CONTRACTS", "toolContract"],
 );
-const command = process.env.REA_VERIFY_COMMANDCODE_COMMAND ?? "cmd";
+const command = process.env.MAGNT_VERIFY_COMMANDCODE_COMMAND ?? "cmd";
 const mode = process.argv[2] ?? "call";
 assert(
   ["chat", "call"].includes(mode),
@@ -64,7 +64,7 @@ const skillDirectory = join(
   "reverse-engineer-anything",
 );
 const expectedNames = TOOL_CONTRACTS.map(
-  (tool) => "mcp__rea__" + tool.name,
+  (tool) => "mcp__magnt__" + tool.name,
 ).sort();
 let clientVersion = null;
 let expectedSkill;
@@ -104,7 +104,7 @@ await withVerifierCleanup(async () => {
       COMMANDCODE_SKIP_UPDATES: "1",
       COMMANDCODE_DISABLE_CRON: "1",
       OTEL_SDK_DISABLED: "true",
-      REA_PROCESS_RUN_ID: verifier.run_id,
+      MAGNT_PROCESS_RUN_ID: verifier.run_id,
     };
     const schemaValidator = new Ajv2020({
       strict: false,
@@ -130,13 +130,13 @@ await withVerifierCleanup(async () => {
     const validateCatalog = async (text) => {
       const entries = [
         ...text.matchAll(
-          /^### (mcp__rea__[A-Za-z0-9_]+)\n[\s\S]*?\nParameters:\n```json\n([\s\S]*?)\n```/gm,
+          /^### (mcp__magnt__[A-Za-z0-9_]+)\n[\s\S]*?\nParameters:\n```json\n([\s\S]*?)\n```/gm,
         ),
       ];
       assert.deepEqual(
         entries.map((entry) => entry[1]).sort(),
         expectedNames,
-        "Native exact-name search must return every REA input schema",
+        "Native exact-name search must return every magnt input schema",
       );
       for (const entry of entries) {
         const schema = JSON.parse(entry[2]);
@@ -159,7 +159,7 @@ await withVerifierCleanup(async () => {
           const names = [
             ...new Set(
               strings.flatMap(
-                (text) => text.match(/mcp__rea__[A-Za-z0-9_]+/g) ?? [],
+                (text) => text.match(/mcp__magnt__[A-Za-z0-9_]+/g) ?? [],
               ),
             ),
           ].sort();
@@ -167,10 +167,10 @@ await withVerifierCleanup(async () => {
           assert.deepEqual(
             names,
             expectedNames,
-            "Default native deferred-tool prompt must advertise the complete REA inventory",
+            "Default native deferred-tool prompt must advertise the complete magnt inventory",
           );
           assert.equal(
-            tools.filter((tool) => tool.name.startsWith("mcp__rea__")).length,
+            tools.filter((tool) => tool.name.startsWith("mcp__magnt__")).length,
             0,
             "Keep native lazy schema delivery enabled",
           );
@@ -189,7 +189,10 @@ await withVerifierCleanup(async () => {
             0,
           );
           finalSeen = true;
-          return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+          return {
+            role: "assistant",
+            content: "MAGNT_CLIENT_COMPATIBILITY_OK",
+          };
         }
         if (stage === 0) {
           const request = call("activate_skill", {
@@ -241,14 +244,14 @@ await withVerifierCleanup(async () => {
               sha256: catalogDigest,
             };
             const query =
-              "const fs=require('node:fs'),crypto=require('node:crypto');const text=fs.readFileSync(process.argv[1],'utf8');const schemas=[...text.matchAll(/^### (mcp__rea__[A-Za-z0-9_]+)\\n/gm)].length;console.log(JSON.stringify({rea_catalog:{schemas,sha256:crypto.createHash('sha256').update(text).digest('hex')}}));";
+              "const fs=require('node:fs'),crypto=require('node:crypto');const text=fs.readFileSync(process.argv[1],'utf8');const schemas=[...text.matchAll(/^### (mcp__magnt__[A-Za-z0-9_]+)\\n/gm)].length;console.log(JSON.stringify({rea_catalog:{schemas,sha256:crypto.createHash('sha256').update(text).digest('hex')}}));";
             return call("shell_command", {
               command: process.execPath,
               args: ["-e", query, catalogArtifact],
             });
           }
           await validateCatalog(last);
-          return call("mcp__rea__analyze_javascript_application", {
+          return call("mcp__magnt__analyze_javascript_application", {
             input_path: target,
             format: "directory",
           });
@@ -263,7 +266,7 @@ await withVerifierCleanup(async () => {
           );
           assert.deepEqual(JSON.parse(line).rea_catalog, catalogProjection);
           artifactProjectionSeen = true;
-          return call("mcp__rea__analyze_javascript_application", {
+          return call("mcp__magnt__analyze_javascript_application", {
             input_path: target,
             format: "directory",
           });
@@ -277,7 +280,7 @@ await withVerifierCleanup(async () => {
         await writeFile(join(lab, "native-evidence.json"), last);
         evidenceSeen = true;
         finalSeen = true;
-        return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+        return { role: "assistant", content: "MAGNT_CLIENT_COMPATIBILITY_OK" };
       },
     });
     await writeFile(
@@ -347,7 +350,7 @@ await withVerifierCleanup(async () => {
             "-p",
             mode === "chat"
               ? "Say hello briefly."
-              : `Use the REA skill to analyze ${target}.`,
+              : `Use the magnt skill to analyze ${target}.`,
             "-m",
             "rea-local/rea-client-fixture",
             "--local-only",
@@ -382,7 +385,7 @@ await withVerifierCleanup(async () => {
         (event) =>
           event.type === "result" &&
           event.subtype === "success" &&
-          event.finalText === "REA_CLIENT_COMPATIBILITY_OK",
+          event.finalText === "MAGNT_CLIENT_COMPATIBILITY_OK",
       ),
     );
     assert(inventoryChecked && finalSeen);

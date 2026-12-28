@@ -619,7 +619,7 @@ describe("analysis provider registry: rejection diagnostics", () => {
                 origin: "availability",
                 code: "version_unresolved",
                 remediation: expect.not.stringContaining(
-                  "rea doctor",
+                  "magnt doctor",
                 ) as unknown,
               },
             ],
@@ -1514,7 +1514,7 @@ it.each(["alpha", "beta"])(
     const unknown = new ProviderAdapterError(unknownOwner, "close_binary", {
       userMessage: "cleanup completion unknown",
     });
-    const tracked = new ProviderCleanupError("rea", ["owned-reader"], {});
+    const tracked = new ProviderCleanupError("magnt", ["owned-reader"], {});
     let released = false;
     const registry = new AnalysisProviderRegistry(
       ["alpha", "beta"].map((id) => ({

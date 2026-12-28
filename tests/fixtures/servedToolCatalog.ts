@@ -46,7 +46,9 @@ export const listServedTools = async (
 
 export const defaultMcpEnvironment = (): NodeJS.ProcessEnv =>
   Object.fromEntries(
-    Object.entries(process.env).filter(([key]) => !key.startsWith("REA_MCP_")),
+    Object.entries(process.env).filter(
+      ([key]) => !key.startsWith("MAGNT_MCP_"),
+    ),
   );
 
 let cachedDefaultCatalog: Promise<readonly ServedTool[]> | undefined;

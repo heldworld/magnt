@@ -29,14 +29,14 @@ cliTest.skipIf(process.platform !== "linux")(
     const program = join(root, "notes");
     await writeFile(
       program,
-      `#!${process.execPath}\nconsole.log(JSON.stringify({argv:process.argv.slice(2),sentinel:process.env.REA_TEST_ENV}));\n`,
+      `#!${process.execPath}\nconsole.log(JSON.stringify({argv:process.argv.slice(2),sentinel:process.env.MAGNT_TEST_ENV}));\n`,
       { mode: 0o755 },
     );
     const recorded = seedEndCapture();
     const argv = [
       "/usr/bin/env",
       "--",
-      "REA_TEST_ENV=selected",
+      "MAGNT_TEST_ENV=selected",
       program,
       "--title=sample",
     ];
@@ -237,7 +237,7 @@ it("names a dconf database that changed by the seed but could not be read, so th
               "end",
               "--json",
             ],
-            { REA_DCONF_COMMAND: join(root, "no-dconf") },
+            { MAGNT_DCONF_COMMAND: join(root, "no-dconf") },
           )
         ).stdout,
       ),

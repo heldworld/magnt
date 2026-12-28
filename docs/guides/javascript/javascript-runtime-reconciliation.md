@@ -1,9 +1,9 @@
 # JavaScript static/runtime reconciliation
 
-REA can combine an existing static JavaScript Application Graph with one or
+magnt can combine an existing static JavaScript Application Graph with one or
 more browser, Electron, or Node/Electron V8 Inspector observations while
 preserving their different authorities. The `reconcile_javascript_runtime` MCP tool and
-`rea reconcile-javascript-runtime` CLI command accept Evidence records and
+`magnt reconcile-javascript-runtime` CLI command accept Evidence records and
 return derived Evidence containing a combined JavaScript Application Graph
 and explicit match, ambiguity, mismatch, and unknown classifications.
 
@@ -76,10 +76,10 @@ For example, given complete observation Evidence in `runtime.json`, use
 `jq` to embed both records without putting their contents on the command line:
 
 ```bash
-rea analyze-javascript-application ./app --detail complete --json > graph.json &&
+magnt analyze-javascript-application ./app --detail complete --json > graph.json &&
   jq -n --slurpfile graph graph.json --slurpfile runtime runtime.json \
     '{static_layers: [{role: "application", analysis: $graph[0]}], runtime_observations: [$runtime[0]]}' > reconciliation-input.json &&
-  rea reconcile-javascript-runtime reconciliation-input.json --json
+  magnt reconcile-javascript-runtime reconciliation-input.json --json
 ```
 
 For a repeatable local check from operator-provided paths, build first and run:
@@ -99,7 +99,7 @@ coverage. It does not print captured source text.
 ## Matching rules
 
 Runtime targets, frames, scripts, and workers become capture-scoped graph
-nodes. REA evaluates compatible static candidates conservatively:
+nodes. magnt evaluates compatible static candidates conservatively:
 
 V8 Inspector targets whose protocol type is `node` use JavaScript asset/module
 candidates for their verified entry location. A target-only correspondence does

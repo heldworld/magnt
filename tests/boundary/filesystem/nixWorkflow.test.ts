@@ -20,7 +20,7 @@ it.each([
   {
     input: "the packaged CLI launcher",
     selected: [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       "scripts/lib/cli-compiled-runtime.mjs",
       "scripts/lib/cli-process-environment.mjs",
       "scripts/lib/runtime-admission.mjs",

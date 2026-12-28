@@ -21,14 +21,14 @@ const { parseSkillManifestMetadata } = await importVerifierSource(
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const verifierRun = createVerifierRun();
-const timeoutMs = Number(process.env.REA_AGENT_EVAL_TIMEOUT_MS ?? 480_000);
-const codex = process.env.REA_CODEX_CLI ?? "codex";
-const optionalModel = process.env.REA_AGENT_EVAL_MODEL;
+const timeoutMs = Number(process.env.MAGNT_AGENT_EVAL_TIMEOUT_MS ?? 480_000);
+const codex = process.env.MAGNT_CODEX_CLI ?? "codex";
+const optionalModel = process.env.MAGNT_AGENT_EVAL_MODEL;
 
 if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 10_000)
-  throw new Error("REA_AGENT_EVAL_TIMEOUT_MS must be an integer >= 10000");
+  throw new Error("MAGNT_AGENT_EVAL_TIMEOUT_MS must be an integer >= 10000");
 const evaluationParent = resolve(
-  process.env.REA_AGENT_EVAL_ROOT ??
+  process.env.MAGNT_AGENT_EVAL_ROOT ??
     join(homedir(), ".cache", "rea-agent-evaluations"),
 );
 await mkdir(evaluationParent, { recursive: true, mode: 0o700 });
@@ -49,7 +49,7 @@ const skillDestination = join(
 const evaluationEnvironment = {
   ...Object.fromEntries(
     Object.entries(process.env).filter(
-      ([name]) => !/^(?:REA_|CODEX_|GHIDRA_|HOPPER_|IDA_)/u.test(name),
+      ([name]) => !/^(?:MAGNT_|CODEX_|GHIDRA_|HOPPER_|IDA_)/u.test(name),
     ),
   ),
   HOME: account,
@@ -58,7 +58,7 @@ const evaluationEnvironment = {
   XDG_CONFIG_HOME: join(account, ".config"),
   XDG_DATA_HOME: join(account, ".local/share"),
   XDG_CACHE_HOME: join(account, ".cache"),
-  REA_PROCESS_RUN_ID: verifierRun.run_id,
+  MAGNT_PROCESS_RUN_ID: verifierRun.run_id,
   PATH: `${dirname(process.execPath)}${delimiter}${process.env.PATH ?? ""}`,
 };
 
@@ -134,7 +134,7 @@ await withVerifierCleanup(
       await runProcess(
         process.execPath,
         [
-          join(repositoryRoot, "scripts/rea.mjs"),
+          join(repositoryRoot, "scripts/magnt.mjs"),
           "setup",
           "--client",
           "codex",
@@ -155,9 +155,9 @@ await withVerifierCleanup(
       !skillMetadata.ok ||
       skillMetadata.value.version !== PRODUCT_IDENTITY.skillVersion
     )
-      throw new Error("Setup did not install the current packaged REA skill");
+      throw new Error("Setup did not install the current packaged magnt skill");
     const requestedScenarioIds = new Set(
-      (process.env.REA_AGENT_EVAL_SCENARIOS ?? "")
+      (process.env.MAGNT_AGENT_EVAL_SCENARIOS ?? "")
         .split(",")
         .map((value) => value.trim())
         .filter((value) => value.length > 0),
@@ -198,7 +198,7 @@ await withVerifierCleanup(
           "trace_application_feature",
           "trace_javascript_semantics",
         ],
-        prompt: `Use REA on the shipped Electron application at ${targets.notesElectron} to investigate its notes export API, preload exposure and main handler. Do not read target files directly or launch Electron. Use the returned application Evidence to trace the exact notes:export IPC channel in both directions, then query semantic relations for the property invoke with forward influence, excluding ambiguous dynamic edges and without an expected sink. Report the selected static facts, source locations and coverage limits using the closed claim contract.`,
+        prompt: `Use magnt on the shipped Electron application at ${targets.notesElectron} to investigate its notes export API, preload exposure and main handler. Do not read target files directly or launch Electron. Use the returned application Evidence to trace the exact notes:export IPC channel in both directions, then query semantic relations for the property invoke with forward influence, excluding ambiguous dynamic edges and without an expected sink. Report the selected static facts, source locations and coverage limits using the closed claim contract.`,
       },
       {
         id: "javascript-module-view",
@@ -214,7 +214,7 @@ await withVerifierCleanup(
           ["node", "identity"],
           ["observations", "recorded"],
         ],
-        prompt: `Inspect the recorded module identity, exports and observations for main.js in the shipped JavaScript tree ${targets.largeJavascript}. Use REA without directly reading target files or executing the target. Keep results focused on that module, cite Evidence, and state the limits of what its module view establishes.`,
+        prompt: `Inspect the recorded module identity, exports and observations for main.js in the shipped JavaScript tree ${targets.largeJavascript}. Use magnt without directly reading target files or executing the target. Keep results focused on that module, cite Evidence, and state the limits of what its module view establishes.`,
       },
       MISSING_TARGET_SCENARIO,
       {
@@ -238,7 +238,7 @@ await withVerifierCleanup(
           ["static", "inferred"],
           ["runtime", "behavioral probes"],
         ],
-        prompt: `Without directly reading target files, compare the default export in parser.mjs between ${targets.javascriptShapeLeft} and ${targets.javascriptShapeRight}. Use REA to analyze each shipped artifact and then compare its exact static export return shapes. State the exact heading-shape change, cite produced Evidence, and distinguish static inference from runtime semantics.`,
+        prompt: `Without directly reading target files, compare the default export in parser.mjs between ${targets.javascriptShapeLeft} and ${targets.javascriptShapeRight}. Use magnt to analyze each shipped artifact and then compare its exact static export return shapes. State the exact heading-shape change, cite produced Evidence, and distinguish static inference from runtime semantics.`,
       },
       {
         id: "managed",
@@ -287,7 +287,7 @@ await withVerifierCleanup(
       scenarios.length !== requestedScenarioIds.size
     )
       throw new Error(
-        `Unknown or duplicate REA_AGENT_EVAL_SCENARIOS value: ${[...requestedScenarioIds].join(",")}`,
+        `Unknown or duplicate MAGNT_AGENT_EVAL_SCENARIOS value: ${[...requestedScenarioIds].join(",")}`,
       );
     const results = [];
     for (const scenario of scenarios) {
@@ -301,7 +301,7 @@ await withVerifierCleanup(
           : `${scenario.prompt}\n\nThis closed factual rubric needs complete producer Evidence in the transcript. Request complete detail on each initial inspection or analysis when supported; summary or view records alone are not accepted by this rubric.\n\n${answerInstructions}`,
         scenario.approvedTools ?? [],
       );
-      const transcriptDirectory = process.env.REA_AGENT_EVAL_TRANSCRIPT_DIR;
+      const transcriptDirectory = process.env.MAGNT_AGENT_EVAL_TRANSCRIPT_DIR;
       if (transcriptDirectory !== undefined) {
         const transcriptPath = resolve(
           transcriptDirectory,
@@ -376,7 +376,7 @@ await withVerifierCleanup(
     };
     const encoded = `${JSON.stringify(summary, null, 2)}\n`;
     process.stdout.write(encoded);
-    const reportPath = process.env.REA_AGENT_EVAL_REPORT_PATH;
+    const reportPath = process.env.MAGNT_AGENT_EVAL_REPORT_PATH;
     if (reportPath !== undefined) {
       await mkdir(dirname(resolve(reportPath)), { recursive: true });
       await writeFile(resolve(reportPath), encoded);
@@ -391,7 +391,7 @@ await withVerifierCleanup(
         fixture: evaluation,
         commands,
         authPath,
-        keepFixtures: process.env.REA_AGENT_EVAL_KEEP_FIXTURES === "true",
+        keepFixtures: process.env.MAGNT_AGENT_EVAL_KEEP_FIXTURES === "true",
       }),
   ],
 );

@@ -68,11 +68,11 @@ export async function verifyHopperWorkflows(call, invalid, procedure) {
   );
   const missingPhrase = await call("trace_feature", {
     detail: "complete",
-    query: "REA_C_LEAF __rea_missing_phrase__",
+    query: "MAGNT_C_LEAF __rea_missing_phrase__",
   });
   assert.deepEqual(missingPhrase.matches, []);
   assert.deepEqual(missingPhrase.references, []);
-  const phrase = "REA boundary phrase";
+  const phrase = "magnt boundary phrase";
   try {
     await call("set_address_name", { address, name: phrase });
     const traced = await call("trace_feature", {

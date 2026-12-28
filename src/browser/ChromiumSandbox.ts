@@ -1,4 +1,4 @@
-export const CHROMIUM_NO_SANDBOX_VARIABLE = "REA_BROWSER_NO_SANDBOX";
+export const CHROMIUM_NO_SANDBOX_VARIABLE = "MAGNT_BROWSER_NO_SANDBOX";
 
 export const chromiumSandboxEnabled = (
   environment: Readonly<Record<string, string | undefined>>,

@@ -26,7 +26,7 @@ const workspace = await VerifierFixture.open({
   private: false,
 });
 const root = workspace.path;
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const sourcePath = join(root, "fixture.c"),
   target = join(root, "type-edit-fixture");
 const opaqueSourcePath = join(root, "opaque.c"),
@@ -409,7 +409,7 @@ struct rea_natural { char a; int b; }; // after pop
 struct rea_flexible { int n; char data[]; };
 struct rea_bits { unsigned low:3; unsigned high:5; };
 typedef struct rea_node { struct rea_node *next; const int v; } rea_node, *rea_node_ptr;
-enum rea_flags { REA_NONE, REA_EIGHT = 8, REA_MASK = 0x35, REA_NEG = -2, REA_NEXT };
+enum rea_flags { MAGNT_NONE, MAGNT_EIGHT = 8, MAGNT_MASK = 0x35, MAGNT_NEG = -2, MAGNT_NEXT };
 typedef struct { volatile int k; } rea_unnamed_t;`,
         });
         assert.deepEqual(
@@ -457,9 +457,9 @@ typedef struct { volatile int k; } rea_unnamed_t;`,
           ],
         );
         const qualified = `struct rea_quals { int __w64 a; int __unaligned *b; int * __restrict c; };
-#pragma pack(push, rea, 1)
+#pragma pack(push, magnt, 1)
 struct rea_labeled { char c; int i; };
-#pragma pack(pop, rea)
+#pragma pack(pop, magnt)
 struct rea_after { char c; int i; };`;
         const quals = await first.call("define_native_data_types", {
           declarations: qualified,
@@ -517,11 +517,11 @@ struct rea_after { char c; int i; };`;
           ],
         );
         assert.deepEqual((await inspect("rea_flags")).members, [
-          { name: "REA_EIGHT", value: "8" },
-          { name: "REA_MASK", value: "53" },
-          { name: "REA_NEG", value: "-2" },
-          { name: "REA_NEXT", value: "-1" },
-          { name: "REA_NONE", value: "0" },
+          { name: "MAGNT_EIGHT", value: "8" },
+          { name: "MAGNT_MASK", value: "53" },
+          { name: "MAGNT_NEG", value: "-2" },
+          { name: "MAGNT_NEXT", value: "-1" },
+          { name: "MAGNT_NONE", value: "0" },
         ]);
         assert.equal(
           (await inspect("rea_node_ptr")).referenced_type,
@@ -554,7 +554,7 @@ struct rea_after { char c; int i; };`;
       async () => {
         for (const declarations of [
           "struct rea_tag_alias { int x; }; typedef int rea_tag_alias; struct rea_tag_sibling { int y; };",
-          "enum rea_enum_alias { REA_A = 1 }; typedef int rea_enum_alias; struct rea_enum_sibling { int y; };",
+          "enum rea_enum_alias { MAGNT_A = 1 }; typedef int rea_enum_alias; struct rea_enum_sibling { int y; };",
         ]) {
           const error = requireMcpToolError(
             await first.raw("define_native_data_types", { declarations }),
@@ -764,8 +764,8 @@ struct rea_after { char c; int i; };`;
             "#pragma pack(push, (1))\nstruct rea_kept { int a; };",
             /#pragma pack with operands Ghidra ignores or reads differently/u,
           ],
-          ["enum { REA_A, REA_B };", /unnamed enum/u],
-          ["typedef enum { REA_A } rea_enum_t;", /unnamed enum/u],
+          ["enum { MAGNT_A, MAGNT_B };", /unnamed enum/u],
+          ["typedef enum { MAGNT_A } rea_enum_t;", /unnamed enum/u],
           [
             "struct rea_kept { int * __ptr32 p; };",
             /pointer-width qualifier __ptr32/u,
@@ -844,7 +844,7 @@ struct rea_after { char c; int i; };`;
             /#pragma pack with operands Ghidra ignores or reads differently \(.*\) at line 1, column 1/u,
           ]),
           [
-            "#pragma pack(push, rea, 1)\n#pragma pack(pop)\nstruct rea_kept { char c; int i; };",
+            "#pragma pack(push, magnt, 1)\n#pragma pack(pop)\nstruct rea_kept { char c; int i; };",
             /#pragma pack with operands .* at line 2, column 1/u,
           ],
           [
@@ -853,8 +853,8 @@ struct rea_after { char c; int i; };`;
           ],
           ["enum rea_fwd;", /enum rea_fwd without members/u],
           [
-            "enum rea_mode { REA_BUSY = 1, REA_BUSY = 2 };",
-            /Ghidra's C parser reported declarations: duplicate enum value: rea_mode : REA_BUSY : 2/u,
+            "enum rea_mode { MAGNT_BUSY = 1, MAGNT_BUSY = 2 };",
+            /Ghidra's C parser reported declarations: duplicate enum value: rea_mode : MAGNT_BUSY : 2/u,
           ],
           [
             "struct { int a; };",
@@ -1640,13 +1640,13 @@ struct rea_after { char c; int i; };`;
           "define_native_data_types",
           {
             declarations:
-              "struct rea_opaque { int x; }; enum rea_mode { REA_BUSY = 1, REA_BUSY = 2 };",
+              "struct rea_opaque { int x; }; enum rea_mode { MAGNT_BUSY = 1, MAGNT_BUSY = 2 };",
           },
           "declarations",
         );
         assert.match(
           diagnostic.message,
-          /duplicate enum value: rea_mode : REA_BUSY : 2/u,
+          /duplicate enum value: rea_mode : MAGNT_BUSY : 2/u,
         );
         assert.equal(await fields(), 0);
         await opaque.call("close_binary");

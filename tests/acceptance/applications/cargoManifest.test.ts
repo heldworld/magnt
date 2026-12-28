@@ -17,7 +17,7 @@ import {
 } from "../../../src/domain/cargoManifest/cargoManifest.js";
 
 const sharedMcp = lazyLocalToolsMcp({
-  REA_MCP_TOOL_FAMILIES: "application,session",
+  MAGNT_MCP_TOOL_FAMILIES: "application,session",
 });
 
 const fixture = new URL(
@@ -435,7 +435,7 @@ cliTest(
     const path = join(root, "Cargo.toml");
     await writeFile(path, '[package\nname = "broken"\n');
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "application",
+      MAGNT_MCP_TOOL_FAMILIES: "application",
     });
     const response = await call("inspect_cargo_manifest", { path });
     const failure = parseMcpToolError(response);
@@ -464,7 +464,7 @@ cliTest(
     await writeFile(path, text);
     const fileBytes = Buffer.byteLength(text);
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "application",
+      MAGNT_MCP_TOOL_FAMILIES: "application",
     });
 
     const fileFailure = parseMcpToolError(

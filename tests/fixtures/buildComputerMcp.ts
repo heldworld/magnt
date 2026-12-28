@@ -28,9 +28,9 @@ const hostEnvironment = Object.fromEntries(
   Object.entries(process.env).filter(
     ([name]) =>
       ![
-        "REA_AGENT_ENV_COMMAND",
-        "REA_DOCKER_COMMAND",
-        "REA_BUILD_COMPUTER_REA_ARCHIVE",
+        "MAGNT_AGENT_ENV_COMMAND",
+        "MAGNT_DOCKER_COMMAND",
+        "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
       ].includes(name),
   ),
 );

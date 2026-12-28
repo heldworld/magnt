@@ -16,7 +16,7 @@ starts with Unity 6000.6.0b1 in [Cpp2IL's version mapping](https://github.com/Sa
 For version 108, a short header and an unsupported layout produce different
 [failures](#failures). When the assumed header and section extents validate,
 the `unsupported-version` failure includes partial header facts and a bounded
-metadata string sample. REA does not decode type, method, literal or binary
+metadata string sample. magnt does not decode type, method, literal or binary
 layouts, and the assumed layout has not been verified against a real producer file. Other
 versions are rejected as unsupported. Version 24 covers three record layouts:
 the 264-byte header used by the cited Unity 2019.4 build, and two older ones
@@ -142,7 +142,7 @@ budget.
 ## CLI
 
 ```bash
-rea inspect-il2cpp-metadata /absolute/path/global-metadata.dat --json
+magnt inspect-il2cpp-metadata /absolute/path/global-metadata.dat --json
 ```
 
 The CLI returns complete Evidence inline when it fits the
@@ -154,9 +154,9 @@ preserves every decoded row. Query it offline using the returned
 `summary.normalized_result.parent_evidence_id`, without the original file:
 
 ```bash
-rea inspect-il2cpp-metadata /absolute/path/global-metadata.dat \
+magnt inspect-il2cpp-metadata /absolute/path/global-metadata.dat \
   --detail summary --evidence_output metadata-evidence.json --json
-rea inspect-analysis-view --evidence-bundle metadata-evidence.json \
+magnt inspect-analysis-view --evidence-bundle metadata-evidence.json \
   '{"source":{"kind":"retained-evidence","evidence_id":"<parent_evidence_id>"},"view":{"kind":"il2cpp-metadata","collection":"methods","indices":[9785],"fields":["name","declaring_type"]}}' \
   --json
 ```
@@ -487,7 +487,7 @@ from 2022.3.62f3; and the Windows x64 build from 2023.2.13f1 named above
 (`GameAssembly.dll` SHA-256
 `a3ae7f6ecd1f671297b7d98d12713ef024062d93cd7a4205298102656c93b67a`). On every
 build each linked instance matches an Il2CppDumper entry by address and name,
-and Il2CppDumper lists no address-name pair that REA leaves out (Windows: 63,750
+and Il2CppDumper lists no address-name pair that magnt leaves out (Windows: 63,750
 linked rows, 142 without code; Android: 5,152 and 44). This does not establish
 names for versions 24 or 39, for type arguments that are open generic type
 definitions, or anything about instances created at runtime. The Linux build
@@ -546,7 +546,7 @@ Scans yield cooperatively in bounded batches. Name-address retention, reverse-tr
 ELF RELATIVE writes use a virtual-pointer overlay for both file-backed and zero-fill locations. Distinct virtual addresses that share source file bytes retain independent values; an untouched alias keeps its stored bytes. Unresolved supported-width symbol relocations, including RELA PLT entries, remain unknown only for the bytes their ELF ABI relocation type covers; an adjacent 32-bit relocation does not make a separate 64-bit method slot unknown. An unresolved slot remains unknown even when its stored word is zero.
 A resolved zero slot reports `no-body`. COPY, TLS descriptor and other relocation kinds the reader does not decode stay unresolved or fail as unsupported; REL and RELA tables, including Android APS2 packed tables, are decoded. Input bytes are unchanged.
 
-ELF relocation tables and file-backed destinations may span adjacent load ranges when every range agrees on the file translation. Any overlapping zero-fill declaration makes those bytes ambiguous; REA refuses the table or relocation destination instead of choosing the stored file bytes. Missing file bytes remain distinct from conflicting owners: supported unresolved relocations outside file-backed memory retain their unknown overlay, while ambiguous destinations refuse linking. Registration coverage uses the same file/zero-fill ownership checks as pointer reads.
+ELF relocation tables and file-backed destinations may span adjacent load ranges when every range agrees on the file translation. Any overlapping zero-fill declaration makes those bytes ambiguous; magnt refuses the table or relocation destination instead of choosing the stored file bytes. Missing file bytes remain distinct from conflicting owners: supported unresolved relocations outside file-backed memory retain their unknown overlay, while ambiguous destinations refuse linking. Registration coverage uses the same file/zero-fill ownership checks as pointer reads.
 
 Native address queries batch exact 64-bit hexadecimal `addresses` and `states` (`code`, `no-body`, `unknown`), intersecting indices and pagination; `generic_method_instances` accepts the same filters plus `method_indices` (generic definition indices). Numerically equal address spellings match; original row indices and every shared-body alternative survive:
 
@@ -570,14 +570,14 @@ Native address queries batch exact 64-bit hexadecimal `addresses` and `states` (
 
 ## Ghidra function names
 
-The CLI can write a [`REA_GHIDRA_SEED_FILE`](getting-started/installation.md)
+The CLI can write a [`MAGNT_GHIDRA_SEED_FILE`](getting-started/installation.md)
 for Ghidra to name IL2CPP functions before auto-analysis. Only `code` rows
 supply seeds:
 
 ```bash
-rea inspect-il2cpp-metadata global-metadata.dat --binary libil2cpp.so \
+magnt inspect-il2cpp-metadata global-metadata.dat --binary libil2cpp.so \
   --ghidra-seeds il2cpp-seeds.tsv --json > /dev/null
-export REA_GHIDRA_SEED_FILE="$PWD/il2cpp-seeds.tsv"
+export MAGNT_GHIDRA_SEED_FILE="$PWD/il2cpp-seeds.tsv"
 ```
 
 Each linked method becomes one `function` seed named `Namespace.Type$$Method`
@@ -608,8 +608,8 @@ A file of one to three bytes that match the start of the magic reports
 `truncated-header` instead, with the available and required byte counts.
 For version 108, check the file size before interpreting the failure. If the
 magic and version are present but the file ends before the assumed 500-byte
-header is complete, REA reports `truncated-header`. Retrieve the complete
-file and retry. At 500 bytes or more, REA reports `unsupported-version` and
+header is complete, magnt reports `truncated-header`. Retrieve the complete
+file and retry. At 500 bytes or more, magnt reports `unsupported-version` and
 includes partial observations only when the assumed header and sections
 validate. Other unsupported versions return `unsupported-version` without
 partial observations.
@@ -618,7 +618,7 @@ partial observations.
 record tables fit both or neither of `24.0` and `24.1`. The file may be intact.
 
 Giving `binary_path` with one of those two layouts is an `invalid_input` error
-on `binary_path`. Those builds keep one method pointer table for all images; REA
+on `binary_path`. Those builds keep one method pointer table for all images; magnt
 links only the per-module tables of later builds. Omit `binary_path` to read the
 metadata tables.
 
@@ -688,7 +688,7 @@ See [per-call resource policies](reference/limits-and-recovery.md#per-call-resou
 - Full method signatures beyond the rendered field, parameter and return type
   names, and type names for metadata version 27.
 - Running Ghidra or another disassembler. `--ghidra-seeds` only writes a seed
-  file for [`REA_GHIDRA_SEED_FILE`](getting-started/installation.md); use the
+  file for [`MAGNT_GHIDRA_SEED_FILE`](getting-started/installation.md); use the
   [native workflow](guides/native/native-investigation.md) for native code.
 - Metadata versions other than 24, 27, 29, 31 and 39. Version 108 is limited
   to the partial header and bounded string observation above; its type, method,

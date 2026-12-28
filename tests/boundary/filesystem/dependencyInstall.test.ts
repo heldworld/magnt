@@ -414,7 +414,7 @@ describe("dependency install freshness", () => {
       GOMAXPROCS: "1",
       GOMEMLIMIT: "384MiB",
       UV_THREADPOOL_SIZE: "2",
-      REA_TEST_UNLISTED_ENV: "filtered",
+      MAGNT_TEST_UNLISTED_ENV: "filtered",
     };
 
     const built = await runNpm(root, ["run", "build:cached"], environment);
@@ -425,7 +425,7 @@ describe("dependency install freshness", () => {
       GOMAXPROCS: "1",
       GOMEMLIMIT: "384MiB",
       UV_THREADPOOL_SIZE: "2",
-      REA_TEST_UNLISTED_ENV: null,
+      MAGNT_TEST_UNLISTED_ENV: null,
     });
 
     const cached = await runTurbo(root, {
@@ -496,7 +496,7 @@ const createBuildCacheFixture = async (): Promise<string> => {
   await writeFile(
     join(root, "scripts/cache-fixture-build.mjs"),
     `import { mkdir, writeFile } from "node:fs/promises";
-await writeFile("resource-controls.json", JSON.stringify(Object.fromEntries(["GOMAXPROCS", "GOMEMLIMIT", "UV_THREADPOOL_SIZE", "REA_TEST_UNLISTED_ENV"].map((name) => [name, process.env[name] ?? null]))));
+await writeFile("resource-controls.json", JSON.stringify(Object.fromEntries(["GOMAXPROCS", "GOMEMLIMIT", "UV_THREADPOOL_SIZE", "MAGNT_TEST_UNLISTED_ENV"].map((name) => [name, process.env[name] ?? null]))));
 await mkdir("dist", { recursive: true });
 await writeFile("dist/cache-fixture.js", "built");
 await mkdir("dist/contracts/catalog", { recursive: true });

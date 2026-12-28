@@ -68,7 +68,7 @@ describe("owned process-group cleanup validation: ownership and lineage", () => 
       },
       environment: (pid) =>
         pid === 100
-          ? Promise.resolve({ REA_PROCESS_RUN_ID: "run-token" })
+          ? Promise.resolve({ MAGNT_PROCESS_RUN_ID: "run-token" })
           : Promise.reject(new Error("sysctl_errno_22")),
       signalGroup: vi.fn(),
     };
@@ -85,7 +85,7 @@ describe("owned process-group cleanup validation: ownership and lineage", () => 
         Promise.resolve([launcher, row(101, 100, 101, "child-session")]),
       environment: (pid) =>
         Promise.resolve({
-          REA_PROCESS_RUN_ID: pid === 100 ? "run-token" : "other-run",
+          MAGNT_PROCESS_RUN_ID: pid === 100 ? "run-token" : "other-run",
         }),
       signalGroup: vi.fn(),
     };
@@ -93,15 +93,15 @@ describe("owned process-group cleanup validation: ownership and lineage", () => 
   });
   it("does not publish lineage when any member fails ownership checks", async () => {
     const { adapter } = host({
-      100: { REA_PROCESS_RUN_ID: "run-token" },
-      101: { REA_PROCESS_RUN_ID: "other-run" },
+      100: { MAGNT_PROCESS_RUN_ID: "run-token" },
+      101: { MAGNT_PROCESS_RUN_ID: "other-run" },
     });
     await expectUnownedLineage(adapter);
   });
   it("fails closed for stale metadata or an unrelated concurrent process", async () => {
     const { adapter, signalGroup } = host({
-      100: { REA_PROCESS_RUN_ID: "run-token" },
-      101: { REA_PROCESS_RUN_ID: "different-run" },
+      100: { MAGNT_PROCESS_RUN_ID: "run-token" },
+      101: { MAGNT_PROCESS_RUN_ID: "different-run" },
     });
     expect(await cleanupOwnedProcessGroup(ownership, adapter)).toEqual({
       cleaned: false,
@@ -114,15 +114,15 @@ describe("owned process-group cleanup validation: ownership and lineage", () => 
     "reports an absent token independently of a foreign token: %s",
     async (mixed) => {
       const { adapter, signalGroup } = host({
-        100: { REA_PROCESS_RUN_ID: "run-token" },
+        100: { MAGNT_PROCESS_RUN_ID: "run-token" },
         101: {},
-        ...(mixed ? { 102: { REA_PROCESS_RUN_ID: "different-run" } } : {}),
+        ...(mixed ? { 102: { MAGNT_PROCESS_RUN_ID: "different-run" } } : {}),
       });
       const result = await cleanupOwnedProcessGroup(ownership, adapter);
       if (result.cleaned)
         throw new Error("expected cleanup to retain ownership");
       const absent =
-        "REA_PROCESS_RUN_ID was absent from the readable environment for PID(s): 101";
+        "MAGNT_PROCESS_RUN_ID was absent from the readable environment for PID(s): 101";
       expect(result.reason).toBe(
         mixed
           ? absent + "; process ownership token mismatch for PID(s): 102"
@@ -142,8 +142,8 @@ describe("owned process-group cleanup validation: ownership and lineage", () => 
         return Promise.reject(new Error("transient procfs read"));
       return Promise.resolve(
         pid === 101
-          ? { REA_PROCESS_RUN_ID: "different-run" }
-          : { REA_PROCESS_RUN_ID: "run-token" },
+          ? { MAGNT_PROCESS_RUN_ID: "different-run" }
+          : { MAGNT_PROCESS_RUN_ID: "run-token" },
       );
     });
     const signalGroup = vi.fn();
@@ -258,7 +258,7 @@ describe("owned process-group cleanup liveness rechecks", () => {
       const adapter: ProcessOwnershipHost = {
         listProcesses,
         environment: async (pid) => {
-          if (pid === 101) return { REA_PROCESS_RUN_ID: "other-run" };
+          if (pid === 101) return { MAGNT_PROCESS_RUN_ID: "other-run" };
           throw new Error(`unreadable ${pid}`);
         },
         signalGroup,
@@ -594,7 +594,7 @@ describe("owned process-group cleanup validation: launcher exit races", () => {
   );
   it("fails closed when a mismatched launcher's exit cannot be inspected", async () => {
     const { adapter, signalGroup } = host({
-      100: { REA_PROCESS_RUN_ID: "run-token" },
+      100: { MAGNT_PROCESS_RUN_ID: "run-token" },
     });
     const listProcesses = vi
       .fn<ProcessOwnershipHost["listProcesses"]>()
@@ -702,7 +702,7 @@ describe("owned process-group cleanup validation: exited members", () => {
   });
   it("fails closed when the launcher command identity changes", async () => {
     const { adapter, signalGroup } = host({
-      100: { REA_PROCESS_RUN_ID: "run-token" },
+      100: { MAGNT_PROCESS_RUN_ID: "run-token" },
     });
     expect(
       await cleanupOwnedProcessGroup(
@@ -723,7 +723,7 @@ describe("owned process-group cleanup validation: exited members", () => {
   });
   it("fails closed when the launcher parent identity changes", async () => {
     const { adapter, signalGroup } = host({
-      100: { REA_PROCESS_RUN_ID: "run-token" },
+      100: { MAGNT_PROCESS_RUN_ID: "run-token" },
     });
     expect(
       await cleanupOwnedProcessGroup(
@@ -751,7 +751,7 @@ describe("owned process-group cleanup token batches", () => {
       ),
     );
     const environment = vi.fn(() =>
-      Promise.resolve({ REA_PROCESS_RUN_ID: ownership.runId }),
+      Promise.resolve({ MAGNT_PROCESS_RUN_ID: ownership.runId }),
     );
     const signalGroup = vi.fn();
     const adapter: ProcessOwnershipHost = {
@@ -772,7 +772,7 @@ describe("owned process-group cleanup token batches", () => {
 
   it("keeps explicit unreadable rows fail-closed without environment fallback", async () => {
     const environment = vi.fn(() =>
-      Promise.resolve({ REA_PROCESS_RUN_ID: ownership.runId }),
+      Promise.resolve({ MAGNT_PROCESS_RUN_ID: ownership.runId }),
     );
     const signalGroup = vi.fn();
     const adapter: ProcessOwnershipHost = {
@@ -822,7 +822,7 @@ describe("owned process-group cleanup token batches", () => {
         environment: async (pid) => {
           if (pid === child.pid && !childReadable)
             throw new Error("individual unreadable");
-          return { REA_PROCESS_RUN_ID: group.runId };
+          return { MAGNT_PROCESS_RUN_ID: group.runId };
         },
         runTokens: async () => {
           throw new Error("batch reader unavailable");

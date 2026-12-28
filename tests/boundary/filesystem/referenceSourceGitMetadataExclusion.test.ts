@@ -65,7 +65,7 @@ describe.skipIf(process.platform === "win32")(
       await git("add", ".gitignore", "src/main.js");
       await git(
         "-c",
-        "user.name=REA fixture",
+        "user.name=magnt fixture",
         "-c",
         "user.email=fixture@example.invalid",
         "-c",

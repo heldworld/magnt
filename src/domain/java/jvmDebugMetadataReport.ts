@@ -8,7 +8,7 @@ import { jarSingleClassSelectionSchema } from "./jarClassSelection.js";
 export const JVM_DEBUG_METADATA_OPERATION = "inspect_jvm_debug_metadata";
 export const JVM_DEBUG_METADATA_PROVIDER = {
   id: "rea-jvm-debug-metadata",
-  name: "REA JVM debug metadata reader",
+  name: "magnt JVM debug metadata reader",
   version: "1",
 } as const;
 

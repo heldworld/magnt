@@ -9,7 +9,7 @@ metadata and CIL, even when type and member names are obfuscated:
   owns each piece of text;
 - hard-coded GUIDs identify default items, COM classes and interfaces.
 
-Use `rea inventory-managed-features App.exe --json` or MCP
+Use `magnt inventory-managed-features App.exe --json` or MCP
 `inventory_managed_features` to list them without loading or running the
 assembly. The inventory identifies and lists for orientation; it offers no
 way to modify, patch or enable anything.
@@ -69,8 +69,8 @@ six entries even though it lists only one local enum. The external
 site counts even when its `member` is null.
 
 ```sh
-rea inventory-managed-features feature.dll --max-entries 5 --detail summary --evidence_output low.json --json
-rea inventory-managed-features feature.dll --max-entries 6 --detail summary --evidence_output high.json --json
+magnt inventory-managed-features feature.dll --max-entries 5 --detail summary --evidence_output low.json --json
+magnt inventory-managed-features feature.dll --max-entries 6 --detail summary --evidence_output high.json --json
 ```
 
 The first call returns `resource_constraint` with

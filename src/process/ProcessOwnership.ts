@@ -1297,7 +1297,7 @@ const cleanupValidationFailure = (
     const diagnostics: string[] = [];
     if (absent.size > 0)
       diagnostics.push(
-        `REA_PROCESS_RUN_ID was absent from the readable environment for PID(s): ${pidList(absent)}`,
+        `MAGNT_PROCESS_RUN_ID was absent from the readable environment for PID(s): ${pidList(absent)}`,
       );
     if (mismatched.size > 0)
       diagnostics.push(

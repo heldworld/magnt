@@ -77,4 +77,4 @@ export const retainedDebuggerDiagnostics = (
 };
 
 export const retainedDebuggerRemediation = (pids: readonly number[]): string =>
-  `REA exits without confirming that the debugger stopped, and no later REA command can retry this cleanup. Check process ${pids.join(", ")} and its target, and stop them if they are still running.`;
+  `magnt exits without confirming that the debugger stopped, and no later magnt command can retry this cleanup. Check process ${pids.join(", ")} and its target, and stop them if they are still running.`;

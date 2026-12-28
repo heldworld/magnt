@@ -302,7 +302,7 @@ cliTest.for(["launch", "connect"] as const)(
         "--json",
       ],
       environment: {
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
         SESSION_TOKEN: "validation-unread-secret",
       },
     });

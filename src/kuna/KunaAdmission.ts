@@ -32,7 +32,7 @@ export const admitKunaCommand = (
       remediation,
       setting,
       diagnostics: {
-        configured: isConfiguredKunaCommand(environment.REA_KUNA_COMMAND),
+        configured: isConfiguredKunaCommand(environment.MAGNT_KUNA_COMMAND),
         ...(setting === null ? {} : { setting }),
       },
     });
@@ -43,16 +43,16 @@ export const admitKunaCommand = (
       code: "executable_missing",
       reason: `${reason} ${KUNA_COMMAND_REMEDIATION}`,
       remediation: KUNA_COMMAND_REMEDIATION,
-      setting: "REA_KUNA_COMMAND",
+      setting: "MAGNT_KUNA_COMMAND",
       diagnostics: { configured: true, command },
     });
   try {
     accessSync(command, constants.X_OK);
     if (!statSync(command).isFile())
-      return refused(`REA_KUNA_COMMAND is not a regular file: ${command}.`);
+      return refused(`MAGNT_KUNA_COMMAND is not a regular file: ${command}.`);
   } catch (cause: unknown) {
     return refused(
-      `Cannot execute REA_KUNA_COMMAND ${command}: ${errorMessage(cause)}.`,
+      `Cannot execute MAGNT_KUNA_COMMAND ${command}: ${errorMessage(cause)}.`,
     );
   }
   return ok(configuration.value);

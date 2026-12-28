@@ -18,7 +18,7 @@ export const buildSecretHandleSchema = z
   .string()
   .regex(/^[a-z0-9][a-z0-9._\-]{0,62}$/u)
   .describe(
-    "The handle of a secret: the name of a file the person wrote in REA's build-secrets folder. Lowercase letters, digits, dot, dash and underscore.",
+    "The handle of a secret: the name of a file the person wrote in magnt's build-secrets folder. Lowercase letters, digits, dot, dash and underscore.",
   );
 
 const MIN_SECRET_CHARACTERS = 8;
@@ -43,7 +43,7 @@ export const secretValueRefusal = (
 ): string | undefined => {
   const characters = [...value].length;
   if (characters < minCharacters)
-    return `it holds fewer than ${String(minCharacters)} characters, too few for REA to tell it from ordinary text when it checks the bundle`;
+    return `it holds fewer than ${String(minCharacters)} characters, too few for magnt to tell it from ordinary text when it checks the bundle`;
   if (characters > maxCharacters)
     return `it holds more than ${String(maxCharacters)} characters`;
   if (/\p{Cc}/u.test(value))

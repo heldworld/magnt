@@ -90,7 +90,7 @@ export async function verifyOutput(result, scenario, output) {
     text += bytes.toString("utf8");
   }
   assert.ok(
-    text.includes("REA_JVM_FIXTURE"),
+    text.includes("MAGNT_JVM_FIXTURE"),
     "Derived source omitted the authored marker",
   );
   if (scenario.overrides !== undefined) {
@@ -125,8 +125,8 @@ export async function verifyOutput(result, scenario, output) {
       result.sources.map(({ relative_path }) => relative_path).sort(),
       ["sources/fixture/CaseProbe.java", "sources/fixture/caseprobe.java"],
     );
-    assert.ok(text.includes("REA_JVM_FIXTURE_UPPER"));
-    assert.ok(text.includes("REA_JVM_FIXTURE_LOWER"));
+    assert.ok(text.includes("MAGNT_JVM_FIXTURE_UPPER"));
+    assert.ok(text.includes("MAGNT_JVM_FIXTURE_LOWER"));
   }
   assert.equal(result.manifest.sha256, await digest(result.manifest.path));
   assert.equal(

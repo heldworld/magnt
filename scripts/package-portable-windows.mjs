@@ -83,7 +83,7 @@ const packagePaths = new Set(packed.files.map(({ path }) => path));
 for (const path of [
   "dist/cli-runtime/cli.js",
   "dist/mcp/main.js",
-  "scripts/rea.mjs",
+  "scripts/magnt.mjs",
   "skills/reverse-engineer-anything/SKILL.md",
 ])
   if (!packagePaths.has(path))
@@ -128,7 +128,7 @@ await cp(
   join(output, "runtime/launch.mjs"),
 );
 await writeFile(
-  join(output, "rea.cmd"),
+  join(output, "magnt.cmd"),
   String.raw`@echo off
 setlocal DisableDelayedExpansion
 rem File URLs canonicalize localhost to an empty host, losing UNC identity.
@@ -137,7 +137,7 @@ for /f "tokens=1-3 delims=\" %%H in ("%~dp0") do (
   if "%%H"=="?" if /i "%%I"=="UNC" if /i "%%J"=="localhost" goto localhostUnc
 )
 set "npm_command="
-"%~dp0runtime\node.exe" "%~dp0app\scripts\rea.mjs" %*
+"%~dp0runtime\node.exe" "%~dp0app\scripts\magnt.mjs" %*
 exit /b %errorlevel%
 :localhostUnc
 >&2 echo Node cannot load this package through the localhost UNC alias. Access it through the computer's actual hostname or a local drive path.
@@ -147,7 +147,7 @@ exit /b 1
 );
 await cp(
   join(root, "scripts/lib/portable-launcher.ps1"),
-  join(output, "rea.ps1"),
+  join(output, "magnt.ps1"),
 );
 await cp(
   join(root, "docs/getting-started/portable-windows.md"),

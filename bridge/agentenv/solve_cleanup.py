@@ -14,7 +14,7 @@ DOCKER_TIMEOUT_S = 30
 
 
 def _docker(*args: str) -> str:
-    command = os.environ.get("REA_DOCKER_COMMAND") or "docker"
+    command = os.environ.get("MAGNT_DOCKER_COMMAND") or "docker"
     try:
         result = subprocess.run([command, *args], capture_output=True, text=True, check=False,
                                 timeout=DOCKER_TIMEOUT_S)

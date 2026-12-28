@@ -197,7 +197,7 @@ const LINES_READER = {
   argv: [
     "python3",
     "-c",
-    "import sys; [print('REA ' + line) for line in open(sys.argv[1]).read().split()]",
+    "import sys; [print('magnt ' + line) for line in open(sys.argv[1]).read().split()]",
     "{file}",
   ],
   output: "lines",

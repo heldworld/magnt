@@ -70,7 +70,7 @@ it("advertises attached IDA UI and network effects in SDK and session discovery"
         protocol: "native",
       }),
     );
-    const config = parseConfig({ REA_IDA_MCP_CONFIG: registration });
+    const config = parseConfig({ MAGNT_IDA_MCP_CONFIG: registration });
     if (!config.ok) throw config.error;
     const producer = new RecordingIdaMcp(target);
     session = createTestBinarySession(
@@ -80,7 +80,7 @@ it("advertises attached IDA UI and network effects in SDK and session discovery"
     const server = createServer(
       { kind: "session", session },
       {
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
         androidAnalysis: unconfiguredHostTool,
         adbDeviceAnalysis: unconfiguredHostTool,
         apktoolAnalysis: unconfiguredHostTool,

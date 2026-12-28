@@ -296,10 +296,10 @@ class WebsiteTemplateStructureChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory)
             (site / "index.html").write_text(
-                '<button data-copy="command">Copy</button><input id="command" value="rea setup">'
-                '<button data-copy="example">Copy</button><template id="example">rea setup</template>'
-                '<img id="picture" alt="rea setup"><button data-copy="picture">Copy</button>'
-                '<button data-copy="valid">Copy</button><code id="valid"><span>rea setup</span></code>'
+                '<button data-copy="command">Copy</button><input id="command" value="magnt setup">'
+                '<button data-copy="example">Copy</button><template id="example">magnt setup</template>'
+                '<img id="picture" alt="magnt setup"><button data-copy="picture">Copy</button>'
+                '<button data-copy="valid">Copy</button><code id="valid"><span>magnt setup</span></code>'
                 '<template><button data-copy="command">Inert</button></template>'
             )
             errors = VERIFY.check_site(site)[3]
@@ -313,7 +313,7 @@ class WebsiteTemplateStructureChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory)
             (site / "index.html").write_text(
-                '<div id=""></div><code id="command">rea setup</code>'
+                '<div id=""></div><code id="command">magnt setup</code>'
                 '<button data-copy>Copy</button><button data-copy="">Copy</button>'
                 '<button data-copy="command">Copy</button><button>Other</button>'
                 '<template><button data-copy="">Inert</button></template>',
@@ -1342,7 +1342,7 @@ class WebsiteRepositoryFragmentChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "website").mkdir()
-            repo = "https://github.com/Morluto/REA"
+            repo = "https://github.com/Morluto/magnt"
             raw = "https://raw.githubusercontent.com/MORLUTO/Rea"
             (root / "website/guide.md").write_text(
                 f"[File]({repo}/blob/main/Absent.md) [Folder]({repo}/tree/main/Absent) "

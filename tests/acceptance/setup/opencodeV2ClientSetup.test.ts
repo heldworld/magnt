@@ -31,11 +31,11 @@ const layeredOpenCode = async (
   const originalLower = JSON.stringify({
     mcp: {
       servers: {
-        rea: {
+        magnt: {
           type: "local",
           command: ownedPackageCommand,
           disabled,
-          environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "off" },
+          environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off" },
         },
         other,
       },
@@ -80,7 +80,7 @@ for (const [disabled, jsonc] of [
       expect(parse(configured)).toMatchObject({
         mcp: {
           servers: {
-            rea: {
+            magnt: {
               type: "local",
             },
           },
@@ -88,11 +88,11 @@ for (const [disabled, jsonc] of [
         theme: "system",
       });
       if (disabled)
-        expect(parse(configured).mcp.servers.rea.disabled).toBe(false);
+        expect(parse(configured).mcp.servers.magnt.disabled).toBe(false);
       if (jsonc)
         expect(configured).toContain("// Keep the user configuration comment.");
       expect(await readFile(fixture.lower, "utf8")).toBe(fixture.originalLower);
-      expect(await readFile(`${fixture.upper}.rea.backup`, "utf8")).toBe(
+      expect(await readFile(`${fixture.upper}.magnt.backup`, "utf8")).toBe(
         fixture.originalUpper,
       );
 
@@ -143,8 +143,10 @@ cliTest(
     });
     expect(await readFile(fixture.lower, "utf8")).toBe(malformed);
     expect(await readFile(fixture.upper, "utf8")).toBe(fixture.originalUpper);
-    await expect(access(`${fixture.upper}.rea.backup`)).rejects.toMatchObject({
-      code: "ENOENT",
-    });
+    await expect(access(`${fixture.upper}.magnt.backup`)).rejects.toMatchObject(
+      {
+        code: "ENOENT",
+      },
+    );
   },
 );

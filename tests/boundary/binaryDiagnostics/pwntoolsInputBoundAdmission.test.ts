@@ -25,10 +25,10 @@ const inspect = async (override?: string, requestInputBytes?: number) => {
   const path = await oversizedArtifact();
   const provider = new PwntoolsLayoutProvider(
     {
-      REA_PWNTOOLS_PYTHON: process.execPath,
+      MAGNT_PWNTOOLS_PYTHON: process.execPath,
       ...(override === undefined
         ? {}
-        : { REA_PWNTOOLS_MAX_INPUT_BYTES: override }),
+        : { MAGNT_PWNTOOLS_MAX_INPUT_BYTES: override }),
     },
     async (spawn) =>
       spawnOwnedProviderProcess({
@@ -79,10 +79,12 @@ it.runIf(!unsupportedHost)(
     expect(projected.code).toBe("provider_unavailable");
     expect(projected.details).toMatchObject({
       rejections: [
-        { diagnostics: { configuration_key: "REA_PWNTOOLS_MAX_INPUT_BYTES" } },
+        {
+          diagnostics: { configuration_key: "MAGNT_PWNTOOLS_MAX_INPUT_BYTES" },
+        },
       ],
     });
-    expect(text).toContain("REA_PWNTOOLS_MAX_INPUT_BYTES must be a decimal");
+    expect(text).toContain("MAGNT_PWNTOOLS_MAX_INPUT_BYTES must be a decimal");
     expect(text).not.toContain("Selected artifact exceeds");
   },
 );

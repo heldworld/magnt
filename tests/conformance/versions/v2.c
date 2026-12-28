@@ -1,6 +1,6 @@
 #include <stdio.h>
 __attribute__((noinline, used)) int rea_version_leaf(void) {
-  puts("REA_VERSION_TWO");
+  puts("MAGNT_VERSION_TWO");
   return 2;
 }
 __attribute__((noinline, used)) int rea_added(void) { return 40; }

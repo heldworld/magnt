@@ -31,7 +31,7 @@ export const parseRecordedTransportUrl = (
   }
   const parsed =
     credentialBase === null
-      ? (absolute ?? URL.parse(value, "https://rea.invalid"))
+      ? (absolute ?? URL.parse(value, "https://magnt.invalid"))
       : URL.parse(value, credentialBase);
   const hasCredentials =
     parsed !== null && (parsed.username !== "" || parsed.password !== "");

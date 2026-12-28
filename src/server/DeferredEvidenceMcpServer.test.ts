@@ -9,7 +9,7 @@ import type { Tool, ServerContext } from "@modelcontextprotocol/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { DISCOVER_TOOLS } from "../contracts/catalog/catalogDiscovery.js";
-import { REA_MCP_META_KEY } from "../contracts/toolContractTypes.js";
+import { MAGNT_MCP_META_KEY } from "../contracts/toolContractTypes.js";
 import { presentAdvertisedOutputSchema } from "../contracts/compactOutputSchema.js";
 import { COMPACT_OUTPUT_SCHEMA_PRESENTATION } from "../contracts/mcpSchemaPresentation.js";
 import { isRecord } from "../kernel/isRecord.js";
@@ -32,7 +32,7 @@ import {
 
 const input = z.strictObject({ n: z.number().int().nonnegative().default(3) });
 const output = z.strictObject({ n: z.number().int() });
-const familyMeta = { [REA_MCP_META_KEY]: { family: "artifact" } };
+const familyMeta = { [MAGNT_MCP_META_KEY]: { family: "artifact" } };
 const parameters = {
   document: {
     description: "Document name",
@@ -276,7 +276,7 @@ it("loads cold definitions without initializing analysis and preserves canonical
   expect(identity.counts.mcp_tools).toBe(2);
   const initial = (await f.client.listTools()).tools;
   expect(initial.map(({ name }) => name)).toEqual(["discover_tools"]);
-  expect(initial[0]?._meta?.[REA_MCP_META_KEY]).toBeUndefined();
+  expect(initial[0]?._meta?.[MAGNT_MCP_META_KEY]).toBeUndefined();
   const changed = vi.fn();
   f.client.setNotificationHandler("notifications/tools/list_changed", changed);
   const discover = () =>

@@ -25,7 +25,7 @@ cliTest(
     import {appendFileSync} from 'node:fs';
     import {join} from 'node:path';
     const args=process.argv.slice(2);
-    appendFileSync(process.env.REA_TEST_NPM_LOG, JSON.stringify(args)+'\\n');
+    appendFileSync(process.env.MAGNT_TEST_NPM_LOG, JSON.stringify(args)+'\\n');
     if(args[0]==='root') console.log(join(process.env.USERPROFILE,'unowned','node_modules'));
     else if(args[0]==='prefix') console.log(join(process.env.USERPROFILE,'unowned'));
     else {process.stderr.write('No installation or unexpected package-manager commands are allowed');process.exitCode=97;}
@@ -34,8 +34,8 @@ cliTest(
     await writeFile(
       join(bin, process.platform === "win32" ? "npm.cmd" : "npm"),
       process.platform === "win32"
-        ? '@echo off\r\n"%REA_TEST_NODE%" "%REA_TEST_NPM_SCRIPT%" %*\r\n'
-        : '#!/bin/sh\nexec "$REA_TEST_NODE" "$REA_TEST_NPM_SCRIPT" "$@"\n',
+        ? '@echo off\r\n"%MAGNT_TEST_NODE%" "%MAGNT_TEST_NPM_SCRIPT%" %*\r\n'
+        : '#!/bin/sh\nexec "$MAGNT_TEST_NODE" "$MAGNT_TEST_NPM_SCRIPT" "$@"\n',
       { mode: 0o700 },
     );
     let failure = false;
@@ -59,10 +59,10 @@ cliTest(
           npm_config_prefix: join(home, "prefix"),
           npm_config_cache: join(home, "cache"),
           npm_config_user_agent: "npm/test",
-          REA_TEST_NODE: process.execPath,
-          REA_TEST_NPM_SCRIPT: script,
-          REA_TEST_NPM_LOG: log,
-          REA_RELEASES_URL: releases.url,
+          MAGNT_TEST_NODE: process.execPath,
+          MAGNT_TEST_NPM_SCRIPT: script,
+          MAGNT_TEST_NPM_LOG: log,
+          MAGNT_RELEASES_URL: releases.url,
           CI: "1",
           NO_UPDATE_NOTIFIER: "1",
         },
@@ -113,7 +113,7 @@ cliTest(
       const result = await run(arguments_);
       expect(result.exitCode, result.stderr).toBe(1);
       expect(JSON.parse(result.stdout)).toMatchObject({
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "error",
         ok: false,
         result: {
@@ -138,7 +138,7 @@ cliTest(
     expect(ambiguous.exitCode).toBe(1);
     expect(ambiguous.json).toMatchObject({
       code: "UPDATE_FAILED",
-      message: expect.stringContaining("rea update"),
+      message: expect.stringContaining("magnt update"),
     });
     expect(await readFile(log, "utf8")).toBe(before);
     const help = await run(["--update", "--help"]);

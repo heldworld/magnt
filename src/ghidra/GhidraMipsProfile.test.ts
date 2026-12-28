@@ -64,7 +64,7 @@ const installedMipsConfig = async (languageId = "MIPS:LE:32:16e") => {
   await writeFile(join(languages, "mips.ldefs"), MIPS_LANGUAGE_DEFINITIONS);
   const installed = parseConfig({
     GHIDRA_INSTALL_DIR: installDir,
-    REA_GHIDRA_LANGUAGE_ID: languageId,
+    MAGNT_GHIDRA_LANGUAGE_ID: languageId,
   });
   if (!installed.ok) throw installed.error;
   return installed.value;
@@ -613,7 +613,7 @@ describe("caller-selected MIPS-I language", () => {
     const limitations = health.value.limitations.join("\n");
     expect(limitations).toContain("caller-selected MIPS:LE:32:16e");
     expect(limitations).not.toContain(
-      "REA pins the generic 32-bit MIPS language",
+      "magnt pins the generic 32-bit MIPS language",
     );
   });
 });
@@ -642,7 +642,7 @@ const session = async (
         onStart?.(options);
         return Promise.resolve(
           ok({
-            name: "REA Ghidra bridge" as const,
+            name: "magnt Ghidra bridge" as const,
             run_id: "11111111-1111-4111-8111-111111111111",
             profile_digest: "a".repeat(64),
             provider: { id: "ghidra" as const, version: "12.1.4" },
@@ -699,7 +699,7 @@ describe("repeatable MIPS analysis", () => {
   };
   const maxThreads = (count: number) =>
     configured({
-      REA_GHIDRA_ANALYZER_OPTIONS: JSON.stringify({
+      MAGNT_GHIDRA_ANALYZER_OPTIONS: JSON.stringify({
         "MIPS Constant Reference Analyzer": { "Max Threads": count },
       }),
     });
@@ -780,7 +780,7 @@ describe("repeatable MIPS analysis", () => {
       target(),
       undefined,
       target(),
-      configured({ REA_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") }),
+      configured({ MAGNT_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") }),
       ({ expectedAnalysisThreads }) => launched.push(expectedAnalysisThreads),
     );
     expect(profile.parameters).toMatchObject({
@@ -1056,7 +1056,7 @@ describe("MIPS16 shared-image profile", () => {
   it("rejects a caller-selected global MIPS16 processor without replacing the request", async () => {
     const parsed = parseConfig({
       GHIDRA_INSTALL_DIR: "/ghidra",
-      REA_GHIDRA_LANGUAGE_ID: "MIPS:LE:32:16e",
+      MAGNT_GHIDRA_LANGUAGE_ID: "MIPS:LE:32:16e",
     });
     if (!parsed.ok) throw parsed.error;
     const ghidra = new GhidraProvider(parsed.value, silentLogger, {}, host);
@@ -1068,7 +1068,7 @@ describe("MIPS16 shared-image profile", () => {
       );
       expect(resolved.error).toMatchObject({
         _tag: "ConfigurationError",
-        settings: [{ setting: "REA_GHIDRA_LANGUAGE_ID" }],
+        settings: [{ setting: "MAGNT_GHIDRA_LANGUAGE_ID" }],
       });
     }
   });
@@ -1193,7 +1193,7 @@ describe("MIPS32 shared-image link base", () => {
           ok: false,
           error: {
             _tag: "ConfigurationError",
-            settings: [{ setting: "REA_GHIDRA_CHECKPOINT_DIR" }],
+            settings: [{ setting: "MAGNT_GHIDRA_CHECKPOINT_DIR" }],
           },
         },
       );
@@ -1429,7 +1429,7 @@ describe("o32 MIPS ELF with a GNU FP declaration and no ABI flags record", () =>
           { ...profile.parameters, mips_fp_abi_basis: undefined },
           false,
         ),
-      ).toContain("a different target or by another REA version");
+      ).toContain("a different target or by another magnt version");
     },
   );
 
@@ -1468,7 +1468,7 @@ describe("o32 MIPS ELF with a GNU FP declaration and no ABI flags record", () =>
       expect(limitations.includes("the exact ISA revision is unknown")).toBe(
         lane.includes("arch32r2"),
       );
-      expect(limitations.includes("ISA. REA pins the generic")).toBe(
+      expect(limitations.includes("ISA. magnt pins the generic")).toBe(
         earlierIsa !== null,
       );
       if (earlierIsa !== null)

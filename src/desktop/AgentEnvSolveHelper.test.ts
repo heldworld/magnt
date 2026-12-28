@@ -185,7 +185,7 @@ it("retains a reported sandbox on failed removal, then retries that exact sandbo
   const failure = await runSolveHelper({
     ...(await options({
       ...runner.environment,
-      REA_DOCKER_COMMAND: docker,
+      MAGNT_DOCKER_COMMAND: docker,
       FAKE_CLEANUP_PERMIT: permit,
       FAKE_SOLVE_STILL_UP: '["local-owned"]',
     })),

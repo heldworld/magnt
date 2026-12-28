@@ -56,7 +56,7 @@ it.each(["compact"] as const)(
     const output = join(root, "output");
     const target = await writeKunaTarget(root);
     const provider = new KunaProvider(
-      { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: join(root, "cache") },
+      { MAGNT_KUNA_COMMAND: kuna, MAGNT_KUNA_CACHE_DIR: join(root, "cache") },
       { platform: process.platform },
     );
     const session = composeBinarySession(
@@ -68,8 +68,8 @@ it.each(["compact"] as const)(
       serverOptions: {
         environment: {
           ...process.env,
-          REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-          REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+          MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+          MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
         },
       },
     });
@@ -195,9 +195,9 @@ it("retains the project failure when the independent retry times out", async () 
   const target = await writeKunaTarget(root);
   const provider = new KunaProvider(
     {
-      REA_KUNA_COMMAND: kuna,
-      REA_KUNA_CACHE_DIR: join(root, "cache"),
-      REA_KUNA_TIMEOUT_MS: "300",
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+      MAGNT_KUNA_TIMEOUT_MS: "300",
     },
     { platform: process.platform },
   );
@@ -267,9 +267,9 @@ it("retains the project failure when cancellation stops the independent retry", 
   const target = await writeKunaTarget(root);
   const provider = new KunaProvider(
     {
-      REA_KUNA_COMMAND: kuna,
-      REA_KUNA_CACHE_DIR: join(root, "cache"),
-      REA_KUNA_TIMEOUT_MS: "10000",
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+      MAGNT_KUNA_TIMEOUT_MS: "10000",
     },
     { platform: process.platform },
   );
@@ -363,9 +363,9 @@ it("retains failed attempt and cleanup ownership when retry stop is unproven", a
   const unproven = unprovenCleanupLauncher("decompile");
   const provider = new KunaProvider(
     {
-      REA_KUNA_COMMAND: kuna,
-      REA_KUNA_CACHE_DIR: join(root, "cache"),
-      REA_KUNA_TIMEOUT_MS: "300",
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+      MAGNT_KUNA_TIMEOUT_MS: "300",
     },
     {
       platform: process.platform,

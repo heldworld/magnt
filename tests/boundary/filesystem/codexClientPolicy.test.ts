@@ -48,7 +48,7 @@ it.each(["tables", "inline table"] as const)(
         currentClientRegistrationCommand(),
       ),
     ).toEqual({ status: "already_current" });
-    const overrides = { REA_MCP_INPUT_SCHEMA_PROFILE: "compact" };
+    const overrides = { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" };
     expect(
       await configureClientConfiguration(
         client,
@@ -59,7 +59,7 @@ it.each(["tables", "inline table"] as const)(
     const configured = await readFile(configPath, "utf8");
     expect(parseToml(configured, { integersAsBigInt: true })).toMatchObject({
       mcp_servers: {
-        rea: {
+        magnt: {
           ...codexToolPolicy,
           startup_timeout_ms: 75500n,
           ...(layout === "inline table"
@@ -80,7 +80,7 @@ it.each(["tables", "inline table"] as const)(
       ),
     ).toEqual({ status: "unchanged" });
     expect(await readFile(configPath, "utf8")).toBe(configured);
-    expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
@@ -117,7 +117,7 @@ it.each([
     const configPath = join(home, ".codex/config.toml");
     await mkdir(dirname(configPath));
     const original = [
-      "[mcp_servers.rea]",
+      "[mcp_servers.magnt]",
       'command = "npx"',
       `args = ["-y", "${PRODUCT_IDENTITY.registrationPackageSpecifier}", "mcp"]`,
       "startup_timeout_sec = 30",
@@ -170,7 +170,7 @@ it.each([{ tools: ["binary_session"] }, { tools: ["*"] }, { tools: [] }])(
     const command = currentClientRegistrationCommand();
     const original = JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           command: command[0],
           args: command.slice(1),
           type: "stdio",
@@ -194,13 +194,13 @@ it.each([{ tools: ["binary_session"] }, { tools: ["*"] }, { tools: [] }])(
         })
       ).find(({ client }) => client === "copilot_cli");
     expect(await status()).toMatchObject({ state: "aligned" });
-    const overrides = { REA_MCP_INPUT_SCHEMA_PROFILE: "compact" };
+    const overrides = { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" };
     expect(
       await configureClientConfiguration(client, overrides, command),
     ).toMatchObject({ status: "configured" });
     expect(JSON.parse(await readFile(configPath, "utf8"))).toMatchObject({
       mcpServers: {
-        rea: {
+        magnt: {
           type: "stdio",
           tools,
           future_policy: { requireReview: true },
@@ -211,6 +211,6 @@ it.each([{ tools: ["binary_session"] }, { tools: ["*"] }, { tools: [] }])(
       await configureClientConfiguration(client, overrides, command),
     ).toEqual({ status: "unchanged" });
     expect(await status()).toMatchObject({ state: "aligned" });
-    expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(original);
   },
 );

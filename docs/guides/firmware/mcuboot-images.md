@@ -5,15 +5,15 @@
 little-endian `0x96f3b83d` header magic at byte offset 0, independent of the
 file name. Legacy MCUboot v1 images (`0x96f3b83c`) are refused explicitly.
 
-REA parses the header and optional protected (`0x6908`) and unprotected
+magnt parses the header and optional protected (`0x6908`) and unprotected
 (`0x6907`) TLV areas offline. It checks unencrypted SHA-256, SHA-384 and
 SHA-512 image digests against `header + payload + protected_tlv`; it does not
 cryptographically verify signatures, export wrapped encryption keys into
 metadata, decrypt or decompress payloads, or execute code.
 
 ```sh
-rea inspect-artifact ./zephyr.signed.bin --json
-rea extract-artifact ./zephyr.signed.bin --json
+magnt inspect-artifact ./zephyr.signed.bin --json
+magnt extract-artifact ./zephyr.signed.bin --json
 ```
 
 ## Distinguish a cut header from legacy magic
@@ -98,7 +98,7 @@ starts at offset 644 in that file, after the four-byte block header and
 ### A cut unprotected TLV header
 
 After the payload and any protected TLVs, a lone `07` byte counts as
-trailing data. Once REA sees both bytes of the unprotected magic
+trailing data. Once magnt sees both bytes of the unprotected magic
 (`07 69`), it expects the two-byte length that completes `image_tlv_info`.
 If either length byte is missing, inspection fails as `truncated`.
 
@@ -111,7 +111,7 @@ the TLV area needs.
 
 ## Digest checks, encryption and raw-binary hand-off
 
-For unencrypted images, REA streams `[0 .. ih_hdr_size + ih_img_size)` plus any
+For unencrypted images, magnt streams `[0 .. ih_hdr_size + ih_img_size)` plus any
 protected TLV bytes through each declared digest algorithm (`sha256`, `sha384`,
 `sha512`). Under the default `fail` integrity policy, a digest mismatch fails
 inspection and extraction with `reason: "integrity"`. Under

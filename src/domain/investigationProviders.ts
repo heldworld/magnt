@@ -1,323 +1,323 @@
-export const REA_WORKFLOW_PROVIDER = {
+export const MAGNT_WORKFLOW_PROVIDER = {
   id: "rea-workflow",
-  name: "REA composed investigation workflow",
+  name: "magnt composed investigation workflow",
   version: "1",
 } as const;
 
 export const ARTIFACT_GRAPH_PROVIDER = Object.freeze({
   id: "rea-artifact-graph",
-  name: "REA safe artifact graph provider",
+  name: "magnt safe artifact graph provider",
   version: "1",
 } as const);
 
 export const MANAGED_STATIC_PROVIDER = Object.freeze({
   id: "rea-dotnet-static",
-  name: "REA managed static analysis provider",
+  name: "magnt managed static analysis provider",
   version: "1",
 } as const);
 
 export const PE_RESOURCES_PROVIDER = Object.freeze({
   id: "rea-pe-resources",
-  name: "REA PE resource parser",
+  name: "magnt PE resource parser",
   version: "1",
 } as const);
 
 export const WINDOWS_MINIDUMP_PROVIDER = Object.freeze({
   id: "rea-windows-minidump",
-  name: "REA Windows minidump parser",
+  name: "magnt Windows minidump parser",
   version: "1",
 } as const);
 
 export const PE_CERTIFICATES_PROVIDER = Object.freeze({
   id: "rea-pe-certificates",
-  name: "REA PE certificate parser",
+  name: "magnt PE certificate parser",
   version: "1",
 } as const);
 
 export const PE_IMPORTS_PROVIDER = Object.freeze({
   id: "rea-pe-imports",
-  name: "REA PE import parser",
+  name: "magnt PE import parser",
   version: "1",
 } as const);
 
 export const UNIFFI_LIBRARY_PROVIDER = Object.freeze({
   id: "rea-uniffi-library",
-  name: "REA UniFFI library reader",
+  name: "magnt UniFFI library reader",
   version: "1",
 } as const);
 
 export const WINDOWS_SHORTCUT_PROVIDER = Object.freeze({
   id: "rea-windows-shortcut",
-  name: "REA Windows shortcut parser",
+  name: "magnt Windows shortcut parser",
   version: "1",
 } as const);
 
 export const DEVICETREE_PROVIDER = Object.freeze({
   id: "rea-devicetree",
-  name: "REA flattened devicetree parser",
+  name: "magnt flattened devicetree parser",
   version: "1",
 } as const);
 
 export const ELF_NOTES_PROVIDER = Object.freeze({
   id: "rea-elf-notes",
-  name: "REA ELF note parser",
+  name: "magnt ELF note parser",
   version: "1",
 } as const);
 
 export const DWARF_UNITS_PROVIDER = Object.freeze({
   id: "rea-dwarf-units",
-  name: "REA DWARF compile-unit parser",
+  name: "magnt DWARF compile-unit parser",
   version: "1",
 } as const);
 
 export const DELPHI_MAP_PROVIDER = Object.freeze({
   id: "rea-delphi-map",
-  name: "REA Delphi MAP parser",
+  name: "magnt Delphi MAP parser",
   version: "1",
 } as const);
 
 export const NATIVE_TOOLCHAIN_PROVIDER = Object.freeze({
   id: "rea-native-toolchain",
-  name: "REA native toolchain marker search",
+  name: "magnt native toolchain marker search",
   version: "1",
 } as const);
 
 export const ELF_DEBUG_LINK_PROVIDER = Object.freeze({
   id: "rea-elf-debug-link",
-  name: "REA ELF debug-link parser",
+  name: "magnt ELF debug-link parser",
   version: "1",
 } as const);
 
 export const ELF_UNWIND_RANGES_PROVIDER = Object.freeze({
   id: "rea-elf-unwind-ranges",
-  name: "REA ELF unwind range parser",
+  name: "magnt ELF unwind range parser",
   version: "1",
 } as const);
 
 export const APPLE_IPS_PROVIDER = Object.freeze({
   id: "rea-apple-ips",
-  name: "REA Apple IPS parser",
+  name: "magnt Apple IPS parser",
   version: "1",
 } as const);
 
 export const PROVISIONING_PROFILE_PROVIDER = Object.freeze({
   id: "rea-provisioning-profile",
-  name: "REA Apple provisioning profile reader",
+  name: "magnt Apple provisioning profile reader",
   version: "1",
 } as const);
 
 export const PRIVACY_MANIFEST_PROVIDER = Object.freeze({
   id: "rea-privacy-manifest",
-  name: "REA Apple privacy manifest reader",
+  name: "magnt Apple privacy manifest reader",
   version: "1",
 } as const);
 
 export const KERNEL_MODULE_PROVIDER = Object.freeze({
   id: "rea-kernel-module",
-  name: "REA kernel module parser",
+  name: "magnt kernel module parser",
   version: "1",
 } as const);
 
 export const ELF_DEPENDENCIES_PROVIDER = Object.freeze({
   id: "rea-elf-dependencies",
-  name: "REA ELF dependency parser",
+  name: "magnt ELF dependency parser",
   version: "1",
 } as const);
 
 export const NATIVE_INITIALIZERS_PROVIDER = Object.freeze({
   id: "rea-native-initializers",
-  name: "REA ELF and Mach-O initializer parser",
+  name: "magnt ELF and Mach-O initializer parser",
   version: "1",
 } as const);
 
 export const KERNEL_BUILD_CONFIG_PROVIDER = Object.freeze({
   id: "rea-kernel-build-config",
-  name: "REA kernel build config parser",
+  name: "magnt kernel build config parser",
   version: "1",
 } as const);
 
 export const BYTE_ENTROPY_PROVIDER = Object.freeze({
   id: "byte-entropy",
-  name: "REA byte entropy",
+  name: "magnt byte entropy",
   version: "1",
 } as const);
 
 export const FILE_STRINGS_PROVIDER = Object.freeze({
   id: "file-strings",
-  name: "REA file strings",
+  name: "magnt file strings",
   version: "1",
 } as const);
 
 export const NATIVE_EXPORTS_PROVIDER = Object.freeze({
   id: "rea-native-exports",
-  name: "REA PE/ELF export table reader",
+  name: "magnt PE/ELF export table reader",
   version: "1",
 } as const);
 
 export const MANAGED_WORKFLOW_PROVIDER = {
   id: "rea-dotnet-workflows",
-  name: "REA managed-code workflows",
+  name: "magnt managed-code workflows",
   version: "1",
 } as const;
 
 export const APPLE_APPLICATION_PROVIDER = {
   id: "rea-apple-application",
-  name: "REA Apple application workflows",
+  name: "magnt Apple application workflows",
   version: "1",
 } as const;
 
 export const ANDROID_APPLICATION_PROVIDER = {
   id: "rea-android-application",
-  name: "REA Android application workflows",
+  name: "magnt Android application workflows",
   version: "1",
 } as const;
 
 export const HARMONY_APPLICATION_PROVIDER = {
   id: "rea-harmony-application",
-  name: "REA HarmonyOS application workflows",
+  name: "magnt HarmonyOS application workflows",
   version: "1",
 } as const;
 
 export const WEB_SCRIPT_EXPORT_PROVIDER = {
   id: "rea-web-script-export",
-  name: "REA captured script export",
+  name: "magnt captured script export",
   version: "1",
 } as const;
 
 export const JAVASCRIPT_APPLICATION_PROVIDER = {
   id: "rea-javascript-application",
-  name: "REA JavaScript application analyzer",
+  name: "magnt JavaScript application analyzer",
   version: "1",
 } as const;
 
 export const JAVASCRIPT_RUNTIME_RECONCILIATION_PROVIDER = {
   id: "rea-javascript-runtime-reconciliation",
-  name: "REA JavaScript runtime reconciliation",
+  name: "magnt JavaScript runtime reconciliation",
   version: "1",
 } as const;
 
 export const ANALYSIS_VIEW_PROVIDER = {
-  id: "rea-analysis-view",
-  name: "REA analysis view projection",
+  id: "magnt-analysis-view",
+  name: "magnt analysis view projection",
   version: "1",
 } as const;
 
 export const JAVASCRIPT_APPLICATION_WORKFLOW_PROVIDER = {
   id: "rea-javascript-application-workflows",
-  name: "REA JavaScript application workflows",
+  name: "magnt JavaScript application workflows",
   version: "1",
 } as const;
 
 export const BUNDLE_COMPARISON_PROVIDER = {
   id: "rea-bundle-comparison",
-  name: "REA Evidence bundle comparison",
+  name: "magnt Evidence bundle comparison",
   version: "1",
 } as const;
 
 export const CHANGED_BEHAVIOR_PROVIDER = {
   id: "rea-changed-behavior",
-  name: "REA changed behavior investigation",
+  name: "magnt changed behavior investigation",
   version: "1",
 } as const;
 
 export const CALL_PATH_PROVIDER = {
   id: "rea-call-path",
-  name: "REA call path reconstruction",
+  name: "magnt call path reconstruction",
   version: "1",
 } as const;
 
 export const STATIC_RUNTIME_PROVIDER = {
   id: "rea-static-runtime-correlation",
-  name: "REA static/runtime correlation",
+  name: "magnt static/runtime correlation",
   version: "1",
 } as const;
 
 export const RECONSTRUCTION_PROVIDER = {
   id: "rea-reconstruction-verifier",
-  name: "REA reconstruction verifier",
+  name: "magnt reconstruction verifier",
   version: "1",
 } as const;
 
 export const MFC_CLASSES_PROVIDER = Object.freeze({
   id: "rea-mfc-classes",
-  name: "REA MFC runtime class reader",
+  name: "magnt MFC runtime class reader",
   version: "1",
 } as const);
 
 export const PE_UNWIND_RANGES_PROVIDER = Object.freeze({
   id: "rea-pe-unwind-ranges",
-  name: "REA PE exception-directory parser",
+  name: "magnt PE exception-directory parser",
   version: "1",
 } as const);
 
 export const MACHO_FUNCTION_STARTS_PROVIDER = Object.freeze({
   id: "rea-macho-function-starts",
-  name: "REA Mach-O function-start parser",
+  name: "magnt Mach-O function-start parser",
   version: "1",
 } as const);
 
 export const PE_LOAD_CONFIG_PROVIDER = Object.freeze({
   id: "rea-pe-load-config",
-  name: "REA PE TLS/load-config parser",
+  name: "magnt PE TLS/load-config parser",
   version: "1",
 } as const);
 
 export const PE_OVERLAY_PROVIDER = Object.freeze({
   id: "rea-pe-overlay",
-  name: "REA PE overlay parser",
+  name: "magnt PE overlay parser",
   version: "1",
 } as const);
 
 export const RELEASE_EXPOSURE_PROVIDER = Object.freeze({
   id: "rea-release-exposure",
-  name: "REA release exposure audit",
+  name: "magnt release exposure audit",
   version: "1",
 } as const);
 
 export const BINARY_HARDENING_PROVIDER = Object.freeze({
   id: "rea-binary-hardening",
-  name: "REA binary hardening parser",
+  name: "magnt binary hardening parser",
   version: "1",
 } as const);
 
 export const ESP_NVS_PROVIDER = Object.freeze({
   id: "rea-esp-nvs",
-  name: "REA ESP-IDF NVS partition decoder",
+  name: "magnt ESP-IDF NVS partition decoder",
   version: "1",
 } as const);
 
 export const FIRMWARE_ARCHITECTURE_CANDIDATES_PROVIDER = Object.freeze({
   id: "rea-firmware-architecture-candidates",
-  name: "REA firmware architecture candidate scanner",
+  name: "magnt firmware architecture candidate scanner",
   version: "1",
 } as const);
 
 export const FIRMWARE_MMIO_PROVIDER = Object.freeze({
   id: "rea-firmware-mmio",
-  name: "REA firmware MMIO access disassembler",
+  name: "magnt firmware MMIO access disassembler",
   version: "1",
 } as const);
 
 export const FIRMWARE_VECTOR_TABLE_PROVIDER = Object.freeze({
   id: "rea-firmware-vector-table",
-  name: "REA firmware vector table decoder",
+  name: "magnt firmware vector table decoder",
   version: "1",
 } as const);
 
 export const SOLIDITY_SOURCE_MAP_PROVIDER = Object.freeze({
   id: "rea-solidity-source-map",
-  name: "REA offline Solidity source mapper",
+  name: "magnt offline Solidity source mapper",
   version: "1",
 } as const);
 
 export const SOLIDITY_METADATA_BINDING_PROVIDER = Object.freeze({
   id: "rea-solidity-metadata",
-  name: "REA offline Solidity metadata verifier",
+  name: "magnt offline Solidity metadata verifier",
   version: "1",
 } as const);
 
 export const SOLIDITY_ABI_PAYLOAD_PROVIDER = Object.freeze({
   id: "rea-solidity-abi-payload",
-  name: "REA offline Solidity ABI payload decoder",
+  name: "magnt offline Solidity ABI payload decoder",
   version: "1",
 } as const);

@@ -240,7 +240,7 @@ export const inspectSignatureSchema = z.object({
       .string()
       .nullable()
       .describe(
-        "codesign architecture of the slice the identity, hashes, designated requirement, entitlements and runtime state describe: the selector REA passed for a universal file, or the architecture codesign names for a thin one (null when it names none). Its signing state is the top-level signed.",
+        "codesign architecture of the slice the identity, hashes, designated requirement, entitlements and runtime state describe: the selector magnt passed for a universal file, or the architecture codesign names for a thin one (null when it names none). Its signing state is the top-level signed.",
       ),
     architectures: z
       .array(z.string())

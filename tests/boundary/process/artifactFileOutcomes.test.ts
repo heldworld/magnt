@@ -136,10 +136,10 @@ const createFileOutcomeFixture = async ({
   const provider = new Provider(
     {
       ...process.env,
-      REA_SIGROK_COMMAND: command,
-      REA_SIGROK_PRLIMIT_COMMAND: limiter,
-      REA_TSHARK_COMMAND: command,
-      REA_TSHARK_PRLIMIT_COMMAND: limiter,
+      MAGNT_SIGROK_COMMAND: command,
+      MAGNT_SIGROK_PRLIMIT_COMMAND: limiter,
+      MAGNT_TSHARK_COMMAND: command,
+      MAGNT_TSHARK_PRLIMIT_COMMAND: limiter,
     },
     async (options) => {
       launches++;

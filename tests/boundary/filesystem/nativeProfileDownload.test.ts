@@ -149,7 +149,7 @@ describe.runIf(process.platform === "linux")(
         "fixture native profile\n",
       );
       expect(await readFile(download.environment, "utf8")).toBe(
-        `REA_MITMDUMP_COMMAND=${download.profile}\n`,
+        `MAGNT_MITMDUMP_COMMAND=${download.profile}\n`,
       );
     });
 

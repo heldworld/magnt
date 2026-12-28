@@ -61,7 +61,7 @@ const createMipsRegionReader = (
       return err(`MIPS ${label} lies outside the file`);
     if (maxBytes !== undefined && (length === 0 || length > maxBytes))
       return err(
-        `MIPS ${label} size ${length} is outside REA's inspected bound of ${maxBytes} bytes`,
+        `MIPS ${label} size ${length} is outside magnt's inspected bound of ${maxBytes} bytes`,
       );
     const bytes = Buffer.alloc(length);
     let total = 0;

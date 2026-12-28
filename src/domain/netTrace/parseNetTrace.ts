@@ -37,7 +37,7 @@ const BLOCK_READER_VERSION = 2;
 const MAX_TYPE_NAME_BYTES = 256;
 const SEQUENCE_HALF_RANGE = 0x8000_0000;
 const TRACKING_LIMITS = {
-  types: `The file describes more event types than REA tracks (${NETTRACE_MAX_TRACKED} types or ${NETTRACE_MAX_NAME_CHARACTERS} characters of names). The rest are left out of event_types, providers and their totals.`,
+  types: `The file describes more event types than magnt tracks (${NETTRACE_MAX_TRACKED} types or ${NETTRACE_MAX_NAME_CHARACTERS} characters of names). The rest are left out of event_types, providers and their totals.`,
   threads: `The file names more than ${NETTRACE_MAX_TRACKED} capture threads. Lost events on the rest are not counted.`,
 } as const;
 const SAMPLE_PROFILER = "Microsoft-DotNETCore-SampleProfiler";
@@ -272,7 +272,7 @@ class NetTraceDecoder {
     this.#diagnose(
       "unsupported-version",
       0,
-      `This trace uses NetTrace version ${major}. REA reads versions 4 and 5, so no events were decoded. The trace may still be valid: open it with PerfView or another reader for this version, or ask whether it can be recorded again with "dotnet-trace collect", which records versions REA reads.`,
+      `This trace uses NetTrace version ${major}. magnt reads versions 4 and 5, so no events were decoded. The trace may still be valid: open it with PerfView or another reader for this version, or ask whether it can be recorded again with "dotnet-trace collect", which records versions magnt reads.`,
     );
   }
 

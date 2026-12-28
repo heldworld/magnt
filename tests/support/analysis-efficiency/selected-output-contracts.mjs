@@ -12,7 +12,7 @@ export const selectedOutputContracts = async (repo) => {
     return { environment: {}, withCanonicalOutputSchema };
   }
   return {
-    environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "full" },
+    environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "full" },
     withCanonicalOutputSchema: (tool) => {
       assert.ok(tool.outputSchema, `${tool.name} lists no output schema`);
       return tool;

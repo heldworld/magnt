@@ -97,7 +97,7 @@ const launchVerifierCommand = async (
     environment: {
       ...input.hostEnvironment,
       ...input.env,
-      REA_PROCESS_RUN_ID: input.runId,
+      MAGNT_PROCESS_RUN_ID: input.runId,
     },
     verbatimArguments: input.windowsVerbatimArguments === true,
     ...(input.stdin === undefined ? {} : { stdin: input.stdin }),

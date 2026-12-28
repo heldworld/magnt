@@ -31,7 +31,7 @@ processTest.skipIf(
     await symlink(resolve("node_modules"), join(root, "node_modules"), "dir");
     await writeFile(
       join(source, "domain/analysisSettingDefinitions.ts"),
-      'export const ANALYSIS_SETTINGS = { fixture: { environment: "REA_PERMISSION_LIMIT", updateMode: "runtime" } };',
+      'export const ANALYSIS_SETTINGS = { fixture: { environment: "MAGNT_PERMISSION_LIMIT", updateMode: "runtime" } };',
     );
     await writeFile(
       join(source, "domain/numericLimitRegistry.ts"),
@@ -40,7 +40,7 @@ processTest.skipIf(
     const limitFile = join(nested, "limit.ts");
     await writeFile(
       limitFile,
-      "export const limit = Number(process.env.REA_PERMISSION_LIMIT);",
+      "export const limit = Number(process.env.MAGNT_PERMISSION_LIMIT);",
     );
     for (const owner of [
       "domain/artifactReaderLimits.ts",
@@ -53,7 +53,7 @@ processTest.skipIf(
       );
     }
     for (const script of [
-      "scripts/verify/rea-numeric-limits.mjs",
+      "scripts/verify/magnt-numeric-limits.mjs",
       "scripts/verify/string-literal-guard.mjs",
     ]) {
       await copyFile(script, join(root, script));
@@ -61,7 +61,7 @@ processTest.skipIf(
     const run = () =>
       processes.run(
         process.execPath,
-        ["scripts/verify/rea-numeric-limits.mjs"],
+        ["scripts/verify/magnt-numeric-limits.mjs"],
         { cwd: root },
       );
     const healthy = await run();

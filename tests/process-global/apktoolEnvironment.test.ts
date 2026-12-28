@@ -26,22 +26,22 @@ it.skipIf(process.platform === "win32")(
       command,
       [
         "#!/bin/sh",
-        'printf "2.11.1+%s.%s.%s.%s\\n" "${REA_APKTOOL_MISSING-absent}" "${REA_APKTOOL_UNSET-absent}" "empty-${REA_APKTOOL_EMPTY-absent}" "${REA_APKTOOL_SELECTED-absent}"',
+        'printf "2.11.1+%s.%s.%s.%s\\n" "${MAGNT_APKTOOL_MISSING-absent}" "${MAGNT_APKTOOL_UNSET-absent}" "empty-${MAGNT_APKTOOL_EMPTY-absent}" "${MAGNT_APKTOOL_SELECTED-absent}"',
         "",
       ].join("\n"),
       { mode: 0o755 },
     );
     const cli = createCli({
-      REA_APKTOOL_COMMAND: command,
-      REA_APKTOOL_UNSET: undefined,
-      REA_APKTOOL_EMPTY: "",
-      REA_APKTOOL_SELECTED: "selected-profile",
+      MAGNT_APKTOOL_COMMAND: command,
+      MAGNT_APKTOOL_UNSET: undefined,
+      MAGNT_APKTOOL_EMPTY: "",
+      MAGNT_APKTOOL_SELECTED: "selected-profile",
     });
     for (const key of [
-      "REA_APKTOOL_MISSING",
-      "REA_APKTOOL_UNSET",
-      "REA_APKTOOL_EMPTY",
-      "REA_APKTOOL_SELECTED",
+      "MAGNT_APKTOOL_MISSING",
+      "MAGNT_APKTOOL_UNSET",
+      "MAGNT_APKTOOL_EMPTY",
+      "MAGNT_APKTOOL_SELECTED",
     ])
       vi.stubEnv(key, "late-ambient-profile");
     const { stdout } = await serveInProcessCli(cli, [
@@ -68,10 +68,10 @@ it.skipIf(process.platform === "win32")(
     await writeFile(command, '#!/bin/sh\nprintf "2.11.1+later\\n"\n', {
       mode: 0o755,
     });
-    vi.stubEnv("REA_APKTOOL_COMMAND", "/ambient/initial-apktool");
+    vi.stubEnv("MAGNT_APKTOOL_COMMAND", "/ambient/initial-apktool");
     const provider = new ApktoolProvider();
     onTestFinished(() => provider.close());
-    vi.stubEnv("REA_APKTOOL_COMMAND", command);
+    vi.stubEnv("MAGNT_APKTOOL_COMMAND", command);
     const result = await createApktoolResourceAnalysisService(provider).execute(
       "inspect_apktool_client",
       {},

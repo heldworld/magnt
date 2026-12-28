@@ -223,7 +223,7 @@ it.skipIf(process.platform === "win32").each([
     await symlink(join(root, "missing-target.json"), path);
     await writeFile(
       command,
-      '#!/bin/sh\nprintf launched > "$REA_SETUP_LAUNCH_MARKER"\n',
+      '#!/bin/sh\nprintf launched > "$MAGNT_SETUP_LAUNCH_MARKER"\n',
     );
     await chmod(command, 0o700);
     const commands = await snapshotCommands(root);
@@ -232,7 +232,7 @@ it.skipIf(process.platform === "win32").each([
         verify({
           commands,
           command,
-          environment: { ...process.env, REA_SETUP_LAUNCH_MARKER: marker },
+          environment: { ...process.env, MAGNT_SETUP_LAUNCH_MARKER: marker },
           root,
           unchangedPaths: [path],
         }).then(

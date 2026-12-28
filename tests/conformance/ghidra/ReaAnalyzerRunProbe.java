@@ -10,6 +10,6 @@ public final class ReaAnalyzerRunProbe extends HeadlessScript {
         }
         StoredAnalyzerTimes times = StoredAnalyzerTimes.getStoredAnalyzerTimes(currentProgram);
         if (times.isEmpty()) throw new IllegalStateException("Ghidra recorded no analyzer runs");
-        println("REA_ANALYZER_RUN " + arguments[0] + "=" + (times.getTime(arguments[0]) != null));
+        println("MAGNT_ANALYZER_RUN " + arguments[0] + "=" + (times.getTime(arguments[0]) != null));
     }
 }

@@ -51,7 +51,7 @@ const observation = {
 
 const nativeFailure = (win32Code: number): Error =>
   Object.assign(new Error(`native close failed (${win32Code})`), {
-    code: "ERR_REA_WINDOWS_NATIVE",
+    code: "ERR_MAGNT_WINDOWS_NATIVE",
     win32Code,
   });
 
@@ -86,14 +86,14 @@ describe("Windows private runtime cleanup retry", () => {
     [
       "a native error with string code 32",
       Object.assign(new Error("sharing conflict"), {
-        code: "ERR_REA_WINDOWS_NATIVE",
+        code: "ERR_MAGNT_WINDOWS_NATIVE",
         win32Code: "32",
       }),
     ],
     [
       "a native error without a Win32 code",
       Object.assign(new Error("native failure"), {
-        code: "ERR_REA_WINDOWS_NATIVE",
+        code: "ERR_MAGNT_WINDOWS_NATIVE",
       }),
     ],
     [
@@ -106,7 +106,7 @@ describe("Windows private runtime cleanup retry", () => {
     [
       "a nested cleanup detail carrying a Win32 sharing code",
       Object.assign(new Error("native failure"), {
-        code: "ERR_REA_WINDOWS_NATIVE",
+        code: "ERR_MAGNT_WINDOWS_NATIVE",
         cleanup: { win32Code: 32 },
       }),
     ],

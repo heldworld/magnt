@@ -80,7 +80,10 @@ test("keeps each Kuna no-pseudocode observation's limitations on its batch item"
     new AnalysisProviderRegistry(
       [
         new KunaProvider(
-          { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: join(root, "cache") },
+          {
+            MAGNT_KUNA_COMMAND: kuna,
+            MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+          },
           { platform: process.platform },
         ),
       ],
@@ -127,7 +130,7 @@ test("keeps each Kuna no-pseudocode observation's limitations on its batch item"
       ).structuredContent,
     );
     const verificationWarning =
-      "Kuna 1.833 is not REA's verified 1.1000 release";
+      "Kuna 1.833 is not magnt's verified 1.1000 release";
     expect(batch.limitations).toContainEqual(
       expect.stringContaining(verificationWarning),
     );

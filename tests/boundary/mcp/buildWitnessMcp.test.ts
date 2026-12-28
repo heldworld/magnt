@@ -106,7 +106,7 @@ const witnessed = async (
     unreadyAfterReset: slowReset,
   };
   const { computer, runner } = await buildComputerFakes({ ...options, app });
-  const { REA_AGENT_ENV_COMMAND: _named, ...unnamed } = runner.environment;
+  const { MAGNT_AGENT_ENV_COMMAND: _named, ...unnamed } = runner.environment;
   const client = onPath
     ? await connectBuildServer(unnamed, settle, {
         searchPath: runner.state,
@@ -380,7 +380,7 @@ it("witnesses a task whose check reads a binary file through a reader run in the
         argv: [
           "python3",
           "-c",
-          "import sys; print('banner'); print('REA layer ' + open(sys.argv[1], 'rb').read().split(b'\\0')[-1].decode())",
+          "import sys; print('banner'); print('magnt layer ' + open(sys.argv[1], 'rb').read().split(b'\\0')[-1].decode())",
           "{file}",
         ],
         output: "lines",
@@ -450,7 +450,7 @@ def get_config():
 };
 
 it.each([
-  ["REA_AGENT_ENV_COMMAND names the runner", false],
+  ["MAGNT_AGENT_ENV_COMMAND names the runner", false],
   ["the runner is found on PATH", true],
 ])(
   "witnesses a screen-judged task with the bundle's own judge on a fresh screenshot at each stage when %s",

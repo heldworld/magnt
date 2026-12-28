@@ -158,7 +158,7 @@ describe("observe_native_calls projection: projects completed observations", () 
       {
         breakpoints: BREAKPOINTS,
         arguments: ["--flag"],
-        environment: { REA_CASE: "selected" },
+        environment: { MAGNT_CASE: "selected" },
       },
       target,
     );
@@ -168,7 +168,7 @@ describe("observe_native_calls projection: projects completed observations", () 
       architecture: "arm64",
       input: {
         arguments: ["--flag"],
-        environment: { REA_CASE: "selected" },
+        environment: { MAGNT_CASE: "selected" },
         duration_ms: 10_000,
         max_events: 1_000,
         argument_registers: 4,
@@ -178,7 +178,7 @@ describe("observe_native_calls projection: projects completed observations", () 
     const result = nativeCallObservationResultSchema.parse(
       observed.value.result,
     );
-    expect(result.target.environment).toEqual({ REA_CASE: "selected" });
+    expect(result.target.environment).toEqual({ MAGNT_CASE: "selected" });
     expect(result.breakpoints.map(({ request }) => request)).toEqual([
       {
         kind: "objc-method",
@@ -492,7 +492,7 @@ describe("observe_native_calls projection: reports partial observation coverage"
       unresolved_breakpoints: [],
     });
     expect(result.limitations).toContain(
-      "1 stop(s) in process.other_stops were breakpoint traps or stops on a requested breakpoint location that REA could not attribute to a recorded hit, so calls may be missing from events.",
+      "1 stop(s) in process.other_stops were breakpoint traps or stops on a requested breakpoint location that magnt could not attribute to a recorded hit, so calls may be missing from events.",
     );
   });
 });

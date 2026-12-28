@@ -1,6 +1,6 @@
 # Recorded crash evidence
 
-`inspect_recorded_crash` / `rea inspect-recorded-crash` inspect a caller-selected
+`inspect_recorded_crash` / `magnt inspect-recorded-crash` inspect a caller-selected
 Linux ELF64 little-endian core independently of an active binary target. For Windows dumps, use the
 [Windows minidump workflow](#windows-minidumps).
 Run the decoder on a Linux x86-64 host. Apple `.ips` crash reports use the separate [Apple IPS](../../apple-ips.md) workflow. Two
@@ -9,12 +9,12 @@ to its own `NT_PRSTATUS` layout, and any other `e_machine` is refused as
 `unsupported_target` before note interpretation.
 
 ```sh
-export REA_PWNTOOLS_PYTHON=/absolute/existing/venv/bin/python
-rea inspect-recorded-crash ./crash.core --json
+export MAGNT_PWNTOOLS_PYTHON=/absolute/existing/venv/bin/python
+magnt inspect-recorded-crash ./crash.core --json
 ```
 
 The selected Python needs unchanged pwntools 4.15.0, pyelftools 0.33 and Unicorn 2.1.2.
-REA does not install these dependencies. ELFFile/its original ELF structures and
+magnt does not install these dependencies. ELFFile/its original ELF structures and
 pwntools' original Linux amd64 and aarch64 ctypes provide parsing and ABI layout.
 The adapter adds bounds, representation preservation and lifecycle ownership.
 The initial Linux note profile accepts System V/unspecified and GNU/Linux OSABI
@@ -60,10 +60,10 @@ interpretation completeness and signal-thread association remain unknown.
 ## Optional debugger mapping context
 
 ```sh
-export REA_PWNDBG_GDB=/absolute/existing/gdb
-export REA_PWNDBG_GDBINIT=/absolute/unchanged/pwndbg/gdbinit.py
-export REA_PWNDBG_VENV_PATH=/absolute/existing/pwndbg-venv
-rea inspect-recorded-crash ./crash.core --debugger-context --json
+export MAGNT_PWNDBG_GDB=/absolute/existing/gdb
+export MAGNT_PWNDBG_GDBINIT=/absolute/unchanged/pwndbg/gdbinit.py
+export MAGNT_PWNDBG_VENV_PATH=/absolute/existing/pwndbg-venv
+magnt inspect-recorded-crash ./crash.core --debugger-context --json
 ```
 
 MCP uses `{ "path": "/artifacts/crash.core", "include_debugger_context": true }`.
@@ -105,7 +105,7 @@ debugger context is `observed`.
 Initial Linux x64 limits: 32 MiB input, 64 MiB decoder reply, 1 MiB diagnostics per
 stage, 30 seconds owned wall deadline per stage, 3 GiB address-space soft ceiling
 and 30 seconds CPU soft ceiling. `pwntools.max_input_bytes` is the runtime
-setting, seeded at launch by `REA_PWNTOOLS_MAX_INPUT_BYTES`; change the active
+setting, seeded at launch by `MAGNT_PWNTOOLS_MAX_INPUT_BYTES`; change the active
 value with `update_analysis_settings`. Values range from 1 to 1 GiB and raise
 the input bound alone. An invalid launch seed makes an inspection that relies
 on it fail with `provider_unavailable`, while `producer_limits.input_bytes`
@@ -170,7 +170,7 @@ Windows minidump file. `inspect_artifact` recognizes the signature and suggests
 `inspect_windows_minidump` as the next step.
 
 ```sh
-rea inspect-windows-minidump ./crash.dmp --json
+magnt inspect-windows-minidump ./crash.dmp --json
 ```
 
 For MCP, call `inspect_windows_minidump` with
@@ -191,7 +191,7 @@ file identity, symbol resolution and memory absent from the dump remain
 unknown.
 
 Some dumps, such as those written with `MiniDumpWithFullMemory`, keep a stack
-inside a larger memory range. When the thread has no file offset, REA derives
+inside a larger memory range. When the thread has no file offset, magnt derives
 `threads[].stack.location` if the recorded ranges that cover the entire stack
 agree on its file location. If none covers the whole stack or the locations
 disagree, `location` is `null`. `declared_bytes` preserves the size in the

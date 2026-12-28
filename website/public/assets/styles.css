@@ -1268,23 +1268,23 @@ pre code {
   padding: 0.6rem 0.7rem;
   border-bottom: 1px solid var(--line);
 }
-.rea-queries {
+.magnt-queries {
   margin-block: 1.5rem 1.8rem;
   padding: 0;
   list-style: none;
   counter-reset: query;
 }
-.rea-queries li {
+.magnt-queries li {
   position: relative;
   padding-block: 1.2rem;
   padding-inline: 2.4rem 0;
   border-top: 1px solid var(--line);
   counter-increment: query;
 }
-.rea-queries li + li {
+.magnt-queries li + li {
   margin-top: 0;
 }
-.rea-queries li::before {
+.magnt-queries li::before {
   content: counter(query, decimal-leading-zero);
   position: absolute;
   top: 1.2rem;
@@ -1292,36 +1292,36 @@ pre code {
   color: var(--muted);
   font-size: 0.875rem;
 }
-.rea-queries h3,
-.rea-queries h4 {
+.magnt-queries h3,
+.magnt-queries h4 {
   margin: 0 0 0.6rem;
   color: var(--ink);
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.4;
 }
-.rea-query-pair {
+.magnt-query-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
   margin-block: 0.9rem;
 }
-.rea-query-pair .code-block {
+.magnt-query-pair .code-block {
   margin: 0;
   min-width: 0;
 }
-.rea-query-pair .code-header {
+.magnt-query-pair .code-header {
   padding-inline: 0.8rem;
   font-size: 0.75rem;
 }
-.rea-query-pair pre {
+.magnt-query-pair pre {
   padding: 0.8rem;
   font-size: 0.75rem;
   line-height: 1.8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.rea-queries p:last-child {
+.magnt-queries p:last-child {
   margin: 0;
   font-size: 0.9rem;
 }
@@ -2832,7 +2832,7 @@ html[dir="rtl"] .showcase-progress {
     gap: 2rem;
   }
   .code-comparison,
-  .rea-query-pair {
+  .magnt-query-pair {
     grid-template-columns: 1fr;
   }
   .flow-steps,

@@ -222,7 +222,7 @@ const projectPrimarySessionError = (
           retry: "change_first",
           userMessage: `${failure.cause.message}.`,
           remediationAction:
-            "Reopen the target: call open_binary again for this path, or rerun the CLI command. The current checkpoint is intact and REA_GHIDRA_CHECKPOINT_DIR needs no change.",
+            "Reopen the target: call open_binary again for this path, or rerun the CLI command. The current checkpoint is intact and MAGNT_GHIDRA_CHECKPOINT_DIR needs no change.",
         },
       );
     if (failure.cause instanceof AnalysisError)
@@ -234,7 +234,7 @@ const projectPrimarySessionError = (
     return new ConfigurationError(failure.message, {
       ...context,
       settings: [
-        { setting: "REA_GHIDRA_CHECKPOINT_DIR", constraint: failure.message },
+        { setting: "MAGNT_GHIDRA_CHECKPOINT_DIR", constraint: failure.message },
       ],
       remediationAction:
         "Preserve the checkpoint directory. Correct the reported file, permission or competing-session problem, then reopen the target. Select a new checkpoint directory only if you explicitly want fresh analysis.",
@@ -277,15 +277,15 @@ const projectPrimarySessionError = (
   ) {
     const unavailable = failure.cause.code === "import_identity_unavailable";
     const constraint = unavailable
-      ? "The Ghidra program did not report a valid imported SHA-256, so REA cannot verify its target identity"
+      ? "The Ghidra program did not report a valid imported SHA-256, so magnt cannot verify its target identity"
       : "The Ghidra program's imported SHA-256 or loaded universal slice differs from the selected target";
     const remediationAction = unavailable
-      ? "Select a Ghidra program whose imported identity can be verified, or investigate the missing identity in Ghidra. Configure a different project or program when starting REA. REA did not fall back to a fresh import."
-      : "Select a target matching the configured program and retry, or configure a matching project or program when starting REA. Resolve any reported cleanup before reopening. REA did not fall back to a fresh import.";
+      ? "Select a Ghidra program whose imported identity can be verified, or investigate the missing identity in Ghidra. Configure a different project or program when starting magnt. magnt did not fall back to a fresh import."
+      : "Select a target matching the configured program and retry, or configure a matching project or program when starting magnt. Resolve any reported cleanup before reopening. magnt did not fall back to a fresh import.";
     if (source === "existing-project")
       return new ConfigurationError(constraint, {
         ...context,
-        settings: [{ setting: "REA_GHIDRA_PROJECT_PATH", constraint }],
+        settings: [{ setting: "MAGNT_GHIDRA_PROJECT_PATH", constraint }],
         remediationAction,
       });
     return new ProviderAdapterError("ghidra", operation, {
@@ -394,7 +394,7 @@ const projectPrimarySessionError = (
             names: ["inspect_native_load_image"],
             prefix: "Use ",
             suffix:
-              " to inspect the loaded mappings and Ghidra's observed default address space; REA does not select one automatically.",
+              " to inspect the loaded mappings and Ghidra's observed default address space; magnt does not select one automatically.",
           },
         ];
         relatedOperations = ["inspect_native_load_image"];
@@ -432,7 +432,7 @@ const projectPrimarySessionError = (
             text:
               "An inventory miss leaves the function's presence in the artifact unknown." +
               (source === "existing-project"
-                ? " The selected project's previous analysis completeness is unknown. To explicitly request a separate fresh import, start a new REA process without REA_GHIDRA_PROJECT_PATH and REA_GHIDRA_PROGRAM_NAME. That separate analysis excludes the selected project's annotations and other edits."
+                ? " The selected project's previous analysis completeness is unknown. To explicitly request a separate fresh import, start a new magnt process without MAGNT_GHIDRA_PROJECT_PATH and MAGNT_GHIDRA_PROGRAM_NAME. That separate analysis excludes the selected project's annotations and other edits."
                 : ""),
           },
         ];
@@ -837,12 +837,12 @@ export const ghidraMissingProgramGuidance = (
   configured: boolean,
 ) => {
   const origin = configured
-    ? "set by REA_GHIDRA_PROGRAM_NAME"
-    : "defaulted from the target file name because REA_GHIDRA_PROGRAM_NAME is unset";
+    ? "set by MAGNT_GHIDRA_PROGRAM_NAME"
+    : "defaulted from the target file name because MAGNT_GHIDRA_PROGRAM_NAME is unset";
   return {
-    constraint: `Ghidra found no root program named ${JSON.stringify(programName)} (${origin}) in the selected REA_GHIDRA_PROJECT_PATH project.`,
+    constraint: `Ghidra found no root program named ${JSON.stringify(programName)} (${origin}) in the selected MAGNT_GHIDRA_PROJECT_PATH project.`,
     remediationAction:
-      "Set REA_GHIDRA_PROGRAM_NAME to the exact name of a root program in the selected project, in the environment that starts REA (your shell or the MCP client's registration), then restart REA and open the target again. REA did not modify the project or fall back to a fresh import.",
+      "Set MAGNT_GHIDRA_PROGRAM_NAME to the exact name of a root program in the selected project, in the environment that starts magnt (your shell or the MCP client's registration), then restart magnt and open the target again. magnt did not modify the project or fall back to a fresh import.",
   };
 };
 
@@ -851,9 +851,9 @@ const configuredPreScriptSetting = (
   setting: (typeof GHIDRA_PRE_SCRIPT_SETTINGS)[number],
 ): boolean => {
   switch (setting) {
-    case "REA_GHIDRA_DISABLED_ANALYZERS":
+    case "MAGNT_GHIDRA_DISABLED_ANALYZERS":
       return limits.ghidraDisabledAnalyzers !== undefined;
-    case "REA_GHIDRA_ANALYZER_OPTIONS":
+    case "MAGNT_GHIDRA_ANALYZER_OPTIONS":
       return limits.ghidraAnalyzerOptions !== undefined;
   }
 };
@@ -863,7 +863,7 @@ export const ghidraRejectedSettingGuidance = (
   constraint: string,
 ) => ({
   constraint: `${setting} ${constraint}`,
-  remediationAction: `Correct or unset ${setting} in the environment that starts REA (your shell or the MCP client's registration), then restart REA and open the target again. Ghidra stopped before auto-analysis, so no analysis was produced with the rejected setting.`,
+  remediationAction: `Correct or unset ${setting} in the environment that starts magnt (your shell or the MCP client's registration), then restart magnt and open the target again. Ghidra stopped before auto-analysis, so no analysis was produced with the rejected setting.`,
 });
 
 const rejectedPreScriptSetting = (
@@ -888,11 +888,11 @@ const rejectedPreScriptSetting = (
 };
 
 export const ghidraProjectOwnerGuidance = (owner: string) => {
-  const constraint = `Ghidra refused to open the selected REA_GHIDRA_PROJECT_PATH project because the project records ${JSON.stringify(owner)} as its owner, and Ghidra opens a project only for that user. A project copied from another user account or machine keeps its original owner.`;
+  const constraint = `Ghidra refused to open the selected MAGNT_GHIDRA_PROJECT_PATH project because the project records ${JSON.stringify(owner)} as its owner, and Ghidra opens a project only for that user. A project copied from another user account or machine keeps its original owner.`;
   return {
     constraint,
     remediationAction:
-      "Ask the person before changing the project. To keep it, have its owner archive it in Ghidra (File > Archive Current Project), restore the archive as the user that runs REA (File > Restore Project), which makes that user the owner, then set REA_GHIDRA_PROJECT_PATH to the restored .gpr in the environment that starts REA (your shell or the MCP client's registration) and restart REA. To analyze without the project, unset REA_GHIDRA_PROJECT_PATH and REA_GHIDRA_PROGRAM_NAME and restart REA for a fresh import. REA did not modify the project or fall back to a fresh import.",
+      "Ask the person before changing the project. To keep it, have its owner archive it in Ghidra (File > Archive Current Project), restore the archive as the user that runs magnt (File > Restore Project), which makes that user the owner, then set MAGNT_GHIDRA_PROJECT_PATH to the restored .gpr in the environment that starts magnt (your shell or the MCP client's registration) and restart magnt. To analyze without the project, unset MAGNT_GHIDRA_PROJECT_PATH and MAGNT_GHIDRA_PROGRAM_NAME and restart magnt for a fresh import. magnt did not modify the project or fall back to a fresh import.",
   };
 };
 
@@ -906,7 +906,7 @@ const notOwnedProject = (
   const { constraint, remediationAction } = ghidraProjectOwnerGuidance(owner);
   return new ConfigurationError(constraint, {
     ...context,
-    settings: [{ setting: "REA_GHIDRA_PROJECT_PATH", constraint }],
+    settings: [{ setting: "MAGNT_GHIDRA_PROJECT_PATH", constraint }],
     remediationAction,
   });
 };
@@ -925,7 +925,7 @@ const missingProjectProgram = (
   );
   return new ConfigurationError(constraint, {
     ...context,
-    settings: [{ setting: "REA_GHIDRA_PROGRAM_NAME", constraint }],
+    settings: [{ setting: "MAGNT_GHIDRA_PROGRAM_NAME", constraint }],
     remediationAction,
   });
 };
@@ -1001,7 +1001,7 @@ const projectObservedJvmMemoryFailure = (
       ...(heapExhaustion
         ? {
             remediationAction:
-              "If the host has available memory, consider increasing GHIDRA_HEADLESS_MAXMEM or disabling expensive analyzers with REA_GHIDRA_DISABLED_ANALYZERS, then retry.",
+              "If the host has available memory, consider increasing GHIDRA_HEADLESS_MAXMEM or disabling expensive analyzers with MAGNT_GHIDRA_DISABLED_ANALYZERS, then retry.",
           }
         : {}),
     },
@@ -1056,7 +1056,7 @@ const GHIDRA_TYPE_EDIT_REFUSALS: Readonly<
     fields: { define_native_data_types: "declarations" },
     recovery: {
       action:
-        "Use another type name, or inspect the existing type with inspect_native_data_type and use it unchanged. REA does not replace an existing type; nothing in this call was stored.",
+        "Use another type name, or inspect the existing type with inspect_native_data_type and use it unchanged. magnt does not replace an existing type; nothing in this call was stored.",
       operations: ["inspect_native_data_type"],
     },
   },
@@ -1121,7 +1121,7 @@ const GHIDRA_C_PARSER_CONTROLS = {
 } as const;
 
 const GHIDRA_C_PARSER_LIMIT_REASON =
-  "Ghidra's C parser cannot be cancelled, so REA bounds the text it parses. Nothing in this call was applied";
+  "Ghidra's C parser cannot be cancelled, so magnt bounds the text it parses. Nothing in this call was applied";
 
 const ghidraCParserLimitRefusal = (
   operation: string,
@@ -1199,9 +1199,9 @@ const GHIDRA_ANNOTATIONS_RETAINED =
 
 const ghidraSessionRestart = (source: GhidraSessionSource): string =>
   source === "existing-project"
-    ? "copies and opens the selected REA_GHIDRA_PROJECT_PATH project again, without import or auto-analysis"
+    ? "copies and opens the selected MAGNT_GHIDRA_PROJECT_PATH project again, without import or auto-analysis"
     : source === "owned-checkpoint"
-      ? "restores the last saved Program from REA_GHIDRA_CHECKPOINT_DIR; if initial analysis never completed, it must finish once before a checkpoint exists"
+      ? "restores the last saved Program from MAGNT_GHIDRA_CHECKPOINT_DIR; if initial analysis never completed, it must finish once before a checkpoint exists"
       : "repeats import and analysis";
 
 const ghidraDecompileTimeoutRecovery = (
@@ -1213,11 +1213,11 @@ const ghidraDecompileTimeoutRecovery = (
 } => ({
   remediationAction: `${
     seconds < MAX_GHIDRA_DECOMPILE_TIMEOUT_SECONDS
-      ? `Set REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS above ${String(seconds)} seconds (maximum ${String(MAX_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)}), or unset it to leave decompilation unbounded,`
-      : `REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS is already at its maximum of ${String(seconds)} seconds; unset it to leave decompilation unbounded`
-  } in the environment of a new REA invocation, then rerun the command. That invocation starts a new Ghidra session and ${ghidraSessionRestart(source)}. Use analyze_function for this procedure's listing facts without pseudocode.`,
+      ? `Set MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS above ${String(seconds)} seconds (maximum ${String(MAX_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)}), or unset it to leave decompilation unbounded,`
+      : `MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS is already at its maximum of ${String(seconds)} seconds; unset it to leave decompilation unbounded`
+  } in the environment of a new magnt invocation, then rerun the command. That invocation starts a new Ghidra session and ${ghidraSessionRestart(source)}. Use analyze_function for this procedure's listing facts without pseudocode.`,
   continuingRemediationAction:
-    "Use analyze_function for listing facts. Call update_analysis_settings with setting ghidra.decompile_timeout_seconds and action set to raise the per-function deadline for the next operation on this Program. For CLI or future REA processes, set REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS. Set the MCP tool-call deadline to cover startup and the full call; earlier cancellation stops the call, and closes the session when Ghidra does not confirm the stop. `rea setup` estimates deadlines for new Codex/Kimi registrations and preserves existing positive values; edit existing deadlines yourself.",
+    "Use analyze_function for listing facts. Call update_analysis_settings with setting ghidra.decompile_timeout_seconds and action set to raise the per-function deadline for the next operation on this Program. For CLI or future magnt processes, set MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS. Set the MCP tool-call deadline to cover startup and the full call; earlier cancellation stops the call, and closes the session when Ghidra does not confirm the stop. `magnt setup` estimates deadlines for new Codex/Kimi registrations and preserves existing positive values; edit existing deadlines yourself.",
 });
 
 const ghidraRequestOutcome = (
@@ -1239,7 +1239,7 @@ const ghidraRequestOutcome = (
   return {
     userMessage: `${detail} ${
       !failure.cleanupIncomplete
-        ? `The request was also cancelled before the failure settled, so REA closed the Ghidra session; the next request starts a new session and ${ghidraSessionRestart(source)}.`
+        ? `The request was also cancelled before the failure settled, so magnt closed the Ghidra session; the next request starts a new session and ${ghidraSessionRestart(source)}.`
         : "The request was also cancelled, and Ghidra session shutdown left cleanup unconfirmed. Close the target to retry retained cleanup before starting another Ghidra session."
     }`,
   };
@@ -1255,7 +1255,7 @@ const memoryCgroupSchema = z.object({
 });
 
 const GHIDRA_PROCESS_TREE_MEMORY_ACTION =
-  "A memory limit covers Ghidra's native decompiler processes as well as its Java heap, and their number follows the available CPUs, so a larger GHIDRA_HEADLESS_MAXMEM does not help. Raise the container or host memory limit, or allow fewer CPUs with a longer REA_GHIDRA_STARTUP_TIMEOUT_MS.";
+  "A memory limit covers Ghidra's native decompiler processes as well as its Java heap, and their number follows the available CPUs, so a larger GHIDRA_HEADLESS_MAXMEM does not help. Raise the container or host memory limit, or allow fewer CPUs with a longer MAGNT_GHIDRA_STARTUP_TIMEOUT_MS.";
 
 const projectSigkill = (
   operation: AnalysisOperation,
@@ -1288,7 +1288,7 @@ const projectSigkill = (
     return new AnalysisResourceConstraintError(
       operation,
       "memory",
-      `Ghidra was killed by SIGKILL while the oom_kill count of REA's cgroup ${cgroup.data.path} rose from ${String(cgroup.data.oom_kill_before)} to ${String(cgroup.data.oom_kill_after)}, so the kernel OOM killer ended a process in that cgroup or one of its child groups. The Java heap need not have been full.`,
+      `Ghidra was killed by SIGKILL while the oom_kill count of magnt's cgroup ${cgroup.data.path} rose from ${String(cgroup.data.oom_kill_before)} to ${String(cgroup.data.oom_kill_after)}, so the kernel OOM killer ended a process in that cgroup or one of its child groups. The Java heap need not have been full.`,
       {
         cgroup_memory_max: cgroup.data.memory_max,
         configured_jvm_max_heap:
@@ -1340,16 +1340,16 @@ const startupHeapGuidance = (
   const precedence = GHIDRA_MAX_HEAP_SETTINGS.join(", then ");
   const selected =
     heap === undefined
-      ? `REA did not record the JVM heap for this Ghidra launch; ${precedence}, select it.`
+      ? `magnt did not record the JVM heap for this Ghidra launch; ${precedence}, select it.`
       : `Ghidra's JVM ran with -Xmx${heap.value}${
           heap.source === undefined
             ? ""
             : heap.source === "default"
-              ? ` (REA's default; ${precedence}, override it)`
+              ? ` (magnt's default; ${precedence}, override it)`
               : ` (from ${heap.source})`
         }.`;
-  return `${selected} The timeout does not show whether heap pressure slowed Ghidra; if the host has free memory, a larger GHIDRA_HEADLESS_MAXMEM in the environment that starts REA is a control to review${
-    continuing ? " and applies to a new REA process" : ""
+  return `${selected} The timeout does not show whether heap pressure slowed Ghidra; if the host has free memory, a larger GHIDRA_HEADLESS_MAXMEM in the environment that starts magnt is a control to review${
+    continuing ? " and applies to a new magnt process" : ""
   }.`;
 };
 
@@ -1360,10 +1360,10 @@ export const ghidraStartupTimeoutGuidance = (
 ) => {
   const remediation = (continuing: boolean): string => {
     const raise = continuing
-      ? `use update_analysis_settings with setting ghidra.startup_timeout_ms and action set above ${String(timeoutMs)}, or set REA_GHIDRA_STARTUP_TIMEOUT_MS in the launch environment for future REA processes`
-      : `set REA_GHIDRA_STARTUP_TIMEOUT_MS above ${String(timeoutMs)} in the environment of a new REA invocation, then rerun the command`;
+      ? `use update_analysis_settings with setting ghidra.startup_timeout_ms and action set above ${String(timeoutMs)}, or set MAGNT_GHIDRA_STARTUP_TIMEOUT_MS in the launch environment for future magnt processes`
+      : `set MAGNT_GHIDRA_STARTUP_TIMEOUT_MS above ${String(timeoutMs)} in the environment of a new magnt invocation, then rerun the command`;
     const retry = continuing
-      ? "Export useful Evidence and resolve any retained cleanup before starting a new provider attempt. Runtime updates apply to the next startup attempt without restarting REA. Until the startup deadline changes, later calls in this session return this failure without importing again; close_binary then open_binary retries with unchanged settings."
+      ? "Export useful Evidence and resolve any retained cleanup before starting a new provider attempt. Runtime updates apply to the next startup attempt without restarting magnt. Until the startup deadline changes, later calls in this session return this failure without importing again; close_binary then open_binary retries with unchanged settings."
       : "Resolve any retained cleanup before rerunning.";
     const client = continuing
       ? " The MCP client's tool-call deadline must also allow startup and the query."
@@ -1373,8 +1373,8 @@ export const ghidraStartupTimeoutGuidance = (
     return source === "existing-project"
       ? `Large projects can need longer: ${raise}. Existing-project mode does not run auto-analysis, so analyzer settings do not shorten this startup. ${memory} ${retry}${client}`
       : source === "owned-checkpoint"
-        ? `Checkpoint startup can need longer: ${raise}. Restoring a saved Program skips auto-analysis; initial analysis and its first checkpoint must complete once. ${memory} ${retry} Keep REA_GHIDRA_CHECKPOINT_DIR to recover the last successful save. Analyzer overrides require explicitly disabling checkpoint mode.${client}`
-        : `Large binaries can need longer: ${raise}; REA_GHIDRA_DISABLED_ANALYZERS can skip selected expensive analyzers with reduced coverage. ${memory} ${retry} ${reopen} repeats import from scratch; --snapshot reuses cached query results, not the analyzed Ghidra Program. For repeated work on supported native ELF, PE or Mach-O binaries on Linux/macOS, opt into REA_GHIDRA_CHECKPOINT_DIR to save completed analysis automatically, or select an analyzed project with REA_GHIDRA_PROJECT_PATH. Checkpoint mode excludes analysis overrides; use a project already analyzed with the desired settings for customized analysis. Changing startup mode requires a new REA invocation or an MCP server restart. Initial analysis must still complete once.${client}`;
+        ? `Checkpoint startup can need longer: ${raise}. Restoring a saved Program skips auto-analysis; initial analysis and its first checkpoint must complete once. ${memory} ${retry} Keep MAGNT_GHIDRA_CHECKPOINT_DIR to recover the last successful save. Analyzer overrides require explicitly disabling checkpoint mode.${client}`
+        : `Large binaries can need longer: ${raise}; MAGNT_GHIDRA_DISABLED_ANALYZERS can skip selected expensive analyzers with reduced coverage. ${memory} ${retry} ${reopen} repeats import from scratch; --snapshot reuses cached query results, not the analyzed Ghidra Program. For repeated work on supported native ELF, PE or Mach-O binaries on Linux/macOS, opt into MAGNT_GHIDRA_CHECKPOINT_DIR to save completed analysis automatically, or select an analyzed project with MAGNT_GHIDRA_PROJECT_PATH. Checkpoint mode excludes analysis overrides; use a project already analyzed with the desired settings for customized analysis. Changing startup mode requires a new magnt invocation or an MCP server restart. Initial analysis must still complete once.${client}`;
   };
   return {
     limit: analysisSettingLimit(
@@ -1384,10 +1384,10 @@ export const ghidraStartupTimeoutGuidance = (
     ),
     userMessage:
       source === "existing-project"
-        ? `Ghidra did not finish copying and opening the selected project within its configured ${String(timeoutMs)} ms startup deadline (REA_GHIDRA_STARTUP_TIMEOUT_MS).`
+        ? `Ghidra did not finish copying and opening the selected project within its configured ${String(timeoutMs)} ms startup deadline (MAGNT_GHIDRA_STARTUP_TIMEOUT_MS).`
         : source === "owned-checkpoint"
-          ? `Ghidra did not finish checkpoint restore or initial analysis and saving within its configured ${String(timeoutMs)} ms startup deadline (REA_GHIDRA_STARTUP_TIMEOUT_MS).`
-          : `Ghidra did not finish importing and analyzing the target within its configured ${String(timeoutMs)} ms startup deadline (REA_GHIDRA_STARTUP_TIMEOUT_MS).`,
+          ? `Ghidra did not finish checkpoint restore or initial analysis and saving within its configured ${String(timeoutMs)} ms startup deadline (MAGNT_GHIDRA_STARTUP_TIMEOUT_MS).`
+          : `Ghidra did not finish importing and analyzing the target within its configured ${String(timeoutMs)} ms startup deadline (MAGNT_GHIDRA_STARTUP_TIMEOUT_MS).`,
     remediationAction: remediation(false),
     continuingCallerGuidance: { remediationAction: remediation(true) },
   };

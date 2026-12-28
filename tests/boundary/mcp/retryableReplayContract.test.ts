@@ -112,7 +112,7 @@ it("does not mark a per-call reader limit retryable", async () => {
   const path = join(root, "vbmeta.img");
   await writeFile(path, androidVbmetaDescriptorCountOverflow());
   const { call } = await connectLocalToolsMcp({
-    REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
   });
   try {
     expect((await call("open_binary", { path })).isError).not.toBe(true);

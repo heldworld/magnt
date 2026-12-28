@@ -21,7 +21,7 @@ export const createLaunchDurationParser = <Value>(
           new ConfigurationError(`Invalid ${setting}`, {
             cause: parsed.error,
             settings: [{ setting, constraint }],
-            remediationAction: `Set ${setting} to a decimal integer from ${String(minimum)} to ${String(maximum)} ms, or unset it for the ${String(defaultMs)} ms default, in the environment that starts REA, then restart REA. update_analysis_settings does not change it.`,
+            remediationAction: `Set ${setting} to a decimal integer from ${String(minimum)} to ${String(maximum)} ms, or unset it for the ${String(defaultMs)} ms default, in the environment that starts magnt, then restart magnt. update_analysis_settings does not change it.`,
           }),
         );
   };

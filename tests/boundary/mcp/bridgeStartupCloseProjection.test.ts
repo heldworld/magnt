@@ -124,7 +124,7 @@ const createGhidraSessionHarness = async (options: {
     ...(options.startupTimeoutMs === undefined
       ? {}
       : {
-          REA_GHIDRA_STARTUP_TIMEOUT_MS: String(
+          MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: String(
             Math.max(1_000, options.startupTimeoutMs),
           ),
         }),
@@ -497,7 +497,7 @@ describe("CLI and MCP structured failure projections for bridge startup/close", 
           limit: {
             setting: "ghidra.startup_timeout_ms",
             applies_at: "next_invocation",
-            environment: "REA_GHIDRA_STARTUP_TIMEOUT_MS",
+            environment: "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
           },
           diagnostics: {
             failure_kind: "timeout",
@@ -611,7 +611,7 @@ describe("CLI and MCP structured failure projections for bridge startup/close", 
           limit: {
             setting: "hopper.startup_timeout_ms",
             applies_at: "next_invocation",
-            environment: "REA_HOPPER_STARTUP_TIMEOUT_MS",
+            environment: "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
           },
         },
       });

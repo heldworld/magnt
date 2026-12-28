@@ -6,7 +6,7 @@ export type HopperPrivateDisplayStrategy =
   | "unavailable";
 
 export const HOPPER_DEMO_DIALOG_TIMEOUT_SETTING =
-  "REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS";
+  "MAGNT_HOPPER_DEMO_DIALOG_TIMEOUT_MS";
 
 export const DEFAULT_HOPPER_DEMO_DIALOG_TIMEOUT_MS = 10_000;
 
@@ -33,7 +33,7 @@ export const invalidDialogTimeoutMessage = (
   const source = setting?.source ?? "setting";
   return [
     `The effective ${HOPPER_DEMO_DIALOG_TIMEOUT_SETTING} value ${current} (source ${source}; default ${String(DEFAULT_HOPPER_DEMO_DIALOG_TIMEOUT_MS)} ms, floor ${floor} ms, maximum ${maximum} ms).`,
-    `Set ${HOPPER_DEMO_DIALOG_TIMEOUT_SETTING} in the environment that starts REA to a positive decimal integer from ${floor} to ${maximum}, then restart REA.`,
+    `Set ${HOPPER_DEMO_DIALOG_TIMEOUT_SETTING} in the environment that starts magnt to a positive decimal integer from ${floor} to ${maximum}, then restart magnt.`,
   ].join(" ");
 };
 
@@ -41,62 +41,62 @@ const failures = [
   [
     70,
     "private_display_unavailable",
-    "REA could not start its private Linux display. Install Xvfb, then rerun rea doctor.",
+    "magnt could not start its private Linux display. Install Xvfb, then rerun magnt doctor.",
   ],
   [
     71,
     "x11_authorization_failed",
-    "REA could not authorize its private Linux display. Install xauth, then rerun rea doctor.",
+    "magnt could not authorize its private Linux display. Install xauth, then rerun magnt doctor.",
   ],
   [
     72,
     "unsupported_hopper_build",
-    "This Hopper build is not supported for unattended Linux analysis. The binary does not match the current official demo or a retained authenticated package. Unset or update HOPPER_LAUNCHER_PATH, then run rea setup --yes --install-hopper to install the current authenticated build, or update REA.",
+    "This Hopper build is not supported for unattended Linux analysis. The binary does not match the current official demo or a retained authenticated package. Unset or update HOPPER_LAUNCHER_PATH, then run magnt setup --yes --install-hopper to install the current authenticated build, or update magnt.",
   ],
   [
     73,
     "invalid_launch_command",
-    "REA refused an unexpected Hopper launch command. Check HOPPER_LAUNCHER_PATH and rerun rea doctor.",
+    "magnt refused an unexpected Hopper launch command. Check HOPPER_LAUNCHER_PATH and rerun magnt doctor.",
   ],
   [
     74,
     "process_ownership_mismatch",
-    "REA could not verify ownership of the launched Hopper process and stopped safely. Close other Hopper sessions and retry.",
+    "magnt could not verify ownership of the launched Hopper process and stopped safely. Close other Hopper sessions and retry.",
   ],
   [
     75,
     "hopper_exited_during_startup",
-    "Hopper exited before the REA bridge was ready. In CI, run rea doctor --provider hopper --json; if Hopper showed a UI or license prompt, complete it in the runner user session, otherwise close stale Hopper sessions and retry.",
+    "Hopper exited before the magnt bridge was ready. In CI, run magnt doctor --provider hopper --json; if Hopper showed a UI or license prompt, complete it in the runner user session, otherwise close stale Hopper sessions and retry.",
   ],
   [
     76,
     "unsupported_demo_dialog",
-    "This Hopper demo dialog is not supported for unattended Linux analysis. Update REA or use a supported Hopper build.",
+    "This Hopper demo dialog is not supported for unattended Linux analysis. Update magnt or use a supported Hopper build.",
   ],
   [
     77,
     "unexpected_display_geometry",
-    "REA's private Linux display did not match the validated layout. Close custom display overrides and retry.",
+    "magnt's private Linux display did not match the validated layout. Close custom display overrides and retry.",
   ],
   [
     78,
     "x11_input_failed",
-    "REA could not activate Hopper's validated demo control. Install the XTEST runtime, then rerun rea doctor.",
+    "magnt could not activate Hopper's validated demo control. Install the XTEST runtime, then rerun magnt doctor.",
   ],
   [
     79,
     "runtime_dependency_unavailable",
-    "A Linux demo-session dependency is unavailable. Rerun rea setup --yes --install-hopper, then rea doctor.",
+    "A Linux demo-session dependency is unavailable. Rerun magnt setup --yes --install-hopper, then magnt doctor.",
   ],
   [
     80,
     "x11_socket_directory_unusable",
-    "REA cannot use the host X11 socket directory for a private display. Run rea doctor --provider hopper for exact mount and namespace diagnostics.",
+    "magnt cannot use the host X11 socket directory for a private display. Run magnt doctor --provider hopper for exact mount and namespace diagnostics.",
   ],
   [
     81,
     "demo_dialog_absent",
-    "Hopper passed launcher authentication but did not present a registration dialog within the wait window. If this host is slow, raise REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS and retry; otherwise complete Hopper setup or close stale sessions and retry.",
+    "Hopper passed launcher authentication but did not present a registration dialog within the wait window. If this host is slow, raise MAGNT_HOPPER_DEMO_DIALOG_TIMEOUT_MS and retry; otherwise complete Hopper setup or close stale sessions and retry.",
   ],
   [82, "invalid_dialog_timeout", invalidDialogTimeoutMessage()],
 ] as const;

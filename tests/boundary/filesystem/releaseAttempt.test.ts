@@ -32,8 +32,8 @@ it.each([
       merge_commit_sha: source,
       base: { ref: "main" },
       head: {
-        ref: "release-please--branches--main--components--rea-agents",
-        repo: { full_name: "fixture/rea" },
+        ref: "release-please--branches--main--components--magnt",
+        repo: { full_name: "fixture/magnt" },
       },
       labels: [pending],
     };
@@ -49,7 +49,7 @@ it.each([
           ? Response.json([], { status })
           : new Response(null, { status });
       },
-      "fixture/rea",
+      "fixture/magnt",
       source,
       pr,
     );
@@ -64,7 +64,7 @@ it.each([
       await expect(result).resolves.toBeUndefined();
       expect(reread).toHaveBeenCalledWith("gh", [
         "api",
-        "repos/fixture/rea/pulls/1",
+        "repos/fixture/magnt/pulls/1",
       ]);
     }
   },
@@ -73,16 +73,16 @@ it.each([
 it("sends authenticated release requests only to the fixed GitHub API endpoint", async () => {
   const request = vi.fn(async (url: URL, options: RequestInit) => {
     expect(url.href).toBe(
-      "https://api.github.com/repos/fixture/rea/issues/1/labels/autorelease%3A%20pending",
+      "https://api.github.com/repos/fixture/magnt/issues/1/labels/autorelease%3A%20pending",
     );
     expect(options).toMatchObject({ redirect: "error", method: "DELETE" });
     return new Response(null, { status: 204 });
   });
   vi.stubGlobal("fetch", request);
   try {
-    const api = githubApi("fixture/rea", "fixture-token");
+    const api = githubApi("fixture/magnt", "fixture-token");
     expect(() => api("../../outside")).toThrow("Invalid GitHub API path");
-    expect(() => githubApi("../rea", "fixture-token")("git/refs")).toThrow(
+    expect(() => githubApi("../magnt", "fixture-token")("git/refs")).toThrow(
       "Invalid GitHub API path",
     );
     expect(request).not.toHaveBeenCalled();
@@ -200,7 +200,7 @@ it("fails closed when a read is denied or the ref has an unknown target", async 
   ).rejects.toThrow("unexpected commit");
 });
 
-const versionTag = "rea-agents-6.10.2";
+const versionTag = "magnt-6.10.2";
 
 it.each([
   {

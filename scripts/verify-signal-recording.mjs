@@ -35,15 +35,15 @@ if (process.platform !== "linux")
   throw new Error(
     "Real signal verification requires Linux with util-linux prlimit.",
   );
-if (!isAbsolute(process.env.REA_SIGROK_COMMAND ?? ""))
+if (!isAbsolute(process.env.MAGNT_SIGROK_COMMAND ?? ""))
   throw new Error(
-    "Supply an absolute REA_SIGROK_COMMAND for sigrok-cli 0.7.2.",
+    "Supply an absolute MAGNT_SIGROK_COMMAND for sigrok-cli 0.7.2.",
   );
 const entrypoint =
-  process.argv[2] ?? fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  process.argv[2] ?? fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const verifyAddressSpace = await captureAddressSpaceVerifier(
-  process.env.REA_SIGROK_COMMAND,
-  process.env.REA_SIGROK_PRLIMIT_COMMAND,
+  process.env.MAGNT_SIGROK_COMMAND,
+  process.env.MAGNT_SIGROK_PRLIMIT_COMMAND,
 );
 const run = createVerifierRun();
 const commands = await createVerifierCommands();
@@ -137,7 +137,7 @@ const assertDecodeCliEvidence = async (input, evidence) => {
   );
 };
 
-const source = uartRecording(Buffer.from("REA"));
+const source = uartRecording(Buffer.from("magnt"));
 let cases = 0;
 const discoveryMeasurements = [];
 
@@ -204,7 +204,7 @@ await withVerifierFixture(root, async () => {
     name: advertised.name,
     arguments: {
       path,
-      decoders: "uart:rx=REA_NO_SUCH_CHANNEL:baudrate=9600",
+      decoders: "uart:rx=MAGNT_NO_SUCH_CHANNEL:baudrate=9600",
       input_format: "vcd",
     },
   });
@@ -216,7 +216,7 @@ await withVerifierFixture(root, async () => {
   );
   assert.match(
     channelError.details.captured_output.stderr,
-    /cli: No channel with name "REA_NO_SUCH_CHANNEL" found\./u,
+    /cli: No channel with name "MAGNT_NO_SUCH_CHANNEL" found\./u,
   );
   assert.match(channelError.details.captured_output.stdout, /uart-1:/u);
   cases++;
@@ -294,7 +294,7 @@ await withVerifierFixture(root, async () => {
   assert.ok(ajv.validateSchema(canonicalOutputSchema(discoveryTool.name)));
   const nativeHelp = (
     await commands.exec(
-      process.env.REA_SIGROK_COMMAND,
+      process.env.MAGNT_SIGROK_COMMAND,
       ["--dont-scan", "--protocol-decoders=uart", "--show"],
       { env: environment, timeout: 30000, maxBuffer: 4 * 1024 * 1024 },
     )
@@ -302,7 +302,7 @@ await withVerifierFixture(root, async () => {
   if (nativeHelp.at(-1) === "") nativeHelp.pop();
   const nativeCatalogText = (
     await commands.exec(
-      process.env.REA_SIGROK_COMMAND,
+      process.env.MAGNT_SIGROK_COMMAND,
       ["--dont-scan", "--list-supported"],
       { env: environment, timeout: 30000, maxBuffer: 4 * 1024 * 1024 },
     )

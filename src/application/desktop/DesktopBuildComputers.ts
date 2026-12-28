@@ -126,7 +126,7 @@ export interface BuildComputerSteps {
 
 export const unknownComputer = (operation: string): AnalysisInputError =>
   new AnalysisInputError(operation, {
-    userMessage: "No build computer has this id in this REA server.",
+    userMessage: "No build computer has this id in this magnt server.",
     remediationAction: "Start one with start_build_computer.",
     conformsToInputContract: true,
   });
@@ -325,7 +325,7 @@ const withSeededLocks = async (
     ...(unreadable.length === 0
       ? []
       : [
-          `REA could not check these seed folders for lock files: ${unreadable.map(({ path, reason }) => `${path}: ${reason}`).join("; ")}. Other lock files remain unknown.`,
+          `magnt could not check these seed folders for lock files: ${unreadable.map(({ path, reason }) => `${path}: ${reason}`).join("; ")}. Other lock files remain unknown.`,
         ]),
   ];
   return notices.length === 0
@@ -354,7 +354,7 @@ const startFailure = (
             resources: kept.release.resources,
           },
           diagnostics: { computer_id: kept.id },
-          remediationAction: `REA keeps this computer's teardown as ${kept.id}; once the reported problem is fixed, call close_build_computer with that computer_id.`,
+          remediationAction: `magnt keeps this computer's teardown as ${kept.id}; once the reported problem is fixed, call close_build_computer with that computer_id.`,
         }),
   };
   if (signal.aborted) return cancelledBy(START, signal, options);

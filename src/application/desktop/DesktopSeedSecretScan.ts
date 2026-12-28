@@ -204,10 +204,10 @@ export const uncheckedSeedText = (
   const sentences = [
     gzipPaths.length === 0
       ? undefined
-      : `REA could not check inside ${counted(gzipPaths)}: each is a gzip file that expands past ${String(GZIP_LIMIT_MIB)} MiB, the most REA decompresses to look for known secrets, so REA wrote none of the bundle to ${directory}.`,
+      : `magnt could not check inside ${counted(gzipPaths)}: each is a gzip file that expands past ${String(GZIP_LIMIT_MIB)} MiB, the most magnt decompresses to look for known secrets, so magnt wrote none of the bundle to ${directory}.`,
     closed.length === 0
       ? undefined
-      : `REA could not check inside ${counted(closed)}. REA wrote none of the bundle to ${directory}.`,
+      : `magnt could not check inside ${counted(closed)}. magnt wrote none of the bundle to ${directory}.`,
   ].filter((sentence): sentence is string => sentence !== undefined);
   return redactSecrets(sentences.join(" "), secrets);
 };

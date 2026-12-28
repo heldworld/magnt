@@ -32,7 +32,7 @@ const compositeProviderIdentity = (
     .map(({ id }) => id)
     .sort()
     .join("+")}`,
-  name: "REA composite analysis provider",
+  name: "magnt composite analysis provider",
   version: null,
 });
 

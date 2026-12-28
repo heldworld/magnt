@@ -89,14 +89,14 @@ const verify = async () => {
     ["app-pad.bin", [...appClasses, "not-loaded"]],
     ["boot.bin", ["loaded", "loaded"]],
   ]) {
-    const [oracle, rea] = await Promise.all([
+    const [oracle, magnt] = await Promise.all([
       imageInfo(path(name)),
       inspect(path(name)),
     ]);
-    assertAgrees(name, oracle, rea);
-    assert.equal(rea.inventory.coverage.status, "complete", name);
+    assertAgrees(name, oracle, magnt);
+    assert.equal(magnt.inventory.coverage.status, "complete", name);
     assert.deepEqual(
-      rea.segments.map(
+      magnt.segments.map(
         ({ format_metadata: segment }) => segment.classification,
       ),
       classes,
@@ -104,13 +104,13 @@ const verify = async () => {
     );
     report.images.push({
       name,
-      role: rea.root.descriptor?.kind ?? "unknown",
-      segments: rea.segments.map(
+      role: magnt.root.descriptor?.kind ?? "unknown",
+      segments: magnt.segments.map(
         ({ format_metadata: segment }) =>
           `${segment.index}:0x${segment.load_addr.toString(16)}:${segment.classification}`,
       ),
-      checksum: rea.root.checksum.status,
-      sha256: rea.root.appended_sha256.status,
+      checksum: magnt.root.checksum.status,
+      sha256: magnt.root.appended_sha256.status,
     });
   }
   const padded = await inspect(path("app-pad.bin"));
@@ -283,13 +283,13 @@ const verify = async () => {
     ["bad-checksum.bin", "invalid", "not-appended"],
     ["bad-sha256.bin", "valid", "invalid"],
   ]) {
-    const [oracle, rea] = await Promise.all([
+    const [oracle, magnt] = await Promise.all([
       imageInfo(path(name)),
       inspect(path(name)),
     ]);
-    assertAgrees(name, oracle, rea);
-    assert.equal(rea.root.checksum.status, checksum, name);
-    assert.equal(rea.root.appended_sha256.status, sha256, name);
+    assertAgrees(name, oracle, magnt);
+    assert.equal(magnt.root.checksum.status, checksum, name);
+    assert.equal(magnt.root.appended_sha256.status, sha256, name);
     report.images.push({ name, checksum, sha256 });
   }
   const truncatedOracle = await imageInfo(path("truncated.bin")).then(
@@ -318,7 +318,7 @@ const verify = async () => {
   if (xtensa === undefined)
     report.images.push({
       name: "app-esp32.bin",
-      skipped: "REA_XTENSA_ESP32_GCC is unset",
+      skipped: "MAGNT_XTENSA_ESP32_GCC is unset",
     });
   else {
     await execute(
@@ -343,18 +343,18 @@ const verify = async () => {
       path("app-esp32.bin"),
       appDescriptor,
     );
-    const [oracle, rea] = await Promise.all([
+    const [oracle, magnt] = await Promise.all([
       imageInfo(path("app-esp32.bin")),
       inspect(path("app-esp32.bin")),
     ]);
-    assertAgrees("app-esp32.bin", oracle, rea);
-    assert.deepEqual(rea.root.chip, {
+    assertAgrees("app-esp32.bin", oracle, magnt);
+    assert.deepEqual(magnt.root.chip, {
       target: "esp32",
       isa: "xtensa",
       source: "ESP-IDF v6.1",
     });
     assert.deepEqual(
-      rea.segments.map(
+      magnt.segments.map(
         ({ format_metadata: segment }) => segment.classification,
       ),
       ["mapped", "loaded", "loaded", "not-loaded", "mapped"],
@@ -362,7 +362,7 @@ const verify = async () => {
     report.images.push({
       name: "app-esp32.bin",
       compiler: xtensaVersion,
-      segments: rea.segments.map(
+      segments: magnt.segments.map(
         ({ format_metadata: segment }) =>
           `${segment.index}:0x${segment.load_addr.toString(16)}:${segment.classification}`,
       ),
@@ -384,7 +384,7 @@ const verify = async () => {
     path("esp8266-v3.bin"),
     esp8266App,
   ]);
-  const unnamed = /REA reads an ESP8266 image only when the caller names/u;
+  const unnamed = /magnt reads an ESP8266 image only when the caller names/u;
   const v3Oracle = await imageInfo(path("esp8266-v3.bin"), "esp8266");
   assert.ok((v3Oracle.segments[0]?.address ?? 0) >= 0x4020_0000);
   assert.match(await refusal(path("esp8266-v3.bin")), unnamed);
@@ -425,19 +425,19 @@ const verify = async () => {
       .equals(v3Bytes.subarray(v3.root.image_end)),
     "esp8266-v3.bin appended SHA-256",
   );
-  for (const [name, rea] of [
+  for (const [name, magnt] of [
     ["esp8266-0x00000.bin", v1],
     ["esp8266-v3.bin", v3],
   ])
     report.images.push({
       name,
       selected: "esp8266-image",
-      segments: rea.segments.map(
+      segments: magnt.segments.map(
         ({ format_metadata: segment }) =>
           `${segment.index}:0x${segment.load_addr.toString(16)}:${segment.classification}`,
       ),
-      checksum: rea.root.checksum.status,
-      coverage: rea.inventory.coverage.status,
+      checksum: magnt.root.checksum.status,
+      coverage: magnt.inventory.coverage.status,
     });
 
   const flippedV1 = Buffer.from(await readFile(esp8266Image));

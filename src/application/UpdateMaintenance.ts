@@ -86,7 +86,7 @@ export const unresolvedMaintenanceClients = (
 export const unresolvedMaintenanceRemediation = (
   unresolved: readonly UnresolvedMaintenanceClient[],
 ): string =>
-  `REA did not maintain ${unresolved.length === 1 ? "one client" : `${String(unresolved.length)} clients`} whose registration it cannot update: ${unresolved.map(unresolvedRegistrationDetail).join(" ")}`;
+  `magnt did not maintain ${unresolved.length === 1 ? "one client" : `${String(unresolved.length)} clients`} whose registration it cannot update: ${unresolved.map(unresolvedRegistrationDetail).join(" ")}`;
 
 const unavailableMaintenance = (
   remediation: string,
@@ -247,7 +247,7 @@ export const planIntegrationMaintenance = async (
       )
     )
       return unavailableMaintenance(
-        "The updated setup plan included an integration outside the existing REA maintenance scope.",
+        "The updated setup plan included an integration outside the existing magnt maintenance scope.",
         scope,
       );
     return {

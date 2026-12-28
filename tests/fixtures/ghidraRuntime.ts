@@ -59,7 +59,7 @@ export const launchOwnedGhidraFixture = async (launch: GhidraLaunchSession) => {
     arguments: [fileURLToPath(new URL("./fakeGhidra.mjs", import.meta.url))],
     runId: launch.runId,
     env: {
-      REA_GHIDRA_FIXTURE_CONFIG: JSON.stringify({
+      MAGNT_GHIDRA_FIXTURE_CONFIG: JSON.stringify({
         endpointPath: launch.endpointPath,
         token: launch.token,
         runId: launch.runId,

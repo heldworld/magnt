@@ -92,7 +92,7 @@ describe("MCP target-content framing", () => {
     async ({ scope, lifecycle }) => {
       const { client } = await connect({
         ...process.env,
-        REA_MCP_TOOL_FAMILIES: scope,
+        MAGNT_MCP_TOOL_FAMILIES: scope,
       });
       const instructions = client.getInstructions() ?? "";
       const names = (await client.listTools()).tools.map(({ name }) => name);
@@ -105,7 +105,7 @@ describe("MCP target-content framing", () => {
       } else {
         expect(instructions).not.toContain("close_binary");
         expect(instructions).toMatch(
-          /cannot list Unknowns or export an Evidence bundle.*include session before starting.*restart.*unsaved.*restart REA/iu,
+          /cannot list Unknowns or export an Evidence bundle.*include session before starting.*restart.*unsaved.*restart magnt/iu,
         );
       }
     },
@@ -115,31 +115,31 @@ describe("MCP target-content framing", () => {
 it("reuses the full catalog and instructions when all families are explicit", async () => {
   const unscoped = await connect({});
   const all = await connect({
-    REA_MCP_TOOL_FAMILIES: TOOL_FAMILY_IDS.join(","),
+    MAGNT_MCP_TOOL_FAMILIES: TOOL_FAMILY_IDS.join(","),
   });
   expect(all.catalog).toBe(unscoped.catalog);
   expect(unscoped.client.getInstructions()).not.toContain(
-    "REA_MCP_TOOL_FAMILIES",
+    "MAGNT_MCP_TOOL_FAMILIES",
   );
   expect(all.client.getInstructions()).toBe(unscoped.client.getInstructions());
 });
 
 it("maps native tasks without advertising omitted tools as callable", async () => {
   const { client: metadata } = await connect({
-    REA_MCP_TOOL_FAMILIES: " native, artifact,session, native ",
+    MAGNT_MCP_TOOL_FAMILIES: " native, artifact,session, native ",
   });
   const instructions = metadata.getInstructions();
   expect(instructions).toContain(
-    "REA_MCP_TOOL_FAMILIES=native,artifact,session ",
+    "MAGNT_MCP_TOOL_FAMILIES=native,artifact,session ",
   );
   expect(instructions).toContain("enhanced (function analysis, value tracing)");
   expect(instructions).toContain("application (result pages)");
   expect(instructions).toContain("direct (search, pseudocode)");
   expect(instructions).toContain("#choosing-families-for-common-workflows");
-  expect(instructions).toContain("restart REA");
+  expect(instructions).toContain("restart magnt");
   const names = (await metadata.listTools()).tools.map(({ name }) => name);
   const { client: analysis } = await connect({
-    REA_MCP_TOOL_FAMILIES: "session,enhanced,application",
+    MAGNT_MCP_TOOL_FAMILIES: "session,enhanced,application",
   });
   const enabled = (await analysis.listTools()).tools.map(({ name }) => name);
   for (const name of [
@@ -152,7 +152,9 @@ it("maps native tasks without advertising omitted tools as callable", async () =
     expect(enabled).toContain(name);
   }
   expect(enabled).not.toContain("procedure_pseudo_code");
-  const { client: direct } = await connect({ REA_MCP_TOOL_FAMILIES: "direct" });
+  const { client: direct } = await connect({
+    MAGNT_MCP_TOOL_FAMILIES: "direct",
+  });
   expect((await direct.listTools()).tools.map(({ name }) => name)).toEqual(
     expect.arrayContaining(["search_procedures", "procedure_pseudo_code"]),
   );
@@ -166,7 +168,7 @@ it.each([
   async ({ scope, runtimeSettings }) => {
     const { client } = await connect({
       ...process.env,
-      REA_MCP_TOOL_FAMILIES: scope,
+      MAGNT_MCP_TOOL_FAMILIES: scope,
     });
     const instructions = client.getInstructions() ?? "";
     const names = (await client.listTools()).tools.map(({ name }) => name);
@@ -176,7 +178,7 @@ it.each([
     } else {
       expect(instructions).not.toContain("update_analysis_settings");
       expect(instructions).not.toContain("inspect_analysis_settings");
-      expect(instructions).toMatch(/application to REA_MCP_TOOL_FAMILIES/iu);
+      expect(instructions).toMatch(/application to MAGNT_MCP_TOOL_FAMILIES/iu);
     }
   },
 );
@@ -188,7 +190,7 @@ describe("MCP fixed-target scope guidance", () => {
         kind: "fixed",
         analysis: { execute: () => Promise.resolve(observed(null)) },
       },
-      { environment: { ...process.env, REA_MCP_TOOL_FAMILIES: scope } },
+      { environment: { ...process.env, MAGNT_MCP_TOOL_FAMILIES: scope } },
     );
     const client = await linkFixtureClient(server, {
       name: "fixed-target-scope",
@@ -206,7 +208,7 @@ describe("MCP fixed-target scope guidance", () => {
     async ({ scope, dossier }) => {
       const client = await connectFixedTarget(scope);
       const instructions = client.getInstructions() ?? "";
-      expect(instructions).toContain(`REA_MCP_TOOL_FAMILIES=${scope} `);
+      expect(instructions).toContain(`MAGNT_MCP_TOOL_FAMILIES=${scope} `);
       expect(instructions).not.toContain("open_binary");
       expect(instructions).not.toContain("cannot list Unknowns");
       const names = (await client.listTools()).tools.map(({ name }) => name);
@@ -335,8 +337,8 @@ it.each([
   "guides a missing target using the advertised scope ($scope)",
   async ({ scope, sessionAvailable }) => {
     const environment = { ...process.env };
-    if (scope === undefined) delete environment.REA_MCP_TOOL_FAMILIES;
-    else environment.REA_MCP_TOOL_FAMILIES = scope;
+    if (scope === undefined) delete environment.MAGNT_MCP_TOOL_FAMILIES;
+    else environment.MAGNT_MCP_TOOL_FAMILIES = scope;
     const { client } = await connect(environment);
     const names = (await client.listTools()).tools.map(({ name }) => name);
     expect(names.includes("open_binary")).toBe(sessionAvailable);
@@ -357,7 +359,7 @@ it.each([
     expect(misdirected.remediation.action).toMatch(
       sessionAvailable
         ? /^No app is open\..*call open_binary.*local path/iu
-        : /^No target is open, and this MCP connection does not advertise open_binary\..*add session to REA_MCP_TOOL_FAMILIES.*restart/iu,
+        : /^No target is open, and this MCP connection does not advertise open_binary\..*add session to MAGNT_MCP_TOOL_FAMILIES.*restart/iu,
     );
     if (sessionAvailable) {
       expect(error.remediation.action).toMatch(
@@ -366,7 +368,7 @@ it.each([
     } else {
       expect(error.message).toMatch(/does not advertise open_binary/iu);
       expect(error.remediation.action).toMatch(
-        /add session to REA_MCP_TOOL_FAMILIES.*restart.*call open_binary/iu,
+        /add session to MAGNT_MCP_TOOL_FAMILIES.*restart.*call open_binary/iu,
       );
       await expect(
         client.callTool({ name: "open_binary", arguments: { path: "/tmp/x" } }),
@@ -381,7 +383,7 @@ it("warns that retained evidence does not survive the scoped restart", async () 
   await writeFile(path, peExportImage({}));
   const { client: before } = await connect({
     ...process.env,
-    REA_MCP_TOOL_FAMILIES: "direct,native,application",
+    MAGNT_MCP_TOOL_FAMILIES: "direct,native,application",
   });
   const observed = await before.callTool({
     name: "inspect_native_exports",
@@ -415,7 +417,7 @@ it("warns that retained evidence does not survive the scoped restart", async () 
 
   const { client: after } = await connect({
     ...process.env,
-    REA_MCP_TOOL_FAMILIES: "session,direct,native,application",
+    MAGNT_MCP_TOOL_FAMILIES: "session,direct,native,application",
   });
   const missing = parseMcpToolError(
     await after.callTool({ name: "inspect_analysis_view", arguments: view }),

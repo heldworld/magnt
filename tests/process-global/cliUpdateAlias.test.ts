@@ -87,9 +87,9 @@ const serve = async (
 };
 
 it("uses the selected environment snapshot when serving the update alias directly", async () => {
-  const selected = { REA_SELECTED_UPDATE: "original" };
+  const selected = { MAGNT_SELECTED_UPDATE: "original" };
   const cli = createCli(selected);
-  selected.REA_SELECTED_UPDATE = "changed";
+  selected.MAGNT_SELECTED_UPDATE = "changed";
 
   const result = await serve(cli, ["--format", "json", "--update"]);
 
@@ -103,7 +103,7 @@ it("uses the selected environment snapshot when serving the update alias directl
   expect(mocks.host).toHaveBeenCalledExactlyOnceWith(
     undefined,
     undefined,
-    { REA_SELECTED_UPDATE: "original" },
+    { MAGNT_SELECTED_UPDATE: "original" },
     HOST_PLATFORM.platform,
   );
   expect(mocks.dependencyInstall).not.toHaveBeenCalled();

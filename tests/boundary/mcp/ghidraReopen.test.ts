@@ -125,7 +125,7 @@ const connectGhidra = async (checkpointDirectory?: string) => {
     GHIDRA_INSTALL_DIR: "/fixture/ghidra_12.2_PUBLIC",
     ...(checkpointDirectory === undefined
       ? {}
-      : { REA_GHIDRA_CHECKPOINT_DIR: checkpointDirectory }),
+      : { MAGNT_GHIDRA_CHECKPOINT_DIR: checkpointDirectory }),
   });
   if (!config.ok) throw config.error;
   const launcher = new FixtureLauncher();

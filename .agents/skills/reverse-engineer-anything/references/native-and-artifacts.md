@@ -26,7 +26,7 @@ behavior candidates, with runtime behavior unknown unless separately observed.
 For a matching representation refusal, inspect `details.limit` and raise
 `native.matching_representation_bytes` with `update_analysis_settings` before
 retrying the unchanged MCP request. CLI launch seed:
-`REA_NATIVE_MATCHING_REPRESENTATION_BYTES`. The default is 96 MiB; the policy
+`MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES`. The default is 96 MiB; the policy
 range is 1 byte to 1 GiB and does not bound process RSS. Keep the complete
 inventories: splitting them changes global name/body uniqueness.
 
@@ -64,7 +64,7 @@ See [desktop installations](https://github.com/morluto/rea/blob/main/docs/deskto
 
 ## Release exposure
 
-Use `audit_release_exposure` (`rea audit-release-exposure PATH`) when the question is what static analysis of a shipped `.app`, install directory, ASAR, or executable recovers. Each check has a stable id, a status, the observation behind it, and fixed remediation. Unknown and unassessed checks stay in the report. The report does not establish that the application is secure.
+Use `audit_release_exposure` (`magnt audit-release-exposure PATH`) when the question is what static analysis of a shipped `.app`, install directory, ASAR, or executable recovers. Each check has a stable id, a status, the observation behind it, and fixed remediation. Unknown and unassessed checks stay in the report. The report does not establish that the application is secure.
 
 `text.credential_markers` reports a rule id and location only. Matched bytes, previews, lengths, and hashes of matched bytes are omitted.
 
@@ -526,7 +526,7 @@ index access, or target execution is required. The CLI equivalent is
 `record` state: only `verified` means the bytes were hashed and matched;
 `hash-mismatch`, `size-mismatch` and `not-listed` are findings to report,
 `not-verified` means nothing was compared, and `record-signature` marks a
-`RECORD.jws` or `RECORD.p7s` file, which `RECORD` leaves out by design and REA
+`RECORD.jws` or `RECORD.p7s` file, which `RECORD` leaves out by design and magnt
 does not verify. Entries in `rows_without_member`
 are files `RECORD` lists that the archive lacks. `verified` shows agreement
 with the wheel's own `RECORD`, not with a publisher or index; compare the
@@ -583,9 +583,9 @@ are not inspected. See
 
 Use `inspect_yara_matches` when the caller supplies YARA rule files and asks
 which rules match one explicit local file. It runs the installed YARA command
-(`REA_YARA_COMMAND`, else `yara`, else YARA-X `yr` on `PATH`; `implementation`
+(`MAGNT_YARA_COMMAND`, else `yara`, else YARA-X `yr` on `PATH`; `implementation`
 says which) with an argument list, never a shell,
-and needs no `open_binary`. REA ships no rules and downloads nothing; do not
+and needs no `open_binary`. magnt ships no rules and downloads nothing; do not
 write or fetch rules unless asked. The CLI equivalent is
 `inspect-yara-matches PATH --rule-paths RULE`. Cite the file SHA-256 and each
 rule file SHA-256 with the matched rules, tags, meta, and string offsets.
@@ -602,14 +602,14 @@ says nothing about why. See
 
 Use `inspect_sqlite_database` with an explicit local database snapshot for its
 schema and optional rows from one exact ordinary table. It needs the native
-`DatabaseSync.limits` API, so it is unavailable when REA runs on Node.js 22.x. It also consumes the
+`DatabaseSync.limits` API, so it is unavailable when magnt runs on Node.js 22.x. It also consumes the
 existing sibling `-wal`; retain both original digests when citing its result.
 Default output is a compact inventory; a selected table expands only its own
 schema and samples 20 rows. Select `columns` to avoid irrelevant or large cells,
 and request `schema_scope: "database"` only for complete schema details.
 Choose `row_limit` when a finite sample is useful and keep truncation and
 unspecified row order explicit. Virtual tables, shadow tables and views are
-schema facts, not row-read targets. REA inspects private copies and leaves
+schema facts, not row-read targets. magnt inspects private copies and leaves
 the source files untouched; obtain a coherent quiescent database/WAL snapshot
 before inspection. See [SQLite snapshots](https://github.com/morluto/rea/blob/main/docs/guides/data/sqlite-databases.md).
 
@@ -671,7 +671,7 @@ For exact core-module import/export differences, use `compare_wasm_interfaces`
 with two complete inspection Evidence records (or current-session retained
 references) and explicit scope. Preserve unknown types/duplicate names; static
 interface equality is not runtime compatibility. CLI accepts complete inline
-Evidence in `rea compare-wasm-interfaces input.json --json`, or exact references
+Evidence in `magnt compare-wasm-interfaces input.json --json`, or exact references
 with `--evidence-bundle /absolute/path/evidence.json`. Use the complete parent
 ID when the inspection returned a summary.
 
@@ -750,7 +750,7 @@ run, use `observe_native_calls` with explicit breakpoints and a bounded
 runs and may change files or use the network. Hardened-runtime targets need the
 `get-task-allow` entitlement.
 Function breakpoints use exact LLDB runtime names: pass an `inspect_macho` export
-or import `runtime_name` (`main`), not its symbol-table `name` (`_main`). REA does
+or import `runtime_name` (`main`), not its symbol-table `name` (`_main`). magnt does
 not translate breakpoint names. Set `module` to the image
 file name when selecting that image only; otherwise loaded system images also
 match. Inspect retained locations and module paths before attributing a call.
@@ -783,7 +783,7 @@ queries distinguish initial analysis from an actually restored packed Program;
 do not infer that restoration happened merely because checkpoint mode is enabled.
 
 In ephemeral mode, choose a private absolute directory and set
-`REA_GHIDRA_CHECKPOINT_DIR` in the environment starting REA. Restart the MCP server
+`MAGNT_GHIDRA_CHECKPOINT_DIR` in the environment starting magnt. Restart the MCP server
 after changing that launch configuration; no current tool call or runtime
 analysis-setting update enables it. Stock ELF/PE/Mach-O imports on Linux/macOS
 are supported; see the [checkpoint setup and limitations](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#automatically-checkpoint-an-owned-ghidra-program).
@@ -794,14 +794,14 @@ later metadata edits; no separate save/restore tool is needed. Repair a reported
 save failure and retry close. Cancellation or process failure can lose edits
 after the last successful save; unfinished initial analysis cannot resume.
 Keep the same checkpoint configuration for later processes. Evidence/Unknown
-history and immutable REA query snapshots have separate persistence workflows.
+history and immutable magnt query snapshots have separate persistence workflows.
 
 ## Reuse caller-selected Ghidra analysis
 
-When the caller supplies an expanded project, configure `REA_GHIDRA_PROJECT_PATH`
-(the `.gpr` marker) and optionally `REA_GHIDRA_PROGRAM_NAME` (one root program),
+When the caller supplies an expanded project, configure `MAGNT_GHIDRA_PROJECT_PATH`
+(the `.gpr` marker) and optionally `MAGNT_GHIDRA_PROGRAM_NAME` (one root program),
 then restart/reconnect before `open_binary`. CLI uses the same configuration.
-REA opens only a fingerprint-bound owned copy with `-process -noanalysis -readOnly`;
+magnt opens only a fingerprint-bound owned copy with `-process -noanalysis -readOnly`;
 original project files are not opened by the engine or saved. Database edits,
 import overrides and repair scripts are unavailable in this mode. Treat original
 analysis completeness/settings as unknown and prior edits as caller-project state.
@@ -813,27 +813,27 @@ requires reopening for a fresh profile. See the
 
 `provider_timeout` during the first Ghidra query can cover import, auto-analysis,
 bridge startup, and readiness. The default 330,000 ms is configurable through
-`REA_GHIDRA_STARTUP_TIMEOUT_MS`; a smaller query still needs the same cold import.
+`MAGNT_GHIDRA_STARTUP_TIMEOUT_MS`; a smaller query still needs the same cold import.
 
 When the error names `ghidra.startup_timeout_ms`, call
 `update_analysis_settings` with `action: "set"` and a larger value within the
 reported bounds. Resolve retained cleanup before the next startup attempt.
-No REA restart is needed; an already accepted startup keeps its original
+No magnt restart is needed; an already accepted startup keeps its original
 budget. Follow the error's session-specific restart guidance, and preserve useful Evidence before closing
 and reopening the target when remediation requires that lifecycle step.
 
 For a per-function timeout, update `ghidra.decompile_timeout_seconds` and retry
 the same function on the existing Program. Explicit `null` removes that
 per-function deadline. Inspection is optional when the error supplies the
-setting and bounds. Runtime updates disappear when REA exits; environment
-changes only seed future REA processes.
+setting and bounds. Runtime updates disappear when magnt exits; environment
+changes only seed future magnt processes.
 
 The client's tool-call deadline must allow startup plus the requested query;
 server settings and progress notifications cannot override it. CLI analysis
 avoids the MCP client deadline, but retains the provider deadline. For example:
 
 ```sh
-REA_GHIDRA_STARTUP_TIMEOUT_MS=1800000 rea analyze /absolute/path/to/app.exe --provider ghidra --json
+MAGNT_GHIDRA_STARTUP_TIMEOUT_MS=1800000 magnt analyze /absolute/path/to/app.exe --provider ghidra --json
 ```
 
 Thirty minutes is an example budget, not a completion guarantee. Keep host CPU
@@ -845,7 +845,7 @@ timeout does not establish complete analysis or absence of code. See the
 
 ## Bridge request ceiling
 
-Hopper and Cutter share `REA_BRIDGE_MAX_REQUEST_BYTES`. Unset, both sides use
+Hopper and Cutter share `MAGNT_BRIDGE_MAX_REQUEST_BYTES`. Unset, both sides use
 16777216 bytes. The payload budget excludes the terminating LF. A decimal
 integer from 7464 to 536870887 raises or lowers that ceiling. The floor fits
 the largest bounded symbol-name command. A tight Cutter status still returns
@@ -856,7 +856,7 @@ the framing LF still fits. Cutter measures, signs, and writes a fitting
 response in bounded chunks. The bridge searches only the newly read bytes
 for the framing LF. The client unescapes each socket chunk into one response
 string before parsing it, so this ceiling does not keep the paged wire frame
-and another concatenated copy. Invalid values are configuration errors and do not fall back to 16777216. `bridge.max_request_bytes` can be changed at runtime with `update_analysis_settings`. The launch seed is `REA_BRIDGE_MAX_REQUEST_BYTES`. Start Hopper or Cutter from that same environment so the bridge keeps the ceiling it started with until that bridge starts again. An out-of-band bridge
+and another concatenated copy. Invalid values are configuration errors and do not fall back to 16777216. `bridge.max_request_bytes` can be changed at runtime with `update_analysis_settings`. The launch seed is `MAGNT_BRIDGE_MAX_REQUEST_BYTES`. Start Hopper or Cutter from that same environment so the bridge keeps the ceiling it started with until that bridge starts again. An out-of-band bridge
 without the setting stays at 16777216 bytes. The client reports that mismatch
 during discovery only after the hello proves a live authenticated bridge, and
 does not send a status request or the command. A stale descriptor is ignored.
@@ -938,7 +938,7 @@ alternatives. Null collections remain unrecorded or inapplicable; paging does
 not upgrade unsupported verification. CLI requires `--evidence_output` for
 summary delivery so complete source Evidence remains accessible.
 
-For Ghidra decompilation, `procedure_pseudo_code` also accepts `procedure: "file-offset:0x..."`; CLI `rea decompile <path> --file-offset=0x... --provider ghidra` resolves the source byte offset internally. An unresolved 0x-prefixed numeric procedure selector also falls back to a unique file mapping. Existing symbols and analysis addresses win; multiple mappings fail as ambiguous. Preserve the returned file-offset and address locations and raw selection observations. ELF virtual addresses are distinct from file offsets; never assume an arbitrary offset plus image base is an analysis address.
+For Ghidra decompilation, `procedure_pseudo_code` also accepts `procedure: "file-offset:0x..."`; CLI `magnt decompile <path> --file-offset=0x... --provider ghidra` resolves the source byte offset internally. An unresolved 0x-prefixed numeric procedure selector also falls back to a unique file mapping. Existing symbols and analysis addresses win; multiple mappings fail as ambiguous. Preserve the returned file-offset and address locations and raw selection observations. ELF virtual addresses are distinct from file offsets; never assume an arbitrary offset plus image base is an analysis address.
 
 Complete function body ranges use inclusive ends and can contain gaps. Do not
 treat the enclosing span as code.
@@ -956,7 +956,7 @@ that a class is a root class or has no ivars.
 
 ## Managed PE/CLI
 
-Start with `inspect_managed_artifact`. REA's canonical managed inspection is
+Start with `inspect_managed_artifact`. magnt's canonical managed inspection is
 execution-free: do not claim it loaded, reflected, executed, or resolved the
 assembly. Keep managed/native boundaries and unavailable reconstruction facts
 explicit. A bring-your-own reconstruction oracle is separate from the canonical
@@ -1042,11 +1042,11 @@ inference.
 
 NativeAOT images can be PE/COFF, ELF, or Mach-O executables and shared
 libraries. Use file bytes and loader metadata rather than suffixes to identify
-them. For packaged apps, inventory/extract with REA's artifact tools and retain
+them. For packaged apps, inventory/extract with magnt's artifact tools and retain
 the exact contained image identity. PDB, ELF debug, or dSYM sidecars are
 additional evidence only when the provider accepts and matches them.
 
-REA has a built-in read-only snapshot parser for x64 PE targets with .NET 8 RTR
+magnt has a built-in read-only snapshot parser for x64 PE targets with .NET 8 RTR
 9.1 metadata. An optional headless Ghidra adapter adds database annotations and
 broader metadata recovery on Linux; it requires an explicitly configured
 NativeAOT JAR. These are separate routes. The built-in parser also runs on
@@ -1085,7 +1085,7 @@ provides them.
 Use `extract_artifact` when materialized files from a supported format are needed.
 It extracts the active target and accepts optional `integrity_policy`; see the [MCP contracts](https://github.com/morluto/rea/blob/main/docs/reference/mcp-contracts.md).
 It materializes all regular files into a fresh temporary directory chosen by
-REA. Symlinks and encrypted entries are inventory facts, not extractable files.
+magnt. Symlinks and encrypted entries are inventory facts, not extractable files.
 The result reports the materialized directory; callers do not choose the
 destination. No separate permission grant is needed.
 
@@ -1107,7 +1107,7 @@ flag. Unsupported hosts or mount failures remain explicit limitations; do not
 claim child inventory when only root identity is available. DMG extraction is
 unavailable through `extract_artifact`. To access DMG files on macOS, create a
 read-only mount with your own tools, select files from that mount for analysis,
-and detach the mount you created when finished. REA's inspection mount is
+and detach the mount you created when finished. magnt's inspection mount is
 temporary, not a retained export of the image's contents.
 
 For headerless DOS COM, explicitly open with `format: "dos-com"` (CLI
@@ -1120,9 +1120,9 @@ ComLoader rejects records `loader: "BinaryLoader"`, `load_address: "1000:0100"`
 analysis. PSP contents, stack, and device state remain unmodeled. See [DOS guide](https://github.com/morluto/rea/blob/main/docs/providers/ghidra-dos.md).
 
 Use `inspect_byte_entropy` to triage high- and low-entropy ranges before extraction,
-`inspect_file_strings` (`rea inspect-file-strings PATH`) to list printable UTF-8
+`inspect_file_strings` (`magnt inspect-file-strings PATH`) to list printable UTF-8
 and UTF-16 strings of any file with exact byte offsets,
-and `inspect_firmware_architecture_candidates` (`rea inspect-firmware-architecture-candidates PATH`)
+and `inspect_firmware_architecture_candidates` (`magnt inspect-firmware-architecture-candidates PATH`)
 when a firmware blob's CPU family, endianness, or Cortex-M `base_address` is
 unknown: it checks CRC-verified uImage headers, embedded ELF `e_machine`
 consensus (`mixed` without a strict majority), M-profile vector tables with a load
@@ -1130,14 +1130,14 @@ base checked against the program's own function pointers, and aligned prologue/r
 It also finds an ELF dynamic table left by `objcopy -O binary` from a PIE and
 reports the load base, dynamic symbols and relocations it implies.
 See [firmware CPU candidates](https://github.com/morluto/rea/blob/main/docs/guides/firmware/firmware-architecture-candidates.md).
-Also use `inspect_firmware_vector_table` (`rea inspect-firmware-vector-table PATH --architecture ARCH --base-address HEX`)
+Also use `inspect_firmware_vector_table` (`magnt inspect-firmware-vector-table PATH --architecture ARCH --base-address HEX`)
 to decode ARM M-profile exception/IRQ tables for the raw-image variant names
 (`armv6-m` through `armv8.1-m.main`)
 or RISC-V `mtvec` jump slots, flag clear Thumb bit-0 anomalies and shared dummy
 handlers, and optionally bind CMSIS-SVD `<interrupt>` names via `svd_xml`.
 See [firmware vector tables](https://github.com/morluto/rea/blob/main/docs/guides/firmware/firmware-vector-tables.md).
 For raw firmware at a known `base_address`, use `inspect_firmware_mmio`
-(`rea inspect-firmware-mmio PATH --architecture ARCH --base-address HEX [--svd-xml XML] [--detail summary]`)
+(`magnt inspect-firmware-mmio PATH --architecture ARCH --base-address HEX [--svd-xml XML] [--detail summary]`)
 to find the peripheral addresses the code accesses: literal-pool loads for
 `arm-thumb`, `arm-a32` and `xtensa`, and split-immediate pairs for `riscv32`/`riscv64`,
 `mips32le`/`mips32be`, `ppc32be` and `arm64`, attributed to optional CMSIS-SVD
@@ -1145,13 +1145,13 @@ peripherals and registers or architectural blocks. Page retained `accesses` and
 `peripheral_groups` with `inspect_analysis_view` kind `firmware-mmio`.
 See [firmware MMIO access disassembly](https://github.com/morluto/rea/blob/main/docs/guides/firmware/firmware-mmio.md).
 For ESP32/ESP8266 flash dumps or carved `partitions/nvs.bin` files (`esp-nvs`), use
-`inspect_esp_nvs` (`rea inspect-esp-nvs PATH [--partition-offset N] [--partition-bytes N]`)
+`inspect_esp_nvs` (`magnt inspect-esp-nvs PATH [--partition-offset N] [--partition-bytes N]`)
 to decode ESP-IDF v1/v2 Non-Volatile Storage pages, CRC32 checksums, namespaces,
 strings, integers, floats, and multi-chunk v2 blobs, marking older copies of a
 key `superseded`; encrypted NVS entries are not decrypted. See [ESP-IDF NVS partitions](https://github.com/morluto/rea/blob/main/docs/guides/firmware/esp-nvs.md).
 When analyzing disassembled bootloaders, RTOS handlers, kernels, or BIOS/UEFI
 functions in an open target, use `inspect_procedure_hardware_instructions`
-(`rea inspect-procedure-hardware-instructions TARGET PROCEDURE --hardware-architecture ARCH`)
+(`magnt inspect-procedure-hardware-instructions TARGET PROCEDURE --hardware-architecture ARCH`)
 to extract non-MMIO hardware channels (`MRS`/`MSR`, `CPSID`, `MCR`/`MRC`,
 RISC-V `csrr*`, Xtensa `rsr`/`wsr`, MIPS `mfc0`/`mtc0`, x86 `in`/`out` and
 `rdmsr`/`wrmsr`/`cr*`). See [hardware instruction channels](https://github.com/morluto/rea/blob/main/docs/guides/firmware/hardware-instruction-channels.md).
@@ -1184,10 +1184,10 @@ split a banked image into bank files and open each at its code address (`0x0`
 for complete 64 KiB banks, the window address for paged banks). The entry byte
 must decode as an instruction. Bank-switch thunks and Keil `?C?CCASE` switch
 arms are not followed by auto-analysis; supply their targets as function seeds
-through `REA_GHIDRA_SEED_FILE`. The seed path is fixed when the CLI or MCP
+through `MAGNT_GHIDRA_SEED_FILE`. The seed path is fixed when the CLI or MCP
 server starts and applies to every Ghidra target it opens; its contents are
 read when a target is opened and must not change while that session is open
-(`seed_changed`). Prefer one CLI call per bank (`rea decompile`, `rea function`)
+(`seed_changed`). Prefer one CLI call per bank (`magnt decompile`, `magnt function`)
 over a shared MCP server. Seeds derived from byte patterns are inferences;
 confirm each in the disassembly before citing it. Windows Ghidra P0 admits raw images only for `6502`. See [raw binary guide](https://github.com/morluto/rea/blob/main/docs/providers/raw-binary.md).
 
@@ -1223,7 +1223,7 @@ source Evidence and coverage when the match remains ambiguous.
 ## Offline PE resource inventory
 
 Use `inspect_pe_resources` with an absolute `path`, or
-`rea inspect-pe-resources ./selected.exe --json`, for portable PE32/PE32+
+`magnt inspect-pe-resources ./selected.exe --json`, for portable PE32/PE32+
 resource inspection without opening a native target. Preserve returned Evidence:
 type/name/language IDs and UTF-16 names, original directory/data/payload ranges,
 code pages, payload hashes and static icon-group references. Same-language icon
@@ -1235,7 +1235,7 @@ Windows resource loading. Consult the budgets and supported tree profile in
 ## Offline PE and ELF export tables
 
 Use `inspect_native_exports` with an absolute `path`, or
-`rea inspect-native-exports ./libexample.so --json`, to read a PE export
+`magnt inspect-native-exports ./libexample.so --json`, to read a PE export
 directory or ELF dynamic symbol table on any host without opening a native
 target. Ordinal-only, forwarded and hidden-version exports stay distinct;
 partial or unsupported coverage means the inventory is incomplete, not that

@@ -41,7 +41,7 @@ cliTest.for(["pipe", "capacity"] as const)(
       environment: {
         GHIDRA_INSTALL_DIR: install,
         JAVA_HOME: javaHome,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.exitCode, `${result.stdout}\n${result.stderr}`).toBe(1);

@@ -31,7 +31,7 @@ it.each([
         ? {
             mcp: {
               servers: {
-                rea: {
+                magnt: {
                   type: "local",
                   command: ownedCommand,
                   disabled: false,
@@ -41,15 +41,15 @@ it.each([
           }
         : {
             mcp: {
-              rea: { type: "local", command: ownedCommand, enabled: true },
+              magnt: { type: "local", command: ownedCommand, enabled: true },
             },
           },
     );
     const upperRow = { command: ["/usr/bin/false"] };
     const partial = JSON.stringify(
       dialect === "native"
-        ? { mcp: { servers: { rea: upperRow } } }
-        : { mcp: { rea: upperRow } },
+        ? { mcp: { servers: { magnt: upperRow } } }
+        : { mcp: { magnt: upperRow } },
     );
     await writeFile(lower, owned);
     await writeFile(upper, partial);
@@ -68,7 +68,7 @@ it.each([
         ),
         undefined,
         HOST_PLATFORM.platform,
-      )?.servers.rea;
+      )?.servers.magnt;
     const before = await effective();
     expect(before).toEqual(
       dialect === "native"
@@ -95,14 +95,14 @@ it.each([
     );
     if (status === "failed") {
       expect(await readFile(lower, "utf8")).toBe(owned);
-      await expect(access(`${lower}.rea.backup`)).rejects.toMatchObject({
+      await expect(access(`${lower}.magnt.backup`)).rejects.toMatchObject({
         code: "ENOENT",
       });
     } else {
       expect(JSON.parse(await readFile(lower, "utf8"))).toEqual({
         mcp: { servers: {} },
       });
-      expect(await readFile(`${lower}.rea.backup`, "utf8")).toBe(owned);
+      expect(await readFile(`${lower}.magnt.backup`, "utf8")).toBe(owned);
     }
     expect(await readFile(upper, "utf8")).toBe(partial);
     expect(await effective()).toEqual(before);
@@ -116,12 +116,14 @@ it("preflights a foreign legacy registration across OpenCode layers before remov
   const lower = join(directory, "opencode.json");
   const upper = join(directory, "opencode.jsonc");
   const legacy = JSON.stringify({
-    mcp: { rea: { type: "local", command: ["/usr/bin/false"], enabled: true } },
+    mcp: {
+      magnt: { type: "local", command: ["/usr/bin/false"], enabled: true },
+    },
   });
   const native = JSON.stringify({
     mcp: {
       servers: {
-        rea: { type: "local", command: ownedCommand, disabled: false },
+        magnt: { type: "local", command: ownedCommand, disabled: false },
       },
     },
   });
@@ -142,10 +144,10 @@ it("preflights a foreign legacy registration across OpenCode layers before remov
   );
   expect(await readFile(lower, "utf8")).toBe(legacy);
   expect(await readFile(upper, "utf8")).toBe(native);
-  await expect(access(`${lower}.rea.backup`)).rejects.toMatchObject({
+  await expect(access(`${lower}.magnt.backup`)).rejects.toMatchObject({
     code: "ENOENT",
   });
-  await expect(access(`${upper}.rea.backup`)).rejects.toMatchObject({
+  await expect(access(`${upper}.magnt.backup`)).rejects.toMatchObject({
     code: "ENOENT",
   });
 
@@ -158,13 +160,13 @@ it("preflights a foreign legacy registration across OpenCode layers before remov
   expect(removed.items).toContainEqual(
     expect.objectContaining({ name: "opencode", status: "removed" }),
   );
-  expect(await readFile(upper, "utf8")).not.toContain('"rea"');
+  expect(await readFile(upper, "utf8")).not.toContain('"magnt"');
 
   await writeFile(lower, native);
   const foreignNative = JSON.stringify({
     mcp: {
       servers: {
-        rea: { type: "local", command: ["/usr/bin/false"], disabled: false },
+        magnt: { type: "local", command: ["/usr/bin/false"], disabled: false },
       },
     },
   });
@@ -174,7 +176,7 @@ it("preflights a foreign legacy registration across OpenCode layers before remov
     systemUninstallHost(home, undefined, environment),
   );
   expect(alreadyForeign.status).toBe("complete");
-  expect(await readFile(lower, "utf8")).not.toContain('"rea"');
+  expect(await readFile(lower, "utf8")).not.toContain('"magnt"');
   expect(await readFile(upper, "utf8")).toBe(foreignNative);
 
   await writeFile(
@@ -182,7 +184,7 @@ it("preflights a foreign legacy registration across OpenCode layers before remov
     JSON.stringify({
       mcp: {
         servers: {},
-        rea: { type: "local", command: ownedCommand, enabled: true },
+        magnt: { type: "local", command: ownedCommand, enabled: true },
       },
     }),
   );
@@ -191,6 +193,6 @@ it("preflights a foreign legacy registration across OpenCode layers before remov
     systemUninstallHost(home, undefined, environment),
   );
   expect(legacyAlreadyForeign.status).toBe("complete");
-  expect(await readFile(lower, "utf8")).not.toContain('"rea"');
+  expect(await readFile(lower, "utf8")).not.toContain('"magnt"');
   expect(await readFile(upper, "utf8")).toBe(foreignNative);
 });

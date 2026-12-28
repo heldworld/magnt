@@ -233,7 +233,7 @@ it.each(["Cutter", "Hopper"] as const)(
         "update_analysis_settings",
       );
       expect(projected.remediation.action).toContain(
-        `REA_BRIDGE_MAX_REQUEST_BYTES to ${String(client)}`,
+        `MAGNT_BRIDGE_MAX_REQUEST_BYTES to ${String(client)}`,
       );
       expect(projected.remediation.action).toContain("restart");
     }
@@ -251,7 +251,7 @@ it("does not recommend an unadmitted peer ceiling", () => {
   );
   expect(projected.remediation.action).toContain("outside the admitted range");
   expect(projected.remediation.action).toContain(
-    "REA_BRIDGE_MAX_REQUEST_BYTES to 8192",
+    "MAGNT_BRIDGE_MAX_REQUEST_BYTES to 8192",
   );
   expect(projected.remediation.action).not.toContain(
     "Set bridge.max_request_bytes to 1 ",

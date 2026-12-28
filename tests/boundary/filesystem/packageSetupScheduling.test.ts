@@ -18,14 +18,14 @@ async function setupFixture(
   runWithStatus: Setup["commands"]["runWithStatus"],
 ) {
   const home = await createTestTempDirectory("rea-setup-scheduling-");
-  const cli = resolve("scripts/rea.mjs");
+  const cli = resolve("scripts/magnt.mjs");
   const amp = join(home, ".config", "amp");
   await mkdir(amp, { recursive: true });
   await writeFile(
     join(amp, "settings.json"),
     JSON.stringify({
       "amp.mcpServers": {
-        rea: { command: process.execPath, args: [cli, "mcp"] },
+        magnt: { command: process.execPath, args: [cli, "mcp"] },
       },
     }),
   );

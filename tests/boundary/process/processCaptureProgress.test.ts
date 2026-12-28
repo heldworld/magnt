@@ -108,7 +108,7 @@ const runCaptureCli = async (
 ): Promise<CliCapture> => {
   const child = spawn(
     process.execPath,
-    ["scripts/rea.mjs", "capture-process", scenarioPath, "--json"],
+    ["scripts/magnt.mjs", "capture-process", scenarioPath, "--json"],
     {
       stdio: ["ignore", "pipe", "pipe"],
       ...(options.env === undefined
@@ -310,7 +310,7 @@ itWithCaptureCapability(
         TMPDIR: missingTempRoot,
         TMP: missingTempRoot,
         TEMP: missingTempRoot,
-        REA_DARWIN_MODULE_CACHE_PATH: join(missingTempRoot, "modules"),
+        MAGNT_DARWIN_MODULE_CACHE_PATH: join(missingTempRoot, "modules"),
       },
     });
 

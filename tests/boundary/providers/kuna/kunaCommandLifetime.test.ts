@@ -11,10 +11,10 @@ import { AnalysisCleanupLease } from "./dist/resources/AnalysisCleanupLease.js";
 import { inspectKunaInstallation } from "./dist/kuna/KunaInstallation.js";
 import { KunaTargetCommands } from "./dist/kuna/KunaTargetCommands.js";
 import { HOST_PLATFORM } from "./dist/platform/HostPlatform.js";
-const fixture = JSON.parse(process.env.REA_TEST_KUNA_FIXTURE);
+const fixture = JSON.parse(process.env.MAGNT_TEST_KUNA_FIXTURE);
 const kunaResources = new ArtifactResourceScope();
 const installation = await inspectKunaInstallation(
-  { REA_KUNA_COMMAND: fixture.kuna, REA_KUNA_CACHE_DIR: fixture.cacheRoot },
+  { MAGNT_KUNA_COMMAND: fixture.kuna, MAGNT_KUNA_CACHE_DIR: fixture.cacheRoot },
   {
     platform: HOST_PLATFORM.platform,
     resourceScope: {
@@ -27,7 +27,7 @@ const installation = await inspectKunaInstallation(
 assert.equal(installation.ok, true);
 const controller = new AbortController();
 const commands = new KunaTargetCommands(fixture.target, { signal: controller.signal });
-const request = () => commands.run({ installation: installation.value, operation: "retention-probe", arguments: input => ["functions", input, "--json"], deadline: { setting: "REA_KUNA_TIMEOUT_MS", source: "setting", ms: 2000 }, outputBytes: 16384, signal: controller.signal });
+const request = () => commands.run({ installation: installation.value, operation: "retention-probe", arguments: input => ["functions", input, "--json"], deadline: { setting: "MAGNT_KUNA_TIMEOUT_MS", source: "setting", ms: 2000 }, outputBytes: 16384, signal: controller.signal });
 try {
   const capture = async () => {
     const result = await request();
@@ -64,7 +64,7 @@ test.skipIf(process.platform === "win32")(
         timeout: 10_000,
         env: {
           PATH: process.env.PATH,
-          REA_TEST_KUNA_FIXTURE: JSON.stringify({ kuna, cacheRoot, target }),
+          MAGNT_TEST_KUNA_FIXTURE: JSON.stringify({ kuna, cacheRoot, target }),
         },
       },
     );

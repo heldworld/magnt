@@ -165,7 +165,7 @@ try {
       console.log(
         "Changed file list exceeds the CI output limit. Running full typed lint.",
       );
-    const configuredThreads = Number(process.env.REA_OXLINT_THREADS);
+    const configuredThreads = Number(process.env.MAGNT_OXLINT_THREADS);
     const defaultUntypedThreads = Math.min(
       process.env.GITHUB_ACTIONS === "true" ? 4 : 2,
       availableParallelism(),

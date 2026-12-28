@@ -121,7 +121,7 @@ const ARTIFACT_VERIFIER_INPUTS = [
 ];
 
 const CLI_LAUNCHER_INPUTS = [
-  "scripts/rea.mjs",
+  "scripts/magnt.mjs",
   "scripts/lib/cli-compiled-runtime.mjs",
   "scripts/lib/cli-process-environment.mjs",
   "scripts/lib/runtime-admission.mjs",
@@ -508,7 +508,7 @@ const PATH_SCOPES = {
     ".codex-plugin/mcp.json",
     ".cursor-plugin/plugin.json",
     "mcp.json",
-    "assets/rea-plugin.png",
+    "assets/magnt-plugin.png",
     PACKAGE_COMMAND_VERIFIER_INPUTS,
     "scripts/lib/verify-package-listing.mjs",
     "scripts/lib/verifier-cleanup.mjs",
@@ -588,7 +588,7 @@ const PATH_SCOPES = {
     "src/android/AndroidTargetSnapshot.ts",
     "src/android/JadxMcpTransport.ts",
     "src/android/JadxWorkspaceRoot.ts",
-    "scripts/rea-android-workspace-guardian.mjs",
+    "scripts/magnt-android-workspace-guardian.mjs",
     "tests/acceptance/setup/homeDirectoryFallback.test.ts",
     "tests/acceptance/setup/skillPathRecoveryCli.test.ts",
     "tests/boundary/filesystem/javascriptApplicationWorkflows.test.ts",
@@ -1208,7 +1208,7 @@ const PATH_SCOPES = {
     "src/domain/android/**",
     "src/platform/HostPlatform.ts",
     "scripts/verify/android/**",
-    "scripts/rea-android-workspace-guardian.mjs",
+    "scripts/magnt-android-workspace-guardian.mjs",
     "scripts/lib/jadx-configuration-inspection.mjs",
   ],
   website: [
@@ -1217,7 +1217,7 @@ const PATH_SCOPES = {
     "scripts/read-authored-skill-manifest.mjs",
     "README*.md",
     "docs/readme/README*.md",
-    "docs/assets/rea-showcases.svg",
+    "docs/assets/magnt-showcases.svg",
     ".github/workflows/website-check.yml",
     ".github/workflows/website-contributors.yml",
     ".github/workflows/website-pages.yml",

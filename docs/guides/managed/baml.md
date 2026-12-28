@@ -2,7 +2,7 @@
 
 A WPF assembly compiles each XAML page, window and resource dictionary to BAML
 and embeds it in its `<Assembly>.g.resources` set. Use
-`rea inspect-baml view.baml --json` or MCP `inspect_baml` to decode one such
+`magnt inspect-baml view.baml --json` or MCP `inspect_baml` to decode one such
 document without loading WPF, .NET or the document's own assemblies.
 
 `inspect_artifact` recognises a file that starts with the MSBAML header as
@@ -11,10 +11,10 @@ of that header is recognised too, and `inspect_baml` reports it as truncated at
 `details.field: "header"`. To reach the BAML of an application:
 
 ```sh
-rea inspect-artifact App.exe --json
-rea extract-artifact App.exe --output-root /absolute/assembly --json
-rea extract-artifact /absolute/assembly/App.g.resources --output-root /absolute/views --json
-rea inspect-baml /absolute/views/views/mainwindow.baml --json
+magnt inspect-artifact App.exe --json
+magnt extract-artifact App.exe --output-root /absolute/assembly --json
+magnt extract-artifact /absolute/assembly/App.g.resources --output-root /absolute/views --json
+magnt inspect-baml /absolute/views/views/mainwindow.baml --json
 ```
 
 With detail omitted, the CLI and a retaining MCP session that offers
@@ -46,7 +46,7 @@ report and returns the summary without attempting inline delivery. Delivery
 detail does not change decoding, coverage or the per-call limits below.
 
 ```sh
-rea inspect-baml /absolute/views/views/mainwindow.baml --detail complete --json
+magnt inspect-baml /absolute/views/views/mainwindow.baml --detail complete --json
 ```
 
 The complete report contains:
@@ -105,13 +105,13 @@ writes such keys when `MergedDictionaries` holds an inline dictionary with a
 style that has no `x:Key`, or that names its `TargetType` before `x:Key`. It
 repeats the style's type key in the outer dictionary and moves the positions of
 the other keys there. WPF loads the document, but looks up the wrong value or
-none. REA assigns keys by their stored positions, lists the keys that match no
+none. magnt assigns keys by their stored positions, lists the keys that match no
 element in a limitation and marks coverage `partial`. Static resource
-references in that dictionary are stored per key, so REA shows them as
+references in that dictionary are stored per key, so magnt shows them as
 `#staticResource0` or similar instead of a name.
 
 A missing `class_name` can reflect record order. For example, run
-`rea inspect-baml view.baml --detail complete --json` on a document
+`magnt inspect-baml view.baml --detail complete --json` on a document
 with no explicit `x:Class` whose root uses type ID 7. Compare the
 `TypeInfo` declaration for `Demo.Window` with the root `ElementStart`.
 
@@ -163,7 +163,7 @@ With `max_text_bytes` named in the error, this retry returns all eight
 types for the example.
 
 ```sh
-rea inspect-baml ./app.baml --max-text-bytes 16384 --json
+magnt inspect-baml ./app.baml --max-text-bytes 16384 --json
 ```
 
 Raising `max_file_bytes` or requesting a summary leaves the decoding

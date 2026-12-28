@@ -11,7 +11,7 @@ import { executeWorkflowFixture } from "../../support/workflowGit.js";
 const script = fileURLToPath(
   new URL("../../../scripts/ci/test-history.mjs", import.meta.url),
 );
-const repository = "example/rea";
+const repository = "example/magnt";
 const repositoryId = 1;
 const now = Date.now();
 const headSha = "a".repeat(40);
@@ -174,13 +174,13 @@ async function invoke(
       'limited() { echo "gh: Too Many Requests (HTTP 429)" >&2; exit 1; }',
       'if [ "$4" = "$GH_LIMITED_ENDPOINT" ]; then limited; fi',
       'case "$4" in',
-      "  repos/example/rea/actions/artifacts)",
+      "  repos/example/magnt/actions/artifacts)",
       '    page="${10:-page=1}"',
       '    file="artifacts-${page#page=}"',
       '    if [ -f "$file.limited" ]; then limited; fi',
       '    if [ -f "$file.failed" ]; then exit 1; fi',
       '    if [ -f "$file" ]; then cat "$file"; else cat empty-artifacts; fi ;;',
-      "  repos/example/rea/actions/workflows/ci.yml/runs)",
+      "  repos/example/magnt/actions/workflows/ci.yml/runs)",
       '    if [ "$8" = "event=schedule" ]; then [ -f scheduled ] || exit 1; exec cat scheduled; fi',
       '    page="${12:-page=1}"',
       '    file="success-${page#page=}"',
@@ -349,7 +349,7 @@ it("checks missing and mismatched scheduled entries individually and keeps artif
   const { result, calls } = await invoke(
     [54, 53, 52, 51].map((id) => artifact(id)),
     {
-      53: run(53, { head_repository: { full_name: "fork/rea" } }),
+      53: run(53, { head_repository: { full_name: "fork/magnt" } }),
       52: run(52, { event: "workflow_dispatch" }),
     },
     {
@@ -406,7 +406,7 @@ it("keeps concurrent attempt proofs but starts no further lookups after a rate l
       scheduledRuns: ids.map((id) =>
         run(id, { conclusion: "failure", run_attempt: 1 }),
       ),
-      limitedEndpoint: "repos/example/rea/actions/runs/18/attempts/1/jobs",
+      limitedEndpoint: "repos/example/magnt/actions/runs/18/attempts/1/jobs",
       attemptJobs: { "17/1": portableJobs(17, 1), "16/1": portableJobs(16, 1) },
     },
   );
@@ -427,7 +427,7 @@ it.each(["artifacts", "workflows/ci.yml/runs"])(
       { 54: run(54) },
       {
         tier: "full",
-        limitedEndpoint: `repos/example/rea/actions/${endpoint}`,
+        limitedEndpoint: `repos/example/magnt/actions/${endpoint}`,
       },
     );
     expect(JSON.parse(result.stdout)).toEqual(noHistorySelection);
@@ -604,7 +604,7 @@ it("bounds run lookups to five artifacts even when inventory has more", async ()
 
 it.each([
   { repository: "owner/repo?per_page=100", repositoryId: "1" },
-  { repository: "example/rea", repositoryId: "not-an-id" },
+  { repository: "example/magnt", repositoryId: "not-an-id" },
 ])(
   "returns empty history without querying for an invalid repository identity: %j",
   async (identity) => {
@@ -760,7 +760,7 @@ it.each(["52", "52/attempts/1/jobs"])(
       },
       {
         tier: "full",
-        limitedEndpoint: `repos/example/rea/actions/runs/${endpoint}`,
+        limitedEndpoint: `repos/example/magnt/actions/runs/${endpoint}`,
       },
     );
     expect(calls).toContain(`actions/runs/${endpoint}`);
@@ -807,7 +807,7 @@ it("finds an older successful timing artifact beyond five unsuccessful runs", as
       tier: "full",
       successfulRuns: [
         run(999),
-        run(102, { head_repository: { full_name: "fork/rea" } }),
+        run(102, { head_repository: { full_name: "fork/magnt" } }),
         run(100),
         run(101),
       ],
@@ -928,7 +928,7 @@ it("reuses a same-repository timing artifact after a case-only name change", asy
   const { result } = await invoke(
     [artifact(11)],
     {
-      11: run(11, { head_repository: { full_name: "Example/REA" } }),
+      11: run(11, { head_repository: { full_name: "Example/magnt" } }),
     },
     { tier: "full" },
   );

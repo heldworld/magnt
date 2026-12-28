@@ -736,10 +736,10 @@ it("inventories a product archive's Distribution, scripts and payload", async ()
     xar: { magic: "xar!", version: 1, checksum_algorithm: "sha1" },
     signature: { present: false, verification: "not_verified" },
     distribution: {
-      title: "REA Fixture",
+      title: "magnt Fixture",
       pkg_refs: [
         expect.objectContaining({
-          id: "com.rea.fixture.component",
+          id: "com.magnt.fixture.component",
           version: "1.0.0",
           install_kbytes: 1,
         }),
@@ -751,7 +751,7 @@ it("inventories a product archive's Distribution, scripts and payload", async ()
     },
     packages: [
       expect.objectContaining({
-        identifier: "com.rea.fixture.component",
+        identifier: "com.magnt.fixture.component",
         version: "1.0.0",
         install_location: "/",
         auth: "root",
@@ -777,12 +777,12 @@ it("inventories a product archive's Distribution, scripts and payload", async ()
       "Component.pkg/Bom",
       "Component.pkg/Scripts/preinstall",
       "Component.pkg/Scripts/postinstall",
-      "Component.pkg/Payload/usr/local/rea/hello.txt",
-      "Component.pkg/Payload/usr/local/rea/link",
+      "Component.pkg/Payload/usr/local/magnt/hello.txt",
+      "Component.pkg/Payload/usr/local/magnt/link",
     ]),
   );
   const hello = entries.find(
-    (entry) => entry.path === "Component.pkg/Payload/usr/local/rea/hello.txt",
+    (entry) => entry.path === "Component.pkg/Payload/usr/local/magnt/hello.txt",
   );
   expect(hello?.formatMetadata).toMatchObject({
     kind: "macos-pkg-entry",
@@ -791,7 +791,7 @@ it("inventories a product archive's Distribution, scripts and payload", async ()
     gid: 0,
   });
   const link = entries.find(
-    (entry) => entry.path === "Component.pkg/Payload/usr/local/rea/link",
+    (entry) => entry.path === "Component.pkg/Payload/usr/local/magnt/link",
   );
   expect(link).toMatchObject({
     kind: "symlink",
@@ -859,11 +859,14 @@ it("inventories a component-only package", async () => {
     archive_kind: "component",
     distribution: null,
     packages: [
-      expect.objectContaining({ identifier: "com.rea.fixture.component" }),
+      expect.objectContaining({ identifier: "com.magnt.fixture.component" }),
     ],
   });
   expect(entries.map((entry) => entry.path)).toEqual(
-    expect.arrayContaining(["PackageInfo", "Payload/usr/local/rea/hello.txt"]),
+    expect.arrayContaining([
+      "PackageInfo",
+      "Payload/usr/local/magnt/hello.txt",
+    ]),
   );
 });
 
@@ -875,7 +878,7 @@ it("reports a signed TOC without claiming the signature is valid", async () => {
     algorithm: "RSA",
     certificate_count: 1,
     certificates: [
-      { subject_cn: "REA Test Packager", issuer_cn: "REA Test Packager" },
+      { subject_cn: "magnt Test Packager", issuer_cn: "magnt Test Packager" },
     ],
     verification: "not_verified",
   });
@@ -902,7 +905,7 @@ it("refuses pbzx payload expansion while keeping PackageInfo and Scripts", async
     expect.arrayContaining(["PackageInfo", "Scripts/preinstall", "Payload"]),
   );
   expect(entries.map((entry) => entry.path)).not.toContain(
-    "Payload/usr/local/rea/hello.txt",
+    "Payload/usr/local/magnt/hello.txt",
   );
 });
 
@@ -1499,10 +1502,10 @@ it("expands Scripts and Payload for every product-archive component", async () =
   );
   expect(reader.formatMetadata()).toMatchObject({
     archive_kind: "product",
-    distribution: { title: "REA Multi" },
+    distribution: { title: "magnt Multi" },
     packages: [
-      expect.objectContaining({ identifier: "com.rea.fixture.a" }),
-      expect.objectContaining({ identifier: "com.rea.fixture.b" }),
+      expect.objectContaining({ identifier: "com.magnt.fixture.a" }),
+      expect.objectContaining({ identifier: "com.magnt.fixture.b" }),
     ],
     scripts: { present: true, preinstall: true, postinstall: true },
     payload: { present: true, compression: "gzip-cpio-odc" },
@@ -1512,16 +1515,16 @@ it("expands Scripts and Payload for every product-archive component", async () =
   expect(paths).toEqual(
     expect.arrayContaining([
       "A.pkg/Scripts/preinstall",
-      "A.pkg/Payload/usr/local/rea/hello.txt",
+      "A.pkg/Payload/usr/local/magnt/hello.txt",
       "B.pkg/Scripts/preinstall",
-      "B.pkg/Payload/usr/local/rea/hello.txt",
+      "B.pkg/Payload/usr/local/magnt/hello.txt",
     ]),
   );
   const helloA = entries.find(
-    (entry) => entry.path === "A.pkg/Payload/usr/local/rea/hello.txt",
+    (entry) => entry.path === "A.pkg/Payload/usr/local/magnt/hello.txt",
   );
   const helloB = entries.find(
-    (entry) => entry.path === "B.pkg/Payload/usr/local/rea/hello.txt",
+    (entry) => entry.path === "B.pkg/Payload/usr/local/magnt/hello.txt",
   );
   expect((await buffer(await reader.open(helloA!))).toString("utf8")).toBe(
     "hello from A\n",
@@ -1558,8 +1561,8 @@ it("names skipped component archives when the expansion budget is exhausted", as
       "B.pkg/Payload",
     ]),
   );
-  expect(paths).not.toContain("A.pkg/Payload/usr/local/rea/hello.txt");
-  expect(paths).not.toContain("B.pkg/Payload/usr/local/rea/hello.txt");
+  expect(paths).not.toContain("A.pkg/Payload/usr/local/magnt/hello.txt");
+  expect(paths).not.toContain("B.pkg/Payload/usr/local/magnt/hello.txt");
   expect(reader.formatMetadata()?.scripts).toMatchObject({
     present: true,
     compression: "unread",
@@ -1627,7 +1630,7 @@ it("charges cpio hard-link aliases against the expansion budget", async () => {
     files: [
       {
         path: "PackageInfo",
-        bytes: Buffer.from(`<pkg-info identifier="com.rea.alias"/>`),
+        bytes: Buffer.from(`<pkg-info identifier="com.magnt.alias"/>`),
       },
       {
         path: "Payload",
@@ -1681,16 +1684,16 @@ it("lets admitted cpio aliases exhaust the budget for a later component", async 
         path: "Distribution",
         bytes: Buffer.from(`<?xml version="1.0" encoding="UTF-8"?>
 <installer-gui-script minSpecVersion="2">
-  <title>REA Alias Budget</title>
-  <pkg-ref id="com.rea.alias.a" version="1.0.0" installKBytes="1">#A.pkg</pkg-ref>
-  <pkg-ref id="com.rea.alias.b" version="1.0.0" installKBytes="1">#B.pkg</pkg-ref>
+  <title>magnt Alias Budget</title>
+  <pkg-ref id="com.magnt.alias.a" version="1.0.0" installKBytes="1">#A.pkg</pkg-ref>
+  <pkg-ref id="com.magnt.alias.b" version="1.0.0" installKBytes="1">#B.pkg</pkg-ref>
 </installer-gui-script>
 `),
       },
       { path: "A.pkg", type: "directory" },
       {
         path: "A.pkg/PackageInfo",
-        bytes: Buffer.from(`<pkg-info identifier="com.rea.alias.a"/>`),
+        bytes: Buffer.from(`<pkg-info identifier="com.magnt.alias.a"/>`),
       },
       {
         path: "A.pkg/Payload",
@@ -1703,7 +1706,7 @@ it("lets admitted cpio aliases exhaust the budget for a later component", async 
       { path: "B.pkg", type: "directory" },
       {
         path: "B.pkg/PackageInfo",
-        bytes: Buffer.from(`<pkg-info identifier="com.rea.alias.b"/>`),
+        bytes: Buffer.from(`<pkg-info identifier="com.magnt.alias.b"/>`),
       },
       {
         path: "B.pkg/Payload",
@@ -2183,12 +2186,12 @@ it("keeps a refusal from a cancelled preparation when another caller retries", a
         { path: "A.pkg", type: "directory" },
         {
           path: "A.pkg/PackageInfo",
-          bytes: info("com.rea.fixture.a"),
+          bytes: info("com.magnt.fixture.a"),
           encoding: "application/x-gzip",
           extractedSize: 1,
         },
         { path: "B.pkg", type: "directory" },
-        { path: "B.pkg/PackageInfo", bytes: info("com.rea.fixture.b") },
+        { path: "B.pkg/PackageInfo", bytes: info("com.magnt.fixture.b") },
       ],
     }),
   );
@@ -2410,7 +2413,7 @@ it("keeps intact PackageInfo, payload and signature when an unrelated TOC file r
     certificate_count: 1,
   });
   expect(metadata?.packages).toEqual([
-    expect.objectContaining({ identifier: "com.rea.fixture.component" }),
+    expect.objectContaining({ identifier: "com.magnt.fixture.component" }),
   ]);
   expect(metadata?.payload).toMatchObject({
     present: true,
@@ -2427,7 +2430,7 @@ it("keeps intact PackageInfo, payload and signature when an unrelated TOC file r
     expect.arrayContaining([
       "Distribution",
       "Component.pkg/PackageInfo",
-      "Component.pkg/Payload/usr/local/rea/hello.txt",
+      "Component.pkg/Payload/usr/local/magnt/hello.txt",
     ]),
   );
   expect(entries.map((entry) => entry.path)).not.toContain("damaged.bin");
@@ -2634,7 +2637,7 @@ it("selects only the root Distribution document even when Resources/Distribution
         {
           path: "PackageInfo",
           bytes: Buffer.from(
-            `<?xml version="1.0" encoding="UTF-8"?>\n<pkg-info identifier="com.rea.component" version="1.0.0"/>\n`,
+            `<?xml version="1.0" encoding="UTF-8"?>\n<pkg-info identifier="com.magnt.component" version="1.0.0"/>\n`,
           ),
         },
       ],
@@ -2734,7 +2737,7 @@ const buildAliasedPackageInfos = (
 
 it("bounds total installer metadata bytes when many PackageInfo TOC records alias one stored heap range", async () => {
   vi.mocked(inflateXarMemberBytes).mockClear();
-  const body = `<pkg-info identifier="com.rea.aliased" version="1.0.0">${" ".repeat(512 * 1024 - 70)}</pkg-info>`;
+  const body = `<pkg-info identifier="com.magnt.aliased" version="1.0.0">${" ".repeat(512 * 1024 - 70)}</pkg-info>`;
   const docBytes = Buffer.from(body, "utf8");
   const aliasCount = 32;
   const { reader, coverage } = await entriesOf(
@@ -2748,7 +2751,7 @@ it("bounds total installer metadata bytes when many PackageInfo TOC records alia
   expect(metadata?.packages).toHaveLength(expectedAdmitted);
   expect(metadata?.packages[0]).toMatchObject({
     path: "P0.pkg/PackageInfo",
-    identifier: "com.rea.aliased",
+    identifier: "com.magnt.aliased",
   });
   expect(metadata?.refusals).toHaveLength(aliasCount - expectedAdmitted);
   expect(
@@ -2763,7 +2766,7 @@ it("bounds total installer metadata bytes when many PackageInfo TOC records alia
 it("bounds total retained bundle records across aliased PackageInfo entries and stops excessive <bundle/> documents", async () => {
   vi.mocked(inflateXarMemberBytes).mockClear();
   const bundleHeavy = Buffer.from(
-    `<pkg-info identifier="com.rea.bundles">${"<bundle/>".repeat(1500)}</pkg-info>`,
+    `<pkg-info identifier="com.magnt.bundles">${"<bundle/>".repeat(1500)}</pkg-info>`,
     "utf8",
   );
   const { reader, coverage } = await entriesOf(
@@ -2818,7 +2821,7 @@ it("bounds total retained bundle records across aliased PackageInfo entries and 
 
 it("raises installer metadata byte, record, and XML-node allowances when artifact_limits.expanded_bytes is raised", async () => {
   const largeDoc = Buffer.from(
-    `<pkg-info identifier="com.rea.large" version="1.0.0">${"<bundle/>".repeat(1500)}${" ".repeat(600 * 1024)}</pkg-info>`,
+    `<pkg-info identifier="com.magnt.large" version="1.0.0">${"<bundle/>".repeat(1500)}${" ".repeat(600 * 1024)}</pkg-info>`,
     "utf8",
   );
   const pkgBytes = buildAliasedPackageInfos(largeDoc, 8);
@@ -2857,7 +2860,7 @@ it("raises installer metadata byte, record, and XML-node allowances when artifac
   }
 
   const singleOver1Mib = Buffer.from(
-    `<pkg-info identifier="com.rea.single-large" version="1.0.0">${" ".repeat(1200 * 1024)}</pkg-info>`,
+    `<pkg-info identifier="com.magnt.single-large" version="1.0.0">${" ".repeat(1200 * 1024)}</pkg-info>`,
     "utf8",
   );
   const singlePkg = buildXar({
@@ -2883,7 +2886,7 @@ it("raises installer metadata byte, record, and XML-node allowances when artifac
   );
   try {
     expect(singleRaised.reader.formatMetadata()?.packages).toEqual([
-      expect.objectContaining({ identifier: "com.rea.single-large" }),
+      expect.objectContaining({ identifier: "com.magnt.single-large" }),
     ]);
     expect(singleRaised.reader.formatMetadata()?.refusals).toEqual([]);
     expect(singleRaised.coverage).toEqual([
@@ -2896,7 +2899,7 @@ it("raises installer metadata byte, record, and XML-node allowances when artifac
 
 it("charges stored PackageInfo reads against the shared artifact_limits.expanded_bytes budget before Payload expansion", async () => {
   const pkgInfo = Buffer.from(
-    `<pkg-info identifier="com.rea.shared" version="1.0.0">${" ".repeat(64 * 1024)}</pkg-info>`,
+    `<pkg-info identifier="com.magnt.shared" version="1.0.0">${" ".repeat(64 * 1024)}</pkg-info>`,
     "utf8",
   );
   const payloadBytes = gzipCpio([
@@ -2915,7 +2918,7 @@ it("charges stored PackageInfo reads against the shared artifact_limits.expanded
     96 * 1024,
   );
   expect(reader.formatMetadata()?.packages).toEqual([
-    expect.objectContaining({ identifier: "com.rea.shared" }),
+    expect.objectContaining({ identifier: "com.magnt.shared" }),
   ]);
   expect(entries.map((entry) => entry.path)).not.toContain("Payload/big.bin");
   expect(coverage).toEqual(
@@ -2937,7 +2940,7 @@ it("strips repeated leading ./ prefixes from cpio member names while preserving 
     files: [
       {
         path: "PackageInfo",
-        bytes: Buffer.from(`<pkg-info identifier="com.rea.dots"/>`),
+        bytes: Buffer.from(`<pkg-info identifier="com.magnt.dots"/>`),
       },
       { path: "Payload", bytes: payload },
     ],
@@ -3035,7 +3038,7 @@ it("raises cpio member-count and decoded-archive-byte allowances when artifact_l
     files: [
       {
         path: "PackageInfo",
-        bytes: Buffer.from(`<pkg-info identifier="com.rea.big"/>`),
+        bytes: Buffer.from(`<pkg-info identifier="com.magnt.big"/>`),
       },
       { path: "Payload", bytes: largePayloadGz },
     ],

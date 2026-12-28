@@ -50,7 +50,9 @@ it.each(["invalid-identity", "exact-receipt", "unrelated-receipt"] as const)(
       throw new Error("Missing listener");
     const port = address.port;
     await writeDescriptor(directory, sessionId, port, token);
-    const client = new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: directory });
+    const client = new CutterBridgeClient({
+      MAGNT_CUTTER_BRIDGE_DIR: directory,
+    });
     const result = await client.confirmCommandCompletion(sessionId, requestId);
     if (mode === "invalid-identity") {
       if (result.ok) throw new Error("Expected invalid status identity");

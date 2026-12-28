@@ -45,7 +45,7 @@ export class ProcessTreeCapture {
       this.#unavailable = {
         state: "unavailable",
         reason: "unsupported_host",
-        detail: `REA has no process event observer for ${options.platform}.`,
+        detail: `magnt has no process event observer for ${options.platform}.`,
       };
       return;
     }

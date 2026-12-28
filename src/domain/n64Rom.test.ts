@@ -161,7 +161,7 @@ describe("Nintendo 64 ROM domain", () => {
       boot_address: 0x8000_0400,
       libultra_release: 0x20,
       cic: "6102/7101",
-      title_ascii: "REA TEST            ",
+      title_ascii: "magnt TEST            ",
       media_byte: 0x4e,
       media_name: "cartridge",
       cartridge_id: "RE",

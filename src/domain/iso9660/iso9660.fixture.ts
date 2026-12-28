@@ -335,8 +335,8 @@ const writeVolume = (
     readonly totalSectors: number;
   },
 ): void => {
-  textField(image, at + 8, at + 40, spec.systemIdentifier ?? "REA");
-  textField(image, at + 40, at + 72, spec.volumeIdentifier ?? "REA_TEST");
+  textField(image, at + 8, at + 40, spec.systemIdentifier ?? "magnt");
+  textField(image, at + 40, at + 72, spec.volumeIdentifier ?? "MAGNT_TEST");
   bothEndian32(image, at + 80, root.totalSectors);
   bothEndian16(image, at + 120, 1);
   bothEndian16(image, at + 124, 1);
@@ -351,7 +351,7 @@ const writeVolume = (
   textField(image, at + 190, at + 318, "SET");
   textField(image, at + 318, at + 446, "PUBLISHER");
   textField(image, at + 446, at + 574, "PREPARER");
-  textField(image, at + 574, at + 702, "REA FIXTURE");
+  textField(image, at + 574, at + 702, "magnt FIXTURE");
   volumeDate(image, at + 813, "2024010203040500");
   volumeDate(image, at + 830, "2024010203040600");
   image.fill(0x30, at + 847, at + 863);

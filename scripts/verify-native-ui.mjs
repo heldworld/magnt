@@ -84,7 +84,7 @@ try {
   await mkdir(join(contents, "MacOS"), { recursive: true });
   await writeFile(
     join(contents, "Info.plist"),
-    `<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>fixture</string><key>CFBundleIdentifier</key><string>io.rea.source-owned-ui-fixture</string><key>CFBundleName</key><string>REA UI Fixture</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>`,
+    `<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>fixture</string><key>CFBundleIdentifier</key><string>io.magnt.source-owned-ui-fixture</string><key>CFBundleName</key><string>magnt UI Fixture</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>`,
   );
   const executable = join(contents, "MacOS", "fixture");
   await promisify(execFile)("/usr/bin/xcrun", [
@@ -150,7 +150,7 @@ try {
   let scenarioStatus = "not-run-permission-denied";
   if (observation.ok) {
     const button = observation.value.initial.nodes.find(
-      (node) => node.title === "Increment REA fixture",
+      (node) => node.title === "Increment magnt fixture",
     );
     if (button === undefined)
       throw new Error("Source-owned fixture button is absent from AX capture");
@@ -173,7 +173,7 @@ try {
       !scenario.value.steps
         .at(-1)
         ?.after?.nodes.some(
-          (node) => node.title === "REA fixture incremented 1",
+          (node) => node.title === "magnt fixture incremented 1",
         )
     )
       throw new Error(
@@ -183,7 +183,7 @@ try {
     const cli = await promisify(execFile)(
       process.execPath,
       [
-        fileURLToPath(new URL("./rea.mjs", import.meta.url)),
+        fileURLToPath(new URL("./magnt.mjs", import.meta.url)),
         "capture-native-ui-scenario",
         executable,
         "--pid",
@@ -208,7 +208,7 @@ try {
       !evidence.normalized_result?.steps
         ?.at(-1)
         ?.after?.nodes.some(
-          (node) => node.title === "REA fixture incremented 2",
+          (node) => node.title === "magnt fixture incremented 2",
         )
     )
       throw new Error(
@@ -246,7 +246,7 @@ try {
         !captured.steps
           .at(-1)
           ?.after?.nodes.some(
-            (node) => node.title === "REA fixture incremented 3",
+            (node) => node.title === "magnt fixture incremented 3",
           )
       )
         throw new Error("MCP did not observe the selected fixture's AX action");

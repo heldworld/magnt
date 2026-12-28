@@ -38,7 +38,7 @@ import {
 } from "./verify/clients/model-fixture.mjs";
 import { VerifierFixture } from "./lib/verifier-fixture.mjs";
 
-const expectedFinal = "REA_CLIENT_COMPATIBILITY_OK";
+const expectedFinal = "MAGNT_CLIENT_COMPATIBILITY_OK";
 
 const mode = process.argv[2] ?? "call";
 assert(["chat", "call"].includes(mode), "Select chat or call.");
@@ -49,13 +49,13 @@ const { assertClientSchemaPatterns } = await importVerifierSource(
 );
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const runtimeRoot = process.env.REA_VERIFY_RUNTIME_ROOT ?? repo;
+const runtimeRoot = process.env.MAGNT_VERIFY_RUNTIME_ROOT ?? repo;
 const { TOOL_CONTRACTS, toolContract } = await importSelectedRuntime(
   runtimeRoot,
   "contracts/toolContracts.js",
   ["TOOL_CONTRACTS", "toolContract"],
 );
-const command = process.env.REA_VERIFY_DEEPSEEK_COMMAND ?? "dsh";
+const command = process.env.MAGNT_VERIFY_DEEPSEEK_COMMAND ?? "dsh";
 const { path: lab } = await VerifierFixture.keepArtifacts({
   prefix: "rea-deepseek-client-",
 });
@@ -70,7 +70,7 @@ const skillPath = join(
   "reverse-engineer-anything",
   "SKILL.md",
 );
-const cli = join(runtimeRoot, "scripts", "rea.mjs");
+const cli = join(runtimeRoot, "scripts", "magnt.mjs");
 const configPath = join(profile, "cordis.patch.yml");
 const verifier = createVerifierRun();
 let clientVersion = null;
@@ -104,7 +104,7 @@ await withVerifierCleanup(async () => {
       USERPROFILE: account,
       DSH_HOME: profile,
       OPENAI_API_KEY: "local-fixture-key",
-      REA_PROCESS_RUN_ID: verifier.run_id,
+      MAGNT_PROCESS_RUN_ID: verifier.run_id,
     };
     // A temporary directory under the checkout must not inherit its project skills or AGENTS.md.
     await commands.exec(
@@ -145,9 +145,9 @@ await withVerifierCleanup(async () => {
       });
     const withoutRea = (text) =>
       patches(text).flatMap((op) => {
-        if (op.id === "rea-mcp") return [];
+        if (op.id === "magnt-mcp") return [];
         if (!Array.isArray(op.insert)) return [op];
-        const insert = op.insert.filter((entry) => entry.id !== "rea-mcp");
+        const insert = op.insert.filter((entry) => entry.id !== "magnt-mcp");
         return insert.length === 0 ? [] : [{ ...op, insert }];
       });
 
@@ -157,14 +157,16 @@ await withVerifierCleanup(async () => {
       prefix: `deepseek-${mode}`,
       onRequest: async ({ body, tools, requestIndex }) => {
         if (tools.length === 0)
-          return { role: "assistant", content: "REA validation" };
+          return { role: "assistant", content: "magnt validation" };
         assert(
           ++mainRequests <= 4,
           "Harness did not complete the bounded fixture workflow.",
         );
-        const rea = tools.filter((tool) => tool.name.startsWith("mcp__rea__"));
-        const observedCatalog = rea
-          .map((tool) => tool.name.slice("mcp__rea__".length))
+        const magnt = tools.filter((tool) =>
+          tool.name.startsWith("mcp__magnt__"),
+        );
+        const observedCatalog = magnt
+          .map((tool) => tool.name.slice("mcp__magnt__".length))
           .sort();
         assert.deepEqual(
           observedCatalog,
@@ -172,7 +174,7 @@ await withVerifierCleanup(async () => {
         );
         if (catalog === undefined) {
           catalog = observedCatalog;
-          for (const tool of rea) {
+          for (const tool of magnt) {
             assert(
               ajv.validateSchema(tool.parameters),
               `${tool.name}: ${ajv.errorsText(ajv.errors)}`,
@@ -229,7 +231,7 @@ await withVerifierCleanup(async () => {
           skillLoaded,
           "Harness must load the installed skill before analysis.",
         );
-        return call("mcp__rea__analyze_javascript_application", {
+        return call("mcp__magnt__analyze_javascript_application", {
           input_path: target,
           format: "directory",
         });
@@ -255,16 +257,16 @@ await withVerifierCleanup(async () => {
     provider: rea-fixture
     model: rea-client-fixture
 - insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: '@deepseek-ai/dsh-mcp-client'
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
         cwd: !!js process.cwd()
         env:
-          REA_PROCESS_RUN_ID: ${JSON.stringify(verifier.run_id)}
+          MAGNT_PROCESS_RUN_ID: ${JSON.stringify(verifier.run_id)}
 `;
     await writeFile(configPath, original);
     const planned = await runRea(
@@ -287,11 +289,14 @@ await withVerifierCleanup(async () => {
       ),
     );
     assert.equal(await readFile(configPath, "utf8"), original);
-    assert.equal(await pathExists(`${configPath}.rea.backup`), false);
+    assert.equal(await pathExists(`${configPath}.magnt.backup`), false);
     lifecycle.push("dry-run");
     const setup = await runRea(["setup", "--client", "dsh", "--yes"], "setup");
     assert.equal(setup.status, "ready");
-    assert.equal(await readFile(`${configPath}.rea.backup`, "utf8"), original);
+    assert.equal(
+      await readFile(`${configPath}.magnt.backup`, "utf8"),
+      original,
+    );
     const configured = await readFile(configPath, "utf8");
     assert.deepEqual(withoutRea(configured), withoutRea(original));
     assert(configured.includes("!!js process.cwd()"));
@@ -311,7 +316,10 @@ await withVerifierCleanup(async () => {
     );
     assert.deepEqual(repeated.appliedActions, []);
     assert.equal(await readFile(configPath, "utf8"), configured);
-    assert.equal(await readFile(`${configPath}.rea.backup`, "utf8"), original);
+    assert.equal(
+      await readFile(`${configPath}.magnt.backup`, "utf8"),
+      original,
+    );
     lifecycle.push("idempotent-setup");
     const doctor = await runRea(
       ["doctor", "--client", "dsh", "--skill"],
@@ -330,7 +338,7 @@ await withVerifierCleanup(async () => {
               "--json",
               mode === "chat"
                 ? "Say hello briefly."
-                : `Use REA to analyze ${target}.`,
+                : `Use magnt to analyze ${target}.`,
             ],
             {
               env: environment,

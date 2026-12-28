@@ -134,7 +134,7 @@ export class BinaryNinjaProvider implements AnalysisProviderCandidate {
         status: "unsupported",
         code: "managed_target_unsupported",
         reason:
-          "Binary Ninja does not decompile managed .NET code. Use REA's managed-code tools instead.",
+          "Binary Ninja does not decompile managed .NET code. Use magnt's managed-code tools instead.",
         diagnostics,
       };
     if (
@@ -147,8 +147,8 @@ export class BinaryNinjaProvider implements AnalysisProviderCandidate {
         code: "target_format_unsupported",
         reason:
           target.format === "mach-o-universal"
-            ? "Binary Ninja's Raw view holds the whole universal file, so REA cannot verify which slice the GUI loaded. Extract the slice with lipo -thin and open the thin file in both Binary Ninja and REA."
-            : `REA's Binary Ninja adapter admits PE, ELF and thin Mach-O executables, not ${target.format} inputs.`,
+            ? "Binary Ninja's Raw view holds the whole universal file, so magnt cannot verify which slice the GUI loaded. Extract the slice with lipo -thin and open the thin file in both Binary Ninja and magnt."
+            : `magnt's Binary Ninja adapter admits PE, ELF and thin Mach-O executables, not ${target.format} inputs.`,
         diagnostics,
       };
     if (target.architecture === "arm64_32")
@@ -156,7 +156,7 @@ export class BinaryNinjaProvider implements AnalysisProviderCandidate {
         status: "unsupported",
         code: "architecture_unsupported",
         reason:
-          "REA has not verified Binary Ninja GUI analysis for arm64_32 Mach-O files. Use inspect_macho for static inspection.",
+          "magnt has not verified Binary Ninja GUI analysis for arm64_32 Mach-O files. Use inspect_macho for static inspection.",
         diagnostics: { ...diagnostics, architecture: target.architecture },
       };
     return { status: "supported", code: null, reason: null, diagnostics };
@@ -227,7 +227,7 @@ export class BinaryNinjaProvider implements AnalysisProviderCandidate {
         ? Promise.resolve(
             err(
               binaryNinjaConfigurationError(
-                "Set REA_BINARY_NINJA_MCP_CONFIG to a Binary Ninja GUI MCP JSON registration; see docs/providers/binary-ninja.md.",
+                "Set MAGNT_BINARY_NINJA_MCP_CONFIG to a Binary Ninja GUI MCP JSON registration; see docs/providers/binary-ninja.md.",
               ),
             ),
           )

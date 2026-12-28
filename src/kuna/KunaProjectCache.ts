@@ -964,7 +964,7 @@ export class KunaProjectCache {
           {
             limit: {
               control_kind: "environment",
-              environment: "REA_KUNA_CACHE_MAX_BYTES",
+              environment: "MAGNT_KUNA_CACHE_MAX_BYTES",
               effective_value: this.#maxBytes,
               unit: "bytes",
               minimum: MINIMUM_KUNA_CACHE_MAX_BYTES,
@@ -973,7 +973,7 @@ export class KunaProjectCache {
               applies_at: "next_startup",
             },
             remediationAction:
-              "Raise REA_KUNA_CACHE_MAX_BYTES above the export size, or analyze this target with another provider.",
+              "Raise MAGNT_KUNA_CACHE_MAX_BYTES above the export size, or analyze this target with another provider.",
           },
         ),
       );

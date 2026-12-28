@@ -43,7 +43,10 @@ const boundsTest = mcpTest.extend<{
       new AnalysisProviderRegistry(
         [
           new KunaProvider(
-            { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: join(root, "cache") },
+            {
+              MAGNT_KUNA_COMMAND: kuna,
+              MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+            },
             { platform: process.platform },
           ),
         ],
@@ -54,7 +57,7 @@ const boundsTest = mcpTest.extend<{
       const client = await mcp.connect(
         createServer(
           { kind: "session", session },
-          { environment: { REA_MCP_TOOL_FAMILIES: "session,direct" } },
+          { environment: { MAGNT_MCP_TOOL_FAMILIES: "session,direct" } },
         ),
       );
       await use({
@@ -251,7 +254,7 @@ describe("an older Kuna release", () => {
       await call("open_binary", { path: target, function_bounds_path: map }),
     );
     expect(error.message).toContain("needs Kuna 1.1021 or later");
-    expect(error.remediation.action).toContain("REA_KUNA_COMMAND");
+    expect(error.remediation.action).toContain("MAGNT_KUNA_COMMAND");
     expect((await call("open_binary", { path: target })).isError).not.toBe(
       true,
     );

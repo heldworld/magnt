@@ -65,9 +65,9 @@ export const createCliShell = (options: CliShellOptions): CliInstance => {
     HOST_PLATFORM.platform,
   );
   const level =
-    environment.REA_LOG_LEVEL === undefined
+    environment.MAGNT_LOG_LEVEL === undefined
       ? undefined
-      : parseLogLevel(environment.REA_LOG_LEVEL);
+      : parseLogLevel(environment.MAGNT_LOG_LEVEL);
   const logger = createLogger(
     "cli",
     level?.ok === true ? level.value : "silent",

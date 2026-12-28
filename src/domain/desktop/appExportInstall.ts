@@ -245,7 +245,7 @@ const vendorInstall = (
   if (repositories.some(aptRepositoryHoldsCredentials))
     return err({
       refusal: refusal(
-        "The capture recorded a user name or password in an apt repository's URI, from before REA removed them, so it cannot tell which library packages only that repository offers.",
+        "The capture recorded a user name or password in an apt repository's URI, from before magnt removed them, so it cannot tell which library packages only that repository offers.",
         "capture",
         "Capture the application again.",
       ),

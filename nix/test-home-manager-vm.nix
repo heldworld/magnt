@@ -1,6 +1,6 @@
 {
   pkgs,
-  rea,
+  magnt,
   source,
   configure,
   enabled,
@@ -13,7 +13,7 @@ let
   inherit
     (pkgs.callPackage ./next-profile.nix {
       inherit nodejs;
-      rea = selected;
+      magnt = selected;
     })
     nextRea
     nextNode
@@ -30,14 +30,14 @@ let
       test ! -e "$HOME/.claude.json"
       setup > setup.json
       jq -e '.status == "ready"' setup.json
-      jq -e --arg cli "$cli" '.mcpServers.rea | .command == $cli and .args == ["mcp"]' .claude.json
+      jq -e --arg cli "$cli" '.mcpServers.magnt | .command == $cli and .args == ["mcp"]' .claude.json
       cp .claude.json before.json
     }
   '';
   checkCommand = ''
     cmp before.json .claude.json
-    mapfile -t command < <(jq -r '.mcpServers.rea | .command, .args[]' .claude.json)
-    env -i HOME="$HOME" PATH=/no-ambient-tools REA_MCP_DOCTOR_DEADLINE_MS=300000 \
+    mapfile -t command < <(jq -r '.mcpServers.magnt | .command, .args[]' .claude.json)
+    env -i HOME="$HOME" PATH=/no-ambient-tools MAGNT_MCP_DOCTOR_DEADLINE_MS=300000 \
       "''${command[@]}" doctor --json > mcp.json || {
       status=$?
       jq -c '.checks[]? | select(.ok == false) | {name, detail: .detail[:320]}' mcp.json >&2 || true
@@ -57,23 +57,23 @@ let
     trap 'echo "Home Manager guest check failed at line $LINENO" >&2' ERR
     test "$(id -u)" != 0
     test ! -e "$HOME/.claude.json"
-    cli="$HOME/.nix-profile/bin/rea"
+    cli="$HOME/.nix-profile/bin/magnt"
 
     ${enabled}/activate
-    test "$cli" -ef ${selected}/bin/rea
-    test "$HOME/.nix-profile/bin/rea-agents" -ef ${selected}/bin/rea-agents
+    test "$cli" -ef ${selected}/bin/magnt
+    test "$HOME/.nix-profile/bin/magnt" -ef ${selected}/bin/magnt
     ${client}
     saveCommand
 
     ${disabled}/activate
     test ! -e "$cli"
-    test ! -e "$HOME/.nix-profile/bin/rea-agents"
+    test ! -e "$HOME/.nix-profile/bin/magnt"
     cmp before.json .claude.json
 
     switchAndCheck() {
       "$1/activate"
-      test "$cli" -ef "$2/bin/rea"
-      test "$HOME/.nix-profile/bin/rea-agents" -ef "$2/bin/rea-agents"
+      test "$cli" -ef "$2/bin/magnt"
+      test "$HOME/.nix-profile/bin/magnt" -ef "$2/bin/magnt"
       test "$(head -n 1 "$cli")" = "#!$3/bin/node"
       ${checkCommand}
     }
@@ -86,7 +86,7 @@ let
     test "$(id -u)" != 0
     bin=/etc/profiles/per-user/managed/bin
     if test "$3" = removed; then
-      for name in rea rea-agents; do
+      for name in magnt magnt; do
         test ! -e "$bin/$name"
         test ! -L "$bin/$name"
         test "$(command -v "$name")" = "/run/current-system/sw/bin/$name"
@@ -95,15 +95,15 @@ let
       cmp before.json .claude.json
       exit 0
     fi
-    cli="$bin/rea"
-    test "$(command -v rea)" = "$cli"
-    test "$cli" -ef "$1/bin/rea"
-    test "$(command -v rea-agents)" -ef "$1/bin/rea-agents"
+    cli="$bin/magnt"
+    test "$(command -v magnt)" = "$cli"
+    test "$cli" -ef "$1/bin/magnt"
+    test "$(command -v magnt)" -ef "$1/bin/magnt"
     test "$(head -n 1 "$cli")" = "#!$2/bin/node"
     if test "$3" = mixed; then
-      test /run/current-system/sw/bin/rea -ef ${selected}/bin/rea
+      test /run/current-system/sw/bin/magnt -ef ${selected}/bin/magnt
     else
-      test ! -e /run/current-system/sw/bin/rea
+      test ! -e /run/current-system/sw/bin/magnt
     fi
     ${client}
     if test "$3" = initial; then saveCommand; fi
@@ -117,15 +117,15 @@ pkgs.testers.runNixOSTest {
   nodes.machine = {
     imports = [
       "${source}/nixos"
-      rea.nixosModules.default
+      magnt.nixosModules.default
     ];
     specialisation.mixed.configuration = {
-      programs.rea.enable = true;
-      home-manager.users.managed.programs.rea.package = nextRea;
+      programs.magnt.enable = true;
+      home-manager.users.managed.programs.magnt.package = nextRea;
     };
     specialisation.removed.configuration = {
-      programs.rea.enable = true;
-      home-manager.users.managed.programs.rea.enable = pkgs.lib.mkForce false;
+      programs.magnt.enable = true;
+      home-manager.users.managed.programs.magnt.enable = pkgs.lib.mkForce false;
     };
     users.users.tester.isNormalUser = true;
     users.users.managed.isNormalUser = true;
@@ -133,9 +133,9 @@ pkgs.testers.runNixOSTest {
       useGlobalPkgs = true;
       useUserPackages = true;
       users.managed = {
-        imports = [ rea.homeModules.default ];
+        imports = [ magnt.homeModules.default ];
         home.stateVersion = "26.05";
-        programs.rea.enable = true;
+        programs.magnt.enable = true;
       };
     };
     networking.useDHCP = false;

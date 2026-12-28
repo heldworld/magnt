@@ -13,8 +13,8 @@ import { cliTest } from "../../support/cli/cliFixture.js";
 
 const run = promisify(execFile);
 const environment = {
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "auto",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "auto",
 } as const;
 
 const signedApp = async () => {
@@ -25,7 +25,7 @@ const signedApp = async () => {
   await copyFile("/usr/bin/true", executable);
   await writeFile(
     join(app, "Contents/Info.plist"),
-    '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>Probe</string><key>CFBundleIdentifier</key><string>org.example.rea.probe</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>',
+    '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>Probe</string><key>CFBundleIdentifier</key><string>org.example.magnt.probe</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>',
   );
   await run("/usr/bin/codesign", ["-s", "-", "-f", app]);
   await symlink("Probe.app", join(root, "Selected.app"));

@@ -5,7 +5,7 @@ import {
   MAXIMUM_ASAR_MAX_LISTING_BYTES,
 } from "../domain/analysisResourceLimits.js";
 
-export const ASAR_LISTING_ADMISSION_SETTING = "REA_ASAR_MAX_LISTING_BYTES";
+export const ASAR_LISTING_ADMISSION_SETTING = "MAGNT_ASAR_MAX_LISTING_BYTES";
 
 export interface AsarListingAdmission {
   readonly maximumBytes: number;

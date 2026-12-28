@@ -12,7 +12,9 @@ import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
 import { webModuleArtifactsFixture } from "../fixtures/webModuleTrace.js";
 import { cliTest } from "../support/cli/cliFixture.js";
 
-const environment = { REA_BROWSER_EXECUTABLE: "relative-unconfigured-browser" };
+const environment = {
+  MAGNT_BROWSER_EXECUTABLE: "relative-unconfigured-browser",
+};
 const browserMcp = lazyLocalToolsMcp(environment);
 const url = "https://app.test/main.js.map";
 

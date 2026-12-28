@@ -13,17 +13,17 @@ const runModule = new URL("../../scripts/lib/verifier-run.mjs", import.meta.url)
 const reportId =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
 const restoreRunId = (runId: string | undefined): void => {
-  if (runId === undefined) delete process.env.REA_PROCESS_RUN_ID;
-  else process.env.REA_PROCESS_RUN_ID = runId;
+  if (runId === undefined) delete process.env.MAGNT_PROCESS_RUN_ID;
+  else process.env.MAGNT_PROCESS_RUN_ID = runId;
 };
 
 describe("verifier run identity", { concurrent: false }, () => {
   processTest(
     "keeps one report per process and propagates its token",
     async ({ processes }) => {
-      const previous = process.env.REA_PROCESS_RUN_ID;
+      const previous = process.env.MAGNT_PROCESS_RUN_ID;
       const foreign = "11111111-1111-4111-8111-111111111111";
-      process.env.REA_PROCESS_RUN_ID = foreign;
+      process.env.MAGNT_PROCESS_RUN_ID = foreign;
       try {
         const run = createVerifierRun();
         expect(run).toEqual({
@@ -33,14 +33,14 @@ describe("verifier run identity", { concurrent: false }, () => {
         });
         expect(run.run_id).not.toBe(foreign);
 
-        process.env.REA_PROCESS_RUN_ID = foreign;
+        process.env.MAGNT_PROCESS_RUN_ID = foreign;
         expect(createVerifierRun()).toEqual(run);
         const child = await processes.run(process.execPath, [
           "--input-type=module",
           "-e",
           `
 import { createVerifierRun } from ${JSON.stringify(runModule)};
-const inherited = process.env.REA_PROCESS_RUN_ID;
+const inherited = process.env.MAGNT_PROCESS_RUN_ID;
 process.stdout.write(JSON.stringify({ inherited, own: createVerifierRun().run_id }));
 `,
         ]);
@@ -78,7 +78,7 @@ try {
   process.stdout.write(JSON.stringify({
     run: await completeVerifierRun(run),
     child: child.pid,
-    processToken: process.env.REA_PROCESS_RUN_ID,
+    processToken: process.env.MAGNT_PROCESS_RUN_ID,
   }));
 } finally {
   child.stdin.end();
@@ -86,7 +86,7 @@ try {
 }
 `,
         ],
-        { env: { ...process.env, REA_PROCESS_RUN_ID: inherited } },
+        { env: { ...process.env, MAGNT_PROCESS_RUN_ID: inherited } },
       );
       expect(outcome.exitCode, outcome.stderr).toBe(0);
       const report = JSON.parse(outcome.stdout);
@@ -102,7 +102,7 @@ try {
   processTest.skipIf(process.platform === "win32")(
     "requires a matching run token for live descendant lineage",
     async ({ processes }) => {
-      const previous = process.env.REA_PROCESS_RUN_ID;
+      const previous = process.env.MAGNT_PROCESS_RUN_ID;
       try {
         const run = createVerifierRun();
         for (const owned of [true, false]) {
@@ -120,7 +120,7 @@ process.stdin.resume(); process.stdout.write("ready");`,
             {
               env: {
                 ...process.env,
-                REA_PROCESS_RUN_ID: owned ? run.run_id : "",
+                MAGNT_PROCESS_RUN_ID: owned ? run.run_id : "",
               },
             },
           );

@@ -110,7 +110,7 @@ const unsupportedCompression = (
   compression,
   next_probe: {
     operation: "external_decompression",
-    rationale: `Decompress this ${compression.codec} container with an external ${compression.codec} utility into a separate file, then call inspect_kernel_module on the decompressed file. REA does not decode ${compression.codec} containers.`,
+    rationale: `Decompress this ${compression.codec} container with an external ${compression.codec} utility into a separate file, then call inspect_kernel_module on the decompressed file. magnt does not decode ${compression.codec} containers.`,
   },
   modinfo: null,
   versions: null,
@@ -248,7 +248,7 @@ const parseModinfoStored = async (
     if (required > selected) {
       omissionLimits.push(kernelModuleModinfoLimit(field, selected));
       use.limitations.push(
-        `.modinfo ${field} text exceeds max_modinfo_${field}_bytes=${String(selected)} bytes. Omitted fields keep their source range and digest; omission does not establish malformed syntax. Retry inspect_kernel_module with max_modinfo_${field}_bytes at least ${String(required)}; modinfo.omission_limits records the control. Applies on the next call without a REA restart; input, entry and raw-hex budgets do not change.`,
+        `.modinfo ${field} text exceeds max_modinfo_${field}_bytes=${String(selected)} bytes. Omitted fields keep their source range and digest; omission does not establish malformed syntax. Retry inspect_kernel_module with max_modinfo_${field}_bytes at least ${String(required)}; modinfo.omission_limits records the control. Applies on the next call without a magnt restart; input, entry and raw-hex budgets do not change.`,
       );
     }
   }

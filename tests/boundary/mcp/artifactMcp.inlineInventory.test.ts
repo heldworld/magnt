@@ -70,8 +70,8 @@ mcpTest(
         {
           environment: {
             ...INLINE_EVIDENCE_MCP_ENVIRONMENT,
-            REA_MCP_MAX_RESPONSE_BYTES: "10485760",
-            REA_AGENT_RESULT_BUDGET_BYTES: "unbudgeted",
+            MAGNT_MCP_MAX_RESPONSE_BYTES: "10485760",
+            MAGNT_AGENT_RESULT_BUDGET_BYTES: "unbudgeted",
           },
         },
       ),
@@ -196,7 +196,7 @@ for (const rowBytes of [1_100_000, 6_000_000]) {
             environment: {
               ...process.env,
               ...INLINE_EVIDENCE_MCP_ENVIRONMENT,
-              REA_MCP_MAX_RESPONSE_BYTES: "10485760",
+              MAGNT_MCP_MAX_RESPONSE_BYTES: "10485760",
             },
           },
         ),
@@ -916,7 +916,7 @@ mcpTest(
           environment: {
             ...process.env,
             ...INLINE_EVIDENCE_MCP_ENVIRONMENT,
-            REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+            MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
           },
         },
       ),

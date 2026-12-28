@@ -161,7 +161,7 @@ export class NodeHttpRequestOwner {
       await Promise.allSettled(this.#bodyCleanups);
     if (this.#cleanupFailures.length > 0)
       throw new ProviderCleanupError(
-        "rea",
+        "magnt",
         [HTTP_RESPONSE_SOURCE],
         {
           reason:

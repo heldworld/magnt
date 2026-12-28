@@ -7,7 +7,7 @@ import {
 } from "../domain/analysisResourceLimits.js";
 import { resolveJavaScriptMemberMutationAllowance } from "./javascriptMemberMutationAllowance.js";
 
-const SEED = "REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES";
+const SEED = "MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES";
 
 it("selects the runtime override, then the launch seed, then the default", () => {
   expect(resolveJavaScriptMemberMutationAllowance({})).toEqual({

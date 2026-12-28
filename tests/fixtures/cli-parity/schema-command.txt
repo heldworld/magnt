@@ -1,4 +1,4 @@
-$ rea inspect-byte-entropy --schema
+$ magnt inspect-byte-entropy --schema
 exit: 0
 --- stdout
 args:

@@ -29,7 +29,7 @@ import {
 } from "./ClientDeadlines.js";
 import type { McpToolTimeoutInputs } from "../config/mcpStartupPolicy.js";
 
-export const DSH_ENTRY_ID = "rea-mcp";
+export const DSH_ENTRY_ID = "magnt-mcp";
 export const DSH_CLIENT_PACKAGE = "@deepseek-ai/dsh-mcp-client";
 const LAUNCHER_KEYS = new Set(["serverName", "transport", "command", "args"]);
 const PATCH_ROUTING_KEYS = new Set(["id", "name", "insert"]);
@@ -138,7 +138,7 @@ export class DshCordisDocument {
           )
         : groupOwnership !== undefined
           ? new CordisDocumentError(
-              `Cordis REA insertion ${groupOwnership}; use a direct insertion before setup`,
+              `Cordis magnt insertion ${groupOwnership}; use a direct insertion before setup`,
             )
           : this.#unknownSelector
             ? new CordisDocumentError(
@@ -284,7 +284,7 @@ export class DshCordisDocument {
       );
     if (config !== undefined && !isPatchRecord(config))
       return err(
-        new ConfigurationError("Cordis REA config must be a mapping", {
+        new ConfigurationError("Cordis magnt config must be a mapping", {
           settings: [
             {
               setting: "config",
@@ -566,7 +566,7 @@ export const parseDshCordisDocument = (
   const source = new DshCordisDocument(text);
   return {
     document: { cordis: source },
-    servers: source.config === undefined ? {} : { rea: source.config },
+    servers: source.config === undefined ? {} : { magnt: source.config },
     serversPath: [],
     dialect: "dsh",
     environmentKey: "env",
@@ -593,9 +593,9 @@ export const dshClientRegistrationEntry = (
   command: readonly string[],
   environment: Readonly<Record<string, string>> = {},
 ): Record<string, unknown> => {
-  const [executable = "rea", ...args] = command;
+  const [executable = "magnt", ...args] = command;
   return {
-    serverName: "rea",
+    serverName: "magnt",
     transport: "stdio",
     command: executable,
     args,

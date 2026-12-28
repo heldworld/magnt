@@ -98,7 +98,7 @@ it.skipIf(process.platform !== "linux")(
     const evidence = await inspectDesktopApplicationState(folder, {
       ...readers,
       dconf: (database, signal) =>
-        dumpDconfDatabase(database, { REA_DCONF_COMMAND: command }, signal),
+        dumpDconfDatabase(database, { MAGNT_DCONF_COMMAND: command }, signal),
     });
     expectReadRefusal(
       evidence,

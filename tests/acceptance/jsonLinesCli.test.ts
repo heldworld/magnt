@@ -28,7 +28,7 @@ cliTest(
     });
     expect(invalid.exitCode).toBe(1);
     expect(JSON.parse(invalid.stdout)).toMatchObject({
-      $rea: "jsonl/v1",
+      $magnt: "jsonl/v1",
       type: "error",
       result: { code: "VALIDATION_ERROR" },
     });
@@ -38,7 +38,7 @@ cliTest(
     });
     expect(badOutputValue.exitCode).toBe(1);
     expect(JSON.parse(badOutputValue.stdout)).toMatchObject({
-      $rea: "jsonl/v1",
+      $magnt: "jsonl/v1",
       type: "error",
     });
 
@@ -65,7 +65,7 @@ cliTest(
         .map((line) => JSON.parse(line));
       const final = records.pop();
       expect(final).toMatchObject({
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "metadata",
         records: {
           path: ["normalized_result", "rows"],
@@ -159,7 +159,7 @@ cliTest(
       ],
     ] as const) {
       expect(await sqliteJsonLines(selection)).toMatchObject({
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "error",
         ok: false,
         result: {
@@ -216,7 +216,7 @@ for (const full of [false, true]) {
                 retryable: false,
               };
         expect(JSON.parse(invalid.stdout)).toMatchObject({
-          $rea: "jsonl/v1",
+          $magnt: "jsonl/v1",
           type: "error",
           ok: false,
           result: full

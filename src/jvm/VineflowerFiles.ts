@@ -83,13 +83,13 @@ export class JvmMetadataBudget {
           },
         ),
         fixedAllowanceOptions(
-          "The JVM inventory metadata budget at REA startup",
+          "The JVM inventory metadata budget at magnt startup",
           "bytes",
           {
             limit: JVM_METADATA_BYTES,
             unit: "bytes",
             narrowing:
-              "The allowance is 1/32 of the V8 heap at startup. Set NODE_OPTIONS=--max-old-space-size=<MiB> to a larger Node.js heap and restart REA to raise it, or select a smaller complete artifact. Do not truncate required input bytes.",
+              "The allowance is 1/32 of the V8 heap at startup. Set NODE_OPTIONS=--max-old-space-size=<MiB> to a larger Node.js heap and restart magnt to raise it, or select a smaller complete artifact. Do not truncate required input bytes.",
           },
         ),
       ),

@@ -24,7 +24,7 @@ NOTES_FIXTURES = {"examples/notes-electron/index.html", "examples/notes-web/inde
 FIXTURE_REGIONS = {"examples/notes-web/index.html": ("theme",)}
 REDIRECT_RULES_PATH = "_redirects"
 REDIRECT_ROUTES = {
-    "showcases": ("showcase", "REA showcases"),
+    "showcases": ("showcase", "magnt showcases"),
     "environments": ("guides/rl-environments", "Build RL environments"),
 }
 NAVIGATION = (
@@ -36,15 +36,15 @@ NAVIGATION = (
 )
 
 
-DEFAULT_IMAGE_ALT = "Blue REA lettering beside disassembly, hex data and an agent workflow."
+DEFAULT_IMAGE_ALT = "Blue magnt lettering beside disassembly, hex data and an agent workflow."
 SOCIAL_FIGURES = {
-    "showcase/": "docs/assets/rea-showcases.svg",
+    "showcase/": "docs/assets/magnt-showcases.svg",
     "showcase/aegis/": "website/artwork/aegis.svg",
     "showcase/ctf/": "website/public/assets/figures/ctf-mask-equation.svg",
     "showcase/dx-ball/": "website/public/assets/figures/dx-ball-sound-pan-investigation.svg",
     "showcase/notion/": "website/artwork/notion.svg",
     "showcase/th04/": "website/public/assets/figures/th04-bullet-ring.svg",
-    "guides/": "website/public/assets/figures/rea-investigation-flow.svg",
+    "guides/": "website/public/assets/figures/magnt-investigation-flow.svg",
     "guides/browser/": "website/artwork/browser-export.svg",
     "guides/javascript/": "website/artwork/electron-export.svg",
     "guides/native/": "website/public/assets/figures/dx-ball-sound-pan-investigation.svg",
@@ -199,7 +199,7 @@ def collect_contributors():
         raise ValueError("Incomplete GitHub commit history: missing pinned revision")
 
     query = """query($revision: GitObjectID!, $endCursor: String) {
-      repository(owner: "morluto", name: "rea") {
+      repository(owner: "morluto", name: "magnt") {
         object(oid: $revision) { ... on Commit {
           history(first: 100, after: $endCursor) {
             pageInfo { hasNextPage endCursor }
@@ -906,7 +906,7 @@ def main():
     serve = commands.add_parser("serve", help="Prepare and preview the static site")
     serve.add_argument("--port", type=int, default=4173)
     serve.add_argument("--reuse-build", action="store_true", help="Serve the existing website/_site without rebuilding")
-    serve.add_argument("--base-path", choices=("/", "/rea/"), default="/")
+    serve.add_argument("--base-path", choices=("/", "/magnt/"), default="/")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     preview_syncing = False

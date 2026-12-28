@@ -9,8 +9,8 @@ import {
   withVerifierFixture,
 } from "../../lib/verifier-fixture.mjs";
 
-const python = process.env.REA_ESPTOOL_PYTHON ?? "python3";
-const entrypoint = fileURLToPath(new URL("../../rea.mjs", import.meta.url));
+const python = process.env.MAGNT_ESPTOOL_PYTHON ?? "python3";
+const entrypoint = fileURLToPath(new URL("../../magnt.mjs", import.meta.url));
 const options = { maxBuffer: 16 * 1024 * 1024, timeout: 120_000 };
 const commands = await createVerifierCommands();
 
@@ -78,7 +78,7 @@ const familyOf = async (chip) => {
   return Number(stdout.trim());
 };
 
-const rea = async (command, file) => {
+const magnt = async (command, file) => {
   const { stdout } = await commands.exec(
     process.execPath,
     [entrypoint, command, file, "--json"],
@@ -86,7 +86,7 @@ const rea = async (command, file) => {
       ...options,
       env: {
         ...process.env,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
         TMPDIR: workspace,
         TMP: workspace,
         TEMP: workspace,
@@ -101,7 +101,7 @@ const familyDirectory = (familyId) =>
 const hex32 = (value) => `0x${value.toString(16).padStart(8, "0")}`;
 const blocksOf = (entry, name) => Math.ceil(FILES[name].length / entry.payload);
 const inventoryOf = async (file) =>
-  (await rea("inspect-artifact", path(file))).substeps[0].evidence
+  (await magnt("inspect-artifact", path(file))).substeps[0].evidence
     .normalized_result;
 const rootOf = (inventory) =>
   inventory.occurrences.find((row) => row.logical_path === ".").format_metadata;
@@ -197,7 +197,7 @@ const check = async (file, included) => {
       inputs.find((row) => row.path === region.logical_path).familyId,
       `${file} ${region.logical_path}`,
     );
-  const extracted = await rea("extract-artifact", path(file));
+  const extracted = await magnt("extract-artifact", path(file));
   assert.equal(extracted.containment_verified, true, file);
   for (const region of inputs)
     assert.equal(

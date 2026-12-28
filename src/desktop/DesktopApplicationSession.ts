@@ -266,7 +266,7 @@ const launch = async (
       : plan.argv.toSpliced(
           plan.envProgramIndex,
           0,
-          `REA_PROCESS_RUN_ID=${runId}`,
+          `MAGNT_PROCESS_RUN_ID=${runId}`,
         );
   const [command, ...arguments_] = argv;
   const spawned = await spawnOwnedProviderProcess({

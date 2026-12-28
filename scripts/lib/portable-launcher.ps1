@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$reaTrace = $env:REA_PORTABLE_LAUNCHER_TRACE -eq '1'
+$reaTrace = $env:MAGNT_PORTABLE_LAUNCHER_TRACE -eq '1'
 if ($reaTrace) {
   [Console]::Error.WriteLine('{"portable_launcher":{"event":"ps1_started"}}')
   [Console]::Error.Flush()

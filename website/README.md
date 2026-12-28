@@ -1,4 +1,4 @@
-# REA website
+# magnt website
 
 > A good website is like a good paper: easy to follow, clear and concise, with a clean, refined presentation.
 >
@@ -26,7 +26,7 @@ visual system and review process. Read it before adding or revising a page.
 
 From the repository root, use the Node.js version pinned in `.nvmrc`.
 Preparing and checking the site uses the repository's locked YAML parser
-without building the REA package.
+without building the magnt package.
 
 ```sh
 python3 -m venv website/.venv
@@ -54,7 +54,7 @@ before starting the server.
 To reopen a preview of an existing `website/_site` without rebuilding, run
 `python3 scripts/website.py serve --reuse-build`. This serves the previous
 build, not any newer source edits. To test the GitHub Pages prefix, add
-`--base-path /rea/` and open <http://127.0.0.1:4173/rea/>.
+`--base-path /magnt/` and open <http://127.0.0.1:4173/magnt/>.
 Keep the virtual environment active when preparing assets. CairoSVG needs the
 native Cairo library; the sharing card uses DejaVu Sans. On Debian or Ubuntu,
 install them with `sudo apt-get install libcairo2 fonts-dejavu-core`. On an
@@ -97,8 +97,8 @@ before `arch` gets purged and the preview fails again. For other systems, see
 CI installs both packages explicitly before rendering the card.
 
 To test the GitHub Pages prefix, use
-`python3 scripts/website.py serve --port 4174 --base-path /rea/` and open
-<http://127.0.0.1:4174/rea/>.
+`python3 scripts/website.py serve --port 4174 --base-path /magnt/` and open
+<http://127.0.0.1:4174/magnt/>.
 
 ## Contribute a page or correction
 
@@ -216,14 +216,14 @@ describe its recorded investigation; update them only when repeating that work.
 - `public/contributors/index.html`: one searchable, commit-ranked grid of GitHub contributors, with profile links and contribution guidance.
 - `public/guides/`: a guide hub and native, JavaScript/Electron and browser examples.
 - `public/guides/what-is-reverse-engineering/index.html`: a plain-English explanation of reverse engineering, its uses, methods and legal caveats.
-- `public/guides/reverse-engineering-with-ai/index.html`: how an AI agent reverse engineers software with REA, how to check its answers, limits and setup.
-- `public/guides/ghidra-ida-ai-agent/index.html`: connecting a coding agent to Ghidra or IDA through REA, with setup commands and safety boundaries.
+- `public/guides/reverse-engineering-with-ai/index.html`: how an AI agent reverse engineers software with magnt, how to check its answers, limits and setup.
+- `public/guides/ghidra-ida-ai-agent/index.html`: connecting a coding agent to Ghidra or IDA through magnt, with setup commands and safety boundaries.
 - `public/guides/rl-environments/index.html`: recording a web app, exporting a runnable environment, and adding tasks and reward checks.
 - `public/examples/`: downloadable Electron source and an interactive Notes browser app.
 - `public/assets/`: shared styles, interactions, favicon and explanatory figures.
 
 Navigation and assets use relative paths, so the same files work at the local
-root and a GitHub Pages project path such as `/rea/`.
+root and a GitHub Pages project path such as `/magnt/`.
 
 ### Link to a filtered contributor directory
 
@@ -231,7 +231,7 @@ Add `?contributor=USERNAME` to a Contributors page URL to open the directory
 with that search applied. For example, use
 <https://rea.tools/contributors/?contributor=vincentkoc>. The shared filter is kept when switching the page language.
 Visitors can edit or clear the filter without changing the link. The query
-works on localized editions and when previewing under `/rea/`.
+works on localized editions and when previewing under `/magnt/`.
 
 ### Update contributors
 
@@ -291,11 +291,11 @@ It is ignored by Git and regenerated before checks and publication.
 `public/robots.txt` allows crawling and names the canonical sitemap. Keep example
 applications crawlable so search engines can read their `noindex` directives.
 Cloudflare may prepend managed rules or comments to the served file; inspect the
-live response after publication. The mirrored `/rea/robots.txt` is not the
+live response after publication. The mirrored `/magnt/robots.txt` is not the
 hostname-root robots file for `morluto.github.io`; canonical HTML tags establish
 the mirror's preference.
 
-The default card uses the original blue REA wordmark and the refined analysis panel. `SOCIAL_FIGURES` in `scripts/website.py` maps
+The default card uses the original blue magnt wordmark and the refined analysis panel. `SOCIAL_FIGURES` in `scripts/website.py` maps
 individual routes to their figures. The build renders 1200 × 630 PNGs for both
 hosts. Each language edition uses its own title and description and shares the
 same artwork for a given route. Open Graph, X Cards and Google structured data
@@ -315,7 +315,7 @@ python3 scripts/website.py check
 ### After publishing an SEO change
 
 1. Check the served `robots.txt`, `sitemap.xml`, HTML head and preview PNG at
-   rea.tools. Confirm that both hosts contain the same page-specific canonicals.
+   magnt.tools. Confirm that both hosts contain the same page-specific canonicals.
 2. In the domain's Google Search Console property, submit
    `https://rea.tools/sitemap.xml`.
 3. Inspect the homepage, a guide and a case study. Check crawl access, indexing
@@ -353,7 +353,7 @@ package. Keep the core learning path inside the site. Source, issue and evidence
 reference links may point to the corresponding repositories.
 
 [evidence/guide-examples.md](evidence/guide-examples.md) records the published
-REA package, example digests and observed results behind the guides. The Notes
+magnt package, example digests and observed results behind the guides. The Notes
 Electron fixture is for static analysis; Electron is not a prerequisite for
 following that example. The separate Notes browser app runs in the local preview
 and constructs a CSV download after fetching its JSON data.
@@ -407,7 +407,7 @@ commit `a55dca27ec0a07018c1b2c95ae2be027f7d8c3c4`. Update those links and figure
 together when moving to another checkpoint. Case-study source excerpts come
 from the MIT-licensed DX-Ball reconstruction repository.
 
-The assembly excerpts were transcribed from the project's saved REA/Ghidra
+The assembly excerpts were transcribed from the project's saved magnt/Ghidra
 Evidence. [evidence/dx-ball-sound-pan.md](evidence/dx-ball-sound-pan.md) records
 their provenance and the scope of the validation claims. The original executable
 and complete private Evidence records are not website assets.
@@ -485,7 +485,7 @@ explanations based on findings.
 The general investigation and DX-Ball overview diagrams are maintained as SVG source. Initial layout references were
 created with the built-in image generation tool; [figures.md](figures.md) retains
 their prompts and the current asset notes. Figures provide an overview;
-REA requests, assembly and C remain selectable HTML text. On narrow
+magnt requests, assembly and C remain selectable HTML text. On narrow
 screens, the diagrams scroll horizontally and can also be opened at full size.
 The worked guides use semantic HTML flows that stack vertically on smaller
 screens. The Electron teaching example uses CommonJS, matching its preload
@@ -498,12 +498,12 @@ collapsed details. Only selected source details and generic
 example data belong on the site. Machine paths, account identifiers, local
 configuration, complete vendor bundles and raw captured results stay outside
 the website.
-[evidence/notion-clipboard.md](evidence/notion-clipboard.md) records the REA
+[evidence/notion-clipboard.md](evidence/notion-clipboard.md) records the magnt
 package version, selected findings, source anchors and module-probe scope.
 
 ## Aegis Android case study
 
-The Aegis case inspects the official 3.4.3 APK through REA 6.1.0. It follows
+The Aegis case inspects the official 3.4.3 APK through magnt 6.1.0. It follows
 the default login-code calculation from class search and display references to
 the time block, keyed hash and six-digit output. Selected decompiled Java is
 paired with a readable summary; the original app and excerpts are credited to
@@ -518,7 +518,7 @@ analysis-provider JAR remain official external downloads.
 
 ## TH04 case study
 
-The TH04 case inspects the original PC-98 DOS angle helper through REA 4.1.0.
+The TH04 case inspects the original PC-98 DOS angle helper through magnt 4.1.0.
 Its selected instructions are paired with readable C++ and a source SVG of
 fixed and aimed rings. [evidence/th04-bullet-ring.md](evidence/th04-bullet-ring.md)
 records the fresh load-image/function evidence and separately credited TH04
@@ -530,9 +530,9 @@ original game assets and executable bytes are not website downloads.
 The DownUnderCTF 2023 case follows the official `ms_flag_checker` handout from
 prompt references to checking functions, compressed masks, equations and an
 accepted flag. [evidence/ctf-masked-squares.md](evidence/ctf-masked-squares.md)
-records the REA analysis, extracted data and positive/negative process captures.
+records the magnt analysis, extracted data and positive/negative process captures.
 The downloadable `public/showcase/ctf/solve.py` uses Python and `z3-solver`;
-its constants come from REA's byte reads. The original executable stays in the
+its constants come from magnt's byte reads. The original executable stays in the
 organizers' repository and is linked from the page.
 
 The mask SVG is drawn from the seventh decoded mask. It selects zero-based
@@ -607,7 +607,7 @@ one small Worker (`worker.mjs`) for Markdown content negotiation and no frontend
 framework. Before a preview or deployment, Wrangler
 runs the Python scripts to build the language editions, prepare the example ZIP and verify the
 website. Node.js and Python 3 must be available; the commands below use a pinned
-Wrangler version without adding it to REA's package dependencies.
+Wrangler version without adding it to magnt's package dependencies.
 
 Cloudflare documents static-asset requests as free and unlimited, with no
 additional storage cost. See [billing and limitations](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
@@ -720,7 +720,7 @@ publishing job has been removed, so enabling this build workflow cannot publish
 the old site.
 
 After the site is approved and merged, select **GitHub Actions** under the
-repository's **Settings → Pages → Build and deployment**. Then run **Publish REA
+repository's **Settings → Pages → Build and deployment**. Then run **Publish magnt
 website** from the Actions tab on `main`. This publishes both production hosts.
 The workflow uses the `github-pages` environment, the official Pages actions and
 Cloudflare's Wrangler action.

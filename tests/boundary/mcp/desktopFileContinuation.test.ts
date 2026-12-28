@@ -21,7 +21,7 @@ it("continues filtered desktop files after a large retained diagnostic through M
   const { session, client } = await connectRetainedFacts();
   const parent = createEvidence(
     unknownTarget("not-observed"),
-    { id: "rea-workflow", name: "REA workflow", version: "1" },
+    { id: "rea-workflow", name: "magnt workflow", version: "1" },
     {
       operation: "inspect_desktop_application",
       parameters: {},
@@ -67,7 +67,7 @@ it("stops counting retained desktop diagnostics when an MCP summary is cancelled
   const { session, client } = await connectRetainedFacts();
   const parent = createEvidence(
     unknownTarget("not-observed"),
-    { id: "rea-workflow", name: "REA workflow", version: "1" },
+    { id: "rea-workflow", name: "magnt workflow", version: "1" },
     {
       operation: "inspect_desktop_application",
       parameters: {},

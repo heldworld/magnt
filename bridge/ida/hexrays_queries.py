@@ -1,12 +1,12 @@
-"""Read-only REA queries for the Hex-Rays IDA MCP's execute_python tool.
+"""Read-only magnt queries for the Hex-Rays IDA MCP's execute_python tool.
 
-REA sends this module followed by one `_rea_query(tool, arguments_json)`
+magnt sends this module followed by one `_rea_query(tool, arguments_json)`
 expression. Each query answers in the database-supervisor reply shape that
-REA's headless IDA profile already validates, so the TypeScript adapter owns
+magnt's headless IDA profile already validates, so the TypeScript adapter owns
 interpretation. Health checks can finish pending auto-analysis in the private
 database. Nothing here renames, retypes, patches, saves, or navigates.
 
-Addresses cross the boundary as hexadecimal strings: REA decodes JSON numbers
+Addresses cross the boundary as hexadecimal strings: magnt decodes JSON numbers
 as doubles, which cannot represent every 64-bit address exactly.
 """
 
@@ -292,7 +292,7 @@ def callees(addrs, limit):
 
 def callgraph(roots, max_depth):
     if max_depth != 0:
-        raise ValueError("REA requests depth-zero call graphs only")
+        raise ValueError("magnt requests depth-zero call graphs only")
     rows = []
     for root in roots:
         f = _entry(root)
@@ -338,7 +338,7 @@ def xrefs_to(addrs, limit):
 
 def survey_binary(detail_level):
     if detail_level != "minimal":
-        raise ValueError("REA requests the minimal survey only")
+        raise ValueError("magnt requests the minimal survey only")
     segments = []
     for index in range(ida_segment.get_segm_qty()):
         seg = ida_segment.getnseg(index)
@@ -346,7 +346,7 @@ def survey_binary(detail_level):
     return {"statistics": {"total_segments": len(segments)}, "segments": segments}
 
 
-_REA_QUERIES = {
+_MAGNT_QUERIES = {
     "server_health": health,
     "list_funcs": list_funcs,
     "lookup_funcs": lookup_funcs,
@@ -362,4 +362,4 @@ _REA_QUERIES = {
 
 
 def _rea_query(tool, arguments):
-    return _REA_QUERIES[tool](**json.loads(arguments))
+    return _MAGNT_QUERIES[tool](**json.loads(arguments))

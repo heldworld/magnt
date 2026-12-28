@@ -1,6 +1,6 @@
 #include "authority.hpp"
 
-namespace rea {
+namespace magnt {
 
 class Attributes {
   std::vector<unsigned char> storage_;
@@ -364,7 +364,7 @@ static napi_value inputWrite(napi_env env, napi_value owner, Process& process, n
   check(napi_create_promise(env, &work->deferred, &promise));
   check(napi_create_reference(env, owner, 1, &work->processReference));
   try {
-    check(napi_create_async_work(env, nullptr, string(env, std::string("REA owned process input")),
+    check(napi_create_async_work(env, nullptr, string(env, std::string("magnt owned process input")),
                                writeInput, completeInput, work.get(), &work->work));
     check(napi_queue_async_work(env, work->work));
     process.inputPending = true;

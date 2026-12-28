@@ -1,9 +1,9 @@
-$ rea setup --dry-run  # stdout is a terminal
+$ magnt setup --dry-run  # stdout is a terminal
 exit: 0
 --- stdout
 <end>
 --- stderr
-┌  REA setup plan
+┌  magnt setup plan
 │
 ◆  Setup will make these changes
 │

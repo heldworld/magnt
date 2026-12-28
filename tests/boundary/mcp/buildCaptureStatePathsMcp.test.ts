@@ -88,14 +88,16 @@ const exportTo = async (
   });
 
 it("makes a file named in state_paths the app's document, which the draft covers and an export's check reads", async () => {
-  const { rea, client } = await fakes();
+  const { magnt, client } = await fakes();
 
   const { id, stopped } = await capture(client, { state_paths: [DOCUMENT] });
 
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(
     calls.find(({ argv }) => argv[0] === "capture-desktop-application")?.argv,
-  ).toEqual(expect.arrayContaining(["--state-path", join(rea.home, DOCUMENT)]));
+  ).toEqual(
+    expect.arrayContaining(["--state-path", join(magnt.home, DOCUMENT)]),
+  );
   expect(stopped.draft).toMatchObject({
     files: [{ file: DOCUMENT, role: "document" }],
     task: { checks: [{ kind: "lines_present", file: DOCUMENT }] },
@@ -111,11 +113,11 @@ it("makes a file named in state_paths the app's document, which the draft covers
 });
 
 it("says why a draft has no files when the app's document is not recognized, and the export names state_paths", async () => {
-  const { rea, client } = await fakes();
+  const { magnt, client } = await fakes();
 
   const { id, stopped } = await capture(client, {});
 
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   const captureArgs = calls.find(
     ({ argv }) => argv[0] === "capture-desktop-application",
   )?.argv;
@@ -137,7 +139,7 @@ it("says why a draft has no files when the app's document is not recognized, and
 });
 
 it("refuses state_paths outside the home, through '..' or past the limit, and starts nothing for them", async () => {
-  const { rea, client } = await fakes();
+  const { magnt, client } = await fakes();
   const id = await startBuildComputer(client, REQUEST);
   const start = (statePaths: readonly string[]) =>
     client
@@ -166,32 +168,34 @@ it("refuses state_paths outside the home, through '..' or past the limit, and st
   expect(outside.error.code).toBe("invalid_request");
   expect(outside.error.message).toContain("/etc/hosts");
   expect(
-    ((await rea.notes("calls.jsonl")) as { argv: string[] }[]).filter(
+    ((await magnt.notes("calls.jsonl")) as { argv: string[] }[]).filter(
       ({ argv }) => argv[0] === "capture-desktop-application",
     ),
   ).toEqual([]);
 
   await callOk(client, "start_build_capture", {
     computer_id: id,
-    state_paths: [join(rea.home, DOCUMENT)],
+    state_paths: [join(magnt.home, DOCUMENT)],
   });
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(
     calls.filter(({ argv }) => argv[0] === "capture-desktop-application"),
   ).toHaveLength(1);
   expect(
     calls.find(({ argv }) => argv[0] === "capture-desktop-application")?.argv,
-  ).toEqual(expect.arrayContaining(["--state-path", join(rea.home, DOCUMENT)]));
+  ).toEqual(
+    expect.arrayContaining(["--state-path", join(magnt.home, DOCUMENT)]),
+  );
 });
 
-it("refuses a state path a link leads outside the home or into REA's work folder, existing yet or not, and starts nothing for it", async () => {
-  const { rea, client } = await fakes();
+it("refuses a state path a link leads outside the home or into magnt's work folder, existing yet or not, and starts nothing for it", async () => {
+  const { magnt, client } = await fakes();
   const id = await startBuildComputer(client, REQUEST);
   const outside = await createTestTempDirectory("outside-home-");
   await writeFile(join(outside, "state.json"), "{}\n");
-  await symlink(outside, join(rea.home, "linked"));
-  await symlink(join(outside, "gone.json"), join(rea.home, "dangling.json"));
-  await symlink(join(rea.home, WORK, "x"), join(rea.home, "into-work"));
+  await symlink(outside, join(magnt.home, "linked"));
+  await symlink(join(outside, "gone.json"), join(magnt.home, "dangling.json"));
+  await symlink(join(magnt.home, WORK, "x"), join(magnt.home, "into-work"));
   const start = (statePath: string) =>
     client
       .callTool({
@@ -205,7 +209,7 @@ it("refuses a state path a link leads outside the home or into REA's work folder
     "linked/not-yet.json",
     "linked/not/yet/deeper.json",
     "~/dangling.json",
-    join(rea.home, "linked"),
+    join(magnt.home, "linked"),
     "into-work",
   ]) {
     const { error } = await start(statePath);
@@ -213,30 +217,30 @@ it("refuses a state path a link leads outside the home or into REA's work folder
     expect(error.message, statePath).toContain(statePath);
   }
   expect(
-    ((await rea.notes("calls.jsonl")) as { argv: string[] }[]).filter(
+    ((await magnt.notes("calls.jsonl")) as { argv: string[] }[]).filter(
       ({ argv }) => argv[0] === "capture-desktop-application",
     ),
   ).toEqual([]);
 
-  await mkdir(join(rea.home, "settings/MuseScore"), { recursive: true });
-  await mkdir(join(rea.home, ".config"));
+  await mkdir(join(magnt.home, "settings/MuseScore"), { recursive: true });
+  await mkdir(join(magnt.home, ".config"));
   await symlink(
-    join(rea.home, "settings/MuseScore"),
-    join(rea.home, ".config/MuseScore"),
+    join(magnt.home, "settings/MuseScore"),
+    join(magnt.home, ".config/MuseScore"),
   );
   await callOk(client, "start_build_capture", {
     computer_id: id,
     state_paths: [".config/MuseScore", ".config/MuseScore/not-yet.ini"],
   });
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(
     calls.find(({ argv }) => argv[0] === "capture-desktop-application")?.argv,
   ).toEqual(
     expect.arrayContaining([
       "--state-path",
-      join(rea.home, ".config/MuseScore"),
+      join(magnt.home, ".config/MuseScore"),
       "--state-path",
-      join(rea.home, ".config/MuseScore/not-yet.ini"),
+      join(magnt.home, ".config/MuseScore/not-yet.ini"),
     ]),
   );
 });

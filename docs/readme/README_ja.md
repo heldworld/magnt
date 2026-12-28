@@ -1,58 +1,58 @@
 <div align="center">
 
-<img src="../assets/rea-logo.png" alt="REA：あらゆるものをリバースエンジニアリング ロゴ" width="200">
+<img src="../assets/magnt-logo.png" alt="magnt：あらゆるものをリバースエンジニアリング ロゴ" width="200">
 
-# REA：あらゆるものをリバースエンジニアリング
+# magnt：あらゆるものをリバースエンジニアリング
 
 **気に入った機能を見つけたら、その仕組みをバイナリのレベルまで理解する。**
 
-アプリやゲーム、ウェブサイトについて、コーディングエージェントに聞いてみましょう。REA を使うとエージェントが中身を調べ、<br />
+アプリやゲーム、ウェブサイトについて、コーディングエージェントに聞いてみましょう。magnt を使うとエージェントが中身を調べ、<br />
 機能の仕組みを説明し、根拠を示したうえで、あなたのプロジェクト向けに同じような機能を作れます。
 
 [![GitHub stars](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![Monthly npm downloads](https://img.shields.io/npm/dm/rea-agents?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/rea-agents)
+[![Monthly npm downloads](https://img.shields.io/npm/dm/magnt?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/magnt)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · **日本語** · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
 
-<a href="https://rea.tools/ja/get-started/"><img alt="はじめる" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Discord に参加する" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="X で REA をフォロー" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="https://rea.tools/ja/get-started/"><img alt="はじめる" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Discord に参加する" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="X で magnt をフォロー" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
 
 <br />
 
-<img src="../assets/readme/hero.jpg" alt="コーディングエージェントが REA に /usr/bin/true が何をするのかを尋ねます。REA は Hopper でそれを開き、0x100000368 にあるエントリポイントを見つけて、mov w0, #0x0 と ret の 2 つの命令を示します。プログラムは成功を返して終了します。" width="1000" />
+<img src="../assets/readme/hero.jpg" alt="コーディングエージェントが magnt に /usr/bin/true が何をするのかを尋ねます。magnt は Hopper でそれを開き、0x100000368 にあるエントリポイントを見つけて、mov w0, #0x0 と ret の 2 つの命令を示します。プログラムは成功を返して終了します。" width="1000" />
 
-<sub>REA がエージェントのために実際のプログラムを Hopper で開いているところ。答えには、その根拠となる命令が添えられています。</sub>
+<sub>magnt がエージェントのために実際のプログラムを Hopper で開いているところ。答えには、その根拠となる命令が添えられています。</sub>
 
 </div>
 
-## REA でできること
+## magnt でできること
 
-アプリで見かけた機能を、自分の製品にも取り入れたいと思ったことはありませんか？エージェントに REA で調べてもらいましょう。ソースコードがなくてもアプリを調べ、機能の仕組みを説明し、根拠を示したうえで、あなたのプロジェクト向けに同じような機能を作れます。
+アプリで見かけた機能を、自分の製品にも取り入れたいと思ったことはありませんか？エージェントに magnt で調べてもらいましょう。ソースコードがなくてもアプリを調べ、機能の仕組みを説明し、根拠を示したうえで、あなたのプロジェクト向けに同じような機能を作れます。
 
-REA はエージェントを分析ツールにつなぎ、ネイティブバイナリ、JavaScript や Electron のアプリ、.NET アセンブリ、ウェブサイトを調べられるようにします。同じツールをターミナルからも使えます。分析はあなたのコンピューター上で行われ、結果には各結論を裏付ける根拠と制限事項が含まれます。
+magnt はエージェントを分析ツールにつなぎ、ネイティブバイナリ、JavaScript や Electron のアプリ、.NET アセンブリ、ウェブサイトを調べられるようにします。同じツールをターミナルからも使えます。分析はあなたのコンピューター上で行われ、結果には各結論を裏付ける根拠と制限事項が含まれます。
 
 ## はじめる
 
-**[rea.tools のセットアップガイドに沿って進める](https://rea.tools/ja/get-started/)**。お使いのコンピューターとエージェントに合わせて手順を一つずつ案内し、貼り付けるだけでエージェントが REA をセットアップしてくれるプロンプトも用意しています。
+**[rea.tools のセットアップガイドに沿って進める](https://rea.tools/ja/get-started/)**。お使いのコンピューターとエージェントに合わせて手順を一つずつ案内し、貼り付けるだけでエージェントが magnt をセットアップしてくれるプロンプトも用意しています。
 
 AI エージェントを使ったことがない方は、[初心者向けガイド](https://rea.tools/ja/guides/new-to-ai-agents/)から始めましょう。リバースエンジニアリングという言葉がはじめての方は、[リバースエンジニアリングとは？](https://rea.tools/ja/guides/what-is-reverse-engineering/)をどうぞ。
 
 [Node.js](https://rea.tools/ja/get-started/#install-node) をインストールしたら、分析したいプロジェクトの外にある信頼できるフォルダーで次のコマンドを実行します。
 
 ```bash
-npx rea-agents setup
+npx magnt setup
 ```
 
 エージェントを選び、セットアップの内容を承認してから、エージェントを再起動してください。セットアップは最初に既存の設定をバックアップします。ネイティブ分析には、お持ちの Hopper、Ghidra、IDA、Kuna を使えます。確認のうえで、セットアップが Hopper をインストールすることもできます。準備ができたら、[はじめての調査](https://rea.tools/ja/first-investigation/)を試してみましょう。
 
-あとで更新するときは、もう一度 `npx rea-agents@latest setup` を実行するか、エージェントに REA の更新を頼んでください。REA は、このリポジトリ、[rea.tools](https://rea.tools/ja/)、[rea-agents npm パッケージ](https://www.npmjs.com/package/rea-agents)からのみ入手してください。
+あとで更新するときは、もう一度 `npx magnt@latest setup` を実行するか、エージェントに magnt の更新を頼んでください。magnt は、このリポジトリ、[rea.tools](https://rea.tools/ja/)、[magnt npm パッケージ](https://www.npmjs.com/package/magnt)からのみ入手してください。
 
 セットアップは[対応しているエージェント](../getting-started/installation.md#supported-agents)で使えます。ローカルの MCP サーバーに対応したほかのエージェントでは[手動で登録](../getting-started/installation.md#mcp-registry)できます。更新やトラブルシューティングについては[インストールガイド](../getting-started/installation.md)を参照してください。
 
 ## 事例
 
-どの事例も、エージェントへのひとつの質問から始まります。事例を読むと、REA がどんな根拠を返し、結果をどのように確かめたかがわかります。
+どの事例も、エージェントへのひとつの質問から始まります。事例を読むと、magnt がどんな根拠を返し、結果をどのように確かめたかがわかります。
 
 ### 恐竜ゲーム：走る速さを変える
 
@@ -98,22 +98,22 @@ PC-98 のゲームが弾の輪をどう並べ、プレイヤーに向けて狙�
 
 [すべての事例を見る](https://rea.tools/ja/showcase/)
 
-REA で面白いものを調べましたか？対象、あなたの質問、わかったことを添えて、[issue](https://github.com/morluto/rea/issues) や [pull request](https://github.com/morluto/rea/pulls) で共有してください。
+magnt で面白いものを調べましたか？対象、あなたの質問、わかったことを添えて、[issue](https://github.com/morluto/rea/issues) や [pull request](https://github.com/morluto/rea/pulls) で共有してください。
 
-## REA の仕組み
+## magnt の仕組み
 
 1. **あなたが質問する**：コンピューター上のアプリ、ゲーム、ウェブサイトについてエージェントに聞きます。
-2. **REA が中身を調べる**：Hopper、Ghidra、IDA などのツールを使ってエージェントの代わりに調べ、機能を支えるコードを見つけます。
-3. **エージェントが根拠を読む**：コード、それが使われている場所、まだわかっていないことを確認します。REA に追加で質問することもできます。
+2. **magnt が中身を調べる**：Hopper、Ghidra、IDA などのツールを使ってエージェントの代わりに調べ、機能を支えるコードを見つけます。
+3. **エージェントが根拠を読む**：コード、それが使われている場所、まだわかっていないことを確認します。magnt に追加で質問することもできます。
 4. **エージェントが学んだことを活かす**：機能を説明したり、あなたのプロジェクト向けに同じような機能を作ってテストしたりします。
 
-エージェントは MCP を通じて REA につながり、コマンドラインツールも同じ手順を実行します。
+エージェントは MCP を通じて magnt につながり、コマンドラインツールも同じ手順を実行します。
 
 <a id="current-status"></a>
 
 ## 分析できる対象
 
-REA は、ネイティブバイナリ、JavaScript や Electron のアプリ、ウェブサイト、.NET アセンブリ、Android アプリ、ファームウェア、記録した実行時やネットワークの動きを扱えます。[対応する対象と要件](../reference/supported-targets.md)と[ガイド](https://rea.tools/ja/guides/)を参照してください。
+magnt は、ネイティブバイナリ、JavaScript や Electron のアプリ、ウェブサイト、.NET アセンブリ、Android アプリ、ファームウェア、記録した実行時やネットワークの動きを扱えます。[対応する対象と要件](../reference/supported-targets.md)と[ガイド](https://rea.tools/ja/guides/)を参照してください。
 
 エージェントは、実行中のプログラムの中を見ることもできます。たとえば Frida、または Linux の GDB や Rizin を使って、そのメモリを読み取れます。
 
@@ -123,7 +123,7 @@ REA は、ネイティブバイナリ、JavaScript や Electron のアプリ、�
 
 ## そのほかの機能
 
-- **コマンドラインツール。** 同じ分析をターミナルから実行できます。たとえば `npx -y rea-agents@latest analyze-javascript-application /path/to/app --json` のように使います。[CLI と Evidence のガイド](../getting-started/cli.md)を参照してください。
+- **コマンドラインツール。** 同じ分析をターミナルから実行できます。たとえば `npx -y magnt@latest analyze-javascript-application /path/to/app --json` のように使います。[CLI と Evidence のガイド](../getting-started/cli.md)を参照してください。
 - **エージェントの練習環境。** 記録したウェブセッションや Linux デスクトップアプリのローカルコピーを作り、エージェントがタスクを練習して結果を確かめられるようにします。[RL 環境を構築する](https://rea.tools/ja/guides/rl-environments/)を参照してください。
 
 ## 質問
@@ -150,19 +150,19 @@ Hopper は必要なのか、アプリがアップロードされるのか、う�
 
 ## 貢献する
 
-REA への貢献を歓迎します！[issue を作成](https://github.com/morluto/rea/issues)してバグや機能の提案を報告したり、[pull request を送信](https://github.com/morluto/rea/pulls)してコードやドキュメントを改善したりできます。開発環境とチェックは [CONTRIBUTING.md](../../CONTRIBUTING.md)、検証レーンは[テストガイド](../development/testing.md)を参照してください。
+magnt への貢献を歓迎します！[issue を作成](https://github.com/morluto/rea/issues)してバグや機能の提案を報告したり、[pull request を送信](https://github.com/morluto/rea/pulls)してコードやドキュメントを改善したりできます。開発環境とチェックは [CONTRIBUTING.md](../../CONTRIBUTING.md)、検証レーンは[テストガイド](../development/testing.md)を参照してください。
 
-REA を使い、バグを報告し、ビルドをテストし、修正に貢献してくださるすべての方に感謝します。
+magnt を使い、バグを報告し、ビルドをテストし、修正に貢献してくださるすべての方に感謝します。
 
 <a href="https://rea.tools/ja/contributors/">
-  <img src="../../website/public/contributors/avatars.png" alt="REA のコントリビューター" />
+  <img src="../../website/public/contributors/avatars.png" alt="magnt のコントリビューター" />
 </a>
 
 <a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="REA の GitHub スター履歴" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
+    <img alt="magnt の GitHub スター履歴" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
   </picture>
 </a>
 
@@ -170,14 +170,14 @@ REA を使い、バグを報告し、ビルドをテストし、修正に貢献�
 
 責任ある利用については [DISCLAIMER.md](../../DISCLAIMER.md) を参照してください。
 
-違法または無許可の利用に関するプロジェクトの立場は、REA のすべてのバージョン、配布チャネル、およびプラットフォームに適用されます。各コピーには、それぞれに適用されるライセンスが引き続き適用されます。
+違法または無許可の利用に関するプロジェクトの立場は、magnt のすべてのバージョン、配布チャネル、およびプラットフォームに適用されます。各コピーには、それぞれに適用されるライセンスが引き続き適用されます。
 
-REA は、法令に従った研究、教育、相互運用性の確保、ソフトウェアの保存、および所有するソフトウェアや調査を許可されたソフトウェアの解析を目的としています。
+magnt は、法令に従った研究、教育、相互運用性の確保、ソフトウェアの保存、および所有するソフトウェアや調査を許可されたソフトウェアの解析を目的としています。
 
 ## ライセンス
 
 [MIT](../../LICENSE)
 
-REA が作成したコードは MIT ライセンスの下で提供されます。サードパーティの素材には、それぞれのライセンスと著作権表示が引き続き適用されます。依存関係の一覧、保存されたライセンス本文、および外部ツールの利用条件については、[サードパーティ通知](../../THIRD_PARTY_NOTICES.md)を参照してください。
+magnt が作成したコードは MIT ライセンスの下で提供されます。サードパーティの素材には、それぞれのライセンスと著作権表示が引き続き適用されます。依存関係の一覧、保存されたライセンス本文、および外部ツールの利用条件については、[サードパーティ通知](../../THIRD_PARTY_NOTICES.md)を参照してください。
 
-**IDA Pro / Hex-Rays デコンパイラ、Hopper、JEB を含む商用ツールは、適用されるライセンスに従って合法的に入手し、使用する権限を得ている必要があります。** REA はツールのライセンス、キー、またはアクティベーションの権利を一切付与しません。試用版やデモ版も、ユーザー、機能、自動化、および出力の共有に関する制限を含め、ベンダーの利用条件に従います。クラックされたコピー、盗まれたキー、無許可のキー共有、およびライセンス制限の回避は認められていません。このガイダンスは、MIT ライセンスやサードパーティのライセンスを変更するものではありません。
+**IDA Pro / Hex-Rays デコンパイラ、Hopper、JEB を含む商用ツールは、適用されるライセンスに従って合法的に入手し、使用する権限を得ている必要があります。** magnt はツールのライセンス、キー、またはアクティベーションの権利を一切付与しません。試用版やデモ版も、ユーザー、機能、自動化、および出力の共有に関する制限を含め、ベンダーの利用条件に従います。クラックされたコピー、盗まれたキー、無許可のキー共有、およびライセンス制限の回避は認められていません。このガイダンスは、MIT ライセンスやサードパーティのライセンスを変更するものではありません。

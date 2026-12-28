@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { importVerifierSource } from "../../../scripts/lib/verifier-source-loader.mjs";
 
 export async function buildArmCompatibilityFixtures(directory, commands) {
-  const compiler = process.env.REA_ARM_CLANG ?? "clang";
+  const compiler = process.env.MAGNT_ARM_CLANG ?? "clang";
   const source = fileURLToPath(
     new URL("../c/arm-compatibility.c", import.meta.url),
   );
@@ -48,7 +48,7 @@ export async function buildArmCompatibilityFixtures(directory, commands) {
       [
         "--target=arm-linux-gnueabi",
         "-mcpu=arm926ej-s",
-        "-DREA_ARM_V5TEJ",
+        "-DMAGNT_ARM_V5TEJ",
         "-mfloat-abi=soft",
         "-fPIE",
         "-pie",
@@ -65,7 +65,7 @@ export async function buildArmCompatibilityFixtures(directory, commands) {
         "-mcpu=cortex-a7",
         "-mfpu=vfpv4",
         "-mfloat-abi=softfp",
-        "-DREA_ARM_HARDWARE_DIVIDE",
+        "-DMAGNT_ARM_HARDWARE_DIVIDE",
         "-fPIE",
         "-pie",
         "-Wl,--dynamic-linker=/lib/ld-linux.so.3",
@@ -79,7 +79,7 @@ export async function buildArmCompatibilityFixtures(directory, commands) {
       [
         "--target=arm-linux-gnueabi",
         "-mcpu=arm926ej-s",
-        "-DREA_ARM_V5TEJ",
+        "-DMAGNT_ARM_V5TEJ",
         "-mfloat-abi=soft",
         "-fPIC",
         "-shared",
@@ -123,7 +123,7 @@ export async function buildArmCompatibilityFixtures(directory, commands) {
         "-mcpu=cortex-a7",
         "-mfpu=vfpv4",
         "-mfloat-abi=hard",
-        "-DREA_ARM_HARDWARE_DIVIDE",
+        "-DMAGNT_ARM_HARDWARE_DIVIDE",
         "-fno-pic",
         "-static",
       ],
@@ -154,7 +154,7 @@ export async function buildArmCompatibilityFixtures(directory, commands) {
       flags,
       type,
       hasInterpreter,
-      hardwareDivide: options.includes("-DREA_ARM_HARDWARE_DIVIDE"),
+      hardwareDivide: options.includes("-DMAGNT_ARM_HARDWARE_DIVIDE"),
     });
   }
   const legacy = await readFile(join(directory, "armel-exec.elf"));
@@ -176,7 +176,7 @@ export async function buildArmCompatibilityFixtures(directory, commands) {
 export async function buildArmFixture(directory, commands) {
   if (typeof commands?.exec !== "function")
     throw new TypeError("ARM fixture builds require an owned command runner");
-  const compiler = process.env.REA_ARM_CLANG ?? "clang";
+  const compiler = process.env.MAGNT_ARM_CLANG ?? "clang";
   const target = "arm-linux-gnueabihf";
   const source = fileURLToPath(new URL("../c/arm.c", import.meta.url));
   const probe = fileURLToPath(new URL("./arm-probe.S", import.meta.url));

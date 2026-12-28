@@ -28,7 +28,7 @@ it("names the in-use path when a loaded file blocks the cache purge", async () =
   const blocked = join(
     "home",
     "user",
-    ".rea",
+    ".magnt",
     "cache",
     "native",
     "windows",

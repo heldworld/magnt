@@ -1,39 +1,39 @@
 <div align="center">
 
-<img src="../assets/rea-logo.png" alt="Logo REA: Reverse Engineer Anything" width="200">
+<img src="../assets/magnt-logo.png" alt="Logo magnt: Reverse Engineer Anything" width="200">
 
-# REA: Reverse Engineer Anything
+# magnt: Reverse Engineer Anything
 
 **Suka dengan sebuah fitur? Pahami cara kerjanya sampai ke level biner.**
 
-Tanyakan kepada agen coding Anda tentang sebuah aplikasi, game, atau situs web. REA membantunya membedah isinya,<br />
+Tanyakan kepada agen coding Anda tentang sebuah aplikasi, game, atau situs web. magnt membantunya membedah isinya,<br />
 menjelaskan cara kerja sebuah fitur, menunjukkan buktinya, dan membuat versi serupa untuk proyek Anda.
 
 [![Bintang GitHub](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![Unduhan npm bulanan](https://img.shields.io/npm/dm/rea-agents?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/rea-agents)
+[![Unduhan npm bulanan](https://img.shields.io/npm/dm/magnt?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/magnt)
 [![Lisensi MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · **Bahasa Indonesia** · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
 
-<a href="https://rea.tools/id/get-started/"><img alt="Mulai" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Bergabunglah dengan kami di Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="Ikuti REA di X" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="https://rea.tools/id/get-started/"><img alt="Mulai" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Bergabunglah dengan kami di Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="Ikuti magnt di X" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
 
 <br />
 
-<img src="../assets/readme/hero.jpg" alt="Agen coding Anda bertanya kepada REA apa yang dilakukan /usr/bin/true. REA membukanya di Hopper, menemukan titik masuk di 0x100000368, dan menunjukkan dua instruksi mesinnya: mov w0, #0x0 dan ret. Program melaporkan berhasil lalu keluar." width="1000" />
+<img src="../assets/readme/hero.jpg" alt="Agen coding Anda bertanya kepada magnt apa yang dilakukan /usr/bin/true. magnt membukanya di Hopper, menemukan titik masuk di 0x100000368, dan menunjukkan dua instruksi mesinnya: mov w0, #0x0 dan ret. Program melaporkan berhasil lalu keluar." width="1000" />
 
-<sub>REA membuka program sungguhan di Hopper untuk sebuah agen. Jawabannya disertai instruksi mesin yang mendasarinya.</sub>
+<sub>magnt membuka program sungguhan di Hopper untuk sebuah agen. Jawabannya disertai instruksi mesin yang mendasarinya.</sub>
 
 </div>
 
-## Apa yang dilakukan REA
+## Apa yang dilakukan magnt
 
 Ada fitur di sebuah aplikasi yang ingin Anda hadirkan di produk sendiri?
-Minta agen Anda menyelidikinya dengan REA. Agen dapat memeriksa aplikasi tanpa
+Minta agen Anda menyelidikinya dengan magnt. Agen dapat memeriksa aplikasi tanpa
 kode sumbernya, menjelaskan cara kerja fitur tersebut, menunjukkan buktinya, dan
 membuat versi serupa untuk proyek Anda.
 
-REA menghubungkan agen Anda dengan alat untuk memeriksa biner native, aplikasi
+magnt menghubungkan agen Anda dengan alat untuk memeriksa biner native, aplikasi
 JavaScript dan Electron, assembly .NET, serta situs web. Anda juga dapat memakai
 alat yang sama dari terminal. Analisis berjalan di komputer Anda sendiri, dan
 hasilnya mencakup bukti serta keterbatasan di balik setiap kesimpulan.
@@ -42,7 +42,7 @@ hasilnya mencakup bukti serta keterbatasan di balik setiap kesimpulan.
 
 **[Ikuti panduan penyiapan di rea.tools](https://rea.tools/id/get-started/)**.
 Panduan ini menjelaskan setiap langkah untuk komputer dan agen Anda, serta
-memberi Anda prompt siap tempel agar agen Anda bisa menyiapkan REA
+memberi Anda prompt siap tempel agar agen Anda bisa menyiapkan magnt
 untuk Anda.
 
 Belum pernah memakai agen AI? Mulai dengan [panduan untuk pemula](https://rea.tools/id/guides/new-to-ai-agents/). Baru mendengar istilahnya? Baca [apa itu rekayasa balik](https://rea.tools/id/guides/what-is-reverse-engineering/).
@@ -52,7 +52,7 @@ jalankan perintah ini dari folder tepercaya di luar proyek yang ingin Anda
 analisis:
 
 ```bash
-npx rea-agents setup
+npx magnt setup
 ```
 
 Pilih agen Anda, setujui rencana penyiapan, lalu mulai ulang agen Anda. Proses
@@ -62,10 +62,10 @@ memilikinya; proses penyiapan dapat memasang Hopper untuk Anda setelah meminta
 persetujuan. Setelah itu, coba
 [investigasi pertama Anda](https://rea.tools/id/first-investigation/).
 
-Untuk memperbarui nanti, jalankan lagi `npx rea-agents@latest setup`, atau minta
-agen Anda memperbarui REA. Dapatkan REA hanya dari repositori ini,
+Untuk memperbarui nanti, jalankan lagi `npx magnt@latest setup`, atau minta
+agen Anda memperbarui magnt. Dapatkan magnt hanya dari repositori ini,
 [rea.tools](https://rea.tools/id/), atau
-[paket npm rea-agents](https://www.npmjs.com/package/rea-agents).
+[paket npm magnt](https://www.npmjs.com/package/magnt).
 
 Penyiapan berfungsi dengan [agen yang didukung](../getting-started/installation.md#supported-agents);
 agen lain yang mendukung server MCP lokal dapat menggunakan
@@ -76,7 +76,7 @@ dan pemecahan masalah.
 ## Studi Kasus
 
 Setiap contoh berawal dari satu pertanyaan kepada agen. Baca studi kasusnya
-untuk melihat bukti yang dikembalikan REA dan bagaimana hasilnya diperiksa.
+untuk melihat bukti yang dikembalikan magnt dan bagaimana hasilnya diperiksa.
 
 ### Game dinosaurus: ubah kecepatannya
 
@@ -131,30 +131,30 @@ mengarahkannya ke pemain.
 
 [Lihat semua studi kasus](https://rea.tools/id/showcase/)
 
-Pernah memakai REA untuk sesuatu yang menarik? Bagikan melalui
+Pernah memakai magnt untuk sesuatu yang menarik? Bagikan melalui
 [issue](https://github.com/morluto/rea/issues) atau
 [pull request](https://github.com/morluto/rea/pulls) beserta targetnya,
 pertanyaan Anda, dan apa yang Anda temukan.
 
-## Cara Kerja REA
+## Cara Kerja magnt
 
 1. **Anda bertanya** kepada agen tentang aplikasi, game, atau situs web di
    komputer Anda.
-2. **REA membedah aplikasinya** untuk agen Anda, dengan alat seperti Hopper,
+2. **magnt membedah aplikasinya** untuk agen Anda, dengan alat seperti Hopper,
    Ghidra, atau IDA, dan menemukan kode di balik fitur tersebut.
 3. **Agen Anda membaca buktinya**: kodenya, di mana kode itu dipakai, dan apa
-   yang masih belum diketahui. Agen dapat mengajukan pertanyaan lanjutan ke REA.
+   yang masih belum diketahui. Agen dapat mengajukan pertanyaan lanjutan ke magnt.
 4. **Agen Anda memakai apa yang dipelajarinya** untuk menjelaskan fitur tersebut,
    atau untuk membuat dan menguji versinya bagi proyek Anda.
 
-Agen terhubung ke REA melalui MCP, dan alat baris perintah menjalankan langkah
+Agen terhubung ke magnt melalui MCP, dan alat baris perintah menjalankan langkah
 yang sama.
 
 <a id="current-status"></a>
 
 ## Apa Saja yang Bisa Dianalisis
 
-REA mencakup biner native, aplikasi JavaScript dan Electron, situs web, assembly
+magnt mencakup biner native, aplikasi JavaScript dan Electron, situs web, assembly
 .NET, aplikasi Android, firmware, serta rekaman aktivitas runtime dan jaringan.
 Lihat [target yang didukung dan persyaratannya](../reference/supported-targets.md)
 serta [panduan](https://rea.tools/id/guides/).
@@ -170,7 +170,7 @@ operasi Anda. Lihat [memilih penyedia analisis mendalam](../reference/supported-
 ## Juga tersedia
 
 - **Alat baris perintah.** Jalankan analisis yang sama dari terminal, misalnya
-  `npx -y rea-agents@latest analyze-javascript-application /path/to/app --json`.
+  `npx -y magnt@latest analyze-javascript-application /path/to/app --json`.
   Lihat [panduan CLI dan Bukti](../getting-started/cli.md).
 - **Lingkungan latihan untuk agen.** Buat salinan lokal dari rekaman sesi web
   atau aplikasi desktop Linux agar agen dapat berlatih menjalankan tugas dan
@@ -204,25 +204,25 @@ Laporkan kerentanan melalui [SECURITY.md](../../SECURITY.md).
 
 ## Berkontribusi
 
-Kami akan senang sekali jika Anda membantu REA!
+Kami akan senang sekali jika Anda membantu magnt!
 [Buka issue](https://github.com/morluto/rea/issues) untuk melaporkan bug atau
 menyarankan fitur, atau [kirim pull request](https://github.com/morluto/rea/pulls)
 untuk memperbaiki kode atau dokumentasi. Lihat [CONTRIBUTING.md](../../CONTRIBUTING.md)
 untuk penyiapan pengembangan dan pemeriksaan, serta
 [panduan pengujian](../development/testing.md) untuk jalur verifikasi.
 
-Terima kasih kepada semua orang yang menggunakan REA, melaporkan bug, menguji
+Terima kasih kepada semua orang yang menggunakan magnt, melaporkan bug, menguji
 build, dan menyumbangkan perbaikan.
 
 <a href="https://rea.tools/id/contributors/">
-  <img src="../../website/public/contributors/avatars.png" alt="Kontributor REA" />
+  <img src="../../website/public/contributors/avatars.png" alt="Kontributor magnt" />
 </a>
 
 <a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="Riwayat bintang GitHub REA" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
+    <img alt="Riwayat bintang GitHub magnt" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
   </picture>
 </a>
 
@@ -231,10 +231,10 @@ build, dan menyumbangkan perbaikan.
 Lihat [DISCLAIMER.md](../../DISCLAIMER.md) untuk panduan penggunaan yang bertanggung jawab.
 
 Sikap proyek terhadap penggunaan ilegal atau tanpa izin berlaku untuk semua versi,
-saluran distribusi, dan platform REA; setiap salinan tetap terikat pada lisensi
+saluran distribusi, dan platform magnt; setiap salinan tetap terikat pada lisensi
 yang berlaku baginya.
 
-REA ditujukan untuk penelitian, pendidikan, interoperabilitas, pelestarian
+magnt ditujukan untuk penelitian, pendidikan, interoperabilitas, pelestarian
 perangkat lunak, dan analisis perangkat lunak yang Anda miliki atau diizinkan
 untuk Anda periksa, sesuai hukum.
 
@@ -242,14 +242,14 @@ untuk Anda periksa, sesuai hukum.
 
 [MIT](../../LICENSE)
 
-Kode yang ditulis oleh proyek REA dilisensikan di bawah MIT. Materi pihak ketiga tetap
+Kode yang ditulis oleh proyek magnt dilisensikan di bawah MIT. Materi pihak ketiga tetap
 memakai lisensi dan pemberitahuan hak ciptanya sendiri; lihat
 [Pemberitahuan pihak ketiga](../../THIRD_PARTY_NOTICES.md) untuk daftar dependensi,
 teks lisensi yang disertakan, dan ketentuan alat eksternal.
 
 **Anda harus memperoleh alat komersial secara sah dan berhak menggunakannya**,
 termasuk dekompiler IDA Pro / Hex-Rays, Hopper, dan JEB, sesuai lisensi yang
-berlaku. REA tidak memberikan lisensi alat, kunci, atau hak aktivasi apa pun.
+berlaku. magnt tidak memberikan lisensi alat, kunci, atau hak aktivasi apa pun.
 Versi uji coba dan demo tetap tunduk pada ketentuan vendor, termasuk batasan
 pengguna, fitur, otomatisasi, dan berbagi keluaran. Salinan bajakan, kunci curian,
 berbagi kunci tanpa izin, dan mengakali batasan lisensi tidak diizinkan. Panduan

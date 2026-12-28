@@ -42,7 +42,7 @@ interface FixtureOptions {
 
 const provider = {
   id: "rea-artifact",
-  name: "REA artifact graph",
+  name: "magnt artifact graph",
   version: "1",
 } as const;
 

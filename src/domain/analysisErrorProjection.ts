@@ -697,12 +697,12 @@ const artifactStateErrorDetails = (
               ? {
                   maximum_header_bytes: error.admission.maximumBytes,
                   maximum_header_bytes_source: error.admission.source,
-                  setting: "REA_ASAR_MAX_HEADER_BYTES",
+                  setting: "MAGNT_ASAR_MAX_HEADER_BYTES",
                 }
               : {
                   maximum_listing_bytes: error.admission.maximumBytes,
                   maximum_listing_bytes_source: error.admission.source,
-                  setting: "REA_ASAR_MAX_LISTING_BYTES",
+                  setting: "MAGNT_ASAR_MAX_LISTING_BYTES",
                 }),
           }),
     };

@@ -36,7 +36,7 @@ it("runs static .app decoding without registering native analysis engines", asyn
   );
 
   const staticSession = await createArtifactBinarySession({
-    REA_ANALYSIS_PROVIDER: "auto",
+    MAGNT_ANALYSIS_PROVIDER: "auto",
   });
   expect(await staticSession.status()).toMatchObject({
     analysis_provider_candidates: [],
@@ -45,7 +45,7 @@ it("runs static .app decoding without registering native analysis engines", asyn
 
   const evidence = parseEvidence(
     await createDirectAnalysis({
-      REA_ANALYSIS_PROVIDER: "auto",
+      MAGNT_ANALYSIS_PROVIDER: "auto",
     })
       .runProviderAnalysis(app, "decode_interface_builder", {})
       .then(projectCliAnalysisResult),
@@ -61,7 +61,7 @@ it("runs static .app decoding without registering native analysis engines", asyn
   );
 });
 
-it("inspects an artifact through the direct CLI workflow without an REA grant", async () => {
+it("inspects an artifact through the direct CLI workflow without a magnt grant", async () => {
   const root = await createTestTempDirectory("rea-artifact-direct-");
   const source = join(root, "source");
   const archive = join(root, "fixture.asar");

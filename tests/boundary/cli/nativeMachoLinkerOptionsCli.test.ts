@@ -38,7 +38,7 @@ describe.skipIf(process.platform !== "darwin")(
         expect(compiled.exitCode, compiled.stderr).toBe(0);
         const result = await cli.run({
           arguments: ["inspect-macho", object, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(result.exitCode, result.stdout + result.stderr).toBe(0);
         const { load_commands: loadCommands } = evidenceSchema.parse(
@@ -90,7 +90,7 @@ describe.skipIf(process.platform !== "darwin")(
         expect(compiled.exitCode, compiled.stderr).toBe(0);
         const result = await cli.run({
           arguments: ["inspect-macho", object, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(result.exitCode, result.stdout + result.stderr).toBe(0);
         const { load_commands: loadCommands } = evidenceSchema.parse(

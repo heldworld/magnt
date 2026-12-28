@@ -450,11 +450,14 @@ describe("provider process host injection", () => {
   it("uses injected host platform and environment when spawning", async () => {
     const spawned = await spawnOwnedProviderProcess({
       command: process.execPath,
-      arguments: ["-e", "process.stdout.write(process.env.REA_HOST_TEST)"],
+      arguments: ["-e", "process.stdout.write(process.env.MAGNT_HOST_TEST)"],
       runId: "injected-host-run",
       platform: "win32",
-      hostEnvironment: { PATH: process.env.PATH, REA_HOST_TEST: "host-value" },
-      env: { REA_HOST_TEST: "spawn-override" },
+      hostEnvironment: {
+        PATH: process.env.PATH,
+        MAGNT_HOST_TEST: "host-value",
+      },
+      env: { MAGNT_HOST_TEST: "spawn-override" },
     });
     try {
       const supervisor = new ProviderProcessSupervisor({

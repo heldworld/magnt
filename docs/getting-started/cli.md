@@ -1,7 +1,7 @@
 # CLI and Evidence
 
 Use the CLI for a direct inspection or a script. It uses the same application
-workflows and evidence contracts as REA's MCP server. Each invocation starts a
+workflows and evidence contracts as magnt's MCP server. Each invocation starts a
 separate process. Use [batch](#run-several-calls-in-one-session) to share a
 session within one invocation. Save results for use in a later process.
 For a pinned, noninteractive workflow with retained reports, see
@@ -9,16 +9,16 @@ For a pinned, noninteractive workflow with retained reports, see
 
 ## Run a command
 
-After [installing REA](installation.md), run `rea COMMAND --help` for flags
+After [installing magnt](installation.md), run `magnt COMMAND --help` for flags
 and arguments. To run a command without a global installation, use the npm
 package runner.
 
 ```bash
-npx -y rea-agents@latest analyze-javascript-application /absolute/path/to/app --json
+npx -y magnt@latest analyze-javascript-application /absolute/path/to/app --json
 ```
 
 Use an extracted application directory or ASAR. Without `--provider` or
-`--snapshot`, `rea analyze PATH` selects this workflow for ASARs and
+`--snapshot`, `magnt analyze PATH` selects this workflow for ASARs and
 directories outside recognized Apple bundle layouts. Use the explicit command
 to inspect an Apple bundle as JavaScript. See
 [JavaScript artifact reconstruction](../guides/javascript/javascript-artifact-reconstruction.md).
@@ -28,8 +28,8 @@ Evidence. To inspect a large result in several passes, save the complete
 Evidence once and request views of it.
 
 ```bash
-rea analyze-javascript-application /absolute/path/to/app --detail complete --json > app-evidence.json
-rea inspect-analysis-view '{"source":{"kind":"evidence-file","path":"app-evidence.json"},"view":{"kind":"summary"}}'
+magnt analyze-javascript-application /absolute/path/to/app --detail complete --json > app-evidence.json
+magnt inspect-analysis-view '{"source":{"kind":"evidence-file","path":"app-evidence.json"},"view":{"kind":"summary"}}'
 ```
 
 The CLI resolves relative paths against the working directory. MCP uses
@@ -46,7 +46,7 @@ Use the kebab-case flags in command help, such as `--max-rows`. Older
 underscore spellings remain accepted where documented. For an option whose
 help shows `<array>`, repeat the flag for each value. Most commands take the
 next argument as the value even if it looks like a flag.
-[`rea mcp add`](#output-and-exit-status) treats a following flag as a missing
+[`magnt mcp add`](#output-and-exit-status) treats a following flag as a missing
 value. For numeric options whose schema also accepts decimal strings, both
 forms use the same range. Leading zeros are decimal.
 
@@ -55,7 +55,7 @@ stdout parseable. A command such as `analyze-javascript-application` can
 also emit progress records to stderr.
 
 ```bash
-rea analyze-javascript-application /absolute/path/to/app --json --timings > result.json 2> diagnostics.log
+magnt analyze-javascript-application /absolute/path/to/app --json --timings > result.json 2> diagnostics.log
 jq -R 'fromjson? | .rea_timings? // empty' diagnostics.log
 ```
 
@@ -64,7 +64,7 @@ omitted. Version-only reporting does not dispatch a command.
 
 ## Run several calls in one session
 
-Use `rea batch` when several queries need the same open file or earlier Evidence.
+Use `magnt batch` when several queries need the same open file or earlier Evidence.
 A single inspection usually starts faster as a direct CLI command. Batch loads
 the local tool registry once, then runs the calls in order. It opens no network
 listener.
@@ -80,8 +80,8 @@ session.
 ```
 
 ```sh
-rea batch calls.json
-rea batch - --out results < calls.json
+magnt batch calls.json
+magnt batch - --out results < calls.json
 ```
 
 Use tool names and argument objects from the MCP contracts. The input is one
@@ -106,7 +106,7 @@ tools validate their own arguments when called.
   `--filter-output`. To narrow the answer, select the appropriate arguments on
   each call.
 - If you interrupt the batch with `SIGINT` or `SIGTERM`, check stderr for the
-  cancellation record. REA stops writing to stdout, which may end with a
+  cancellation record. magnt stops writing to stdout, which may end with a
   partial line. Keep the complete records you already received.
 - The first failed call stops the batch unless you pass `--continue`. Either
   way, a failure gives a nonzero exit status. `--timeout-ms N` limits each
@@ -122,10 +122,10 @@ exports up to 32 observation identities and their provenance.
 cat > observations-view.json <<'JSON'
 {"source":{"kind":"evidence-file","path":"app-evidence.json"},"view":{"kind":"javascript-facts","property_keys":[],"offset":0,"limit":32}}
 JSON
-rea inspect-analysis-view observations-view.json --format jsonl > observations.jsonl
+magnt inspect-analysis-view observations-view.json --format jsonl > observations.jsonl
 ```
 
-REA accepts a top-level array or a single `rows`, `items`, `records`, or
+magnt accepts a top-level array or a single `rows`, `items`, `records`, or
 `occurrences` array in an object, under `page`, or inside Evidence's
 `normalized_result`. If several collections exist, select one with a filter
 such as `--filter-output normalized_result.rows`. Scalars, arbitrary nested
@@ -144,7 +144,7 @@ record.
 
 ```json
 {
-  "$rea": "jsonl/v1",
+  "$magnt": "jsonl/v1",
   "type": "metadata",
   "records": {
     "path": ["normalized_result", "rows"],
@@ -165,21 +165,21 @@ Use coverage fields to assess how much of the target was analyzed.
 
 Command and output-validation failures emit a `jsonl/v1` record of type
 `error` with `ok: false` and the original diagnostic as `result`. Top-level
-`$rea` is reserved and collisions are refused. A nonzero exit or a missing
+`$magnt` is reserved and collisions are refused. A nonzero exit or a missing
 metadata record for an object collection means the export may be incomplete.
 
 `--token-count` estimates the emitted lines, including metadata. If one record
 exceeds the runtime string limit, retry without token counting. Token windows
-are unavailable in JSONL. REA streams output once analysis has completed.
+are unavailable in JSONL. magnt streams output once analysis has completed.
 Standalone version and MCP doctor diagnostics remain single JSON documents.
 
 ## Shell completion
 
-Run `rea completions --help` for the supported shells. For Bash, load the
+Run `magnt completions --help` for the supported shells. For Bash, load the
 hook in your current shell.
 
 ```bash
-eval "$(rea completions bash)"
+eval "$(magnt completions bash)"
 ```
 
 For zsh, load the hook after `compinit`.
@@ -187,17 +187,17 @@ For zsh, load the hook after `compinit`.
 ```zsh
 autoload -Uz compinit
 compinit
-eval "$(rea completions zsh)"
+eval "$(magnt completions zsh)"
 ```
 
-If Tab does not complete REA commands in Bash, run `complete -p rea` and
-`type -a rea`. The hook needs an executable on `PATH` or a Bash function
-named `rea` that forwards its arguments. If you also use an alias, make sure
+If Tab does not complete magnt commands in Bash, run `complete -p magnt` and
+`type -a magnt`. The hook needs an executable on `PATH` or a Bash function
+named `magnt` that forwards its arguments. If you also use an alias, make sure
 both launch the same version.
 
 To keep completion in future shells, add the hook to your shell's startup
-file. In Bash, `complete -r rea` removes the current registration. Use
-`rea COMMAND --help` to confirm available options.
+file. In Bash, `complete -r magnt` removes the current registration. Use
+`magnt COMMAND --help` to confirm available options.
 
 ## Managed assemblies (.NET)
 
@@ -205,8 +205,8 @@ For a PE/CLI assembly, inspect its identity and supported deployment form.
 Member inspection reads metadata and CIL without executing the assembly.
 
 ```bash
-rea inspect-managed-artifact /absolute/path/Assembly.dll --json
-rea inspect-managed-members /absolute/path/Assembly.dll --type Example.Parser --json
+magnt inspect-managed-artifact /absolute/path/Assembly.dll --json
+magnt inspect-managed-members /absolute/path/Assembly.dll --type Example.Parser --json
 ```
 
 Use exact declaring type names. Repeat `--type` to select several types or
@@ -216,7 +216,7 @@ and [saved summary pages](../guides/managed/managed-code-analysis.md#cli-summary
 Compare distinct assemblies:
 
 ```bash
-rea compare-managed-members /absolute/path/v1/Assembly.dll /absolute/path/v2/Assembly.dll --type Example.Parser --json
+magnt compare-managed-members /absolute/path/v1/Assembly.dll /absolute/path/v2/Assembly.dll --type Example.Parser --json
 ```
 
 `--type`, `--max-snapshot-bytes` and `--max-metadata-representation-bytes`
@@ -235,7 +235,7 @@ by the artifact's contents. For other tasks, see
 
 ## SQLite snapshots
 
-For a local database snapshot, use `rea inspect-sqlite-database PATH --json`.
+For a local database snapshot, use `magnt inspect-sqlite-database PATH --json`.
 Add `--table NAME --row-limit 20` to read a bounded sample from an ordinary
 table. This command does not require a native analysis provider. See
 [SQLite database snapshots](../guides/data/sqlite-databases.md) for database/WAL identity,
@@ -247,17 +247,17 @@ Use a standalone class file, including one extracted from a JAR. These commands
 read declarations and symbolic references without loading the class or installing a JDK.
 
 ```bash
-rea inspect-jvm-members /absolute/path/Example.class --table methods --limit 8 --json
-rea inspect-jvm-members /absolute/path/Example.class --table fields --json
-rea inspect-jvm-members /absolute/path/Example.class --table interfaces --name java/lang/Runnable --json
-rea inspect-jvm-members /absolute/path/Example.class --table class_constants --name '[Ljava/lang/String;' --json
-rea inspect-jvm-members /absolute/path/Example.class --table references --owner java/io/InputStream --name read --json
-rea inspect-jvm-members /absolute/path/Example.class --table methods --name read --descriptor '(I)V' --include-bytecode --json
+magnt inspect-jvm-members /absolute/path/Example.class --table methods --limit 8 --json
+magnt inspect-jvm-members /absolute/path/Example.class --table fields --json
+magnt inspect-jvm-members /absolute/path/Example.class --table interfaces --name java/lang/Runnable --json
+magnt inspect-jvm-members /absolute/path/Example.class --table class_constants --name '[Ljava/lang/String;' --json
+magnt inspect-jvm-members /absolute/path/Example.class --table references --owner java/io/InputStream --name read --json
+magnt inspect-jvm-members /absolute/path/Example.class --table methods --name read --descriptor '(I)V' --include-bytecode --json
 ```
 
 Select `interfaces` to see which interfaces a class implements directly
 or an interface extends directly. Omit `--name` to list them in declaration
-order. REA does not load dependencies to find inherited types.
+order. magnt does not load dependencies to find inherited types.
 
 Use `class_constants` to find `CONSTANT_Class` entries by their stored
 name, such as `java/lang/String` or `[Ljava/lang/String;`. A match alone
@@ -268,8 +268,8 @@ A class can declare a field of that type even when the query returns no rows. Co
 compare these queries.
 
 ```bash
-rea inspect-jvm-members Names.class --table class_constants --name '[Ljava/lang/String;' --json
-rea inspect-jvm-members Names.class --table fields --descriptor '[Ljava/lang/String;' --json
+magnt inspect-jvm-members Names.class --table class_constants --name '[Ljava/lang/String;' --json
+magnt inspect-jvm-members Names.class --table fields --descriptor '[Ljava/lang/String;' --json
 ```
 
 The first finds no class constant. The second finds `names` because the
@@ -289,7 +289,7 @@ Select `references` to see which fields, methods and interface methods
 appear in the constant pool. The owner is the class or interface named in
 the reference. Use `--owner` with its exact internal name to select that
 class or interface alone. Combine it with `--name` or `--descriptor` when
-needed. REA does not load dependencies or establish whether code
+needed. magnt does not load dependencies or establish whether code
 uses the entry. Duplicate references keep their original pool indexes.
 
 For an inherited method, the symbolic owner can differ from the class
@@ -298,8 +298,8 @@ that declares it. Suppose `Child` inherits `ping()` from `Base` and
 If `--owner Base` returns no rows, look up the stored owner first.
 
 ```bash
-rea inspect-jvm-members Caller.class --table references --name ping --json
-rea inspect-jvm-members Caller.class --table references --name ping --owner Child --json
+magnt inspect-jvm-members Caller.class --table references --name ping --json
+magnt inspect-jvm-members Caller.class --table references --name ping --owner Child --json
 ```
 
 With `javac --release 8`, the first query shows `Child` in
@@ -324,7 +324,7 @@ Inspect embedded Go build metadata without installing Go or configuring a
 disassembler:
 
 ```bash
-rea inspect-go-binary /absolute/path/to/program --json
+magnt inspect-go-binary /absolute/path/to/program --json
 ```
 
 The shared CLI/MCP workflow reports compiler version, modules, replacements,
@@ -338,7 +338,7 @@ For targeted file diagnostics and metadata, choose a
 [native binary guide](../README.md#native-binaries). For a container or archive,
 see [Artifact and archive inspection](#artifact-and-archive-inspection).
 
-Complete `rea decompile --json` Evidence can be saved and inspected through
+Complete `magnt decompile --json` Evidence can be saved and inspected through
 `inspect-analysis-view` with an inline source and
 `view: {kind: "native", facet: "pseudocode", offset: 0, limit: 20000}`.
 The projection reads that saved observation without starting a provider;
@@ -354,20 +354,20 @@ native target. Substitute
 your target, search text, and function name or address in these examples:
 
 ```bash
-rea analyze /absolute/path/to/program --provider ghidra --json
-rea search /absolute/path/to/program "search" --provider ghidra --json
-rea function /absolute/path/to/program main --provider ghidra --json
-rea decompile /absolute/path/to/program 0x1000 --provider ghidra --json
-rea xrefs /absolute/path/to/program 0x1000 --provider ghidra --json
-rea trace /absolute/path/to/program "search" --provider ghidra --json
+magnt analyze /absolute/path/to/program --provider ghidra --json
+magnt search /absolute/path/to/program "search" --provider ghidra --json
+magnt function /absolute/path/to/program main --provider ghidra --json
+magnt decompile /absolute/path/to/program 0x1000 --provider ghidra --json
+magnt xrefs /absolute/path/to/program 0x1000 --provider ghidra --json
+magnt trace /absolute/path/to/program "search" --provider ghidra --json
 ```
 
 `analyze` and `inspect` share the native overview workflow. `function` returns
 a function dossier; `decompile` returns pseudocode. For assembly instructions
-alone, use `rea instructions`. A macOS `.app` bundle can be supplied directly.
+alone, use `magnt instructions`. A macOS `.app` bundle can be supplied directly.
 
 A complete dossier can reach several megabytes of value-flow and references.
-`rea function ... --detail summary --evidence_output /absolute/path/dossier.json` returns the
+`magnt function ... --detail summary --evidence_output /absolute/path/dossier.json` returns the
 compact summary and saves the complete dossier as an Evidence bundle, never
 overwriting an existing file. Page that bundle with `inspect-analysis-view` and
 the JSON reply's `summary.normalized_result.parent_evidence_id` when the bundle holds several records:
@@ -375,7 +375,7 @@ the JSON reply's `summary.normalized_result.parent_evidence_id` when the bundle 
 MCP `analyze_function` defaults to the same summary and retains the complete
 dossier in the session for `inspect_analysis_view`.
 
-Run `rea --help` or a command's `--help` for arguments and output options.
+Run `magnt --help` or a command's `--help` for arguments and output options.
 The [generated catalog](../reference/mcp-contracts.md#generated-catalog) lists all CLI commands and MCP
 tools. Provider-specific target support is described in the
 [native guide](../guides/native/native-investigation.md), [DOS guide](../providers/ghidra-dos.md),
@@ -388,8 +388,8 @@ Use `inspect-artifact` to list stored members without extracting them. Use
 `extract-artifact` when you need the stored bytes for a subsequent tool.
 
 ```sh
-rea inspect-artifact ./app.jar --detail summary --evidence_output inventory.json --json
-rea extract-artifact ./app.jar --output-root /absolute/new-directory --json
+magnt inspect-artifact ./app.jar --detail summary --evidence_output inventory.json --json
+magnt extract-artifact ./app.jar --output-root /absolute/new-directory --json
 ```
 
 Supply a new output directory when you set `--output-root`. See the
@@ -403,7 +403,7 @@ instead of extracting the whole archive.
 List the stored entries in a JAR, WAR or EAR without starting Java:
 
 ```sh
-rea inspect-artifact ./app.war --json
+magnt inspect-artifact ./app.war --json
 ```
 
 Use `extract-artifact` to retrieve an embedded JAR for separate inspection.
@@ -419,7 +419,7 @@ always reports stored class paths.
 
 If the JAR manifest fails its CRC32 check, inspection stops by default.
 Use `--integrity-policy record-and-continue` to inspect or extract intact
-entries by occurrence ID. REA marks the manifest unreadable, leaves its
+entries by occurrence ID. magnt marks the manifest unreadable, leaves its
 multi-release declaration unknown and refuses to extract the damaged entry.
 
 To inspect one class, select the occurrence ID for its exact stored path and
@@ -432,18 +432,18 @@ To choose the class entry for a Java release, give the internal class name,
 such as `app/Main`, and the Java release:
 
 ```sh
-rea extract-artifact ./app.jar --jar-class '{"internal_name":"app/Main","java_release":17}' --json
+magnt extract-artifact ./app.jar --jar-class '{"internal_name":"app/Main","java_release":17}' --json
 ```
 
 To get several classes for the same release in one pass, supply their exact
 names together. If any name cannot be resolved, no files are written.
 
 ```sh
-rea extract-artifact ./app.jar --jar-class '{"internal_name":["app/Main","app/Main$Options"],"java_release":17}' --json
+magnt extract-artifact ./app.jar --jar-class '{"internal_name":["app/Main","app/Main$Options"],"java_release":17}' --json
 ```
 
 Read `normalized_result.artifacts[].relative_path` before pairing the files
-with the requested classes. REA selects each class independently and lists
+with the requested classes. magnt selects each class independently and lists
 the results in path order. For example, suppose a multi-release JAR has
 both base classes and only `Main` has a Java 17 override.
 
@@ -482,11 +482,11 @@ To recover the readable file, find its `occurrence_id` in the
 Pass that ID to `extract-artifact` with `--occurrence-id` and select a new
 `--output-root`. Changing `--integrity-policy` cannot supply a missing decoder.
 
-Extraction verifies each written file before publishing the output. REA syncs
+Extraction verifies each written file before publishing the output. magnt syncs
 the file, reopens it, and checks its size and SHA-256 against the bytes it wrote.
 Each file adds filesystem work, so archives with many small files can take
 longer to extract even when their total size is modest. If you only need the
-archive inventory, run `rea inspect-artifact PATH --json` to get it without
+archive inventory, run `magnt inspect-artifact PATH --json` to get it without
 writing an extracted tree.
 
 ## Choose a provider
@@ -494,22 +494,22 @@ writing an extracted tree.
 List the available providers and their supported operations:
 
 ```bash
-rea providers --json
-rea capabilities --json
+magnt providers --json
+magnt capabilities --json
 ```
 
 These commands describe binary-session providers and auxiliary capabilities.
 For the complete MCP surface, use the connected server's tool list and the
 session's advertised availability; individual guides describe prerequisites.
 
-With automatic selection, REA uses the single available provider that supports
+With automatic selection, magnt uses the single available provider that supports
 the target. When several providers support it, select one explicitly:
 
 ```bash
-rea analyze /absolute/path/to/program --provider hopper
+magnt analyze /absolute/path/to/program --provider hopper
 ```
 
-Set `REA_ANALYSIS_PROVIDER` for a standing preference. An explicit `--provider`
+Set `MAGNT_ANALYSIS_PROVIDER` for a standing preference. An explicit `--provider`
 overrides it. In MCP, pass `provider_id` to `open_binary`:
 
 ```json
@@ -530,8 +530,8 @@ entries record a refused kind, format, architecture, or role. An availability-on
 message describes the recorded rejections without claiming that every provider
 is unconfigured or that target support is known.
 For Hopper, Ghidra, IDA, Binary Ninja, JADX, and Kuna, run
-`rea doctor --provider ID --json` to diagnose the selected engine.
-Use `rea doctor --provider desktop_build` to check the desktop application build
+`magnt doctor --provider ID --json` to diagnose the selected engine.
+Use `magnt doctor --provider desktop_build` to check the desktop application build
 host. Other adapters, such as `pwntools-elf`, report their configuration
 requirements directly and are not accepted by `doctor --provider`. See
 [task readiness](installation.md#check-readiness-for-your-task) and
@@ -558,9 +558,9 @@ reuse and `update_analysis_settings` apply to a live MCP connection.
 For one-shot commands, `details.limit` reports `scope: "rea-invocation"` and
 `applies_at: "next_invocation"`; set the named `environment` (or the per-call
 `parameter`) for a new invocation and rerun. For example, a Ghidra decompile
-deadline names `REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS`.
+deadline names `MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS`.
 
-`rea debug-with-gdb` and `rea debug-with-rizin` hold their debugger only for the
+`magnt debug-with-gdb` and `magnt debug-with-rizin` hold their debugger only for the
 command's own process. GDB's optional `--executable ./program` hashes and loads
 that initial file before running the caller's console command, without starting
 the inferior automatically. The Evidence target retains this initial file
@@ -572,7 +572,7 @@ If cleanup cannot confirm the debugger stopped, they print
 names the process, as does `retained_debugger_pids` in `details.diagnostics`, or
 in `details.diagnostics.cleanup_error.details.diagnostics` when the command also
 failed or was interrupted. Exiting closes the debugger's command and output pipes.
-REA does not establish what the debugger or its target does next, so check that
+magnt does not establish what the debugger or its target does next, so check that
 process. An MCP server that shuts down likewise exits with status 1 instead of
 waiting on a debugger it could not stop. It names the process on stderr and as
 `retained_debugger_pids` in its error log.
@@ -585,7 +585,7 @@ output and partial observations remain in the original details.
 
 ## Save and reuse analysis snapshots
 
-A snapshot retains successful analysis results for later queries. REA reuses
+A snapshot retains successful analysis results for later queries. magnt reuses
 an exact result when the target bytes, operation, parameters, provider and
 settings match. Mutations and cursor-dependent calls are excluded from the
 cache. Snapshot files are local and use owner-only permissions.
@@ -624,9 +624,9 @@ cannot be retained, the entire history is excluded instead of reverting the
 question to an earlier revision or disposition.
 
 ```bash
-rea analyze /absolute/path/to/program --provider ghidra --snapshot /absolute/path/to/analysis/program.json
+magnt analyze /absolute/path/to/program --provider ghidra --snapshot /absolute/path/to/analysis/program.json
 # Repeat the same query to reuse its saved result.
-rea analyze /absolute/path/to/program --provider ghidra --snapshot /absolute/path/to/analysis/program.json
+magnt analyze /absolute/path/to/program --provider ghidra --snapshot /absolute/path/to/analysis/program.json
 ```
 
 An exact CLI cache hit is normally read before starting a provider process.
@@ -738,7 +738,7 @@ known profile facts. Unknown version or profile facts remain unknown.
 Generic retention, imports, and snapshot replay preserve supplied metadata,
 including its absence; opening another provider does not rewrite history.
 Artifact, browser, managed, and capture output does not acquire native selection
-metadata. REA-derived summaries and views cite their attributed native sources
+metadata. magnt-derived summaries and views cite their attributed native sources
 without claiming to be native observations themselves.
 
 Selection metadata on an Evidence envelope does not change its `evidence_id`.
@@ -751,21 +751,21 @@ inferences and unresolved findings. Validate an existing bundle, export its
 canonical form, or compare two supplied bundles:
 
 ```bash
-rea evidence-import /absolute/path/to/evidence/bundle.json
-rea evidence-export /absolute/path/to/evidence/bundle.json /absolute/path/to/evidence/canonical.json
-rea compare /absolute/path/to/evidence/left.json /absolute/path/to/evidence/right.json
-rea compare left.json right.json --record-pairs '[{"left_evidence_id":"ev_<left-sha256>","right_evidence_id":"ev_<right-sha256>"}]' --json
+magnt evidence-import /absolute/path/to/evidence/bundle.json
+magnt evidence-export /absolute/path/to/evidence/bundle.json /absolute/path/to/evidence/canonical.json
+magnt compare /absolute/path/to/evidence/left.json /absolute/path/to/evidence/right.json
+magnt compare left.json right.json --record-pairs '[{"left_evidence_id":"ev_<left-sha256>","right_evidence_id":"ev_<right-sha256>"}]' --json
 ```
 
-`rea compare` is the CLI form of the MCP `compare_bundles` tool.
+`magnt compare` is the CLI form of the MCP `compare_bundles` tool.
 
-`rea evidence-import` performs process-local bundle authentication and
+`magnt evidence-import` performs process-local bundle authentication and
 validation, reporting record and Unknown-revision counts. `unknowns_added`
 counts revisions, not distinct Unknown IDs. It does not retain records in a
 separate or background MCP server process. To retain records across calls in an
 active MCP session, use the MCP tool `import_evidence_bundle` in that session.
 
-Run `rea evidence-import /absolute/path/to/analysis.json --snapshot` to validate
+Run `magnt evidence-import /absolute/path/to/analysis.json --snapshot` to validate
 an analysis snapshot and count its historical records. To retain that history,
 call `import_evidence_bundle` with the same `path` and `snapshot: true` in an MCP
 session. Both commands validate the whole snapshot. You can recover its history
@@ -776,8 +776,8 @@ the command's JSON to a file saves a different document. For example,
 use a small build directory and a fresh bundle path.
 
 ```bash
-rea inspect-artifact ./build --detail summary --evidence_output bundle.json --json > summary.json
-rea evidence-import bundle.json --json
+magnt inspect-artifact ./build --detail summary --evidence_output bundle.json --json > summary.json
+magnt evidence-import bundle.json --json
 ```
 
 Here `summary.json` contains the summary and a receipt. Its
@@ -787,7 +787,7 @@ generated bundle. Redirecting `--detail complete --json` instead saves
 one Evidence record, which `evidence-import` rejects with `invalid_request`.
 Check which file you supplied before recreating the analysis.
 
-`rea compare` compares records by Evidence identity and explicit pairs. It does
+`magnt compare` compares records by Evidence identity and explicit pairs. It does
 not read artifact contents: the inventories of two builds are unresolved
 records, or one opaque change when you pair them. Use `compare-artifacts`,
 described at the end of this section, to compare their contents.
@@ -798,9 +798,9 @@ to export its Evidence for comparison.
 
 `--record-pairs` accepts an inline JSON array or the path to a local JSON
 file containing that array, matching MCP `compare_bundles.record_pairs`. For a
-file, use `rea compare left.json right.json --record-pairs pairs.json --json`.
+file, use `magnt compare left.json right.json --record-pairs pairs.json --json`.
 Pair IDs must exist on their named sides and be one-to-one. Without pairs,
-one-sided membership remains unknown; REA does not infer correspondence from
+one-sided membership remains unknown; magnt does not infer correspondence from
 position or display names.
 
 Exports preserve an existing destination unless `--overwrite` is explicit.
@@ -809,7 +809,7 @@ To discover records in a saved bundle without returning their payloads, page
 its metadata with `inspect-evidence-bundle`:
 
 ```bash
-rea inspect-evidence-bundle '{"path":"/absolute/path/to/evidence/bundle.json","detail":"summary","filters":{"operation":"analyze_function"},"offset":0,"limit":64}' --json
+magnt inspect-evidence-bundle '{"path":"/absolute/path/to/evidence/bundle.json","detail":"summary","filters":{"operation":"analyze_function"},"offset":0,"limit":64}' --json
 ```
 
 For paging defaults, continuation, ordering and counts, see the
@@ -820,7 +820,7 @@ still reads and authenticates the complete selected bundle before producing the
 metadata page.
 
 Atomic Evidence output stages on the selected destination's filesystem. If the
-OS pathname ceiling prevents its internal staging name, REA retries in a shorter
+OS pathname ceiling prevents its internal staging name, magnt retries in a shorter
 ancestor on that same filesystem and removes the unused stage. Existing output
 protection still applies. A genuine pathname refusal uses `resource_constraint`
 with `details.reason: path-limit` and `boundary: filesystem-path`.
@@ -879,9 +879,9 @@ can leave a summary in the redirected file. Neither command can use that file
 as a complete inventory.
 
 ```bash
-rea inspect-artifact old.zip --detail complete --json > old.json
-rea inspect-artifact new.zip --detail complete --json > new.json
-rea compare-artifacts '{"left":{"kind":"evidence-file","path":"old.json"},"right":{"kind":"evidence-file","path":"new.json"}}' --json
+magnt inspect-artifact old.zip --detail complete --json > old.json
+magnt inspect-artifact new.zip --detail complete --json > new.json
+magnt compare-artifacts '{"left":{"kind":"evidence-file","path":"old.json"},"right":{"kind":"evidence-file","path":"new.json"}}' --json
 ```
 
 A one-shot `compare-artifacts` command keeps no session Evidence, so it refuses a
@@ -891,7 +891,7 @@ For an artifact summary selected from a bundle, include its complete parent
 inventory in the same bundle. The command resolves that parent from the
 authenticated file records; a summary-only file cannot supply missing facts.
 
-`rea cluster-artifacts` reads two or more complete inventory or inspection
+`magnt cluster-artifacts` reads two or more complete inventory or inspection
 Evidence files and partitions them by exact root content digest. It indexes
 byte-identified content as shared, partially shared, unique or unresolved.
 `--shared-member-minimum` sets how many members establish sharing;
@@ -905,7 +905,7 @@ Incomplete inventories cannot establish uniqueness; unresolved singleton
 groups remain distinct from proven unique content.
 
 ```bash
-rea cluster-artifacts --member old.json --member new.json \
+magnt cluster-artifacts --member old.json --member new.json \
   --detail summary --evidence_output clusters.json --json
 ```
 
@@ -926,9 +926,9 @@ load that filename or apply Node's runtime file-URL admission policy.
 Import an older source tree to compare with the current artifact:
 
 ```bash
-rea import-reference-source /absolute/path/to/source
-rea import-reference-source /absolute/path/to/source --detail summary --outline-depth 2 --json
-rea import-reference-source /absolute/path/to/source --exclude-paths '["vendor/","*.generated","!keep.generated"]'
+magnt import-reference-source /absolute/path/to/source
+magnt import-reference-source /absolute/path/to/source --detail summary --outline-depth 2 --json
+magnt import-reference-source /absolute/path/to/source --exclude-paths '["vendor/","*.generated","!keep.generated"]'
 ```
 
 The default (`--detail full`) returns the complete `HistoricalSourceGraph`.
@@ -959,7 +959,7 @@ because `vendor/` stops traversal at the directory. To keep that file,
 exclude the directory's children and leave the directory open for traversal.
 
 ```bash
-rea import-reference-source ./source --detail summary \
+magnt import-reference-source ./source --detail summary \
   --exclude-paths '["vendor/*","*.generated","!keep.generated"]' --json
 ```
 
@@ -1016,7 +1016,7 @@ remains partial. Every exclusion records `entry_kind` (`unknown` when the
 importer could not observe the kind); a saved graph whose exclusion lacks it is
 malformed. An excluded ancestor proves an internal descendant only when its kind
 is `directory`.
-Set `REA_REFERENCE_SECRET_PATTERNS_JSON` to a JSON array of ignore
+Set `MAGNT_REFERENCE_SECRET_PATTERNS_JSON` to a JSON array of ignore
 patterns when you want to mark selected paths as sensitive; those patterns are
 reported separately as configured-secret exclusions.
 
@@ -1029,14 +1029,14 @@ the graph keeps its observed children and records the root failure as a
 top-level limitation. That partial inventory does not establish absence among
 unexamined children. POSIX directory-entry bytes that are not valid UTF-8 cannot
 be represented as graph paths; the containing directory (or root) is marked
-unsupported, and REA does not access the entry through a replacement-character
+unsupported, and magnt does not access the entry through a replacement-character
 name. Symlink targets are read as bytes too: a target that is not valid UTF-8
 is retained as an unreadable symlink with its bytes reported in the limitation,
 and is never resolved through a replacement-character path. Readable siblings
 remain inventoried.
 
 JavaScript and TypeScript import parsing requires valid UTF-8. Malformed source
-bytes retain their original hashes and sizes with a decoding diagnostic; REA
+bytes retain their original hashes and sizes with a decoding diagnostic; magnt
 does not infer module targets from replacement characters. Exact dynamic-import
 strings, expression-free templates and runtime-transparent TypeScript wrappers
 retain their targets; computed imports remain unknown. TypeScript import-equals
@@ -1046,7 +1046,7 @@ and `typeof import("./dep")`) and declarations inside ambient module bodies;
 these source relationships do not assert runtime loading. Language labels retain
 the conventional case-sensitive `.C` (C++) and `.M` (Objective-C++) suffixes.
 
-REA derives historical CommonJS paths only when the selected loader and its
+magnt derives historical CommonJS paths only when the selected loader and its
 base are proven: this includes the exact
 `createRequire(new URL("./file.cjs", import.meta.url))` form and
 `require.resolve` with `{ paths: [__dirname] }`. Exact optional-call forms such
@@ -1077,7 +1077,7 @@ when they name the same file. CommonJS requests retain literal filename semantic
 for percent signs, query marks and fragments.
 
 Historical-source import requires safe no-follow file opens on Linux or
-macOS. Native Windows returns `unsupported_host`; use Linux REA inside WSL
+macOS. Native Windows returns `unsupported_host`; use Linux magnt inside WSL
 or another supported host. See
 [source-to-bundle comparison](../guides/javascript/javascript-application-workflows.md#historical-source-to-bundle-comparison)
 for mapping identities, inferences and unknowns.
@@ -1102,18 +1102,18 @@ user permissions; consult the chosen guide for host requirements and effects.
 
 ## Start the MCP server
 
-Start REA's MCP server with `rea mcp` (or `rea --mcp`). The per-command
-`rea <command> --mcp` form returns `MCP_MODE_REMOVED` and points to
-`rea mcp`.
+Start magnt's MCP server with `magnt mcp` (or `magnt --mcp`). The per-command
+`magnt <command> --mcp` form returns `MCP_MODE_REMOVED` and points to
+`magnt mcp`.
 
 ## Serve MCP over streamable HTTP
 
-`rea mcp` speaks stdio to the client that launched it. To serve the same MCP
+`magnt mcp` speaks stdio to the client that launched it. To serve the same MCP
 catalog over streamable HTTP for one local client, such as an agent environment
 runtime, start the dispatcher entry with `--http`:
 
 ```sh
-rea mcp --http --port 8765
+magnt mcp --http --port 8765
 ```
 
 `--host` and `--port` default to `MCP_HOST` and `MCP_PORT` from the environment,
@@ -1125,7 +1125,7 @@ port. Both `MCP_PORT=00` and `--port 00` fail before the listener starts.
 Each flag overrides only its own setting. If a launch script sets a
 blank host and a zero-padded port, `--host 127.0.0.1` alone still leaves
 the port error. To check both settings in one run, use
-`rea mcp --http --host 127.0.0.1 --port 0` and read the assigned URL
+`magnt mcp --http --host 127.0.0.1 --port 0` and read the assigned URL
 from stderr.
 
 A bind outside loopback requires
@@ -1140,14 +1140,14 @@ after hostname normalization; the explicit list replaces `MCP_ALLOWED_HOSTS`.
 For example:
 
 ```sh
-rea mcp --http --host 0.0.0.0 --allowed-hosts 127.0.0.1,rea.lan
+magnt mcp --http --host 0.0.0.0 --allowed-hosts 127.0.0.1,magnt.lan
 ```
 
 Requests with a different `Host` or browser `Origin` receive `403`; a missing
 `Origin` is accepted. The announced client URL uses the bound hostname when
 admitted, otherwise the first declared hostname, with the actual bound port.
-It is written to stderr as one JSON log line (`"msg":"MCP transport listening"`) whatever `REA_LOG_LEVEL`
-is set to; nothing is written to stdout. `rea mcp --http --help` lists the accepted options. The listener serves
+It is written to stderr as one JSON log line (`"msg":"MCP transport listening"`) whatever `MAGNT_LOG_LEVEL`
+is set to; nothing is written to stdout. `magnt mcp --http --help` lists the accepted options. The listener serves
 one client at a time: a session ends with the client's `DELETE`, and a client
 that connects while another session is open takes it over, so a client that
 exited without ending its session needs no restart. The listener runs until
@@ -1159,10 +1159,10 @@ entry keep stdio.
 ## Serve an environment manifest
 
 ```sh
-rea environment-serve manifest.json --evidence capture.json --port 8765
+magnt environment-serve manifest.json --evidence capture.json --port 8765
 ```
 
-Use the Evidence file named by the manifest's `parent_evidence_id`. REA
+Use the Evidence file named by the manifest's `parent_evidence_id`. magnt
 validates the pair before listening. It serves MCP at `/mcp`, a card at
 `/.well-known/agent-env.json`, and the data plane at `/agentenv`. It serves
 from derived state when available and falls back to replay with a warning.
@@ -1178,10 +1178,10 @@ Read the listening URL from the JSON log on stderr.
 ## Build an environment bundle
 
 ```sh
-rea environment-build grafana.har ./grafana --json
+magnt environment-build grafana.har ./grafana --json
 ```
 
-Provide a HAR file or saved capture Evidence. REA derives the manifest and
+Provide a HAR file or saved capture Evidence. magnt derives the manifest and
 state and exports the bundle in one command. Use `--dry-run` to preview
 without writing. See the
 [bundle workflow](../agent-environments.md#build-a-bundle-in-one-step) for
@@ -1190,7 +1190,7 @@ template rules, `--max-projection-bytes`, and the coverage report.
 ## Export an environment bundle
 
 ```sh
-rea environment-export manifest.json --evidence capture.json ./grafana-example --json
+magnt environment-export manifest.json --evidence capture.json ./grafana-example --json
 ```
 
 Export a previously derived manifest and its matching capture. Use a new or
@@ -1207,7 +1207,7 @@ any reported cleanup first.
 ## Compare an environment with its application
 
 ```sh
-rea environment-compare manifest.json --evidence capture.json --probe probe.json --json
+magnt environment-compare manifest.json --evidence capture.json --probe probe.json --json
 ```
 
 Compare the environment with saved probes of its source application. Repeat
@@ -1218,19 +1218,19 @@ for probe preparation and report interpretation.
 
 ## Report version and runtime
 
-`rea --version` prints the package version. Add an output format to get the
+`magnt --version` prints the package version. Add an output format to get the
 version with the runtime and platform context that a support request needs:
 
 Version reports do not initialize analysis providers. Invalid global settings
 or output options still report their usual errors.
 
 ```bash
-rea --version --json
+magnt --version --json
 ```
 
 ```json
 {
-  "name": "rea-agents",
+  "name": "magnt",
   "version": "6.7.0",
   "runtime": { "id": "node", "version": "24.22.1" },
   "platform": "linux",
@@ -1242,15 +1242,15 @@ rea --version --json
 }
 ```
 
-| Field                                | Meaning                                                                                                        |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `name`, `version`                    | Published package name and version; `version` matches plain `--version`.                                       |
-| `runtime.id`                         | `node` or `bun`.                                                                                               |
-| `runtime.version`                    | Version of that runtime.                                                                                       |
-| `runtime.node_compatibility_version` | Bun only: the Node.js version it reports compatibility with.                                                   |
-| `platform`, `architecture`           | Node.js `process.platform` and `process.arch`, such as `linux` and `x64`.                                      |
-| `supported_runtime.range`            | Supported Node.js range.                                                                                       |
-| `supported_runtime.satisfied`        | Whether this runtime is supported, judged as `rea doctor` judges it; Bun by its Node.js compatibility version. |
+| Field                                | Meaning                                                                                                          |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `name`, `version`                    | Published package name and version; `version` matches plain `--version`.                                         |
+| `runtime.id`                         | `node` or `bun`.                                                                                                 |
+| `runtime.version`                    | Version of that runtime.                                                                                         |
+| `runtime.node_compatibility_version` | Bun only: the Node.js version it reports compatibility with.                                                     |
+| `platform`, `architecture`           | Node.js `process.platform` and `process.arch`, such as `linux` and `x64`.                                        |
+| `supported_runtime.range`            | Supported Node.js range.                                                                                         |
+| `supported_runtime.satisfied`        | Whether this runtime is supported, judged as `magnt doctor` judges it; Bun by its Node.js compatibility version. |
 
 The field names are stable. The report contains no paths, environment values,
 user or host names, and it starts no provider and reads no target.
@@ -1258,34 +1258,34 @@ user or host names, and it starts no provider and reads no target.
 For a version report, `--format` accepts `json`, `jsonl`, `yaml`, `md`, and `toon`.
 JSON is indented on a terminal and compact when piped or redirected. JSONL
 writes one record. CSV and TSV require a row collection, so
-`rea --version --format csv` and its TSV equivalent exit with status `1` and
+`magnt --version --format csv` and its TSV equivalent exit with status `1` and
 `UNSUPPORTED_OUTPUT_COMBINATION`. To get a tab-separated row with the package
 version, runtime version, and platform, pass the JSON report to `jq`:
 
 ```bash
-rea --version --json | jq -r '[.version, .runtime.version, .platform] | @tsv'
+magnt --version --json | jq -r '[.version, .runtime.version, .platform] | @tsv'
 ```
 
-`--help` takes precedence. Both `rea --version --json --filter-output version`
-and `rea --version --json --full-output` print the plain version.
-`rea --version --json --token-limit 5` returns
-`UNSUPPORTED_OUTPUT_COMBINATION`. Use `rea doctor` for provider and host readiness.
+`--help` takes precedence. Both `magnt --version --json --filter-output version`
+and `magnt --version --json --full-output` print the plain version.
+`magnt --version --json --token-limit 5` returns
+`UNSUPPORTED_OUTPUT_COMBINATION`. Use `magnt doctor` for provider and host readiness.
 
 ## Output and exit status
 
 Commands reject surplus positional arguments before execution, including commands
-that accept no positionals. Use `rea <command> --help` for the declared argument
+that accept no positionals. Use `magnt <command> --help` for the declared argument
 shape; a final variadic argument continues to accept multiple values.
-`rea mcp add` accepts options only and rejects unknown options before reading or
+`magnt mcp add` accepts options only and rejects unknown options before reading or
 backing up client settings or starting registration. Its `--agent` and
 `--command`/`-c` options accept spaced and equals forms. Values must be nonempty.
 If another flag follows a spaced option, registration stops and reports the
 missing value. Keep each option next to its value, even when using global
-flags. For example, use `rea mcp add --agent amp --no-timings --json`.
+flags. For example, use `magnt mcp add --agent amp --no-timings --json`.
 
-For the registration schema, run `rea mcp add --schema --format json`.
+For the registration schema, run `magnt mcp add --schema --format json`.
 Registration reports and schemas are complete documents. Use `--format json`,
-`yaml`, `md`, or `toon`. REA rejects JSONL, CSV and TSV before writing settings.
+`yaml`, `md`, or `toon`. magnt rejects JSONL, CSV and TSV before writing settings.
 For successful TOON output, a token window over a missing field prints
 no report or schema.
 
@@ -1296,17 +1296,17 @@ arguments are preserved, including an empty argument after the executable. An
 empty executable, unfinished quote or NUL character fails before registration. For example:
 
 ```sh
-rea mcp add --agent cursor --command '"/path with spaces/server" "" --mcp' --json
+magnt mcp add --agent cursor --command '"/path with spaces/server" "" --mcp' --json
 ```
 
 The registered executable is `/path with spaces/server`, with arguments `""` and
 `--mcp`. Windows backslashes use the same literal rules after the invoking shell
-has passed the option value. With no `--command`, REA uses its exact current
+has passed the option value. With no `--command`, magnt uses its exact current
 runtime and entrypoint arguments without converting them to text and parsing them
 again. No package acquisition or server execution occurs during registration.
 `--no-global` refuses any selection requiring global storage before writing files.
 
-`rea mcp add --schema --json` returns the named input and output JSON Schemas.
+`magnt mcp add --schema --json` returns the named input and output JSON Schemas.
 Successful and partial registration reports contain the exact `command`, `args`
 and a `clients` outcome list. `ok` is true only when every selected client is
 configured or unchanged. Failed clients retain actionable errors; cancellation
@@ -1327,12 +1327,12 @@ source must be updated before registration can succeed; readonly layers are neve
 copied into the selected file. An unknown project root fails before writing and
 does not fall back to global settings.
 
-`rea mcp add --command` accepts stdio launcher text. An HTTP(S) URL in the
+`magnt mcp add --command` accepts stdio launcher text. An HTTP(S) URL in the
 executable position is refused before any settings change; configure remote MCP
 transport in the client's own settings. Launcher arguments that happen to
 contain URLs remain arguments.
 
-`rea mcp doctor --json` checks production MCP startup and reports child logs in
+`magnt mcp doctor --json` checks production MCP startup and reports child logs in
 `diagnostics`. It drains stderr while retaining at most its first 64 KiB of raw
 bytes as text, omitting a final UTF-8 code point if it crosses that byte limit.
 `stderr_bytes` counts all observed bytes, including omitted output;
@@ -1406,7 +1406,7 @@ redirected, which keeps large results smaller for agents and scripts; pipe
 through `jq .` for indented files. A formatting refusal exits nonzero even when
 the underlying operation succeeded.
 
-In `--format md` headings, dots separate nested keys. REA quotes a key as a
+In `--format md` headings, dots separate nested keys. magnt quotes a key as a
 JSON string if it is empty, contains a dot, or starts with a double quote.
 For example, a literal key named `build.id` appears as `"build.id"`, while
 `id` under `build` appears as `build.id`.
@@ -1438,11 +1438,11 @@ For an artifact inventory request that selects the `occurrences` collection
 and includes `logical_path` and `artifact_id` in its view fields:
 
 ```bash
-rea inspect-analysis-view request.json --format csv \
+magnt inspect-analysis-view request.json --format csv \
   --filter-output normalized_result.items --columns logical_path,artifact_id
 ```
 
-The first line is a REA metadata record,
+The first line is a magnt metadata record,
 `# rea-delimited-v1 <JSON>`. It carries the selected path, view request, limitations and unknowns,
 coverage, source coverage and completeness, command, and duration. When the
 selected array occurs inside this metadata, its position is set to `null`
@@ -1505,13 +1505,13 @@ as one collection. Distinct paths still require separate exports.
 
 Filtering applies to command schemas and structured `--llms` and `--llms-full`
 manifests before token counting or slicing. For example,
-`rea config --schema --json --filter-output options.type` prints
+`magnt config --schema --json --filter-output options.type` prints
 `{"options":{"type":"object"}}`. The Markdown command index stays intact.
 
 Check key presence separately from the command's exit status. For example:
 
 ```sh
-rea config --get GHIDRA_INSTALL_DIR --json --filter-output setting,value
+magnt config --get GHIDRA_INSTALL_DIR --json --filter-output setting,value
 ```
 
 When the setting has no value, the object contains `"value": null`. A typo
@@ -1548,11 +1548,11 @@ the CLI result should use JSON; either argument order is accepted.
 | `3`       | `audit-release-exposure` completed with `--fail-on` and an exposed check meets that severity. Unknown and unassessed checks do not change this status.                                                                                                                                                                                                                                 |
 | `128 + N` | Signal-derived status. An unhandled signal may have ended the process, with the shell or runtime preserving the conventional status; a command may instead have handled the signal, waited for its operation and cleanup to settle, and assigned the same status (`130` for SIGINT, `143` for SIGTERM). In the handled case, it may also have printed a structured `cancelled` result. |
 
-`rea mcp --http` is long-running and prints no structured result. It exits
+`magnt mcp --http` is long-running and prints no structured result. It exits
 `130` on SIGINT or `143` on SIGTERM after closing the listener, the session and
 its providers, and `1` when that cleanup fails.
 
-`rea environment-serve` is also long-running: it serves until SIGINT or
+`magnt environment-serve` is also long-running: it serves until SIGINT or
 SIGTERM, closes the listener, then prints one structured
 `{"status":"stopped", …}` document naming the URL, environment and tool count
 and exits `130` or `143` through the shared cancellation handler below.
@@ -1566,7 +1566,7 @@ server resources. It preserves a primary listener diagnostic, or a
 tool count and Evidence identifiers. The successful `stopped` document is
 returned only after cleanup is confirmed. The same in-process server owner
 retains failed stages for retry; the CLI exposes no separate retry command.
-`rea environment-build` is one-shot too: it prints its report and exits `0`,
+`magnt environment-build` is one-shot too: it prints its report and exits `0`,
 or prints the refusing stage's structured error and exits `1`, writing nothing
 when the refusal comes before the bundle is written. SIGINT cancels it with a
 `cancelled` error; a cancellation before the bundle stage writes nothing.
@@ -1604,7 +1604,7 @@ successful run, and a later cancellation reports `cancelled` in
 `--evidence_output`, and for cancellation before publication or raw provider
 observations, the failure output is unchanged.
 
-When the reader of piped output closes early, as `rea ... | head` does, the
+When the reader of piped output closes early, as `magnt ... | head` does, the
 CLI stops writing, prints no error and exits `141` (`128 + 13`, the status of a
 SIGPIPE-terminated writer). The operation itself may have completed; only its
 output was declined.
@@ -1625,11 +1625,11 @@ A cancelled setup also exits
 unavailable optional providers remain informational for unrelated tasks.
 
 Enable `pipefail` in a supporting shell so a downstream formatter preserves
-REA's failure status:
+magnt's failure status:
 
 ```bash
 set -o pipefail
-rea inspect-artifact ./app.asar --json | jq . > inspection.json
+magnt inspect-artifact ./app.asar --json | jq . > inspection.json
 ```
 
 `--token-count` reports a tokenx estimate for the selected emitted document,

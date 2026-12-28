@@ -86,9 +86,9 @@ it.each(["alias/../bin", ""])(
       ...process.env,
       JAVA_HOME: undefined,
       PATH: searchPath,
-      REA_JADX_MCP_JAR: jar,
-      REA_JADX_OPERATION_TIMEOUT_MS: "5000",
-      REA_FAKE_JADX_CLASS_COUNT: "0",
+      MAGNT_JADX_MCP_JAR: jar,
+      MAGNT_JADX_OPERATION_TIMEOUT_MS: "5000",
+      MAGNT_FAKE_JADX_CLASS_COUNT: "0",
     });
     const service = new AndroidAnalysisService(provider);
     const previousCwd = process.cwd();
@@ -442,7 +442,7 @@ it("does not cache failed or wrong-version rea_jvm_status and preserves engine_v
           command: process.execPath,
           arguments: [fixturePath],
           expectedCommand: process.execPath,
-          env: { ...options.env, REA_FAKE_JADX_MODE: mode },
+          env: { ...options.env, MAGNT_FAKE_JADX_MODE: mode },
         }),
     );
   };
@@ -1016,7 +1016,7 @@ it("ends each queued stalled operation at the caller-selected deadline and clean
     "stall",
     undefined,
     undefined,
-    { REA_JADX_OPERATION_TIMEOUT_MS: "1500" },
+    { MAGNT_JADX_OPERATION_TIMEOUT_MS: "1500" },
   );
   const started = performance.now();
   const outcomes = await Promise.all([
@@ -1051,7 +1051,7 @@ it("completes an operation under the largest accepted deadline", async () => {
     "normal",
     undefined,
     undefined,
-    { REA_JADX_OPERATION_TIMEOUT_MS: "2147483647" },
+    { MAGNT_JADX_OPERATION_TIMEOUT_MS: "2147483647" },
   );
   const outcome = await service.execute("inspect_android_package", {
     path: apk,
@@ -1062,13 +1062,13 @@ it("completes an operation under the largest accepted deadline", async () => {
 });
 
 it.each(["", "2147483648"])(
-  "rejects REA_JADX_OPERATION_TIMEOUT_MS=%j before probing or launching Java",
+  "rejects MAGNT_JADX_OPERATION_TIMEOUT_MS=%j before probing or launching Java",
   async (value) => {
     const { service, apk, launches, javaProbeCount } = await setup(
       "normal",
       undefined,
       undefined,
-      { REA_JADX_OPERATION_TIMEOUT_MS: value },
+      { MAGNT_JADX_OPERATION_TIMEOUT_MS: value },
     );
     const outcome = await service.execute("inspect_android_package", {
       path: apk,
@@ -1077,7 +1077,7 @@ it.each(["", "2147483648"])(
       ok: false,
       error: {
         _tag: "AnalysisCapabilityUnavailableError",
-        reason: expect.stringContaining("REA_JADX_OPERATION_TIMEOUT_MS"),
+        reason: expect.stringContaining("MAGNT_JADX_OPERATION_TIMEOUT_MS"),
       },
     });
     expect(launches).toHaveLength(0);
@@ -1109,7 +1109,7 @@ it("bounds each upstream call by the selected deadline instead of a fixed limit"
           ),
         ],
         expectedCommand: process.execPath,
-        env: { ...options.env, REA_FAKE_JADX_MODE: "stall" },
+        env: { ...options.env, MAGNT_FAKE_JADX_MODE: "stall" },
       });
       if (spawned.process.pid !== undefined) pids.push(spawned.process.pid);
       return spawned;
@@ -1177,7 +1177,7 @@ it("interrupts a stalled JADX session call when another abort listener stops pro
           ),
         ],
         expectedCommand: process.execPath,
-        env: { ...options.env, REA_FAKE_JADX_MODE: "stall" },
+        env: { ...options.env, MAGNT_FAKE_JADX_MODE: "stall" },
       }),
   );
   const loadStarted = phaseArrival();
@@ -1239,7 +1239,7 @@ it("reports missing explicit tools without trying to install or launch them", as
     ok: false,
     error: {
       _tag: "AnalysisCapabilityUnavailableError",
-      reason: expect.stringContaining("REA_JADX_MCP_JAR"),
+      reason: expect.stringContaining("MAGNT_JADX_MCP_JAR"),
     },
   });
 });
@@ -1324,7 +1324,7 @@ it.each(["heap-failure", "other-memory-failure"])(
     });
     expect(projected.remediation.action).toContain(
       mode === "heap-failure"
-        ? "REA_JADX_HEAP_MIB"
+        ? "MAGNT_JADX_HEAP_MIB"
         : "increasing heap alone may not help",
     );
     await provider.close();
@@ -1380,7 +1380,7 @@ it("retains typed memory failure through failed cleanup and restores it after re
     expect(projectAnalysisError(failure)).toMatchObject({
       code: "resource_constraint",
       retryable: false,
-      remediation: { action: expect.stringContaining("REA_JADX_HEAP_MIB") },
+      remediation: { action: expect.stringContaining("MAGNT_JADX_HEAP_MIB") },
       details: {
         resource: "memory",
         reported_limits: { observed_max_heap_bytes: 67108864 },
@@ -1736,7 +1736,7 @@ it("classifies a heap shortage that stops the bridge before the handshake", asyn
   expect(projected).toMatchObject({
     code: "resource_constraint",
     retryable: false,
-    remediation: { action: expect.stringContaining("REA_JADX_HEAP_MIB") },
+    remediation: { action: expect.stringContaining("MAGNT_JADX_HEAP_MIB") },
     details: {
       operation: "inspect_android_package",
       resource: "memory",

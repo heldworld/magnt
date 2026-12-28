@@ -2,10 +2,10 @@ import { expect, it } from "vitest";
 import { suggestCommand } from "../../../src/cli/commandSuggestion.js";
 
 it("keeps the first suggestion on tied scores across match kinds", () => {
-  const prefix = "rea" + "x".repeat(101);
-  expect(suggestCommand("REA", ["xrea", prefix])).toBe("xrea");
-  expect(suggestCommand("REA", [prefix, "xrea"])).toBe(prefix);
-  expect(suggestCommand("rea", ["rex", "red"])).toBe("rex");
+  const prefix = "magnt" + "x".repeat(101);
+  expect(suggestCommand("magnt", ["xrea", prefix])).toBe("xrea");
+  expect(suggestCommand("magnt", [prefix, "xrea"])).toBe(prefix);
+  expect(suggestCommand("magnt", ["rex", "red"])).toBe("rex");
 });
 
 it("scores lowercased names but keeps the original input threshold", () => {

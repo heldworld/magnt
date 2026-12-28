@@ -88,7 +88,7 @@ const draft = async (
   );
   if (!withheld.ok)
     throw new AnalysisInputError(OPERATION, {
-      userMessage: `REA cannot withhold the sign-in state: ${withheld.error}.`,
+      userMessage: `magnt cannot withhold the sign-in state: ${withheld.error}.`,
       remediationAction:
         "Take the step the refusal names: mark the missing or misordered sign-in checkpoint, capture again when a walk may have missed a file, or name only captured paths under the app's home directory. Then draft the task again.",
       conformsToInputContract: true,

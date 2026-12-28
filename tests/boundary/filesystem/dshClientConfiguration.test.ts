@@ -37,7 +37,7 @@ afterEach(() => vi.unstubAllEnvs());
 
 it("normalizes DSH expression identity on Windows and accepts a literal alias override", () => {
   const document = new DshCordisDocument(`- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
         env:
@@ -48,12 +48,12 @@ it("normalizes DSH expression identity on Windows and accepts a literal alias ov
   expect(selected.ok).toBe(true);
   if (!selected.ok) throw selected.error;
   expect([...selected.value.unresolvedSettings]).toEqual([
-    "REA_GHIDRA_STARTUP_TIMEOUT_MS",
+    "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
   ]);
   expect(selected.value.values).toEqual({ caller_value: "keep" });
 
   const overridden = document.environment(
-    { REA_GHIDRA_STARTUP_TIMEOUT_MS: "45000" },
+    { MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "45000" },
     "effective",
     "win32",
   );
@@ -62,7 +62,7 @@ it("normalizes DSH expression identity on Windows and accepts a literal alias ov
   expect([...overridden.value.unresolvedSettings]).toEqual([]);
   expect(overridden.value.values).toEqual({
     caller_value: "keep",
-    REA_GHIDRA_STARTUP_TIMEOUT_MS: "45000",
+    MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "45000",
   });
 });
 
@@ -176,7 +176,7 @@ const harnessClient = async () => {
 };
 
 describe("DeepSeek Harness Cordis patch registration", () => {
-  it("appends one REA registration beside caller YAML and backs up the original bytes", async () => {
+  it("appends one magnt registration beside caller YAML and backs up the original bytes", async () => {
     const { write, read, readBackup, setup, uninstall } = await harnessClient();
     const caller = {
       id: "user-tool",
@@ -239,10 +239,10 @@ describe("DeepSeek Harness Cordis patch registration", () => {
 });
 
 const staleRegistrationYaml = (extraFields = "") => `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
@@ -330,10 +330,10 @@ describe("DeepSeek Harness registration identity", () => {
       {
         insert: [
           {
-            id: "rea-mcp",
+            id: "magnt-mcp",
             name: "@deepseek-ai/dsh-mcp-client",
             config: {
-              serverName: "rea",
+              serverName: "magnt",
               transport: "stdio",
               command: command[0],
               args: command.slice(1),
@@ -407,7 +407,7 @@ describe("DeepSeek Harness repair boundaries", () => {
     expect(parseYaml(await read())).toEqual(["foreign-invalid-row"]);
   });
 
-  it.each(["{ id: rea-mcp }", "7", "false", "''", "[null]"])(
+  it.each(["{ id: magnt-mcp }", "7", "false", "''", "[null]"])(
     "blocks a non-list literal insert value %s before setup edits the file",
     async (insert) => {
       const { write, read, inspect, setup } = await harnessClient();
@@ -424,7 +424,7 @@ describe("DeepSeek Harness repair boundaries", () => {
   );
 
   it.each(["null", "caller-value", "[caller-value]"])(
-    "refuses to edit REA config %s but removes the owned row",
+    "refuses to edit magnt config %s but removes the owned row",
     async (config) => {
       const {
         write,
@@ -439,7 +439,7 @@ describe("DeepSeek Harness repair boundaries", () => {
 - insert:
     - id: other
       name: caller-plugin
-    - id: rea-mcp
+    - id: magnt-mcp
       name: '@deepseek-ai/dsh-mcp-client'
       config: ${config}
 `;
@@ -484,7 +484,7 @@ describe("DeepSeek Harness repair boundaries", () => {
   });
 });
 
-it("recognizes REA inside nested Cordis groups and removes only its row", async () => {
+it("recognizes magnt inside nested Cordis groups and removes only its row", async () => {
   const { home, client, write, read, readBackup, inspect, setup, status } =
     await harnessClient();
   const entry = canonicalEntry();
@@ -556,7 +556,7 @@ it("preserves alias-site comments when removing a nested DSH row", async () => {
           name: "@deepseek-ai/cordis-plugin-group"
           group: true
           config: &rows
-            - id: rea-mcp
+            - id: magnt-mcp
               name: "@deepseek-ai/dsh-mcp-client"
             - id: caller-peer
               name: caller-plugin
@@ -581,7 +581,7 @@ it("preserves alias-site comments when removing a nested DSH row", async () => {
   const expectedPeer = { id: "caller-peer", name: "caller-plugin" };
   expect(rows.find(({ id }) => id === "holder")?.config).toMatchObject({
     group: {
-      config: [expect.objectContaining({ id: "rea-mcp" }), expectedPeer],
+      config: [expect.objectContaining({ id: "magnt-mcp" }), expectedPeer],
     },
   });
   for (const id of ["tools", "second-tools"])
@@ -609,7 +609,7 @@ describe("DeepSeek Harness expression-backed structure", () => {
     name: "@deepseek-ai/cordis-plugin-group"
     group: !!js callerGroupEnabled
     config:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
 `,
       "invalid",
@@ -688,8 +688,8 @@ describe("DeepSeek Harness tool call timeout", () => {
     const { read, setup } = await harnessClient();
     expect(
       await setup({
-        REA_ANALYSIS_PROVIDER: "ida",
-        REA_GHIDRA_STARTUP_TIMEOUT_MS: "2147483647",
+        MAGNT_ANALYSIS_PROVIDER: "ida",
+        MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "2147483647",
       }),
     ).toBe("configured");
     expect(
@@ -717,7 +717,7 @@ describe("DeepSeek Harness tool call timeout", () => {
     expect(await status()).toMatchObject({ state: "aligned" });
   });
 
-  it("raises a configured timeout shorter than REA's recommendation", async () => {
+  it("raises a configured timeout shorter than magnt's recommendation", async () => {
     const { writeRows, read, setup, status } = await harnessClient();
     const entry = canonicalEntry();
     await writeRows([
@@ -733,7 +733,7 @@ describe("DeepSeek Harness tool call timeout", () => {
     expect(await status()).toMatchObject({
       state: "stale",
       advisory:
-        "The configured toolCallTimeoutMs (300000 ms) is shorter than the 450000 ms REA recommends: its known provider allowance (330000 ms) plus 120000 ms of operation headroom. Setup writes toolCallTimeoutMs = 450000; it never lowers a longer value.",
+        "The configured toolCallTimeoutMs (300000 ms) is shorter than the 450000 ms magnt recommends: its known provider allowance (330000 ms) plus 120000 ms of operation headroom. Setup writes toolCallTimeoutMs = 450000; it never lowers a longer value.",
     });
     expect(await setup()).toBe("configured");
     expect(
@@ -748,10 +748,10 @@ describe("DeepSeek Harness tool call timeout repair", () => {
     const { write, read, setup, status } = await harnessClient();
     await write(
       `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: ${command[0]}
         args: [${command.slice(1).join(", ")}]
@@ -790,7 +790,7 @@ describe("DeepSeek Harness tool call timeout repair", () => {
     const document = parseDocument(
       stringifyYaml([{ insert: [canonicalEntry()] }]),
     );
-    const expression = document.createNode("process.env.REA_TOOL_TIMEOUT");
+    const expression = document.createNode("process.env.MAGNT_TOOL_TIMEOUT");
     expression.tag = "tag:yaml.org,2002:js";
     expression.comment = " caller timeout";
     document.setIn([0, "insert", 0, "config", "toolCallTimeoutMs"], expression);
@@ -804,14 +804,16 @@ describe("DeepSeek Harness tool call timeout repair", () => {
       advisory: expect.stringContaining("effective timeout is unknown"),
     });
 
-    expect(await setup({ REA_ANALYSIS_PROVIDER: "ghidra" })).toBe("configured");
+    expect(await setup({ MAGNT_ANALYSIS_PROVIDER: "ghidra" })).toBe(
+      "configured",
+    );
     const refreshed = await read();
     expect(
       cordisPatches(refreshed)[0]?.insert?.[0]?.config?.toolCallTimeoutMs,
-    ).toEqual({ __jsExpr: "process.env.REA_TOOL_TIMEOUT" });
+    ).toEqual({ __jsExpr: "process.env.MAGNT_TOOL_TIMEOUT" });
     expect(refreshed).toContain("# caller timeout");
     expect(cordisPatches(refreshed)[0]?.insert?.[0]?.config?.env).toMatchObject(
-      { REA_ANALYSIS_PROVIDER: "ghidra" },
+      { MAGNT_ANALYSIS_PROVIDER: "ghidra" },
     );
   });
 });
@@ -857,16 +859,16 @@ describe("DeepSeek Harness canonical row repair", () => {
     const { write, read, setup } = await harnessClient();
     await write(
       `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: first-launcher
         args: [mcp]
-- id: rea-mcp
+- id: magnt-mcp
   config:
-    serverName: rea
+    serverName: magnt
     transport: stdio
     command: stale-launcher
     args: [mcp]
@@ -879,7 +881,7 @@ describe("DeepSeek Harness canonical row repair", () => {
     expect(text).toContain("!!js process.cwd()");
     expect(text).not.toContain("stale-launcher");
     expect(text).not.toContain("first-launcher");
-    expect(text).not.toMatch(/^- id: rea-mcp$/mu);
+    expect(text).not.toMatch(/^- id: magnt-mcp$/mu);
     const patches = parseYaml(text, { logLevel: "error" }) as {
       insert?: { config?: { cwd?: unknown } }[];
     }[];
@@ -950,7 +952,7 @@ describe("DeepSeek Harness document edges", () => {
     const text = await read();
     expect(text).toContain("# harness notes");
     expect(text).toContain("# keep me");
-    expect(text).toContain("id: rea-mcp");
+    expect(text).toContain("id: magnt-mcp");
     expect(text).not.toMatch(/^null$/mu);
 
     expect(await setup()).toBe("unchanged");
@@ -958,7 +960,7 @@ describe("DeepSeek Harness document edges", () => {
     const removed = await read();
     expect(removed).toContain("# harness notes");
     expect(removed).toContain("# keep me");
-    expect(removed).not.toContain("rea-mcp");
+    expect(removed).not.toContain("magnt-mcp");
     expect(removed).not.toMatch(/^null$/mu);
   });
 });
@@ -972,10 +974,10 @@ describe("DeepSeek Harness entry ownership", () => {
       name: other
       config:
         command: keep-me
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
@@ -985,14 +987,14 @@ describe("DeepSeek Harness entry ownership", () => {
     expect(await uninstall()).toBe("removed");
     const removed = await read();
     expect(removed).toContain("other-tool");
-    expect(removed).not.toContain("rea-mcp");
+    expect(removed).not.toContain("magnt-mcp");
     expect(removed).not.toContain("stale-launcher");
 
     await write(
       `- id: other-tool
   config:
     command: keep-me
-- id: rea-mcp
+- id: magnt-mcp
   name: "@deepseek-ai/dsh-mcp-client"
   config: {}
 `,
@@ -1000,18 +1002,18 @@ describe("DeepSeek Harness entry ownership", () => {
     expect(await uninstall()).toBe("removed");
     const direct = await read();
     expect(direct).toContain("other-tool");
-    expect(direct).not.toContain("rea-mcp");
+    expect(direct).not.toContain("magnt-mcp");
   });
 
   it("treats an expression disabled state as stale and clears it", async () => {
     const { write, read, setup, status } = await harnessClient();
     await write(
       `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       disabled: !!js process.env.DISABLE_REA === "1"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: ${command[0]}
         args: [${command.slice(1).join(", ")}]
@@ -1054,7 +1056,7 @@ describe("DeepSeek Harness entry ownership", () => {
 describe("DeepSeek Harness budget resolver expressions", () => {
   const budgetResolver = (budgetMs: number) =>
     Object.assign(async () => ok(budgetMs), {
-      budgetSettings: () => new Set(["REA_IDA_MCP_CONFIG"]),
+      budgetSettings: () => new Set(["MAGNT_IDA_MCP_CONFIG"]),
     });
 
   it("keeps an environment expression while a budget resolver is supplied", async () => {
@@ -1108,7 +1110,7 @@ describe("DeepSeek Harness budget resolver expressions", () => {
   it("fails closed when a budget-read setting stays an expression", async () => {
     const { client, write, read } = await harnessClient();
     const initial = staleRegistrationYaml(`        env:
-          REA_IDA_MCP_CONFIG: !!js process.env.REA_IDA_MCP_CONFIG
+          MAGNT_IDA_MCP_CONFIG: !!js process.env.MAGNT_IDA_MCP_CONFIG
 `);
     await write(initial);
     const resolver = budgetResolver(900_000);
@@ -1133,10 +1135,10 @@ describe("DeepSeek Harness alias collapse", () => {
 - *other
 - &row
   insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
@@ -1151,7 +1153,7 @@ describe("DeepSeek Harness alias collapse", () => {
     expect(text).not.toContain("stale-launcher");
     const patches = parseYaml(text) as { insert?: { id?: string }[] }[];
     const reaRows = patches.flatMap(({ insert }) =>
-      (insert ?? []).filter((entry) => entry.id === "rea-mcp"),
+      (insert ?? []).filter((entry) => entry.id === "magnt-mcp"),
     );
     expect(reaRows).toHaveLength(1);
     expect(await setup()).toBe("unchanged");
@@ -1162,10 +1164,10 @@ describe("DeepSeek Harness alias collapse", () => {
     await write(
       `- insert:
     - &entry
-      id: rea-mcp
+      id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
@@ -1179,7 +1181,7 @@ describe("DeepSeek Harness alias collapse", () => {
     const patches = parseYaml(text) as { insert?: { id?: string }[] }[];
     expect(
       patches.flatMap(({ insert }) =>
-        (insert ?? []).filter((entry) => entry.id === "rea-mcp"),
+        (insert ?? []).filter((entry) => entry.id === "magnt-mcp"),
       ),
     ).toHaveLength(1);
     expect(await setup()).toBe("unchanged");
@@ -1192,12 +1194,12 @@ describe("DeepSeek Harness alias targets", () => {
     await write(
       `- &cfg
   cwd: !!js process.cwd() # caller launch directory
-  serverName: rea
+  serverName: magnt
   transport: stdio
   command: stale-launcher
   args: [mcp]
 - insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config: *cfg
 `,
@@ -1226,10 +1228,10 @@ describe("DeepSeek Harness alias identity", () => {
     name: other
     config:
       command: keep-me
-  - id: rea-mcp
+  - id: magnt-mcp
     name: "@deepseek-ai/dsh-mcp-client"
     config:
-      serverName: rea
+      serverName: magnt
       transport: stdio
       command: stale-launcher
       args: [mcp]
@@ -1248,7 +1250,7 @@ describe("DeepSeek Harness alias identity", () => {
     expect(inserted.filter((entry) => entry.id === "other-tool")).toHaveLength(
       1,
     );
-    expect(inserted.filter((entry) => entry.id === "rea-mcp")).toEqual([
+    expect(inserted.filter((entry) => entry.id === "magnt-mcp")).toEqual([
       expect.objectContaining({
         config: expect.objectContaining({ command: command[0] }),
       }),
@@ -1262,10 +1264,10 @@ describe("DeepSeek Harness alias identity", () => {
       `- insert: []
   callerExpression: &expr !!js process.env.TOKEN
 - insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
@@ -1286,12 +1288,12 @@ describe("DeepSeek Harness alias identity", () => {
     const { write, read, setup, uninstall } = await harnessClient();
     await write(
       `- insert: []
-  holder: &entryId rea-mcp
+  holder: &entryId magnt-mcp
 - insert:
     - id: *entryId
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
@@ -1304,7 +1306,7 @@ describe("DeepSeek Harness alias identity", () => {
     }[];
     expect(
       patches.flatMap((patch) =>
-        (patch.insert ?? []).filter((entry) => entry.id === "rea-mcp"),
+        (patch.insert ?? []).filter((entry) => entry.id === "magnt-mcp"),
       ),
     ).toHaveLength(1);
     expect(await uninstall()).toBe("removed");
@@ -1319,10 +1321,10 @@ describe("DeepSeek Harness alias cleanup", () => {
       `- &reaEnv
   TOKEN: !!js process.env.TOKEN
 - insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
@@ -1343,10 +1345,10 @@ describe("DeepSeek Harness alias cleanup", () => {
       `- insert: []
   callerExpression: &expr !!js process.env.GHIDRA_INSTALL_DIR
 - insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
@@ -1364,10 +1366,10 @@ describe("DeepSeek Harness alias cleanup", () => {
     const { write, read, uninstall } = await harnessClient();
     await write(
       `- insert: &rows
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: ${command[0]}
         args: [${command.slice(1).join(", ")}]
@@ -1377,7 +1379,7 @@ describe("DeepSeek Harness alias cleanup", () => {
 
     expect(await uninstall()).toBe("removed");
     const text = await read();
-    expect(text).not.toContain("rea-mcp");
+    expect(text).not.toContain("magnt-mcp");
     expect(text).not.toContain("*rows");
   });
 });
@@ -1387,27 +1389,27 @@ describe("DeepSeek Harness root aliases", () => {
     const { write, read, setup, status } = await harnessClient();
     await write(
       `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: first-launcher
         args: [mcp]
         env:
           GHIDRA_INSTALL_DIR: /absolute/ghidra
 - &patch
-  id: rea-mcp
+  id: magnt-mcp
   config:
-    serverName: rea
+    serverName: magnt
     transport: stdio
     command: aliased-launcher
     args: [mcp]
     env:
       GHIDRA_INSTALL_DIR: !!js process.env.GHIDRA_INSTALL_DIR
-- id: rea-mcp
+- id: magnt-mcp
   config:
-    serverName: rea
+    serverName: magnt
     transport: stdio
     command: intervening-launcher
     args: [mcp]
@@ -1447,10 +1449,10 @@ describe("DeepSeek Harness root aliases", () => {
     await write(
       `- &row
   insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: ${command[0]}
         args: [${command.slice(1).join(", ")}]
@@ -1460,7 +1462,7 @@ describe("DeepSeek Harness root aliases", () => {
 
     expect(await uninstall()).toBe("removed");
     const text = await read();
-    expect(text).not.toContain("rea-mcp");
+    expect(text).not.toContain("magnt-mcp");
     expect(text).not.toContain("*row");
   });
 
@@ -1468,10 +1470,10 @@ describe("DeepSeek Harness root aliases", () => {
     const { write, read, setup } = await harnessClient();
     await write(
       `- &entry
-  id: rea-mcp
+  id: magnt-mcp
   name: "@deepseek-ai/dsh-mcp-client"
   config:
-    serverName: rea
+    serverName: magnt
     transport: stdio
     command: stale-launcher
     args: [mcp]
@@ -1513,10 +1515,10 @@ describe("DeepSeek Harness inert anchors", () => {
         name: other
         config:
           command: keep-me
-      - id: rea-mcp
+      - id: magnt-mcp
         name: "@deepseek-ai/dsh-mcp-client"
         config:
-          serverName: rea
+          serverName: magnt
           transport: stdio
           command: stale-launcher
           args: [mcp]
@@ -1529,7 +1531,7 @@ describe("DeepSeek Harness inert anchors", () => {
     expect(inserted.filter((entry) => entry.id === "other-tool")).toHaveLength(
       1,
     );
-    expect(inserted.filter((entry) => entry.id === "rea-mcp")).toEqual([
+    expect(inserted.filter((entry) => entry.id === "magnt-mcp")).toEqual([
       expect.objectContaining({
         config: expect.objectContaining({ command: command[0] }),
       }),
@@ -1546,10 +1548,10 @@ describe("DeepSeek Harness inert anchors", () => {
         name: other
         config:
           command: keep-me
-      - id: rea-mcp
+      - id: magnt-mcp
         name: "@deepseek-ai/dsh-mcp-client"
         config:
-          serverName: rea
+          serverName: magnt
           transport: stdio
           command: ${command[0]}
           args: [${command.slice(1).join(", ")}]
@@ -1564,7 +1566,9 @@ describe("DeepSeek Harness inert anchors", () => {
     expect(inserted.filter((entry) => entry.id === "other-tool")).toHaveLength(
       1,
     );
-    expect(inserted.filter((entry) => entry.id === "rea-mcp")).toHaveLength(0);
+    expect(inserted.filter((entry) => entry.id === "magnt-mcp")).toHaveLength(
+      0,
+    );
   });
 });
 
@@ -1575,7 +1579,7 @@ describe("DeepSeek Harness alias anchors", () => {
       const { write, read, readBackup, setup, uninstall } =
         await harnessClient();
       const initial = `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
         command: &oldLauncher stale-launcher
@@ -1615,9 +1619,9 @@ describe("DeepSeek Harness alias anchors", () => {
   it("rewrites an entry id alias before removing its anchor", async () => {
     const { write, read, setup } = await harnessClient();
     await write(
-      `- id: &entryId rea-mcp
+      `- id: &entryId magnt-mcp
   config:
-    serverName: rea
+    serverName: magnt
     transport: stdio
     command: stale-launcher
     args: [mcp]
@@ -1625,7 +1629,7 @@ describe("DeepSeek Harness alias anchors", () => {
     - id: *entryId
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: stale-launcher
         args: [mcp]
@@ -1636,7 +1640,7 @@ describe("DeepSeek Harness alias anchors", () => {
     const text = await read();
     expect(text).not.toContain("*entryId");
     expect(
-      loadedInserts(text).filter((entry) => entry.id === "rea-mcp"),
+      loadedInserts(text).filter((entry) => entry.id === "magnt-mcp"),
     ).toHaveLength(1);
     expect(await setup()).toBe("unchanged");
   });
@@ -1644,10 +1648,10 @@ describe("DeepSeek Harness alias anchors", () => {
   it("drops a replayed root alias after its insert alias is emptied", async () => {
     const { write, read, readBackup, uninstall } = await harnessClient();
     const initial = `- holder: &rows
-  - id: rea-mcp
+  - id: magnt-mcp
     name: "@deepseek-ai/dsh-mcp-client"
     config:
-      serverName: rea
+      serverName: magnt
       transport: stdio
       command: ${command[0]}
       args: [${command.slice(1).join(", ")}]
@@ -1676,10 +1680,10 @@ const cordisPatches = (text: string) =>
   }) as { insert?: { id?: string; config?: Record<string, unknown> }[] }[];
 
 const canonicalEntry = () => ({
-  id: "rea-mcp",
+  id: "magnt-mcp",
   name: "@deepseek-ai/dsh-mcp-client",
   config: {
-    serverName: "rea",
+    serverName: "magnt",
     transport: "stdio",
     command: command[0],
     args: command.slice(1),
@@ -1690,8 +1694,8 @@ const canonicalEntry = () => ({
 describe("DeepSeek Harness runtime environment validation", () => {
   it.each([
     ["HOPPER_LOADER_ARGS_JSON", "{"],
-    ["REA_REFERENCE_SECRET_PATTERNS_JSON", '[""]'],
-    ["REA_GHIDRA_COMPILER_SPEC_ID", "borlandcpp"],
+    ["MAGNT_REFERENCE_SECRET_PATTERNS_JSON", '[""]'],
+    ["MAGNT_GHIDRA_COMPILER_SPEC_ID", "borlandcpp"],
   ])("refuses invalid literal %s before writing", async (setting, value) => {
     const { write, read, expectNoBackup, inspect, setup, status } =
       await harnessClient();
@@ -1731,7 +1735,7 @@ describe("DeepSeek Harness runtime environment validation", () => {
                 ...entry.config,
                 command: "stale",
                 env: {
-                  REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
+                  MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
                   CALLER_SETTING: "keep",
                 },
               },
@@ -1741,7 +1745,7 @@ describe("DeepSeek Harness runtime environment validation", () => {
       ]),
     );
     for (const setting of [
-      "REA_GHIDRA_LANGUAGE_ID",
+      "MAGNT_GHIDRA_LANGUAGE_ID",
       "HOPPER_LOADER_ARGS_JSON",
     ]) {
       const expression = document.createNode(`process.env.${setting}`);
@@ -1753,7 +1757,7 @@ describe("DeepSeek Harness runtime environment validation", () => {
     expect(await inspect()).toMatchObject({ status: "update" });
     expect(await setup()).toBe("configured");
     const configured = await read();
-    expect(configured).toContain("!!js process.env.REA_GHIDRA_LANGUAGE_ID");
+    expect(configured).toContain("!!js process.env.MAGNT_GHIDRA_LANGUAGE_ID");
     expect(configured).toContain("!!js process.env.HOPPER_LOADER_ARGS_JSON");
     expect(configured).toContain("CALLER_SETTING: keep");
     expect(await status()).toMatchObject({ state: "aligned" });
@@ -1771,23 +1775,23 @@ describe("DeepSeek Harness runtime environment validation", () => {
     await expect(
       inspectClientConfiguration(
         client,
-        { REA_GHIDRA_LANGUAGE_ID: "" },
+        { MAGNT_GHIDRA_LANGUAGE_ID: "" },
         command,
       ),
     ).resolves.toMatchObject({
       status: "invalid",
-      remediation: expect.stringContaining("REA_GHIDRA_LANGUAGE_ID"),
+      remediation: expect.stringContaining("MAGNT_GHIDRA_LANGUAGE_ID"),
     });
     expect(await read()).toBe(configured);
     const overrides = {
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
       HOPPER_LOADER_ARGS_JSON: '[""]',
     };
     expect(
       await configureClientConfiguration(client, overrides, command),
     ).toMatchObject({ status: "configured" });
     expect(cordisPatches(await read())[0]?.insert?.[0]?.config?.env).toEqual({
-      REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
       CALLER_SETTING: "keep",
       ...overrides,
     });
@@ -1806,9 +1810,9 @@ describe("DeepSeek Harness source ownership", () => {
       - id: other-tool
         name: other
         config: {command: keep-me}
-      - id: rea-mcp
+      - id: magnt-mcp
         name: '@deepseek-ai/dsh-mcp-client'
-        config: {serverName: rea, transport: stdio, command: stale, args: [mcp]}
+        config: {serverName: magnt, transport: stdio, command: stale, args: [mcp]}
 - *op
 `;
       await write(initial);
@@ -1819,7 +1823,7 @@ describe("DeepSeek Harness source ownership", () => {
       expect(entries.filter(({ id }) => id === "other-tool")).toEqual([
         { id: "other-tool", name: "other", config: { command: "keep-me" } },
       ]);
-      expect(entries.filter(({ id }) => id === "rea-mcp")).toHaveLength(
+      expect(entries.filter(({ id }) => id === "magnt-mcp")).toHaveLength(
         operation === "setup" ? 1 : 0,
       );
       expect(await readBackup()).toBe(initial);
@@ -1830,7 +1834,7 @@ describe("DeepSeek Harness source ownership", () => {
     "snapshots environment aliases before replacing their anchor in %s",
     async (shape) => {
       const { write, read, setup } = await harnessClient();
-      const config = `serverName: rea
+      const config = `serverName: magnt
       transport: stdio
       command: stale-launcher
       args: [mcp]
@@ -1840,14 +1844,14 @@ describe("DeepSeek Harness source ownership", () => {
 `;
       const initial =
         shape === "inline"
-          ? `- insert:\n    - id: rea-mcp\n      name: '@deepseek-ai/dsh-mcp-client'\n      config:\n        ${config.replaceAll("\n", "\n  ").trimEnd()}\n`
-          : `- holder: &cfg\n      ${config}- insert:\n    - id: rea-mcp\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: *cfg\n`;
+          ? `- insert:\n    - id: magnt-mcp\n      name: '@deepseek-ai/dsh-mcp-client'\n      config:\n        ${config.replaceAll("\n", "\n  ").trimEnd()}\n`
+          : `- holder: &cfg\n      ${config}- insert:\n    - id: magnt-mcp\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: *cfg\n`;
       await write(initial);
       expect(await setup({ A: "literal-override" })).toBe("configured");
       const text = await read();
       const row = cordisPatches(text)
         .flatMap((op) => op.insert ?? [])
-        .find(({ id }) => id === "rea-mcp");
+        .find(({ id }) => id === "magnt-mcp");
       expect(row?.config?.env).toEqual({
         A: "literal-override",
         B: { __jsExpr: "process.env.TOKEN" },
@@ -1860,7 +1864,7 @@ describe("DeepSeek Harness source ownership", () => {
   it("keeps expression aliases used by unrelated rows when removing their source entry", async () => {
     const { write, read, uninstall } = await harnessClient();
     const initial = `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: '@deepseek-ai/dsh-mcp-client'
       config:
         command: stale
@@ -1893,7 +1897,7 @@ describe("DeepSeek Harness registration applicability", () => {
     - id: other
       name: caller-plugin
       config: {1: one, true: yes}
-    - id: rea-mcp
+    - id: magnt-mcp
       name: '@deepseek-ai/dsh-mcp-client'
       config: {command: stale, extra: {2: two}}
 `;
@@ -1919,7 +1923,7 @@ describe("DeepSeek Harness registration applicability", () => {
         ],
       },
       {
-        id: "rea-mcp",
+        id: "magnt-mcp",
         name: entry.name,
         config: { ...entry.config, env: { FROM_SKIPPED_PATCH: "discard-me" } },
       },
@@ -1987,9 +1991,9 @@ describe("DeepSeek Harness registration applicability", () => {
       "- holder: &a [value, value]",
       "- holder: &b [*a, *a, *a, *a, *a, *a, *a, *a, *a, *a]",
       "- holder: &c [*b, *b, *b, *b, *b, *b, *b, *b, *b, *b]",
-      "- insert: [{id: rea-mcp, config: {extra: *c}}]",
+      "- insert: [{id: magnt-mcp, config: {extra: *c}}]",
     ].join("\n"),
-    "- insert: [{id: rea-mcp, name: '@deepseek-ai/dsh-mcp-client', config: !!js process.env.CONFIG}]\n",
+    "- insert: [{id: magnt-mcp, name: '@deepseek-ai/dsh-mcp-client', config: !!js process.env.CONFIG}]\n",
   ])("refuses unsafe YAML without mutation: %s", async (initial) => {
     const { write, read, expectNoBackup, setup } = await harnessClient();
     await write(initial);
@@ -2001,9 +2005,9 @@ describe("DeepSeek Harness registration applicability", () => {
 
 describe("DeepSeek Harness ownership and editability", () => {
   it.each([
-    `- insert: [{id: !!js '"rea-mcp"', name: caller-plugin}]\n`,
-    `- id: !!js '"rea-mcp"'\n  config: {command: caller-launcher}\n`,
-    `- holder: &id !!js '"rea-mcp"'\n- insert: [{id: *id}]\n`,
+    `- insert: [{id: !!js '"magnt-mcp"', name: caller-plugin}]\n`,
+    `- id: !!js '"magnt-mcp"'\n  config: {command: caller-launcher}\n`,
+    `- holder: &id !!js '"magnt-mcp"'\n- insert: [{id: *id}]\n`,
   ])("retains registrations with unknown ID ownership: %s", async (initial) => {
     const { home, client, write, read, expectNoBackup, setup, status } =
       await harnessClient();
@@ -2037,7 +2041,7 @@ describe("DeepSeek Harness ownership and editability", () => {
         stringifyYaml([
           { insert: [canonicalEntry()] },
           {
-            id: "rea-mcp",
+            id: "magnt-mcp",
             name: "@deepseek-ai/dsh-mcp-client",
             config: { command: "patched-launcher" },
           },
@@ -2077,7 +2081,7 @@ describe("DeepSeek Harness aliased mapping keys", () => {
 - holder: &envKey env
 - ? *insertKey
   : - ? *idKey
-      : rea-mcp
+      : magnt-mcp
       name: '@deepseek-ai/dsh-mcp-client'
       ? *configKey
       : command: stale
@@ -2094,7 +2098,7 @@ describe("DeepSeek Harness aliased mapping keys", () => {
       expect(entries.filter(({ id }) => id === "other")).toEqual([
         { id: "other", name: "caller-plugin" },
       ]);
-      const owned = entries.filter(({ id }) => id === "rea-mcp");
+      const owned = entries.filter(({ id }) => id === "magnt-mcp");
       expect(owned).toHaveLength(operation === "setup" ? 1 : 0);
       if (operation === "setup") {
         expect(owned[0]?.config).toMatchObject({ env: { TOKEN: "keep-me" } });
@@ -2111,7 +2115,7 @@ describe("DeepSeek Harness ordered selector applicability", () => {
     "discards selector uncertainty %s",
     async (position) => {
       const { write, read, setup, uninstall, status } = await harnessClient();
-      const selector = `- id: rea-mcp
+      const selector = `- id: magnt-mcp
   name: !!js '"@deepseek-ai/dsh-mcp-client"'
   config: {command: ignored-launcher, env: {IGNORED: discarded}}
 `;
@@ -2132,7 +2136,7 @@ describe("DeepSeek Harness ordered selector applicability", () => {
       expect(
         cordisPatches(text)
           .flatMap((patch) => patch.insert ?? [])
-          .filter(({ id }) => id === "rea-mcp"),
+          .filter(({ id }) => id === "magnt-mcp"),
       ).toEqual([canonicalEntry()]);
       if (position === "before insertion") expect(text).toBe(initial);
       expect(await uninstall()).toBe("removed");
@@ -2258,10 +2262,10 @@ describe("DeepSeek Harness uninstall of a shared operation", () => {
   config:
     sandbox: strict
   insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "${entry.name}"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: ${entry.config.command}
         args: ${JSON.stringify(entry.config.args)}
@@ -2291,13 +2295,13 @@ describe("DeepSeek Harness uninstall of a shared operation", () => {
     expect(await readBackup()).toBe(initial);
   });
 
-  it("keeps an operation's own fields when setup removes a second REA row from it", async () => {
+  it("keeps an operation's own fields when setup removes a second magnt row from it", async () => {
     const { write, read, setup, status } = await harnessClient();
     const entry = canonicalEntry();
-    const row = (launcher: string) => `    - id: rea-mcp
+    const row = (launcher: string) => `    - id: magnt-mcp
       name: "${entry.name}"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
         command: ${launcher}
         args: [mcp]
@@ -2321,13 +2325,13 @@ ${row("second-launcher")}`,
     expect(await status()).toMatchObject({ state: "aligned" });
   });
 
-  it("drops an emptied operation that targets REA's own row", async () => {
+  it("drops an emptied operation that targets magnt's own row", async () => {
     const { home, client, writeRows, read } = await harnessClient();
     await writeRows([
       { insert: [{ id: "user-a", name: "plugin-a" }] },
       {
-        id: "rea-mcp",
-        config: { serverName: "rea" },
+        id: "magnt-mcp",
+        config: { serverName: "magnt" },
         insert: [canonicalEntry()],
       },
     ]);
@@ -2359,7 +2363,7 @@ ${row("second-launcher")}`,
     },
   );
 
-  it("still drops an insert-only operation that REA's row emptied", async () => {
+  it("still drops an insert-only operation that magnt's row emptied", async () => {
     const { writeRows, read, uninstall } = await harnessClient();
     await writeRows([
       { insert: [{ id: "user-a", name: "plugin-a" }] },

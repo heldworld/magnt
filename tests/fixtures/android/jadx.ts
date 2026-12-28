@@ -37,11 +37,11 @@ export const createJadxInputs = async (jdk?: string) => {
   const environment: NodeJS.ProcessEnv = {
     ...Object.fromEntries(
       Object.entries(process.env).filter(
-        ([name]) => !name.startsWith("REA_JADX_"),
+        ([name]) => !name.startsWith("MAGNT_JADX_"),
       ),
     ),
     JAVA_HOME: javaHome,
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
   };
   return { apk, jar, environment, javaProbeLog };
 };
@@ -77,11 +77,11 @@ export const createJadxProtocolFixture = async (
         expectedCommand: process.execPath,
         env: {
           ...options.env,
-          REA_FAKE_JADX_MODE: mode,
+          MAGNT_FAKE_JADX_MODE: mode,
           ...(inventory?.classCount === undefined
             ? {}
             : {
-                REA_FAKE_JADX_CLASS_COUNT: String(inventory.classCount),
+                MAGNT_FAKE_JADX_CLASS_COUNT: String(inventory.classCount),
               }),
         },
       });

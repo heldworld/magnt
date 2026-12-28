@@ -11,7 +11,7 @@ export async function closeAgentEvaluation({
   const cleanupLeases = [];
   try {
     await (keepFixtures
-      ? fixture.keep("REA_AGENT_EVAL_KEEP_FIXTURES=true")
+      ? fixture.keep("MAGNT_AGENT_EVAL_KEEP_FIXTURES=true")
       : fixture.release());
   } catch (cause) {
     if (cause instanceof AggregateError && cause.cleanupLeases !== undefined) {

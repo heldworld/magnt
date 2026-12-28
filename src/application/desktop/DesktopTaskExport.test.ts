@@ -502,7 +502,7 @@ const VERSION_READER = {
   argv: [
     "python3",
     "-c",
-    "import sys; print('REA version ' + open(sys.argv[1], 'rb').read().split(b'\\0')[-1].decode())",
+    "import sys; print('magnt version ' + open(sys.argv[1], 'rb').read().split(b'\\0')[-1].decode())",
     "{file}",
   ],
   output: "lines",

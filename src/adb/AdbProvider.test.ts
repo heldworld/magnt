@@ -29,7 +29,7 @@ vi.mock("node:fs/promises", async (importOriginal) => {
     ...actual,
     rm: async (...arguments_: Parameters<typeof actual.rm>) => {
       const path = arguments_[0];
-      if (typeof path !== "string" || !path.includes("/.rea-bugreport-"))
+      if (typeof path !== "string" || !path.includes("/.magnt-bugreport-"))
         return actual.rm(...arguments_);
       const failure = adbTestHooks.bugreportCleanupFailure;
       if (failure !== undefined) {
@@ -146,7 +146,7 @@ const providerWithRuntimeClose = (
   onClose: () => void,
 ): AdbProvider =>
   new AdbProvider({
-    environment: { REA_ADB_PATH: binary },
+    environment: { MAGNT_ADB_PATH: binary },
     createRuntimeRoot: async (options) => {
       const runtime = await PrivateRuntimeRoot.create(options);
       return {
@@ -199,7 +199,7 @@ const pullPackageRequest = (
 });
 
 const providerOver = (binary: string): AdbProvider =>
-  new AdbProvider({ environment: { REA_ADB_PATH: binary } });
+  new AdbProvider({ environment: { MAGNT_ADB_PATH: binary } });
 
 const evidenceResult = async (
   provider: AdbProvider,
@@ -771,12 +771,12 @@ it.each([
 
 it("reports a missing selected binary as a capability gap with recovery", async () => {
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: "/nonexistent/adb" },
+    environment: { MAGNT_ADB_PATH: "/nonexistent/adb" },
   });
   const availability = await provider.inspectAvailability();
   expect(availability).toMatchObject({ status: "unavailable" });
   if (availability.status !== "unavailable") return;
-  expect(availability.remediation).toContain("REA_ADB_PATH");
+  expect(availability.remediation).toContain("MAGNT_ADB_PATH");
   expect(availability.diagnostics).not.toHaveProperty("remediation");
   const error = expectResultError(
     await provider.execute({
@@ -790,7 +790,7 @@ it("reports a missing selected binary as a capability gap with recovery", async 
     "The selected adb binary was not found: /nonexistent/adb.",
   );
   expect(projected.remediation).toMatchObject({
-    action: expect.stringContaining("REA_ADB_PATH") as unknown,
+    action: expect.stringContaining("MAGNT_ADB_PATH") as unknown,
   });
   expect(projected.details).toMatchObject({
     provider_id: "adb",
@@ -887,12 +887,12 @@ it("reports a failed ownership helper build as adb unavailability, not unreadabl
 
 it("reports relative adb configuration as an actionable refusal", async () => {
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: "relative/adb" },
+    environment: { MAGNT_ADB_PATH: "relative/adb" },
   });
   const availability = await provider.inspectAvailability();
   expect(availability).toMatchObject({
     status: "unavailable",
-    reason: expect.stringContaining("REA_ADB_PATH") as unknown,
+    reason: expect.stringContaining("MAGNT_ADB_PATH") as unknown,
   });
   const projected = await refusedBy(provider, {
     operation: "list_adb_devices",
@@ -900,9 +900,9 @@ it("reports relative adb configuration as an actionable refusal", async () => {
   });
   expect(projected).toMatchObject({
     code: "capability_unavailable",
-    message: expect.stringContaining("REA_ADB_PATH") as unknown,
+    message: expect.stringContaining("MAGNT_ADB_PATH") as unknown,
     remediation: {
-      action: expect.stringContaining("REA_ADB_PATH") as unknown,
+      action: expect.stringContaining("MAGNT_ADB_PATH") as unknown,
     },
   });
 });
@@ -2491,7 +2491,7 @@ exit 1`,
       local_path: join(root, "bugreport test.zip"),
       bytes: 15,
       sha256: digest,
-      adb_reported_path: expect.stringContaining(".rea-bugreport-"),
+      adb_reported_path: expect.stringContaining(".magnt-bugreport-"),
     };
     expect(controller.signal.aborted).toBe(cancel);
     if (cancel || cleanupFails) {
@@ -2519,7 +2519,7 @@ exit 1`,
           "EACCES",
         );
         expect(result.error.cleanupResources).toEqual([
-          expect.stringContaining(".rea-bugreport-"),
+          expect.stringContaining(".magnt-bugreport-"),
         ]);
         await provider.close();
         expect(result.error.cleanupIncomplete).toBe(false);
@@ -2709,7 +2709,7 @@ it("refuses a device file name the selected Windows host cannot store before pul
 exit 0`,
   );
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: `/${binary}` },
+    environment: { MAGNT_ADB_PATH: `/${binary}` },
     platform: "win32",
   });
   const error = expectResultError(

@@ -53,8 +53,8 @@ def verify(bn, target, view_type):
         names = {function.name.removeprefix("_") for function in view.functions}
         if not {"rea_entry", "rea_branch", "rea_leaf"} <= names:
             raise ValueError("The fixture function inventory is incomplete")
-        if not any(string.value == "REA_C_ENTRY" for string in view.strings):
-            raise ValueError("The fixture string REA_C_ENTRY is missing")
+        if not any(string.value == "MAGNT_C_ENTRY" for string in view.strings):
+            raise ValueError("The fixture string MAGNT_C_ENTRY is missing")
 
         report = {
             "host": platform.system(),

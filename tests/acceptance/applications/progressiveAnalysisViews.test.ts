@@ -20,8 +20,8 @@ it("loads retained analysis views only when needed, preserving complete schemas,
     }),
   );
   const { client } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
-    REA_MCP_TOOL_FAMILIES: "application,session",
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+    MAGNT_MCP_TOOL_FAMILIES: "application,session",
   });
   const names = async () =>
     (await client.listTools()).tools.map((tool) => tool.name);

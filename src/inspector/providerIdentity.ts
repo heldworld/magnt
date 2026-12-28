@@ -2,6 +2,6 @@ import type { ProviderIdentity } from "../ports/AnalysisProvider.js";
 
 export const V8_INSPECTOR_PROVIDER_IDENTITY: ProviderIdentity = Object.freeze({
   id: "rea-v8-inspector",
-  name: "REA passive Node/Electron V8 Inspector provider",
+  name: "magnt passive Node/Electron V8 Inspector provider",
   version: "1",
 });

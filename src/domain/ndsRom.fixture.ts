@@ -48,7 +48,7 @@ export const ndsRomFixture = ({
     cursor += file.length;
   }
   const rom = Buffer.alloc(cursor);
-  rom.write("REA TEST", 0, "latin1");
+  rom.write("magnt TEST", 0, "latin1");
   rom.write("REAE", 0x0c, "latin1");
   rom.write("01", 0x10, "latin1");
   rom[0x12] = 0;

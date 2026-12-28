@@ -30,7 +30,7 @@ async function fixture(eol = "\n") {
   await writeFile(join(root, "package.json"), '{"type":"module"}\n');
   await writeFile(
     join(root, "dist/identity.js"),
-    'export const PRODUCT_IDENTITY = { packageSpecifier: "rea-agents@latest", registrationPackageSpecifier: "rea-agents@6.2.0" };\n',
+    'export const PRODUCT_IDENTITY = { packageSpecifier: "magnt@latest", registrationPackageSpecifier: "magnt@6.2.0" };\n',
   );
   await writeFile(join(sourceRoot, "SKILL.md"), authored.replaceAll("\n", eol));
   await writeFile(
@@ -95,11 +95,11 @@ it.each(["\n", "\r\n"])(
 
 it("keeps the setup update command current and pins recovery on the same line", async () => {
   const f = await fixture();
-  const update = "`npx rea-agents@latest setup`";
+  const update = "`npx magnt@latest setup`";
   const instructions = [
-    update + " then `npx -y rea-agents@latest`.",
-    "`npx rea-agents@latest setup-file`; " + update,
-    "`npx rea-agents@latest setup --help`",
+    update + " then `npx -y magnt@latest`.",
+    "`npx magnt@latest setup-file`; " + update,
+    "`npx magnt@latest setup --help`",
   ].join("\n");
   await writeFile(
     join(f.sourceRoot, "SKILL.md"),
@@ -110,48 +110,41 @@ it("keeps the setup update command current and pins recovery on the same line", 
   const generated = await readFile(output, "utf8");
   expect(generated).toContain(
     [
-      update + " then `npx -y rea-agents@6.2.0`.",
-      "`npx rea-agents@6.2.0 setup-file`; " + update,
-      "`npx rea-agents@6.2.0 setup --help`",
+      update + " then `npx -y magnt@6.2.0`.",
+      "`npx magnt@6.2.0 setup-file`; " + update,
+      "`npx magnt@6.2.0 setup --help`",
     ].join("\n"),
   );
   await f.generate("--check");
-  await writeFile(
-    output,
-    generated.replace("rea-agents@6.2.0", "rea-agents@latest"),
-  );
+  await writeFile(output, generated.replace("magnt@6.2.0", "magnt@latest"));
   await expect(f.generate("--check")).rejects.toMatchObject({
     stderr: expect.stringContaining("missing or stale"),
   });
 });
 
-const updateCommand = "`npx rea-agents@latest setup`";
-const pinnedRecovery = "`npx -y rea-agents@6.2.0`";
+const updateCommand = "`npx magnt@latest setup`";
+const pinnedRecovery = "`npx -y magnt@6.2.0`";
 
 it("accepts the setup update command with pinned recovery in the package verifier", () => {
   expect(() =>
     assertPackagedSkillRecoveryPinned(
       updateCommand + " then " + pinnedRecovery,
-      "rea-agents@latest",
-      "rea-agents@6.2.0",
+      "magnt@latest",
+      "magnt@6.2.0",
     ),
   ).not.toThrow();
 });
 
 it.each([
-  ["unpinned recovery", pinnedRecovery + " or `npx -y rea-agents@latest`"],
+  ["unpinned recovery", pinnedRecovery + " or `npx -y magnt@latest`"],
   [
     "latest setup with extra arguments",
-    pinnedRecovery + " or `npx rea-agents@latest setup --help`",
+    pinnedRecovery + " or `npx magnt@latest setup --help`",
   ],
   ["a missing recovery pin", updateCommand],
 ])("rejects %s in the package verifier", (_case, contents) => {
   expect(() =>
-    assertPackagedSkillRecoveryPinned(
-      contents,
-      "rea-agents@latest",
-      "rea-agents@6.2.0",
-    ),
+    assertPackagedSkillRecoveryPinned(contents, "magnt@latest", "magnt@6.2.0"),
   ).toThrow(
     "Packaged plugin skill recovery is not pinned to the shipped runtime",
   );
@@ -193,13 +186,13 @@ it("pins authored `@latest` commands to the packaged version", async () => {
     join(f.sourceRoot, "SKILL.md"),
     authored.replace(
       "Inspect the caller-selected artifact.",
-      "Run `npx -y rea-agents@latest doctor --json` first.",
+      "Run `npx -y magnt@latest doctor --json` first.",
     ),
   );
   await f.generate();
   const generated = await readFile(join(f.outputRoot, "SKILL.md"), "utf8");
-  expect(generated).toContain("npx -y rea-agents@6.2.0 doctor --json");
-  expect(generated).not.toContain("rea-agents@latest");
+  expect(generated).toContain("npx -y magnt@6.2.0 doctor --json");
+  expect(generated).not.toContain("magnt@latest");
   await f.generate("--check");
 });
 

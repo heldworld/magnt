@@ -40,8 +40,8 @@ struct ProcessRunTokenParserProbe {
     let argvDecoyFailsClosed: Bool
     do {
       _ = try parseProcessEnvironment(in: fixture(
-        arguments: ["/fixture/executable", "REA_PROCESS_RUN_ID=argv-decoy", "trailing"],
-        environment: ["DECOY=words REA_PROCESS_RUN_ID=synthetic-decoy"]
+        arguments: ["/fixture/executable", "MAGNT_PROCESS_RUN_ID=argv-decoy", "trailing"],
+        environment: ["DECOY=words MAGNT_PROCESS_RUN_ID=synthetic-decoy"]
       ))
       argvDecoyFailsClosed = false
     } catch RunTokenReadError.ambiguousEnvironmentBoundary {
@@ -50,7 +50,7 @@ struct ProcessRunTokenParserProbe {
     let titleOverwriteFailsClosed: Bool
     do {
       _ = try parseProcessEnvironment(in: fixture(
-        arguments: [String(repeating: "n", count: 248), "REA_PROCESS_RUN_ID=owned-token", "a", "b", "c", "d"],
+        arguments: [String(repeating: "n", count: 248), "MAGNT_PROCESS_RUN_ID=owned-token", "a", "b", "c", "d"],
         environment: ["PATH=/usr/bin"],
         zeroedPfz: true
       ))
@@ -60,7 +60,7 @@ struct ProcessRunTokenParserProbe {
     }
     let realToken = try parseProcessEnvironment(in: fixture(
       arguments: ["/fixture/executable"],
-      environment: ["DECOY=words REA_PROCESS_RUN_ID=synthetic-decoy", "REA_PROCESS_RUN_ID=owned-token"]
+      environment: ["DECOY=words MAGNT_PROCESS_RUN_ID=synthetic-decoy", "MAGNT_PROCESS_RUN_ID=owned-token"]
     ))
     let readableNoToken = try parseProcessEnvironment(in: fixture(
       arguments: ["/fixture/executable"],
@@ -68,28 +68,28 @@ struct ProcessRunTokenParserProbe {
     ))
     let emptyLaterArgument = try parseProcessEnvironment(in: fixture(
       arguments: ["/fixture/executable", "", "after-empty"],
-      environment: ["REA_PROCESS_RUN_ID=empty-argument-token"],
+      environment: ["MAGNT_PROCESS_RUN_ID=empty-argument-token"],
       pointerSize: 8
     ))
     let alternatePadding = try parseProcessEnvironment(in: fixture(
       arguments: ["/fixture/executable", "argument"],
-      environment: ["REA_PROCESS_RUN_ID=alternate-padding-token"],
+      environment: ["MAGNT_PROCESS_RUN_ID=alternate-padding-token"],
       pointerSize: 4
     ), pointerSize: 4)
     let emptyArgv0Read = try parseProcessEnvironment(in: fixture(
       arguments: ["", "", "after-empty"],
-      environment: ["REA_PROCESS_RUN_ID=empty-argv0-token"],
+      environment: ["MAGNT_PROCESS_RUN_ID=empty-argv0-token"],
       pointerSize: 8
     ))
     let finalAssignmentArgumentRead = try parseProcessEnvironment(in: fixture(
       arguments: ["/fixture/executable", "FOO=bar"],
-      environment: ["REA_PROCESS_RUN_ID=final-assignment-token"]
+      environment: ["MAGNT_PROCESS_RUN_ID=final-assignment-token"]
     ))
     let reservedArgumentWithRealTokenFailsClosed: Bool
     do {
       _ = try parseProcessEnvironment(in: fixture(
-        arguments: ["/fixture/executable", "REA_PROCESS_RUN_ID=argv-decoy"],
-        environment: ["REA_PROCESS_RUN_ID=actual-token"]
+        arguments: ["/fixture/executable", "MAGNT_PROCESS_RUN_ID=argv-decoy"],
+        environment: ["MAGNT_PROCESS_RUN_ID=actual-token"]
       ))
       reservedArgumentWithRealTokenFailsClosed = false
     } catch RunTokenReadError.ambiguousEnvironmentBoundary {
@@ -97,7 +97,7 @@ struct ProcessRunTokenParserProbe {
     }
     let nonAsciiPathRead = try parseProcessEnvironment(in: fixture(
       arguments: ["/fixture/é", "FOO=bar"],
-      environment: ["REA_PROCESS_RUN_ID=utf8-path-token"],
+      environment: ["MAGNT_PROCESS_RUN_ID=utf8-path-token"],
       pointerSize: 8,
       executablePath: "/fixture/é"
     ))
@@ -106,7 +106,7 @@ struct ProcessRunTokenParserProbe {
       _ = try parseProcessEnvironment(in: fixture(
         arguments: ["/fixture/executable"],
         environment: ["pfz=user-value", "PATH=/usr/bin"],
-        appleRecords: ["pfz=synthetic", "REA_PROCESS_RUN_ID=apple-decoy"]
+        appleRecords: ["pfz=synthetic", "MAGNT_PROCESS_RUN_ID=apple-decoy"]
       ))
       appleVectorTokenFailsClosed = false
     } catch RunTokenReadError.ambiguousEnvironmentBoundary {
@@ -116,8 +116,8 @@ struct ProcessRunTokenParserProbe {
     do {
       _ = try parseProcessEnvironment(in: fixture(
       arguments: ["/fixture/executable"],
-      environment: ["REA_PROCESS_RUN_ID=cleared-pfz-owned-token"],
-      appleRecords: ["REA_PROCESS_RUN_ID=apple-decoy"],
+      environment: ["MAGNT_PROCESS_RUN_ID=cleared-pfz-owned-token"],
+      appleRecords: ["MAGNT_PROCESS_RUN_ID=apple-decoy"],
       zeroedPfz: true
       ))
       clearedAppleVectorTokenFailsClosed = false
@@ -126,14 +126,14 @@ struct ProcessRunTokenParserProbe {
     }
     let callerPfzBeforeTokenRead = try parseProcessEnvironment(in: fixture(
       arguments: ["/fixture/executable"],
-      environment: ["pfz=caller-value", "REA_PROCESS_RUN_ID=cleared-pfz-owned-token"],
+      environment: ["pfz=caller-value", "MAGNT_PROCESS_RUN_ID=cleared-pfz-owned-token"],
       zeroedPfz: true
     ))
     let emptyEnvironmentRecordsBeforeTokenFailClosed: Bool
     do {
       _ = try parseProcessEnvironment(in: fixture(
         arguments: ["/fixture/executable"],
-        environment: ["DECOY=value", "", "", "REA_PROCESS_RUN_ID=synthetic-decoy"],
+        environment: ["DECOY=value", "", "", "MAGNT_PROCESS_RUN_ID=synthetic-decoy"],
         appleRecords: [],
         zeroedPfz: true
       ))
@@ -143,18 +143,18 @@ struct ProcessRunTokenParserProbe {
     }
     let zeroArgumentsRead = try parseProcessEnvironment(in: fixture(
       arguments: [],
-      environment: ["REA_PROCESS_RUN_ID=zero-argc-token"],
+      environment: ["MAGNT_PROCESS_RUN_ID=zero-argc-token"],
       pointerSize: 4
     ), pointerSize: 4)
     var truncatedArgv = fixture(
-      arguments: ["/fixture/executable", "REA_PROCESS_RUN_ID=synthetic-decoy"],
+      arguments: ["/fixture/executable", "MAGNT_PROCESS_RUN_ID=synthetic-decoy"],
       environment: [],
       appleRecords: []
     )
     truncatedArgv.removeLast()
     var invalidPadding = fixture(arguments: ["x"], environment: [], executablePath: "x")
     invalidPadding[6] = 1
-    var unterminated = fixture(arguments: ["REA_PROCESS_RUN_ID=argv-decoy"], environment: [], executablePath: "x")
+    var unterminated = fixture(arguments: ["MAGNT_PROCESS_RUN_ID=argv-decoy"], environment: [], executablePath: "x")
     unterminated.removeLast()
     let malformedBuffers: [([UInt8], Int)] = [
       ([0, 0, 0], 8),
@@ -238,12 +238,12 @@ struct ProcessRunTokenParserProbe {
       return observation.state == "readable" && observation.run_id == "owned-token"
     }
     let duplicateToken = fixture(
-      arguments: ["/fixture/executable", "REA_PROCESS_RUN_ID=argv-decoy"],
-      environment: ["REA_PROCESS_RUN_ID=first", "REA_PROCESS_RUN_ID=second"]
+      arguments: ["/fixture/executable", "MAGNT_PROCESS_RUN_ID=argv-decoy"],
+      environment: ["MAGNT_PROCESS_RUN_ID=first", "MAGNT_PROCESS_RUN_ID=second"]
     )
     var invalidTokenEncoding = fixture(
-      arguments: ["/fixture/executable", "REA_PROCESS_RUN_ID=argv-decoy"],
-      environment: ["REA_PROCESS_RUN_ID=é"]
+      arguments: ["/fixture/executable", "MAGNT_PROCESS_RUN_ID=argv-decoy"],
+      environment: ["MAGNT_PROCESS_RUN_ID=é"]
     )
     invalidTokenEncoding[invalidTokenEncoding.firstIndex(of: 0xc3)!] = 0xff
     let invalidTokens = try [duplicateToken, invalidTokenEncoding].map { bytes in
@@ -257,7 +257,7 @@ struct ProcessRunTokenParserProbe {
     do {
       _ = try parseProcessEnvironment(in: fixture(
         arguments: ["/fixture/executable"],
-        environment: ["REA_PROCESS_RUN_ID=synthetic-decoy"],
+        environment: ["MAGNT_PROCESS_RUN_ID=synthetic-decoy"],
         appleRecords: []
       ))
       missingAppleBoundaryFailsClosed = false

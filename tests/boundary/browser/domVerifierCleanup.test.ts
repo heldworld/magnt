@@ -72,7 +72,7 @@ processTest(
       process.execPath,
       ["--input-type=module", "--eval", source],
       {
-        env: { ...process.env, REA_BROWSER_EXECUTABLE: "fixture-chrome" },
+        env: { ...process.env, MAGNT_BROWSER_EXECUTABLE: "fixture-chrome" },
       },
     );
     expect(result.exitCode, result.stderr).toBe(0);

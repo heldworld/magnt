@@ -19,7 +19,7 @@ cliTest.for([
 ])(
   "mcp add omits the full $kind for an empty TOON window",
   async ({ flags }, { cli }) => {
-    const home = await createTestTempDirectory("rea-mcp-window-");
+    const home = await createTestTempDirectory("magnt-mcp-window-");
     const environment = await registrationEnvironment(home);
     const result = await cli.run({
       arguments: [
@@ -46,7 +46,7 @@ cliTest.for([
 cliTest(
   "mcp add keeps help and version available with JSON Lines selected",
   async ({ cli }) => {
-    const home = await createTestTempDirectory("rea-mcp-jsonl-discovery-");
+    const home = await createTestTempDirectory("magnt-mcp-jsonl-discovery-");
     const environment = await registrationEnvironment(home);
     for (const flag of ["--help", "-h", "--version"]) {
       const result = await cli.run({
@@ -57,7 +57,7 @@ cliTest(
       expect(result.exitCode, flag).toBe(0);
       if (flag === "--version")
         expect(result.stdout).toMatch(/^\d+\.\d+\.\d+/u);
-      else expect(result.stdout).toContain("Usage: rea mcp add");
+      else expect(result.stdout).toContain("Usage: magnt mcp add");
     }
   },
 );
@@ -65,7 +65,7 @@ cliTest(
 cliTest(
   "mcp add rejects JSON Lines before creating or replacing settings",
   async ({ cli }) => {
-    const home = await createTestTempDirectory("rea-mcp-jsonl-");
+    const home = await createTestTempDirectory("magnt-mcp-jsonl-");
     const environment = await registrationEnvironment(home);
     const path = join(home, ".cursor", "mcp.json");
     const run = (...flags: string[]) =>
@@ -85,7 +85,7 @@ cliTest(
     const rejected = {
       exitCode: 1,
       json: {
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "error",
         result: {
           error: { code: "UNSUPPORTED_OUTPUT_COMBINATION" },
@@ -103,7 +103,7 @@ cliTest(
       await run("--format", "jsonl", "--filter-output", "clients"),
     ).toMatchObject(rejected);
     expect(await readFile(path, "utf8")).toBe(original);
-    await expect(access(path + ".rea.backup")).rejects.toMatchObject({
+    await expect(access(path + ".magnt.backup")).rejects.toMatchObject({
       code: "ENOENT",
     });
     expect(await run("--schema", "--format=jsonl")).toMatchObject(rejected);
@@ -120,7 +120,7 @@ cliTest(
 cliTest(
   "packaged mcp add advertises named schemas without changing settings",
   async ({ cli }) => {
-    const home = await createTestTempDirectory("rea-mcp-discovery-");
+    const home = await createTestTempDirectory("magnt-mcp-discovery-");
     const path = join(home, ".config", "amp", "settings.json");
     const environment = await registrationEnvironment(home);
     const run = (arguments_: readonly string[]) =>
@@ -212,7 +212,7 @@ cliTest(
       clients: [{ client: "amp", status: "configured" }],
     });
     expect(
-      JSON.parse(await readFile(path, "utf8"))["amp.mcpServers"].rea,
+      JSON.parse(await readFile(path, "utf8"))["amp.mcpServers"].magnt,
     ).toBeDefined();
   },
 );
@@ -220,7 +220,7 @@ cliTest(
 cliTest(
   "mcp add applies output controls to its registration document",
   async ({ cli }) => {
-    const home = await createTestTempDirectory("rea-mcp-output-");
+    const home = await createTestTempDirectory("magnt-mcp-output-");
     const environment = await registrationEnvironment(home);
     const run = (arguments_: readonly string[]) =>
       cli.run({
@@ -318,7 +318,7 @@ cliTest(
 cliTest(
   "mcp add reports timing on stderr for registration and validation failures",
   async ({ cli }) => {
-    const home = await createTestTempDirectory("rea-mcp-timing-");
+    const home = await createTestTempDirectory("magnt-mcp-timing-");
     const clock = "let tick = 0; performance.now = () => ++tick;";
     const environment = await registrationEnvironment(home, {
       NODE_OPTIONS: `--import=data:text/javascript;base64,${Buffer.from(clock).toString("base64")}`,

@@ -15,7 +15,7 @@ it.each([90, 120])(
   async (timeout) => {
     const directory = await createTestTempDirectory("rea-grok-refresh-");
     const configPath = join(directory, "config.toml");
-    const source = `[mcp_servers.rea]\ncommand = "npx"\nargs = ["-y", "rea-agents@6.1.0", "mcp"]\nstartup_timeout_sec = ${timeout}\ncustom_policy = "caller"\n\n[mcp_servers.rea.env]\nPATH = "/caller/bin:/usr/bin"\nCUSTOM = "preserved"\n`;
+    const source = `[mcp_servers.magnt]\ncommand = "npx"\nargs = ["-y", "magnt@6.1.0", "mcp"]\nstartup_timeout_sec = ${timeout}\ncustom_policy = "caller"\n\n[mcp_servers.magnt.env]\nPATH = "/caller/bin:/usr/bin"\nCUSTOM = "preserved"\n`;
     await writeFile(configPath, source);
     const client = {
       name: "grok_build",
@@ -29,7 +29,7 @@ it.each([90, 120])(
     const refreshed = await readFile(configPath, "utf8");
     expect(parseToml(refreshed, { integersAsBigInt: true })).toEqual({
       mcp_servers: {
-        rea: {
+        magnt: {
           ...ownedPackageRegistration,
           startup_timeout_sec: BigInt(timeout),
           custom_policy: "caller",
@@ -37,11 +37,11 @@ it.each([90, 120])(
         },
       },
     });
-    expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(source);
+    expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(source);
     expect(
       await configureClientConfiguration(client, {}, ownedPackageCommand),
     ).toEqual({ status: "unchanged" });
     expect(await readFile(configPath, "utf8")).toBe(refreshed);
-    expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(source);
+    expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(source);
   },
 );

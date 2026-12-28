@@ -1,6 +1,6 @@
 # Target failures
 
-When REA cannot read a target, the target-failure model carries `details.failure_kind` to identify why. It is the primary machine identifier, in the sense of an RFC 9457 problem type. `code` is a coarse class derived from it, and `retry_class` says whether repeating the request can help. Clients should branch on `failure_kind` where present and must not parse `message`, `remediation.action` or `details.reason`.
+When magnt cannot read a target, the target-failure model carries `details.failure_kind` to identify why. It is the primary machine identifier, in the sense of an RFC 9457 problem type. `code` is a coarse class derived from it, and `retry_class` says whether repeating the request can help. Clients should branch on `failure_kind` where present and must not parse `message`, `remediation.action` or `details.reason`.
 
 Not every refusal with the codes below uses that model. A read that changed carries `code: "artifact_changed"` and can carry `details.integrity_check`, but the `AnalysisArtifactChangedError` projection has no `details.failure_kind`; a host permission denial carries `code: "access_denied"` and `details.system_code`, but the `AnalysisAccessDeniedError` projection has no `details.failure_kind`. Both keep the `retry_class` and `retryable` values shown below.
 
@@ -35,7 +35,7 @@ A caller's cancellation (`cancelled`) and an admission limit (`resource_constrai
 | `same_call`    | The unchanged request may succeed later. Retry with backoff.  |
 | `change_first` | Only a changed request, input or host permission can succeed. |
 
-`retry_class` is the same field every REA error reports. `retryable` is `true` exactly when `retry_class` is `same_call`.
+`retry_class` is the same field every magnt error reports. `retryable` is `true` exactly when `retry_class` is `same_call`.
 
 Earlier releases also reported a separate `retry` field on target failures. It is removed; read `retry_class` instead: `backoff` is `same_call`, `after_change` is `change_first` and `none` is `never`.
 
@@ -74,7 +74,7 @@ Container and inventory readers (ZIP, ASAR, PyInstaller, .NET bundles, Node SEA,
 
 - The Playwright trace, NTFS journal, release exposure and web capture operations report a damaged selected file as `unsupported_target`, not `invalid_request`.
 - `inspect_sqlite_database`, `inspect_binary_layout`, `inspect_recorded_crash` and `inspect_evm_interface` also report a damaged selected file as `unsupported_target` (`failure_kind: "malformed"`, with `format` `sqlite`, `elf`, `elf-core` or `evm-bytecode`), not `invalid_request`.
-- A short read after REA measured the file is now an integrity failure with `details.integrity_check: "read-coverage"` (the file changed during the read), not a format error.
+- A short read after magnt measured the file is now an integrity failure with `details.integrity_check: "read-coverage"` (the file changed during the read), not a format error.
 - An inventory, inspection or extraction of a container (`inventory_artifact`, `inspect_artifact`, `extract_artifact` and the bundle readers such as `inspect_keyed_archive`) reports damaged or unsupported bytes as a target failure of the selected `path`, with top-level `retry_class`, like every other operation. `details.reason` is now the owner's description, and `details.detail` is gone. Before, these refusals reported `details.reason: "malformed"`, `"truncated"` or `"unsupported"` with the description in `details.detail`, and no `path`.
 - `unrecognized` means the selected reader did not recognize the file's format. `inspect_native_initializers` reports a file with neither ELF nor Mach-O magic, such as a PE file, as `unrecognized` (`format: "native-binary"`). Thin Mach-O readers, such as `inspect_macho_function_starts`, report bytes without Mach-O magic as `unrecognized` (`format: "macho"`). A recognized header that is cut off or broken stays `truncated` or `malformed`.
 - A file that ends inside the four-byte ELF magic is a cut ELF image, not an unrecognized one. The native exports, hardening, initializer, DWARF, UniFFI, toolchain, Go and Rust readers report it as `truncated` with `format: "elf"`, `offset: 0`, `field: "identification"` and 16 `required_bytes`, the same failure as a file that holds the whole magic.

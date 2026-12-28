@@ -136,7 +136,7 @@ const probe = async () => {
   const snapshot = supervisor.snapshot();
   const output = `${snapshot.stdout.text}\n${snapshot.stderr.text}`;
   assert.equal(snapshot.exitCode, 0, output);
-  assert.match(output, /REA_PROTOTYPE_CONFLICT_OK/u, output.slice(-6000));
+  assert.match(output, /MAGNT_PROTOTYPE_CONFLICT_OK/u, output.slice(-6000));
 };
 
 try {
@@ -162,4 +162,4 @@ if (controller.signal.aborted)
   throw new Error(
     "Ghidra prototype conflict probe interrupted by SIGINT/SIGTERM",
   );
-console.log("REA_PROTOTYPE_CONFLICT_OK");
+console.log("MAGNT_PROTOTYPE_CONFLICT_OK");

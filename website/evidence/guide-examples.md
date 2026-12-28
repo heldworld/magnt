@@ -9,10 +9,10 @@ introduced by this iteration.
 This six-file, source-owned teaching fixture is in
 `website/public/examples/notes-electron/`. It is a static analysis target, not
 an installed Electron distribution. Its graph was obtained using the released
-`rea-agents` 4.1.0 package, Node.js 24.18.0 on Linux x64, on 7 October 2026:
+`magnt` 4.1.0 package, Node.js 24.18.0 on Linux x64, on 7 October 2026:
 
 ```sh
-rea analyze-javascript-application \
+magnt analyze-javascript-application \
   /absolute/path/to/website/public/examples/notes-electron --json
 ```
 
@@ -38,7 +38,7 @@ checkpoint; subsequent metadata changes and checks are recorded separately.
 
 ### Current CLI and MCP check
 
-On 20 December 2026, REA 7.2.0 and Node.js 24.24.0 on macOS arm64
+On 20 December 2026, magnt 7.2.0 and Node.js 24.24.0 on macOS arm64
 analyzed the six files from the [walkthrough fixture](https://github.com/morluto/rea/tree/1ad316f7b9dcba50e1a3947a5affd4d02248401c/website/public/examples/notes-electron).
 The generated download had SHA-256
 `9330aff104ede33e4e1517b1c50b479f0432b66eada4e01e4f3f3587e7a6ee5b`.
@@ -51,7 +51,7 @@ tool returned the same Evidence ID and all 44 graph edges matched. Both
 parsed four JavaScript files with zero parse failures. The matching
 `exposes`, `invokes` and `handles` edges are static findings.
 
-On the same REA and Node.js versions, the two commands from the guide's HTML
+On the same magnt and Node.js versions, the two commands from the guide's HTML
 saved a complete application record and passed it to `trace-application-feature`.
 The trace matched one `notes:export` channel and linked back to the saved
 record's Evidence ID. Its coverage was `complete-within-source`, with 41
@@ -64,11 +64,11 @@ with a space in the fixture path. The result comes from static analysis.
 The first-investigation page reuses the unchanged Electron fixture and recorded
 static findings above. On 9 October 2026, its generated ZIP was unpacked and the
 page's formatter command was run with Node.js 24.18.0. The input
-`[{ id: 1, title: 'Hello, "REA"' }]` produced:
+`[{ id: 1, title: 'Hello, "magnt"' }]` produced:
 
 ```csv
 id,title
-1,"Hello, ""REA"""
+1,"Hello, ""magnt"""
 ```
 
 That check executes `toCsv` from the unzipped `csv.js`. It checks formatting;
@@ -79,10 +79,10 @@ launch or new native analysis was needed for this website revision.
 
 The three-file browser app is in `website/public/examples/notes-web/`.
 A dedicated headless Chrome profile opened it at
-`http://127.0.0.1:4173/examples/notes-web/`. REA 4.1.0 passively inspected that
+`http://127.0.0.1:4173/examples/notes-web/`. magnt 4.1.0 passively inspected that
 existing page with an 8-second window, accessibility text and JSON body shapes.
 A separate Playwright controller clicked the button during the capture and
-saved the resulting CSV; REA did not perform the click.
+saved the resulting CSV; magnt did not perform the click.
 
 - Evidence ID: `ev_7df243651c257e41f525e4225cbca5427467cf1e7b4b5b624ab41ab5717fe9c6`.
 - Window: `2026-10-07T09:38:43.492Z` to
@@ -96,7 +96,7 @@ saved the resulting CSV; REA did not perform the click.
 
 The CLI guide uses a 10-second window to give the reader time to perform the
 action. Capture only covers requests after attachment. The example request
-path differs under a project prefix such as `/rea/`, while the relative fetch
+path differs under a project prefix such as `/magnt/`, while the relative fetch
 and export behavior stay the same.
 
 The guide's follow-up CLI commands were also exercised against the real page:
@@ -108,8 +108,8 @@ Evidence: `ev_aeb777df405c09dc1bbdd4c185a5af2452abaa3cb493683c296c5afa97efbc11`.
 ## SEO metadata check — 9 October 2026
 
 Both Notes HTML heads gained descriptions and `noindex` directives. The Electron
-fixture was analyzed again with `rea-agents` 4.1.0 and Node.js 24.18.0 on Linux
-x64. REA still reports four parsed JavaScript files, zero parse failures, one
+fixture was analyzed again with `magnt` 4.1.0 and Node.js 24.18.0 on Linux
+x64. magnt still reports four parsed JavaScript files, zero parse failures, one
 exposed API member, one literal IPC channel, one renderer transmission, one main
 handler and one paired transmission, with zero ambiguous transmissions.
 
@@ -120,7 +120,7 @@ handler and one paired transmission, with zero ambiguous transmissions.
 
 The JavaScript and data files retain their original digests. The generated ZIP
 contains the updated HTML and the same JavaScript. Local browser checks exercise
-the Notes CSV download at both root and `/rea/` paths.
+the Notes CSV download at both root and `/magnt/` paths.
 
 Full local outputs and the browser verification harness are under
 `/tmp/rea-website-guides/` in the development environment, not website assets.

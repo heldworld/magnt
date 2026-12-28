@@ -34,7 +34,7 @@ describe("Linux publisher cache approval", () => {
     async (valid) => {
       const host = Object.assign(new FakeSetupHost("linux"), {
         linuxHopperReleaseCache: valid
-          ? ok("/caller/cache/rea/hopper-releases")
+          ? ok("/caller/cache/magnt/hopper-releases")
           : err(
               new HopperReleaseError(
                 "verification_unavailable",
@@ -48,7 +48,7 @@ describe("Linux publisher cache approval", () => {
         expect(
           result.plannedActions.find(({ kind }) => kind === "install_hopper")
             ?.detail,
-        ).toContain("/caller/cache/rea/hopper-releases/<launcher-sha256>");
+        ).toContain("/caller/cache/magnt/hopper-releases/<launcher-sha256>");
       else
         expect(result).toMatchObject({
           status: "needs_human",
@@ -158,7 +158,7 @@ describe("selected skill admission", () => {
     },
   );
 
-  it("preselects detected agents that REA can connect", async () => {
+  it("preselects detected agents that magnt can connect", async () => {
     const host = new FakeSetupHost();
     host.hopper = "/Applications/Hopper";
     host.clients = [
@@ -173,7 +173,7 @@ describe("selected skill admission", () => {
         registrationProfile:
           supportedClientRegistrationProfile("claude_desktop"),
         configPath: "/claude_desktop.json",
-        configPathError: "Register REA manually.",
+        configPathError: "Register magnt manually.",
       },
     ];
     host.availableClients = [
@@ -350,7 +350,7 @@ describe("setup workflow", () => {
     const host = new FakeSetupHost("win32");
     host.registrationCommand = [];
     host.registrationCommandBlocker =
-      "REA could not determine the current executable entrypoint.";
+      "magnt could not determine the current executable entrypoint.";
     host.clients = [setupClientAt("codex", "C:\\config\\codex.toml")];
 
     const result = await runSetup(
@@ -372,9 +372,9 @@ describe("setup workflow", () => {
         client: "cursor",
         config_path: "/cursor.json",
         command_identity: "unknown",
-        command: [process.execPath, "./rea.mjs", "mcp"],
+        command: [process.execPath, "./magnt.mjs", "mcp"],
         state: "stale",
-        remediation: "Run rea setup to refresh this registration.",
+        remediation: "Run magnt setup to refresh this registration.",
       },
     ];
 
@@ -726,7 +726,7 @@ describe("setup workflow lifecycle and provider planning", () => {
         client: "codex",
         config_path: "/codex.toml",
         command_identity: "owned",
-        command: ["rea", "mcp"],
+        command: ["magnt", "mcp"],
         state: "aligned",
         remediation: null,
       },
@@ -745,12 +745,12 @@ describe("setup workflow lifecycle and provider planning", () => {
       },
       {
         actionId: "install_skill",
-        label: "REA reverse-engineering skill",
+        label: "magnt reverse-engineering skill",
         state: "started",
       },
       {
         actionId: "install_skill",
-        label: "REA reverse-engineering skill",
+        label: "magnt reverse-engineering skill",
         state: "completed",
       },
     ]);

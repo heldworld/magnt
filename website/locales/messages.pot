@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: REA website\n"
+"Project-Id-Version: magnt website\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -480,13 +480,13 @@ msgstr ""
 
 #: website/public/blog/index.html:6
 msgctxt "page:blog/index.html"
-msgid "REA Blog — Thoughts on Reverse Engineering"
+msgid "magnt Blog — Thoughts on Reverse Engineering"
 msgstr ""
 
 #: website/public/blog/index.html:7
 msgctxt "page:blog/index.html"
 msgid ""
-"Thoughts on reverse engineering, drawing on practical experience with REA and AI "
+"Thoughts on reverse engineering, drawing on practical experience with magnt and AI "
 "agents."
 msgstr ""
 
@@ -509,7 +509,7 @@ msgstr ""
 #: website/public/guides/what-is-reverse-engineering/index.html:124
 #: website/public/index.html:111 website/public/index.html:124
 msgctxt "shared"
-msgid "Blue REA lettering beside disassembly, hex data and an agent workflow."
+msgid "Blue magnt lettering beside disassembly, hex data and an agent workflow."
 msgstr ""
 
 #: website/public/blog/index.html:138
@@ -533,7 +533,7 @@ msgstr ""
 #: website/public/showcase/notion/index.html:138
 #: website/public/showcase/th04/index.html:138
 msgctxt "shared"
-msgid "REA home"
+msgid "magnt home"
 msgstr ""
 
 #: website/public/blog/index.html:142
@@ -581,7 +581,7 @@ msgstr ""
 #: website/public/showcase/notion/index.html:160
 #: website/public/showcase/th04/index.html:160
 msgctxt "shared"
-msgid "REA on GitHub"
+msgid "magnt on GitHub"
 msgstr ""
 
 #: website/public/blog/index.html:192
@@ -605,7 +605,7 @@ msgstr ""
 #: website/public/showcase/notion/index.html:192
 #: website/public/showcase/th04/index.html:192
 msgctxt "shared"
-msgid "Join REA on Discord"
+msgid "Join magnt on Discord"
 msgstr ""
 
 #: website/public/blog/index.html:211
@@ -629,7 +629,7 @@ msgstr ""
 #: website/public/showcase/notion/index.html:211
 #: website/public/showcase/th04/index.html:211
 msgctxt "shared"
-msgid "Follow REA on X"
+msgid "Follow magnt on X"
 msgstr ""
 
 #: website/public/blog/index.html:328
@@ -1639,7 +1639,7 @@ msgstr ""
 
 #: website/public/blog/reverse-engineering-models/index.html:6
 msgctxt "page:blog/reverse-engineering-models/index.html"
-msgid "Does reverse engineering need a bigger model? | REA"
+msgid "Does reverse engineering need a bigger model? | magnt"
 msgstr ""
 
 #: website/public/blog/reverse-engineering-models/index.html:7
@@ -2586,7 +2586,7 @@ msgstr ""
 #: website/public/blog/touhou-reconstruction/index.html:893
 msgctxt "page:blog/touhou-reconstruction/index.html"
 msgid ""
-"REA gives the agent access to analysis tools. A question about a function's caller can"
+"magnt gives the agent access to analysis tools. A question about a function's caller can"
 " lead straight into inspecting that caller. The reconstruction project supplies the "
 "compiler and its own reference checks. The agent can use those to test the source it "
 "proposes and see where its explanation holds up."
@@ -2863,7 +2863,7 @@ msgstr ""
 #: website/public/blog/touhou-reconstruction/index.html:111
 #: website/public/blog/touhou-reconstruction/index.html:124
 msgctxt "page:blog/touhou-reconstruction/index.html"
-msgid "Reverse Engineering’s Industrial Revolution — REA"
+msgid "Reverse Engineering’s Industrial Revolution — magnt"
 msgstr ""
 
 #: website/public/blog/touhou-reconstruction/index.html:7
@@ -2913,7 +2913,7 @@ msgstr ""
 
 #: website/public/contributors/index.html:239
 msgctxt "page:contributors/index.html"
-msgid "Thank you to everyone who helps make REA better."
+msgid "Thank you to everyone who helps make magnt better."
 msgstr ""
 
 #: website/public/contributors/index.html:240
@@ -2950,12 +2950,12 @@ msgstr ""
 
 #: website/public/contributors/index.html:6
 msgctxt "page:contributors/index.html"
-msgid "Contributors · REA"
+msgid "Contributors · magnt"
 msgstr ""
 
 #: website/public/contributors/index.html:7
 msgctxt "page:contributors/index.html"
-msgid "Meet the people who contribute code, documentation, tests and ideas to REA."
+msgid "Meet the people who contribute code, documentation, tests and ideas to magnt."
 msgstr ""
 
 #: website/public/contributors/index.html:263
@@ -2995,7 +2995,7 @@ msgstr ""
 msgctxt "page:examples/dino-lab/index.html"
 msgid ""
 "To recreate the game’s acceleration, first find the rule that controls its speed. "
-"{ph0}REA returned the running script;{ph1} we used its rule to build this mini-game "
+"{ph0}magnt returned the running script;{ph1} we used its rule to build this mini-game "
 "with {ph2}adjustable speed.{ph3}"
 msgstr ""
 
@@ -3099,7 +3099,7 @@ msgstr ""
 
 #: website/public/examples/dino-lab/index.html:337
 msgctxt "page:examples/dino-lab/index.html"
-msgid "Read the script REA returned"
+msgid "Read the script magnt returned"
 msgstr ""
 
 #. {ph0}: <a href="https://wayou.github.io/t-rex-runner/" >
@@ -3109,13 +3109,13 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:examples/dino-lab/index.html"
 msgid ""
-"We inspected {ph0}wayou’s Chromium-derived browser edition{ph1} with REA. It returned "
+"We inspected {ph0}wayou’s Chromium-derived browser edition{ph1} with magnt. It returned "
 "the loaded {ph2}, including this branch in the game’s update function:"
 msgstr ""
 
 #: website/public/examples/dino-lab/index.html:348
 msgctxt "page:examples/dino-lab/index.html"
-msgid "REA · selected script source"
+msgid "magnt · selected script source"
 msgstr ""
 
 #. {ph0}: <code>SPEED: 6</code>
@@ -3214,7 +3214,7 @@ msgstr ""
 #: website/public/examples/dino-lab/index.html:442
 #, python-brace-format
 msgctxt "page:examples/dino-lab/index.html"
-msgid "{ph0}Set up REA{ph1} with your coding agent."
+msgid "{ph0}Set up magnt{ph1} with your coding agent."
 msgstr ""
 
 #. {ph0}: <a href="../../guides/browser/#prepare" >
@@ -3256,7 +3256,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:examples/dino-lab/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to inspect this dinosaur game. Why does it get faster? Show "
+"{ph0}›{ph1}{ph2}Use magnt to inspect this dinosaur game. Why does it get faster? Show "
 "the speed rule, then build a small version with an adjustable speed.{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -3280,12 +3280,12 @@ msgstr ""
 msgctxt "page:examples/dino-lab/index.html"
 msgid ""
 "Source: {ph0}inspected speed code{ph1}, Chromium Authors. {ph2}Copyright and BSD "
-"license{ph3}. REA 4.1.0 inspected the running HTTP edition in Chrome 150."
+"license{ph3}. magnt 4.1.0 inspected the running HTTP edition in Chrome 150."
 msgstr ""
 
 #: website/public/examples/dino-lab/index.html:6
 msgctxt "page:examples/dino-lab/index.html"
-msgid "Reverse Engineer the Chrome Dinosaur Game's Speed — REA"
+msgid "Reverse Engineer the Chrome Dinosaur Game's Speed — magnt"
 msgstr ""
 
 #: website/public/examples/dino-lab/index.html:7
@@ -3336,7 +3336,7 @@ msgstr ""
 
 #: website/public/faq/index.html:237
 msgctxt "page:faq/index.html"
-msgid "REA FAQ."
+msgid "magnt FAQ."
 msgstr ""
 
 #: website/public/faq/index.html:238
@@ -3388,7 +3388,7 @@ msgstr ""
 
 #: website/public/faq/index.html:259
 msgctxt "page:faq/index.html"
-msgid "How do I install REA?"
+msgid "How do I install magnt?"
 msgstr ""
 
 #. {ph0}: <span translate="no">Node.js</span>
@@ -3419,27 +3419,27 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"Setup registers REA's MCP connection and installs the matching investigation skill. "
+"Setup registers magnt's MCP connection and installs the matching investigation skill. "
 "Restart your agent when it finishes, then give it a target path and a question. "
 "{ph0}Follow the setup guide{ph1} for prerequisites and your first analysis."
 msgstr ""
 
 #: website/public/faq/index.html:288
 msgctxt "page:faq/index.html"
-msgid "Where do I get REA safely?"
+msgid "Where do I get magnt safely?"
 msgstr ""
 
 #. {ph0}: <a href="https://github.com/morluto/rea">
 #. {ph1}: </a>
-#. {ph2}: <a href="https://www.npmjs.com/package/rea-agents" >
-#. {ph3}: <span translate="no">rea-agents</span>
+#. {ph2}: <a href="https://www.npmjs.com/package/magnt" >
+#. {ph3}: <span translate="no">magnt</span>
 #. {ph4}: </a >
-#. {ph5}: <code>npx rea-agents setup</code>
+#. {ph5}: <code>npx magnt setup</code>
 #: website/public/faq/index.html:289
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"REA comes from three official places: the {ph0}morluto/rea{ph1} repository on GitHub, "
+"magnt comes from three official places: the {ph0}morluto/rea{ph1} repository on GitHub, "
 "the {ph2}{ph3}{ph4} package on npm, and this website. You install it by running {ph5}."
 " Agent plugin marketplaces and the MCP Registry install the same npm package."
 msgstr ""
@@ -3449,19 +3449,19 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"There is no REA {ph0} or app to download. Treat any other download, or a copied "
+"There is no magnt {ph0} or app to download. Treat any other download, or a copied "
 "repository with a similar name, as unofficial."
 msgstr ""
 
 #: website/public/faq/index.html:307
 msgctxt "page:faq/index.html"
-msgid "Is REA free?"
+msgid "Is magnt free?"
 msgstr ""
 
 #: website/public/faq/index.html:308
 msgctxt "page:faq/index.html"
 msgid ""
-"Yes. REA is open source under the MIT license. You use your own coding agent and pay "
+"Yes. magnt is open source under the MIT license. You use your own coding agent and pay "
 "for its model as usual."
 msgstr ""
 
@@ -3471,7 +3471,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"For native apps, Ghidra is free, and REA also works with Hopper's free demo mode, "
+"For native apps, Ghidra is free, and magnt also works with Hopper's free demo mode, "
 "which has limits set by Hopper's maker. IDA Free also works through a separate free "
 "plugin, with your app open in IDA; its decompiler runs in Hex-Rays' cloud. IDA Pro and"
 " a Hopper license are paid options. {ph0}Set up native analysis{ph1}."
@@ -3485,7 +3485,7 @@ msgstr ""
 #: website/public/faq/index.html:323
 msgctxt "page:faq/index.html"
 msgid ""
-"No. You ask your agent questions in plain words, and it uses REA to look inside the "
+"No. You ask your agent questions in plain words, and it uses magnt to look inside the "
 "app. You do need to install an agent and paste a few commands, and the setup guide "
 "walks you through each one."
 msgstr ""
@@ -3500,7 +3500,7 @@ msgstr ""
 
 #: website/public/faq/index.html:337
 msgctxt "page:faq/index.html"
-msgid "Does REA work on Windows, macOS and Linux?"
+msgid "Does magnt work on Windows, macOS and Linux?"
 msgstr ""
 
 #. {ph0}: <span translate="no">Hopper</span>
@@ -3509,7 +3509,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"Yes. The analysis tools REA works with differ by system: {ph0} runs on macOS and "
+"Yes. The analysis tools magnt works with differ by system: {ph0} runs on macOS and "
 "Linux, and {ph1} support on Windows is experimental. A few kinds of analysis need "
 "Linux."
 msgstr ""
@@ -3525,7 +3525,7 @@ msgstr ""
 
 #: website/public/faq/index.html:352
 msgctxt "page:faq/index.html"
-msgid "Which coding agents can use REA?"
+msgid "Which coding agents can use magnt?"
 msgstr ""
 
 #: website/public/faq/index.html:353
@@ -3560,7 +3560,7 @@ msgctxt "page:faq/index.html"
 msgid ""
 "Start with the one that matches an account you already have: {ph0} if you use ChatGPT,"
 " {ph1} or {ph2} if you use Claude, or {ph3} if you want to choose the AI model "
-"yourself. REA works the same way in each."
+"yourself. magnt works the same way in each."
 msgstr ""
 
 #. {ph0}: <a href="../guides/new-to-ai-agents/#pick" >
@@ -3573,7 +3573,7 @@ msgstr ""
 
 #: website/public/faq/index.html:381
 msgctxt "page:faq/index.html"
-msgid "How do I update REA?"
+msgid "How do I update magnt?"
 msgstr ""
 
 #. {ph0}: <code>npx</code>
@@ -3581,7 +3581,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"REA releases frequently, including bug fixes. If you set up your agent with {ph0}, run"
+"magnt releases frequently, including bug fixes. If you set up your agent with {ph0}, run"
 " setup again:"
 msgstr ""
 
@@ -3594,7 +3594,7 @@ msgstr ""
 msgctxt "page:faq/index.html"
 msgid ""
 "Review the changes and restart your agent. Running setup again points your agent at "
-"the new release. You can also ask your agent to update REA for you."
+"the new release. You can also ask your agent to update magnt for you."
 msgstr ""
 
 #: website/public/faq/index.html:405
@@ -3607,7 +3607,7 @@ msgctxt "page:faq/index.html"
 msgid "Terminal · installed CLI"
 msgstr ""
 
-#. {ph0}: <code>npx -y rea-agents@latest</code>
+#. {ph0}: <code>npx -y magnt@latest</code>
 #: website/public/faq/index.html:420
 #, python-brace-format
 msgctxt "page:faq/index.html"
@@ -3618,7 +3618,7 @@ msgstr ""
 
 #: website/public/faq/index.html:427
 msgctxt "page:faq/index.html"
-msgid "How do I remove REA?"
+msgid "How do I remove magnt?"
 msgstr ""
 
 #: website/public/faq/index.html:428
@@ -3628,7 +3628,7 @@ msgstr ""
 
 #: website/public/faq/index.html:431
 msgctxt "page:faq/index.html"
-msgid "Terminal · remove REA"
+msgid "Terminal · remove magnt"
 msgstr ""
 
 #. {ph0}: <span translate="no">Hopper</span>
@@ -3638,8 +3638,8 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"It removes REA's connection to your agents and its skill files. It keeps {ph0}, {ph1},"
-" your other tools and the results you saved. Add {ph2} to also delete REA's cache."
+"It removes magnt's connection to your agents and its skill files. It keeps {ph0}, {ph1},"
+" your other tools and the results you saved. Add {ph2} to also delete magnt's cache."
 msgstr ""
 
 #: website/public/faq/index.html:452
@@ -3653,7 +3653,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"The skill gives your agent investigation instructions. Run {ph0}REA setup{ph1} to "
+"The skill gives your agent investigation instructions. Run {ph0}magnt setup{ph1} to "
 "connect the MCP server and install the matching skill, then restart your agent so it "
 "can call the tools."
 msgstr ""
@@ -3665,7 +3665,7 @@ msgstr ""
 
 #: website/public/faq/index.html:469
 msgctxt "page:faq/index.html"
-msgid "What can I analyze with REA?"
+msgid "What can I analyze with magnt?"
 msgstr ""
 
 #: website/public/faq/index.html:470
@@ -3706,7 +3706,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"REA also has workflows for managed assemblies, Android APKs, firmware and packaged "
+"magnt also has workflows for managed assemblies, Android APKs, firmware and packaged "
 "resources. {ph0}See the case studies{ph1} for worked investigations."
 msgstr ""
 
@@ -3735,7 +3735,7 @@ msgstr ""
 
 #: website/public/faq/index.html:509
 msgctxt "page:faq/index.html"
-msgid "Can I use REA without a coding agent?"
+msgid "Can I use magnt without a coding agent?"
 msgstr ""
 
 #: website/public/faq/index.html:510
@@ -3761,13 +3761,13 @@ msgstr ""
 
 #: website/public/faq/index.html:536
 msgctxt "page:faq/index.html"
-msgid "Does REA recover the original source code?"
+msgid "Does magnt recover the original source code?"
 msgstr ""
 
 #: website/public/faq/index.html:537
 msgctxt "page:faq/index.html"
 msgid ""
-"No. Compiled apps don't contain their original source code. REA returns what can be "
+"No. Compiled apps don't contain their original source code. magnt returns what can be "
 "read from the app: assembly and pseudocode for native apps, and modules and source "
 "locations for JavaScript."
 msgstr ""
@@ -3789,14 +3789,14 @@ msgstr ""
 #: website/public/faq/index.html:557
 msgctxt "page:faq/index.html"
 msgid ""
-"How is REA different from asking my agent to use Ghidra, or from a Ghidra or IDA MCP "
+"How is magnt different from asking my agent to use Ghidra, or from a Ghidra or IDA MCP "
 "server?"
 msgstr ""
 
 #: website/public/faq/index.html:561
 msgctxt "page:faq/index.html"
 msgid ""
-"Those connect your agent to one tool. REA gives your agent one set of tools for native"
+"Those connect your agent to one tool. magnt gives your agent one set of tools for native"
 " apps (through Hopper, Ghidra or IDA), JavaScript and Electron apps, websites, Android"
 " apps and .NET."
 msgstr ""
@@ -3808,8 +3808,8 @@ msgstr ""
 msgctxt "page:faq/index.html"
 msgid ""
 "Its answers say where each finding came from and what it could not check, and setup "
-"connects REA to your agent for you. You can keep asking follow-up questions in the "
-"same conversation. {ph0}Use Ghidra or IDA with REA{ph1}."
+"connects magnt to your agent for you. You can keep asking follow-up questions in the "
+"same conversation. {ph0}Use Ghidra or IDA with magnt{ph1}."
 msgstr ""
 
 #: website/public/faq/index.html:576
@@ -3830,13 +3830,13 @@ msgstr ""
 
 #: website/public/faq/index.html:587
 msgctxt "page:faq/index.html"
-msgid "Can REA crack apps or remove copy protection?"
+msgid "Can magnt crack apps or remove copy protection?"
 msgstr ""
 
 #: website/public/faq/index.html:588
 msgctxt "page:faq/index.html"
 msgid ""
-"No. REA reads and observes programs to explain how they work. It doesn't change them "
+"No. magnt reads and observes programs to explain how they work. It doesn't change them "
 "or break copy protection."
 msgstr ""
 
@@ -3899,7 +3899,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to analyze {ph3} and explain how it exports data. Show the "
+"{ph0}›{ph1}{ph2}Use magnt to analyze {ph3} and explain how it exports data. Show the "
 "relevant code and source locations.{ph4}{ph5}{ph6}"
 msgstr ""
 
@@ -3920,7 +3920,7 @@ msgstr ""
 
 #: website/public/faq/index.html:651
 msgctxt "page:faq/index.html"
-msgid "Why can't my agent see the REA tools?"
+msgid "Why can't my agent see the magnt tools?"
 msgstr ""
 
 #. {ph0}: <code>doctor</code>
@@ -3928,7 +3928,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"Restart or reconnect your agent after setup. Check its REA registration with {ph0}; "
+"Restart or reconnect your agent after setup. Check its magnt registration with {ph0}; "
 "for Codex:"
 msgstr ""
 
@@ -3974,7 +3974,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"REA starts Hopper when an operation needs it. On macOS, complete the first-run choice "
+"magnt starts Hopper when an operation needs it. On macOS, complete the first-run choice "
 "of demo mode or license activation before unattended analysis. {ph0}See native "
 "provider setup{ph1}."
 msgstr ""
@@ -3990,7 +3990,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"{ph0}Update REA{ph1}, restart your agent and retry the same task. A recent release may"
+"{ph0}Update magnt{ph1}, restart your agent and retry the same task. A recent release may"
 " already fix the problem."
 msgstr ""
 
@@ -4000,7 +4000,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"If it persists, {ph0}open an issue{ph1} with your REA version, operating system, "
+"If it persists, {ph0}open an issue{ph1} with your magnt version, operating system, "
 "target type, steps to reproduce and error output. Include the provider name when the "
 "problem involves native analysis."
 msgstr ""
@@ -4012,13 +4012,13 @@ msgstr ""
 
 #: website/public/faq/index.html:730
 msgctxt "page:faq/index.html"
-msgid "Does REA upload my app?"
+msgid "Does magnt upload my app?"
 msgstr ""
 
 #: website/public/faq/index.html:731
 msgctxt "page:faq/index.html"
 msgid ""
-"No. REA analyzes the app on your own computer. Your agent does send your questions, "
+"No. magnt analyzes the app on your own computer. Your agent does send your questions, "
 "and what it reads to answer them, to the AI company that runs it, so that company's "
 "privacy policy applies."
 msgstr ""
@@ -4041,7 +4041,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"Have a useful REA example? We'd love to see it. Share the target, your question, the "
+"Have a useful magnt example? We'd love to see it. Share the target, your question, the "
 "findings and how you checked them in an {ph0}issue{ph1} or {ph2}pull request{ph3}. "
 "Short code excerpts and figures help others follow the investigation."
 msgstr ""
@@ -4058,13 +4058,13 @@ msgstr ""
 
 #: website/public/faq/index.html:6
 msgctxt "page:faq/index.html"
-msgid "REA FAQ: Setup, Updates and Troubleshooting"
+msgid "magnt FAQ: Setup, Updates and Troubleshooting"
 msgstr ""
 
 #: website/public/faq/index.html:7
 msgctxt "page:faq/index.html"
 msgid ""
-"Answers to common REA questions: installation, updates, analysis tools, coding agents,"
+"Answers to common magnt questions: installation, updates, analysis tools, coding agents,"
 " troubleshooting and sharing examples."
 msgstr ""
 
@@ -4075,12 +4075,12 @@ msgstr ""
 
 #: website/public/faq/index.html:250
 msgctxt "page:faq/index.html"
-msgid "Frequently asked questions about REA"
+msgid "Frequently asked questions about magnt"
 msgstr ""
 
 #: website/public/faq/index.html:268
 msgctxt "page:faq/index.html"
-msgid "Copy REA setup command"
+msgid "Copy magnt setup command"
 msgstr ""
 
 #: website/public/faq/index.html:389
@@ -4090,17 +4090,17 @@ msgstr ""
 
 #: website/public/faq/index.html:409
 msgctxt "page:faq/index.html"
-msgid "Copy REA update command"
+msgid "Copy magnt update command"
 msgstr ""
 
 #: website/public/faq/index.html:432
 msgctxt "page:faq/index.html"
-msgid "Copy REA removal command"
+msgid "Copy magnt removal command"
 msgstr ""
 
 #: website/public/faq/index.html:517
 msgctxt "page:faq/index.html"
-msgid "Copy REA CLI analysis command"
+msgid "Copy magnt CLI analysis command"
 msgstr ""
 
 #: website/public/faq/index.html:619
@@ -4146,7 +4146,7 @@ msgstr ""
 #: website/public/first-investigation/index.html:240
 msgctxt "page:first-investigation/index.html"
 msgid ""
-"Use REA to inspect a small app, follow its Export notes button and check one detail "
+"Use magnt to inspect a small app, follow its Export notes button and check one detail "
 "yourself."
 msgstr ""
 
@@ -4204,7 +4204,7 @@ msgstr ""
 
 #: website/public/first-investigation/index.html:262
 msgctxt "page:first-investigation/index.html"
-msgid "1. Connect your agent to REA"
+msgid "1. Connect your agent to magnt"
 msgstr ""
 
 #. {ph0}: <a href="../get-started/">
@@ -4247,7 +4247,7 @@ msgstr ""
 #. {ph0}: <span class="prompt-symbol" aria-hidden="true">
 #. {ph1}: </span >
 #. {ph2}: <span id="first-install-prompt" >
-#. {ph3}: <span translate="no">npx rea-agents@latest setup</span>
+#. {ph3}: <span translate="no">npx magnt@latest setup</span>
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -4255,7 +4255,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:first-investigation/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Install REA and connect it to this coding agent using {ph3}. Show me "
+"{ph0}›{ph1}{ph2}Install magnt and connect it to this coding agent using {ph3}. Show me "
 "the setup plan for approval, then verify the installation.{ph4}{ph5}{ph6}"
 msgstr ""
 
@@ -4298,7 +4298,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:first-investigation/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Download {ph3} into a new example folder and unpack it. Use REA to "
+"{ph0}›{ph1}{ph2}Download {ph3} into a new example folder and unpack it. Use magnt to "
 "find what happens when I click Export notes. Show where {ph4} is written, which fields"
 " it contains, and the relevant files and lines.{ph5}{ph6}{ph7}"
 msgstr ""
@@ -4306,7 +4306,7 @@ msgstr ""
 #: website/public/first-investigation/index.html:349
 msgctxt "page:first-investigation/index.html"
 msgid ""
-"Your agent downloads the files and gives the unpacked folder to REA for inspection."
+"Your agent downloads the files and gives the unpacked folder to magnt for inspection."
 msgstr ""
 
 #. {ph0}: <a class="button" href="../examples/notes-example.zip" download="notes-
@@ -4404,7 +4404,7 @@ msgstr ""
 #: website/public/first-investigation/index.html:408
 msgctxt "page:first-investigation/index.html"
 msgid ""
-"REA’s static analysis pairs the message with its handler. The destination is read from"
+"magnt’s static analysis pairs the message with its handler. The destination is read from"
 " code."
 msgstr ""
 
@@ -4432,7 +4432,7 @@ msgstr ""
 #: website/public/first-investigation/index.html:429
 #, python-brace-format
 msgctxt "page:first-investigation/index.html"
-msgid "{ph0}See the full code trace and recorded REA result{ph1}."
+msgid "{ph0}See the full code trace and recorded magnt result{ph1}."
 msgstr ""
 
 #: website/public/first-investigation/index.html:436
@@ -4450,7 +4450,7 @@ msgstr ""
 #. {ph0}: <span class="prompt-symbol" aria-hidden="true">
 #. {ph1}: </span >
 #. {ph2}: <span id="first-check-prompt" >
-#. {ph3}: <span translate="no">Hello, "REA"</span>
+#. {ph3}: <span translate="no">Hello, "magnt"</span>
 #. {ph4}: <span translate="no">toCsv</span>
 #. {ph5}: <span translate="no">Node.js</span>
 #. {ph6}: </span >
@@ -4544,19 +4544,19 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:first-investigation/index.html"
 msgid ""
-"{ph0}Troubleshoot setup or analysis{ph1}{ph2}Update REA and check the connection if "
+"{ph0}Troubleshoot setup or analysis{ph1}{ph2}Update magnt and check the connection if "
 "you get stuck.{ph3}"
 msgstr ""
 
 #: website/public/first-investigation/index.html:6
 msgctxt "page:first-investigation/index.html"
-msgid "How to Reverse Engineer an App with AI: Your First Try — REA"
+msgid "How to Reverse Engineer an App with AI: Your First Try — magnt"
 msgstr ""
 
 #: website/public/first-investigation/index.html:7
 msgctxt "page:first-investigation/index.html"
 msgid ""
-"Try reverse engineering with AI on a small notes app. Set up REA, ask your AI where "
+"Try reverse engineering with AI on a small notes app. Set up magnt, ask your AI where "
 "exported notes go, then check its answer yourself."
 msgstr ""
 
@@ -4567,12 +4567,12 @@ msgstr ""
 
 #: website/public/first-investigation/index.html:260
 msgctxt "page:first-investigation/index.html"
-msgid "Your first REA investigation"
+msgid "Your first magnt investigation"
 msgstr ""
 
 #: website/public/first-investigation/index.html:276
 msgctxt "page:first-investigation/index.html"
-msgid "Copy REA installation prompt"
+msgid "Copy magnt installation prompt"
 msgstr ""
 
 #: website/public/first-investigation/index.html:298
@@ -4616,13 +4616,13 @@ msgstr ""
 
 #: website/public/get-started/index.html:237
 msgctxt "page:get-started/index.html"
-msgid "Set up REA."
+msgid "Set up magnt."
 msgstr ""
 
 #: website/public/get-started/index.html:238
 msgctxt "page:get-started/index.html"
 msgid ""
-"Set up your computer and coding agent, connect REA, then investigate a small app."
+"Set up your computer and coding agent, connect magnt, then investigate a small app."
 msgstr ""
 
 #. {ph0}: <a href="#agent">
@@ -4632,7 +4632,7 @@ msgstr ""
 msgctxt "page:get-started/index.html"
 msgid ""
 "New to this? Follow the four steps below. Already have an agent? Go straight to "
-"{ph0}Connect REA{ph1}."
+"{ph0}Connect magnt{ph1}."
 msgstr ""
 
 #: website/public/get-started/index.html:249 website/public/get-started/index.html:248
@@ -4661,7 +4661,7 @@ msgstr ""
 #: website/public/get-started/index.html:253
 #, python-brace-format
 msgctxt "page:get-started/index.html"
-msgid "{ph0}3. Connect REA{ph1}"
+msgid "{ph0}3. Connect magnt{ph1}"
 msgstr ""
 
 #. {ph0}: <a href="#first-task">
@@ -4931,7 +4931,7 @@ msgstr ""
 #: website/public/get-started/index.html:480
 msgctxt "page:get-started/index.html"
 msgid ""
-"Your agent is the AI you talk to. REA supplies the inspection tools it uses. Pick one "
+"Your agent is the AI you talk to. magnt supplies the inspection tools it uses. Pick one "
 "client below; open its instructions if you haven't used it before."
 msgstr ""
 
@@ -5117,7 +5117,7 @@ msgctxt "page:get-started/index.html"
 msgid "Grok Bot · connect on its hosted computer"
 msgstr ""
 
-#. {ph0}: <code>rea</code>
+#. {ph0}: <code>magnt</code>
 #: website/public/get-started/index.html:693
 #, python-brace-format
 msgctxt "page:get-started/index.html"
@@ -5137,7 +5137,7 @@ msgstr ""
 
 #: website/public/get-started/index.html:721
 msgctxt "page:get-started/index.html"
-msgid "3. Connect REA"
+msgid "3. Connect magnt"
 msgstr ""
 
 #: website/public/get-started/index.html:722
@@ -5162,7 +5162,7 @@ msgstr ""
 #. {ph0}: <span class="prompt-symbol" aria-hidden="true">
 #. {ph1}: </span >
 #. {ph2}: <span id="agent-install-prompt" >
-#. {ph3}: <span translate="no">npx rea-agents setup</span>
+#. {ph3}: <span translate="no">npx magnt setup</span>
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -5170,9 +5170,9 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:get-started/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Install REA and connect it to this coding agent using {ph3}. Show me "
+"{ph0}›{ph1}{ph2}Install magnt and connect it to this coding agent using {ph3}. Show me "
 "the setup plan for approval, then verify the installation. When it's done, tell me in "
-"plain words what I can ask you to do with REA, give me one example request, and tell "
+"plain words what I can ask you to do with magnt, give me one example request, and tell "
 "me if I need to restart you first.{ph4}{ph5}{ph6}"
 msgstr ""
 
@@ -5191,16 +5191,16 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:get-started/index.html"
 msgid ""
-"If npm asks to download the package, type {ph0} and press Enter. In REA's client list,"
+"If npm asks to download the package, type {ph0} and press Enter. In magnt's client list,"
 " clients found on this computer are already selected. Use the arrow keys to move, "
 "Space to select or clear a client and Enter to continue. If no client is selected, no "
-"agent can use REA."
+"agent can use magnt."
 msgstr ""
 
 #: website/public/get-started/index.html:791
 msgctxt "page:get-started/index.html"
 msgid ""
-"Choose your client and review the setup plan. REA adds its MCP connection and the "
+"Choose your client and review the setup plan. magnt adds its MCP connection and the "
 "matching investigation skill, keeping a backup of existing configuration. It asks "
 "before applying the changes."
 msgstr ""
@@ -5208,7 +5208,7 @@ msgstr ""
 #: website/public/get-started/index.html:796
 msgctxt "page:get-started/index.html"
 msgid ""
-"MCP is the connection that lets your agent call REA. The skill gives it a workflow for"
+"MCP is the connection that lets your agent call magnt. The skill gives it a workflow for"
 " investigating software."
 msgstr ""
 
@@ -5268,7 +5268,7 @@ msgstr ""
 #: website/public/get-started/index.html:842
 msgctxt "page:get-started/index.html"
 msgid ""
-"Check that REA is connected. Then tell me in plain words what I can ask you to do with"
+"Check that magnt is connected. Then tell me in plain words what I can ask you to do with"
 " it, with one example."
 msgstr ""
 
@@ -5317,7 +5317,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:get-started/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Download {ph3} into a new example folder and unpack it. Use REA to "
+"{ph0}›{ph1}{ph2}Download {ph3} into a new example folder and unpack it. Use magnt to "
 "find what happens when I click Export notes. Show where {ph4} is written, which fields"
 " it contains, and the relevant files and lines.{ph5}{ph6}{ph7}"
 msgstr ""
@@ -5375,7 +5375,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:get-started/index.html"
 msgid ""
-"Use REA to inspect the app at {ph0}. Find how it exports data and show the relevant "
+"Use magnt to inspect the app at {ph0}. Find how it exports data and show the relevant "
 "files and lines."
 msgstr ""
 
@@ -5430,7 +5430,7 @@ msgstr ""
 #: website/public/get-started/index.html:965
 msgctxt "page:get-started/index.html"
 msgid ""
-"Choose the section for your target. A provider is the local analysis tool REA uses for"
+"Choose the section for your target. A provider is the local analysis tool magnt uses for"
 " that kind of software."
 msgstr ""
 
@@ -5442,7 +5442,7 @@ msgstr ""
 #: website/public/get-started/index.html:973
 msgctxt "page:get-started/index.html"
 msgid ""
-"Install one analysis tool on the computer running REA. The host is your operating "
+"Install one analysis tool on the computer running magnt. The host is your operating "
 "system; the target is the program you want to inspect."
 msgstr ""
 
@@ -5513,7 +5513,7 @@ msgstr ""
 #: website/public/get-started/index.html:1045
 msgctxt "page:get-started/index.html"
 msgid ""
-"If macOS asks for Automation permission, allow the app that starts REA in System "
+"If macOS asks for Automation permission, allow the app that starts magnt in System "
 "Settings → Privacy & Security → Automation, then retry."
 msgstr ""
 
@@ -5741,7 +5741,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:get-started/index.html"
 msgid ""
-"Use REA with my configured provider to inspect {ph0}. List its functions and strings, "
+"Use magnt with my configured provider to inspect {ph0}. List its functions and strings, "
 "then explain the part that handles user input with references to the code."
 msgstr ""
 
@@ -5906,7 +5906,7 @@ msgstr ""
 
 #: website/public/get-started/index.html:1520
 msgctxt "page:get-started/index.html"
-msgid "Use REA from a terminal"
+msgid "Use magnt from a terminal"
 msgstr ""
 
 #: website/public/get-started/index.html:1522
@@ -5991,10 +5991,10 @@ msgstr ""
 msgctxt "page:get-started/index.html"
 msgid ""
 "The result identifies the app, shows connections between modules and gives their "
-"source locations. Connections REA cannot resolve are marked in the result."
+"source locations. Connections magnt cannot resolve are marked in the result."
 msgstr ""
 
-#. {ph0}: <code>rea</code>
+#. {ph0}: <code>magnt</code>
 #: website/public/get-started/index.html:1582
 #, python-brace-format
 msgctxt "page:get-started/index.html"
@@ -6031,15 +6031,15 @@ msgid ""
 " is not a pinned release."
 msgstr ""
 
-#. {ph0}: <code>rea setup</code>
+#. {ph0}: <code>magnt setup</code>
 #: website/public/get-started/index.html:1646
 #, python-brace-format
 msgctxt "page:get-started/index.html"
 msgid "Follow the setup prompts to connect your agent. If they don't appear, run {ph0}."
 msgstr ""
 
-#. {ph0}: <code>rea</code>
-#. {ph1}: <code>"$HOME/.local/bin/rea" setup</code>
+#. {ph0}: <code>magnt</code>
+#. {ph1}: <code>"$HOME/.local/bin/magnt" setup</code>
 #: website/public/get-started/index.html:1650
 #, python-brace-format
 msgctxt "page:get-started/index.html"
@@ -6055,7 +6055,7 @@ msgstr ""
 
 #: website/public/get-started/index.html:1661
 msgctxt "page:get-started/index.html"
-msgid "If your agent doesn't see REA"
+msgid "If your agent doesn't see magnt"
 msgstr ""
 
 #. {ph0}: <code>doctor</code>
@@ -6063,14 +6063,14 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:get-started/index.html"
 msgid ""
-"Restart or reconnect the client after setup. Check its REA connection with {ph0}; for "
+"Restart or reconnect the client after setup. Check its magnt connection with {ph0}; for "
 "Codex:"
 msgstr ""
 
 #: website/public/get-started/index.html:1666
 msgctxt "page:get-started/index.html"
 msgid ""
-"Use the client check in step 3 with your setup ID. In editor clients, enable REA in "
+"Use the client check in step 3 with your setup ID. In editor clients, enable magnt in "
 "MCP settings and allow its tools in the agent chat."
 msgstr ""
 
@@ -6103,8 +6103,8 @@ msgstr ""
 msgctxt "page:get-started/index.html"
 msgid ""
 "Use Windows PowerShell for Windows clients and analysis tools. If your agent runs "
-"inside WSL, install Node.js and REA inside that Linux environment and use Linux paths "
-"there. Headless providers run on the same host as REA."
+"inside WSL, install Node.js and magnt inside that Linux environment and use Linux paths "
+"there. Headless providers run on the same host as magnt."
 msgstr ""
 
 #: website/public/get-started/index.html:1704
@@ -6114,23 +6114,23 @@ msgstr ""
 
 #: website/public/get-started/index.html:1721
 msgctxt "page:get-started/index.html"
-msgid "Update or remove REA"
+msgid "Update or remove magnt"
 msgstr ""
 
 #: website/public/get-started/index.html:1722
 msgctxt "page:get-started/index.html"
 msgid ""
 "To refresh your agent connection, run the latest setup command again, review its plan "
-"and restart your client. You can also ask your agent to update REA for you."
+"and restart your client. You can also ask your agent to update magnt for you."
 msgstr ""
 
-#. {ph0}: <code>rea update</code>
-#. {ph1}: <code>npx rea-agents@latest uninstall</code>
+#. {ph0}: <code>magnt update</code>
+#. {ph1}: <code>npx magnt@latest uninstall</code>
 #: website/public/get-started/index.html:1741
 #, python-brace-format
 msgctxt "page:get-started/index.html"
 msgid ""
-"If you installed the global CLI, update it with {ph0}. Use {ph1} to remove REA's "
+"If you installed the global CLI, update it with {ph0}. Use {ph1} to remove magnt's "
 "client configuration and skill."
 msgstr ""
 
@@ -6150,7 +6150,7 @@ msgstr ""
 #: website/public/get-started/index.html:1755
 #, python-brace-format
 msgctxt "page:get-started/index.html"
-msgid "{ph0}REA FAQ{ph1}{ph2}Quick answers on updates, agents and analysis.{ph3}"
+msgid "{ph0}magnt FAQ{ph1}{ph2}Quick answers on updates, agents and analysis.{ph3}"
 msgstr ""
 
 #. {ph0}: <a href="../guides/">
@@ -6183,24 +6183,24 @@ msgstr ""
 #: website/public/get-started/index.html:1770
 #, python-brace-format
 msgctxt "page:get-started/index.html"
-msgid "{ph0}REA community{ph1}{ph2}Questions, investigations and work in progress.{ph3}"
+msgid "{ph0}magnt community{ph1}{ph2}Questions, investigations and work in progress.{ph3}"
 msgstr ""
 
 #: website/public/get-started/index.html:6
 msgctxt "page:get-started/index.html"
-msgid "Install REA and Set Up Your Coding Agent"
+msgid "Install magnt and Set Up Your Coding Agent"
 msgstr ""
 
 #: website/public/get-started/index.html:7
 msgctxt "page:get-started/index.html"
 msgid ""
-"Connect REA to your coding agent or inspect a local JavaScript or Electron app from "
+"Connect magnt to your coding agent or inspect a local JavaScript or Electron app from "
 "the terminal. Setup, first questions and native provider guides."
 msgstr ""
 
 #: website/public/get-started/index.html:260
 msgctxt "page:get-started/index.html"
-msgid "REA getting started guide"
+msgid "magnt getting started guide"
 msgstr ""
 
 #: website/public/get-started/index.html:306
@@ -6215,7 +6215,7 @@ msgstr ""
 
 #: website/public/get-started/index.html:359
 msgctxt "page:get-started/index.html"
-msgid "Copy Windows REA setup command"
+msgid "Copy Windows magnt setup command"
 msgstr ""
 
 #: website/public/get-started/index.html:388
@@ -6251,7 +6251,7 @@ msgstr ""
 
 #: website/public/get-started/index.html:730
 msgctxt "page:get-started/index.html"
-msgid "Copy REA installation prompt"
+msgid "Copy magnt installation prompt"
 msgstr ""
 
 #: website/public/get-started/index.html:879
@@ -6400,7 +6400,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/browser/index.html"
 msgid ""
-"{ph0}02 · REA{ph1}{ph2}Record the request{ph3}{ph4}Capture the request URL, response "
+"{ph0}02 · magnt{ph1}{ph2}Record the request{ph3}{ph4}Capture the request URL, response "
 "status and JSON structure from the selected page.{ph5}"
 msgstr ""
 
@@ -6461,7 +6461,7 @@ msgstr ""
 #: website/public/guides/browser/index.html:332
 msgctxt "page:guides/browser/index.html"
 msgid ""
-"REA connects to this existing browser. You keep control of the page, perform the "
+"magnt connects to this existing browser. You keep control of the page, perform the "
 "action, and close the browser when finished."
 msgstr ""
 
@@ -6494,7 +6494,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/browser/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to inspect this page while I click Export notes. What request "
+"{ph0}›{ph1}{ph2}Use magnt to inspect this page while I click Export notes. What request "
 "does it make, and how is the CSV built?{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -6567,7 +6567,7 @@ msgstr ""
 
 #: website/public/guides/browser/index.html:428
 msgctxt "page:guides/browser/index.html"
-msgid "Recorded with REA 4.1.0 on the local Notes example"
+msgid "Recorded with magnt 4.1.0 on the local Notes example"
 msgstr ""
 
 #: website/public/guides/browser/index.html:433
@@ -6626,7 +6626,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/browser/index.html"
 msgid ""
-"The request identifies the data source, and REA records {ph0} as its initiator. Read "
+"The request identifies the data source, and magnt records {ph0} as its initiator. Read "
 "the captured script source to see how the data is used:"
 msgstr ""
 
@@ -6688,7 +6688,7 @@ msgstr ""
 msgctxt "page:guides/browser/index.html"
 msgid ""
 "For HTTP request and response bodies, use {ph0}Fiddler Everywhere: SAZ captures, MCP "
-"and public skills{ph1}. Export SAZ or HAR 1.2 for offline REA capture Evidence, or "
+"and public skills{ph1}. Export SAZ or HAR 1.2 for offline magnt capture Evidence, or "
 "connect Everywhere's MCP server to inspect captured traffic with your agent."
 msgstr ""
 
@@ -6696,13 +6696,13 @@ msgstr ""
 #: website/public/guides/browser/index.html:111
 #: website/public/guides/browser/index.html:124
 msgctxt "page:guides/browser/index.html"
-msgid "How to Reverse Engineer a Website's API with AI — REA"
+msgid "How to Reverse Engineer a Website's API with AI — magnt"
 msgstr ""
 
 #: website/public/guides/browser/index.html:7
 msgctxt "page:guides/browser/index.html"
 msgid ""
-"Reverse engineer what a website sends: click a button, let REA record the request, "
+"Reverse engineer what a website sends: click a button, let magnt record the request, "
 "then follow the code that builds the download."
 msgstr ""
 
@@ -6769,7 +6769,7 @@ msgstr ""
 #: website/public/guides/ghidra-ida-ai-agent/index.html:241
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"REA connects your coding agent to the disassembler you already use. Ask about a "
+"magnt connects your coding agent to the disassembler you already use. Ask about a "
 "function in plain words; the agent decompiles it and follows the calls and references "
 "around it."
 msgstr ""
@@ -6828,7 +6828,7 @@ msgstr ""
 #: website/public/guides/ghidra-ida-ai-agent/index.html:261
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"Through REA, an agent such as Claude Code, Codex or Cursor can use Ghidra or IDA to:"
+"Through magnt, an agent such as Claude Code, Codex or Cursor can use Ghidra or IDA to:"
 msgstr ""
 
 #: website/public/guides/ghidra-ida-ai-agent/index.html:266
@@ -6873,8 +6873,8 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"{ph0}Ghidra:{ph1} REA imports the target into a temporary Ghidra project. The "
-"executable's bytes are never changed, and REA does not control the Ghidra window."
+"{ph0}Ghidra:{ph1} magnt imports the target into a temporary Ghidra project. The "
+"executable's bytes are never changed, and magnt does not control the Ghidra window."
 msgstr ""
 
 #. {ph0}: <strong>
@@ -6883,14 +6883,14 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"{ph0}IDA:{ph1} analysis is read-only. When REA works with a database already open in "
+"{ph0}IDA:{ph1} analysis is read-only. When magnt works with a database already open in "
 "IDA, it never saves or closes it."
 msgstr ""
 
 #: website/public/guides/ghidra-ida-ai-agent/index.html:299
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"REA works with your existing installations. It does not install, upgrade or license "
+"magnt works with your existing installations. It does not install, upgrade or license "
 "Ghidra or IDA."
 msgstr ""
 
@@ -6902,8 +6902,8 @@ msgstr ""
 #: website/public/guides/ghidra-ida-ai-agent/index.html:306
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"Ghidra is free. REA supports Ghidra 12.2 or newer with a 64-bit JDK 25 or newer on "
-"Linux and macOS, with experimental support on Windows x64. Point REA at your "
+"Ghidra is free. magnt supports Ghidra 12.2 or newer with a 64-bit JDK 25 or newer on "
+"Linux and macOS, with experimental support on Windows x64. Point magnt at your "
 "installation, then run setup:"
 msgstr ""
 
@@ -6938,7 +6938,7 @@ msgstr ""
 #: website/public/guides/ghidra-ida-ai-agent/index.html:339
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"REA works through an IDA MCP server you install yourself. Choose one way to connect:"
+"magnt works through an IDA MCP server you install yourself. Choose one way to connect:"
 msgstr ""
 
 #. {ph0}: <strong>
@@ -6976,7 +6976,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"Describe that server in a small JSON file, then tell REA to use it. The {ph0}IDA "
+"Describe that server in a small JSON file, then tell magnt to use it. The {ph0}IDA "
 "provider guide{ph1} shows the file for each option."
 msgstr ""
 
@@ -7000,7 +7000,7 @@ msgstr ""
 #: website/public/guides/ghidra-ida-ai-agent/index.html:398
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"Use REA to find how this program reads its settings file. Show the functions involved "
+"Use magnt to find how this program reads its settings file. Show the functions involved "
 "and explain what each one does."
 msgstr ""
 
@@ -7061,13 +7061,13 @@ msgstr ""
 
 #: website/public/guides/ghidra-ida-ai-agent/index.html:6
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
-msgid "Use Ghidra or IDA with an AI Agent — REA"
+msgid "Use Ghidra or IDA with an AI Agent — magnt"
 msgstr ""
 
 #: website/public/guides/ghidra-ida-ai-agent/index.html:7
 msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid ""
-"Connect Claude Code, Codex or Cursor to Ghidra or IDA with REA. Your agent decompiles "
+"Connect Claude Code, Codex or Cursor to Ghidra or IDA with magnt. Your agent decompiles "
 "functions and follows calls and references, read-only."
 msgstr ""
 
@@ -7106,7 +7106,7 @@ msgstr ""
 
 #: website/public/guides/index.html:237
 msgctxt "page:guides/index.html"
-msgid "REA guides."
+msgid "magnt guides."
 msgstr ""
 
 #: website/public/guides/index.html:238
@@ -7161,17 +7161,17 @@ msgstr ""
 
 #: website/public/guides/index.html:270
 msgctxt "page:guides/index.html"
-msgid "Set up REA"
+msgid "Set up magnt"
 msgstr ""
 
 #: website/public/guides/index.html:271
 msgctxt "page:guides/index.html"
-msgid "Connect your coding agent or use REA from the terminal."
+msgid "Connect your coding agent or use magnt from the terminal."
 msgstr ""
 
 #: website/public/guides/index.html:272
 msgctxt "page:guides/index.html"
-msgid "Get started with REA"
+msgid "Get started with magnt"
 msgstr ""
 
 #: website/public/guides/index.html:276
@@ -7238,7 +7238,7 @@ msgstr ""
 msgctxt "page:guides/index.html"
 msgid ""
 "A small Notes app spreads one feature across the renderer, preload and main process. "
-"Use REA to connect the API, IPC channel and file writer."
+"Use magnt to connect the API, IPC channel and file writer."
 msgstr ""
 
 #: website/public/guides/index.html:308
@@ -7356,7 +7356,7 @@ msgstr ""
 #: website/public/guides/index.html:6 website/public/guides/index.html:111
 #: website/public/guides/index.html:124
 msgctxt "page:guides/index.html"
-msgid "How to Reverse Engineer Apps and Websites with AI — REA"
+msgid "How to Reverse Engineer Apps and Websites with AI — magnt"
 msgstr ""
 
 #: website/public/guides/index.html:7
@@ -7524,7 +7524,7 @@ msgstr ""
 #: website/public/guides/javascript/index.html:300
 msgctxt "page:guides/javascript/index.html"
 msgid ""
-"REA matches the literal IPC call to its handler and identifies the exposed API. The "
+"magnt matches the literal IPC call to its handler and identifies the exposed API. The "
 "path is inferred from code; a runtime capture can check what executes."
 msgstr ""
 
@@ -7538,7 +7538,7 @@ msgstr ""
 #: website/public/guides/javascript/index.html:309
 #, python-brace-format
 msgctxt "page:guides/javascript/index.html"
-msgid "{ph0}Connect your agent to REA{ph1} and give it the app directory or ASAR file:"
+msgid "{ph0}Connect your agent to magnt{ph1} and give it the app directory or ASAR file:"
 msgstr ""
 
 #. {ph0}: <span class="terminal-dots" aria-hidden="true" >
@@ -7572,7 +7572,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/javascript/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to find what happens when I export notes in this app. Where is"
+"{ph0}›{ph1}{ph2}Use magnt to find what happens when I export notes in this app. Where is"
 " the CSV created?{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -7586,7 +7586,7 @@ msgstr ""
 #: website/public/guides/javascript/index.html:340
 msgctxt "page:guides/javascript/index.html"
 msgid ""
-"REA reads the application files and builds a map of entrypoints, modules and process "
+"magnt reads the application files and builds a map of entrypoints, modules and process "
 "boundaries. Your agent uses that map to narrow the investigation to the export "
 "feature."
 msgstr ""
@@ -7623,7 +7623,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/javascript/index.html"
 msgid ""
-"REA records {ph0} and the literal channel {ph1}. It pairs that invocation with the "
+"magnt records {ph0} and the literal channel {ph1}. It pairs that invocation with the "
 "single matching handler in the main process."
 msgstr ""
 
@@ -7639,13 +7639,13 @@ msgstr ""
 
 #: website/public/guides/javascript/index.html:406
 msgctxt "page:guides/javascript/index.html"
-msgid "REA result · summary.ipc excerpt"
+msgid "magnt result · summary.ipc excerpt"
 msgstr ""
 
 #: website/public/guides/javascript/index.html:416
 msgctxt "page:guides/javascript/index.html"
 msgid ""
-"Recorded by REA 4.1.0 on an earlier version of the example below. The renderer has "
+"Recorded by magnt 4.1.0 on an earlier version of the example below. The renderer has "
 "since changed; the recorded source locations accompany the API, channel and handler "
 "findings."
 msgstr ""
@@ -7700,7 +7700,7 @@ msgstr ""
 msgctxt "page:guides/javascript/index.html"
 msgid ""
 "For your own app, use the same command with its directory or ASAR path. An agent can "
-"follow a literal string, API name or IPC channel with REA's feature tracing tools."
+"follow a literal string, API name or IPC channel with magnt's feature tracing tools."
 msgstr ""
 
 #: website/public/guides/javascript/index.html:502
@@ -7789,13 +7789,13 @@ msgstr ""
 #: website/public/guides/javascript/index.html:111
 #: website/public/guides/javascript/index.html:124
 msgctxt "page:guides/javascript/index.html"
-msgid "JavaScript and Electron Analysis — REA"
+msgid "JavaScript and Electron Analysis — magnt"
 msgstr ""
 
 #: website/public/guides/javascript/index.html:7
 msgctxt "page:guides/javascript/index.html"
 msgid ""
-"Trace a Notes CSV export through a renderer API, preload and IPC handler with REA. "
+"Trace a Notes CSV export through a renderer API, preload and IPC handler with magnt. "
 "Includes downloadable example files and a verified analysis result."
 msgstr ""
 
@@ -7884,7 +7884,7 @@ msgstr ""
 #: website/public/guides/native/index.html:251
 #, python-brace-format
 msgctxt "page:guides/native/index.html"
-msgid "{ph0}Read the REA results{ph1}"
+msgid "{ph0}Read the magnt results{ph1}"
 msgstr ""
 
 #. {ph0}: <a href="#result">
@@ -7921,7 +7921,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/native/index.html"
 msgid ""
-"The starting function, {ph0}, has a short decompiler result: a call to {ph1}. REA also"
+"The starting function, {ph0}, has a short decompiler result: a call to {ph1}. magnt also"
 " returns its instructions and callers, which give the agent a way to investigate the "
 "missing arithmetic."
 msgstr ""
@@ -8035,7 +8035,7 @@ msgstr ""
 #: website/public/guides/native/index.html:329
 msgctxt "page:guides/native/index.html"
 msgid ""
-"REA supplies the instructions, call relationship and bytes. The agent interprets them "
+"magnt supplies the instructions, call relationship and bytes. The agent interprets them "
 "together."
 msgstr ""
 
@@ -8052,7 +8052,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/native/index.html"
 msgid ""
-"After {ph0}connecting REA to your agent{ph1} and {ph2}setting up a native analysis "
+"After {ph0}connecting magnt to your agent{ph1} and {ph2}setting up a native analysis "
 "tool{ph3}, provide the local executable and a question:"
 msgstr ""
 
@@ -8063,7 +8063,7 @@ msgstr ""
 
 #: website/public/guides/native/index.html:349
 msgctxt "page:guides/native/index.html"
-msgid "REA needs one of these to read native programs:"
+msgid "magnt needs one of these to read native programs:"
 msgstr ""
 
 #. {ph0}: <strong>
@@ -8072,7 +8072,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/native/index.html"
 msgid ""
-"{ph0}Hopper{ph1} (macOS or Linux): REA's setup detects it or offers to install it. On "
+"{ph0}Hopper{ph1} (macOS or Linux): magnt's setup detects it or offers to install it. On "
 "macOS, open Hopper once and choose demo mode or activate a license before your first "
 "analysis. Automated Linux setup requires x86_64; use Ghidra on Linux arm64."
 msgstr ""
@@ -8136,14 +8136,14 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/native/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to find how DX-Ball calculates sound panning. Explain the "
+"{ph0}›{ph1}{ph2}Use magnt to find how DX-Ball calculates sound panning. Explain the "
 "calculation and show the code.{ph3}{ph4}{ph5}"
 msgstr ""
 
 #: website/public/guides/native/index.html:399
 msgctxt "page:guides/native/index.html"
 msgid ""
-"Example prompt. Give your agent the path to your local DX-Ball 1.07 executable. REA "
+"Example prompt. Give your agent the path to your local DX-Ball 1.07 executable. magnt "
 "doesn't include DX-Ball, so use your own copy, or ask the same kind of question about "
 "another small Windows program you have."
 msgstr ""
@@ -8187,7 +8187,7 @@ msgstr ""
 
 #: website/public/guides/native/index.html:425
 msgctxt "page:guides/native/index.html"
-msgid "Read the REA results"
+msgid "Read the magnt results"
 msgstr ""
 
 #: website/public/guides/native/index.html:426
@@ -8197,7 +8197,7 @@ msgstr ""
 
 #: website/public/guides/native/index.html:429
 msgctxt "page:guides/native/index.html"
-msgid "REA instruction excerpt · 0x406409"
+msgid "magnt instruction excerpt · 0x406409"
 msgstr ""
 
 #: website/public/guides/native/index.html:435
@@ -8214,7 +8214,7 @@ msgstr ""
 
 #: website/public/guides/native/index.html:443
 msgctxt "page:guides/native/index.html"
-msgid "REA caller excerpt · 0x411f5b"
+msgid "magnt caller excerpt · 0x411f5b"
 msgstr ""
 
 #. {ph0}: <code>0x14</code>
@@ -8222,7 +8222,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/native/index.html"
 msgid ""
-"REA identifies the brick-hit caller. Its earlier instructions multiply the tile "
+"magnt identifies the brick-hit caller. Its earlier instructions multiply the tile "
 "coordinate by 30; adding {ph0} (20) gives the brick's screen position."
 msgstr ""
 
@@ -8233,7 +8233,7 @@ msgstr ""
 
 #: website/public/guides/native/index.html:457
 msgctxt "page:guides/native/index.html"
-msgid "REA byte results · interpreted as little-endian doubles"
+msgid "magnt byte results · interpreted as little-endian doubles"
 msgstr ""
 
 #: website/public/guides/native/index.html:465
@@ -8264,7 +8264,7 @@ msgstr ""
 #: website/public/guides/native/index.html:486
 msgctxt "page:guides/native/index.html"
 msgid ""
-"The agent used REA's findings to write the C. Separate checks compared 3,205 inputs "
+"The agent used magnt's findings to write the C. Separate checks compared 3,205 inputs "
 "against the original x86 function and reproduced all 63 compiled bytes of the complete"
 " function."
 msgstr ""
@@ -8325,13 +8325,13 @@ msgstr ""
 #: website/public/guides/native/index.html:6 website/public/guides/native/index.html:111
 #: website/public/guides/native/index.html:124
 msgctxt "page:guides/native/index.html"
-msgid "Native Binary Analysis — REA"
+msgid "Native Binary Analysis — magnt"
 msgstr ""
 
 #: website/public/guides/native/index.html:7
 msgctxt "page:guides/native/index.html"
 msgid ""
-"Recover a native calculation with REA: inspect instructions, follow a caller, read "
+"Recover a native calculation with magnt: inspect instructions, follow a caller, read "
 "constants and check reconstructed C."
 msgstr ""
 
@@ -8383,7 +8383,7 @@ msgstr ""
 #: website/public/guides/new-to-ai-agents/index.html:241
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
-"You don't need to write code to use REA. You need a coding agent: an AI assistant that"
+"You don't need to write code to use magnt. You need a coding agent: an AI assistant that"
 " can work on your computer. This page explains what that means and how to start."
 msgstr ""
 
@@ -8417,12 +8417,12 @@ msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid "{ph0}What you need{ph1}"
 msgstr ""
 
-#. {ph0}: <a href="#rea">
+#. {ph0}: <a href="#magnt">
 #. {ph1}: </a>
 #: website/public/guides/new-to-ai-agents/index.html:262
 #, python-brace-format
 msgctxt "page:guides/new-to-ai-agents/index.html"
-msgid "{ph0}How REA fits in{ph1}"
+msgid "{ph0}How magnt fits in{ph1}"
 msgstr ""
 
 #. {ph0}: <a href="#safe">
@@ -8538,7 +8538,7 @@ msgstr ""
 #: website/public/guides/new-to-ai-agents/index.html:324
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
-"Not sure? Pick any of them. REA works the same way in each, and you can switch later."
+"Not sure? Pick any of them. magnt works the same way in each, and you can switch later."
 msgstr ""
 
 #: website/public/guides/new-to-ai-agents/index.html:330
@@ -8563,24 +8563,24 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
-"{ph0}, a free program that REA needs. The setup guide shows how to check for it and "
+"{ph0}, a free program that magnt needs. The setup guide shows how to check for it and "
 "install it."
 msgstr ""
 
 #: website/public/guides/new-to-ai-agents/index.html:342
 msgctxt "page:guides/new-to-ai-agents/index.html"
-msgid "REA itself is free and open source."
+msgid "magnt itself is free and open source."
 msgstr ""
 
 #: website/public/guides/new-to-ai-agents/index.html:345
 msgctxt "page:guides/new-to-ai-agents/index.html"
-msgid "How REA fits in"
+msgid "How magnt fits in"
 msgstr ""
 
 #: website/public/guides/new-to-ai-agents/index.html:346
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
-"On its own, an agent can't easily see inside a finished app. REA gives it the tools to"
+"On its own, an agent can't easily see inside a finished app. magnt gives it the tools to"
 " look inside apps, games and websites, and to show the evidence behind each answer."
 msgstr ""
 
@@ -8627,7 +8627,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
-"{ph0}REA{ph1}{ph2}Looks inside the app{ph3}{ph4}It reads files and machine "
+"{ph0}magnt{ph1}{ph2}Looks inside the app{ph3}{ph4}It reads files and machine "
 "instructions, or records what a website does, on your computer.{ph5}"
 msgstr ""
 
@@ -8641,7 +8641,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
-"{ph0}Your agent{ph1}{ph2}Answers you{ph3}{ph4}With the evidence REA found, so you can "
+"{ph0}Your agent{ph1}{ph2}Answers you{ph3}{ph4}With the evidence magnt found, so you can "
 "check it.{ph5}"
 msgstr ""
 
@@ -8660,7 +8660,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
-"{ph0}Ask it to set up REA.{ph1} You paste one sentence. The agent shows you its plan "
+"{ph0}Ask it to set up magnt.{ph1} You paste one sentence. The agent shows you its plan "
 "and waits for your OK."
 msgstr ""
 
@@ -8670,7 +8670,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
-"{ph0}Ask your question.{ph1} For example: “Use REA to inspect this game. Why does it "
+"{ph0}Ask your question.{ph1} For example: “Use magnt to inspect this game. Why does it "
 "get faster?”"
 msgstr ""
 
@@ -8683,14 +8683,14 @@ msgstr ""
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
 "You stay in charge. Most agents ask before they run a command or change a file, and "
-"you can always say no. REA's setup shows every change it will make and asks you to "
+"you can always say no. magnt's setup shows every change it will make and asks you to "
 "approve it first."
 msgstr ""
 
 #: website/public/guides/new-to-ai-agents/index.html:407
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
-"REA does its analysis on your own computer. Your agent still sends your questions, and"
+"magnt does its analysis on your own computer. Your agent still sends your questions, and"
 " what it reads to answer them, to the AI company that runs it. Keep private files out "
 "of the conversation unless you're comfortable with that."
 msgstr ""
@@ -8776,14 +8776,14 @@ msgstr ""
 
 #: website/public/guides/new-to-ai-agents/index.html:6
 msgctxt "page:guides/new-to-ai-agents/index.html"
-msgid "New to AI Agents? Start Here — REA"
+msgid "New to AI Agents? Start Here — magnt"
 msgstr ""
 
 #: website/public/guides/new-to-ai-agents/index.html:7
 msgctxt "page:guides/new-to-ai-agents/index.html"
 msgid ""
 "Never used an AI agent? Learn what a coding agent is, what you need and how to ask "
-"your first question with REA. No coding needed."
+"your first question with magnt. No coding needed."
 msgstr ""
 
 #: website/public/guides/new-to-ai-agents/index.html:497
@@ -8929,7 +8929,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
 msgid ""
-"{ph0}Tools to look inside it.{ph1} A chat model alone can only guess. REA gives your "
+"{ph0}Tools to look inside it.{ph1} A chat model alone can only guess. magnt gives your "
 "agent free tools to read app files, read a program's machine instructions and record "
 "what a website does, all on your own computer."
 msgstr ""
@@ -8977,7 +8977,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
 msgid ""
-"{ph0}REA{ph1}{ph2}Looks inside the app{ph3}{ph4}It reads files and machine "
+"{ph0}magnt{ph1}{ph2}Looks inside the app{ph3}{ph4}It reads files and machine "
 "instructions, or records what a website does, on your computer.{ph5}"
 msgstr ""
 
@@ -8991,7 +8991,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
 msgid ""
-"{ph0}Your agent{ph1}{ph2}Answers you{ph3}{ph4}With the evidence REA found, so you can "
+"{ph0}Your agent{ph1}{ph2}Answers you{ph3}{ph4}With the evidence magnt found, so you can "
 "check it.{ph5}"
 msgstr ""
 
@@ -9093,7 +9093,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
 msgid ""
-"{ph0}Ask what is still unknown.{ph1} REA reports what it could not work out, and a "
+"{ph0}Ask what is still unknown.{ph1} magnt reports what it could not work out, and a "
 "good answer says so too."
 msgstr ""
 
@@ -9117,7 +9117,7 @@ msgstr ""
 #: website/public/guides/reverse-engineering-with-ai/index.html:388
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
 msgid ""
-"REA reads and observes programs. It does not change them or break copy protection."
+"magnt reads and observes programs. It does not change them or break copy protection."
 msgstr ""
 
 #: website/public/guides/reverse-engineering-with-ai/index.html:392
@@ -9130,7 +9130,7 @@ msgstr ""
 #: website/public/guides/reverse-engineering-with-ai/index.html:396
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
 msgid ""
-"REA runs on your computer. What your agent sends to its AI model is covered by that "
+"magnt runs on your computer. What your agent sends to its AI model is covered by that "
 "model provider's data policy."
 msgstr ""
 
@@ -9151,13 +9151,13 @@ msgstr ""
 #: website/public/guides/reverse-engineering-with-ai/index.html:410
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
 msgid ""
-"REA is free and open source for macOS, Windows and Linux. Run this in a terminal, or "
+"magnt is free and open source for macOS, Windows and Linux. Run this in a terminal, or "
 "ask your agent to run it for you:"
 msgstr ""
 
 #: website/public/guides/reverse-engineering-with-ai/index.html:416
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
-msgid "Terminal · set up REA"
+msgid "Terminal · set up magnt"
 msgstr ""
 
 #: website/public/guides/reverse-engineering-with-ai/index.html:417
@@ -9172,7 +9172,7 @@ msgstr ""
 #: website/public/guides/reverse-engineering-with-ai/index.html:429
 #, python-brace-format
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
-msgid "{ph0}Get started with REA{ph1}{ph2}Step-by-step setup for your agent.{ph3}"
+msgid "{ph0}Get started with magnt{ph1}{ph2}Step-by-step setup for your agent.{ph3}"
 msgstr ""
 
 #. {ph0}: <a href="../../first-investigation/">
@@ -9188,7 +9188,7 @@ msgstr ""
 
 #: website/public/guides/reverse-engineering-with-ai/index.html:6
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
-msgid "Reverse Engineering with AI: How It Works — REA"
+msgid "Reverse Engineering with AI: How It Works — magnt"
 msgstr ""
 
 #: website/public/guides/reverse-engineering-with-ai/index.html:7
@@ -9200,7 +9200,7 @@ msgstr ""
 
 #: website/public/guides/reverse-engineering-with-ai/index.html:417
 msgctxt "page:guides/reverse-engineering-with-ai/index.html"
-msgid "Copy REA setup command"
+msgid "Copy magnt setup command"
 msgstr ""
 
 #: website/public/guides/reverse-engineering-with-ai/index.html:480
@@ -9255,7 +9255,7 @@ msgstr ""
 #: website/public/guides/rl-environments/index.html:254
 #, python-brace-format
 msgctxt "page:guides/rl-environments/index.html"
-msgid "{ph0}What REA builds{ph1}"
+msgid "{ph0}What magnt builds{ph1}"
 msgstr ""
 
 #. {ph0}: <a href="#prepare">
@@ -9316,14 +9316,14 @@ msgstr ""
 
 #: website/public/guides/rl-environments/index.html:266
 msgctxt "page:guides/rl-environments/index.html"
-msgid "What REA builds"
+msgid "What magnt builds"
 msgstr ""
 
 #: website/public/guides/rl-environments/index.html:267
 msgctxt "page:guides/rl-environments/index.html"
 msgid ""
 "An agent can practice finding an issue, creating a folder, or editing a record without"
-" running the original app. REA builds the tools the agent calls, the local data those "
+" running the original app. magnt builds the tools the agent calls, the local data those "
 "tools use, and a basic test that checks the environment starts and responds."
 msgstr ""
 
@@ -9351,7 +9351,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/rl-environments/index.html"
 msgid ""
-"{ph0}02 · Build with REA{ph1}{ph2}Create tools and local state{ph3}{ph4}Export a "
+"{ph0}02 · Build with magnt{ph1}{ph2}Create tools and local state{ph3}{ph4}Export a "
 "runnable AgentEnv folder with the recording and a test.{ph5}"
 msgstr ""
 
@@ -9387,9 +9387,9 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/rl-environments/index.html"
 msgid ""
-"{ph0}Set up REA with your coding agent{ph1}. To record an app, have a Chrome-family "
+"{ph0}Set up magnt with your coding agent{ph1}. To record an app, have a Chrome-family "
 "browser and a running test instance where the agent may create, edit, and delete data."
-" REA records the app you provide; you start it and prepare its test data."
+" magnt records the app you provide; you start it and prepare its test data."
 msgstr ""
 
 #. {ph0}: <a href="https://github.com/scaleapi/agentenv-framework#install" >
@@ -9400,7 +9400,7 @@ msgstr ""
 msgctxt "page:guides/rl-environments/index.html"
 msgid ""
 "To run the exported environment, install the {ph0}AgentEnv framework{ph1} and start "
-"Docker. REA's compatibility check uses AgentEnv version {ph2} with Python 3.12."
+"Docker. magnt's compatibility check uses AgentEnv version {ph2} with Python 3.12."
 msgstr ""
 
 #: website/public/guides/rl-environments/index.html:327
@@ -9452,7 +9452,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/rl-environments/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to build an AgentEnv environment from my test web app at "
+"{ph0}›{ph1}{ph2}Use magnt to build an AgentEnv environment from my test web app at "
 "{ph3}. Cover listing, creating, renaming, and deleting folders. You may create and "
 "remove test folders; leave existing data unchanged. Sign in as admin using the "
 "password in {ph4}. Use the browser at {ph5} and export to {ph6}, which does not exist "
@@ -9465,7 +9465,7 @@ msgstr ""
 msgctxt "page:guides/rl-environments/index.html"
 msgid ""
 "Example prompt. Replace the URL, operations, account, and paths. Set {ph0} in the "
-"environment that starts REA's MCP server so the password stays out of the prompt."
+"environment that starts magnt's MCP server so the password stays out of the prompt."
 msgstr ""
 
 #. {ph0}: <a href="#run">
@@ -9503,7 +9503,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/rl-environments/index.html"
 msgid ""
-"You can also pass capture Evidence JSON saved by REA's {ph0} or HAR inspection. "
+"You can also pass capture Evidence JSON saved by magnt's {ph0} or HAR inspection. "
 "Evidence is the saved recording with its source information. The build reads local "
 "data and writes the folder without contacting the app. Add {ph1} to review the report "
 "without writing files."
@@ -9674,7 +9674,7 @@ msgstr ""
 #: website/public/guides/rl-environments/index.html:111
 #: website/public/guides/rl-environments/index.html:124
 msgctxt "page:guides/rl-environments/index.html"
-msgid "Build RL environments with REA"
+msgid "Build RL environments with magnt"
 msgstr ""
 
 #: website/public/guides/rl-environments/index.html:338
@@ -10023,7 +10023,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/what-is-reverse-engineering/index.html"
 msgid ""
-"{ph0}REA{ph1}{ph2}Looks inside the app{ph3}{ph4}It reads files and machine "
+"{ph0}magnt{ph1}{ph2}Looks inside the app{ph3}{ph4}It reads files and machine "
 "instructions, or records what a website does, on your computer.{ph5}"
 msgstr ""
 
@@ -10037,7 +10037,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:guides/what-is-reverse-engineering/index.html"
 msgid ""
-"{ph0}Your agent{ph1}{ph2}Answers you{ph3}{ph4}With the evidence REA found, so you can "
+"{ph0}Your agent{ph1}{ph2}Answers you{ph3}{ph4}With the evidence magnt found, so you can "
 "check it.{ph5}"
 msgstr ""
 
@@ -10078,7 +10078,7 @@ msgstr ""
 
 #: website/public/guides/what-is-reverse-engineering/index.html:6
 msgctxt "page:guides/what-is-reverse-engineering/index.html"
-msgid "What Is Reverse Engineering? A Plain-English Guide — REA"
+msgid "What Is Reverse Engineering? A Plain-English Guide — magnt"
 msgstr ""
 
 #: website/public/guides/what-is-reverse-engineering/index.html:7
@@ -10127,7 +10127,7 @@ msgstr ""
 #: website/public/index.html:261
 msgctxt "page:index.html"
 msgid ""
-"Ask your agent about an app, a game or a website, and REA gives it the tools to figure"
+"Ask your agent about an app, a game or a website, and magnt gives it the tools to figure"
 " out how the magic works."
 msgstr ""
 
@@ -10148,17 +10148,17 @@ msgstr ""
 
 #: website/public/index.html:283
 msgctxt "page:index.html"
-msgid "Follow REA on X"
+msgid "Follow magnt on X"
 msgstr ""
 
 #: website/public/index.html:297
 msgctxt "page:index.html"
-msgid "Join REA on Discord"
+msgid "Join magnt on Discord"
 msgstr ""
 
 #: website/public/index.html:303 website/public/index.html:590
 msgctxt "page:index.html"
-msgid "Set up REA"
+msgid "Set up magnt"
 msgstr ""
 
 #. {ph0}: <a href="guides/new-to-ai-agents/" >
@@ -10199,7 +10199,7 @@ msgstr ""
 #. {ph0}: <span class="prompt-symbol" aria-hidden="true">
 #. {ph1}: </span >
 #. {ph2}: <span id="home-install-prompt" >
-#. {ph3}: <span translate="no">npx rea-agents@latest setup</span>
+#. {ph3}: <span translate="no">npx magnt@latest setup</span>
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -10207,7 +10207,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Install REA and connect it to this coding agent using {ph3}. Show me "
+"{ph0}›{ph1}{ph2}Install magnt and connect it to this coding agent using {ph3}. Show me "
 "the setup plan for approval, then verify the installation.{ph4}{ph5}{ph6}"
 msgstr ""
 
@@ -10281,7 +10281,7 @@ msgstr ""
 #: website/public/index.html:604
 #, python-brace-format
 msgctxt "page:index.html"
-msgid "{ph0}Set up REA{ph1}"
+msgid "{ph0}Set up magnt{ph1}"
 msgstr ""
 
 #. {ph0}: <a href="#what-is-re">
@@ -10324,12 +10324,12 @@ msgctxt "page:index.html"
 msgid "{ph0}RL environments{ph1}"
 msgstr ""
 
-#. {ph0}: <a href="#try-rea">
+#. {ph0}: <a href="#try-magnt">
 #. {ph1}: </a>
 #: website/public/index.html:610
 #, python-brace-format
 msgctxt "page:index.html"
-msgid "{ph0}Try REA{ph1}"
+msgid "{ph0}Try magnt{ph1}"
 msgstr ""
 
 #. {ph0}: <a href="#analyze">
@@ -10349,7 +10349,7 @@ msgstr ""
 msgctxt "page:index.html"
 msgid ""
 "Reverse engineering means learning how software works by inspecting the program "
-"itself. With REA, your agent can follow the code, explain a feature and help you "
+"itself. With magnt, your agent can follow the code, explain a feature and help you "
 "rebuild it."
 msgstr ""
 
@@ -10382,7 +10382,7 @@ msgstr ""
 
 #: website/public/index.html:644
 msgctxt "page:index.html"
-msgid "REA helps your agent read the code and see what the program does while it runs."
+msgid "magnt helps your agent read the code and see what the program does while it runs."
 msgstr ""
 
 #: website/public/index.html:650
@@ -10555,7 +10555,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to inspect Windows Calculator. Why does {ph3} give "
+"{ph0}›{ph1}{ph2}Use magnt to inspect Windows Calculator. Why does {ph3} give "
 "220?{ph4}{ph5}{ph6}"
 msgstr ""
 
@@ -10574,7 +10574,7 @@ msgstr ""
 
 #: website/public/index.html:861
 msgctxt "page:index.html"
-msgid "REA supplies"
+msgid "magnt supplies"
 msgstr ""
 
 #: website/public/index.html:862
@@ -10649,7 +10649,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to inspect this dinosaur game. Why does it get faster? Show "
+"{ph0}›{ph1}{ph2}Use magnt to inspect this dinosaur game. Why does it get faster? Show "
 "the speed rule, then build a small version with an adjustable speed.{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -10661,7 +10661,7 @@ msgstr ""
 #: website/public/index.html:927
 msgctxt "page:index.html"
 msgid ""
-"REA lets the agent read the game’s running code. The speed starts at 6 and increases a"
+"magnt lets the agent read the game’s running code. The speed starts at 6 and increases a"
 " little each update while it is below 13."
 msgstr ""
 
@@ -10740,7 +10740,7 @@ msgstr ""
 #: website/public/index.html:1026
 #, python-brace-format
 msgctxt "page:index.html"
-msgid "REA · loaded {ph0} · selected lines"
+msgid "magnt · loaded {ph0} · selected lines"
 msgstr ""
 
 #: website/public/index.html:1035
@@ -10763,7 +10763,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}01 · REA{ph1}{ph2}Read the running game’s script{ph3}{ph4}Return its actual code "
+"{ph0}01 · magnt{ph1}{ph2}Read the running game’s script{ph3}{ph4}Return its actual code "
 "and settings to the agent.{ph5}"
 msgstr ""
 
@@ -10800,7 +10800,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"REA inspected the HTTP browser edition through a local debugging connection and "
+"magnt inspected the HTTP browser edition through a local debugging connection and "
 "returned the loaded {ph0}, including its source and digest."
 msgstr ""
 
@@ -10893,7 +10893,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to inspect Windows Calculator’s % button. Recover the rules "
+"{ph0}›{ph1}{ph2}Use magnt to inspect Windows Calculator’s % button. Recover the rules "
 "after + and ×, then build a small calculator that uses both.{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -10905,7 +10905,7 @@ msgstr ""
 #: website/public/index.html:1153
 msgctxt "page:index.html"
 msgid ""
-"REA helps the agent read the code behind the % button. It applies two different rules:"
+"magnt helps the agent read the code behind the % button. It applies two different rules:"
 msgstr ""
 
 #: website/public/index.html:1159
@@ -10991,7 +10991,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}01 · REA reads {ph1}{ph2}{ph3}It launches the Calculator app{ph4}{ph5}The code "
+"{ph0}01 · magnt reads {ph1}{ph2}{ph3}It launches the Calculator app{ph4}{ph5}The code "
 "opens {ph6}. The agent then selects the installed app’s library.{ph7}"
 msgstr ""
 
@@ -11006,7 +11006,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}02 · REA reads the library{ph1}{ph2}Return the % handler’s code{ph3}{ph4}The "
+"{ph0}02 · magnt reads the library{ph1}{ph2}Return the % handler’s code{ph3}{ph4}The "
 "function checks the operator and uses the constant {ph5}.{ph6}"
 msgstr ""
 
@@ -11027,7 +11027,7 @@ msgstr ""
 
 #: website/public/index.html:1289
 msgctxt "page:index.html"
-msgid "REA · selected original instructions"
+msgid "magnt · selected original instructions"
 msgstr ""
 
 #: website/public/index.html:1300
@@ -11038,7 +11038,7 @@ msgstr ""
 #: website/public/index.html:1310
 msgctxt "page:index.html"
 msgid ""
-"Inspected with REA 4.1.0: Windows Calculator 11.2508.4.0, x64. The readable summary "
+"Inspected with magnt 4.1.0: Windows Calculator 11.2508.4.0, x64. The readable summary "
 "uses names from Microsoft’s public source to explain the recovered branch."
 msgstr ""
 
@@ -11062,7 +11062,7 @@ msgstr ""
 
 #: website/public/index.html:1335
 msgctxt "page:index.html"
-msgid "REA case studies."
+msgid "magnt case studies."
 msgstr ""
 
 #: website/public/index.html:1336
@@ -11149,7 +11149,7 @@ msgstr ""
 #: website/public/index.html:1391
 msgctxt "page:index.html"
 msgid ""
-"Your agent records the browser's requests and the app's responses. REA uses them to "
+"Your agent records the browser's requests and the app's responses. magnt uses them to "
 "build a local environment where agents can practice tasks without running the original"
 " app."
 msgstr ""
@@ -11173,7 +11173,7 @@ msgstr ""
 
 #: website/public/index.html:1411
 msgctxt "page:index.html"
-msgid "With REA set up in your agent, give it a task like this:"
+msgid "With magnt set up in your agent, give it a task like this:"
 msgstr ""
 
 #. {ph0}: <span class="prompt-symbol" aria-hidden="true">
@@ -11188,7 +11188,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to build an RL environment from my test web app at {ph3}. "
+"{ph0}›{ph1}{ph2}Use magnt to build an RL environment from my test web app at {ph3}. "
 "Cover listing, creating, renaming, and deleting folders. You may create and remove "
 "test folders. Leave existing data unchanged. Save it in a folder named {ph4}. Check "
 "which operations work and tell me how to run it.{ph5}{ph6}{ph7}"
@@ -11201,7 +11201,7 @@ msgstr ""
 
 #: website/public/index.html:1449
 msgctxt "page:index.html"
-msgid "Try REA on a small app."
+msgid "Try magnt on a small app."
 msgstr ""
 
 #: website/public/index.html:1450
@@ -11302,7 +11302,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to inspect {ph3}. Clone this website for me.{ph4}{ph5}{ph6}"
+"{ph0}›{ph1}{ph2}Use magnt to inspect {ph3}. Clone this website for me.{ph4}{ph5}{ph6}"
 msgstr ""
 
 #: website/public/index.html:1522
@@ -11334,7 +11334,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to reconstruct this game from its executable. Recover the "
+"{ph0}›{ph1}{ph2}Use magnt to reconstruct this game from its executable. Recover the "
 "gameplay logic in C and test it against the original.{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -11377,19 +11377,19 @@ msgstr ""
 
 #: website/public/index.html:6
 msgctxt "page:index.html"
-msgid "REA: Reverse Engineer Anything, Reimagine Everything"
+msgid "magnt: Reverse Engineer Anything, Reimagine Everything"
 msgstr ""
 
 #: website/public/index.html:7
 msgctxt "page:index.html"
 msgid ""
-"Reverse engineer anything, reimagine everything. REA lets your AI agent understand how"
+"Reverse engineer anything, reimagine everything. magnt lets your AI agent understand how"
 " any app, game or website works, no source code needed. Free."
 msgstr ""
 
 #: website/public/index.html:318
 msgctxt "page:index.html"
-msgid "Copy REA installation prompt"
+msgid "Copy magnt installation prompt"
 msgstr ""
 
 #: website/public/index.html:342
@@ -11478,7 +11478,7 @@ msgstr ""
 #: website/public/showcase/aegis/index.html:241
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"A six-digit code changes every 30 seconds. Use REA to find the calculation in an "
+"A six-digit code changes every 30 seconds. Use magnt to find the calculation in an "
 "Android APK, then rebuild it with a clock you can control."
 msgstr ""
 
@@ -11507,7 +11507,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"{ph0}01 · Locate the feature{ph1}{ph2}3,077 classes → generating methods{ph3}{ph4}REA "
+"{ph0}01 · Locate the feature{ph1}{ph2}3,077 classes → generating methods{ph3}{ph4}magnt "
 "searches the package and traces the code used by the display and copy actions.{ph5}"
 msgstr ""
 
@@ -11521,7 +11521,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"{ph0}02 · Read the calculation{ph1}{ph2}Time + account key → six digits{ph3}{ph4}REA "
+"{ph0}02 · Read the calculation{ph1}{ph2}Time + account key → six digits{ph3}{ph4}magnt "
 "returns the methods and defaults. The agent explains how they fit together.{ph5}"
 msgstr ""
 
@@ -11565,7 +11565,7 @@ msgstr ""
 #: website/public/showcase/aegis/index.html:291
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
-msgid "{ph0}Find the code with REA{ph1}"
+msgid "{ph0}Find the code with magnt{ph1}"
 msgstr ""
 
 #. {ph0}: <a href="#calculation">
@@ -11638,7 +11638,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to inspect {ph3}. Find how it generates the six-digit login "
+"{ph0}›{ph1}{ph2}Use magnt to inspect {ph3}. Find how it generates the six-digit login "
 "code, explain why it changes every 30 seconds, and rebuild a small demo where I can "
 "change the time.{ph4}{ph5}{ph6}"
 msgstr ""
@@ -11649,7 +11649,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"An example prompt for the downloaded APK, with REA's Android analysis configured. "
+"An example prompt for the downloaded APK, with magnt's Android analysis configured. "
 "{ph0}Get the APK and analysis setup ↓{ph1}"
 msgstr ""
 
@@ -11766,7 +11766,7 @@ msgstr ""
 
 #: website/public/showcase/aegis/index.html:434
 msgctxt "page:showcase/aegis/index.html"
-msgid "Find the code with REA"
+msgid "Find the code with magnt"
 msgstr ""
 
 #: website/public/showcase/aegis/index.html:437
@@ -11777,12 +11777,12 @@ msgstr ""
 #: website/public/showcase/aegis/index.html:440
 #: website/public/showcase/aegis/index.html:472
 msgctxt "page:showcase/aegis/index.html"
-msgid "Agent → REA"
+msgid "Agent → magnt"
 msgstr ""
 
 #: website/public/showcase/aegis/index.html:450
 msgctxt "page:showcase/aegis/index.html"
-msgid "REA → agent · selected results"
+msgid "magnt → agent · selected results"
 msgstr ""
 
 #. {ph0}: <code>TotpInfo</code>
@@ -11801,7 +11801,7 @@ msgstr ""
 
 #: website/public/showcase/aegis/index.html:486
 msgctxt "page:showcase/aegis/index.html"
-msgid "REA → agent · methods and callers"
+msgid "magnt → agent · methods and callers"
 msgstr ""
 
 #. {ph0}: <code>EntryHolder.getOtp</code>
@@ -11810,7 +11810,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"REA identifies the timestamp overload and finds the base method's callers. Inspecting "
+"magnt identifies the timestamp overload and finds the base method's callers. Inspecting "
 "{ph0} then shows the display calling {ph1}."
 msgstr ""
 
@@ -11833,7 +11833,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"REA returns {ph0}the clock conversion, default settings and generating methods.{ph1} "
+"magnt returns {ph0}the clock conversion, default settings and generating methods.{ph1} "
 "The constructors set a 30-second interval and six digits; the timestamp method turns "
 "seconds into a block number."
 msgstr ""
@@ -11864,7 +11864,7 @@ msgstr ""
 
 #: website/public/showcase/aegis/index.html:556
 msgctxt "page:showcase/aegis/index.html"
-msgid "REA · selected decompiled Java"
+msgid "magnt · selected decompiled Java"
 msgstr ""
 
 #: website/public/showcase/aegis/index.html:586
@@ -11927,13 +11927,13 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"The released APK puts {ph0} in {ph1}. REA follows the call from {ph2} and returns this"
+"The released APK puts {ph0} in {ph1}. magnt follows the call from {ph2} and returns this"
 " body; the original source calls the helper {ph3}."
 msgstr ""
 
 #: website/public/showcase/aegis/index.html:641
 msgctxt "page:showcase/aegis/index.html"
-msgid "REA · generateOTP, complete body"
+msgid "magnt · generateOTP, complete body"
 msgstr ""
 
 #: website/public/showcase/aegis/index.html:655
@@ -11966,7 +11966,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"We assembled the selected REA-returned Java methods in a small test program. Their "
+"We assembled the selected magnt-returned Java methods in a small test program. Their "
 "output matched an independent reconstruction on {ph0}133 test cases{ph1}, including "
 "time-block boundaries and codes beginning with zero."
 msgstr ""
@@ -12038,7 +12038,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"{ph0}Set up REA{ph1}, then download these two files into the same folder. On Windows "
+"{ph0}Set up magnt{ph1}, then download these two files into the same folder. On Windows "
 "x64, use a package with matching Windows native controls and owned protocol stdin "
 "support; see the {ph2}Android provider guide{ph3} for prerequisites and PowerShell "
 "setup. A Linux environment such as WSL is another option."
@@ -12066,7 +12066,7 @@ msgstr ""
 
 #: website/public/showcase/aegis/index.html:776
 msgctxt "page:showcase/aegis/index.html"
-msgid "Point REA at the provider file and inspect the APK:"
+msgid "Point magnt at the provider file and inspect the APK:"
 msgstr ""
 
 #: website/public/showcase/aegis/index.html:779
@@ -12074,13 +12074,13 @@ msgctxt "page:showcase/aegis/index.html"
 msgid "macOS / Linux"
 msgstr ""
 
-#. {ph0}: <code>REA_JADX_MCP_JAR</code>
+#. {ph0}: <code>MAGNT_JADX_MCP_JAR</code>
 #: website/public/showcase/aegis/index.html:793
 #, python-brace-format
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"Your agent can continue through REA's CLI using the prompt above. For MCP, add {ph0} "
-"to the REA server's environment and reconnect it."
+"Your agent can continue through magnt's CLI using the prompt above. For MCP, add {ph0} "
+"to the magnt server's environment and reconnect it."
 msgstr ""
 
 #. {ph0}: <strong >
@@ -12129,7 +12129,7 @@ msgstr ""
 #: website/public/showcase/aegis/index.html:833
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"Inspected with REA 6.1.0 on 9 October 2026. Decompiled excerpts are credited to Aegis;"
+"Inspected with magnt 6.1.0 on 9 October 2026. Decompiled excerpts are credited to Aegis;"
 " the diagram, readable summary and browser reconstruction are new teaching material."
 msgstr ""
 
@@ -12137,13 +12137,13 @@ msgstr ""
 #: website/public/showcase/aegis/index.html:111
 #: website/public/showcase/aegis/index.html:124
 msgctxt "page:showcase/aegis/index.html"
-msgid "How to Reverse Engineer an Android App (APK) with AI — REA"
+msgid "How to Reverse Engineer an Android App (APK) with AI — magnt"
 msgstr ""
 
 #: website/public/showcase/aegis/index.html:7
 msgctxt "page:showcase/aegis/index.html"
 msgid ""
-"How to reverse engineer an Android app with AI: use REA to find how the Aegis "
+"How to reverse engineer an Android app with AI: use magnt to find how the Aegis "
 "authenticator makes its six-digit login codes, then rebuild them."
 msgstr ""
 
@@ -12204,7 +12204,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
-"Use REA to inspect a small flag checker, turn its rules into equations and find an "
+"Use magnt to inspect a small flag checker, turn its rules into equations and find an "
 "input that makes the original program print {ph0}."
 msgstr ""
 
@@ -12233,7 +12233,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
-"{ph0}01 · Find the check{ph1}{ph2}Strings → checking functions{ph3}{ph4}REA finds the "
+"{ph0}01 · Find the check{ph1}{ph2}Strings → checking functions{ph3}{ph4}magnt finds the "
 "prompt, its references and the code that accepts or rejects an input.{ph5}"
 msgstr ""
 
@@ -12247,7 +12247,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
-"{ph0}02 · Extract the rules{ph1}{ph2}36 characters · 26 sums{ph3}{ph4}REA returns the "
+"{ph0}02 · Extract the rules{ph1}{ph2}36 characters · 26 sums{ph3}{ph4}magnt returns the "
 "instructions and data behind each check. The agent turns them into equations.{ph5}"
 msgstr ""
 
@@ -12262,7 +12262,7 @@ msgstr ""
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
 "{ph0}03 · Solve and run{ph1}{ph2}Recovered flag → Correct!{ph3}{ph4}A Python script "
-"solves the equations. REA captures the original program accepting the result.{ph5}"
+"solves the equations. magnt captures the original program accepting the result.{ph5}"
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:283
@@ -12369,7 +12369,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to analyze ms_flag_checker and find the flag. Explain how the "
+"{ph0}›{ph1}{ph2}Use magnt to analyze ms_flag_checker and find the flag. Explain how the "
 "checks work, then verify the answer with the original program.{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -12387,12 +12387,12 @@ msgstr ""
 
 #: website/public/showcase/ctf/index.html:343 website/public/showcase/ctf/index.html:379
 msgctxt "page:showcase/ctf/index.html"
-msgid "Agent → REA"
+msgid "Agent → magnt"
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:359
 msgctxt "page:showcase/ctf/index.html"
-msgid "REA → agent · selected results"
+msgid "magnt → agent · selected results"
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:369
@@ -12409,7 +12409,7 @@ msgstr ""
 
 #: website/public/showcase/ctf/index.html:391
 msgctxt "page:showcase/ctf/index.html"
-msgid "REA → agent · selected instructions"
+msgid "magnt → agent · selected instructions"
 msgstr ""
 
 #. {ph0}: <code>0x18</code>
@@ -12426,8 +12426,8 @@ msgstr ""
 #: website/public/showcase/ctf/index.html:412
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
-"These are selected results from a fresh REA analysis. The local target path is "
-"shortened for display; addresses refer to REA's imported image."
+"These are selected results from a fresh magnt analysis. The local target path is "
+"shortened for display; addresses refer to magnt's imported image."
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:420
@@ -12458,12 +12458,12 @@ msgstr ""
 
 #: website/public/showcase/ctf/index.html:455
 msgctxt "page:showcase/ctf/index.html"
-msgid "Agent → REA · read_bytes"
+msgid "Agent → magnt · read_bytes"
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:462
 msgctxt "page:showcase/ctf/index.html"
-msgid "REA → agent · seventh entries"
+msgid "magnt → agent · seventh entries"
 msgstr ""
 
 #. {ph0}: <code>MOVSX</code>
@@ -12532,7 +12532,7 @@ msgstr ""
 
 #: website/public/showcase/ctf/index.html:535
 msgctxt "page:showcase/ctf/index.html"
-msgid "REA · selected original instructions"
+msgid "magnt · selected original instructions"
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:559
@@ -12642,7 +12642,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
-"REA's process capture records the original executable accepting the solved flag. "
+"magnt's process capture records the original executable accepting the solved flag. "
 "Changing one selected character from {ph0} to {ph1} makes the first sum 1440 instead "
 "of 1441, and the program rejects it."
 msgstr ""
@@ -12679,7 +12679,7 @@ msgstr ""
 
 #: website/public/showcase/ctf/index.html:703
 msgctxt "page:showcase/ctf/index.html"
-msgid "REA · original program output"
+msgid "magnt · original program output"
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:704
@@ -12702,7 +12702,7 @@ msgstr ""
 #: website/public/showcase/ctf/index.html:723
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
-"Fresh analysis and two process captures on 8 October 2026, using REA 4.1.0 with Ghidra"
+"Fresh analysis and two process captures on 8 October 2026, using magnt 4.1.0 with Ghidra"
 " 12.1.4 on Linux x64. The binary is a stripped x86-64 ELF, 15,248 bytes."
 msgstr ""
 
@@ -12716,7 +12716,7 @@ msgctxt "page:showcase/ctf/index.html"
 msgid ""
 "The string references, functions and constants were inspected before reading the "
 "organizers' source or solution. The Python solver and the diagram were built from "
-"those REA results."
+"those magnt results."
 msgstr ""
 
 #. {ph0}: <a
@@ -12735,7 +12735,7 @@ msgstr ""
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
 "{ph0}Compare with the organizers' source{ph1} · {ph2}Challenge metadata and flag{ph3} "
-"· {ph4}REA evidence notes{ph5}"
+"· {ph4}magnt evidence notes{ph5}"
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:759
@@ -12776,19 +12776,19 @@ msgstr ""
 
 #: website/public/showcase/ctf/index.html:798
 msgctxt "page:showcase/ctf/index.html"
-msgid "Set up REA with your coding agent"
+msgid "Set up magnt with your coding agent"
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:6 website/public/showcase/ctf/index.html:111
 #: website/public/showcase/ctf/index.html:124
 msgctxt "page:showcase/ctf/index.html"
-msgid "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA"
+msgid "CTF Reverse Engineering: DownUnderCTF Flag Checker — magnt"
 msgstr ""
 
 #: website/public/showcase/ctf/index.html:7
 msgctxt "page:showcase/ctf/index.html"
 msgid ""
-"Use REA to solve DownUnderCTF's masked squares flag checker. Find the checking "
+"Use magnt to solve DownUnderCTF's masked squares flag checker. Find the checking "
 "functions, extract the masks and compare a recovered flag with the original program."
 msgstr ""
 
@@ -12880,13 +12880,13 @@ msgstr ""
 #: website/public/showcase/dx-ball/index.html:240
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"The goal is a maintainable C version of the 1996 Windows game. REA helps the agent "
+"The goal is a maintainable C version of the 1996 Windows game. magnt helps the agent "
 "inspect the original, one function at a time."
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:244
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "DX-Ball 1.07 · Windows i386 · C · REA"
+msgid "DX-Ball 1.07 · Windows i386 · C · magnt"
 msgstr ""
 
 #. {ph0}: <a href="../../assets/figures/dx-ball-sound-pan-investigation.svg" >
@@ -12895,7 +12895,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"One function, from executable to checked C. REA supplies the instructions, callers and"
+"One function, from executable to checked C. magnt supplies the instructions, callers and"
 " data reads; the reconstruction project implements and tests the result. {ph0}Open "
 "figure{ph1}"
 msgstr ""
@@ -13026,7 +13026,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to find how DX-Ball calculates sound panning. Explain the "
+"{ph0}›{ph1}{ph2}Use magnt to find how DX-Ball calculates sound panning. Explain the "
 "calculation and show the code.{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -13034,13 +13034,13 @@ msgstr ""
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
 "An example prompt for your coding agent, with the local executable available. The "
-"investigation below shows the REA queries and evidence behind the answer."
+"investigation below shows the magnt queries and evidence behind the answer."
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:353
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"The agent used REA to inspect the function, follow its brick-hit caller and read the "
+"The agent used magnt to inspect the function, follow its brick-hit caller and read the "
 "constants from the executable. Those results supplied the input and arithmetic needed "
 "to write the C function below."
 msgstr ""
@@ -13064,7 +13064,7 @@ msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:370
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "REA result · pseudocode excerpt"
+msgid "magnt result · pseudocode excerpt"
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:380
@@ -13076,7 +13076,7 @@ msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:386
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "Three questions answered through REA"
+msgid "Three questions answered through magnt"
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:389
@@ -13089,12 +13089,12 @@ msgstr ""
 #: website/public/showcase/dx-ball/index.html:417
 #, python-brace-format
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "Agent → REA · {ph0}"
+msgid "Agent → magnt · {ph0}"
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:399
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "REA → agent · instruction excerpt"
+msgid "magnt → agent · instruction excerpt"
 msgstr ""
 
 #. {ph0}: <code>[EBP+8]</code>
@@ -13113,7 +13113,7 @@ msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:423
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "REA → agent · caller excerpt"
+msgid "magnt → agent · caller excerpt"
 msgstr ""
 
 #. {ph0}: <code>tile_x</code>
@@ -13122,7 +13122,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"REA identified this caller in the first result. Its preceding instructions scale {ph0}"
+"magnt identified this caller in the first result. Its preceding instructions scale {ph0}"
 " by 30; adding 20 gives the brick's screen coordinate, {ph1}."
 msgstr ""
 
@@ -13135,12 +13135,12 @@ msgstr ""
 #: website/public/showcase/dx-ball/index.html:441
 #, python-brace-format
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "Agent → REA · two {ph0} requests"
+msgid "Agent → magnt · two {ph0} requests"
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:451
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "REA byte results · decoded as doubles"
+msgid "magnt byte results · decoded as doubles"
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:458
@@ -13152,7 +13152,7 @@ msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:466
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "From REA's findings to C"
+msgid "From magnt's findings to C"
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:467
@@ -13221,8 +13221,8 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"{ph0}01 · Read the input.{ph1} The instruction view in REA's function result reads "
-"{ph2} and uses {ph3} to load the integer. Following its caller through REA establishes"
+"{ph0}01 · Read the input.{ph1} The instruction view in magnt's function result reads "
+"{ph2} and uses {ph3} to load the integer. Following its caller through magnt establishes"
 " the screen-coordinate meaning of the C parameter {ph4}."
 msgstr ""
 
@@ -13237,7 +13237,7 @@ msgstr ""
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
 "{ph0}02 · Multiply by 1.5625.{ph1} {ph2} reads the double at {ph3}. The bytes returned"
-" by REA's {ph4} decode to {ph5}; the C uses the same constant."
+" by magnt's {ph4} decode to {ph5}; the C uses the same constant."
 msgstr ""
 
 #. {ph0}: <strong>
@@ -13250,7 +13250,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"{ph0}03 · Subtract 500.0.{ph1} {ph2} reads the double at {ph3}. REA's byte result "
+"{ph0}03 · Subtract 500.0.{ph1} {ph2} reads the double at {ph3}. magnt's byte result "
 "decodes to {ph4}, shifting the calculation's center to screen coordinate {ph5}."
 msgstr ""
 
@@ -13265,7 +13265,7 @@ msgstr ""
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
 "{ph0}04 · Apply the stored scale.{ph1} The second {ph2} reads {ph3}. That global is "
-"named {ph4} in the maintained source. REA's second byte read establishes its initial "
+"named {ph4} in the maintained source. magnt's second byte read establishes its initial "
 "value of {ph5}."
 msgstr ""
 
@@ -13278,7 +13278,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"{ph0}05 · Return an integer.{ph1} The call at {ph2} reaches {ph3}, identified in REA's"
+"{ph0}05 · Return an integer.{ph1} The call at {ph2} reaches {ph3}, identified in magnt's"
 " callee results. The C casts the result to {ph4}; original-x86 comparisons check the "
 "returned value."
 msgstr ""
@@ -13297,7 +13297,7 @@ msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:613
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "REA result · 0x406400–0x40643e"
+msgid "magnt result · 0x406400–0x40643e"
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:647
@@ -13321,7 +13321,7 @@ msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:665
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "REA byte reads, decoded as little-endian doubles"
+msgid "magnt byte reads, decoded as little-endian doubles"
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:670
@@ -13364,7 +13364,7 @@ msgstr ""
 #: website/public/showcase/dx-ball/index.html:694
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"Recorded with REA 4.1.0 for the hash-pinned DX-Ball 1.07 target. The linked "
+"Recorded with magnt 4.1.0 for the hash-pinned DX-Ball 1.07 target. The linked "
 "investigation notes retain the Evidence IDs."
 msgstr ""
 
@@ -13479,7 +13479,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"{ph0}REA analysis workflow{ph1}{ph2}Follow the calculation, then use the same approach"
+"{ph0}magnt analysis workflow{ph1}{ph2}Follow the calculation, then use the same approach"
 " with your own binary.{ph3}"
 msgstr ""
 
@@ -13505,13 +13505,13 @@ msgstr ""
 #: website/public/showcase/dx-ball/index.html:111
 #: website/public/showcase/dx-ball/index.html:124
 msgctxt "page:showcase/dx-ball/index.html"
-msgid "How to Reverse Engineer a Game: DX-Ball's Sound — REA"
+msgid "How to Reverse Engineer a Game: DX-Ball's Sound — magnt"
 msgstr ""
 
 #: website/public/showcase/dx-ball/index.html:7
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"Reverse engineer a classic Windows game with AI: REA helps recover how DX-Ball pans "
+"Reverse engineer a classic Windows game with AI: magnt helps recover how DX-Ball pans "
 "sound left and right, checked against the original."
 msgstr ""
 
@@ -13523,7 +13523,7 @@ msgstr ""
 #: website/public/showcase/dx-ball/index.html:253
 msgctxt "page:showcase/dx-ball/index.html"
 msgid ""
-"DXBALL.EXE function 0x00406400 is inspected with REA. A brick-hit caller supplies 20 "
+"DXBALL.EXE function 0x00406400 is inspected with magnt. A brick-hit caller supplies 20 "
 "plus 30 times tile_x. Instructions load x, multiply by 1.5625, subtract 500.0, apply "
 "pan_scale and return an integer. The maintained C is checked independently against the"
 " original x86 in 3,205 cases and by VC4.0 compiler replay matching 63 bytes."
@@ -13589,7 +13589,7 @@ msgstr ""
 
 #: website/public/showcase/index.html:237
 msgctxt "page:showcase/index.html"
-msgid "REA case studies."
+msgid "magnt case studies."
 msgstr ""
 
 #: website/public/showcase/index.html:238
@@ -13607,7 +13607,7 @@ msgstr ""
 msgctxt "page:showcase/index.html"
 msgid ""
 "Find Aegis's six-digit code calculation in its released APK. Trace the generating "
-"methods with REA, then move a demo clock to see why the code changes every 30 seconds."
+"methods with magnt, then move a demo clock to see why the code changes every 30 seconds."
 msgstr ""
 
 #: website/public/showcase/index.html:260
@@ -13643,7 +13643,7 @@ msgstr ""
 #: website/public/showcase/index.html:278
 msgctxt "page:showcase/index.html"
 msgid ""
-"Inspect an easy DownUnderCTF challenge with REA. Find its checking functions, turn "
+"Inspect an easy DownUnderCTF challenge with magnt. Find its checking functions, turn "
 "masks and sums into equations, then verify the solved flag with the original program."
 msgstr ""
 
@@ -13680,7 +13680,7 @@ msgstr ""
 #: website/public/showcase/index.html:306
 msgctxt "page:showcase/index.html"
 msgid ""
-"Recover a sound-pan calculation from a 1996 Windows game. REA's instructions, caller "
+"Recover a sound-pan calculation from a 1996 Windows game. magnt's instructions, caller "
 "references and numeric constants lead to a small C function, checked against the "
 "original behavior and all 63 compiled bytes."
 msgstr ""
@@ -13692,7 +13692,7 @@ msgstr ""
 
 #: website/public/showcase/index.html:314
 msgctxt "page:showcase/index.html"
-msgid "REA findings"
+msgid "magnt findings"
 msgstr ""
 
 #: website/public/showcase/index.html:315
@@ -13756,7 +13756,7 @@ msgstr ""
 #: website/public/showcase/index.html:355
 msgctxt "page:showcase/index.html"
 msgid ""
-"Inspect the original 16-bit angle helper with REA. Match its multiply, divide and "
+"Inspect the original 16-bit angle helper with magnt. Match its multiply, divide and "
 "coordinate operations to readable C++, then see how they produce a ring aimed at the "
 "player."
 msgstr ""
@@ -13768,7 +13768,7 @@ msgstr ""
 
 #: website/public/showcase/index.html:362
 msgctxt "page:showcase/index.html"
-msgid "REA instructions"
+msgid "magnt instructions"
 msgstr ""
 
 #: website/public/showcase/index.html:363
@@ -13788,7 +13788,7 @@ msgstr ""
 
 #: website/public/showcase/index.html:382
 msgctxt "page:showcase/index.html"
-msgid "Build RL environments with REA"
+msgid "Build RL environments with magnt"
 msgstr ""
 
 #: website/public/showcase/index.html:383
@@ -13829,13 +13829,13 @@ msgstr ""
 #: website/public/showcase/index.html:6 website/public/showcase/index.html:111
 #: website/public/showcase/index.html:124
 msgctxt "page:showcase/index.html"
-msgid "REA Examples: Reverse Engineering Case Studies"
+msgid "magnt Examples: Reverse Engineering Case Studies"
 msgstr ""
 
 #: website/public/showcase/index.html:7
 msgctxt "page:showcase/index.html"
 msgid ""
-"Real examples of reverse engineering with REA, with code, figures and demos: an "
+"Real examples of reverse engineering with magnt, with code, figures and demos: an "
 "Android authenticator, the DX-Ball game, Notion, TH04 and a CTF flag checker."
 msgstr ""
 
@@ -13875,7 +13875,7 @@ msgstr ""
 
 #: website/public/showcase/notion/index.html:244
 msgctxt "page:showcase/notion/index.html"
-msgid "Notion Desktop 7.6.1 · Electron · JavaScript · REA"
+msgid "Notion Desktop 7.6.1 · Electron · JavaScript · magnt"
 msgstr ""
 
 #: website/public/showcase/notion/index.html:250
@@ -14033,7 +14033,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/notion/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to trace how Notion copies text and HTML to the system "
+"{ph0}›{ph1}{ph2}Use magnt to trace how Notion copies text and HTML to the system "
 "clipboard. Show the code at each step.{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -14046,20 +14046,20 @@ msgstr ""
 
 #: website/public/showcase/notion/index.html:337
 msgctxt "page:showcase/notion/index.html"
-msgid "REA finds where to start reading"
+msgid "magnt finds where to start reading"
 msgstr ""
 
 #: website/public/showcase/notion/index.html:338
 msgctxt "page:showcase/notion/index.html"
 msgid ""
-"Analyzing the tab preload with REA locates the API exposed to the page and the call "
+"Analyzing the tab preload with magnt locates the API exposed to the page and the call "
 "that sends an IPC request. Both findings come with source ranges in the minified "
 "bundle:"
 msgstr ""
 
 #: website/public/showcase/notion/index.html:344
 msgctxt "page:showcase/notion/index.html"
-msgid "REA findings → two places to open"
+msgid "magnt findings → two places to open"
 msgstr ""
 
 #: website/public/showcase/notion/index.html:347
@@ -14077,7 +14077,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/notion/index.html"
 msgid ""
-"Selected fields from a fresh {ph0} result on Notion's tab preload, recorded with REA "
+"Selected fields from a fresh {ph0} result on Notion's tab preload, recorded with magnt "
 "4.1.0. Positions use the original bundle's line and zero-based column."
 msgstr ""
 
@@ -14345,8 +14345,8 @@ msgstr ""
 #: website/public/showcase/notion/index.html:622
 msgctxt "page:showcase/notion/index.html"
 msgid ""
-"The REA result shown here is a focused analysis of the saved tab preload, recorded "
-"with the published REA 4.1.0 package. It locates the API and invoke operation. The "
+"The magnt result shown here is a focused analysis of the saved tab preload, recorded "
+"with the published magnt 4.1.0 package. It locates the API and invoke operation. The "
 "clipboard member and matching receiver are connected by reading their wrapper "
 "implementations in the package."
 msgstr ""
@@ -14394,7 +14394,7 @@ msgstr ""
 #: website/public/showcase/notion/index.html:111
 #: website/public/showcase/notion/index.html:124
 msgctxt "page:showcase/notion/index.html"
-msgid "How to Reverse Engineer an Electron App: Notion — REA"
+msgid "How to Reverse Engineer an Electron App: Notion — magnt"
 msgstr ""
 
 #: website/public/showcase/notion/index.html:7
@@ -14474,7 +14474,7 @@ msgstr ""
 #: website/public/showcase/th04/index.html:240
 msgctxt "page:showcase/th04/index.html"
 msgid ""
-"A ring of bullets starts with a short angle calculation. Use REA to inspect the "
+"A ring of bullets starts with a short angle calculation. Use magnt to inspect the "
 "original DOS function, then follow its instructions into readable C++."
 msgstr ""
 
@@ -14517,7 +14517,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/th04/index.html"
 msgid ""
-"{ph0}02 · Inspect with REA{ph1}{ph2}Instructions + references{ph3}{ph4}Verify the "
+"{ph0}02 · Inspect with magnt{ph1}{ph2}Instructions + references{ph3}{ph4}Verify the "
 "loaded DOS code and read the angle calculation from the executable.{ph5}"
 msgstr ""
 
@@ -14552,7 +14552,7 @@ msgstr ""
 #: website/public/showcase/th04/index.html:287
 msgctxt "page:showcase/th04/index.html"
 msgid ""
-"REA returns the original code and its analysis evidence. The TH04 project supplies the"
+"magnt returns the original code and its analysis evidence. The TH04 project supplies the"
 " maintained source and compiler checks."
 msgstr ""
 
@@ -14569,12 +14569,12 @@ msgctxt "page:showcase/th04/index.html"
 msgid "{ph0}The bullet ring{ph1}"
 msgstr ""
 
-#. {ph0}: <a href="#rea">
+#. {ph0}: <a href="#magnt">
 #. {ph1}: </a>
 #: website/public/showcase/th04/index.html:298
 #, python-brace-format
 msgctxt "page:showcase/th04/index.html"
-msgid "{ph0}What REA returns{ph1}"
+msgid "{ph0}What magnt returns{ph1}"
 msgstr ""
 
 #. {ph0}: <a href="#source">
@@ -14646,7 +14646,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/th04/index.html"
 msgid ""
-"{ph0}›{ph1}{ph2}Use REA to find how TH04 creates a ring of bullets and aims it at the "
+"{ph0}›{ph1}{ph2}Use magnt to find how TH04 creates a ring of bullets and aims it at the "
 "player. Explain the calculation and show the code.{ph3}{ph4}{ph5}"
 msgstr ""
 
@@ -14700,7 +14700,7 @@ msgstr ""
 
 #: website/public/showcase/th04/index.html:401
 msgctxt "page:showcase/th04/index.html"
-msgid "What REA returns"
+msgid "What magnt returns"
 msgstr ""
 
 #. {ph0}: <code>bullet_velocity_and_angle_set()</code>
@@ -14708,7 +14708,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/th04/index.html"
 msgid ""
-"We inspect {ph0}, the function that sets each bullet's velocity and angle. REA returns"
+"We inspect {ph0}, the function that sets each bullet's velocity and angle. magnt returns"
 " its instructions, pseudocode and references. Three parts of that result explain the "
 "pattern."
 msgstr ""
@@ -14720,12 +14720,12 @@ msgstr ""
 
 #: website/public/showcase/th04/index.html:413
 msgctxt "page:showcase/th04/index.html"
-msgid "Agent → REA"
+msgid "Agent → magnt"
 msgstr ""
 
 #: website/public/showcase/th04/index.html:422
 msgctxt "page:showcase/th04/index.html"
-msgid "REA → agent · selected fields"
+msgid "magnt → agent · selected fields"
 msgstr ""
 
 #: website/public/showcase/th04/index.html:431
@@ -14744,12 +14744,12 @@ msgstr ""
 #: website/public/showcase/th04/index.html:441
 #, python-brace-format
 msgctxt "page:showcase/th04/index.html"
-msgid "Agent → REA · {ph0}"
+msgid "Agent → magnt · {ph0}"
 msgstr ""
 
 #: website/public/showcase/th04/index.html:447
 msgctxt "page:showcase/th04/index.html"
-msgid "REA → agent · instruction excerpt"
+msgid "magnt → agent · instruction excerpt"
 msgstr ""
 
 #. {ph0}: <code>SI</code>
@@ -14784,7 +14784,7 @@ msgctxt "page:showcase/th04/index.html"
 msgid ""
 "The instruction operands expose two coordinate differences and a direction helper. Its"
 " return value is added to the relative ring angle. Source names make those addresses "
-"readable; REA lets the agent check the original operations behind them."
+"readable; magnt lets the agent check the original operations behind them."
 msgstr ""
 
 #: website/public/showcase/th04/index.html:496
@@ -14842,7 +14842,7 @@ msgstr ""
 
 #: website/public/showcase/th04/index.html:552
 msgctxt "page:showcase/th04/index.html"
-msgid "REA · original 16-bit instructions"
+msgid "magnt · original 16-bit instructions"
 msgstr ""
 
 #: website/public/showcase/th04/index.html:586
@@ -15025,7 +15025,7 @@ msgstr ""
 #: website/public/showcase/th04/index.html:743
 #, python-brace-format
 msgctxt "page:showcase/th04/index.html"
-msgid "{ph0} in REA's loaded image"
+msgid "{ph0} in magnt's loaded image"
 msgstr ""
 
 #: website/public/showcase/th04/index.html:746
@@ -15048,7 +15048,7 @@ msgstr ""
 
 #: website/public/showcase/th04/index.html:754
 msgctxt "page:showcase/th04/index.html"
-msgid "REA 4.1.0 · 7 October 2026"
+msgid "magnt 4.1.0 · 7 October 2026"
 msgstr ""
 
 #: website/public/showcase/th04/index.html:759
@@ -15063,7 +15063,7 @@ msgstr ""
 #, python-brace-format
 msgctxt "page:showcase/th04/index.html"
 msgid ""
-"REA verified the static DOS load image at load segment {ph0}. Its addresses describe "
+"magnt verified the static DOS load image at load segment {ph0}. Its addresses describe "
 "that analysis image. The function result reports 503 body bytes in two ranges across a"
 " 517-byte span; the selected instructions above lie in those reported ranges."
 msgstr ""
@@ -15075,7 +15075,7 @@ msgctxt "page:showcase/th04/index.html"
 msgid ""
 "The source names and compiler checks come from TH04 checkpoint {ph0}. Earlier "
 "reconstruction observations used the project's own analysis scripts; this page adds a "
-"fresh REA inspection of the same original target. The supplied game's identity is "
+"fresh magnt inspection of the same original target. The supplied game's identity is "
 "pinned by its repository manifest, with independent pristine-dump provenance still "
 "open."
 msgstr ""
@@ -15153,13 +15153,13 @@ msgstr ""
 #: website/public/showcase/th04/index.html:6 website/public/showcase/th04/index.html:111
 #: website/public/showcase/th04/index.html:124
 msgctxt "page:showcase/th04/index.html"
-msgid "Reverse Engineering a DOS Game: TH04's Bullet Rings — REA"
+msgid "Reverse Engineering a DOS Game: TH04's Bullet Rings — magnt"
 msgstr ""
 
 #: website/public/showcase/th04/index.html:7
 msgctxt "page:showcase/th04/index.html"
 msgid ""
-"Reverse engineer a 1990s DOS game with AI: REA reads TH04's original code to show how "
+"Reverse engineer a 1990s DOS game with AI: magnt reads TH04's original code to show how "
 "a ring of bullets is spaced and aimed at the player."
 msgstr ""
 
@@ -15404,7 +15404,7 @@ msgstr ""
 #: website/public/assets/main.js:13
 #, python-brace-format
 msgctxt "runtime"
-msgid "REA on GitHub ({count})"
+msgid "magnt on GitHub ({count})"
 msgstr ""
 
 #: website/public/assets/main.js:121 website/public/assets/main.js:343
@@ -15536,7 +15536,7 @@ msgstr ""
 #: website/public/assets/figures/dx-ball-sound-pan-investigation.svg:3
 msgctxt "figure:dx-ball-sound-pan-investigation.svg"
 msgid ""
-"REA provides the instruction, caller and byte-read evidence for one DX-Ball function. "
+"magnt provides the instruction, caller and byte-read evidence for one DX-Ball function. "
 "A stack input is multiplied by 1.5625, offset by 500, scaled, and converted to an "
 "integer. Maintained C is checked in 3,205 original-x86 cases and a separate 63-byte "
 "compiler replay."
@@ -15608,87 +15608,87 @@ msgctxt "figure:dx-ball-sound-pan-investigation.svg"
 msgid "63 matching bytes"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:2
-#: website/public/assets/figures/rea-investigation-flow.svg:22
-msgctxt "figure:rea-investigation-flow.svg"
-msgid "REA investigation flow"
+#: website/public/assets/figures/magnt-investigation-flow.svg:2
+#: website/public/assets/figures/magnt-investigation-flow.svg:22
+msgctxt "figure:magnt-investigation-flow.svg"
+msgid "magnt investigation flow"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:3
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:3
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid ""
-"Ask a question about a local target. REA inspects and traces through local analysis "
+"Ask a question about a local target. magnt inspects and traces through local analysis "
 "adapters, returns evidence, and supports follow-up questions as your agent explains, "
 "implements and tests."
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:31
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:31
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "1. Ask"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:32
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:32
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "Your agent + local target"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:33
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:33
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "App / binary / browser"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:34
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:34
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "2. Inspect & trace"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:36
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:36
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "CLI / MCP"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:37
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:37
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "3. Read the evidence"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:38
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:38
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "Code / references /"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:39
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:39
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "unknowns"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:40
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:40
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "4. Use what you learn"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:41
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:41
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "Your agent"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:42
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:42
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "Explain / implement / test"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:43
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:43
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "Analysis tools"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:44
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:44
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "Local analysis adapters"
 msgstr ""
 
-#: website/public/assets/figures/rea-investigation-flow.svg:45
-msgctxt "figure:rea-investigation-flow.svg"
+#: website/public/assets/figures/magnt-investigation-flow.svg:45
+msgctxt "figure:magnt-investigation-flow.svg"
 msgid "Follow-up question"
 msgstr ""
 

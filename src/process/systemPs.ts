@@ -23,8 +23,8 @@ export type SystemPs =
 export const describeSystemPs = (ps: SystemPs): string => {
   if (ps.source === "system") return `ps at ${ps.command}`;
   return ps.checkedLocations.length === 0
-    ? "ps from REA's PATH"
-    : `ps from REA's PATH (none of ${ps.checkedLocations.join(", ")} is executable)`;
+    ? "ps from magnt's PATH"
+    : `ps from magnt's PATH (none of ${ps.checkedLocations.join(", ")} is executable)`;
 };
 
 const executableFile = async (path: string): Promise<boolean> => {

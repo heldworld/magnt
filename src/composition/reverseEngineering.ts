@@ -33,7 +33,7 @@ export const createReverseEngineeringCommandPort = (
 ): ReverseEngineeringCommandPort => ({
   objdump: (input) =>
     selectCommand(
-      environment.REA_OBJDUMP_COMMAND ?? "objdump",
+      environment.MAGNT_OBJDUMP_COMMAND ?? "objdump",
       environment,
       platform,
       {
@@ -46,7 +46,7 @@ export const createReverseEngineeringCommandPort = (
     ),
   rizin: (input) =>
     selectCommand(
-      environment.REA_RIZIN_COMMAND ?? "rizin",
+      environment.MAGNT_RIZIN_COMMAND ?? "rizin",
       environment,
       platform,
       {

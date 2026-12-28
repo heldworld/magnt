@@ -132,7 +132,10 @@ cliTest(
 
     const output = await cli.run({
       arguments: ["inspect-keyed-archive", path, "--json"],
-      environment: { REA_LOG_LEVEL: "silent", REA_ANALYSIS_PROVIDER: "auto" },
+      environment: {
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_ANALYSIS_PROVIDER: "auto",
+      },
     });
 
     expect(output.exitCode).toBe(1);

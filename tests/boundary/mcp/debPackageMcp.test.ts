@@ -54,7 +54,7 @@ const connect = () =>
     serverOptions: {
       environment: {
         ...process.env,
-        REA_MCP_MAX_INPUT_ELEMENTS: process.env.REA_MCP_MAX_INPUT_ELEMENTS,
+        MAGNT_MCP_MAX_INPUT_ELEMENTS: process.env.MAGNT_MCP_MAX_INPUT_ELEMENTS,
       },
     },
     schemaValidator: schemaValidation,
@@ -371,7 +371,7 @@ mcpTest(
     );
     const environment = {
       ...testDeliveryEnvironment(process.env, "budgeted"),
-      REA_AGENT_RESULT_BUDGET_BYTES: "4096",
+      MAGNT_AGENT_RESULT_BUDGET_BYTES: "4096",
     };
     const client = await mcp.connect(
       createServer({ kind: "session", session }, { environment }),

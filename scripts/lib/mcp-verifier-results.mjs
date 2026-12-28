@@ -62,7 +62,7 @@ export const mcpTextValue = (result) => {
 const jsonValue = (result) => JSON.parse(mcpTextValue(result));
 
 /**
- * Sort canonical contract names using REA's code-point ordering.
+ * Sort canonical contract names using magnt's code-point ordering.
  * @param {Iterable<string>} names
  * @returns {string[]}
  */

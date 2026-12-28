@@ -34,7 +34,7 @@ assert(
   "Native Copilot CLI verifier requires POSIX; Windows is unverified",
 );
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const runtimeRoot = process.env.REA_VERIFY_RUNTIME_ROOT ?? repo;
+const runtimeRoot = process.env.MAGNT_VERIFY_RUNTIME_ROOT ?? repo;
 const [
   { TOOL_CONTRACTS, toolContract },
   { advertisedInputJsonSchema },
@@ -55,10 +55,10 @@ const [
     "advertisedToolPresentation",
   ]),
 ]);
-const command = process.env.REA_VERIFY_COPILOT_COMMAND ?? "copilot";
+const command = process.env.MAGNT_VERIFY_COPILOT_COMMAND ?? "copilot";
 const mode = process.argv[2] ?? "call";
-const model = process.env.REA_VERIFY_COPILOT_MODEL ?? "gpt-5.4";
-const wireModel = process.env.REA_VERIFY_COPILOT_WIRE_MODEL ?? model;
+const model = process.env.MAGNT_VERIFY_COPILOT_MODEL ?? "gpt-5.4";
+const wireModel = process.env.MAGNT_VERIFY_COPILOT_WIRE_MODEL ?? model;
 assert(
   ["chat", "call"].includes(mode),
   "Usage: verify-copilot-client.mjs [chat|call]",
@@ -113,13 +113,13 @@ await withVerifierCleanup(async () => {
       COPILOT_PROVIDER_WIRE_MODEL: wireModel,
       COPILOT_PROVIDER_MAX_PROMPT_TOKENS: "1000000",
       COPILOT_PROVIDER_MAX_OUTPUT_TOKENS: "4096",
-      REA_PROCESS_RUN_ID: verifier.run_id,
+      MAGNT_PROCESS_RUN_ID: verifier.run_id,
     };
     try {
       clientVersion = await readClientVersion(commands, command, environment);
     } catch (cause) {
       throw new Error(
-        `Copilot CLI preflight failed for ${command}; install Copilot CLI or set REA_VERIFY_COPILOT_COMMAND. ${String(cause)}`,
+        `Copilot CLI preflight failed for ${command}; install Copilot CLI or set MAGNT_VERIFY_COPILOT_COMMAND. ${String(cause)}`,
         { cause },
       );
     }
@@ -139,11 +139,11 @@ await withVerifierCleanup(async () => {
         );
         wireModels.push(body.model);
         if (tools.length === 0)
-          return { role: "assistant", content: "REA fixture title" };
+          return { role: "assistant", content: "magnt fixture title" };
         const analysis = tools.find((t) =>
           t.name.endsWith("analyze_javascript_application"),
         );
-        assert(analysis, "Copilot CLI must expose the REA analysis tool");
+        assert(analysis, "Copilot CLI must expose the magnt analysis tool");
         const prefix = analysis.name.slice(
           0,
           -"analyze_javascript_application".length,
@@ -154,7 +154,7 @@ await withVerifierCleanup(async () => {
         assert.deepEqual(
           reaTools.map((t) => t.name).sort(),
           expected,
-          "Copilot CLI must forward the complete REA catalog",
+          "Copilot CLI must forward the complete magnt catalog",
         );
         if (schemasChecked === 0) {
           for (const tool of reaTools) {
@@ -201,7 +201,10 @@ await withVerifierCleanup(async () => {
         }
         if (mode === "chat" || evidenceSeen) {
           finalSeen = true;
-          return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+          return {
+            role: "assistant",
+            content: "MAGNT_CLIENT_COMPATIBILITY_OK",
+          };
         }
         assert(
           requestIndex <= 8,
@@ -217,7 +220,7 @@ await withVerifierCleanup(async () => {
         }
         assert(
           skillLoaded,
-          "Copilot CLI must load the installed personal REA skill",
+          "Copilot CLI must load the installed personal magnt skill",
         );
         const spilled = replies.find(
           (message) =>
@@ -286,7 +289,7 @@ await withVerifierCleanup(async () => {
       });
       await writeFile(join(lab, `${name}.stdout`), result.stdout);
       await writeFile(join(lab, `${name}.stderr`), result.stderr);
-      if (name === "mcp-list") assert(result.stdout.includes("rea"));
+      if (name === "mcp-list") assert(result.stdout.includes("magnt"));
       if (name === "skill-list")
         assert(result.stdout.includes("reverse-engineer-anything"));
     }
@@ -305,13 +308,13 @@ await withVerifierCleanup(async () => {
             model,
             "--allow-tool=skill",
             "--allow-tool=read",
-            "--allow-tool=rea(analyze_javascript_application)",
+            "--allow-tool=magnt(analyze_javascript_application)",
             "--add-dir",
             target,
             "--prompt",
             mode === "chat"
               ? "Say hello briefly."
-              : `Use the REA skill and tools to analyze the JavaScript directory ${target}. Report the result.`,
+              : `Use the magnt skill and tools to analyze the JavaScript directory ${target}. Report the result.`,
           ],
           {
             env: { ...environment, COPILOT_PROVIDER_BASE_URL: fixture.baseUrl },
@@ -340,7 +343,7 @@ await withVerifierCleanup(async () => {
       events.some(
         (event) =>
           event.type === "assistant.message" &&
-          event.data.content === "REA_CLIENT_COMPATIBILITY_OK",
+          event.data.content === "MAGNT_CLIENT_COMPATIBILITY_OK",
       ),
       "Copilot must finish with the expected native assistant message",
     );

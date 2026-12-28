@@ -291,8 +291,8 @@ describe("Ghidra ARM client import wiring", () => {
         ...(mode === "pinned"
           ? {}
           : {
-              REA_GHIDRA_LANGUAGE_ID: "ARM:LE:32:Cortex",
-              REA_GHIDRA_COMPILER_SPEC_ID: "default",
+              MAGNT_GHIDRA_LANGUAGE_ID: "ARM:LE:32:Cortex",
+              MAGNT_GHIDRA_COMPILER_SPEC_ID: "default",
             }),
       });
       if (!selected.ok) throw selected.error;
@@ -308,7 +308,7 @@ describe("Ghidra ARM client import wiring", () => {
             start: () =>
               Promise.resolve(
                 ok({
-                  name: "REA Ghidra bridge" as const,
+                  name: "magnt Ghidra bridge" as const,
                   run_id: "11111111-1111-4111-8111-111111111111",
                   profile_digest: options.profileDigest,
                   provider: { id: "ghidra" as const, version: "12.1.4" },

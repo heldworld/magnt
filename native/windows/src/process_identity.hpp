@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace rea {
+namespace magnt {
 
 namespace process_identity {
 

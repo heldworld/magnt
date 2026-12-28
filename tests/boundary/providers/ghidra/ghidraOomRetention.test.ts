@@ -58,7 +58,7 @@ const failedOperation = async (
   };
   const config = parseConfig({
     GHIDRA_INSTALL_DIR: "/fixture/ghidra",
-    REA_GHIDRA_STARTUP_TIMEOUT_MS: String(options.startupTimeoutMs ?? 10_000),
+    MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: String(options.startupTimeoutMs ?? 10_000),
   });
   if (!config.ok) throw config.error;
   const provider = new GhidraProvider(
@@ -231,7 +231,7 @@ describe.skipIf(process.platform === "win32")(
           },
         },
       });
-      expect(projected.remediation.action).not.toContain("rea doctor");
+      expect(projected.remediation.action).not.toContain("magnt doctor");
     });
 
     it("keeps the cgroup evidence while a sampled file's failed close is retained", async () => {
@@ -266,7 +266,7 @@ describe.skipIf(process.platform === "win32")(
       const projected = await failedOperation("sigkill_tools");
       expect(projected.code).toBe("execution_failure");
       expect(projected.message).toContain("SIGKILL");
-      expect(projected.message).not.toContain("rea doctor");
+      expect(projected.message).not.toContain("magnt doctor");
       expect(projected.details).toMatchObject({
         diagnostics: { exit_signal: "SIGKILL" },
       });

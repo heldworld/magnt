@@ -10,7 +10,7 @@ import { RegularFileCleanupFailure } from "../filesystem/OwnedRegularFile.js";
 it("retains a failed kernel file close for the caller to retry", async () => {
   const directory = await createTestTempDirectory("rea-cgroup-retained-");
   const path = join(directory, "cgroup");
-  await writeFile(path, "0::/jobs/rea\n");
+  await writeFile(path, "0::/jobs/magnt\n");
   const failure = new Error("close denied");
   const close = vi
     .spyOn(OwnedFileHandle.prototype, "close")
@@ -61,14 +61,14 @@ const procPaths = (root: string) => ({
 
 const cgroupTree = async (
   files: Readonly<Record<string, string>>,
-  membership = "0::/jobs/rea\n",
+  membership = "0::/jobs/magnt\n",
   mountRoot = "/jobs",
 ) => {
   const root = await createTestTempDirectory("rea-cgroup-");
   const mountPoint = join(root, "cgroup");
-  await mkdir(join(mountPoint, "rea"), { recursive: true });
+  await mkdir(join(mountPoint, "magnt"), { recursive: true });
   for (const [name, text] of Object.entries(files))
-    await writeFile(join(mountPoint, "rea", name), text);
+    await writeFile(join(mountPoint, "magnt", name), text);
   const options = procPaths(root);
   await writeFile(options.procCgroupPath, membership);
   await writeFile(
@@ -79,10 +79,10 @@ const cgroupTree = async (
 };
 
 it.each([
-  { membership: "12:memory:/jobs/rea\n", mountRoot: "/jobs" },
-  { membership: "0::/jobs/rea\n0::/jobs/rea\n", mountRoot: "/jobs" },
-  { membership: "0::jobs/rea\n", mountRoot: "jobs" },
-  { membership: "0::/jobs/rea/../rea\n", mountRoot: "/jobs" },
+  { membership: "12:memory:/jobs/magnt\n", mountRoot: "/jobs" },
+  { membership: "0::/jobs/magnt\n0::/jobs/magnt\n", mountRoot: "/jobs" },
+  { membership: "0::jobs/magnt\n", mountRoot: "jobs" },
+  { membership: "0::/jobs/magnt/../magnt\n", mountRoot: "/jobs" },
 ])(
   "rejects invalid cgroup membership $membership",
   async ({ membership, mountRoot }) => {
@@ -98,10 +98,10 @@ it.each([
 it("selects the v2 membership among v1 rows", async () => {
   const options = await cgroupTree(
     { "memory.events": events(1) },
-    "12:memory:/docker/abc\n0::/jobs/rea\n",
+    "12:memory:/docker/abc\n0::/jobs/magnt\n",
   );
   await expect(readLinuxCgroupMemoryState(options)).resolves.toMatchObject({
-    path: "/jobs/rea",
+    path: "/jobs/magnt",
     oomKills: 1,
   });
 });
@@ -119,23 +119,23 @@ it("selects the closest covering cgroup2 mount and decodes escaped mount paths",
   const root = await createTestTempDirectory("rea-cgroup-mounts-");
   const full = join(root, "full");
   const subtree = join(root, "cgroup root");
-  await mkdir(join(full, "jobs", "rea"), { recursive: true });
-  await mkdir(join(subtree, "rea"), { recursive: true });
-  await writeFile(join(full, "jobs", "rea", "memory.events"), events(9));
-  await writeFile(join(subtree, "rea", "memory.events"), events(1));
+  await mkdir(join(full, "jobs", "magnt"), { recursive: true });
+  await mkdir(join(subtree, "magnt"), { recursive: true });
+  await writeFile(join(full, "jobs", "magnt", "memory.events"), events(9));
+  await writeFile(join(subtree, "magnt", "memory.events"), events(1));
   const options = procPaths(root);
   const { procCgroupPath, procMountInfoPath } = options;
-  await writeFile(procCgroupPath, "0::/jobs/rea\n");
+  await writeFile(procCgroupPath, "0::/jobs/magnt\n");
   await writeFile(
     procMountInfoPath,
     [
       mountInfoRow("/", full),
       mountInfoRow("/jobs", subtree.replaceAll(" ", "\\040")),
-      mountInfoRow("/jobs/rea", join(root, "ignored"), "cgroup"),
+      mountInfoRow("/jobs/magnt", join(root, "ignored"), "cgroup"),
     ].join("\n"),
   );
   await expect(readLinuxCgroupMemoryState(options)).resolves.toMatchObject({
-    path: "/jobs/rea",
+    path: "/jobs/magnt",
     oomKills: 1,
   });
 
@@ -147,9 +147,9 @@ it("selects the closest covering cgroup2 mount and decodes escaped mount paths",
   });
 
   await writeFile(procMountInfoPath, mountInfoRow("/", full));
-  await writeFile(procCgroupPath, "0::/jobs/rea\n");
+  await writeFile(procCgroupPath, "0::/jobs/magnt\n");
   await expect(readLinuxCgroupMemoryState(options)).resolves.toMatchObject({
-    path: "/jobs/rea",
+    path: "/jobs/magnt",
     oomKills: 9,
   });
 
@@ -161,9 +161,9 @@ it("selects the closest covering cgroup2 mount and decodes escaped mount paths",
   });
 
   await writeFile(procMountInfoPath, mountInfoRow("/jobs", full));
-  await mkdir(join(full, ".2", "rea"), { recursive: true });
-  await writeFile(join(full, ".2", "rea", "memory.events"), events(5));
-  await writeFile(procCgroupPath, "0::/jobs2/rea\n");
+  await mkdir(join(full, ".2", "magnt"), { recursive: true });
+  await writeFile(join(full, ".2", "magnt", "memory.events"), events(5));
+  await writeFile(procCgroupPath, "0::/jobs2/magnt\n");
   await expect(readLinuxCgroupMemoryState(options)).resolves.toBeUndefined();
   await writeFile(procCgroupPath, "0::/jobs\n");
   await writeFile(procMountInfoPath, "");
@@ -183,7 +183,7 @@ it.each([
       ...(token === undefined ? {} : { "memory.max": token }),
     });
     await expect(readLinuxCgroupMemoryState(options)).resolves.toEqual({
-      path: "/jobs/rea",
+      path: "/jobs/magnt",
       oomKills: 0,
       memoryMax,
     });
@@ -195,7 +195,7 @@ it("is unavailable without memory.events or Linux", async () => {
   await expect(readLinuxCgroupMemoryState(noEvents)).resolves.toBeUndefined();
   const outside = await cgroupTree(
     { "memory.events": events(0) },
-    "0::/system.slice/rea.service\n",
+    "0::/system.slice/magnt.service\n",
   );
   await expect(readLinuxCgroupMemoryState(outside)).resolves.toBeUndefined();
   const linux = await cgroupTree({ "memory.events": events(0) });

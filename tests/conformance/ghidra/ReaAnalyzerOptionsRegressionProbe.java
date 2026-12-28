@@ -4,7 +4,7 @@ import ghidra.program.model.listing.Program;
 public final class ReaAnalyzerOptionsRegressionProbe extends HeadlessScript {
     @Override
     public void run() throws Exception {
-        println("REA_ANALYZER_OPTIONS_PROBE_ENTER");
+        println("MAGNT_ANALYZER_OPTIONS_PROBE_ENTER");
         String[] arguments = getScriptArgs();
         if (arguments.length != 1 || arguments[0].isBlank()) {
             throw new IllegalArgumentException("Expected one analyzer name");
@@ -15,8 +15,8 @@ public final class ReaAnalyzerOptionsRegressionProbe extends HeadlessScript {
         if (!"false".equals(enabled)) {
             throw new IllegalStateException("Analyzer option is not disabled: " + name);
         }
-        println("REA_ANALYZER_OPTIONS_DISABLED_OK " + name);
-        println("REA_ANALYZER_OPTIONS_REPORT " +
-            currentProgram.getOptions(Program.PROGRAM_INFO).getString("REA disabled analyzers", null));
+        println("MAGNT_ANALYZER_OPTIONS_DISABLED_OK " + name);
+        println("MAGNT_ANALYZER_OPTIONS_REPORT " +
+            currentProgram.getOptions(Program.PROGRAM_INFO).getString("magnt disabled analyzers", null));
     }
 }

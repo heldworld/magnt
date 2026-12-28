@@ -66,14 +66,14 @@ function setupLanguageTest(t, preferences) {
   const links = editions.map((code) => ({
     ...fixtureElement(),
     dataset: { language: code },
-    href: `https://rea.example/${code}/`,
+    href: `https://magnt.example/${code}/`,
     lang: code,
     getAttribute: () => (code === "en" ? "true" : null),
   }));
   const resource = {
     ...fixtureElement(),
     dataset: { language: "python" },
-    href: "https://rea.example/demo.py#download",
+    href: "https://magnt.example/demo.py#download",
   };
   const focusPicker = t.mock.fn();
   const remember = t.mock.fn();
@@ -194,12 +194,12 @@ await test("only picker choices save a language and carry the current fragment",
   const { links, resource, remember } = setupLanguageTest(t, ["en"]);
   await import("./public/assets/i18n.js?language-tagged-download");
   resource.click?.();
-  assert.equal(resource.href, "https://rea.example/demo.py#download");
+  assert.equal(resource.href, "https://magnt.example/demo.py#download");
   assert.equal(remember.mock.callCount(), 0);
 
   const hindi = links.find((link) => link.dataset.language === "hi");
   hindi.click(new Event("click"));
-  assert.equal(hindi.href, "https://rea.example/hi/#source");
+  assert.equal(hindi.href, "https://magnt.example/hi/#source");
   assert.deepEqual(remember.mock.calls[0].arguments, ["rea-language", "hi"]);
 });
 

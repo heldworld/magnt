@@ -4,7 +4,7 @@ Use `inspect_model_artifact` (CLI: `inspect-model-artifact`) to inspect a local
 GGUF v2/v3 file, a safetensors file or shard index, a PyTorch checkpoint (`.pt`, `.pth`, `.ckpt` or
 `.bin`, in the ZIP layout or the legacy `torch.save` layout) or a pickle stream.
 Detection uses content, including GGUF byte order, rather than its extension.
-REA does not load a model, interpret weights, run inference, unpickle, import
+magnt does not load a model, interpret weights, run inference, unpickle, import
 Python, open external-data references or use the network. See
 [PyTorch checkpoints and pickle streams](#pytorch-checkpoints-and-pickle-streams).
 
@@ -40,7 +40,7 @@ precision remain `malformed`.
 If a checkout contains a Git LFS pointer in place of the model, inspection
 reports `failure_kind: "unsupported"`. The reason gives the object ID and
 declared size in bytes. Materialize the file in your checkout and retry.
-REA only reads the selected pointer file. It does not fetch the object or
+magnt only reads the selected pointer file. It does not fetch the object or
 look in the local LFS cache.
 
 Once the opening JSON brace identifies a safetensors header, a declared header
@@ -58,8 +58,8 @@ Git LFS pointer or opening brace after the length prefix fail as
 `unrecognized`. This includes empty files and plain text notes.
 
 ```bash
-rea inspect-model-artifact /absolute/path/model.gguf --json
-rea inspect-model-artifact /absolute/path/model.safetensors --hash full --json
+magnt inspect-model-artifact /absolute/path/model.gguf --json
+magnt inspect-model-artifact /absolute/path/model.safetensors --hash full --json
 ```
 
 The CLI returns complete Evidence inline when it fits the
@@ -69,7 +69,7 @@ with `--hash full`. Use `--detail complete` to read `normalized_result.tensors`
 inline. To print a summary and save the complete Evidence separately:
 
 ```bash
-rea inspect-model-artifact /absolute/path/model.gguf \
+magnt inspect-model-artifact /absolute/path/model.gguf \
   --detail summary --evidence_output /absolute/path/model-evidence.json --json
 ```
 
@@ -79,7 +79,7 @@ Inspect a local [Hugging Face shard index](https://huggingface.co/docs/transform
 to find which file declares a tensor.
 
 ```bash
-rea inspect-model-artifact model.safetensors.index.json --detail complete --json
+magnt inspect-model-artifact model.safetensors.index.json --detail complete --json
 ```
 
 For `format: "safetensors-index"`, `normalized_result.shard_index` reports
@@ -107,11 +107,11 @@ If `weight_map` maps
 from the model directory.
 
 ```bash
-rea inspect-model-artifact model-00002-of-00002.safetensors --detail complete --hash full --json
+magnt inspect-model-artifact model-00002-of-00002.safetensors --detail complete --hash full --json
 ```
 
 Check `normalized_result.tensors` for `output.weight`. The tensor list and
-full-file SHA-256 cover only the selected shard. REA does not follow the
+full-file SHA-256 cover only the selected shard. magnt does not follow the
 index or check whether the other shards are present.
 
 ## Identity and reads
@@ -129,7 +129,7 @@ directory, before any padding.
 
 For example, compare three GGUF v3 files with zero metadata rows,
 zero tensors and the default 32-byte alignment. Each directory ends
-at byte 24. Running `rea inspect-model-artifact sample.gguf --json`
+at byte 24. Running `magnt inspect-model-artifact sample.gguf --json`
 on each file distinguishes an absent padding region from a short one.
 
 | File size | Result                             | `tensor_data_offset` |
@@ -189,7 +189,7 @@ The specification limits tensor names to 64 bytes. stable-diffusion.cpp
 [raises that limit](https://github.com/leejet/stable-diffusion.cpp/blob/master/CMakeLists.txt)
 and keeps names such as
 `model.diffusion_model.output_blocks.11.1.transformer_blocks.0.attn2.to_out.0.weight`
-when it converts a Stable Diffusion checkpoint. REA reads longer names within
+when it converts a Stable Diffusion checkpoint. magnt reads longer names within
 the existing header and report allowances. It adds a limitation when a name
 is longer than 64 bytes because programs that keep the default ggml limit
 cannot load the file.
@@ -208,7 +208,7 @@ Q8_1 (type ID 9) has two released layouts: 40 bytes per 32 elements in
 and 36 bytes in the pinned
 [modern ggml layout](https://github.com/ggml-org/ggml/blob/da8e2a54b919557b816b1c2beb432ccb766f7ce0/src/ggml-common.h#L242-L253). Both use GGUF v3 and
 quantization version 2, so those declarations do not select a storage layout.
-REA retains the known type, shape, parameter count and starting offsets, with
+magnt retains the known type, shape, parameter count and starting offsets, with
 `byte_length: null`, `storage_validation: "unknown"`, partial storage/range
 coverage and an explicit limitation for nonempty Q8_1 tensors. Per-type and
 overall byte totals remain unknown where affected. Padding, the next tensor's
@@ -243,7 +243,7 @@ does not identify individual tensor types: the quantizer
 The [writer pads each payload](https://github.com/ggml-org/llama.cpp/blob/57ad015dc3011b046ed5a23186c86ea55f987c54/ggml.c#L19549-L19565)
 to the default 32-byte alignment; the final column shows why even the same file
 extents need not distinguish these layouts.
-REA preserves each K type's name and enforces the common 64-element row
+magnt preserves each K type's name and enforces the common 64-element row
 multiple, which does not establish a storage block size. Nonempty K tensor
 lengths and affected totals are unknown, including common modern files.
 Empty K tensors still have derived zero-byte storage.
@@ -266,7 +266,7 @@ Integer IDs also shifted each time IQ types were added. These released
 [Upstream PR 6050](https://github.com/ggml-org/llama.cpp/pull/6050) later pinned
 integer values explicitly. Modern IDs 16–23 mean IQ2_XXS, IQ2_XS, IQ3_XXS,
 IQ1_S, IQ4_NL, IQ3_S, IQ2_S and IQ4_XS, respectively. Thus every ID 16–25 has
-multiple released meanings. REA keeps its numeric `type_id`, uses
+multiple released meanings. magnt keeps its numeric `type_id`, uses
 `AMBIGUOUS_<id>` for `type`, and records the released candidate names in a
 limitation. Nonempty byte lengths are unknown. Empty declarations still derive
 zero-byte storage, while their textual identity remains ambiguous. Type filters
@@ -277,7 +277,7 @@ does not establish compatibility with every producer fork or future revision.
 The inventory does not select a historical layout from model names, global
 file types, padding or guessed producer provenance. A source revision together
 with its build configuration can establish an external layout fact; these
-headers do not carry that identification, and REA currently has no layout
+headers do not carry that identification, and magnt currently has no layout
 selection input. Authored regression fixtures use the source-derived sizes
 above; historical executables were not run.
 
@@ -412,7 +412,7 @@ or bundle. For example, read a tensor directly from the single-record bundle
 created by the CLI summary command above:
 
 ```sh
-rea inspect-analysis-view '{
+magnt inspect-analysis-view '{
   "source": {"kind": "evidence-file", "path": "/absolute/path/model-evidence.json"},
   "view": {"kind": "model-artifact", "collection": "tensors",
            "names": ["output.weight"], "fields": ["name", "shape"]}
@@ -461,7 +461,7 @@ operation.
 
 ## PyTorch checkpoints and pickle streams
 
-REA walks pickle opcodes (protocols 0–5) statically. It never unpickles, imports
+magnt walks pickle opcodes (protocols 0–5) statically. It never unpickles, imports
 a module, calls a callable or constructs an object; every value is a static
 model of what loading would build. Detection is by content: a ZIP local header,
 or a pickle `PROTO` opcode for protocol 2–5, when the bytes are not a
@@ -490,7 +490,7 @@ past the end of the file is also `truncated`, with `details.format` set to
 available and 317 required bytes.
 
 `torch.save` writes each entry's size in a data descriptor after the entry's
-data. For these entries REA searches the data for a descriptor whose compressed
+data. For these entries magnt searches the data for a descriptor whose compressed
 size matches its position and that is followed by another ZIP record or the end
 of the file. It recognizes 32-bit and ZIP64 descriptors, with or without the
 optional signature. At the end of the file, an unsigned descriptor must
@@ -510,7 +510,7 @@ the end records, and stops when the request is cancelled.
   archive prefix. `pytorch.records` lists `data.pkl`, `version` (or
   `.data/version`), `byteorder`, `.data/serialization_id`, `.format_version`,
   `.storage_alignment`, unreferenced `data/<key>` records and any other record,
-  with small text values. REA reads recognized text records up to 4,096 bytes
+  with small text values. magnt reads recognized text records up to 4,096 bytes
   and trims their values except for `byteorder`. An inspected `byteorder`
   record must contain exactly `little` or `big`. Values such as `little\n`,
   ` little`, or `Big` are reported as `malformed`. An absent record or one
@@ -519,13 +519,13 @@ the end records, and stops when the request is cancelled.
   for archives that omit the record. `version` and `alignment` come from the
   `version` and `.storage_alignment` records. `header_length` and
   `header_sha256` cover the uncompressed `data.pkl` record, and header-mode
-  `bytes_read` counts the record bytes REA read, not
+  `bytes_read` counts the record bytes magnt read, not
   ZIP directory reads. Storage bytes are records, so tensor `file_offset` and
   `tensor_data_offset` are `null`, `data_offset` is relative to the storage
   record and `source_offset` is relative to `data.pkl`. A storage that the
   pickle references but the archive lacks is malformed. A TorchScript archive
   can also contain a `constants.pkl` stream and related `constants/<key>`
-  storage records. REA skips that stream and its storage records. When the
+  storage records. magnt skips that stream and its storage records. When the
   stream is present, `coverage.storage_sizes` and `coverage.tensor_ranges`
   are `partial` and a limitation names the stream. Tensor rows from
   `data.pkl` are still reported.
@@ -582,7 +582,7 @@ records a separate request to call it. The reference count in
 serve as a call count.
 
 Unpicklers refuse an extension code of 0, and read an `EXT4` code of 2^31 or more as negative and
-refuse it too; REA reports both as malformed.
+refuse it too; magnt reports both as malformed.
 This is an observation of what the stream states, not a malware verdict: an
 allow-listed name is not proof of safety, and a foreign name is not proof of
 intent.
@@ -598,12 +598,12 @@ typed storage class, such as `float8_e4m3fn`, `uint16` and `complex32`, through
 `type` is that dtype, or its global name with unknown byte lengths when the
 dtype is unknown; its offset and stride count elements of that dtype.
 
-For `_rebuild_qtensor`, REA reads `qint8`, `quint8` and `qint32` storage with
+For `_rebuild_qtensor`, magnt reads `qint8`, `quint8` and `qint32` storage with
 per-tensor or per-channel affine quantization. A slice retains its byte offset
 and the span implied by its shape and stride. For example, a contiguous
 two-by-three `qint32` weight at storage offset 2 starts at byte 8 and spans
 24 bytes. Per-channel scale and zero-point tensors keep their own rows.
-The checks cover storage ranges only. REA does not dequantize weights or
+The checks cover storage ranges only. magnt does not dequantize weights or
 validate the numerical calibration parameters.
 
 `byte_length` is the storage span the shape and stride cover, and an extent

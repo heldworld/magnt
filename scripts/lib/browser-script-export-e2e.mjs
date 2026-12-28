@@ -25,7 +25,7 @@ import {
 
 export async function verifyBrowserScriptExport(
   executable,
-  entrypoint = fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+  entrypoint = fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
   attachment,
 ) {
   let site;
@@ -37,7 +37,7 @@ export async function verifyBrowserScriptExport(
     root = await mkdtemp(join(tmpdir(), "rea-browser-script-export-"));
     const env = {
       ...process.env,
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
       HOPPER_LAUNCHER_PATH: "/rea-unconfigured-provider/hopper",
     };
     const cli = exportCli(entrypoint, env);

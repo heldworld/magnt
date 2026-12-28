@@ -104,7 +104,7 @@ const fixture = async (existingRoot?: string) => {
   };
 };
 
-it.each(["legacy marker", "earlier REA release", "edited bridge"] as const)(
+it.each(["legacy marker", "earlier magnt release", "edited bridge"] as const)(
   "refuses a Hopper snapshot from %s before engine creation and recovers without rewriting it",
   async (change) => {
     const f = await fixture();
@@ -125,7 +125,7 @@ it.each(["legacy marker", "earlier REA release", "edited bridge"] as const)(
         : {
             producer: {
               ...hopperProducerIdentity(),
-              ...(change === "earlier REA release"
+              ...(change === "earlier magnt release"
                 ? { rea_version: "0.0.0-earlier" }
                 : { sources_sha256: "0".repeat(64) }),
             },

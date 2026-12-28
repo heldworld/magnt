@@ -121,7 +121,7 @@ const modifiedPluginRefusal = (): AnalysisCapabilityUnavailableError => {
   return new AnalysisCapabilityUnavailableError(
     "cutter",
     "cutter_command",
-    "The Cutter session runs a REA plugin whose source differs from the packaged plugin, so its protocol cannot be trusted to match this REA release.",
+    "The Cutter session runs a magnt plugin whose source differs from the packaged plugin, so its protocol cannot be trusted to match this magnt release.",
     { remediationAction: remediation, userMessage: remediation },
   );
 };
@@ -311,7 +311,7 @@ export class CutterBridgeClient {
       ? undefined
       : launchRequest.error;
     this.#read = options.read;
-    const configured = environment.REA_CUTTER_BRIDGE_DIR;
+    const configured = environment.MAGNT_CUTTER_BRIDGE_DIR;
     const localAppData = environment.LOCALAPPDATA;
     this.#platform = options.platform ?? HOST_PLATFORM.platform;
     this.#windowsPrivateReader =
@@ -357,7 +357,7 @@ export class CutterBridgeClient {
     if (this.#launchRequestBytes === undefined)
       throw (
         this.#launchRequestError ??
-        new ConfigurationError("Invalid REA environment configuration")
+        new ConfigurationError("Invalid magnt environment configuration")
       );
     return this.#launchRequestBytes;
   }
@@ -405,7 +405,7 @@ export class CutterBridgeClient {
           return undefined;
         }
         // Classify outside the per-peer catch: an unreadable packaged plugin
-        // is REA's own failure and must not read as an absent session.
+        // is magnt's own failure and must not read as an absent session.
         const bridgeSource = cutterBridgeSource(
           descriptor.bridge_source_sha256,
           "list_cutter_sessions",
@@ -1263,10 +1263,10 @@ const resolveBridgeDirectory = (
     return configured;
   }
   return platform === "win32" && localAppData
-    ? join(localAppData, "REA", "CutterBridge")
+    ? join(localAppData, "magnt", "CutterBridge")
     : platform === "win32"
-      ? join(homeDirectory, ".cache", "rea", "cutter-bridge")
-      : appendCallerPath(homeDirectory, ".cache/rea/cutter-bridge", platform);
+      ? join(homeDirectory, ".cache", "magnt", "cutter-bridge")
+      : appendCallerPath(homeDirectory, ".cache/magnt/cutter-bridge", platform);
 };
 
 class CutterDiscoveryFailure extends Error {

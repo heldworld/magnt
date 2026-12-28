@@ -31,7 +31,7 @@ it.each(["compact"] as const)(
       await connectGhidraMcp(
         "ghidra-containing-instruction",
         () => Promise.resolve(ok(observed)),
-        { environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
+        { environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
       ),
     );
     const result = await harness.mcp.callTool({
@@ -146,7 +146,7 @@ it.each(["compact"] as const)(
       await connectGhidraMcp(
         "ghidra-containing-data",
         () => Promise.resolve(ok(observed)),
-        { environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
+        { environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
       ),
     );
     const result = await harness.mcp.callTool({

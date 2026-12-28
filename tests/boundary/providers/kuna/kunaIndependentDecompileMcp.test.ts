@@ -32,9 +32,9 @@ it("runs a cold independent request without starting a project export", async ()
   const target = await writeKunaTarget(root);
   const provider = new KunaProvider(
     {
-      REA_KUNA_COMMAND: kuna,
-      REA_KUNA_CACHE_DIR: join(root, "cache"),
-      REA_KUNA_TIMEOUT_MS: "10000",
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+      MAGNT_KUNA_TIMEOUT_MS: "10000",
     },
     { platform: process.platform },
   );
@@ -151,7 +151,7 @@ it.each(["compact"] as const)(
     const kuna = await writeFakeKuna(root, { functions: FUNCTIONS });
     const target = await writeKunaTarget(root);
     const provider = new KunaProvider(
-      { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: join(root, "cache") },
+      { MAGNT_KUNA_COMMAND: kuna, MAGNT_KUNA_CACHE_DIR: join(root, "cache") },
       { platform: process.platform },
     );
     const session = composeBinarySession(
@@ -163,8 +163,8 @@ it.each(["compact"] as const)(
       serverOptions: {
         environment: {
           ...process.env,
-          REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-          REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+          MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+          MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
         },
       },
     });
@@ -246,9 +246,9 @@ it("retains the independent run slot until an unproven stop is resolved", async 
   const unproven = unprovenCleanupLauncher("decompile");
   const provider = new KunaProvider(
     {
-      REA_KUNA_COMMAND: kuna,
-      REA_KUNA_CACHE_DIR: join(root, "cache"),
-      REA_KUNA_TIMEOUT_MS: "10000",
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+      MAGNT_KUNA_TIMEOUT_MS: "10000",
     },
     {
       platform: process.platform,

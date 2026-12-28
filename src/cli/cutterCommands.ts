@@ -22,7 +22,7 @@ export const registerCutterCommands = (
     contractNamed(CUTTER_TOOL_CONTRACTS, "list_cutter_sessions"),
     {
       description:
-        "List live Cutter instances connected through the REA Python plugin bridge",
+        "List live Cutter instances connected through the magnt Python plugin bridge",
     },
     (_input, { operation, signal }) => {
       const cutter = createCutter();

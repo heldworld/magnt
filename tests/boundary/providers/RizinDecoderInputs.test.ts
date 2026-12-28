@@ -52,7 +52,7 @@ const runRizin = async (
   const { client } = await createProviderEnvironmentMcpHarness({
     directory,
     clientName: "real-rizin-decoder-inputs",
-    serverOptions: { environment: { REA_RIZIN_COMMAND: rizin! } },
+    serverOptions: { environment: { MAGNT_RIZIN_COMMAND: rizin! } },
   });
   const path = join(directory, "image.bin");
   await writeFile(path, image);
@@ -235,7 +235,7 @@ it.skipIf(rizin === undefined)(
     const { client } = await createProviderEnvironmentMcpHarness({
       directory,
       clientName: "real-rizin-decoder-widths",
-      serverOptions: { environment: { REA_RIZIN_COMMAND: rizin! } },
+      serverOptions: { environment: { MAGNT_RIZIN_COMMAND: rizin! } },
     });
     const path = join(directory, "image.bin");
     await writeFile(path, THUMB_RETURNS);

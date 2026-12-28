@@ -20,7 +20,7 @@ const writePackageDispatcher = async (
     "node_modules",
     PRODUCT_IDENTITY.packageName,
   );
-  const script = join(packageRoot, "scripts", "rea.mjs");
+  const script = join(packageRoot, "scripts", "magnt.mjs");
   await mkdir(dirname(script), { recursive: true });
   await writeFile(script, contents);
   return { packageRoot, script };
@@ -51,15 +51,15 @@ describe("npm CMD registration ownership", () => {
   });
 
   it.each(["legacy", "v9"] as const)(
-    "reads the script an npm rea.cmd shim launches (%s)",
+    "reads the script an npm magnt.cmd shim launches (%s)",
     async (template) => {
       const root = await createTestTempDirectory("rea-cmd-shim-");
       const { script } = await writePackageDispatcher(root);
-      const cmd = join(root, "rea.cmd");
+      const cmd = join(root, "magnt.cmd");
       await writeFile(
         cmd,
         npmCmdShim(
-          `node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs`,
+          `node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs`,
           template,
         ),
       );
@@ -107,17 +107,19 @@ describe("npm CMD registration ownership", () => {
                     : PRODUCT_IDENTITY.packageName,
                 bin: {
                   [PRODUCT_IDENTITY.cliBinary]:
-                    manifest === "wrong-bin" ? "other.mjs" : "scripts/rea.mjs",
+                    manifest === "wrong-bin"
+                      ? "other.mjs"
+                      : "scripts/magnt.mjs",
                 },
               }),
         );
       const current = join(root, "selected.mjs");
       await writeFile(current, "// selected dispatcher\n");
-      const cmd = join(root, "rea.cmd");
+      const cmd = join(root, "magnt.cmd");
       await writeFile(
         cmd,
         npmCmdShim(
-          `node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs`,
+          `node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs`,
           template,
         ),
       );
@@ -150,11 +152,11 @@ describe("npm CMD registration ownership", () => {
         directory,
         "// selected dispatcher\n",
       );
-      const cmd = join(directory, "rea.cmd");
+      const cmd = join(directory, "magnt.cmd");
       await writeFile(
         cmd,
         npmCmdShim(
-          `node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs`,
+          `node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs`,
           template,
         ),
       );
@@ -165,18 +167,18 @@ describe("npm CMD registration ownership", () => {
   );
 
   it.each(["rem", "@rem"] as const)(
-    "ignores %s comments when reading an npm rea.cmd shim",
+    "ignores %s comments when reading an npm magnt.cmd shim",
     async (comment) => {
       const root = await createTestTempDirectory("rea-cmd-rem-");
       const { script } = await writePackageDispatcher(root);
       const foreign = join(root, "other.mjs");
       await writeFile(foreign, "// foreign\n");
-      const cmd = join(root, "rea.cmd");
+      const cmd = join(root, "magnt.cmd");
       await writeFile(
         cmd,
         [
           "@ECHO off",
-          `${comment} "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs"`,
+          `${comment} "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs"`,
           `endLocal & "%_prog%"  "%dp0%\\other.mjs" %*`,
           "",
         ].join("\r\n"),
@@ -190,12 +192,12 @@ describe("npm CMD registration ownership", () => {
   it("ignores echoed npm launch text when a later launch is foreign", async () => {
     const root = await createTestTempDirectory("rea-cmd-echo-");
     const { script } = await writePackageDispatcher(root);
-    const cmd = join(root, "rea.cmd");
+    const cmd = join(root, "magnt.cmd");
     await writeFile(
       cmd,
       [
         "@ECHO off",
-        `echo "%_prog%" "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs" %*`,
+        `echo "%_prog%" "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs" %*`,
         `endLocal & "%_prog%"  "%dp0%\\other.mjs" %*`,
         "",
       ].join("\r\n"),
@@ -208,12 +210,12 @@ describe("npm CMD registration ownership", () => {
   it("ignores conditional echo of npm launch text before a foreign launch", async () => {
     const root = await createTestTempDirectory("rea-cmd-if-echo-");
     const { script } = await writePackageDispatcher(root);
-    const cmd = join(root, "rea.cmd");
+    const cmd = join(root, "magnt.cmd");
     await writeFile(
       cmd,
       [
         "@ECHO off",
-        `if errorlevel 1 echo "%_prog%" "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs" %*`,
+        `if errorlevel 1 echo "%_prog%" "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs" %*`,
         `endLocal & "%_prog%"  "%dp0%\\other.mjs" %*`,
         "",
       ].join("\r\n"),
@@ -223,10 +225,10 @@ describe("npm CMD registration ownership", () => {
     );
   });
 
-  it("keeps rea.cmd wrappers unknown when launches are chained or followed by other commands", async () => {
+  it("keeps magnt.cmd wrappers unknown when launches are chained or followed by other commands", async () => {
     const root = await createTestTempDirectory("rea-cmd-chained-");
     const { script } = await writePackageDispatcher(root);
-    const cmd = join(root, "rea.cmd");
+    const cmd = join(root, "magnt.cmd");
 
     await writeFile(
       cmd,
@@ -234,7 +236,7 @@ describe("npm CMD registration ownership", () => {
         "@ECHO off",
         "SETLOCAL",
         'SET "_prog=node"',
-        `endLocal & "%_prog%"  "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs" %* & "%_prog%"  "%dp0%\\other.mjs" %*`,
+        `endLocal & "%_prog%"  "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs" %* & "%_prog%"  "%dp0%\\other.mjs" %*`,
         "",
       ].join("\r\n"),
     );
@@ -248,7 +250,7 @@ describe("npm CMD registration ownership", () => {
         "@ECHO off",
         "SETLOCAL",
         'SET "_prog=node"',
-        `endLocal & "%_prog%"  "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs" %*`,
+        `endLocal & "%_prog%"  "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs" %*`,
         "node other.mjs",
         "",
       ].join("\r\n"),
@@ -274,7 +276,7 @@ describe("npm CMD registration ownership", () => {
         '  SET "_prog=node"',
         "  SET PATHEXT=%PATHEXT:;.JS;=;%",
         ")",
-        `endLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & "%_prog%"  "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs" %*`,
+        `endLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & "%_prog%"  "%dp0%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs" %*`,
         "",
       ].join("\r\n"),
     );
@@ -285,7 +287,7 @@ describe("npm CMD registration ownership", () => {
     await writeFile(
       cmd,
       npmCmdShim(
-        `%TARGET%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs`,
+        `%TARGET%\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs`,
       ),
     );
     expect(classifyClientRegistrationCommand([cmd, "mcp"], script)).toBe(
@@ -294,10 +296,10 @@ describe("npm CMD registration ownership", () => {
 
     const localBin = join(root, "node_modules", ".bin");
     await mkdir(localBin, { recursive: true });
-    const localCmd = join(localBin, "rea.cmd");
+    const localCmd = join(localBin, "magnt.cmd");
     await writeFile(
       localCmd,
-      npmCmdShim(`..\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs`),
+      npmCmdShim(`..\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs`),
     );
     expect(classifyClientRegistrationCommand([localCmd, "mcp"], script)).toBe(
       "owned",

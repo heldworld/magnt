@@ -323,8 +323,8 @@ export const assembleXar = (
 
 const PRODUCT_DISTRIBUTION = `<?xml version="1.0" encoding="UTF-8"?>
 <installer-gui-script minSpecVersion="2">
-  <title>REA Fixture</title>
-  <pkg-ref id="com.rea.fixture.component" version="1.0.0" installKBytes="1">#Component.pkg</pkg-ref>
+  <title>magnt Fixture</title>
+  <pkg-ref id="com.magnt.fixture.component" version="1.0.0" installKBytes="1">#Component.pkg</pkg-ref>
   <choices-outline>
     <line choice="default">
       <line choice="component"/>
@@ -345,8 +345,8 @@ const PRODUCT_DISTRIBUTION = `<?xml version="1.0" encoding="UTF-8"?>
 `;
 
 const PACKAGE_INFO = `<?xml version="1.0" encoding="UTF-8"?>
-<pkg-info identifier="com.rea.fixture.component" version="1.0.0" install-location="/" auth="root" postinstall-action="none">
-  <bundle id="com.rea.fixture.app" path="usr/local/rea/hello.txt" CFBundleIdentifier="com.rea.fixture.app" CFBundleVersion="1.0.0"/>
+<pkg-info identifier="com.magnt.fixture.component" version="1.0.0" install-location="/" auth="root" postinstall-action="none">
+  <bundle id="com.magnt.fixture.app" path="usr/local/magnt/hello.txt" CFBundleIdentifier="com.magnt.fixture.app" CFBundleVersion="1.0.0"/>
   <scripts>
     <preinstall file="./preinstall"/>
     <postinstall file="./postinstall"/>
@@ -374,16 +374,16 @@ const payloadArchive = (hello = "hello from payload\n"): Buffer =>
     { name: ".", mode: 0o040755 },
     { name: "usr", mode: 0o040755 },
     { name: "usr/local", mode: 0o040755 },
-    { name: "usr/local/rea", mode: 0o040755 },
+    { name: "usr/local/magnt", mode: 0o040755 },
     {
-      name: "usr/local/rea/hello.txt",
+      name: "usr/local/magnt/hello.txt",
       mode: 0o100644,
       uid: 0,
       gid: 0,
       data: Buffer.from(hello),
     },
     {
-      name: "usr/local/rea/link",
+      name: "usr/local/magnt/link",
       mode: 0o120777,
       data: Buffer.from("hello.txt"),
     },
@@ -392,7 +392,7 @@ const payloadArchive = (hello = "hello from payload\n"): Buffer =>
 const packageInfoXml = (identifier: string): string =>
   `<?xml version="1.0" encoding="UTF-8"?>
 <pkg-info identifier="${identifier}" version="1.0.0" install-location="/" auth="root" postinstall-action="none">
-  <bundle id="com.rea.fixture.app" path="usr/local/rea/hello.txt" CFBundleIdentifier="com.rea.fixture.app" CFBundleVersion="1.0.0"/>
+  <bundle id="com.magnt.fixture.app" path="usr/local/magnt/hello.txt" CFBundleIdentifier="com.magnt.fixture.app" CFBundleVersion="1.0.0"/>
   <scripts>
     <preinstall file="./preinstall"/>
     <postinstall file="./postinstall"/>
@@ -573,23 +573,23 @@ export const buildMultiComponentProductArchive = (): Buffer =>
         path: "Distribution",
         bytes: Buffer.from(`<?xml version="1.0" encoding="UTF-8"?>
 <installer-gui-script minSpecVersion="2">
-  <title>REA Multi</title>
-  <pkg-ref id="com.rea.fixture.a" version="1.0.0" installKBytes="1">#A.pkg</pkg-ref>
-  <pkg-ref id="com.rea.fixture.b" version="1.0.0" installKBytes="1">#B.pkg</pkg-ref>
+  <title>magnt Multi</title>
+  <pkg-ref id="com.magnt.fixture.a" version="1.0.0" installKBytes="1">#A.pkg</pkg-ref>
+  <pkg-ref id="com.magnt.fixture.b" version="1.0.0" installKBytes="1">#B.pkg</pkg-ref>
 </installer-gui-script>
 `),
       },
       { path: "A.pkg", type: "directory" },
       {
         path: "A.pkg/PackageInfo",
-        bytes: Buffer.from(packageInfoXml("com.rea.fixture.a")),
+        bytes: Buffer.from(packageInfoXml("com.magnt.fixture.a")),
       },
       { path: "A.pkg/Scripts", bytes: scriptsArchive() },
       { path: "A.pkg/Payload", bytes: payloadArchive("hello from A\n") },
       { path: "B.pkg", type: "directory" },
       {
         path: "B.pkg/PackageInfo",
-        bytes: Buffer.from(packageInfoXml("com.rea.fixture.b")),
+        bytes: Buffer.from(packageInfoXml("com.magnt.fixture.b")),
       },
       { path: "B.pkg/Scripts", bytes: scriptsArchive() },
       { path: "B.pkg/Payload", bytes: payloadArchive("hello from B\n") },
@@ -610,22 +610,22 @@ export const buildExpandingPayloadsProductArchive = (
         path: "Distribution",
         bytes: Buffer.from(`<?xml version="1.0" encoding="UTF-8"?>
 <installer-gui-script minSpecVersion="2">
-  <title>REA Expanding</title>
-  <pkg-ref id="com.rea.fixture.a" version="1.0.0" installKBytes="1">#A.pkg</pkg-ref>
-  <pkg-ref id="com.rea.fixture.b" version="1.0.0" installKBytes="1">#B.pkg</pkg-ref>
+  <title>magnt Expanding</title>
+  <pkg-ref id="com.magnt.fixture.a" version="1.0.0" installKBytes="1">#A.pkg</pkg-ref>
+  <pkg-ref id="com.magnt.fixture.b" version="1.0.0" installKBytes="1">#B.pkg</pkg-ref>
 </installer-gui-script>
 `),
       },
       { path: "A.pkg", type: "directory" },
       {
         path: "A.pkg/PackageInfo",
-        bytes: Buffer.from(packageInfoXml("com.rea.fixture.a")),
+        bytes: Buffer.from(packageInfoXml("com.magnt.fixture.a")),
       },
       { path: "A.pkg/Payload", bytes: payload() },
       { path: "B.pkg", type: "directory" },
       {
         path: "B.pkg/PackageInfo",
-        bytes: Buffer.from(packageInfoXml("com.rea.fixture.b")),
+        bytes: Buffer.from(packageInfoXml("com.magnt.fixture.b")),
       },
       { path: "B.pkg/Payload", bytes: payload() },
     ],

@@ -190,7 +190,7 @@ print(json.dumps({"size": size, "peak": tracemalloc.get_traced_memory()[1]}))`,
     expect(peak).toBeLessThan(256 * 1024);
   });
 
-  it("fails a check into a gzip file it did not read, undecided in REA, alike in both", async () => {
+  it("fails a check into a gzip file it did not read, undecided in magnt, alike in both", async () => {
     const file = "Documents/bomb.xml";
     const [outcomes] = await expectSameCheckResults(
       file,

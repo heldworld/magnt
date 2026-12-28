@@ -17,7 +17,7 @@ import {
 } from "./IdaAdmission.js";
 import type { RetainedResourceScope } from "../ports/AnalysisProvider.js";
 
-export const IDA_DOCTOR_SETTINGS = ["REA_IDA_MCP_CONFIG"] as const;
+export const IDA_DOCTOR_SETTINGS = ["MAGNT_IDA_MCP_CONFIG"] as const;
 
 export const inspectIdaRegistration = async (
   path: string | undefined,
@@ -44,7 +44,7 @@ export const inspectIdaRegistration = async (
     available: admission?.admitted === true,
     providerVersion: null,
     registrationEnvironment:
-      valid && path !== undefined ? { REA_IDA_MCP_CONFIG: path } : {},
+      valid && path !== undefined ? { MAGNT_IDA_MCP_CONFIG: path } : {},
     checks: [
       valid
         ? {

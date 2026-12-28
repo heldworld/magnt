@@ -728,24 +728,24 @@ const { withCanonicalOutputSchema } = outputContracts;
 const environment = {
   PATH: process.env.PATH,
   JAVA_HOME: resolve(values["java-home"]),
-  REA_JADX_MCP_JAR: resolve(values.jar),
-  REA_JADX_HEAP_MIB: "1024",
-  REA_JADX_ACTIVE_PROCESSOR_COUNT: "2",
+  MAGNT_JADX_MCP_JAR: resolve(values.jar),
+  MAGNT_JADX_HEAP_MIB: "1024",
+  MAGNT_JADX_ACTIVE_PROCESSOR_COUNT: "2",
   NODE_OPTIONS: "--max-old-space-size=3072",
   UV_THREADPOOL_SIZE: "2",
-  REA_LOG_LEVEL: "silent",
-  REA_MCP_TOOL_FAMILIES:
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_MCP_TOOL_FAMILIES:
     values.pages || values["retained-removal"]
       ? "android,application,session"
       : values.proof
         ? "android,session"
         : "android",
-  REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
   ...outputContracts.environment,
 };
 const transport = new StdioClientTransport({
   command: process.execPath,
-  args: [join(repo, "scripts/rea.mjs"), "mcp"],
+  args: [join(repo, "scripts/magnt.mjs"), "mcp"],
   cwd: repo,
   env: environment,
   stderr: "pipe",
@@ -1022,7 +1022,7 @@ if (values.cli) {
   const { path: _path, ...query } = queries[0];
   const proof = join(output, "cli-evidence.json");
   const args = [
-    join(repo, "scripts/rea.mjs"),
+    join(repo, "scripts/magnt.mjs"),
     "inspect-android-jni-bindings",
     target,
     "--query",

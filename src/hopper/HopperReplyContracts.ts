@@ -83,7 +83,7 @@ const shutdownReplySchema = z.object({
   cleanup_required: z.literal(true).exactOptional(),
 });
 const healthReplySchema = z.object({
-  name: z.literal("REA Hopper bridge"),
+  name: z.literal("magnt Hopper bridge"),
   version: z.string(),
   run_id: z.string(),
   process_id: z.int().positive(),

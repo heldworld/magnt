@@ -98,13 +98,13 @@ cliTest(
     );
     const transport = new StdioClientTransport({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
       cwd: process.cwd(),
       env: {
         PATH: process.env.PATH ?? "",
         HOME: home,
-        REA_LOG_LEVEL: "silent",
-        REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
       },
       stderr: "pipe",
     });
@@ -142,7 +142,7 @@ cliTest(
             JSON.stringify(input),
             "--json",
           ],
-          environment: { HOME: home, REA_LOG_LEVEL: "silent" },
+          environment: { HOME: home, MAGNT_LOG_LEVEL: "silent" },
         });
         expect(cliResult.exitCode).toBe(1);
         const cliDiagnostic = z
@@ -155,7 +155,7 @@ cliTest(
           category: "invalid_input",
           retryable: false,
           remediation: {
-            action: expect.stringContaining("rea capture-browser-scenario"),
+            action: expect.stringContaining("magnt capture-browser-scenario"),
           },
           recovery: {
             kind: "inspect_input_contract",

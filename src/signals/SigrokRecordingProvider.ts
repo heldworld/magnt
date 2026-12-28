@@ -85,7 +85,7 @@ import { runOwnedCommand } from "../process/OwnedCommand.js";
 import { PrivateRuntimeRoot } from "../process/PrivateRuntimeRoot.js";
 
 const OPERATION = "decode_signal_recording";
-const SIGROK_PRLIMIT_COMMAND_ENV = "REA_SIGROK_PRLIMIT_COMMAND";
+const SIGROK_PRLIMIT_COMMAND_ENV = "MAGNT_SIGROK_PRLIMIT_COMMAND";
 
 type Launcher = NonNullable<Parameters<typeof runOwnedCommand>[2]>["launcher"];
 
@@ -174,10 +174,10 @@ export class SigrokRecordingProvider implements SignalRecordingPort {
       if (!output.ok) throw output.error;
       if (!sigrokHostSupported(this.platform))
         throw sigrokUnsupportedHostError(operation);
-      const configured = environment.REA_SIGROK_COMMAND ?? "";
+      const configured = environment.MAGNT_SIGROK_COMMAND ?? "";
       if (!isAbsolute(configured))
         throw new Error(
-          "Supply absolute REA_SIGROK_COMMAND for sigrok-cli 0.7.2 with libsigrokdecode.",
+          "Supply absolute MAGNT_SIGROK_COMMAND for sigrok-cli 0.7.2 with libsigrokdecode.",
         );
       const selectedCommand = await selectArtifactCommandPath(
         configured,
@@ -475,7 +475,7 @@ export class SigrokRecordingProvider implements SignalRecordingPort {
         observedOutput: capturedOutput,
         configurationHelp: toolSetupRemediation(
           "sigrok",
-          "On Linux, configure sigrok-cli 0.7.2 through REA_SIGROK_COMMAND and util-linux prlimit through REA_SIGROK_PRLIMIT_COMMAND (default /usr/bin/prlimit).",
+          "On Linux, configure sigrok-cli 0.7.2 through MAGNT_SIGROK_COMMAND and util-linux prlimit through MAGNT_SIGROK_PRLIMIT_COMMAND (default /usr/bin/prlimit).",
         ),
         configurationDiagnostics: (failure) =>
           failure instanceof UnattributedVersionProbeFailure

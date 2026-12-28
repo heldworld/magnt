@@ -71,7 +71,7 @@ cliTest(
     expect(refused.json).toMatchObject({
       remediation: {
         action: expect.stringContaining(
-          "--max-snapshot-bytes on the next rea inspect-managed-artifact run",
+          "--max-snapshot-bytes on the next magnt inspect-managed-artifact run",
         ),
       },
     });
@@ -231,7 +231,7 @@ cliTest(
     });
     expect(jsonl.exitCode).toBe(1);
     expect(jsonl.json).toMatchObject({
-      $rea: "jsonl/v1",
+      $magnt: "jsonl/v1",
       type: "error",
       result: {
         code: "invalid_request",

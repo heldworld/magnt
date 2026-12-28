@@ -1,4 +1,4 @@
-rea: packagePath:
+magnt: packagePath:
 {
   config,
   lib,
@@ -6,16 +6,16 @@ rea: packagePath:
   ...
 }:
 let
-  cfg = config.programs.rea;
+  cfg = config.programs.magnt;
 in
 {
-  options.programs.rea = {
-    enable = lib.mkEnableOption "the REA command line and MCP server";
+  options.programs.magnt = {
+    enable = lib.mkEnableOption "the magnt command line and MCP server";
     package = lib.mkOption {
       type = lib.types.package;
-      default = rea.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      defaultText = lib.literalExpression "rea.packages.\${pkgs.stdenv.hostPlatform.system}.default";
-      description = "The REA package to install. Users configure their own clients with `rea setup`.";
+      default = magnt.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      defaultText = lib.literalExpression "magnt.packages.\${pkgs.stdenv.hostPlatform.system}.default";
+      description = "The magnt package to install. Users configure their own clients with `magnt setup`.";
     };
   };
   config = lib.mkIf cfg.enable (lib.setAttrByPath packagePath [ cfg.package ]);

@@ -93,7 +93,7 @@ const probeSessionAvailability = async (
       const primary =
         failure instanceof AnalysisError
           ? failure
-          : new ProviderAdapterError("rea", "binary_session", {
+          : new ProviderAdapterError("magnt", "binary_session", {
               cause: failure,
             });
       failure = analysisErrorWithCleanupDependencies(

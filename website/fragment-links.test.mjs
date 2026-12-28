@@ -24,14 +24,14 @@ async function openFragmentPage(browser, body, locale) {
 
 await test("modified fragment clicks leave the current page in place", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
     browser,
     `<!doctype html><head><link rel="stylesheet" href="styles.css"></head>
       <body id="top" style="height:3000px">
-      <a class="brand" href="/">REA</a>
+      <a class="brand" href="/">magnt</a>
       <a href="#entry">Read</a>
       <details><summary>More</summary><p id="entry">Entry</p></details>
       <a class="back-to-top" href="#top">Top</a>
@@ -90,7 +90,7 @@ await test("modified fragment clicks leave the current page in place", async (t)
 
 await test("literal fragment targets take precedence over decoded targets", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -126,7 +126,7 @@ await test("literal fragment targets take precedence over decoded targets", asyn
 
 await test("modified home navigation clicks keep the menu and focus in place", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -204,7 +204,7 @@ await test("modified home navigation clicks keep the menu and focus in place", a
 
 await test("home navigation resolves fragment targets in browser order", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -250,7 +250,7 @@ await test("home navigation resolves fragment targets in browser order", async (
 
 await test("home navigation follows encoded fragments at the bottom of the page", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -258,10 +258,10 @@ await test("home navigation follows encoded fragments at the bottom of the page"
     `<!doctype html>
     <details data-home-nav>
       <summary><span data-home-nav-current>Sections</span></summary>
-      <a href="#try-rea">Try REA</a><a href="#analyze">Go deeper</a>
+      <a href="#try-magnt">Try magnt</a><a href="#analyze">Go deeper</a>
     </details>
     <div style="height:150vh"></div>
-    <section id="try-rea">Try REA</section>
+    <section id="try-magnt">Try magnt</section>
     <section id="analyze">Go deeper</section>
     <script defer src="main.js"></script><script type="module" src="home.js"></script>`,
   );
@@ -284,14 +284,14 @@ await test("home navigation follows encoded fragments at the bottom of the page"
   await page.evaluate(() => {
     location.hash = "#try%2Drea";
   });
-  assert.equal(await page.locator(":target").getAttribute("id"), "try-rea");
-  await expectCurrent("#try-rea", "Try REA");
+  assert.equal(await page.locator(":target").getAttribute("id"), "try-magnt");
+  await expectCurrent("#try-magnt", "Try magnt");
   assert.equal(await page.evaluate(() => scrollY), bottom);
 });
 
 await test("tabbing out closes the home navigation overlay but keeps the sidebar open", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -345,7 +345,7 @@ await test("tabbing out closes the home navigation overlay but keeps the sidebar
 
 await test("a focused home navigation summary hands focus to the current sidebar link", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -394,7 +394,7 @@ await test("a focused home navigation summary hands focus to the current sidebar
 
 await test("new-tab fragment links leave disclosures closed in the current tab", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -440,7 +440,7 @@ await test("new-tab fragment links leave disclosures closed in the current tab",
 
 await test("home navigation focuses the hero heading before the nested setup instructions", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -448,12 +448,12 @@ await test("home navigation focuses the hero heading before the nested setup ins
     `<!doctype html>
     <details data-home-nav>
       <summary><span data-home-nav-current>Sections</span></summary>
-      <a href="#setup">Set up REA</a>
+      <a href="#setup">Set up magnt</a>
     </details>
     <section id="setup">
       <h1>Reverse engineer anything.</h1>
       <a href="#install">Install</a>
-      <div id="install" style="margin-top:120vh"><h2>Set up REA</h2></div>
+      <div id="install" style="margin-top:120vh"><h2>Set up magnt</h2></div>
     </section>
     <script defer src="main.js"></script><script type="module" src="home.js"></script>`,
   );
@@ -472,7 +472,7 @@ await test("home navigation focuses the hero heading before the nested setup ins
 
 await test("home navigation preserves the tab order of focusable destinations", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -505,7 +505,7 @@ for (const [kind, markup] of [
 ]) {
   await test(`new-tab home navigation (${kind} target) keeps the overlay and focus in place`, async (t) => {
     const browser = await chromium.launch({
-      executablePath: process.env.REA_BROWSER_EXECUTABLE,
+      executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
     });
     t.after(() => browser.close());
     const page = await openFragmentPage(
@@ -552,7 +552,7 @@ for (const [kind, markup] of [
 
 await test("language links honor cancellation and carry the fragment on a middle click", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -634,7 +634,7 @@ for (const [kind, base, link] of [
 ]) {
   await test(`home navigation stays put for ${kind}`, async (t) => {
     const browser = await chromium.launch({
-      executablePath: process.env.REA_BROWSER_EXECUTABLE,
+      executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
     });
     t.after(() => browser.close());
     const page = await openFragmentPage(
@@ -681,7 +681,7 @@ for (const [kind, base, link] of [
 
 await test("translated labels and manual language links work without Intl.Locale", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -715,7 +715,7 @@ await test("translated labels and manual language links work without Intl.Locale
 
 await test("home navigation tracks section reflow without scrolling", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -764,7 +764,7 @@ await test("home navigation tracks section reflow without scrolling", async (t) 
 
 await test("removing a focused language suggestion preserves the reading position", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -830,7 +830,7 @@ await test("removing a focused language suggestion preserves the reading positio
 
 await test("downloading a fragment link leaves the reading page in place", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -864,7 +864,7 @@ await test("downloading a fragment link leaves the reading page in place", async
 
 await test("a short home page starts navigation at its first section", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -874,7 +874,7 @@ await test("a short home page starts navigation at its first section", async (t)
         <summary><span data-home-nav-current>Setup</span></summary>
         <nav><a href="#setup" aria-current="location">Setup</a><a href="#deeper">Go deeper</a></nav>
       </details>
-      <section id="setup"><h2>Setup</h2><p>Install REA.</p></section>
+      <section id="setup"><h2>Setup</h2><p>Install magnt.</p></section>
       <section id="deeper"><h2>Go deeper</h2><p>Read the guide.</p></section>
       <script defer src="main.js"></script><script type="module" src="home.js"></script>`,
   );
@@ -901,7 +901,7 @@ await test("a short home page starts navigation at its first section", async (t)
 
 await test("navigation menus leave a canceled Escape to the active control", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -941,7 +941,7 @@ await test("navigation menus leave a canceled Escape to the active control", asy
 
 await test("back-to-top clears the old section before changing editions", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -976,7 +976,7 @@ await test("back-to-top clears the old section before changing editions", async 
 
 await test("back-to-top follows a fragment resolved against another document", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
@@ -999,14 +999,14 @@ await test("back-to-top follows a fragment resolved against another document", a
 
 await test("back-to-top preserves scroll for other windows and focuses the brand for self", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(
     browser,
     `<!doctype html><head><base target="_blank"></head>
     <body id="top" style="height:3000px">
-    <a class="brand" href="/">REA</a>
+    <a class="brand" href="/">magnt</a>
     <a class="back-to-top" style="position:fixed;bottom:1rem" href="#top">Top</a>
     <script src="main.js"></script>`,
   );
@@ -1044,7 +1044,7 @@ await test("back-to-top preserves scroll for other windows and focuses the brand
 
 await test("home navigation ignores fragments resolved to another document", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openFragmentPage(

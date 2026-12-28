@@ -77,7 +77,7 @@ const collectProviderDiagnostics = async (
   const ilspyFailure = staticProviderFailure(
     configuration,
     "ilspycmd",
-    "REA_ILSPY_CMD_PATH",
+    "MAGNT_ILSPY_CMD_PATH",
   );
   const [hopperOutcome, providerInspections, ilspyCheck] =
     await settleConcurrent([
@@ -149,13 +149,13 @@ const collectProviderDiagnostics = async (
           ),
           ...staticSetting(
             configuration,
-            "REA_ILSPY_CMD_PATH",
+            "MAGNT_ILSPY_CMD_PATH",
             configuredIlspyCmdPath,
           ),
           ...staticSetting(
             configuration,
-            "REA_WABT_BIN_DIRECTORY",
-            configuration.environment.REA_WABT_BIN_DIRECTORY,
+            "MAGNT_WABT_BIN_DIRECTORY",
+            configuration.environment.MAGNT_WABT_BIN_DIRECTORY,
           ),
         };
   return {
@@ -299,7 +299,7 @@ const observeHost = async (host: DoctorHost): Promise<HostObservation> => {
   return {
     hopper,
     check: check("host", supported, detail, {
-      remediation: `REA supports macOS 12+, NixOS, Linux distributions with a recognized apt, dnf, or pacman package family, and the experimental Windows x64 Ghidra P0 boundary; automated Hopper setup on Linux additionally requires ${LINUX_HOPPER_SETUP_HOSTS}.`,
+      remediation: `magnt supports macOS 12+, NixOS, Linux distributions with a recognized apt, dnf, or pacman package family, and the experimental Windows x64 Ghidra P0 boundary; automated Hopper setup on Linux additionally requires ${LINUX_HOPPER_SETUP_HOSTS}.`,
       classification: "unsupported_host",
     }),
   };
@@ -348,7 +348,7 @@ const unsupportedHopperHostCheck = (
 ): DoctorCheck => {
   const advice = unsupportedHopperHostAdvice(host);
   return check("hopper", false, host.configuredHopperPath ?? host.platform, {
-    remediation: `${advice.reason} ${host.configuredHopperPath === undefined ? "" : "Remove HOPPER_LAUNCHER_PATH. "}${advice.alternative}, then run rea doctor again.`,
+    remediation: `${advice.reason} ${host.configuredHopperPath === undefined ? "" : "Remove HOPPER_LAUNCHER_PATH. "}${advice.alternative}, then run magnt doctor again.`,
     classification: "unsupported_host",
   });
 };
@@ -380,7 +380,7 @@ const hopperRemediation = (
   if (support.supported === false) return support.remediation;
   return toolSetupRemediation(
     "hopper",
-    "Run rea setup to install Hopper, or set HOPPER_LAUNCHER_PATH.",
+    "Run magnt setup to install Hopper, or set HOPPER_LAUNCHER_PATH.",
   );
 };
 
@@ -388,10 +388,12 @@ const optionalHopperStartupTimeoutCheck = (
   host: DoctorProviderProbeHost,
   configuration: DoctorProviderConfiguration | undefined,
 ): DoctorCheck | undefined => {
-  if (configuration?.unresolved?.has("REA_HOPPER_STARTUP_TIMEOUT_MS") === true)
+  if (
+    configuration?.unresolved?.has("MAGNT_HOPPER_STARTUP_TIMEOUT_MS") === true
+  )
     return unresolvedSettingCheck(
       "hopper-startup-timeout",
-      "REA_HOPPER_STARTUP_TIMEOUT_MS",
+      "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
     );
   const parsed = host.nativeConfiguration?.configuredHopperStartupTimeout;
   if (parsed === undefined) return undefined;
@@ -399,11 +401,11 @@ const optionalHopperStartupTimeoutCheck = (
     "hopper-startup-timeout",
     parsed.ok,
     parsed.ok
-      ? `REA_HOPPER_STARTUP_TIMEOUT_MS=${String(parsed.value)}`
-      : `REA_HOPPER_STARTUP_TIMEOUT_MS: ${parsed.error.settings.map(({ constraint }) => constraint).join("; ")}`,
+      ? `MAGNT_HOPPER_STARTUP_TIMEOUT_MS=${String(parsed.value)}`
+      : `MAGNT_HOPPER_STARTUP_TIMEOUT_MS: ${parsed.error.settings.map(({ constraint }) => constraint).join("; ")}`,
     {
       classification: "config_drift",
-      remediation: `Unset REA_HOPPER_STARTUP_TIMEOUT_MS to use the default, or set it to a positive decimal integer from 1 to ${String(MAX_NODE_TIMER_DELAY_MS)} milliseconds.`,
+      remediation: `Unset MAGNT_HOPPER_STARTUP_TIMEOUT_MS to use the default, or set it to a positive decimal integer from 1 to ${String(MAX_NODE_TIMER_DELAY_MS)} milliseconds.`,
     },
   );
 };
@@ -415,7 +417,7 @@ const runtimeConfigurationChecks = (
   if (issues === undefined || issues.length === 0) return [];
   const grouped: { setting: string; constraints: string[] }[] = [];
   for (const issue of issues) {
-    if (issue.setting === "REA_HOPPER_STARTUP_TIMEOUT_MS") continue;
+    if (issue.setting === "MAGNT_HOPPER_STARTUP_TIMEOUT_MS") continue;
     const existing = grouped.find((item) => item.setting === issue.setting);
     if (existing === undefined)
       grouped.push({ setting: issue.setting, constraints: [issue.constraint] });
@@ -434,7 +436,7 @@ const runtimeConfigurationChecks = (
         .join("; "),
       {
         classification: "config_drift",
-        remediation: `Correct ${setting} in the environment that starts REA (your shell or the MCP client's registration), then rerun.`,
+        remediation: `Correct ${setting} in the environment that starts magnt (your shell or the MCP client's registration), then rerun.`,
       },
     ),
     details: { setting },
@@ -517,7 +519,7 @@ const optionalIlspyCheck = async (
       : `${host.configuredIlspyCmdPath} (${version})`,
     {
       remediation:
-        "Unset REA_ILSPY_CMD_PATH or point it at a runnable ilspycmd executable.",
+        "Unset MAGNT_ILSPY_CMD_PATH or point it at a runnable ilspycmd executable.",
       classification: "config_drift",
     },
   );
@@ -564,8 +566,8 @@ const providerDoctorChecks = (
 
 const unsupportedHopperRemediation = (configured: boolean): string =>
   configured
-    ? "The configured HOPPER_LAUNCHER_PATH binary does not match the current official Linux demo or any retained authenticated package. Unset or update HOPPER_LAUNCHER_PATH in the environment that starts REA, then run rea setup --yes --install-hopper to install and retain the current authenticated build."
-    : "Run rea setup --yes --install-hopper to install and retain an authenticated official Hopper package for offline use.";
+    ? "The configured HOPPER_LAUNCHER_PATH binary does not match the current official Linux demo or any retained authenticated package. Unset or update HOPPER_LAUNCHER_PATH in the environment that starts magnt, then run magnt setup --yes --install-hopper to install and retain the current authenticated build."
+    : "Run magnt setup --yes --install-hopper to install and retain an authenticated official Hopper package for offline use.";
 
 const hopperVerificationRemediation = (
   error: HopperReleaseError,
@@ -573,4 +575,4 @@ const hopperVerificationRemediation = (
 ): string =>
   error.reason === "unsupported_hopper_build"
     ? unsupportedHopperRemediation(configured)
-    : `Hopper publisher verification could not complete: ${error.message} Resolve the reported verification failure, then rerun rea doctor.`;
+    : `Hopper publisher verification could not complete: ${error.message} Resolve the reported verification failure, then rerun magnt doctor.`;

@@ -26,13 +26,13 @@ const connectProviderClient = (options: {
   readonly directory: string;
   readonly clientName: string;
   readonly configuredProvider: string;
-  readonly providerEnvironment?: { REA_RIZIN_COMMAND: string };
+  readonly providerEnvironment?: { MAGNT_RIZIN_COMMAND: string };
 }) =>
   createProviderEnvironmentMcpHarness({
     directory: options.directory,
     clientName: options.clientName,
     serverOptions: {
-      environment: { REA_RIZIN_COMMAND: options.configuredProvider },
+      environment: { MAGNT_RIZIN_COMMAND: options.configuredProvider },
       ...(options.providerEnvironment === undefined
         ? {}
         : { providerEnvironment: options.providerEnvironment }),
@@ -85,7 +85,7 @@ it("prefers an explicit provider environment over the captured server environmen
     directory,
     clientName: "reverse-provider-override",
     configuredProvider: configured,
-    providerEnvironment: { REA_RIZIN_COMMAND: override },
+    providerEnvironment: { MAGNT_RIZIN_COMMAND: override },
   });
 
   const response = await executeRizinCommand(client, artifact);
@@ -109,14 +109,14 @@ it("snapshots an explicit provider environment when the server is created", asyn
   ] as const) {
     await writeProvider(path, output);
   }
-  const providerEnvironment = { REA_RIZIN_COMMAND: override };
+  const providerEnvironment = { MAGNT_RIZIN_COMMAND: override };
   const { client } = await connectProviderClient({
     directory,
     clientName: "reverse-provider-snapshot",
     configuredProvider: configured,
     providerEnvironment,
   });
-  providerEnvironment.REA_RIZIN_COMMAND = configured;
+  providerEnvironment.MAGNT_RIZIN_COMMAND = configured;
 
   const response = await executeRizinCommand(client, artifact);
   expect(response.structuredContent).toMatchObject({

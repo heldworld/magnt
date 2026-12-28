@@ -3,18 +3,18 @@
 `inspect-artifact` and `extract-artifact` recognize a legacy Qualcomm MBN
 boot image (`sbl1.mbn`, `aboot.mbn`, `tz.mbn` and similar) by its header
 contents, independent of the file name. The header has no magic number, so
-REA claims it only when the version word is 3, 5 or 6, the image size
+magnt claims it only when the version word is 3, 5 or 6, the image size
 equals the sum of the payload region sizes, and the whole code region lies
 inside the file. Version 3 also checks the signature and certificate-chain
 pointers against the derived layout. Every signature-based format is tried first.
 
-REA reads the header offline. It locates the signature and certificate
+magnt reads the header offline. It locates the signature and certificate
 chain and reports their sizes; it does not verify signatures, check
 certificates, recompute hashes, or bypass secure boot.
 
 ```sh
-rea inspect-artifact ./sbl1.mbn --json
-rea extract-artifact ./sbl1.mbn --json
+magnt inspect-artifact ./sbl1.mbn --json
+magnt extract-artifact ./sbl1.mbn --json
 ```
 
 ## Header fields and regions
@@ -31,13 +31,13 @@ signature and certificate-chain pointers and sizes.
 
 In version 3, `image_source` reports the raw flash source offset from header
 offset 8, and `image_source_name` is `null` when not independently established
-(REA does not map `image_src` to a boot-device enum). In version 6, QTI and OEM
+(magnt does not map `image_src` to a boot-device enum). In version 6, QTI and OEM
 metadata follow the header and precede the code. In versions 5 and 6, the QTI
 signature and certificate chain follow the code and precede the OEM signature
 and certificate chain. The image size counts all payload regions and excludes
 the header. Fields absent from a version are reported as null.
 
-`header.ranges` gives the file offset and length REA derived for each
+`header.ranges` gives the file offset and length magnt derived for each
 region. The regions are listed as occurrences:
 
 | Path                             | Bytes                          |
@@ -61,7 +61,7 @@ is `unknown`.
 The `.mbn` extension matters for a partial header. For example, take a
 version 3 image with a 40-byte header, 16 bytes of code, a 32-byte
 signature and no certificate chain. Compare the following cuts with
-`rea inspect-artifact ./sbl1.mbn --json`.
+`magnt inspect-artifact ./sbl1.mbn --json`.
 
 | Bytes available | Result                                                                                                                                             |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -102,13 +102,13 @@ For example, a version 3 header of 40 bytes followed by 16 bytes of code,
 32 bytes of signature and 16 bytes of certificate chain ends at offset 104.
 Appending 16 zero bytes makes the file 120 bytes long. Extraction
 still succeeds and writes the same four files totaling 104 bytes. Keep
-the original file to examine the remaining 16 bytes. REA leaves them
+the original file to examine the remaining 16 bytes. magnt leaves them
 outside the extracted regions even when they look like padding.
 
 ## ELF images
 
 A modem or TrustZone ELF image that carries a Qualcomm hash segment is
-inventoried and extracted as `qualcomm-mbn`: REA finds the first program
+inventoried and extracted as `qualcomm-mbn`: magnt finds the first program
 header whose `p_flags` bits 24-26 equal 2. Binary target resolution still
 reads the file as ELF, so native analysis is unchanged. An ELF image
 without a hash segment stays an ELF artifact.
@@ -124,7 +124,7 @@ within both the program header’s `p_filesz` range and the file. A region that
 crosses either bound remains in declared metadata with a range limitation and
 is omitted from extraction.
 
-REA checks file ranges for active segments, including Qualcomm header
+magnt checks file ranges for active segments, including Qualcomm header
 and hash segments marked `PT_NULL`. Other `PT_NULL` rows are inactive.
 The section header table occupies its declared number of records at the
 declared stride, including any padding after each fixed record. A program
@@ -134,7 +134,7 @@ the examined segment and header-table ranges are limitations with
 `unknown` coverage, matching the legacy layout's trailing-byte rule.
 Section contents are not walked, so bytes they declare past those
 ranges also keep coverage `unknown`. Keep the original file to examine
-bytes REA leaves outside the extracted regions.
+bytes magnt leaves outside the extracted regions.
 
 A program header count of 65535 (ELF extended numbering), an entry size
 that is not the ELF class size, or a table past the file end leaves the

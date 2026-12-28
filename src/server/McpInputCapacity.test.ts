@@ -122,7 +122,7 @@ it("refuses oversized Evidence arrays before canonical validation can expand dia
         reported_limits: { max_input_elements: defaultElements },
         limit: {
           control_kind: "environment",
-          environment: "REA_MCP_MAX_INPUT_ELEMENTS",
+          environment: "MAGNT_MCP_MAX_INPUT_ELEMENTS",
           effective_value: defaultElements,
           unit: "count",
           minimum: 1,

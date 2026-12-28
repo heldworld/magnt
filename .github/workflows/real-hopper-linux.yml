@@ -34,8 +34,8 @@ jobs:
           install-scripts: "true"
       - name: Verify clean Linux setup through CLI and MCP
         env:
-          REA_VERIFY_SERVER_COMMAND: ${{ steps.installed.outputs.command }}
-        run: sudo --preserve-env=REA_VERIFY_SERVER_COMMAND,PATH npm run verify:setup:linux
+          MAGNT_VERIFY_SERVER_COMMAND: ${{ steps.installed.outputs.command }}
+        run: sudo --preserve-env=MAGNT_VERIFY_SERVER_COMMAND,PATH npm run verify:setup:linux
 
   verify:
     name: Installed package against real Linux Hopper
@@ -56,7 +56,7 @@ jobs:
         uses: ./.github/actions/install-verifier-package
       - name: Verify source-owned ELF fixtures through an alternate launcher symlink
         env:
-          REA_VERIFY_SERVER_COMMAND: ${{ steps.installed.outputs.command }}
-          REA_VERIFY_SERVER_ARGS_JSON: '["mcp"]'
-          REA_HOPPER_CONFORMANCE_MANIFEST_PATH: ${{ github.workspace }}/build/conformance/manifest.json
+          MAGNT_VERIFY_SERVER_COMMAND: ${{ steps.installed.outputs.command }}
+          MAGNT_VERIFY_SERVER_ARGS_JSON: '["mcp"]'
+          MAGNT_HOPPER_CONFORMANCE_MANIFEST_PATH: ${{ github.workspace }}/build/conformance/manifest.json
         run: npm run verify:hopper:linux

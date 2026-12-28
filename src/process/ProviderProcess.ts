@@ -279,7 +279,7 @@ export const spawnOwnedProviderProcess = async (
   );
   const environment = mergeEnvironmentOverrides(
     selectedEnvironment,
-    { REA_PROCESS_RUN_ID: options.runId },
+    { MAGNT_PROCESS_RUN_ID: options.runId },
     platform,
   );
   if (platform === "win32" && HOST_PLATFORM.platform === "win32") {

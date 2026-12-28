@@ -639,7 +639,7 @@ export async function inspectRiscvFarCalls(path, run = execute) {
 }
 
 /**
- * REA's view of an unrelaxed call to a no-return function. The call keeps its
+ * magnt's view of an unrelaxed call to a no-return function. The call keeps its
  * reference to the callee, and the pseudocode calls the callee. A terminal
  * call ends in Ghidra's Listing, its basic block has no successor, and the
  * caller's terminal-call limitation names the callee and its flag. Any other

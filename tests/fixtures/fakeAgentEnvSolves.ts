@@ -107,7 +107,7 @@ export const fakeAgentEnvSolves = async (
   );
   return {
     environment: {
-      REA_AGENT_ENV_COMMAND: runner,
+      MAGNT_AGENT_ENV_COMMAND: runner,
       PYTHONPATH: join(state, "site"),
       FAKE_STATE: state,
       FAKE_SOLVES: JSON.stringify(solves),

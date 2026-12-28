@@ -191,7 +191,7 @@ export const createCli = (
 
 if (isDirectEntrypoint(CURRENT_ENTRYPOINT_PATH, import.meta.url)) {
   process.stderr.write(
-    "dist/cli.js is the command registry, not the CLI entry point. Run `rea` (scripts/rea.mjs) instead.\n",
+    "dist/cli.js is the command registry, not the CLI entry point. Run `magnt` (scripts/magnt.mjs) instead.\n",
   );
   process.exitCode = 1;
 }

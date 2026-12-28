@@ -24,14 +24,14 @@ describe("default Linux Hopper launcher", () => {
     },
   );
 
-  it("prefers REA-managed and user-local launchers over system paths", () => {
+  it("prefers magnt-managed and user-local launchers over system paths", () => {
     expect(
       defaultHopperLauncherPath(
         "linux",
         home,
         withExecutables([
           "/opt/hopper/bin/Hopper",
-          `${home}/.local/share/rea/hopper/bin/Hopper`,
+          `${home}/.local/share/magnt/hopper/bin/Hopper`,
           "/opt/hopper-v4/bin/hopper",
           "/usr/bin/hopper",
         ]),
@@ -42,11 +42,11 @@ describe("default Linux Hopper launcher", () => {
         "linux",
         home,
         withExecutables([
-          `${home}/.local/share/rea/hopper/bin/Hopper`,
+          `${home}/.local/share/magnt/hopper/bin/Hopper`,
           "/usr/bin/hopper",
         ]),
       ),
-    ).toBe(`${home}/.local/share/rea/hopper/bin/Hopper`);
+    ).toBe(`${home}/.local/share/magnt/hopper/bin/Hopper`);
   });
 });
 

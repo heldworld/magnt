@@ -33,7 +33,7 @@ const fakeHost = (
     listProcesses: async () => [...live.values()],
     environment: async (pid) => {
       const runId = live.get(pid)?.runId;
-      return runId === undefined ? {} : { REA_PROCESS_RUN_ID: runId };
+      return runId === undefined ? {} : { MAGNT_PROCESS_RUN_ID: runId };
     },
     processIdentities: async (rows) =>
       new Map(

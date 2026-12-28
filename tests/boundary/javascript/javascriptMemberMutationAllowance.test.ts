@@ -68,13 +68,13 @@ it("applies the selected member-mutation allowance and reports it on refusal", a
   const cases = [
     {
       options: {
-        environment: { REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "8" },
+        environment: { MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "8" },
       },
       source: "setting",
     },
     {
       options: {
-        environment: { REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "16" },
+        environment: { MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "16" },
         settings: () => ({
           revision: 1,
           overrides: { "javascript.member_mutation_alias_states": 8 },
@@ -130,7 +130,7 @@ it("applies the selected member-mutation allowance and reports it on refusal", a
   }
   const raised = await analyzeJavaScriptApplication(
     { input_path: app },
-    { environment: { REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "4096" } },
+    { environment: { MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "4096" } },
   );
   if (!raised.ok) throw raised.error;
   expect(sourceFailure(raised.value)).toBeUndefined();
@@ -153,7 +153,7 @@ it.each([
     );
     const result = await analyzeJavaScriptApplication(
       { input_path: app },
-      { environment: { REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "8" } },
+      { environment: { MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "8" } },
     );
     if (!result.ok) throw result.error;
     expect(sourceFailure(result.value)).toMatchObject({
@@ -183,7 +183,7 @@ it("refuses a malformed launch seed before analysis", async () => {
   const app = await createApplication();
   const refused = await analyzeJavaScriptApplication(
     { input_path: app },
-    { environment: { REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "0" } },
+    { environment: { MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES: "0" } },
   );
   if (refused.ok) throw new Error("A malformed seed was admitted");
   expect(refused.error._tag).toBe("ConfigurationError");

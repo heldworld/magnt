@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
@@ -30,7 +30,7 @@ public class ReaPrototypeConflictProbe extends GhidraScript {
             "A four-slot stdcall RET 0 is a mismatch");
         require(ReaGhidraBridge.conflictingReturnCleanup(ret8, 8) == null,
             "Matching cleanup is not a conflict");
-        println("REA_PROTOTYPE_CONFLICT_OK");
+        println("MAGNT_PROTOTYPE_CONFLICT_OK");
     }
 
     private void requireRead(long entry, long expected) throws Exception {

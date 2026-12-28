@@ -26,7 +26,7 @@ it("reads a linked worktree's own branch and detached HEAD through shared Git re
     git(
       directory,
       "-c",
-      "user.name=REA fixture",
+      "user.name=magnt fixture",
       "-c",
       "user.email=fixture@example.invalid",
       "-c",

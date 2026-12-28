@@ -15,7 +15,7 @@ export interface NumericLimitRegistryEntry {
 
 export const NUMERIC_LIMIT_REGISTRY = [
   {
-    name: "REA_DEBUGGER_MAX_PENDING_COMMANDS",
+    name: "MAGNT_DEBUGGER_MAX_PENDING_COMMANDS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -23,36 +23,36 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Caps the pending-command queue created with the debugger session manager. It is pool capacity for that manager, not a budget checked independently on each command.",
   },
   {
-    name: "REA_DEBUGGER_MAX_SESSIONS",
+    name: "MAGNT_DEBUGGER_MAX_SESSIONS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
     reason:
-      "Caps how many debugger sessions the session manager created at startup will admit. Changing the pool size of a manager that already exists requires a new REA process.",
+      "Caps how many debugger sessions the session manager created at startup will admit. Changing the pool size of a manager that already exists requires a new magnt process.",
   },
   {
-    name: "REA_GHIDRA_CANCEL_GRACE_MS",
+    name: "MAGNT_GHIDRA_CANCEL_GRACE_MS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
     reason:
-      "Parsed once when REA starts and fixed for each Ghidra session when its request queue is constructed. It bounds how long a cancelled read may take to answer before that session is closed, so a session keeps the grace it opened with.",
+      "Parsed once when magnt starts and fixed for each Ghidra session when its request queue is constructed. It bounds how long a cancelled read may take to answer before that session is closed, so a session keeps the grace it opened with.",
   },
   {
-    name: "REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
+    name: "MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
     reason:
-      "Parsed once when REA starts and fixed for each Ghidra session when its checkpoint owner is constructed. It bounds how long a close waits on another session's save, so a session keeps the bound it opened with.",
+      "Parsed once when magnt starts and fixed for each Ghidra session when its checkpoint owner is constructed. It bounds how long a close waits on another session's save, so a session keeps the bound it opened with.",
   },
   {
-    name: "REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS",
+    name: "MAGNT_HOPPER_DEMO_DIALOG_TIMEOUT_MS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
     reason:
-      "The Linux private-display adapter reads this watch from the process environment when that helper starts. A running adapter does not observe a value stored only in the REA process.",
+      "The Linux private-display adapter reads this watch from the process environment when that helper starts. A running adapter does not observe a value stored only in the magnt process.",
     provenance: {
       kind: "external-reader",
       source: "scripts/hopper-demo-x11.py",
@@ -60,7 +60,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
     },
   },
   {
-    name: "REA_JADX_ACTIVE_PROCESSOR_COUNT",
+    name: "MAGNT_JADX_ACTIVE_PROCESSOR_COUNT",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -68,7 +68,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Passed to the JVM as -XX:ActiveProcessorCount when the JADX worker process starts. A running JVM does not adopt a new processor count.",
   },
   {
-    name: "REA_JADX_HEAP_MIB",
+    name: "MAGNT_JADX_HEAP_MIB",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -76,7 +76,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Passed to the JVM as -Xmx when the JADX worker process starts. A running JVM does not adopt a new heap size.",
   },
   {
-    name: "REA_KUNA_CACHE_MAX_BYTES",
+    name: "MAGNT_KUNA_CACHE_MAX_BYTES",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -84,7 +84,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Sizes the Kuna project cache when that cache is constructed for the provider. An existing cache does not resize from a later value.",
   },
   {
-    name: "REA_KUNA_JOBS",
+    name: "MAGNT_KUNA_JOBS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -92,7 +92,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Selects the Kuna worker-pool width when the provider builds its run slots. The pool is not resized for a process that is already running.",
   },
   {
-    name: "REA_MCP_DOCTOR_DEADLINE_MS",
+    name: "MAGNT_MCP_DOCTOR_DEADLINE_MS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -100,7 +100,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Bounds the MCP doctor phase while the server is starting. It shapes server startup, not a later analysis call.",
   },
   {
-    name: "REA_MCP_FIRST_CATALOG_BUDGET_MS",
+    name: "MAGNT_MCP_FIRST_CATALOG_BUDGET_MS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -108,7 +108,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Bounds the first MCP catalog phase while the server is starting. It shapes server startup, not a later analysis call.",
   },
   {
-    name: "REA_MCP_INITIALIZE_BUDGET_MS",
+    name: "MAGNT_MCP_INITIALIZE_BUDGET_MS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -116,7 +116,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Bounds the MCP initialize phase while the server is starting. It shapes server startup, not a later analysis call.",
   },
   {
-    name: "REA_MCP_MAX_INPUT_ELEMENTS",
+    name: "MAGNT_MCP_MAX_INPUT_ELEMENTS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -124,7 +124,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Sizes argument admission for the MCP server created at process start. A running server does not rebuild that parser for a new allowance.",
   },
   {
-    name: "REA_MCP_MAX_RESPONSE_BYTES",
+    name: "MAGNT_MCP_MAX_RESPONSE_BYTES",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -132,7 +132,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Sizes the MCP stdio receive buffer when the server process starts. A running transport and the paired client buffer do not adopt a new ceiling.",
   },
   {
-    name: "REA_MCP_TOOLS_LIST_BUDGET_MS",
+    name: "MAGNT_MCP_TOOLS_LIST_BUDGET_MS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -140,7 +140,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Bounds the MCP tools/list phase while the server is starting. It shapes server startup, not a later analysis call.",
   },
   {
-    name: "REA_MCP_TOOLS_LIST_PAGE_BYTES",
+    name: "MAGNT_MCP_TOOLS_LIST_PAGE_BYTES",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -148,7 +148,7 @@ export const NUMERIC_LIMIT_REGISTRY = [
       "Sizes one MCP tools/list page for the server created at process start. A running server does not rebuild that page budget for a new value.",
   },
   {
-    name: "REA_RECONNECT_TIMEOUT_SECONDS",
+    name: "MAGNT_RECONNECT_TIMEOUT_SECONDS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
@@ -163,11 +163,11 @@ export const NUMERIC_LIMIT_REGISTRY = [
     },
   },
   {
-    name: "REA_SWIFTC_COMPILE_TIMEOUT_MS",
+    name: "MAGNT_SWIFTC_COMPILE_TIMEOUT_MS",
     update_mode: "restart",
     policy: "restart-only",
     read: "startup",
     reason:
-      "Captured when the Darwin ownership-helper reader is constructed at process start. That helper compile uses the captured deadline, so a later value needs a new REA process.",
+      "Captured when the Darwin ownership-helper reader is constructed at process start. That helper compile uses the captured deadline, so a later value needs a new magnt process.",
   },
 ] as const satisfies readonly NumericLimitRegistryEntry[];

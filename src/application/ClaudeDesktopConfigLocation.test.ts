@@ -817,14 +817,14 @@ describe("unresolved Claude Desktop package identity", () => {
   });
 });
 
-describe("package-private REA launchers", () => {
+describe("package-private magnt launchers", () => {
   const launcher = join(
     env.APPDATA,
     "npm",
     "node_modules",
-    "rea-agents",
+    "magnt",
     "scripts",
-    "rea.mjs",
+    "magnt.mjs",
   );
   const stored = join(
     packages,
@@ -833,9 +833,9 @@ describe("package-private REA launchers", () => {
     "Roaming",
     "npm",
     "node_modules",
-    "rea-agents",
+    "magnt",
     "scripts",
-    "rea.mjs",
+    "magnt.mjs",
   );
 
   it("blocks private cache paths without treating other package paths as private", () => {
@@ -863,7 +863,7 @@ describe("package-private REA launchers", () => {
     );
     expect(blocker).toContain(stored);
     expect(blocker).toContain(CLAUDE_DESKTOP_PACKAGE_FAMILY);
-    expect(blocker).toContain("npm install -g rea-agents");
+    expect(blocker).toContain("npm install -g magnt");
   });
 
   it("compares the launcher with the canonical package storage path", () => {
@@ -890,7 +890,7 @@ describe("package-private REA launchers", () => {
   it("allows ordinary and unresolvable launchers", () => {
     expect(
       packagePrivateLauncherBlocker(
-        ["cmd.exe", "/d", "/c", "npx", "-y", "rea-agents@6.4.0", "mcp"],
+        ["cmd.exe", "/d", "/c", "npx", "-y", "magnt@6.4.0", "mcp"],
         packages,
         () => {
           throw new Error("package runners are not resolved");

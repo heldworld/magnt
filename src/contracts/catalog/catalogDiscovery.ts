@@ -71,11 +71,11 @@ const outputSchema = z.strictObject({
 });
 
 export const DISCOVERY_REFRESH_GUIDANCE =
-  "If your client caches the tool list, refresh tools/list after discovery or reconnect with REA_MCP_TOOL_CATALOG_PROFILE=full.";
+  "If your client caches the tool list, refresh tools/list after discovery or reconnect with MAGNT_MCP_TOOL_CATALOG_PROFILE=full.";
 
 export const DISCOVER_TOOLS = {
   name: "discover_tools",
-  description: `Find and load REA tools on demand. Search by task keywords (for example javascript, sqlite, strings, imports), or supply exact names. Searches load the matching page by default. Set load=false to preview names and descriptions, then load chosen names. Loaded tools remain available for this connection. This only changes catalog visibility; it does not run analysis or grant execution authority. ${DISCOVERY_REFRESH_GUIDANCE}`,
+  description: `Find and load magnt tools on demand. Search by task keywords (for example javascript, sqlite, strings, imports), or supply exact names. Searches load the matching page by default. Set load=false to preview names and descriptions, then load chosen names. Loaded tools remain available for this connection. This only changes catalog visibility; it does not run analysis or grant execution authority. ${DISCOVERY_REFRESH_GUIDANCE}`,
   inputSchema,
   outputSchema,
   annotations: {

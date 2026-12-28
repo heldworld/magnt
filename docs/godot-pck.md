@@ -12,7 +12,7 @@ Godot 3 export has not been exercised.
 Format 1 uses an 84-byte header, no pack or member flags, and absolute member
 offsets in the complete source file, including an embedded executable carrier.
 Its reported flags and file base are zero because those fields are absent.
-Zero-offset removal records remain unsupported; REA does not apply patches.
+Zero-offset removal records remain unsupported; magnt does not apply patches.
 A `GDPC` file cut short inside its fixed header (84 bytes for format 1, 96 for
 format 2 and 104 for formats 3 and 4) is reported as a truncated target failure
 with `details.field: "header"`, `details.offset`, `details.available_bytes` and
@@ -58,8 +58,8 @@ limitations to see which pack supplied no integrity claim.
 When a pack reports unaccounted bytes, check the entire alignment gap.
 For example, suppose a format 2 directory ends just before offset 149
 and the only member starts at 160. If all 11 intervening bytes are zero,
-REA accepts the gap as padding. Set only byte 159 to a nonzero value
-and `rea inspect-artifact game.pck --detail complete --json` reports
+magnt accepts the gap as padding. Set only byte 159 to a nonzero value
+and `magnt inspect-artifact game.pck --detail complete --json` reports
 11 unaccounted bytes starting at 149. The limitation gives the size
 and start of the gap, even when its first ten bytes are zero.
 
@@ -80,19 +80,19 @@ and [removes it before keying](https://github.com/godotengine/godot/blob/49a5bc7
 Each version finds `res://scenes/main.gd` in its own export, but comparing the
 stored `source_path` would mark every member changed between such exports.
 `logical_path` names the member Godot's lookup finds, except in two cases.
-REA normalizes Unicode to NFC, so a member renamed only between Unicode forms
+magnt normalizes Unicode to NFC, so a member renamed only between Unicode forms
 compares unchanged, although Godot treats it as another path. Godot reads `\`
-as `/` and REA keeps it literal, so a member spelled with backslashes compares
+as `/` and magnt keeps it literal, so a member spelled with backslashes compares
 as removed and added. Directory order and offsets are layout. For stored
 members, the encryption flag is the occurrence's `encrypted` field. A
 member whose encryption changes compares `unknown` in `metadata` and
-`availability`: the change is known, but REA does not read encrypted bytes,
+`availability`: the change is known, but magnt does not read encrypted bytes,
 so whether the script changed is unknown. Godot's exporter
 [stores the MD5 of a member's original bytes](https://github.com/godotengine/godot/blob/a13da4feb8d8aefc283c3763d33a2f170a18d541/editor/export/editor_export_platform.cpp#L465-L468),
 as the 4.3 and 4.4.1 exporters do, so the declared MD5 does not depend on the
 encryption IV. Encrypted members whose declared MD5s differ therefore also
 compare `unknown` in `metadata` and `availability`: the MD5s declare
-different scripts, but REA cannot verify them, and equal MD5s add nothing for
+different scripts, but magnt cannot verify them, and equal MD5s add nothing for
 the same reason. An encrypted member with an MD5 on only one side, including
 an all-zero MD5 that records no claim, stays `unknown` in `metadata` and
 `availability`: the claim's presence differs, and one claim does not prove
@@ -110,15 +110,15 @@ A single pack can contain two spellings of `res://café.txt`. One stores
 retains both occurrences with the same `logical_path` of `café.txt`.
 Extracting them together fails with a path collision.
 
-Run `rea inspect-artifact ./game.pck --detail complete --json` and find
+Run `magnt inspect-artifact ./game.pck --detail complete --json` and find
 both occurrences in the inventory. Check `format_metadata.source_path`
 and `format_metadata.index` to distinguish them even if your terminal
 displays the names identically. Set `first_id` and `second_id` to the
 respective `occurrence_id` values and use two new directories:
 
 ```sh
-rea extract-artifact ./game.pck --occurrence-id "$first_id" --output-root "$PWD/first" --json
-rea extract-artifact ./game.pck --occurrence-id "$second_id" --output-root "$PWD/second" --json
+magnt extract-artifact ./game.pck --occurrence-id "$first_id" --output-root "$PWD/first" --json
+magnt extract-artifact ./game.pck --occurrence-id "$second_id" --output-root "$PWD/second" --json
 ```
 
 ## CLI
@@ -126,9 +126,9 @@ rea extract-artifact ./game.pck --occurrence-id "$second_id" --output-root "$PWD
 Start with a compact summary and keep the complete Evidence bundle:
 
 ```sh
-rea inspect-artifact /artifacts/game.pck --detail summary \
+magnt inspect-artifact /artifacts/game.pck --detail summary \
   --evidence_output /evidence/game.json --json
-rea extract-artifact /artifacts/game.pck --json
+magnt extract-artifact /artifacts/game.pck --json
 ```
 
 Summary delivery requires `--evidence_output` and never overwrites that file.
@@ -224,7 +224,7 @@ they do not reopen the source. These are historical observations, including
 after the source changes or disappears. Close the target with `close_binary`
 when finished. To read an exported bundle through the CLI, select its complete
 inspection record as `source: {kind: "inline", evidence: ...}` in a JSON request
-file for `rea inspect-analysis-view request.json --json`.
+file for `magnt inspect-analysis-view request.json --json`.
 
 ## Coverage and limits
 
@@ -237,7 +237,7 @@ are not evidence of absence.
 
 Encrypted directories retain their header and declared file count with unknown
 entry coverage. Individually encrypted members retain directory metadata with
-unknown content identity; REA does not decrypt them. Sparse bundles likewise
+unknown content identity; magnt does not decrypt them. Sparse bundles likewise
 retain header facts with unknown member coverage. For formats 2–4,
 flagged patch removal records are omitted from the stored-file inventory.
 The reader reports their count and unknown coverage, and keeps the ordinary
@@ -270,7 +270,7 @@ Godot 4.6 and later can export a patch pack that stores some files as
 against the packs exported before it. Such a member has bit `4` set in
 `format_metadata.flags` and a limitation that says so, and the root reports how
 many there are. Its size, digests and extracted bytes describe the stored
-delta, which starts with `GDDL`, and not the finished file. REA does not apply
+delta, which starts with `GDDL`, and not the finished file. magnt does not apply
 deltas. Godot applies them in load order, so the previous version of the file
 comes from the base pack and every earlier patch. Synthetic packs cover this;
 an actual delta export has not been exercised.
@@ -297,13 +297,13 @@ apply to inspection and extraction, before any member is yielded.
 For example:
 
 ```sh
-rea inspect-artifact ./game.pck --artifact-limits '{"godot":{"directory_bytes":134217728},"expanded_bytes":1073741824}' --json
+magnt inspect-artifact ./game.pck --artifact-limits '{"godot":{"directory_bytes":134217728},"expanded_bytes":1073741824}' --json
 ```
 
 MCP uses the same object under `artifact_limits` on `inspect_artifact` or
 `extract_artifact`. A refusal reports the exact `reader_limit` parameter,
 effective value, unit, supported range and required value when known. Raise the
-named admission and retry the same complete PCK on the next call; no REA restart
+named admission and retry the same complete PCK on the next call; no magnt restart
 is needed. Summary or page size does not change producer admission. Omitted
 policy selections stay omitted in Evidence parameters; a selected object records
 the accepted selection and `effective_limits`, conditional on which readers are

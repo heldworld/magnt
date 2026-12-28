@@ -126,7 +126,7 @@ const verifyCutterCancellationAfterDispatch = async (): Promise<void> => {
       event.stopImmediatePropagation();
     });
     const execution = createClient({
-      REA_CUTTER_BRIDGE_DIR: directory,
+      MAGNT_CUTTER_BRIDGE_DIR: directory,
     }).execute({
       sessionId,
       expectedGeneration: 0,
@@ -219,7 +219,7 @@ it
       const { CutterBridgeService: ObservedService } =
         await import("../../../src/cutter/CutterBridgeService.js");
       const service = new ObservedService(
-        new ObservedClient({ REA_CUTTER_BRIDGE_DIR: directory }),
+        new ObservedClient({ MAGNT_CUTTER_BRIDGE_DIR: directory }),
       );
       if (operation !== "command") {
         const discovery = service.listSessions({ signal: controller.signal });
@@ -293,7 +293,7 @@ describe("CutterBridgeClient: selected POSIX paths", () => {
       await symlink(`${target}/child`, `${home}/linked`);
       const selectedHome = `${home}/linked/..`;
       const suffix =
-        selection === "default" ? ".cache/rea/cutter-bridge" : "bridge";
+        selection === "default" ? ".cache/magnt/cutter-bridge" : "bridge";
       const actualDirectory = `${target}/${suffix}`;
       await mkdir(actualDirectory, { recursive: true, mode: 0o700 });
       const sessionId = "27d3e3f1-f1e5-49ae-91ec-95af1f343a5a";
@@ -307,7 +307,7 @@ describe("CutterBridgeClient: selected POSIX paths", () => {
         ...(selection === "default"
           ? {}
           : {
-              REA_CUTTER_BRIDGE_DIR:
+              MAGNT_CUTTER_BRIDGE_DIR:
                 selection === "tilde"
                   ? "~/linked/../bridge"
                   : selectedDirectory,
@@ -325,7 +325,7 @@ describe("CutterBridgeClient: selected POSIX paths", () => {
 });
 
 describe("CutterBridgeClient: plugin source identity", () => {
-  const packagedPlugin = resolve("bridge/cutter/rea_bridge.py");
+  const packagedPlugin = resolve("bridge/cutter/magnt_bridge.py");
   const packagedDigest = createHash("sha256")
     .update(readFileSync(packagedPlugin))
     .digest("hex");
@@ -352,7 +352,7 @@ describe("CutterBridgeClient: plugin source identity", () => {
       );
 
       const result = await createClient({
-        REA_CUTTER_BRIDGE_DIR: directory,
+        MAGNT_CUTTER_BRIDGE_DIR: directory,
       }).listSessions();
 
       expect(result.sessions).toMatchObject([{ bridge_source: source }]);
@@ -391,7 +391,7 @@ describe("CutterBridgeClient: plugin source identity", () => {
       const { CutterBridgeClient: MissingPluginClient } =
         await import("../../../src/cutter/CutterBridgeClient.js");
       const client = createClient(
-        { REA_CUTTER_BRIDGE_DIR: directory },
+        { MAGNT_CUTTER_BRIDGE_DIR: directory },
         MissingPluginClient,
       );
       try {
@@ -399,7 +399,7 @@ describe("CutterBridgeClient: plugin source identity", () => {
           _tag: "AnalysisCapabilityUnavailableError",
           operation: "list_cutter_sessions",
           cause: missing,
-          remediationAction: expect.stringContaining("Reinstall REA"),
+          remediationAction: expect.stringContaining("Reinstall magnt"),
         });
         expect(status.requestText()).toBe("");
 
@@ -431,7 +431,7 @@ describe("CutterBridgeClient: plugin source identity", () => {
     });
 
     await expect(
-      createClient({ REA_CUTTER_BRIDGE_DIR: directory }).execute({
+      createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory }).execute({
         sessionId,
         expectedGeneration: 0,
         command: "ij",
@@ -440,7 +440,7 @@ describe("CutterBridgeClient: plugin source identity", () => {
     ).rejects.toMatchObject({
       _tag: "AnalysisCapabilityUnavailableError",
       operation: "cutter_command",
-      remediationAction: expect.stringContaining("rea_bridge.py"),
+      remediationAction: expect.stringContaining("magnt_bridge.py"),
     });
     expect(requests).toEqual([]);
   });
@@ -457,7 +457,7 @@ describe("CutterBridgeClient: scenario group 1", () => {
     await writeDescriptor(directory, sessionId, port, token);
 
     const result = await createClient({
-      REA_CUTTER_BRIDGE_DIR: directory,
+      MAGNT_CUTTER_BRIDGE_DIR: directory,
     }).listSessions();
 
     expectDiscoveredSession(result, sessionId, 4, "/tmp/sample.bin");
@@ -485,12 +485,14 @@ describe("CutterBridgeClient: scenario group 1", () => {
     });
     const port = await listen(server);
     await writeDescriptor(directory, sessionId, port, token);
-    const result = createClient({ REA_CUTTER_BRIDGE_DIR: directory }).execute({
-      sessionId,
-      expectedGeneration: 0,
-      command: "write /tmp/secret",
-      json: false,
-    });
+    const result = createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory }).execute(
+      {
+        sessionId,
+        expectedGeneration: 0,
+        command: "write /tmp/secret",
+        json: false,
+      },
+    );
     await expect(result).rejects.toThrow("peer authentication");
     expect(received).toContain("rea-auth-v2");
     expect(received).not.toContain(token);
@@ -504,7 +506,7 @@ describe("CutterBridgeClient: scenario group 1", () => {
       await chmod(directory, 0o755);
 
       const result = await new CutterBridgeClient({
-        REA_CUTTER_BRIDGE_DIR: directory,
+        MAGNT_CUTTER_BRIDGE_DIR: directory,
       }).listSessions();
 
       expect(result).toMatchObject({
@@ -532,7 +534,7 @@ describe("CutterBridgeClient: scenario group 1", () => {
     );
 
     await expect(
-      createClient({ REA_CUTTER_BRIDGE_DIR: directory }).execute({
+      createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory }).execute({
         sessionId,
         expectedGeneration: 0,
         command: "Ps /tmp/possibly-saved.rzdb",
@@ -577,7 +579,7 @@ describe("CutterBridgeClient: scenario group 1", () => {
     );
     let reads = 0;
     const result = await new CutterBridgeClient(
-      { REA_CUTTER_BRIDGE_DIR: directory },
+      { MAGNT_CUTTER_BRIDGE_DIR: directory },
       {
         platform: "win32",
         windowsPrivateReader: {
@@ -603,7 +605,7 @@ describe("CutterBridgeClient: scenario group 2", () => {
     directory = await createTestTempDirectory("rea-cutter-windows-insecure-");
 
     const result = await new CutterBridgeClient(
-      { REA_CUTTER_BRIDGE_DIR: directory },
+      { MAGNT_CUTTER_BRIDGE_DIR: directory },
       {
         platform: "win32",
         windowsPrivateReader: {
@@ -668,7 +670,7 @@ describe("CutterBridgeClient: scenario group 2", () => {
       { mode: 0o600 },
     );
 
-    const client = createClient({ REA_CUTTER_BRIDGE_DIR: directory });
+    const client = createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory });
     if (process.platform !== "win32") {
       for (const id of [
         "11111111-1111-1111-1111-111111111111",
@@ -706,7 +708,7 @@ describe("CutterBridgeClient: scenario group 2", () => {
       "synthetic-cutter-bridge-token-for-test",
     );
     await expect(
-      createClient({ REA_CUTTER_BRIDGE_DIR: directory }).listSessions(),
+      createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory }).listSessions(),
     ).resolves.toMatchObject({
       discovery_status: "no_live_bridge_found",
       sessions: [],
@@ -739,7 +741,7 @@ describe("CutterBridgeClient: scenario group 3", () => {
         await import("../../../src/cutter/CutterBridgeClient.js");
       await expect(
         new ReaddirFailureClient({
-          REA_CUTTER_BRIDGE_DIR: directory,
+          MAGNT_CUTTER_BRIDGE_DIR: directory,
         }).listSessions(),
       ).resolves.toMatchObject({
         discovery_status: "bridge_directory_unavailable",
@@ -757,7 +759,7 @@ describe("CutterBridgeClient: scenario group 3", () => {
     await writeFile(filePath, "x");
     await expect(
       new CutterBridgeClient({
-        REA_CUTTER_BRIDGE_DIR: join(directory, "missing"),
+        MAGNT_CUTTER_BRIDGE_DIR: join(directory, "missing"),
       }).listSessions(),
     ).resolves.toMatchObject({
       discovery_status: "no_live_bridge_found",
@@ -765,7 +767,7 @@ describe("CutterBridgeClient: scenario group 3", () => {
     });
     await expect(
       new CutterBridgeClient({
-        REA_CUTTER_BRIDGE_DIR: filePath,
+        MAGNT_CUTTER_BRIDGE_DIR: filePath,
       }).listSessions(),
     ).resolves.toMatchObject({
       discovery_status: "bridge_directory_insecure",
@@ -773,7 +775,7 @@ describe("CutterBridgeClient: scenario group 3", () => {
     });
     await expect(
       new CutterBridgeClient({
-        REA_CUTTER_BRIDGE_DIR: join(filePath, "child"),
+        MAGNT_CUTTER_BRIDGE_DIR: join(filePath, "child"),
       }).listSessions(),
     ).resolves.toMatchObject({
       discovery_status: "bridge_directory_unavailable",
@@ -799,7 +801,7 @@ describe("CutterBridgeClient: scenario group 3", () => {
       { currentFile: "/from-descriptor", documentGeneration: 5 },
     );
     await expect(
-      createClient({ REA_CUTTER_BRIDGE_DIR: directory }).listSessions(),
+      createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory }).listSessions(),
     ).resolves.toMatchObject({
       sessions: [
         {
@@ -828,7 +830,7 @@ describe("CutterBridgeClient: scenario group 4", () => {
       currentFile: "/tmp/input",
       documentGeneration: 8,
     });
-    const client = createClient({ REA_CUTTER_BRIDGE_DIR: directory });
+    const client = createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory });
     const run = () =>
       client.execute({
         sessionId,
@@ -923,7 +925,7 @@ describe("CutterBridgeClient: scenario group 4", () => {
       port,
       "synthetic-cutter-bridge-token-for-test",
     );
-    const client = createClient({ REA_CUTTER_BRIDGE_DIR: directory });
+    const client = createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory });
     await expect(
       client.execute({
         sessionId,
@@ -984,7 +986,7 @@ describe("CutterBridgeClient: scenario group 5", () => {
       port,
       "synthetic-cutter-bridge-token-for-test",
     );
-    const client = createClient({ REA_CUTTER_BRIDGE_DIR: directory });
+    const client = createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory });
     await expect(
       client.execute({
         sessionId,
@@ -1032,7 +1034,7 @@ describe("CutterBridgeClient: scenario group 5", () => {
     vi.useFakeTimers();
     try {
       const execution = createClient({
-        REA_CUTTER_BRIDGE_DIR: directory,
+        MAGNT_CUTTER_BRIDGE_DIR: directory,
       }).execute({
         sessionId,
         expectedGeneration: 0,
@@ -1056,7 +1058,7 @@ describe("CutterBridgeClient: scenario group 6", () => {
   it("rejects stale sessions and preserves failures before command dispatch", async () => {
     directory = await createTestTempDirectory("rea-cutter-stale-session-");
     const sessionId = "27d3e3f1-f1e5-49ae-91ec-95af1f343a5a";
-    const client = createClient({ REA_CUTTER_BRIDGE_DIR: directory });
+    const client = createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory });
     await expect(
       client.execute({
         sessionId,
@@ -1108,7 +1110,7 @@ describe("CutterBridgeClient: scenario group 6", () => {
       await chmod(join(directory, name), 0o644);
       await expect(
         new CutterBridgeClient({
-          REA_CUTTER_BRIDGE_DIR: directory,
+          MAGNT_CUTTER_BRIDGE_DIR: directory,
         }).listSessions(),
       ).resolves.toMatchObject({
         sessions: [],
@@ -1119,7 +1121,7 @@ describe("CutterBridgeClient: scenario group 6", () => {
       await symlink(target, join(directory, name));
       await expect(
         new CutterBridgeClient({
-          REA_CUTTER_BRIDGE_DIR: directory,
+          MAGNT_CUTTER_BRIDGE_DIR: directory,
         }).listSessions(),
       ).resolves.toMatchObject({
         sessions: [],
@@ -1132,7 +1134,7 @@ describe("CutterBridgeClient: scenario group 6", () => {
       });
       await expect(
         new CutterBridgeClient({
-          REA_CUTTER_BRIDGE_DIR: directory,
+          MAGNT_CUTTER_BRIDGE_DIR: directory,
         }).listSessions(),
       ).resolves.toMatchObject({
         sessions: [{ session_id: sessionId }],
@@ -1164,7 +1166,7 @@ describe("CutterBridgeClient: scenario group 7", () => {
     });
     await writeDescriptor(directory, sessionId, await listen(server), token);
     const service = new CutterBridgeService(
-      createClient({ REA_CUTTER_BRIDGE_DIR: directory }),
+      createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory }),
     );
     const result = await service.execute({
       session_id: sessionId,
@@ -1220,7 +1222,7 @@ describe("CutterBridgeClient: scenario group 7", () => {
       controller.abort(reason);
     });
     await expect(
-      createClient({ REA_CUTTER_BRIDGE_DIR: directory }).execute({
+      createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory }).execute({
         sessionId,
         expectedGeneration: 0,
         command: "pd 1",
@@ -1253,7 +1255,7 @@ describe("CutterBridgeClient: scenario group 7", () => {
         await import("../../../src/cutter/CutterBridgeClient.js");
       await expect(
         new NoNoFollowClient({
-          REA_CUTTER_BRIDGE_DIR: directory,
+          MAGNT_CUTTER_BRIDGE_DIR: directory,
         }).listSessions(),
       ).resolves.toMatchObject({
         sessions: [{ session_id: sessionId }],
@@ -1285,7 +1287,7 @@ describe("CutterBridgeClient: conservative platform checks", () => {
     try {
       await expect(
         new CutterBridgeClient(
-          { REA_CUTTER_BRIDGE_DIR: directory },
+          { MAGNT_CUTTER_BRIDGE_DIR: directory },
           { platform: "darwin" },
         ).listSessions(),
       ).resolves.toMatchObject({
@@ -1305,7 +1307,7 @@ describe("CutterBridgeClient: conservative platform checks", () => {
     const port = await listen(server);
     await writeDescriptor(directory, sessionId, port, token);
     const result = await new CutterBridgeClient(
-      { REA_CUTTER_BRIDGE_DIR: directory },
+      { MAGNT_CUTTER_BRIDGE_DIR: directory },
       {
         platform: "win32",
         windowsPrivateReader: {
@@ -1320,7 +1322,7 @@ describe("CutterBridgeClient: conservative platform checks", () => {
     });
     expect(connections).toBe(0);
     const valid = await new CutterBridgeClient(
-      { REA_CUTTER_BRIDGE_DIR: directory },
+      { MAGNT_CUTTER_BRIDGE_DIR: directory },
       {
         platform: "win32",
         windowsPrivateReader: {
@@ -1348,14 +1350,14 @@ describe("CutterBridgeClient: conservative platform checks", () => {
     ).resolves.toMatchObject({
       bridge_directory: join(
         "C:\\Users\\fixture\\AppData\\Local",
-        "REA",
+        "magnt",
         "CutterBridge",
       ),
     });
     const accountBridgeDirectory = join(
       userInfo().homedir,
       ".cache",
-      "rea",
+      "magnt",
       "cutter-bridge",
     );
     await expect(
@@ -1365,7 +1367,7 @@ describe("CutterBridgeClient: conservative platform checks", () => {
     });
     await expect(
       new CutterBridgeClient(
-        { REA_CUTTER_BRIDGE_DIR: "" },
+        { MAGNT_CUTTER_BRIDGE_DIR: "" },
         { platform: "darwin" },
       ).listSessions(),
     ).resolves.toMatchObject({
@@ -1382,7 +1384,7 @@ describe("CutterBridgeClient: bridge paths and native descriptor reads", () => {
     const defaultDirectory = join(
       selectedHome,
       ".cache",
-      "rea",
+      "magnt",
       "cutter-bridge",
     );
     await mkdir(tildeDirectory, { recursive: true, mode: 0o700 });
@@ -1411,7 +1413,7 @@ describe("CutterBridgeClient: bridge paths and native descriptor reads", () => {
 
     const tildeResult = await createClient({
       HOME: selectedHome,
-      REA_CUTTER_BRIDGE_DIR: "~/bridge",
+      MAGNT_CUTTER_BRIDGE_DIR: "~/bridge",
     }).listSessions();
 
     expect(tildeResult).toMatchObject({
@@ -1443,7 +1445,7 @@ describe("CutterBridgeClient: bridge paths and native descriptor reads", () => {
       {
         HOME: ambientHome,
         USERPROFILE: selectedHome,
-        REA_CUTTER_BRIDGE_DIR: "~\\bridge",
+        MAGNT_CUTTER_BRIDGE_DIR: "~\\bridge",
       },
       {
         platform: "win32",
@@ -1494,7 +1496,7 @@ describe("CutterBridgeClient: bridge paths and native descriptor reads", () => {
       const { CutterBridgeClient: NativeReaderClient } =
         await import("../../../src/cutter/CutterBridgeClient.js");
       const client = new NativeReaderClient(
-        { REA_CUTTER_BRIDGE_DIR: directory },
+        { MAGNT_CUTTER_BRIDGE_DIR: directory },
         { platform: "win32" },
       );
       await writeFile(
@@ -1564,7 +1566,7 @@ describe("CutterBridgeClient: scenario group 9", () => {
     );
     const port = await listen(server);
     await writeDescriptor(directory, sessionId, port, token);
-    const client = createClient({ REA_CUTTER_BRIDGE_DIR: directory });
+    const client = createClient({ MAGNT_CUTTER_BRIDGE_DIR: directory });
     const execution = await client.execute({
       sessionId,
       expectedGeneration: 0,

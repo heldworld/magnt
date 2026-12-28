@@ -52,7 +52,7 @@ require("node:module").syncBuiltinESMExports();
       {
         env: {
           ...process.env,
-          REA_NATIVEAOT_FIXTURE_ROOT: join(directory, "output"),
+          MAGNT_NATIVEAOT_FIXTURE_ROOT: join(directory, "output"),
         },
         timeout: 15_000,
       },
@@ -104,7 +104,7 @@ require("node:module").syncBuiltinESMExports();
       {
         env: {
           ...process.env,
-          REA_NATIVEAOT_FIXTURE_ROOT: join(directory, "output"),
+          MAGNT_NATIVEAOT_FIXTURE_ROOT: join(directory, "output"),
         },
         timeout: 15_000,
       },

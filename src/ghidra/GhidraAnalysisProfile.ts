@@ -107,11 +107,11 @@ const languageOverrideConflict = (
     settings: [
       ...(pinned?.languageId === override.languageId
         ? []
-        : [{ setting: "REA_GHIDRA_LANGUAGE_ID", constraint }]),
+        : [{ setting: "MAGNT_GHIDRA_LANGUAGE_ID", constraint }]),
       ...(override.compilerSpecId === undefined ||
       pinned?.compilerSpecId === override.compilerSpecId
         ? []
-        : [{ setting: "REA_GHIDRA_COMPILER_SPEC_ID", constraint }]),
+        : [{ setting: "MAGNT_GHIDRA_COMPILER_SPEC_ID", constraint }]),
     ],
   });
 

@@ -53,11 +53,11 @@ else exit 1; fi
       ANDROID_SERIAL: "selected-device",
       CALLER_EMPTY: "",
       ...(source === "explicit"
-        ? { REA_ADB_PATH: join(selectedDirectory, "adb") }
+        ? { MAGNT_ADB_PATH: join(selectedDirectory, "adb") }
         : {}),
     };
     delete selected.CALLER_ABSENT;
-    if (source === "path") delete selected.REA_ADB_PATH;
+    if (source === "path") delete selected.MAGNT_ADB_PATH;
     const provider = new AdbProvider({ environment: selected });
     onTestFinished(async () => {
       try {
@@ -123,7 +123,7 @@ exit 1
   );
   const runtimePaths: string[] = [];
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: binary },
+    environment: { MAGNT_ADB_PATH: binary },
     createRuntimeRoot: async (options) => {
       const runtime = await PrivateRuntimeRoot.create(options);
       runtimePaths.push(runtime.path);
@@ -237,7 +237,7 @@ it.each([
     });
     expect(
       (await readdir(join(f.physical, "out"))).filter((name) =>
-        name.startsWith(".rea-"),
+        name.startsWith(".magnt-"),
       ),
     ).toEqual([]);
     for (const path of f.runtimePaths) {
@@ -263,7 +263,9 @@ exit 1
 `,
       { mode: 0o755 },
     );
-    const provider = new AdbProvider({ environment: { REA_ADB_PATH: binary } });
+    const provider = new AdbProvider({
+      environment: { MAGNT_ADB_PATH: binary },
+    });
     onTestFinished(() => provider.close());
     const result = await provider.execute({
       operation: "pull_adb_file",
@@ -317,7 +319,9 @@ exit 1
 `,
       { mode: 0o755 },
     );
-    const provider = new AdbProvider({ environment: { REA_ADB_PATH: binary } });
+    const provider = new AdbProvider({
+      environment: { MAGNT_ADB_PATH: binary },
+    });
     onTestFinished(() => provider.close());
     const result = await provider.execute({
       operation: "pull_adb_file",

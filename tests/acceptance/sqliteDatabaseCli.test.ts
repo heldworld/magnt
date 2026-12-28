@@ -42,7 +42,7 @@ afterAll(() => parityMcp.close());
 
 const sqliteCliInput = (path: string, ...flags: string[]) => ({
   arguments: ["inspect-sqlite-database", path, ...flags],
-  environment: { REA_LOG_LEVEL: "silent" },
+  environment: { MAGNT_LOG_LEVEL: "silent" },
 });
 
 const pagedCliRows = async (cli: TestCli, path: string): Promise<unknown> => {
@@ -482,7 +482,7 @@ cliTest(
   async ({ cli }) => {
     const result = await cli.run({
       arguments: ["capabilities", "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(result.exitCode, result.stdout + result.stderr).toBe(0);
     const status = z
@@ -642,9 +642,9 @@ cliTest.runIf(SQLITE_NATIVE_LIMITS_AVAILABLE)(
       ],
       cwd: root,
       environment: {
-        REA_LOG_LEVEL: "silent",
-        REA_ANALYSIS_PROVIDER: "ghidra",
-        REA_GHIDRA_HOME: "/unconfigured/ghidra",
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_ANALYSIS_PROVIDER: "ghidra",
+        MAGNT_GHIDRA_HOME: "/unconfigured/ghidra",
       },
     });
     expect(result.exitCode, result.stdout + result.stderr).toBe(0);
@@ -769,7 +769,7 @@ cliTest.runIf(SQLITE_NATIVE_LIMITS_AVAILABLE)(
     }
     const before = await readFile(path);
     const call = await parityMcp.session.call();
-    const message = `SQLite cannot evaluate selected column(s) of table "t" on REA's read-only connection: "b": unknown function: application_digest()`;
+    const message = `SQLite cannot evaluate selected column(s) of table "t" on magnt's read-only connection: "b": unknown function: application_digest()`;
     const expectedError = {
       code: "capability_unavailable",
       retryable: false,

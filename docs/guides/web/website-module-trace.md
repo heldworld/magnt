@@ -1,6 +1,6 @@
 # Captured website module relationships
 
-`trace_web_module_imports` / `rea trace-web-module-imports` traces one script's
+`trace_web_module_imports` / `magnt trace-web-module-imports` traces one script's
 outgoing native ES imports and re-exports from an
 [exported capture](website-script-export.md). It verifies the selected source's
 SHA-256 and byte count, preserves browser URL identities, and returns every
@@ -9,12 +9,12 @@ matching capture candidate inline. It does not refetch website assets.
 ## Select the source and context
 
 Provide a caller-supplied Chromium executable supporting `import.meta.resolve`.
-REA does not install or upgrade a browser. Real verification covers Linux x64;
+magnt does not install or upgrade a browser. Real verification covers Linux x64;
 other hosts have not received this feature's real workflow verification.
 
 ```bash
-REA_BROWSER_EXECUTABLE=/absolute/path/to/chrome \
-  rea trace-web-module-imports /analysis/export/manifest.json 0 \
+MAGNT_BROWSER_EXECUTABLE=/absolute/path/to/chrome \
+  magnt trace-web-module-imports /analysis/export/manifest.json 0 \
   --importer-url 'https://example.test/app/main.js?build=2#entry' \
   --import-map-path /analysis/import-map.json \
   --import-map-base-url https://example.test/maps/ \
@@ -104,12 +104,12 @@ capability limitations.
   `import { type X } from "./a.js"`, retains `./a.js` for native resolution.
   The same distinction applies to `export type` and inline type re-exports.
   Check `normalized_result.parser.diagnostics`: without compiler options,
-  REA cannot tell whether the emitted code keeps a side-effect dependency.
+  magnt cannot tell whether the emitted code keeps a side-effect dependency.
 - Locations use UTF-16 offsets and columns, with one-based lines. Parse recovery
   diagnostics and unparseable input are explicit.
 - An `exact-reported-url` candidate matches the entire resolved URL, including
   its query and fragment. For the weaker `response-url-without-fragment` match,
-  REA removes the fragment from the **resolved import URL** and compares it
+  magnt removes the fragment from the **resolved import URL** and compares it
   with the reported URL of each `scenario-response`. For example, an import
   resolving to `dep.js?v=1#one` can match a response at `dep.js?v=1`, but
   not a response at `dep.js?v=1#two` or a `page-script` at `dep.js?v=1`.
@@ -130,9 +130,9 @@ the supplied input field.
 
 ## Engine and lifecycle
 
-An owned temporary browser context runs REA's trusted resolver stub. The selected
+An owned temporary browser context runs magnt's trusted resolver stub. The selected
 application is parsed as data and is never executed by this trace. Page requests
-are fulfilled with REA's synthetic document/stub or blocked; no website asset is
+are fulfilled with magnt's synthetic document/stub or blocked; no website asset is
 downloaded. This does not establish an OS sandbox or browser-wide network
 containment. The engine version and native report are retained in Evidence.
 
@@ -143,8 +143,8 @@ requested, and there is no aggregate host memory-limit claim. Cancellation
 closes only the owned browser; cleanup failure cannot return a successful trace.
 Chromium keeps its sandbox, except under Termux on Android, which always
 launches it without one. On hosts that cannot provide one, such as root in a
-container, `REA_BROWSER_NO_SANDBOX=true` launches it without the sandbox; the
-variable does not enable an REA security boundary.
+container, `MAGNT_BROWSER_NO_SANDBOX=true` launches it without the sandbox; the
+variable does not enable a magnt security boundary.
 
 See [testing](../../development/testing.md) for the native loading oracle and CLI/MCP real lane.
 

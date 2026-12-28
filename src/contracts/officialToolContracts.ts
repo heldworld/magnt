@@ -215,7 +215,7 @@ export const OFFICIAL_TOOL_CONTRACTS = [
   official(
     "current_document",
     evidenceEffects,
-    "Return the document currently selected by REA's Hopper bridge.",
+    "Return the document currently selected by magnt's Hopper bridge.",
     z.object({}),
   ),
   official(

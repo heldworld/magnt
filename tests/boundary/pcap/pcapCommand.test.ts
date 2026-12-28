@@ -384,7 +384,7 @@ it("attributes a refused limiter spawn to the limiter, not Wireshark", async () 
     message: expect.stringContaining(
       `capture limiter ${limiter.invocationPath}`,
     ),
-    remediationAction: expect.stringContaining("REA_TSHARK_PRLIMIT_COMMAND"),
+    remediationAction: expect.stringContaining("MAGNT_TSHARK_PRLIMIT_COMMAND"),
   });
 });
 
@@ -467,7 +467,9 @@ posixIt("attributes prlimit's failed exec to the selected tool", async () => {
       message: expect.stringContaining(`Selected tool ${command} ${wording}`),
     });
     expect(failure).not.toMatchObject({
-      remediationAction: expect.stringContaining("REA_TSHARK_PRLIMIT_COMMAND"),
+      remediationAction: expect.stringContaining(
+        "MAGNT_TSHARK_PRLIMIT_COMMAND",
+      ),
     });
   }
 });
@@ -480,7 +482,7 @@ posixIt("attributes prlimit's own refusal to the limiter", async () => {
     message: expect.stringContaining(
       `capture limiter ${limiter.invocationPath} failed before starting`,
     ),
-    remediationAction: expect.stringContaining("REA_TSHARK_PRLIMIT_COMMAND"),
+    remediationAction: expect.stringContaining("MAGNT_TSHARK_PRLIMIT_COMMAND"),
   });
 });
 
@@ -576,7 +578,7 @@ it("reports a Windows batch percent expansion as configuration, not a missing to
   expect(projected.code).toBe("configuration_invalid");
   expect(projected.message).toContain("tshark%PATH%");
   expect(projected.message).toContain("percent expansions");
-  expect(projected.message).not.toContain("rea doctor");
+  expect(projected.message).not.toContain("magnt doctor");
 });
 
 it("reports an unusable Windows COMSPEC as configuration, not a missing tool", async () => {
@@ -594,7 +596,7 @@ it("reports an unusable Windows COMSPEC as configuration, not a missing tool", a
   const projected = projectAnalysisError(failure);
   expect(projected.code).toBe("configuration_invalid");
   expect(projected.message).toContain("absolute cmd.exe path");
-  expect(projected.message).not.toContain("rea doctor");
+  expect(projected.message).not.toContain("magnt doctor");
 });
 
 it("quotes an ampersand in a Windows batch tool path and still launches it", async () => {

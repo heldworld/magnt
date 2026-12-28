@@ -41,7 +41,7 @@ export const firmwareFileSizeCap = (
 };
 
 export const inheritedFileSizeRecovery = (bytes: number): string =>
-  `REA inherited a ${String(bytes)}-byte file-size limit (RLIMIT_FSIZE). Raise the file-size limit REA inherits (for example ulimit -f in the launching shell or service) above the largest file the extraction needs.`;
+  `magnt inherited a ${String(bytes)}-byte file-size limit (RLIMIT_FSIZE). Raise the file-size limit magnt inherits (for example ulimit -f in the launching shell or service) above the largest file the extraction needs.`;
 
 const raiseBudget = (
   field: keyof typeof FIRMWARE_STAGING_BUDGETS,
@@ -58,7 +58,7 @@ const NO_OVERRIDE = "This release has no runtime override.";
 
 export const firmwareFileSizeFact = (cap: FirmwareFileSizeCap): string => {
   const source = cap.hostBound
-    ? ", set by the file-size limit REA inherited"
+    ? ", set by the file-size limit magnt inherited"
     : cap.budget === undefined
       ? ""
       : ", one byte above the larger of max_output_bytes and the report allowance for max_output_files";

@@ -123,8 +123,8 @@ it.each(["compact"] as const)(
       ),
     );
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_MAX_INPUT_ELEMENTS: "1024",
-      REA_MCP_INPUT_SCHEMA_PROFILE: profile,
+      MAGNT_MCP_MAX_INPUT_ELEMENTS: "1024",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
     });
     const inline = await call("find_changed_behavior", { comparisons });
     expect(parseMcpToolError(inline).error).toMatchObject({

@@ -7,7 +7,7 @@ import {
 
 import type { AsarListingAdmission } from "./asarListingAdmission.js";
 
-export const ASAR_HEADER_ADMISSION_SETTING = "REA_ASAR_MAX_HEADER_BYTES";
+export const ASAR_HEADER_ADMISSION_SETTING = "MAGNT_ASAR_MAX_HEADER_BYTES";
 
 export interface AsarHeaderAdmission {
   readonly maximumBytes: number;

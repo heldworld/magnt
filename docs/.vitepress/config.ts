@@ -13,11 +13,11 @@ const rewrites: Record<string, string> = {
 };
 
 export default defineConfig({
-  title: "REA",
+  title: "magnt",
   description:
     "Reverse engineer binaries, applications, and runtime behavior with one CLI and MCP server.",
   lang: "en-US",
-  base: "/rea/",
+  base: "/magnt/",
   rewrites,
   markdown: {
     config(md) {

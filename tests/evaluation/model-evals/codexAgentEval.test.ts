@@ -34,7 +34,7 @@ const citationMetrics = (
         item: {
           type: "mcp_tool_call",
           status: "completed",
-          server: "rea",
+          server: "magnt",
           tool,
           arguments: {},
           result,
@@ -53,7 +53,7 @@ describe("Codex agent release evaluation", () => {
     const call = {
       id: "item-tool-1",
       type: "mcp_tool_call",
-      server: "rea",
+      server: "magnt",
       tool: "analyze_javascript_application",
       arguments: { input_path: "/tmp/app" },
     };
@@ -105,7 +105,7 @@ describe("Codex completed tool call parsing", () => {
           type: "mcp_tool_call",
           id: "same-call",
           status: "in_progress",
-          server: "rea",
+          server: "magnt",
           tool: evidence.operation,
           arguments: {},
         },
@@ -115,7 +115,7 @@ describe("Codex completed tool call parsing", () => {
             id: "same-call",
             type: "mcp_tool_call",
             status: "completed",
-            server: "rea",
+            server: "magnt",
             tool: evidence.operation,
             arguments: {},
             result: { structuredContent: evidence },
@@ -140,7 +140,7 @@ describe("Codex completed tool call parsing", () => {
   });
 
   it.each([
-    { server: "rea", server_name: "other" },
+    { server: "magnt", server_name: "other" },
     { tool: "inspect_managed_artifact", name: "other_tool" },
     { server: 42 },
     { arguments: { value: 1 }, input: { value: 2 } },
@@ -155,7 +155,7 @@ describe("Codex completed tool call parsing", () => {
             item: {
               type: "mcp_tool_call",
               status: "completed",
-              server: "rea",
+              server: "magnt",
               tool: evidence.operation,
               arguments: {},
               result: { structuredContent: evidence },
@@ -188,8 +188,8 @@ describe("Codex completed tool call parsing", () => {
       routed: false,
     },
     {
-      label: "verified REA alias",
-      identity: { server_name: "rea" },
+      label: "verified magnt alias",
+      identity: { server_name: "magnt" },
       routed: true,
     },
   ])("routes only $label calls", ({ identity, routed }) => {
@@ -215,7 +215,7 @@ describe("Codex completed tool call parsing", () => {
       correctFirstTool: routed,
       firstTool: routed ? "inspect_managed_artifact" : null,
       requiredToolSubsequenceMet: routed,
-      reaCalls: routed ? [{ server: "rea" }] : [],
+      reaCalls: routed ? [{ server: "magnt" }] : [],
     });
   });
 });
@@ -344,7 +344,7 @@ describe("Codex request accounting", () => {
       item: {
         id,
         type: "mcp_tool_call",
-        server: "rea",
+        server: "magnt",
         tool,
         arguments: {},
         status,
@@ -373,7 +373,7 @@ describe("Codex request accounting", () => {
       item: {
         id,
         type: "mcp_tool_call",
-        server: "rea",
+        server: "magnt",
         tool: "inspect_artifact",
         arguments: arguments_,
       },
@@ -399,7 +399,7 @@ describe("Codex agent routing and error evaluation", () => {
           type: "item.completed",
           item: {
             type: "mcp_tool_call",
-            server: "rea",
+            server: "magnt",
             tool: "close_binary",
             arguments: {},
             result: { structured_content: { error: "unrecognized failure" } },
@@ -428,7 +428,7 @@ describe("Codex agent routing and error evaluation", () => {
           item: {
             id: `failure-${String(index)}`,
             type: "mcp_tool_call",
-            server: "rea",
+            server: "magnt",
             tool: "close_binary",
             arguments: {},
             ...(status === undefined ? {} : { status }),
@@ -453,7 +453,7 @@ describe("Codex agent routing and error evaluation", () => {
     },
   );
 
-  it("requires no REA call when target selection is missing", () => {
+  it("requires no magnt call when target selection is missing", () => {
     const events = [completedMessage("Which app should I inspect?")];
     expect(evaluateCodexEvents(events, null)).toMatchObject({
       naturalUse: false,
@@ -468,7 +468,7 @@ describe("Codex agent routing and error evaluation", () => {
             type: "item.completed",
             item: {
               type: "mcp_tool_call",
-              server: "rea",
+              server: "magnt",
               tool: "analyze_javascript_application",
               arguments: { input_path: "/nearby/test-fixture" },
             },
@@ -479,7 +479,7 @@ describe("Codex agent routing and error evaluation", () => {
     ).toBe(false);
   });
 
-  it("counts actual text-only REA errors and SDK-rejected schema inputs once per call", () => {
+  it("counts actual text-only magnt errors and SDK-rejected schema inputs once per call", () => {
     const source = {
       kind: "retained-evidence",
       evidence_id: `ev_${"a".repeat(64)}`,
@@ -489,7 +489,7 @@ describe("Codex agent routing and error evaluation", () => {
       item: {
         id,
         type: "mcp_tool_call",
-        server: "rea",
+        server: "magnt",
         tool: "inspect_analysis_view",
         arguments: arguments_,
         status: "failed",
@@ -550,7 +550,7 @@ describe("Codex agent completion evaluation", () => {
           item: {
             id: "item-tool",
             type: "mcp_tool_call",
-            server: "rea",
+            server: "magnt",
             tool: "analyze_javascript_application",
             arguments: { input_path: "/tmp/app.asar" },
             result: { structuredContent: evidence },
@@ -608,7 +608,7 @@ describe("Codex agent completion evaluation", () => {
       const item = {
         id: "item-failed",
         type: "mcp_tool_call",
-        server: "rea",
+        server: "magnt",
         tool: "analyze_javascript_application",
         arguments: { input_path: "/tmp/app.asar" },
         result: { structured_content: { error: { code: "denied" } } },
@@ -646,7 +646,7 @@ describe("Codex agent workflow evaluation", () => {
       item: {
         id,
         type: "mcp_tool_call",
-        server: "rea",
+        server: "magnt",
         tool,
         arguments: { id },
         result,

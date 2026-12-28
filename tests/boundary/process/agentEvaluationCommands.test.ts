@@ -176,8 +176,8 @@ registerHooks({ load(url, context, nextLoad) {
       {
         env: {
           ...process.env,
-          REA_AGENT_EVAL_ROOT: parent,
-          REA_AGENT_EVAL_KEEP_FIXTURES: "false",
+          MAGNT_AGENT_EVAL_ROOT: parent,
+          MAGNT_AGENT_EVAL_KEEP_FIXTURES: "false",
         },
       },
     );
@@ -277,8 +277,8 @@ registerHooks({ load(url, context, nextLoad) {
       {
         env: {
           ...process.env,
-          REA_AGENT_EVAL_ROOT: parent,
-          REA_AGENT_EVAL_KEEP_FIXTURES: "false",
+          MAGNT_AGENT_EVAL_ROOT: parent,
+          MAGNT_AGENT_EVAL_KEEP_FIXTURES: "false",
         },
       },
     );

@@ -46,8 +46,8 @@ const fixture = async (body = "") => {
   const provider = new VineflowerProvider({
     environment: {
       ...process.env,
-      REA_VINEFLOWER_COMMAND: command,
-      REA_VINEFLOWER_TEST_ROOT: root,
+      MAGNT_VINEFLOWER_COMMAND: command,
+      MAGNT_VINEFLOWER_TEST_ROOT: root,
     },
   });
   return { root, path, command, provider, output: join(root, "sources") };
@@ -63,11 +63,11 @@ it("reports an explicit missing executable without falling back", async () => {
   await writeFile(file, "available", { mode: 0o700 });
   const environment = {
     PATH: root,
-    REA_VINEFLOWER_COMMAND: join(root, "absent"),
+    MAGNT_VINEFLOWER_COMMAND: join(root, "absent"),
   };
   const provider = new VineflowerProvider({ environment });
   const fromPath = new VineflowerProvider({ environment: { PATH: root } });
-  environment.REA_VINEFLOWER_COMMAND = file;
+  environment.MAGNT_VINEFLOWER_COMMAND = file;
   try {
     expect(await fromPath.inspectAvailability()).toMatchObject({
       status: "available",
@@ -199,7 +199,7 @@ it("publishes verified sources and provenance from a copied input", async () => 
 it("passes two ordered immutable classpath snapshots and records their provenance", async () => {
   const f = await fixture(`
     const external = process.argv.filter(value => value.startsWith('--add-external=')).map(value => value.slice('--add-external='.length));
-    fs.writeFileSync(path.join(process.env.REA_VINEFLOWER_TEST_ROOT, 'classpath.json'), JSON.stringify({
+    fs.writeFileSync(path.join(process.env.MAGNT_VINEFLOWER_TEST_ROOT, 'classpath.json'), JSON.stringify({
       paths: external.map(value => path.resolve(value)),
       bytes: external.map(value => [...fs.readFileSync(value)]),
     }));
@@ -424,7 +424,7 @@ it("keeps the version probe on its own allowance", async () => {
 
 it("cancels an owned worker and rolls back output", async () => {
   const f = await fixture(
-    "fs.writeFileSync(path.join(process.env.REA_VINEFLOWER_TEST_ROOT, 'worker.json'), JSON.stringify({ pid: process.pid, cwd: process.cwd() })); setInterval(() => {}, 1000);",
+    "fs.writeFileSync(path.join(process.env.MAGNT_VINEFLOWER_TEST_ROOT, 'worker.json'), JSON.stringify({ pid: process.pid, cwd: process.cwd() })); setInterval(() => {}, 1000);",
   );
   const controller = new AbortController();
   const running = f.provider.execute(request(f.path, f.output), {
@@ -561,7 +561,7 @@ it.each([
   "rejects $reason archives before running the decompiler",
   async ({ entries }) => {
     const f = await fixture(
-      "fs.writeFileSync(path.join(process.env.REA_VINEFLOWER_TEST_ROOT, 'ran'), 'yes');",
+      "fs.writeFileSync(path.join(process.env.MAGNT_VINEFLOWER_TEST_ROOT, 'ran'), 'yes');",
     );
     const archive = join(f.root, "unsafe.jar");
     await writeOrderedZip(archive, entries);
@@ -724,7 +724,7 @@ it.each(["original", "snapshot"])(
   "refuses changed %s bytes before publication",
   async (selection) => {
     const f = await fixture(
-      `const selected = ${selection === "original" ? "path.join(process.env.REA_VINEFLOWER_TEST_ROOT, 'Probe.class')" : "process.argv.at(-2)"}; fs.chmodSync(selected, 0o600); fs.appendFileSync(selected, 'changed'); console.error('fixture changed input warning'); fs.writeFileSync(path.join(process.argv.at(-1), 'Probe.java'), 'class Probe {}');`,
+      `const selected = ${selection === "original" ? "path.join(process.env.MAGNT_VINEFLOWER_TEST_ROOT, 'Probe.class')" : "process.argv.at(-2)"}; fs.chmodSync(selected, 0o600); fs.appendFileSync(selected, 'changed'); console.error('fixture changed input warning'); fs.writeFileSync(path.join(process.argv.at(-1), 'Probe.java'), 'class Probe {}');`,
     );
     try {
       expect(await f.provider.execute(request(f.path, f.output))).toMatchObject(
@@ -748,7 +748,7 @@ it.each(["original", "snapshot"])(
 
 it("rejects a replaced generated directory without deleting its symlink target", async () => {
   const f = await fixture(
-    "fs.rmdirSync('generated'); fs.symlinkSync(process.env.REA_VINEFLOWER_TEST_ROOT, 'generated');",
+    "fs.rmdirSync('generated'); fs.symlinkSync(process.env.MAGNT_VINEFLOWER_TEST_ROOT, 'generated');",
   );
   const original = await readFile(f.path);
   try {

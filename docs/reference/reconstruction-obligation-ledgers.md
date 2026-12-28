@@ -5,7 +5,7 @@ into a deterministic list of reconstruction claims. The same workflow
 is available as:
 
 - MCP tool: `build_reconstruction_obligation_ledger`
-- CLI command: `rea build-reconstruction-obligation-ledger`
+- CLI command: `magnt build-reconstruction-obligation-ledger`
 
 The ledger is conservative by design. Static Application Graph facts create
 candidate obligations; they do not prove runtime or process behavior. A required
@@ -39,7 +39,7 @@ returns an `unknown` ledger with zero obligations; absence of source Evidence
 never claims closure:
 
 ```sh
-rea build-reconstruction-obligation-ledger \
+magnt build-reconstruction-obligation-ledger \
   '{
     "evidence_bundle": {
       "evidence_format": 2,
@@ -77,7 +77,7 @@ Replace the sample Evidence ID with an authenticated review record from
 Reject an invalid configuration option with the supported CLI error.
 
 - Obligation `cli.config.invalid-option`, family `argument-parsing`. Set `application_layer` to `cli`.
-- Set `target.location` to `rea --unknown-option`.
+- Set `target.location` to `magnt --unknown-option`.
 - Cases `positive`, `negative`, `malformed`. Set `requires_parser_type` to `true`.
 - Original authority `process`. Fixture and verifier authority `packaged-process`.
 - Capture the installed CLI for all three cases.
@@ -267,7 +267,7 @@ Keep three checks separate:
 Proof producers supply observed Evidence with predicate type
 `rea.reconstruction-proof`, operation `verify_reconstruction_obligations`, and
 the following `normalized_result` shape, defined by
-`reconstructionObligationProofSchema`. REA evaluates retained results; this
+`reconstructionObligationProofSchema`. magnt evaluates retained results; this
 operation label does not expose a proof executor or run the manifest command.
 
 This example uses one proof record for all four fixtures and the verifier in
@@ -318,7 +318,7 @@ Evidence ID in each fixture's `evidence_ids` and the verifier's
 
 `owner_sha256` is the same lowercase 64-hex SHA-256 commitment supplied by the
 implementation owner in the manifest. The proof producer computes it from the
-same documented inputs and canonicalization described above; REA compares the
+same documented inputs and canonicalization described above; magnt compares the
 commitments and does not recompute them. The proof's `obligation_version` must
 exactly equal the evaluated obligation version, including for generated
 obligations. Increase that version when revising a reviewed requirement.

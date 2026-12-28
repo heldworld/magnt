@@ -291,7 +291,7 @@ describe("projectFailure", () => {
             environment: {
               HOME: root,
               DISPLAY: ":controlled",
-              REA_XPROP_COMMAND: process.execPath,
+              MAGNT_XPROP_COMMAND: process.execPath,
             },
             nextRequest: () => undefined,
             report: async () => {

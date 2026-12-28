@@ -19,7 +19,7 @@ it("explains an unreadable journal without suggesting input-schema changes", asy
   const output = join(root, "output");
   const target = await writeKunaTarget(root);
   const provider = new KunaProvider(
-    { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: join(root, "cache") },
+    { MAGNT_KUNA_COMMAND: kuna, MAGNT_KUNA_CACHE_DIR: join(root, "cache") },
     { platform: process.platform },
   );
   const session = composeBinarySession(
@@ -78,7 +78,7 @@ it("explains an unreadable journal without suggesting input-schema changes", asy
       message: "The decompile journal is not a compatible export.",
       remediation: {
         action:
-          "Inspect the journal and use the REA version that created it, or choose a new output directory. The journal may be damaged or from an unsupported version; existing files were left unchanged.",
+          "Inspect the journal and use the magnt version that created it, or choose a new output directory. The journal may be damaged or from an unsupported version; existing files were left unchanged.",
       },
     });
     expect(result.error.recovery).toBeUndefined();

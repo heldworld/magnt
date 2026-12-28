@@ -1,6 +1,6 @@
 # Static HarmonyOS package inventory
 
-REA reads HarmonyOS application packages as ZIP archives and projects the
+magnt reads HarmonyOS application packages as ZIP archives and projects the
 authenticated inventory into an application graph. The graph records paths
 and content identities and derives runtime hints from paths and formats.
 
@@ -24,9 +24,9 @@ Evidence. Use `--detail complete` to save the full inspection record that
 `inventory_evidence` requires, even for a large package.
 
 ```sh
-rea inspect-artifact /path/to/Example.hap --detail complete --format json > inspection.json
+magnt inspect-artifact /path/to/Example.hap --detail complete --format json > inspection.json
 node --input-type=module -e 'import { readFileSync } from "node:fs"; console.log(JSON.stringify({ inventory_evidence: [JSON.parse(readFileSync("inspection.json", "utf8"))] }));' > projection-input.json
-rea project-harmony-application-graph projection-input.json --format json
+magnt project-harmony-application-graph projection-input.json --format json
 ```
 
 The MCP tool `project_harmony_application_graph` takes the same
@@ -81,7 +81,7 @@ Every claim is path-presence only. Manifest semantics (module identity,
 abilities, entry points, permissions, dependencies), Ark bytecode contents and
 versions, resource resolution, signing verification, and observed native
 boundaries are out of scope for this increment and stay in the projection's
-`limitations` array until a dedicated HarmonyOS provider exists. REA fails
+`limitations` array until a dedicated HarmonyOS provider exists. magnt fails
 closed on packages whose inventory cannot be authenticated.
 
 `pkgContextInfo.json` is inventoried and listed as an unclassified component but
@@ -100,7 +100,7 @@ redistributed; bundled component licenses have not been independently audited.
 
 ```sh
 npm run fixtures:harmony
-REA_HARMONY_TEST_HAP=_reference/harmony-integration/entry-default-unsigned.hap \
+MAGNT_HARMONY_TEST_HAP=_reference/harmony-integration/entry-default-unsigned.hap \
   npm run verify:harmony
 ```
 
@@ -113,7 +113,7 @@ no META-INF signing entries; that does not establish whether the package is sign
 The release artifact's compiler/SDK versions and reproducible source build have
 not been independently established. This lane does not complete the pinned
 toolchain acceptance in #1431 and does not verify Ark decoding or signatures.
-Set `REA_HARMONY_ENTRYPOINT` to an installed package's `scripts/rea.mjs` to run
+Set `MAGNT_HARMONY_ENTRYPOINT` to an installed package's `scripts/magnt.mjs` to run
 the same checks against that package; the default lane uses the repository build.
 
 Packaging-model and App Pack child presence use inventoried file/slice paths even

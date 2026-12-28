@@ -150,7 +150,7 @@ it.for<TextSourceCase>([
     format: "xml",
     value: { name: "x" },
     limitations: [
-      "REA's XML reader refused the source (XML is not well-formed: 1:31: malformed comment.), but plutil read it, so the value comes from plutil's conversion rather than the original text.",
+      "magnt's XML reader refused the source (XML is not well-formed: 1:31: malformed comment.), but plutil read it, so the value comes from plutil's conversion rather than the original text.",
     ],
     conversions: [{ format: "json", output: '{"name":"x"}' }],
   },
@@ -163,7 +163,7 @@ it.for<TextSourceCase>([
     format: "xml",
     value: { name: "" },
     limitations: [
-      "REA's XML reader refused the source (XML is not well-formed: 1:37: disallowed character.), but plutil read it, so the value comes from plutil's conversion rather than the original text.",
+      "magnt's XML reader refused the source (XML is not well-formed: 1:37: disallowed character.), but plutil read it, so the value comes from plutil's conversion rather than the original text.",
     ],
     conversions: [{ format: "json", output: '{"name":"\\u0001"}' }],
   },
@@ -176,7 +176,7 @@ it.for<TextSourceCase>([
     format: "xml",
     value: { name: "\u0003" },
     limitations: [
-      "REA's XML reader refused the source (XML is not well-formed: 1:58: disallowed character.), but plutil read it, so the value comes from plutil's conversion rather than the original text.",
+      "magnt's XML reader refused the source (XML is not well-formed: 1:58: disallowed character.), but plutil read it, so the value comes from plutil's conversion rather than the original text.",
     ],
     conversions: [{ format: "json", output: '{"name":"\\u0003"}' }],
   },

@@ -210,7 +210,7 @@ export const systemSetupHost = (
           : {}),
       };
       const requestedProvider = analysisProviderSelectorSchema.safeParse(
-        environment.REA_ANALYSIS_PROVIDER,
+        environment.MAGNT_ANALYSIS_PROVIDER,
       );
       return {
         ...(diagnosis.hopperPath === undefined
@@ -227,7 +227,7 @@ export const systemSetupHost = (
           diagnosis.providerInspections?.some(
             ({ configured }) => configured,
           ) === true ||
-          providerEnvironment.REA_JEB_MCP_URL !== undefined ||
+          providerEnvironment.MAGNT_JEB_MCP_URL !== undefined ||
           (requestedProvider.success && requestedProvider.data !== "auto"),
         providerEnvironment,
         doctor: diagnosis,

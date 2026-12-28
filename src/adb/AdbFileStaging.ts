@@ -309,7 +309,7 @@ export const refuseExistingTarget = async (
       {
         userMessage: `The output file already exists: ${path}`,
         remediationAction:
-          "Choose an output_directory that does not already contain this file, or remove the file if it is yours, then retry. REA does not overwrite local files.",
+          "Choose an output_directory that does not already contain this file, or remove the file if it is yours, then retry. magnt does not overwrite local files.",
         conformsToInputContract: true,
       },
       [
@@ -608,7 +608,7 @@ export const reservePackageDestinations = async (
           capturedOutput,
           userMessage: `pm path for ${packageName} reported ${displayDevicePath(entry.device_path)}, whose file name ${displayDevicePath(entry.file_name)} cannot be written to a unique local destination (${errorCode ?? "unknown error"}). No APK was pulled.`,
           remediationAction:
-            "Review details.diagnostics and details.captured_output for the refused destination. Correct the output filesystem conflict before retrying; REA does not rename APKs.",
+            "Review details.diagnostics and details.captured_output for the refused destination. Correct the output filesystem conflict before retrying; magnt does not rename APKs.",
           diagnostics: {
             package_name: packageName,
             device_path: entry.device_path,
@@ -643,7 +643,7 @@ export const reservePackageDestinations = async (
           capturedOutput,
           userMessage: `Could not release the local filename reservation for ${displayDevicePath(reservation.device_path)} (${errorCode ?? "unknown error"}); no APK was pulled.`,
           remediationAction:
-            "Review details.diagnostics and details.captured_output for the refused destination. Correct the output filesystem conflict before retrying; REA does not rename APKs.",
+            "Review details.diagnostics and details.captured_output for the refused destination. Correct the output filesystem conflict before retrying; magnt does not rename APKs.",
           diagnostics: {
             package_name: packageName,
             device_path: reservation.device_path,

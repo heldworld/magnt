@@ -1,6 +1,6 @@
-# How REA records evidence
+# How magnt records evidence
 
-REA records what a tool observed about a selected target. The result identifies
+magnt records what a tool observed about a selected target. The result identifies
 the target and the producer, describes any limits, and gives readers an ID to
 cite. A separate verification workflow can test whether a reconstruction
 preserves the behavior the analyst specified.
@@ -16,7 +16,7 @@ MCP client or use the CLI.
 
 ## Usage
 
-### Best way to use REA (agent-driven)
+### Best way to use magnt (agent-driven)
 
 Give your agent a target you are authorized to inspect and one concrete
 question. Ask it to cite the Evidence for each conclusion and name what it could
@@ -70,7 +70,7 @@ outside the Evidence ID. Import recomputes the ID over the semantic content.
 ### Evidence Bundle
 
 Export a bundle to retain observations and linked provenance across sessions.
-Review it before sharing. REA redacts transport credentials and values explicitly
+Review it before sharing. magnt redacts transport credentials and values explicitly
 marked sensitive. Other captured data can remain in the bundle.
 
 <a id="bundle-vs-unknowns-registry-vs-obligation-ledger"></a>

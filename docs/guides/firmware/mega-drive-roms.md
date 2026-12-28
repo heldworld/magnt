@@ -93,7 +93,7 @@ Each 16 KiB block after the 512-byte copier header stores the odd image bytes
 in its first half and the even image bytes in its second half. `program.bin`
 is those blocks de-interleaved. Header byte 1 is the copier ID (normally
 `0x03`). Bit `0x40` of header byte 2 means more parts follow. For example,
-`0x41` triggers the split limitation and `0x01` leaves it clear. REA still
+`0x41` triggers the split limitation and `0x01` leaves it clear. magnt still
 reads the file as one image. After the first complete block, a partial
 block prevents SMD recognition.
 
@@ -133,7 +133,7 @@ and the other in `12 34 01`. Both report `summed_bytes: 2` and
 no partner to form a word.
 
 ```sh
-rea compare-artifacts '{"left":{"kind":"path","path":"0.gen"},"right":{"kind":"path","path":"1.gen"}}' --json
+magnt compare-artifacts '{"left":{"kind":"path","path":"0.gen"},"right":{"kind":"path","path":"1.gen"}}' --json
 ```
 
 The comparison reports a content change for both the root and

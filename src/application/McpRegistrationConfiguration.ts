@@ -133,7 +133,7 @@ const mixedCopilotBlocker = (
   )
     return undefined;
   return new ConfigurationError(
-    `Could not verify REA ownership of every "${name}" entry in ${client.configPath}. Review the project entries and keep one registration before running mcp add again. No settings were written.`,
+    `Could not verify magnt ownership of every "${name}" entry in ${client.configPath}. Review the project entries and keep one registration before running mcp add again. No settings were written.`,
   );
 };
 

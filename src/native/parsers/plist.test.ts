@@ -1160,7 +1160,7 @@ it.each(["\n", "\r\n", "\r", "\u2028", "\u2029"])(
 );
 
 const duplicateKeyLimitation = (names: string, replaced: number) =>
-  `1 dictionary(ies) declare a key more than once (${names}). REA kept the last value for each key; ${String(replaced)} earlier value(s) are not reported, and other plist readers may keep a different one.`;
+  `1 dictionary(ies) declare a key more than once (${names}). magnt kept the last value for each key; ${String(replaced)} earlier value(s) are not reported, and other plist readers may keep a different one.`;
 
 it("records binary dictionary keys declared more than once before the decoded value collapses them", () => {
   const bytes = Buffer.from(buildBinary({ a: 1, b: 2, c: 3 }));

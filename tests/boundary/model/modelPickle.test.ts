@@ -1187,7 +1187,7 @@ it.each(["QUInt4x2Storage", "QUInt2x4Storage", "FloatStorage"])(
   },
 );
 
-it("reports tensors PyTorch rebuilds with functions REA does not read, keeping tensors stored inside them", async () => {
+it("reports tensors PyTorch rebuilds with functions magnt does not read, keeping tensors stored inside them", async () => {
   const report = await inspected(
     pickle(
       op.proto(2),
@@ -1224,7 +1224,7 @@ it("reports tensors PyTorch rebuilds with functions REA does not read, keeping t
     tensor_ranges: "partial",
   });
   expect(report.limitations).toContain(
-    "PyTorch rebuilds 1 tensor(s) with torch._utils._rebuild_qtensor, 1 tensor(s) with torch._utils._rebuild_sparse_tensor; REA does not read these tensors, so they have no tensor rows. Tensors stored inside them have their own rows.",
+    "PyTorch rebuilds 1 tensor(s) with torch._utils._rebuild_qtensor, 1 tensor(s) with torch._utils._rebuild_sparse_tensor; magnt does not read these tensors, so they have no tensor rows. Tensors stored inside them have their own rows.",
   );
   expect(
     report.pickle?.callables.filter(({ allow_listed }) => !allow_listed),
@@ -1810,7 +1810,7 @@ it.each([
       tensor_ranges: "partial",
     });
     expect(report.limitations).toContain(
-      "REA skipped archive/constants.pkl. Tensor and storage coverage excludes that stream.",
+      "magnt skipped archive/constants.pkl. Tensor and storage coverage excludes that stream.",
     );
   },
 );
@@ -1979,7 +1979,7 @@ it("keeps the ZIP decoder window refusal for PyTorch records", async () => {
 });
 
 it("applies the session ZIP member count to PyTorch archives", async () => {
-  vi.stubEnv("REA_ARTIFACT_MEMBER_COUNT", "2");
+  vi.stubEnv("MAGNT_ARTIFACT_MEMBER_COUNT", "2");
   onTestFinished(() => {
     vi.unstubAllEnvs();
   });

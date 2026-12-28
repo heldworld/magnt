@@ -12,8 +12,8 @@ import { callOk } from "../../support/mcp/toolResult.js";
 const demangledSchema = evidenceResultOf(demangleSwiftSchema);
 
 const environment = {
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "auto",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "auto",
 } as const;
 
 const evidenceTarget = async () => {

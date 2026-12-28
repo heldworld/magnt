@@ -746,7 +746,7 @@ it.each([
     let reads = 0;
     await expect(
       retainCaches({
-        repository: "fixture/rea",
+        repository: "fixture/magnt",
         families: [
           { prefix: family, keepKey: family + first },
           { prefix: family, keepKey: family + second },
@@ -797,7 +797,7 @@ it.each([
     const deleted: number[] = [];
     await expect(
       retainCaches({
-        repository: "owner/rea",
+        repository: "owner/magnt",
         families: dedupeNpmDownloads
           ? [firstFamily]
           : [firstFamily, { prefix: second }],
@@ -847,7 +847,7 @@ exit 1
     execFileSync("node", ["scripts/ci/cache-retention.mjs"], {
       env: {
         PATH: `${root}${delimiter}${process.env.PATH ?? ""}`,
-        CI_REPOSITORY: "owner/rea",
+        CI_REPOSITORY: "owner/magnt",
         CACHE_PREFIX: prefix,
         CACHE_KEEP_KEY: prefix + "3",
         CACHE_RETENTION_DRY_RUN: dryRun,

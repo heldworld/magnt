@@ -34,9 +34,9 @@ describe("procedure alias search CLI", () => {
           arguments: [...arguments_, "--provider", "kuna", "--format", "json"],
           cwd: root,
           environment: {
-            REA_LOG_LEVEL: "silent",
-            REA_KUNA_COMMAND: kuna,
-            REA_KUNA_CACHE_DIR: join(root, "cache"),
+            MAGNT_LOG_LEVEL: "silent",
+            MAGNT_KUNA_COMMAND: kuna,
+            MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
           },
         });
         expect(result.exitCode, JSON.stringify(result.json)).toBe(0);

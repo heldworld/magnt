@@ -34,7 +34,7 @@ const vibeClientFor = (
 const currentLauncher = (): readonly [string, string, ...string[]] => {
   const [command, entrypoint, ...rest] = currentClientRegistrationCommand();
   if (command === undefined || entrypoint === undefined)
-    throw new Error("current REA launcher command is unavailable");
+    throw new Error("current magnt launcher command is unavailable");
   return [command, entrypoint, ...rest];
 };
 
@@ -200,8 +200,10 @@ describe("Mistral Vibe CLI configuration boundary", () => {
       expect(await readFile(unrelated, "utf8")).toBe(untouched);
       expect(
         parseClientToml(await readFile(selected, "utf8")).mcp_servers,
-      ).toEqual([expect.objectContaining({ name: "rea", transport: "stdio" })]);
-      expect(await readFile(`${selected}.rea.backup`, "utf8")).toBe(original);
+      ).toEqual([
+        expect.objectContaining({ name: "magnt", transport: "stdio" }),
+      ]);
+      expect(await readFile(`${selected}.magnt.backup`, "utf8")).toBe(original);
       expect(await readVibeStatus(home, env)).toMatchObject({
         state: "aligned",
       });
@@ -215,7 +217,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
         parseClientToml(original),
       );
       expect(await readFile(unrelated, "utf8")).toBe(untouched);
-      await expect(access(`${unrelated}.rea.backup`)).rejects.toMatchObject({
+      await expect(access(`${unrelated}.magnt.backup`)).rejects.toMatchObject({
         code: "ENOENT",
       });
       await expect(
@@ -276,7 +278,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
     const afterFirst = await readFile(configPath, "utf8");
     expect(afterFirst).toContain("# User Vibe profile");
     expect(afterFirst).toContain("# Sibling stdio server");
-    expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(original);
 
     const parsed = parseClientToml(afterFirst);
     expect(parsed.active_model).toBe("devstral-2");
@@ -294,7 +296,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
         url: "https://api.mistral.ai/mcp",
       },
       {
-        name: "rea",
+        name: "magnt",
         transport: "stdio",
         command: launcher[0],
         args: launcher.slice(1),
@@ -326,7 +328,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
     expect(parseClientToml(afterUninstall)).toEqual(parseClientToml(original));
   });
 
-  it("reports user-owned same-name rea collisions in setup, doctor, and uninstall", async () => {
+  it("reports user-owned same-name magnt collisions in setup, doctor, and uninstall", async () => {
     const home = await createTestTempDirectory("rea-vibe-collision-");
     const vibeHome = join(home, ".vibe");
     const configPath = join(vibeHome, "config.toml");
@@ -335,7 +337,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
 
     const foreignStdio = [
       "[[mcp_servers]]",
-      'name = "rea"',
+      'name = "magnt"',
       'transport = "stdio"',
       'command = "uvx"',
       'args = ["custom-rea-server"]',
@@ -357,7 +359,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
       reason: "registration_ownership",
     });
     expect(await readFile(configPath, "utf8")).toBe(foreignStdio);
-    await expect(access(`${configPath}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${configPath}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
 
@@ -377,7 +379,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
 
     const foreignRemote = [
       "[[mcp_servers]]",
-      'name = "rea"',
+      'name = "magnt"',
       'transport = "streamable-http"',
       'url = "https://example.invalid/mcp"',
       "",
@@ -394,7 +396,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
     const shadowedForeign = [
       foreignStdio,
       "[[mcp_servers]]",
-      'name = "rea"',
+      'name = "magnt"',
       'transport = "stdio"',
       `command = ${JSON.stringify(launcher[0])}`,
       `args = ${JSON.stringify(launcher.slice(1))}`,
@@ -419,14 +421,14 @@ describe("Mistral Vibe CLI configuration boundary", () => {
       uninstallShadowed.items.find(({ name }) => name === "vibe"),
     ).toMatchObject({
       status: "failed",
-      detail: expect.stringContaining("not REA-owned"),
+      detail: expect.stringContaining("not magnt-owned"),
     });
     expect(await readFile(configPath, "utf8")).toBe(shadowedForeign);
 
     const shadowedUnknown = [
       foreignRemote,
       "[[mcp_servers]]",
-      'name = "rea"',
+      'name = "magnt"',
       'transport = "stdio"',
       `command = ${JSON.stringify(launcher[0])}`,
       `args = ${JSON.stringify(launcher.slice(1))}`,
@@ -442,13 +444,13 @@ describe("Mistral Vibe CLI configuration boundary", () => {
 
     const duplicateOwned = [
       "[[mcp_servers]]",
-      'name = "rea"',
+      'name = "magnt"',
       'transport = "stdio"',
       `command = ${JSON.stringify(launcher[0])}`,
       `args = ${JSON.stringify(launcher.slice(1))}`,
       "",
       "[[mcp_servers]]",
-      'name = "rea"',
+      'name = "magnt"',
       'transport = "stdio"',
       `command = ${JSON.stringify(launcher[0])}`,
       `args = ${JSON.stringify(launcher.slice(1))}`,
@@ -459,7 +461,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
     expect(doctorDuplicateOwned).toMatchObject({
       state: "stale",
       command_identity: "owned",
-      remediation: expect.stringContaining('Multiple "rea" registrations'),
+      remediation: expect.stringContaining('Multiple "magnt" registrations'),
     });
     expect(
       await configureClientConfiguration(client, {}, launcher),
@@ -508,7 +510,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
       "enable_mcp = false",
       "",
       "[[mcp_servers]]",
-      'name = "rea"',
+      'name = "magnt"',
       'transport = "stdio"',
       `command = ${JSON.stringify(launcher[0])}`,
       `args = ${JSON.stringify(launcher.slice(1))}`,
@@ -552,7 +554,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
       "enable_mcp = false",
       "",
       "[[mcp_servers]]",
-      'name = "rea"',
+      'name = "magnt"',
       'transport = "stdio"',
       `command = ${JSON.stringify(launcher[0])}`,
       `args = ${JSON.stringify(launcher.slice(1))}`,
@@ -572,7 +574,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
       'enable_mcp = "false"',
       "",
       "[[mcp_servers]]",
-      'name = "rea"',
+      'name = "magnt"',
       'transport = "stdio"',
       `command = ${JSON.stringify(launcher[0])}`,
       `args = ${JSON.stringify(launcher.slice(1))}`,
@@ -597,7 +599,7 @@ describe("Mistral Vibe CLI configuration boundary", () => {
     const vibeHome = join(home, ".vibe");
     const configPath = join(vibeHome, "config.toml");
     await mkdir(vibeHome, { recursive: true });
-    const malformed = '[[mcp_servers]\nname = "rea"\n';
+    const malformed = '[[mcp_servers]\nname = "magnt"\n';
     await writeFile(configPath, malformed, "utf8");
 
     const client = vibeClientFor(home);

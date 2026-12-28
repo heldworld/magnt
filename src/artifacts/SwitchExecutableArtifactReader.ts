@@ -448,7 +448,7 @@ export class SwitchExecutableArtifactReader extends PositionalArtifactReader<
       );
     if (header.additionalHeaderOffset !== 0)
       limitations.push(
-        `The NRO header records an additional header at byte offset ${String(header.additionalHeaderOffset)}; REA does not interpret it or any compression it describes.`,
+        `The NRO header records an additional header at byte offset ${String(header.additionalHeaderOffset)}; magnt does not interpret it or any compression it describes.`,
       );
     const entries: SwitchEntry[] = [];
     const add = (

@@ -15,8 +15,8 @@ Connect an existing page through [CDP](browser-observation.md). Replace
 `TARGET_ID` with a page ID from `list-browser-targets`.
 
 ```sh
-rea list-browser-targets http://127.0.0.1:9222 --json
-rea inspect-web-page http://127.0.0.1:9222 TARGET_ID \
+magnt list-browser-targets http://127.0.0.1:9222 --json
+magnt inspect-web-page http://127.0.0.1:9222 TARGET_ID \
   --include-script-sources --detail complete --json > capture.json
 ```
 
@@ -37,7 +37,7 @@ bundle=$(jq -er '.evidence_bundle.path' reply.json) &&
   jq -e --slurpfile reply reply.json '
     .records[] | select(.evidence_id == $reply[0].summary.normalized_result.parent_evidence_id)
   ' "$bundle" > capture.json &&
-  rea export-web-scripts capture.json exported-scripts --json
+  magnt export-web-scripts capture.json exported-scripts --json
 ```
 
 For a new capture, use `--detail complete --json` to redirect the record directly.
@@ -51,9 +51,9 @@ The CLI returns an Evidence record. Read
 starting analysis. For example, with `jq`:
 
 ```sh
-rea export-web-scripts ./capture.json /analysis/exported-scripts --json > export.json &&
+magnt export-web-scripts ./capture.json /analysis/exported-scripts --json > export.json &&
   input=$(jq -er '.normalized_result.analysis_input.input_path // empty' export.json) &&
-  rea analyze-javascript-application "$input" --json
+  magnt analyze-javascript-application "$input" --json
 ```
 
 If no scripts were exported, `normalized_result.analysis_input` is null
@@ -77,17 +77,17 @@ The parent directory must exist. Use a new directory for each capture; an
 existing directory or symlink is rejected without overwriting its contents.
 Even an empty directory created by `mktemp -d` already exists. Passing
 it as the destination returns `invalid_request` with an issue on
-`outputDirectory`. Use it as the parent and let REA create the child:
+`outputDirectory`. Use it as the parent and let magnt create the child:
 
 ```sh
 parent=$(mktemp -d) &&
-  rea export-web-scripts capture.json "$parent/scripts" --json
+  magnt export-web-scripts capture.json "$parent/scripts" --json
 ```
 
 After a successful export, reusing `"$parent/scripts"` also fails. Choose
 a fresh child if you need another export.
 
-REA creates private output, verifies every written file by digest and durable
+magnt creates private output, verifies every written file by digest and durable
 readback, and removes its own partial output on failure or cancellation.
 A failed rollback reports residual paths.
 
@@ -170,8 +170,8 @@ identities and authorities remain separate.
 
 `npm run verify:browser:scripts` exercises active capture, exact source export,
 manifest readback, query variants, and relative-module analysis through a real
-browser, CLI, and stdio MCP. Set `REA_BROWSER_EXECUTABLE` to an installed
-Chrome-family browser. The verifier accepts an optional installed REA entrypoint
+browser, CLI, and stdio MCP. Set `MAGNT_BROWSER_EXECUTABLE` to an installed
+Chrome-family browser. The verifier accepts an optional installed magnt entrypoint
 argument for package verification. `npm run verify:browser` additionally covers
 passive `inspect_web_page` export through both public adapters.
 

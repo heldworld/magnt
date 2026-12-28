@@ -77,7 +77,7 @@ const connect = async (
         ...process.env,
         ...(maximumInputElements === undefined
           ? {}
-          : { REA_MCP_MAX_INPUT_ELEMENTS: String(maximumInputElements) }),
+          : { MAGNT_MCP_MAX_INPUT_ELEMENTS: String(maximumInputElements) }),
       },
     },
   );
@@ -327,7 +327,7 @@ it.each([
   },
 );
 
-it.each([PROCESS_PROVIDER.name, "REA deterministic process harness"])(
+it.each([PROCESS_PROVIDER.name, "magnt deterministic process harness"])(
   "preserves authenticated CLI/MCP comparison Evidence for provider name %s",
   async (name) => {
     const provider = { ...PROCESS_PROVIDER, name };

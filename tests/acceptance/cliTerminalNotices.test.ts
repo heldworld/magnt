@@ -21,7 +21,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
     const environment = {
       ...workspace.environment,
       XDG_CACHE_HOME: workspace.path("cache"),
-      REA_RELEASES_URL: "http://127.0.0.1:9/",
+      MAGNT_RELEASES_URL: "http://127.0.0.1:9/",
       NODE_USE_ENV_PROXY: "1",
       HTTPS_PROXY: "http://127.0.0.1:9/",
     };
@@ -42,7 +42,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
       return result.stdout;
     };
     const entropy = ["inspect-byte-entropy", workspace.path("sample.bin")];
-    const notice = "Update available for rea-agents:";
+    const notice = "Update available for magnt:";
     expect(await run(entropy)).toContain(notice);
     expect(
       await run(entropy, undefined, { NPM_CONFIG_UPDATE_NOTIFIER: "false" }),
@@ -68,7 +68,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
 );
 
 workspaceCliTest.skipIf(process.platform === "win32")(
-  "suggests the package-runner upgrade when REA runs through npx or bunx",
+  "suggests the package-runner upgrade when magnt runs through npx or bunx",
   async ({ cli, workspace }) => {
     await workspace.write(
       `cache/incur/updates/${PRODUCT_IDENTITY.packageName}.json`,
@@ -87,7 +87,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
         environment: {
           ...workspace.environment,
           XDG_CACHE_HOME: workspace.path("cache"),
-          REA_RELEASES_URL: "http://127.0.0.1:9/",
+          MAGNT_RELEASES_URL: "http://127.0.0.1:9/",
           ...launch,
         },
         terminal: true,
@@ -102,7 +102,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
       npm_config_user_agent: "npm/11.16.0 node/v24.22.1 darwin arm64",
     });
     expect(npx).toContain(upgrade("npm install --global"));
-    expect(npx).not.toContain("rea --update");
+    expect(npx).not.toContain("magnt --update");
     expect(
       await run({
         npm_command: "exec",
@@ -110,7 +110,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
       }),
     ).toContain(upgrade("bun add --global"));
     const installed = await run({});
-    expect(installed).toContain("rea --update");
+    expect(installed).toContain("magnt --update");
     expect(installed).not.toContain(PRODUCT_IDENTITY.packageSpecifier);
   },
 );

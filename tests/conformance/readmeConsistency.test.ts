@@ -34,9 +34,9 @@ describe("onboarding documentation product facts", () => {
     expect(commands.map((value): unknown => JSON.parse(value))).toContainEqual(
       expect.objectContaining({
         mcpServers: expect.objectContaining({
-          rea: expect.objectContaining({
+          magnt: expect.objectContaining({
             command: "/absolute/path/to/node",
-            args: ["/absolute/path/to/rea/scripts/rea.mjs", "mcp"],
+            args: ["/absolute/path/to/magnt/scripts/magnt.mjs", "mcp"],
           }),
         }),
       }),
@@ -101,10 +101,10 @@ describe("onboarding documentation product facts", () => {
   });
 
   it("keeps the zero-width non-joiners that GitHub retains in heading anchors", () => {
-    expect(headingSlug("REA چگونه کار می\u200cکند")).toBe(
+    expect(headingSlug("magnt چگونه کار می\u200cکند")).toBe(
       "rea-چگونه-کار-می\u200cکند",
     );
-    expect(headingSlug("Updating REA (CLI)")).toBe("updating-rea-cli");
+    expect(headingSlug("Updating magnt (CLI)")).toBe("updating-rea-cli");
   });
 });
 

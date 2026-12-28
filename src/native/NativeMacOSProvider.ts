@@ -1262,7 +1262,7 @@ class NativeMacOSClient implements AnalysisClient {
             : {
                 ...parsed.value,
                 limitations: [
-                  `REA's XML reader refused the source (${sourceRefusal}), but plutil read it, so the value comes from plutil's conversion rather than the original text.`,
+                  `magnt's XML reader refused the source (${sourceRefusal}), but plutil read it, so the value comes from plutil's conversion rather than the original text.`,
                   ...parsed.value.limitations,
                 ],
               },

@@ -23,7 +23,7 @@ import { CURRENT_ENTRYPOINT_PATH } from "../../../src/process/CurrentEntrypointP
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
 const ownedCommand = currentClientRegistrationCommand();
-const staleOwnedCommand = ["npx", "-y", "rea-agents@6.6.0", "mcp"] as const;
+const staleOwnedCommand = ["npx", "-y", "magnt@6.6.0", "mcp"] as const;
 
 describe.each(["vscode", "copilot_cli", "opencode", "commandcode"])(
   "client configuration for %s",
@@ -54,7 +54,7 @@ describe.each(["vscode", "copilot_cli", "opencode", "commandcode"])(
         const command = [process.execPath, currentCommandPath, "mcp"];
         expect(await inspectClientConfiguration(client, {}, command)).toEqual({
           status: "update",
-          backupPath: `${client.configPath}.rea.backup`,
+          backupPath: `${client.configPath}.magnt.backup`,
         });
         expect(await clientConfigurationAligned(client, {}, command)).toBe(
           false,
@@ -62,7 +62,7 @@ describe.each(["vscode", "copilot_cli", "opencode", "commandcode"])(
         expect(await configureClientConfiguration(client, {}, command)).toEqual(
           {
             status: "configured",
-            backupPath: `${client.configPath}.rea.backup`,
+            backupPath: `${client.configPath}.magnt.backup`,
           },
         );
         const updated = await readFile(client.configPath, "utf8");
@@ -80,7 +80,7 @@ describe.each(["vscode", "copilot_cli", "opencode", "commandcode"])(
           label: "left\uFEFFright",
           [serversKey]: {
             other: { command: "other" },
-            rea: clientRegistrationEntry(client.format, command, {}),
+            magnt: clientRegistrationEntry(client.format, command, {}),
           },
           theme: "dark",
         });
@@ -119,7 +119,7 @@ describe.each(["vscode", "copilot_cli", "opencode", "commandcode"])(
         ).toBe(0);
         expect(
           Buffer.compare(
-            await readFile(`${client.configPath}.rea.backup`),
+            await readFile(`${client.configPath}.magnt.backup`),
             Buffer.from(original),
           ),
         ).toBe(0);
@@ -128,7 +128,7 @@ describe.each(["vscode", "copilot_cli", "opencode", "commandcode"])(
   },
 );
 
-it.each(['\uFEFF{"servers": {"rea": @}}', '\uFEFF{"setting":\uFEFFtrue}'])(
+it.each(['\uFEFF{"servers": {"magnt": @}}', '\uFEFF{"setting":\uFEFFtrue}'])(
   "rejects malformed BOM placement without mutation: %j",
   async (original) => {
     const home = await createTestTempDirectory(
@@ -152,10 +152,10 @@ it.each(['\uFEFF{"servers": {"rea": @}}', '\uFEFF{"setting":\uFEFFtrue}'])(
     });
 
     expect(
-      await inspectClientConfiguration(client, {}, ["rea", "mcp"]),
+      await inspectClientConfiguration(client, {}, ["magnt", "mcp"]),
     ).toMatchObject({ status: "invalid" });
     expect(
-      await configureClientConfiguration(client, {}, ["rea", "mcp"]),
+      await configureClientConfiguration(client, {}, ["magnt", "mcp"]),
     ).toEqual({ status: "failed", reason: "readback" });
     expect(
       Buffer.compare(await readFile(configPath), Buffer.from(original)),
@@ -192,7 +192,7 @@ it("preserves BOM-prefixed JSONC values and comments through update and removal"
     expectResultValue(parseClientConfiguration(updated, client.format)).servers,
   ).toEqual({
     other: { command: "other\uFEFFtool" },
-    rea: clientRegistrationEntry(client.format, updatedCommand, {}),
+    magnt: clientRegistrationEntry(client.format, updatedCommand, {}),
   });
 
   expect(await systemUninstallHost(home).removeClient(client)).toMatchObject({
@@ -213,7 +213,7 @@ it("preserves BOM-prefixed JSONC values and comments through update and removal"
   );
   expect(
     Buffer.compare(
-      await readFile(`${client.configPath}.rea.backup`),
+      await readFile(`${client.configPath}.magnt.backup`),
       Buffer.from(original),
     ),
   ).toBe(0);
@@ -234,15 +234,15 @@ it.each(["", "\n  \n", "\uFEFF"])(
 
     expect(await inspectClientConfiguration(client, {}, command)).toEqual({
       status: "update",
-      backupPath: `${client.configPath}.rea.backup`,
+      backupPath: `${client.configPath}.magnt.backup`,
     });
     expect(await configureClientConfiguration(client, {}, command)).toEqual({
       status: "configured",
-      backupPath: `${client.configPath}.rea.backup`,
+      backupPath: `${client.configPath}.magnt.backup`,
     });
     expect(JSON.parse(await readFile(client.configPath, "utf8"))).toEqual({
       mcpServers: {
-        rea: {
+        magnt: {
           ...clientRegistrationEntry(client.format, command, {}),
           timeoutSeconds: 450,
         },
@@ -291,7 +291,7 @@ it.each([
       expectResultValue(parseClientConfiguration(updated, client.format))
         .servers,
     ).toEqual({
-      rea: expect.objectContaining(
+      magnt: expect.objectContaining(
         clientRegistrationEntry(client.format, command, {}),
       ),
     });
@@ -308,7 +308,7 @@ it.each([
       expectResultValue(parseClientConfiguration(removed, client.format))
         .servers,
     ).toEqual({});
-    expect(await readFile(`${client.configPath}.rea.backup`, "utf8")).toBe(
+    expect(await readFile(`${client.configPath}.magnt.backup`, "utf8")).toBe(
       original,
     );
   },
@@ -335,7 +335,7 @@ it.each([
     ).toMatchObject({ status: "failed" });
     expect(await readFile(client.configPath, "utf8")).toBe(original);
     await expect(
-      readFile(`${client.configPath}.rea.backup`),
+      readFile(`${client.configPath}.magnt.backup`),
     ).rejects.toMatchObject({ code: "ENOENT" });
   },
 );

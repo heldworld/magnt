@@ -1,6 +1,6 @@
 # Kubernetes audit logs
 
-REA inventories exported Kubernetes API audit logs locally. It reports line,
+magnt inventories exported Kubernetes API audit logs locally. It reports line,
 stage and verb totals, plus a bounded sample of requests joined by `auditID`.
 It does not contact a cluster or run `kubectl`.
 
@@ -8,11 +8,11 @@ It does not contact a cluster or run `kubectl`.
 
 Use a JSON-lines file with one audit event per line. The first non-empty record
 must contain a string `auditID` and a recognized stage: `RequestReceived`,
-`ResponseStarted`, `ResponseComplete` or `Panic`. REA accepts leading blank lines,
+`ResponseStarted`, `ResponseComplete` or `Panic`. magnt accepts leading blank lines,
 JSON whitespace and a leading UTF-8 BOM.
 
 ```bash
-rea inspect-artifact /artifacts/audit.jsonl --detail complete --json
+magnt inspect-artifact /artifacts/audit.jsonl --detail complete --json
 ```
 
 Use `--detail complete` to read the inventory inline. Even 32 distinct
@@ -52,7 +52,7 @@ entry in `stages` identifies the stage, response code and one-based source
 The first interpreted stage in file order supplies the sampled request's
 `verb` and `username`. Later stages can contribute to `verb_counts`
 without filling those fields. For example, save these lines as
-`stages.jsonl` and run `rea inspect-artifact stages.jsonl --detail complete --json`.
+`stages.jsonl` and run `magnt inspect-artifact stages.jsonl --detail complete --json`.
 
 ```jsonl
 {"auditID":"r","stage":"RequestReceived"}
@@ -64,7 +64,7 @@ The histogram counts `get` once. The single sampled request has
 200 from line 2. Check the original lines for that `auditID` before
 concluding that the log lacks a verb or user.
 
-The request's `response_code` is the first code REA can read as a safe
+The request's `response_code` is the first code magnt can read as a safe
 integer from a JSON number in file order. Check the original
 `responseStatus.code` when a stage reports `null`. The value can be
 present but unusable.
@@ -95,7 +95,7 @@ from the first interpreted stage that supplies `responseStatus` when no stage
 supplies a code), so a later `ResponseComplete` stage fills them when earlier
 stages omit them without mixing code and text across different stages. When
 the stage that supplies the first readable code omits `responseStatus.status`
-or `responseStatus.reason`, REA reports `null` for the omitted field even if
+or `responseStatus.reason`, magnt reports `null` for the omitted field even if
 an earlier stage supplied its text.
 
 For a retained stage, use its `source_range.offset` and `source_range.length` to read the line from
@@ -147,7 +147,7 @@ and the measured size as `required_value`. Set that value on the next call to
 read the whole file:
 
 ```bash
-rea inspect-artifact /artifacts/audit.jsonl \
+magnt inspect-artifact /artifacts/audit.jsonl \
   --artifact-limits '{"kubernetes_audit_log":{"file_bytes":8589934592}}' --json
 ```
 
@@ -158,7 +158,7 @@ contribute to event, stage or verb totals. Raise the allowance on the next call,
 up to 16 MiB:
 
 ```bash
-rea inspect-artifact /artifacts/audit.jsonl \
+magnt inspect-artifact /artifacts/audit.jsonl \
   --artifact-limits '{"kubernetes_audit_log":{"line_bytes":8388608}}' --detail complete --json
 ```
 
@@ -209,7 +209,7 @@ event sample.
 
 The reader interprets `audit.k8s.io/v1` and `audit.k8s.io/v1beta1` records.
 A missing `apiVersion` uses the same interpretation. For other declared
-versions, REA counts the event and stage but ignores the verb, request fields
+versions, magnt counts the event and stage but ignores the verb, request fields
 and response code on that line.
 
 When versions differ across stages of one `auditID`, `unsupported_version: true`
@@ -230,4 +230,4 @@ request/response bodies when it interprets valid records. There is no raw-record
 collection or body-inspection control. Diagnostic excerpts can include source
 text. Usernames, groups, impersonated identities, source IPs and user agents
 can remain in the metadata.
-This output is not a redacted export. REA does not modify the source file.
+This output is not a redacted export. magnt does not modify the source file.

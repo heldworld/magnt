@@ -210,7 +210,7 @@ const executionReplayRefusal = (
     : undefined;
 
 const SNAPSHOT_REPLAY_LIMITATION =
-  "Loaded from a local REA analysis snapshot; this call did not re-run the provider.";
+  "Loaded from a local magnt analysis snapshot; this call did not re-run the provider.";
 
 export const requiresNativeSourceAdmissionBeforeReplay = (
   providerId: string | undefined,

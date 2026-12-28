@@ -3,8 +3,8 @@
 }:
 
 let
-  rea = builtins.getFlake (toString ./..);
-  pkgs = rea.inputs.nixpkgs.legacyPackages.${system};
+  magnt = builtins.getFlake (toString ./..);
+  pkgs = magnt.inputs.nixpkgs.legacyPackages.${system};
   source = builtins.fetchTree {
     type = "github";
     owner = "nix-community";
@@ -19,7 +19,7 @@ let
     manager.homeManagerConfiguration {
       inherit pkgs;
       modules = [
-        rea.homeModules.default
+        magnt.homeModules.default
         {
           home.username = "tester";
           home.homeDirectory = homeDir;
@@ -28,16 +28,16 @@ let
         settings
       ];
     };
-  configure = settings: (home { programs.rea = settings; }).activationPackage;
+  configure = settings: (home { programs.magnt = settings; }).activationPackage;
   stateDir = ".state";
   xdg = home {
-    programs.rea.enable = true;
+    programs.magnt.enable = true;
     nix.assumeXdg = true;
     xdg.enable = true;
     xdg.stateHome = "${homeDir}/${stateDir}";
   };
-  selected = rea.packages.${system}.default;
-  other = pkgs.writeShellScriptBin "rea" "exit 1";
+  selected = magnt.packages.${system}.default;
+  other = pkgs.writeShellScriptBin "magnt" "exit 1";
   disabled = configure { };
   enabled = configure { enable = true; };
   alternate = configure {
@@ -49,7 +49,7 @@ let
     passthru.vm = import ./test-home-manager-vm.nix {
       inherit
         pkgs
-        rea
+        magnt
         source
         configure
         enabled
@@ -60,12 +60,12 @@ let
   };
 in
 check ''
-  test ! -e ${disabled}/home-path/bin/rea
-  test ! -e ${disabled}/home-path/bin/rea-agents
-  test ${alternate}/home-path/bin/rea -ef ${other}/bin/rea
-  test ! -e ${alternate}/home-path/bin/rea-agents
+  test ! -e ${disabled}/home-path/bin/magnt
+  test ! -e ${disabled}/home-path/bin/magnt
+  test ${alternate}/home-path/bin/magnt -ef ${other}/bin/magnt
+  test ! -e ${alternate}/home-path/bin/magnt
   test -x ${enabled}/activate
-  for name in rea rea-agents; do
+  for name in magnt magnt; do
     test ${enabled}/home-path/bin/"$name" -ef ${selected}/bin/"$name"
   done
   for config in .claude.json .codex/config.toml .cursor/mcp.json; do
@@ -84,11 +84,11 @@ check ''
     env -i HOME="$HOME" PATH=/no-ambient-tools "$@" \
       "$cli" setup --client claude_code --skill=false --yes --json
   }
-  for cli in "$HOME/.nix-profile/bin/rea" "$state/nix/profile/bin/rea"; do
-    test "$cli" -ef ${selected}/bin/rea
+  for cli in "$HOME/.nix-profile/bin/magnt" "$state/nix/profile/bin/magnt"; do
+    test "$cli" -ef ${selected}/bin/magnt
     setup XDG_STATE_HOME="$state" > first.json
     jq -e '.status == "ready"' first.json
-    jq -e --arg cli "$cli" '.mcpServers.rea | .command == $cli and .args == ["mcp"]' .claude.json
+    jq -e --arg cli "$cli" '.mcpServers.magnt | .command == $cli and .args == ["mcp"]' .claude.json
     cp .claude.json before.json
     setup > second.json
     jq -e '.status == "ready" and .appliedActions == []' second.json

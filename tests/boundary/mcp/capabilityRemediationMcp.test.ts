@@ -62,8 +62,8 @@ it("names the JEB discovery deadline setting instead of repeating the expired de
   );
   try {
     const tools = await discoverTools({
-      REA_JEB_MCP_URL: fixture.endpoint,
-      REA_JEB_MCP_TIMEOUT_MS: "100",
+      MAGNT_JEB_MCP_URL: fixture.endpoint,
+      MAGNT_JEB_MCP_TIMEOUT_MS: "100",
     });
     const entry = tools.get("inspect_jeb_client");
     expect(entry).toMatchObject({
@@ -71,7 +71,7 @@ it("names the JEB discovery deadline setting instead of repeating the expired de
       reason: "provider_unavailable",
     });
     expect(entry?.remediation).toMatch(
-      /jeb\.mcp_timeout_ms.*update_analysis_settings.*REA_JEB_MCP_TIMEOUT_MS/iu,
+      /jeb\.mcp_timeout_ms.*update_analysis_settings.*MAGNT_JEB_MCP_TIMEOUT_MS/iu,
     );
     expect(entry?.remediation).toMatch(
       /catalog discovery.*tools\/call.*cleanup.*headroom/iu,
@@ -107,13 +107,13 @@ it.skipIf(process.platform === "win32").each([
         await writeFile(path, "#!/bin/sh\nexit 0\n", { mode: 0o600 });
     const tools = await discoverTools({
       ...(process.env.PATH === undefined ? {} : { PATH: process.env.PATH }),
-      REA_ADB_PATH: selected.adb,
-      REA_APKTOOL_COMMAND: selected.apktool,
+      MAGNT_ADB_PATH: selected.adb,
+      MAGNT_APKTOOL_COMMAND: selected.apktool,
     });
     const entries = [
-      { setting: "REA_ADB_PATH", repair: adb, names: ["inspect_adb_client"] },
+      { setting: "MAGNT_ADB_PATH", repair: adb, names: ["inspect_adb_client"] },
       {
-        setting: "REA_APKTOOL_COMMAND",
+        setting: "MAGNT_APKTOOL_COMMAND",
         repair: apktool,
         names: ["inspect_apktool_client", "decode_android_resources"],
       },
@@ -138,7 +138,7 @@ it("returns an unready IDA registration's repair from an explicit open_binary se
   const target = join(root, "target.elf");
   await writeFile(target, elf(2, 1, 62));
   const config = parseConfig({
-    REA_IDA_MCP_CONFIG: join(root, "missing.json"),
+    MAGNT_IDA_MCP_CONFIG: join(root, "missing.json"),
   });
   if (!config.ok) throw config.error;
   const ida = new IdaProvider(config.value, {}, () => {
@@ -172,7 +172,7 @@ it("returns an unready IDA registration's repair from an explicit open_binary se
     })) as CallToolResult,
   );
   expect(error.remediation.action).toBe(owner.remediation);
-  expect(error.remediation.action).toContain("REA_IDA_MCP_CONFIG");
+  expect(error.remediation.action).toContain("MAGNT_IDA_MCP_CONFIG");
   expect(error.details).toMatchObject({
     selection_reason: "provider_unavailable",
     requested_provider_id: "ida",
@@ -195,7 +195,7 @@ it.skipIf(process.platform === "win32")(
     const { client, close } = await createApplicationMcpHarness({
       serverOptions: {
         environment: {
-          REA_OBJDUMP_COMMAND: missingCommand,
+          MAGNT_OBJDUMP_COMMAND: missingCommand,
         },
       },
       clientIdentity: { name: "objdump-remediation", version: "1" },
@@ -251,7 +251,7 @@ it.skipIf(process.platform === "win32")(
       expect(afterFailedTools.get("inspect_with_objdump")).toMatchObject({
         available: false,
         reason: "provider_unavailable",
-        remediation: expect.stringContaining("REA_OBJDUMP_COMMAND"),
+        remediation: expect.stringContaining("MAGNT_OBJDUMP_COMMAND"),
       });
 
       await writeFile(missingCommand, "#!/bin/sh\nexit 0\n", { mode: 0o755 });
@@ -296,7 +296,7 @@ it.skipIf(process.platform === "win32")(
     const { client, close } = await createApplicationMcpHarness({
       serverOptions: {
         environment: {
-          REA_RIZIN_COMMAND: missingRizin,
+          MAGNT_RIZIN_COMMAND: missingRizin,
         },
       },
       clientIdentity: { name: "rizin-remediation", version: "1" },
@@ -354,7 +354,7 @@ it.skipIf(process.platform === "win32")(
       expect(afterFailedTools.get("execute_rizin_command")).toMatchObject({
         available: false,
         reason: "provider_unavailable",
-        remediation: expect.stringContaining("REA_RIZIN_COMMAND"),
+        remediation: expect.stringContaining("MAGNT_RIZIN_COMMAND"),
       });
 
       await writeFile(missingRizin, "#!/bin/sh\nexit 0\n", { mode: 0o755 });

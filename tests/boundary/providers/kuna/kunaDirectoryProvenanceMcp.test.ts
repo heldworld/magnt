@@ -21,7 +21,7 @@ it("retains each written function's producer across an export resume", async () 
   const target = await writeKunaTarget(root);
   const run = async (cache: string, resume: boolean) => {
     const provider = new KunaProvider(
-      { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: join(root, cache) },
+      { MAGNT_KUNA_COMMAND: kuna, MAGNT_KUNA_CACHE_DIR: join(root, cache) },
       { platform: process.platform },
     );
     const session = composeBinarySession(

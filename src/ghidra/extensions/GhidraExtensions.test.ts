@@ -36,7 +36,7 @@ const target: BinaryTarget = {
 };
 const config = (path?: string) => {
   const parsed = parseConfig(
-    path === undefined ? {} : { REA_GHIDRA_NATIVEAOT_JAR: path },
+    path === undefined ? {} : { MAGNT_GHIDRA_NATIVEAOT_JAR: path },
   );
   if (!parsed.ok) throw parsed.error;
   return parsed.value;
@@ -88,7 +88,7 @@ describe("optional Ghidra extension refusals", () => {
         retryable: false,
         message: expect.stringContaining("verified on Linux only"),
         remediation: {
-          action: expect.stringContaining("omit REA_GHIDRA_NATIVEAOT_JAR"),
+          action: expect.stringContaining("omit MAGNT_GHIDRA_NATIVEAOT_JAR"),
         },
         details: {
           provider_id: "ghidra",
@@ -114,7 +114,7 @@ describe("optional Ghidra extension refusals", () => {
           path: target.path,
           failure_kind: "unsupported",
           reason: expect.stringMatching(
-            /x86-64 ELF or native PE.*omit REA_GHIDRA_NATIVEAOT_JAR/su,
+            /x86-64 ELF or native PE.*omit MAGNT_GHIDRA_NATIVEAOT_JAR/su,
           ),
         },
       });
@@ -132,7 +132,7 @@ describe("optional Ghidra extension boundary", () => {
   });
   it("validates configuration paths rather than ignoring an unsupported value", () => {
     expect(
-      parseEnvironment({ REA_GHIDRA_NATIVEAOT_JAR: "relative.jar" }).ok,
+      parseEnvironment({ MAGNT_GHIDRA_NATIVEAOT_JAR: "relative.jar" }).ok,
     ).toBe(false);
   });
   it("commits the configured artifact and snapshots its exact bytes exclusively", async () => {
@@ -316,7 +316,7 @@ describe("Ghidra extension profile and producer validation", () => {
       "darwin",
     );
     expect(unsupportedHost).toContain("Linux");
-    expect(unsupportedHost).toContain("REA_GHIDRA_NATIVEAOT_JAR");
+    expect(unsupportedHost).toContain("MAGNT_GHIDRA_NATIVEAOT_JAR");
     for (const changed of [
       { ...extension, entry_class: "arbitrary.Code" },
       { ...extension, configured_path: "/another.jar" },

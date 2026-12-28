@@ -53,7 +53,7 @@ export async function startRuntimeFixtureBrowser(executable, initialUrl) {
       arguments: [
         "--headless=new",
         "--password-store=basic",
-        ...(process.env.REA_BROWSER_NO_SANDBOX === "true"
+        ...(process.env.MAGNT_BROWSER_NO_SANDBOX === "true"
           ? ["--no-sandbox"]
           : []),
         "--remote-debugging-address=127.0.0.1",

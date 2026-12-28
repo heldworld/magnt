@@ -277,10 +277,10 @@ export class WabtArtifactProvider implements WasmArtifactPort {
     try {
       if (isAborted(options?.signal))
         throw cancelledBy(OPERATION, options.signal);
-      const directory = environment.REA_WABT_BIN_DIRECTORY;
+      const directory = environment.MAGNT_WABT_BIN_DIRECTORY;
       if (directory === undefined || !isAbsolute(directory))
         throw new WabtAdmissionError("directory_not_absolute", {
-          setting: "REA_WABT_BIN_DIRECTORY",
+          setting: "MAGNT_WABT_BIN_DIRECTORY",
           ...(directory === undefined ? {} : { configured: directory }),
         });
       const toolNames = ["wasm-validate", "wasm-objdump", "wasm2wat"] as const;
@@ -424,7 +424,7 @@ export class WabtArtifactProvider implements WasmArtifactPort {
       };
       for (const command of commands) {
         versionProbe = {
-          configuration_key: "REA_WABT_BIN_DIRECTORY",
+          configuration_key: "MAGNT_WABT_BIN_DIRECTORY",
           executable_path: command.path,
           tool: command.tool,
           expected_version: WABT_VERSION,

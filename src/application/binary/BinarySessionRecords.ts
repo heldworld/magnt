@@ -78,7 +78,7 @@ const invalidatedSnapshot = (reason: string) =>
 
 const snapshotUnavailable = (reason: string) =>
   new AnalysisCapabilityUnavailableError(
-    "rea",
+    "magnt",
     "export_analysis_snapshot",
     reason,
     {
@@ -256,7 +256,7 @@ export abstract class BinarySessionRecords {
         "analysis session files",
       );
       const error = new ProviderCleanupError(
-        "rea",
+        "magnt",
         observation.resources,
         { reason: observation.reason },
         { cause, operation: "close_binary" },

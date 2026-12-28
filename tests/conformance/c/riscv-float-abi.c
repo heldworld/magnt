@@ -132,7 +132,7 @@ __attribute__((noinline)) unsigned int rea_riscv_abi_single_caller(int sel)
     return (unsigned int)flagged.flag ^ *(unsigned int *)&filled ^ (unsigned int)tagged.tag;
 }
 
-#if defined(REA_RISCV_ABI_UNMODELLED)
+#if defined(MAGNT_RISCV_ABI_UNMODELLED)
 struct rea_riscv_abi_spread {
     float value;
     short low;
@@ -265,12 +265,12 @@ __attribute__((noinline)) float rea_riscv_abi_complexes(struct rea_riscv_abi_com
     return __imag__ value.second;
 }
 #endif
-#define REA_RISCV_ABI_CALLERS(sel) (rea_riscv_abi_caller(sel) ^ rea_riscv_abi_single_caller(sel))
+#define MAGNT_RISCV_ABI_CALLERS(sel) (rea_riscv_abi_caller(sel) ^ rea_riscv_abi_single_caller(sel))
 #else
-#define REA_RISCV_ABI_CALLERS(sel) rea_riscv_abi_caller(sel)
+#define MAGNT_RISCV_ABI_CALLERS(sel) rea_riscv_abi_caller(sel)
 #endif
 
 __attribute__((noinline)) unsigned int rea_riscv_entry(unsigned int selector)
 {
-    return rea_riscv_probe(rea_riscv_isa_probe(REA_RISCV_ABI_CALLERS((int)selector)) + rea_riscv_global);
+    return rea_riscv_probe(rea_riscv_isa_probe(MAGNT_RISCV_ABI_CALLERS((int)selector)) + rea_riscv_global);
 }

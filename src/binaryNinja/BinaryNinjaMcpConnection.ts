@@ -174,7 +174,7 @@ export const createBinaryNinjaMcpConnection = (
     new AnalysisTimeoutError(operation, config.timeoutMs, {
       ...(cause === undefined ? {} : { cause }),
       remediationAction:
-        "Raise timeoutMs in REA_BINARY_NINJA_MCP_CONFIG or wait for Binary Ninja analysis to finish.",
+        "Raise timeoutMs in MAGNT_BINARY_NINJA_MCP_CONFIG or wait for Binary Ninja analysis to finish.",
     });
   const failure = (
     cause: unknown,
@@ -206,7 +206,7 @@ export const createBinaryNinjaMcpConnection = (
       diagnostics: {
         reason,
         recovery:
-          "Start the Binary Ninja GUI MCP server (Plugins > MCP > Start Server) and check REA_BINARY_NINJA_MCP_CONFIG; see docs/providers/binary-ninja.md.",
+          "Start the Binary Ninja GUI MCP server (Plugins > MCP > Start Server) and check MAGNT_BINARY_NINJA_MCP_CONFIG; see docs/providers/binary-ninja.md.",
       },
     });
   };

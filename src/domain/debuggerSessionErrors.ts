@@ -19,14 +19,14 @@ export const unknownDebuggerSessionError = (
     operation,
     {
       conformsToInputContract: true,
-      userMessage: `No ${tools.name} debug session has this session_id in this REA server.`,
+      userMessage: `No ${tools.name} debug session has this session_id in this magnt server.`,
       remediationAction: `Use a session_id that ${tools.start} returned in this server process; ${tools.close} releases a session's ID. Call ${tools.start} to begin a new session.`,
     },
     [
       {
         path: ["session_id"],
         reason: "invalid_value",
-        message: `No ${tools.name} debug session has this session_id in this REA server.`,
+        message: `No ${tools.name} debug session has this session_id in this magnt server.`,
       },
     ],
   );

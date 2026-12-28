@@ -16,7 +16,7 @@ const QUIT_NOTICE = runningClientRewriteNotice({
 cliTest.skipIf(process.platform === "win32")(
   "mcp add tells the caller to quit Claude Desktop only when it wrote that client",
   async ({ cli }) => {
-    const home = await createTestTempDirectory("rea-mcp-add-quit-notice-");
+    const home = await createTestTempDirectory("magnt-mcp-add-quit-notice-");
     const environment = await registrationEnvironment(home);
     const run = (agent: string) =>
       cli.run({

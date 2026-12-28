@@ -18,10 +18,10 @@ void expect(bool condition, const char* description) {
 
 using AceMatch = std::pair<bool, bool>;
 
-rea::PrivateDaclTrusteeOutcome evaluate(
-    rea::PrivateDaclReadback readback,
+magnt::PrivateDaclTrusteeOutcome evaluate(
+    magnt::PrivateDaclReadback readback,
     std::initializer_list<AceMatch> aces, bool root = false) {
-  rea::PrivateDaclTrusteeVerifier verifier(readback);
+  magnt::PrivateDaclTrusteeVerifier verifier(readback);
   if (const auto admission = verifier.verifyAdmission(root); !admission.ok)
     return admission;
   for (const auto& [isUser, isSystem] : aces) {
@@ -51,25 +51,25 @@ void testValidUserAndSystemPass() {
 
 void testUnexpectedAceCountRefusals() {
   const auto single = evaluate({true, 1, true, false}, {{true, false}});
-  expect(!single.ok && single.win32Code == rea::kPrivateDaclAccessDenied &&
+  expect(!single.ok && single.win32Code == magnt::kPrivateDaclAccessDenied &&
              single.constraint ==
                  "Private DACL contains unexpected trustees; ace_count=1 protected=1 token_user_equals_system=0",
          "one grant cannot cover distinct user and SYSTEM trustees");
 
   const auto foreign = evaluate({true, 1, true, true}, {{false, false}});
-  expect(!foreign.ok && foreign.win32Code == rea::kPrivateDaclAccessDenied &&
+  expect(!foreign.ok && foreign.win32Code == magnt::kPrivateDaclAccessDenied &&
              foreign.constraint ==
                  "Private DACL permits an unrelated principal; ace_count=1 protected=1 token_user_equals_system=1",
          "a SYSTEM token does not admit a single unrelated trustee");
 
   const auto three = evaluate({true, 3, true, false}, {{true, false}, {false, true}, {false, false}});
-  expect(!three.ok && three.win32Code == rea::kPrivateDaclAccessDenied &&
+  expect(!three.ok && three.win32Code == magnt::kPrivateDaclAccessDenied &&
              three.constraint ==
                  "Private DACL contains unexpected trustees; ace_count=3 protected=1 token_user_equals_system=0",
          "three-ACE DACL reports observed ace_count=3 with ERROR_ACCESS_DENIED");
 
   const auto absent = evaluate({false, 0, false, false}, {});
-  expect(!absent.ok && absent.win32Code == rea::kPrivateDaclAccessDenied &&
+  expect(!absent.ok && absent.win32Code == magnt::kPrivateDaclAccessDenied &&
              absent.constraint ==
                  "Private object requires a present DACL; ace_count=absent protected=0 token_user_equals_system=0",
          "null DACL reports ace_count=absent with ERROR_ACCESS_DENIED");
@@ -78,7 +78,7 @@ void testUnexpectedAceCountRefusals() {
 void testUnprotectedRootRefusal() {
   const auto unprotected = evaluate({true, 2, false, false},
                                     {{true, false}, {false, true}}, true);
-  expect(!unprotected.ok && unprotected.win32Code == rea::kPrivateDaclAccessDenied &&
+  expect(!unprotected.ok && unprotected.win32Code == magnt::kPrivateDaclAccessDenied &&
              unprotected.constraint ==
                  "Private root DACL allows inheritance; ace_count=2 protected=0 token_user_equals_system=0",
          "an unprotected root reports the observed protection state even with both required trustees");
@@ -86,13 +86,13 @@ void testUnprotectedRootRefusal() {
 
 void testUnrelatedPrincipalRefusal() {
   const auto unrelatedSecond = evaluate({true, 2, true, false}, {{true, false}, {false, false}});
-  expect(!unrelatedSecond.ok && unrelatedSecond.win32Code == rea::kPrivateDaclAccessDenied &&
+  expect(!unrelatedSecond.ok && unrelatedSecond.win32Code == magnt::kPrivateDaclAccessDenied &&
              unrelatedSecond.constraint ==
                  "Private DACL permits an unrelated principal; ace_count=2 protected=1 token_user_equals_system=0",
          "unrelated second principal reports observed readback with ERROR_ACCESS_DENIED");
 
   const auto unrelatedFirst = evaluate({true, 2, false, false}, {{false, false}, {false, true}});
-  expect(!unrelatedFirst.ok && unrelatedFirst.win32Code == rea::kPrivateDaclAccessDenied &&
+  expect(!unrelatedFirst.ok && unrelatedFirst.win32Code == magnt::kPrivateDaclAccessDenied &&
              unrelatedFirst.constraint ==
                  "Private DACL permits an unrelated principal; ace_count=2 protected=0 token_user_equals_system=0",
          "unrelated first principal stops immediately with ERROR_ACCESS_DENIED");
@@ -100,13 +100,13 @@ void testUnrelatedPrincipalRefusal() {
 
 void testMissingExpectedTrusteeRefusal() {
   const auto duplicateUser = evaluate({true, 2, true, false}, {{true, false}, {true, false}});
-  expect(!duplicateUser.ok && duplicateUser.win32Code == rea::kPrivateDaclAccessDenied &&
+  expect(!duplicateUser.ok && duplicateUser.win32Code == magnt::kPrivateDaclAccessDenied &&
              duplicateUser.constraint ==
                  "Private DACL must allow only current user and SYSTEM; ace_count=2 protected=1 token_user_equals_system=0",
          "missing SYSTEM trustee reports observed readback with ERROR_ACCESS_DENIED");
 
   const auto duplicateSystem = evaluate({true, 2, true, false}, {{false, true}, {false, true}});
-  expect(!duplicateSystem.ok && duplicateSystem.win32Code == rea::kPrivateDaclAccessDenied &&
+  expect(!duplicateSystem.ok && duplicateSystem.win32Code == magnt::kPrivateDaclAccessDenied &&
              duplicateSystem.constraint ==
                  "Private DACL must allow only current user and SYSTEM; ace_count=2 protected=1 token_user_equals_system=0",
          "missing current-user trustee reports observed readback with ERROR_ACCESS_DENIED");
@@ -114,13 +114,13 @@ void testMissingExpectedTrusteeRefusal() {
 
 void testCreatedPrivateDaclReadback() {
   struct Snapshot {
-    rea::PrivateDaclReadback readback;
+    magnt::PrivateDaclReadback readback;
   };
-  const auto run = [](rea::PrivateDaclReadback initial, rea::PrivateDaclReadback after,
+  const auto run = [](magnt::PrivateDaclReadback initial, magnt::PrivateDaclReadback after,
                       int expectedRepairs) {
     int reads = 0;
     int repairs = 0;
-    const auto observed = rea::readCreatedPrivateDacl(
+    const auto observed = magnt::readCreatedPrivateDacl(
         [&] {
           ++reads;
           return Snapshot{repairs == 0 ? initial : after};
@@ -133,9 +133,9 @@ void testCreatedPrivateDaclReadback() {
     expect(reads == 1 + expectedRepairs, "only a repair takes a second snapshot");
     return observed.readback;
   };
-  const rea::PrivateDaclReadback protectedAcl{true, 2, true, false};
-  const rea::PrivateDaclReadback inheriting{true, 3, false, false};
-  const rea::PrivateDaclReadback absent{};
+  const magnt::PrivateDaclReadback protectedAcl{true, 2, true, false};
+  const magnt::PrivateDaclReadback inheriting{true, 3, false, false};
+  const magnt::PrivateDaclReadback absent{};
   expect(run(protectedAcl, absent, 0).protectedDacl, "keep the original protected snapshot");
   expect(!run(absent, protectedAcl, 0).hasAcl, "a missing DACL cannot trigger a repair");
   const auto repaired = run(inheriting, protectedAcl, 1);

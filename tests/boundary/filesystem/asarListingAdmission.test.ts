@@ -77,7 +77,7 @@ it("recovers expanded listing admission independently of the unchanged header bu
   const list = async (maximum: string) => {
     const reader = new AsarArtifactReader(path, {
       headerAdmission: resolveAsarHeaderAdmission({
-        REA_ASAR_MAX_LISTING_BYTES: maximum,
+        MAGNT_ASAR_MAX_LISTING_BYTES: maximum,
       }),
     });
     try {

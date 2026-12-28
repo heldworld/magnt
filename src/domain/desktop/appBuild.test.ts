@@ -21,7 +21,7 @@ import {
 } from "./appBuild.fixture.js";
 
 describe("build bundle renderer", () => {
-  it("installs an archive package, opens it on demand and adds REA in a build-only layer", () => {
+  it("installs an archive package, opens it on demand and adds magnt in a build-only layer", () => {
     const bundle = renderBuildBundle(
       request({ kind: "archive", package: "mousepad", extra_packages: [] }),
       localPayload,
@@ -30,7 +30,7 @@ describe("build bundle renderer", () => {
     expect(bundle.files.map((file) => file.path)).toEqual([
       "envs/mousepad/env.toml",
       "envs/mousepad/mousepad_app.py",
-      "envs/mousepad/install-rea.sh",
+      "envs/mousepad/install-magnt.sh",
       "envs/mousepad/rea-payload.tar",
       "tasks/smoke.json",
     ]);
@@ -52,7 +52,7 @@ describe("build bundle renderer", () => {
     expect(module).toContain(
       'sha256="1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31", to="node-arm64.tar.xz", arch="arm64"',
     );
-    expect(module).toContain('run=[RunScript(script="install-rea.sh")]');
+    expect(module).toContain('run=[RunScript(script="install-magnt.sh")]');
     expect(module).not.toMatch(/paths=|@add_data|@get_data|@reset_data/u);
     expect(text(bundle.files, "envs/mousepad/env.toml")).toContain(
       'module = "mousepad_app.py:Mousepad"',
@@ -60,15 +60,15 @@ describe("build bundle renderer", () => {
     expect(JSON.parse(text(bundle.files, "tasks/smoke.json"))).toEqual([
       { id: "env", type: "deploy_env", env_id: "mousepad" },
     ]);
-    const script = text(bundle.files, "envs/mousepad/install-rea.sh");
-    expect(script).toContain('ln -sfn "$launcher" /opt/rea/rea.mjs');
+    const script = text(bundle.files, "envs/mousepad/install-magnt.sh");
+    expect(script).toContain('ln -sfn "$launcher" /opt/magnt/magnt.mjs');
     expect(script).toContain(
-      `/opt/rea/node-v${BUILD_NODE_VERSION}-linux-*/bin/node`,
+      `/opt/magnt/node-v${BUILD_NODE_VERSION}-linux-*/bin/node`,
     );
-    expect(script).toContain("exec /usr/local/bin/node /opt/rea/rea.mjs");
+    expect(script).toContain("exec /usr/local/bin/node /opt/magnt/magnt.mjs");
   });
 
-  it("pins the Node.js release REA itself pins", () => {
+  it("pins the Node.js release magnt itself pins", () => {
     expect(BUILD_NODE_VERSION).toBe(PACKAGE_METADATA.pinnedNodeVersion);
   });
 });
@@ -133,7 +133,7 @@ describe("build bundle install sources", () => {
       }),
       {
         kind: "download",
-        url: "https://releases.example.com/rea.tar.xz",
+        url: "https://releases.example.com/magnt.tar.xz",
         sha256: "b".repeat(64),
       },
     );
@@ -145,17 +145,17 @@ describe("build bundle install sources", () => {
       `Download(url="https://downloads.example.com/varicad.deb", sha256="${sha256}", to="vendor/package.deb", arch="amd64")`,
     );
     expect(module).toContain(
-      `Download(url="https://releases.example.com/rea.tar.xz", sha256="${"b".repeat(64)}", to="rea-payload.tar")`,
+      `Download(url="https://releases.example.com/magnt.tar.xz", sha256="${"b".repeat(64)}", to="rea-payload.tar")`,
     );
     expect(module).toContain('"arch": ["amd64"]');
     expect(module).not.toContain('to="node-arm64.tar.xz"');
     expect(module).toContain(
-      'run=[RunScript(script="install-rea.sh"), RunScript(script="install-package.sh")]',
+      'run=[RunScript(script="install-magnt.sh"), RunScript(script="install-package.sh")]',
     );
-    expect(text(bundle.files, "envs/mousepad/install-rea.sh")).toContain(
+    expect(text(bundle.files, "envs/mousepad/install-magnt.sh")).toContain(
       `cp vendor/package.deb ${BUILD_PACKAGE_FILE}`,
     );
-    expect(BUILD_PACKAGE_FILE).toBe("/opt/rea/package.deb");
+    expect(BUILD_PACKAGE_FILE).toBe("/opt/magnt/package.deb");
     expect(text(bundle.files, "envs/mousepad/install-package.sh")).toContain(
       "dpkg -i 'vendor/package.deb'",
     );
@@ -206,7 +206,7 @@ describe("build bundle install sources", () => {
 });
 
 describe("build bundle download installs", () => {
-  it("downloads an AppImage for its architecture and extracts it after REA's layer and before the Electron rewrite", () => {
+  it("downloads an AppImage for its architecture and extracts it after magnt's layer and before the Electron rewrite", () => {
     const source = appImageRequest("drawio");
     const bundle = renderBuildBundle(source, localPayload);
     const module = text(bundle.files, "envs/drawio/drawio_app.py");
@@ -219,7 +219,7 @@ describe("build bundle download installs", () => {
     expect(module).toContain('"arch": ["arm64"]');
     expect(module).not.toContain('to="node-amd64.tar.xz"');
     expect(module).toContain(
-      'run=[RunScript(script="install-rea.sh"), RunScript(script="install-download.sh"), RunScript(script="prepare-electron-launch.sh")]',
+      'run=[RunScript(script="install-magnt.sh"), RunScript(script="install-download.sh"), RunScript(script="prepare-electron-launch.sh")]',
     );
     expect(module).toContain("exec gtk-launch 'drawio'");
     expect(text(bundle.files, "envs/drawio/install-download.sh")).toContain(
@@ -228,7 +228,7 @@ describe("build bundle download installs", () => {
     expect(extraPackagesOf(source)).toEqual(["libasound2t64"]);
   });
 
-  it("downloads a tarball and ships the desktop entry REA writes for its program", () => {
+  it("downloads a tarball and ships the desktop entry magnt writes for its program", () => {
     const bundle = renderBuildBundle(
       tarballRequest("notes-2.0/bin/notes"),
       localPayload,
@@ -302,7 +302,7 @@ describe("Electron launch rendering", () => {
       `launch=Launch(at="demand", command=["sh", "-c", "cd \\"$HOME\\" 2>/dev/null; exec gtk-launch 'typora'"]),`,
     );
     expect(module).toContain(
-      'run=[RunScript(script="install-rea.sh"), RunScript(script="prepare-electron-launch.sh")]',
+      'run=[RunScript(script="install-magnt.sh"), RunScript(script="prepare-electron-launch.sh")]',
     );
     const plain = renderBuildBundle(
       {
@@ -330,17 +330,17 @@ describe("build bundle host settings", () => {
       });
 
     for (const reserved of [
-      "REA_AGENT_ENV_COMMAND",
-      "REA_DOCKER_COMMAND",
-      "REA_BUILD_COMPUTER_REA_ARCHIVE",
+      "MAGNT_AGENT_ENV_COMMAND",
+      "MAGNT_DOCKER_COMMAND",
+      "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
     ]) {
       const result = parse({ [reserved]: "handle" });
       expect(result.success, reserved).toBe(false);
     }
 
-    expect(parse({ REA_EXTRA_SETTING: "handle" }).success).toBe(true);
+    expect(parse({ MAGNT_EXTRA_SETTING: "handle" }).success).toBe(true);
     const advertised = JSON.stringify(z.toJSONSchema(buildSourceSchema));
     expect(advertised).not.toMatch(/\(\?<?[=!]/u);
-    expect(advertised).toContain('"not":{"enum":["REA_AGENT_ENV_COMMAND"');
+    expect(advertised).toContain('"not":{"enum":["MAGNT_AGENT_ENV_COMMAND"');
   });
 });

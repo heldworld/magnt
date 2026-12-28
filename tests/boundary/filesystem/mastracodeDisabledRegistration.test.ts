@@ -8,7 +8,7 @@ import { configureClientConfiguration } from "../../../src/application/SetupClie
 import { supportedClients } from "../../../src/application/SupportedClients.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
-const MASTRACODE_COMMAND = ["/opt/rea/bin/rea", "mcp"];
+const MASTRACODE_COMMAND = ["/opt/magnt/bin/magnt", "mcp"];
 
 const fixture = async () => {
   const home = await createTestTempDirectory("rea-mastracode-disable-");
@@ -34,7 +34,7 @@ it("reports the saved registration stale while MASTRACODE_DISABLE_MCP is set", a
   await writeFile(
     configPath,
     JSON.stringify({
-      mcpServers: { rea: { command, args: [entrypoint, ...args] } },
+      mcpServers: { magnt: { command, args: [entrypoint, ...args] } },
     }),
   );
   const status = async (value: string) =>

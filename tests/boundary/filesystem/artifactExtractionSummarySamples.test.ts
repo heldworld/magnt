@@ -44,7 +44,7 @@ const extraction = (count: number) =>
 
 const parent = createEvidence(
   { path: "/inputs/app.zip", sha256: digest("3"), format: "zip" },
-  { id: "rea-artifacts", name: "REA artifacts", version: "1" },
+  { id: "rea-artifacts", name: "magnt artifacts", version: "1" },
   {
     operation: "extract_artifact",
     parameters: { output_root: "/output" },

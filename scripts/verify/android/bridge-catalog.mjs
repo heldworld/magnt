@@ -94,7 +94,7 @@ export const verifyAndroidBridgeCatalog = async ({
             name: bridgeIdentity.value.name,
             version: bridgeIdentity.value.version,
           },
-          "The bridge must report the identity REA expects",
+          "The bridge must report the identity magnt expects",
         );
         const tools = new Map(
           (await client.listTools()).tools.map((tool) => [tool.name, tool]),
@@ -102,7 +102,7 @@ export const verifyAndroidBridgeCatalog = async ({
         assert.deepEqual(
           [...tools.keys()].sort(),
           [...Object.keys(expectedInputs), "load_apk"].sort(),
-          "The bridge must advertise only the tools REA consumes",
+          "The bridge must advertise only the tools magnt consumes",
         );
         assert.ok(
           tools.get("load_apk").inputSchema.properties?.path,

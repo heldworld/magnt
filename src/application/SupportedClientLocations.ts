@@ -688,7 +688,7 @@ export const zedLocation = ({
     ? ok(at(native))
     : err({
         path: sandboxed,
-        message: `Both ${native} and the Flatpak Zed folder ${sandboxed} exist, so REA cannot tell which Zed you use. Remove the configuration of the Zed you no longer use, then configure Zed again.`,
+        message: `Both ${native} and the Flatpak Zed folder ${sandboxed} exist, so magnt cannot tell which Zed you use. Remove the configuration of the Zed you no longer use, then configure Zed again.`,
       });
 };
 

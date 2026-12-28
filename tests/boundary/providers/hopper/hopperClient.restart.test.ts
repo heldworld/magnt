@@ -38,7 +38,7 @@ describe("HopperClient restart", () => {
     expect(restarted).toEqual({
       ok: true,
       value: {
-        name: "REA Hopper bridge",
+        name: "magnt Hopper bridge",
         version: "1.0.0",
         processId: launcher.processes[1]?.pid,
         maxRequestBytes: 16 * 1024 * 1024,
@@ -56,7 +56,7 @@ describe("HopperClient restart", () => {
     await expect(restarting).resolves.toEqual({
       ok: true,
       value: {
-        name: "REA Hopper bridge",
+        name: "magnt Hopper bridge",
         version: "1.0.0",
         processId: expect.any(Number),
         maxRequestBytes: 16 * 1024 * 1024,

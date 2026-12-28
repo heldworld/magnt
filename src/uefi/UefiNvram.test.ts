@@ -783,7 +783,7 @@ it("notes an EDK2 FTW working block whose write queue holds records", () => {
   expect(scan.stores).toHaveLength(1);
   expect(scan.coverage).toBe("complete");
   expect(scan.limitations).toEqual([
-    "EDK2 fault-tolerant-write working block at 0x1000 holds write records. REA does not replay them or reconstruct a store from the FTW spare area, so a store interrupted mid-reclaim may be reported from its stale copy.",
+    "EDK2 fault-tolerant-write working block at 0x1000 holds write records. magnt does not replay them or reconstruct a store from the FTW spare area, so a store interrupted mid-reclaim may be reported from its stale copy.",
   ]);
 });
 

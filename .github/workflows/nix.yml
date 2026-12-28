@@ -12,7 +12,7 @@ on:
       - package.json
       - package-lock.json
       - scripts/ci/npm-toolchain-integrity.json
-      - scripts/rea.mjs
+      - scripts/magnt.mjs
       - scripts/lib/cli-compiled-runtime.mjs
       - scripts/lib/cli-process-environment.mjs
       - scripts/lib/runtime-admission.mjs
@@ -74,7 +74,7 @@ jobs:
               checkApp .
               test -s "$HOME/.claude.json"
               sha256sum "$HOME/.claude.json" > "$HOME/client.sha256"
-              checkApp .#rea
+              checkApp .#magnt
               sha256sum --check "$HOME/client.sha256"
             )
             nix build --no-link -L --file nix/test-home-manager.nix

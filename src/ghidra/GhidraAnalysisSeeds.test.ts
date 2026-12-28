@@ -45,7 +45,7 @@ const workspace = () => createTestTempDirectory("rea-ghidra-seeds-");
 const resolveSeedProfile = async (path: string) => {
   const config = parseConfig({
     GHIDRA_INSTALL_DIR: "/ghidra",
-    REA_GHIDRA_SEED_FILE: path,
+    MAGNT_GHIDRA_SEED_FILE: path,
   });
   if (!config.ok) throw config.error;
   const provider = new GhidraProvider(config.value, silentLogger, {}, host);
@@ -100,7 +100,7 @@ describe("Ghidra seed parsing", () => {
     const parsed = parseGhidraSeeds(text);
     if (parsed.ok) throw new Error("Expected a seed error");
     expect(parsed.error.settings).toEqual([
-      { setting: "REA_GHIDRA_SEED_FILE", constraint },
+      { setting: "MAGNT_GHIDRA_SEED_FILE", constraint },
     ]);
   });
 });
@@ -237,7 +237,7 @@ describe("Ghidra seed commitment", () => {
     );
     if (resolved.ok) throw new Error("Expected an error");
     expect(projectAnalysisError(resolved.error)).toMatchObject({
-      details: { diagnostics: { setting: "REA_GHIDRA_SEED_FILE" } },
+      details: { diagnostics: { setting: "MAGNT_GHIDRA_SEED_FILE" } },
     });
   });
 });
@@ -272,7 +272,7 @@ describe("Ghidra seed session verification", () => {
       targetSha256: "b".repeat(64),
     };
     const handshake = {
-      name: "REA Ghidra bridge",
+      name: "magnt Ghidra bridge",
       run_id: expected.runId,
       profile_digest: expected.profileDigest,
       provider: { id: "ghidra", version: expected.providerVersion },
@@ -380,12 +380,12 @@ describe("Ghidra seed profile", () => {
     if (resolved.ok) throw new Error("Expected a configuration error");
     expect(projectAnalysisError(resolved.error)).toMatchObject({
       code: "configuration_invalid",
-      details: { settings: [{ setting: "REA_GHIDRA_SEED_FILE" }] },
+      details: { settings: [{ setting: "MAGNT_GHIDRA_SEED_FILE" }] },
     });
   });
 
   it("requires an absolute seed path", () => {
-    const parsed = parseEnvironment({ REA_GHIDRA_SEED_FILE: "seeds.tsv" });
+    const parsed = parseEnvironment({ MAGNT_GHIDRA_SEED_FILE: "seeds.tsv" });
     expect(parsed.ok).toBe(false);
   });
 });

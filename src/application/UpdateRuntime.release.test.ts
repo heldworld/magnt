@@ -19,7 +19,7 @@ it("directs a Nix store installation back to its owner before probing package ma
     .mockResolvedValue(ok("9.9.9"));
   try {
     const host = systemUpdateHost(
-      "/nix/store/0123456789abcdfghijklmnpqrsvwxyz-rea-agents-7.1.0/lib/rea-agents/",
+      "/nix/store/0123456789abcdfghijklmnpqrsvwxyz-magnt-7.1.0/lib/magnt/",
       "/fixture",
       {},
       "linux",
@@ -36,7 +36,7 @@ it("directs a Nix store installation back to its owner before probing package ma
   }
 });
 
-it.each(["/nix/store-backup/rea", "/nix/store/../outside/rea"])(
+it.each(["/nix/store-backup/magnt", "/nix/store/../outside/magnt"])(
   "does not identify a similar path as a Nix store installation (%s)",
   async (root) => {
     const host = systemUpdateHost(root, "/fixture", {}, "linux");
@@ -78,8 +78,8 @@ it("looks up the latest release from the selected environment", async () => {
   const server = await startReleaseServer(() => ({
     location: releaseLocation("6.0.0"),
   }));
-  const host = systemUpdateHost("/fixture/rea", "/fixture", {
-    REA_RELEASES_URL: server.url,
+  const host = systemUpdateHost("/fixture/magnt", "/fixture", {
+    MAGNT_RELEASES_URL: server.url,
   });
   try {
     expect(await host.latestVersion()).toEqual(ok("6.0.0"));

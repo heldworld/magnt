@@ -42,7 +42,7 @@ vi.mock("node:fs/promises", async (importOriginal) => {
       if (
         collision.create !== undefined &&
         typeof destination === "string" &&
-        destination.endsWith(".rea.backup")
+        destination.endsWith(".magnt.backup")
       ) {
         const create = collision.create;
         collision.create = undefined;
@@ -55,7 +55,7 @@ vi.mock("node:fs/promises", async (importOriginal) => {
       if (
         collision.swap !== undefined &&
         typeof path === "string" &&
-        path.endsWith(".rea.backup")
+        path.endsWith(".magnt.backup")
       ) {
         const swap = collision.swap;
         collision.swap = undefined;
@@ -82,23 +82,23 @@ describe("userConfigFilePath", () => {
       { XDG_CONFIG_HOME: "/custom/xdg" },
       "darwin",
     );
-    expect(path).toBe("/custom/xdg/rea/rea.json");
+    expect(path).toBe("/custom/xdg/magnt/magnt.json");
   });
 
   it("falls back to ~/.config when XDG_CONFIG_HOME is relative or empty", () => {
     const home = "/home/custom";
     expect(
       userConfigFilePath({ HOME: home, XDG_CONFIG_HOME: "relative" }, "linux"),
-    ).toBe(posix.join(home, ".config", "rea", "rea.json"));
+    ).toBe(posix.join(home, ".config", "magnt", "magnt.json"));
     expect(
       userConfigFilePath({ HOME: home, XDG_CONFIG_HOME: "" }, "linux"),
-    ).toBe(posix.join(home, ".config", "rea", "rea.json"));
+    ).toBe(posix.join(home, ".config", "magnt", "magnt.json"));
   });
 
   it("resolves under USERPROFILE on Windows", () => {
     const home = "C:\\Users\\custom";
     expect(userConfigFilePath({ USERPROFILE: home }, "win32")).toBe(
-      win32.join(home, ".config", "rea", "rea.json"),
+      win32.join(home, ".config", "magnt", "magnt.json"),
     );
   });
 });
@@ -120,40 +120,42 @@ describe("parseUserConfig", () => {
     expect(parsed.ok).toBe(false);
   });
 
-  it("accepts REA_WABT_BIN_DIRECTORY like the other host-stable tool paths", () => {
+  it("accepts MAGNT_WABT_BIN_DIRECTORY like the other host-stable tool paths", () => {
     expect(
-      parseUserConfig({ REA_WABT_BIN_DIRECTORY: "/opt/homebrew/opt/wabt/bin" }),
+      parseUserConfig({
+        MAGNT_WABT_BIN_DIRECTORY: "/opt/homebrew/opt/wabt/bin",
+      }),
     ).toEqual({
       ok: true,
-      value: { REA_WABT_BIN_DIRECTORY: "/opt/homebrew/opt/wabt/bin" },
+      value: { MAGNT_WABT_BIN_DIRECTORY: "/opt/homebrew/opt/wabt/bin" },
     });
   });
 
-  it("refuses to save a relative REA_WABT_BIN_DIRECTORY that the WASM lane leaves to its own admission", () => {
-    expect(parseUserConfig({ REA_WABT_BIN_DIRECTORY: "wabt/bin" })).toEqual({
+  it("refuses to save a relative MAGNT_WABT_BIN_DIRECTORY that the WASM lane leaves to its own admission", () => {
+    expect(parseUserConfig({ MAGNT_WABT_BIN_DIRECTORY: "wabt/bin" })).toEqual({
       ok: false,
       error: expect.objectContaining({
         settings: [
           {
-            setting: "REA_WABT_BIN_DIRECTORY",
+            setting: "MAGNT_WABT_BIN_DIRECTORY",
             constraint: "must be absolute",
           },
         ],
       }),
     });
-    expect(parseConfig({ REA_WABT_BIN_DIRECTORY: "wabt/bin" }).ok).toBe(true);
+    expect(parseConfig({ MAGNT_WABT_BIN_DIRECTORY: "wabt/bin" }).ok).toBe(true);
   });
 
-  it("refuses to save a relative REA_KUNA_COMMAND that the Kuna lane leaves to its own admission", () => {
-    expect(parseUserConfig({ REA_KUNA_COMMAND: "bin/kuna" })).toEqual({
+  it("refuses to save a relative MAGNT_KUNA_COMMAND that the Kuna lane leaves to its own admission", () => {
+    expect(parseUserConfig({ MAGNT_KUNA_COMMAND: "bin/kuna" })).toEqual({
       ok: false,
       error: expect.objectContaining({
         settings: [
-          { setting: "REA_KUNA_COMMAND", constraint: "must be absolute" },
+          { setting: "MAGNT_KUNA_COMMAND", constraint: "must be absolute" },
         ],
       }),
     });
-    expect(parseConfig({ REA_KUNA_COMMAND: "bin/kuna" }).ok).toBe(true);
+    expect(parseConfig({ MAGNT_KUNA_COMMAND: "bin/kuna" }).ok).toBe(true);
   });
 
   it("rejects non-string values", () => {
@@ -189,13 +191,13 @@ describe("applyUserConfigurationDefaults", () => {
   });
 });
 
-describe("Unicode in REA user settings", () => {
+describe("Unicode in magnt user settings", () => {
   const signature = Buffer.from([0xef, 0xbb, 0xbf]);
   const writeConfig = async (bytes: Buffer) => {
     const xdg = tempHome();
     const environment = { XDG_CONFIG_HOME: xdg };
     const path = userConfigFilePath(environment, process.platform);
-    await mkdir(join(xdg, "rea"));
+    await mkdir(join(xdg, "magnt"));
     await writeFile(path, bytes);
     return { environment, path };
   };
@@ -214,28 +216,28 @@ describe("Unicode in REA user settings", () => {
 
   it("rejects a malformed provider path before replacing a valid Unicode setting", async () => {
     const command = join(tempHome(), "kuna-😀");
-    const raw = Buffer.from(JSON.stringify({ REA_KUNA_COMMAND: command }));
+    const raw = Buffer.from(JSON.stringify({ MAGNT_KUNA_COMMAND: command }));
     const { environment, path } = await writeConfig(raw);
     expect(await loadUserConfigurationDefaults(environment)).toEqual({
       ok: true,
-      value: { REA_KUNA_COMMAND: command },
+      value: { MAGNT_KUNA_COMMAND: command },
     });
     await expect(
       updateUserConfig(
         environment,
-        { REA_KUNA_COMMAND: command + "\uDC00" },
+        { MAGNT_KUNA_COMMAND: command + "\uDC00" },
         [],
       ),
     ).rejects.toMatchObject({
       settings: [
         {
-          setting: "REA_KUNA_COMMAND",
+          setting: "MAGNT_KUNA_COMMAND",
           constraint: expect.stringContaining("Unicode"),
         },
       ],
     });
     expect((await readFile(path)).equals(raw)).toBe(true);
-    await expect(readFile(`${path}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${path}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   });
@@ -263,7 +265,7 @@ describe("Unicode in REA user settings", () => {
         removed: [],
       });
       expect((await readFile(path)).equals(original)).toBe(true);
-      await expect(readFile(`${path}.rea.backup`)).rejects.toMatchObject({
+      await expect(readFile(`${path}.magnt.backup`)).rejects.toMatchObject({
         code: "ENOENT",
       });
     },
@@ -286,7 +288,7 @@ describe("Unicode in REA user settings", () => {
         edit === "set" ? [] : ["JAVA_HOME"],
       );
       expect(result).toMatchObject({ settings: expected });
-      expect((await readFile(`${path}.rea.backup`)).equals(original)).toBe(
+      expect((await readFile(`${path}.magnt.backup`)).equals(original)).toBe(
         true,
       );
       expect(await readFile(path, "utf8")).toBe(
@@ -324,7 +326,7 @@ describe("loadUserConfigurationDefaults", () => {
   it("loads validated defaults from the selected config file", async () => {
     const root = tempHome();
     const path = userConfigFilePath({ HOME: root }, "darwin");
-    await mkdir(join(root, ".config", "rea"), { recursive: true });
+    await mkdir(join(root, ".config", "magnt"), { recursive: true });
     await writeFile(
       path,
       JSON.stringify({ GHIDRA_INSTALL_DIR: "/opt/ghidra" }),
@@ -353,7 +355,7 @@ describe("loadUserConfigurationDefaults", () => {
       const path = userConfigFilePath({ HOME: root }, "darwin");
       const target = join(root, "selected.json");
       const text = '{ "JAVA_HOME": "/linked" }\n';
-      await mkdir(join(root, ".config", "rea"), { recursive: true });
+      await mkdir(join(root, ".config", "magnt"), { recursive: true });
       await writeFile(target, text);
       await symlink(target, path);
       expect(
@@ -366,7 +368,9 @@ describe("loadUserConfigurationDefaults", () => {
         updateUserConfig({ HOME: root }, { JAVA_HOME: "/other" }, [], "darwin"),
       ).rejects.toThrow("regular JSON file");
       expect(await readFile(target, "utf8")).toBe(text);
-      expect(await readdir(join(root, ".config", "rea"))).toEqual(["rea.json"]);
+      expect(await readdir(join(root, ".config", "magnt"))).toEqual([
+        "magnt.json",
+      ]);
     },
   );
 });
@@ -377,13 +381,13 @@ it.skipIf(process.platform === "win32")(
     const home = tempHome();
     const lexical = join(home, "lexical");
     const physical = join(home, "physical");
-    await mkdir(join(lexical, "rea"), { recursive: true });
+    await mkdir(join(lexical, "magnt"), { recursive: true });
     await mkdir(join(physical, "child"), { recursive: true });
-    await mkdir(join(physical, "rea"), { recursive: true });
+    await mkdir(join(physical, "magnt"), { recursive: true });
     await symlink(join(physical, "child"), join(lexical, "alias"));
     const selectedConfigHome = `${lexical}/alias/..`;
-    const selected = join(physical, "rea", "rea.json");
-    const decoy = join(lexical, "rea", "rea.json");
+    const selected = join(physical, "magnt", "magnt.json");
+    const decoy = join(lexical, "magnt", "magnt.json");
     const selectedBytes = '{ "JAVA_HOME": "/selected-java" }\n';
     const decoyBytes = '{ "JAVA_HOME": "/decoy-java" }\n';
     await writeFile(selected, selectedBytes);
@@ -398,14 +402,14 @@ it.skipIf(process.platform === "win32")(
     expect(JSON.parse(await readFile(selected, "utf8"))).toEqual({
       JAVA_HOME: "/updated-java",
     });
-    expect(await readFile(`${selected}.rea.backup`, "utf8")).toBe(
+    expect(await readFile(`${selected}.magnt.backup`, "utf8")).toBe(
       selectedBytes,
     );
     expect(await readFile(decoy, "utf8")).toBe(decoyBytes);
-    expect(await readdir(join(lexical, "rea"))).toEqual(["rea.json"]);
-    expect((await readdir(join(physical, "rea"))).sort()).toEqual([
-      "rea.json",
-      "rea.json.rea.backup",
+    expect(await readdir(join(lexical, "magnt"))).toEqual(["magnt.json"]);
+    expect((await readdir(join(physical, "magnt"))).sort()).toEqual([
+      "magnt.json",
+      "magnt.json.magnt.backup",
     ]);
   },
 );
@@ -428,10 +432,10 @@ it
       ? { HOME: home, XDG_CONFIG_HOME: `${link}/..` }
       : { HOME: home };
     const settings = { JAVA_HOME: "/initial-java" };
-    const selectedDirectory = join(physical, "rea");
+    const selectedDirectory = join(physical, "magnt");
 
     await expect(
-      readFile(join(selectedDirectory, "rea.json")),
+      readFile(join(selectedDirectory, "magnt.json")),
     ).rejects.toMatchObject({
       code: "ENOENT",
     });
@@ -440,9 +444,9 @@ it
       removed: [],
     });
     expect(
-      JSON.parse(await readFile(join(selectedDirectory, "rea.json"), "utf8")),
+      JSON.parse(await readFile(join(selectedDirectory, "magnt.json"), "utf8")),
     ).toEqual(settings);
-    expect(await readdir(selectedDirectory)).toEqual(["rea.json"]);
+    expect(await readdir(selectedDirectory)).toEqual(["magnt.json"]);
     expect(await readdir(lexical)).toEqual(nested ? ["alias"] : []);
   },
 );
@@ -451,13 +455,13 @@ it.each([
   { edit: "set", key: "JAVA_HOME", previousBackup: true },
   { edit: "unset", key: "JAVA_\\u0048OME", previousBackup: false },
 ])(
-  "protects duplicate rea.json declarations before an unrelated $edit",
+  "protects duplicate magnt.json declarations before an unrelated $edit",
   async ({ edit, key, previousBackup }) => {
     const root = tempHome();
     const environment = { XDG_CONFIG_HOME: root };
-    const directory = join(root, "rea");
-    const path = join(directory, "rea.json");
-    const backup = path + ".rea.backup";
+    const directory = join(root, "magnt");
+    const path = join(directory, "magnt.json");
+    const backup = path + ".magnt.backup";
     const first = join(root, "manual-jdk");
     const second = join(root, "effective-jdk");
     const existing = join(root, "previous-ghidra");
@@ -487,7 +491,9 @@ it.each([
     await expect(change()).rejects.toThrow(/duplicate.*JAVA_HOME/iu);
     expect((await readFile(path)).equals(source)).toBe(true);
     expect((await readdir(directory)).sort()).toEqual(
-      previousBackup ? ["rea.json", "rea.json.rea.backup"] : ["rea.json"],
+      previousBackup
+        ? ["magnt.json", "magnt.json.magnt.backup"]
+        : ["magnt.json"],
     );
     if (previousBackup) expect(await readFile(backup, "utf8")).toBe("{}\n");
 
@@ -514,7 +520,7 @@ describe("updateUserConfig", () => {
       JAVA_HOME: "/usr/lib/jvm",
     });
     const onDisk = await readFile(
-      join(root, ".config", "rea", "rea.json"),
+      join(root, ".config", "magnt", "magnt.json"),
       "utf8",
     );
     expect(onDisk).toBe(
@@ -558,7 +564,7 @@ describe("updateUserConfig", () => {
     );
     expect(removed).toEqual(["GHIDRA_INSTALL_DIR"]);
     const onDisk = JSON.parse(
-      await readFile(join(root, ".config", "rea", "rea.json"), "utf8"),
+      await readFile(join(root, ".config", "magnt", "magnt.json"), "utf8"),
     );
     expect(onDisk).toEqual({ JAVA_HOME: "/usr/lib/jvm" });
   });
@@ -576,7 +582,7 @@ describe("updateUserConfig", () => {
   it("keeps the exact first snapshot and leaves no lock or staging entries", async () => {
     const root = tempHome();
     const path = userConfigFilePath({ HOME: root }, "darwin");
-    const configDir = join(root, ".config", "rea");
+    const configDir = join(root, ".config", "magnt");
     const original = Buffer.from(
       '{ \t"GHIDRA_INSTALL_DIR": "/opt/ghidra" }\r\n',
     );
@@ -595,10 +601,12 @@ describe("updateUserConfig", () => {
       "darwin",
     );
     expect((await readdir(configDir)).sort()).toEqual([
-      "rea.json",
-      "rea.json.rea.backup",
+      "magnt.json",
+      "magnt.json.magnt.backup",
     ]);
-    expect((await readFile(`${path}.rea.backup`)).equals(original)).toBe(true);
+    expect((await readFile(`${path}.magnt.backup`)).equals(original)).toBe(
+      true,
+    );
     expect(JSON.parse(await readFile(path, "utf8"))).toEqual({
       JAVA_HOME: "/other",
     });
@@ -610,8 +618,8 @@ describe("updateUserConfig", () => {
     async (kind) => {
       const root = tempHome();
       const path = userConfigFilePath({ HOME: root }, "darwin");
-      const configDir = join(root, ".config", "rea");
-      const backup = `${path}.rea.backup`;
+      const configDir = join(root, ".config", "magnt");
+      const backup = `${path}.magnt.backup`;
       const target = join(root, "target");
       const original = '{ "JAVA_HOME": "/original" }\n';
       await mkdir(configDir, { recursive: true });
@@ -634,8 +642,8 @@ describe("updateUserConfig", () => {
       expect(await readFile(target, "utf8")).toBe("target bytes\n");
       expect((await stat(target)).mode & 0o777).toBe(0o640);
       expect((await readdir(configDir)).sort()).toEqual([
-        "rea.json",
-        "rea.json.rea.backup",
+        "magnt.json",
+        "magnt.json.magnt.backup",
       ]);
     },
   );
@@ -645,9 +653,9 @@ describe("updateUserConfig", () => {
     async () => {
       const root = tempHome();
       const path = userConfigFilePath({ HOME: root }, "darwin");
-      const backup = `${path}.rea.backup`;
+      const backup = `${path}.magnt.backup`;
       const snapshot = '{ "JAVA_HOME": "/first" }\n';
-      await mkdir(join(root, ".config", "rea"), { recursive: true });
+      await mkdir(join(root, ".config", "magnt"), { recursive: true });
       await writeFile(path, '{ "JAVA_HOME": "/current" }\n');
       await writeFile(backup, snapshot);
       await chmod(backup, 0o640);
@@ -671,10 +679,10 @@ describe("updateUserConfig", () => {
     async (kind) => {
       const root = tempHome();
       const path = userConfigFilePath({ HOME: root }, "darwin");
-      const backup = `${path}.rea.backup`;
+      const backup = `${path}.magnt.backup`;
       const original = '{ "JAVA_HOME": "/original" }\n';
       const snapshot = '{ "JAVA_HOME": "/collision" }\n';
-      await mkdir(join(root, ".config", "rea"), { recursive: true });
+      await mkdir(join(root, ".config", "magnt"), { recursive: true });
       await writeFile(path, original);
       collision.create = async (destination) => {
         if (kind === "directory") await mkdir(destination);
@@ -710,9 +718,9 @@ describe("updateUserConfig", () => {
     async () => {
       const root = tempHome();
       const path = userConfigFilePath({ HOME: root }, "darwin");
-      const backup = `${path}.rea.backup`;
+      const backup = `${path}.magnt.backup`;
       const original = '{ "JAVA_HOME": "/original" }\n';
-      await mkdir(join(root, ".config", "rea"), { recursive: true });
+      await mkdir(join(root, ".config", "magnt"), { recursive: true });
       await writeFile(path, original);
       await writeFile(backup, '{ "JAVA_HOME": "/first" }\n');
       collision.swap = async (destination) => {
@@ -746,7 +754,9 @@ describe("updateUserConfig", () => {
       updateUserConfig(environment, { JAVA_HOME: "/other" }, [], "darwin"),
     ).rejects.toMatchObject({ _tag: "ConfigurationError" });
     expect(await readFile(path, "utf8")).toBe(original);
-    await expect(readFile(`${path}.rea.backup`, "utf8")).rejects.toMatchObject({
+    await expect(
+      readFile(`${path}.magnt.backup`, "utf8"),
+    ).rejects.toMatchObject({
       code: "ENOENT",
     });
   });
@@ -755,11 +765,13 @@ describe("updateUserConfig", () => {
 describe("loadUserConfiguration", () => {
   it("reports an unreadable config file as a configuration error, not a crash", async () => {
     const root = tempHome();
-    await mkdir(join(root, ".config", "rea", "rea.json"), { recursive: true });
+    await mkdir(join(root, ".config", "magnt", "magnt.json"), {
+      recursive: true,
+    });
     const result = await loadUserConfiguration({ HOME: root });
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.error.message).toContain("rea.json");
+      expect(result.error.message).toContain("magnt.json");
       expect(result.error.message).toContain("could not be read");
     }
   });

@@ -125,7 +125,7 @@ it("keeps XML structure after prolog comments and processing instructions in bot
 });
 
 describe("XML with a DOCTYPE in the exported module", () => {
-  it("reads an AbiWord document, which names its DTD, as REA does: the element tree and the declaration", async () => {
+  it("reads an AbiWord document, which names its DTD, as magnt does: the element tree and the declaration", async () => {
     const files = await notes();
     await expectSameFileViews(files);
 

@@ -63,7 +63,10 @@ it.each(["inspect", "configure"] as const)(
         platform: process.platform,
       },
     };
-    await writeFile(configPath, JSON.stringify({ mcp: { excluded: ["rea"] } }));
+    await writeFile(
+      configPath,
+      JSON.stringify({ mcp: { excluded: ["magnt"] } }),
+    );
     const repaired = '{"caller_setting":true}\n';
     refresh.afterDiscovery = () => writeFile(configPath, repaired);
     if (operation === "inspect") {
@@ -77,9 +80,11 @@ it.each(["inspect", "configure"] as const)(
       ).toMatchObject({ status: "configured" });
       expect(JSON.parse(await readFile(configPath, "utf8"))).toMatchObject({
         caller_setting: true,
-        mcpServers: { rea: ownedPackageRegistration },
+        mcpServers: { magnt: ownedPackageRegistration },
       });
-      expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(repaired);
+      expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(
+        repaired,
+      );
     }
   },
 );
@@ -95,18 +100,18 @@ it("rechecks registration ownership after preflight before creating any backup",
   };
   await writeFile(
     configPath,
-    `{"mcpServers":{"rea":${JSON.stringify(ownedPackageRegistration)}}}`,
+    `{"mcpServers":{"magnt":${JSON.stringify(ownedPackageRegistration)}}}`,
   );
   expect(
     await inspectClientConfiguration(client, {}, [
       "npx",
       "-y",
-      "rea-agents@6.8.0",
+      "magnt@6.8.0",
       "mcp",
     ]),
   ).toMatchObject({ status: "update" });
   const replacement =
-    '{"mcpServers":{"rea":{"command":"other","args":["mcp"]}}}';
+    '{"mcpServers":{"magnt":{"command":"other","args":["mcp"]}}}';
   refresh.afterDiscovery = () => writeFile(configPath, replacement);
   expect(
     await configureClientConfiguration(client, {}, ownedPackageCommand),
@@ -116,7 +121,7 @@ it("rechecks registration ownership after preflight before creating any backup",
     detail: expect.stringContaining("foreign ownership"),
   });
   expect(await readFile(configPath, "utf8")).toBe(replacement);
-  await expect(readFile(`${configPath}.rea.backup`)).rejects.toMatchObject({
+  await expect(readFile(`${configPath}.magnt.backup`)).rejects.toMatchObject({
     code: "ENOENT",
   });
 });
@@ -127,7 +132,7 @@ it("blocks an inherited foreign row before planning creation of a missing write 
   const configPath = join(home, "opencode.json");
   await writeFile(
     lower,
-    '{"mcp":{"rea":{"type":"local","command":["other"]}}}',
+    '{"mcp":{"magnt":{"type":"local","command":["other"]}}}',
   );
   const client: SetupClient = {
     name: "opencode",
@@ -143,7 +148,7 @@ it("blocks an inherited foreign row before planning creation of a missing write 
     remediation: expect.stringContaining("foreign ownership"),
   });
   await expect(readFile(configPath)).rejects.toMatchObject({ code: "ENOENT" });
-  await expect(readFile(`${lower}.rea.backup`)).rejects.toMatchObject({
+  await expect(readFile(`${lower}.magnt.backup`)).rejects.toMatchObject({
     code: "ENOENT",
   });
 });
@@ -167,10 +172,10 @@ it.each([
     await writeFile(
       lower,
       JSON.stringify({
-        mcp: { rea: { type: "local", command: ownedPackageCommand } },
+        mcp: { magnt: { type: "local", command: ownedPackageCommand } },
       }),
     );
-    const original = '{"mcp":{"rea":{"environment":{"CUSTOM":"keep"}}}}';
+    const original = '{"mcp":{"magnt":{"environment":{"CUSTOM":"keep"}}}}';
     await writeFile(configPath, original);
     expect(
       await inspectClientConfiguration(client, {}, ownedPackageCommand),
@@ -178,7 +183,7 @@ it.each([
     await writeFile(
       lower,
       JSON.stringify({
-        mcp: { rea: { type: "local", command } },
+        mcp: { magnt: { type: "local", command } },
       }),
     );
     const result = await configureClientConfiguration(
@@ -193,12 +198,16 @@ it.each([
         detail: expect.stringContaining("foreign ownership"),
       });
       expect(await readFile(configPath, "utf8")).toBe(original);
-      await expect(readFile(`${configPath}.rea.backup`)).rejects.toMatchObject({
+      await expect(
+        readFile(`${configPath}.magnt.backup`),
+      ).rejects.toMatchObject({
         code: "ENOENT",
       });
     } else {
       expect(result).toMatchObject({ status: "configured" });
-      expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(original);
+      expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(
+        original,
+      );
     }
   },
 );
@@ -235,7 +244,7 @@ it("reports an OpenCode layer conflict introduced before the transaction snapsho
   });
   expect(await readFile(configPath, "utf8")).toBe(conflict);
   expect(await readFile(nativePath, "utf8")).toBe(native);
-  await expect(readFile(`${configPath}.rea.backup`)).rejects.toMatchObject({
+  await expect(readFile(`${configPath}.magnt.backup`)).rejects.toMatchObject({
     code: "ENOENT",
   });
 });

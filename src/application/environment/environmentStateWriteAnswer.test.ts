@@ -2040,7 +2040,7 @@ const tokenCard = (id: number, token: string, at: string) => ({
   id,
   name: `Card ${String(id)}`,
   token,
-  edit: { at, by: "rea" },
+  edit: { at, by: "magnt" },
 });
 const firstCard = tokenCard(
   1,
@@ -2140,7 +2140,10 @@ describe("served values an application stamps", () => {
     expect([firstCard.token, secondCard.token, thirdCard.token]).not.toContain(
       created.token,
     );
-    expect(created.edit).toEqual({ by: "rea", at: "2026-10-17T18:00:06.000Z" });
+    expect(created.edit).toEqual({
+      by: "magnt",
+      at: "2026-10-17T18:00:06.000Z",
+    });
   });
 
   it("derives a value only on an entity holding what it was derived from, with the recorded query and the held clock", () => {

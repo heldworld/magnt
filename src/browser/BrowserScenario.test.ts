@@ -65,15 +65,15 @@ const baseScenario = () => ({
   secrets: [
     {
       secret_id: "session",
-      environment_variable: "REA_TEST_SESSION",
+      environment_variable: "MAGNT_TEST_SESSION",
     },
     {
       secret_id: "login_input",
-      environment_variable: "REA_TEST_PASSWORD",
+      environment_variable: "MAGNT_TEST_PASSWORD",
     },
     {
       secret_id: "cookie",
-      environment_variable: "REA_TEST_COOKIE",
+      environment_variable: "MAGNT_TEST_COOKIE",
     },
   ],
   capture: {
@@ -88,9 +88,9 @@ describe("browser scenario secret redaction", () => {
     const secrets = resolveScenarioSecrets(
       browserScenarioSchema.parse(baseScenario()),
       {
-        REA_TEST_SESSION: "a/b?",
-        REA_TEST_PASSWORD: "password",
-        REA_TEST_COOKIE: "cookie",
+        MAGNT_TEST_SESSION: "a/b?",
+        MAGNT_TEST_PASSWORD: "password",
+        MAGNT_TEST_COOKIE: "cookie",
       },
     );
 
@@ -130,9 +130,9 @@ describe("storage value fingerprint encoding", () => {
   const secrets = resolveScenarioSecrets(
     browserScenarioSchema.parse(baseScenario()),
     {
-      REA_TEST_SESSION: "declared-session",
-      REA_TEST_PASSWORD: "declared-password",
-      REA_TEST_COOKIE: "declared-cookie",
+      MAGNT_TEST_SESSION: "declared-session",
+      MAGNT_TEST_PASSWORD: "declared-password",
+      MAGNT_TEST_COOKIE: "declared-cookie",
     },
   );
 
@@ -216,9 +216,9 @@ describe("browserScenarioSchema", () => {
   it("redacts overlapping secrets longest-first", () => {
     const scenario = browserScenarioSchema.parse(baseScenario());
     const secrets = resolveScenarioSecrets(scenario, {
-      REA_TEST_SESSION: "prefix",
-      REA_TEST_PASSWORD: "prefix-suffix",
-      REA_TEST_COOKIE: "cookie",
+      MAGNT_TEST_SESSION: "prefix",
+      MAGNT_TEST_PASSWORD: "prefix-suffix",
+      MAGNT_TEST_COOKIE: "cookie",
     });
     expect(secrets.redact("prefix-suffix")).toBe("[REDACTED:login_input]");
   });
@@ -231,15 +231,15 @@ describe("browserScenarioSchema", () => {
           ...baseScenario().secrets,
           {
             secret_id: "password",
-            environment_variable: "REA_TEST_SHORT_PASSWORD",
+            environment_variable: "MAGNT_TEST_SHORT_PASSWORD",
           },
         ],
       }),
       {
-        REA_TEST_SESSION: "prefix",
-        REA_TEST_PASSWORD: "prefix-suffix",
-        REA_TEST_COOKIE: "cookie",
-        REA_TEST_SHORT_PASSWORD: "pass",
+        MAGNT_TEST_SESSION: "prefix",
+        MAGNT_TEST_PASSWORD: "prefix-suffix",
+        MAGNT_TEST_COOKIE: "cookie",
+        MAGNT_TEST_SHORT_PASSWORD: "pass",
       },
     );
     expect(secrets.redact("seen pass in the page")).toBe(
@@ -253,17 +253,17 @@ describe("browserScenarioSchema", () => {
           ...baseScenario().secrets,
           {
             secret_id: "password",
-            environment_variable: "REA_TEST_LONG_SECRET",
+            environment_variable: "MAGNT_TEST_LONG_SECRET",
           },
-          { secret_id: "pin", environment_variable: "REA_TEST_PIN" },
+          { secret_id: "pin", environment_variable: "MAGNT_TEST_PIN" },
         ],
       }),
       {
-        REA_TEST_SESSION: "prefix",
-        REA_TEST_PASSWORD: "prefix-suffix",
-        REA_TEST_COOKIE: "cookie",
-        REA_TEST_LONG_SECRET: "session-secret-value",
-        REA_TEST_PIN: "pass",
+        MAGNT_TEST_SESSION: "prefix",
+        MAGNT_TEST_PASSWORD: "prefix-suffix",
+        MAGNT_TEST_COOKIE: "cookie",
+        MAGNT_TEST_LONG_SECRET: "session-secret-value",
+        MAGNT_TEST_PIN: "pass",
       },
     ).redactBytes(Buffer.from("body session-secret-value tail"));
     expect(bytes.toString("utf8")).toBe("body [REDACTED] tail");

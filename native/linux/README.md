@@ -13,12 +13,12 @@ npm run build:linux-process-observer
 ```
 
 The build writes the helper and its digest manifest to the ignored
-`native/linux/build/` directory. REA verifies the digest, architecture and
+`native/linux/build/` directory. magnt verifies the digest, architecture and
 package version before each capture. The npm package does not include the helper.
 
 The helper has two modes. `launch` runs inside the capture terminal, connects to
 a private socket, waits for release and replaces itself with the selected command.
-`observe` checks that the peer is the process REA spawned, running as the same
+`observe` checks that the peer is the process magnt spawned, running as the same
 user, before it attaches event collection to it. It writes the collected records
 as JSON lines when asked to stop. It is linked
 statically so that dynamic-loader settings meant for the command do not affect

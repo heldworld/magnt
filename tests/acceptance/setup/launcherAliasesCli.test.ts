@@ -34,12 +34,12 @@ const sessionLaunchers = async (home: string) => {
   const installedBin = join(home, "fnm-install", "bin");
   const outsideBin = join(home, "outside-bin");
   const durableBin = join(home, "manager", "bin");
-  const persistentScript = resolve("scripts/rea.mjs");
+  const persistentScript = resolve("scripts/magnt.mjs");
   await mkdir(join(runtimeDirectory, "fnm_multishells"), { recursive: true });
   await mkdir(installedBin, { recursive: true });
   await mkdir(durableBin, { recursive: true });
   await symlink(process.execPath, join(installedBin, "node"));
-  await symlink(persistentScript, join(installedBin, "rea"));
+  await symlink(persistentScript, join(installedBin, "magnt"));
   await symlink(join(installedBin, ".."), session, "dir");
   await symlink(relative(home, bin), outsideBin, "dir");
   await symlink(process.execPath, join(durableBin, "node"));
@@ -72,7 +72,7 @@ cliTest.skipIf(process.platform === "win32").for([
     const codex = clientId === "codex";
     const sessionBin = codex ? bin : outsideBin;
     const interpreter = join(sessionBin, "node");
-    const script = join(sessionBin, "rea");
+    const script = join(sessionBin, "magnt");
     const rootKey = codex ? "mcp_servers" : "mcpServers";
     const parse = codex
       ? parseToml
@@ -124,7 +124,7 @@ cliTest.skipIf(process.platform === "win32").for([
     });
     expect(initial.exitCode, initial.stdout).toBe(0);
     const installed = await read();
-    expect(installed.rea).toMatchObject({
+    expect(installed.magnt).toMatchObject({
       command: join(durableBin, "node"),
       args: [persistentScript, "mcp"],
     });
@@ -133,7 +133,11 @@ cliTest.skipIf(process.platform === "win32").for([
     const legacy = serialize({
       [rootKey]: {
         ...installed,
-        rea: { ...installed.rea, command: interpreter, args: [script, "mcp"] },
+        magnt: {
+          ...installed.magnt,
+          command: interpreter,
+          args: [script, "mcp"],
+        },
       },
     });
     await writeFile(config, legacy);
@@ -148,11 +152,11 @@ cliTest.skipIf(process.platform === "win32").for([
     });
     const preview = await run([...setup, "--dry-run"]);
     expect(preview.exitCode, preview.stdout).toBe(0);
-    expect((await read()).rea?.command).toBe(interpreter);
+    expect((await read()).magnt?.command).toBe(interpreter);
     const refresh = await run([...setup, "--yes"]);
     expect(refresh.exitCode, refresh.stdout).toBe(0);
     const repaired = await read();
-    expect(repaired.rea).toMatchObject({
+    expect(repaired.magnt).toMatchObject({
       command: process.execPath,
       args: [persistentScript, "mcp"],
     });
@@ -160,8 +164,8 @@ cliTest.skipIf(process.platform === "win32").for([
 
     await rm(runtimeDirectory, { recursive: true });
     const transport = new StdioClientTransport({
-      command: repaired.rea!.command,
-      args: repaired.rea!.args!,
+      command: repaired.magnt!.command,
+      args: repaired.magnt!.args!,
       cwd: home,
       env: { PATH: subprocessPath },
       stderr: "pipe",
@@ -211,7 +215,7 @@ cliTest.skipIf(process.platform === "win32")(
     const home = await createTestTempDirectory("rea-registration-interpreter-");
     const profile = join(home, ".qwen");
     const config = join(profile, "settings.json");
-    const entrypoint = resolve("scripts/rea.mjs");
+    const entrypoint = resolve("scripts/magnt.mjs");
     const restrictedPath = await registrationPathWithoutRuntime(home);
     const retainedEnvironment = {
       PATH: restrictedPath,
@@ -220,7 +224,7 @@ cliTest.skipIf(process.platform === "win32")(
     const unrelated = { command: "other-server", args: ["keep"] };
     const original = JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           command: entrypoint,
           args: ["mcp"],
           env: retainedEnvironment,
@@ -274,7 +278,7 @@ cliTest.skipIf(process.platform === "win32")(
     const document = z
       .object({
         mcpServers: z.object({
-          rea: z.object({
+          magnt: z.object({
             command: z.string(),
             args: z.array(z.string()),
             env: z.record(z.string(), z.string()),
@@ -283,14 +287,14 @@ cliTest.skipIf(process.platform === "win32")(
         }),
       })
       .parse(JSON.parse(configured));
-    const registration = document.mcpServers.rea;
+    const registration = document.mcpServers.magnt;
     expect(registration).toMatchObject({
       command: process.execPath,
       args: [entrypoint, "mcp"],
       env: retainedEnvironment,
     });
     expect(document.mcpServers.unrelated).toEqual(unrelated);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
 
     const transport = new StdioClientTransport({
       command: registration.command,
@@ -328,13 +332,13 @@ cliTest.skipIf(process.platform === "win32")(
       appliedActions: [],
     });
     expect(await readFile(config, "utf8")).toBe(configured);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
 cliTest.skipIf(process.platform === "win32").for([
-  ["rea", "rea-agents"],
-  ["rea-agents", "rea"],
+  ["magnt", "magnt"],
+  ["magnt", "magnt"],
 ] as const)(
   "recognizes setup through %s when doctor and uninstall use %s",
   async ([registered, alternate], { processes }) => {
@@ -346,7 +350,7 @@ cliTest.skipIf(process.platform === "win32").for([
     const unrelated = { command: "other-server", args: [] };
     await writeFile(config, JSON.stringify({ mcpServers: { unrelated } }));
     for (const name of [registered, alternate])
-      await symlink(resolve("scripts/rea.mjs"), join(root, name));
+      await symlink(resolve("scripts/magnt.mjs"), join(root, name));
     const run = (alias: string, arguments_: readonly string[]) =>
       processes.run(process.execPath, [join(root, alias), ...arguments_], {
         cwd: home,
@@ -397,12 +401,12 @@ cliTest.skipIf(process.platform === "win32")(
     const directory = join(home, ".cursor");
     const config = join(directory, "mcp.json");
     await mkdir(directory);
-    const launcher = join(home, "rea");
+    const launcher = join(home, "magnt");
     await symlink(join(home, "removed-release.mjs"), launcher);
     const command = [process.execPath, launcher, "mcp"];
     const original = JSON.stringify({
       mcpServers: {
-        rea: { command: command[0], args: command.slice(1) },
+        magnt: { command: command[0], args: command.slice(1) },
         unrelated: { command: "other-server" },
       },
     });
@@ -451,19 +455,19 @@ cliTest.skipIf(process.platform === "win32")(
     const home = join(root, "home");
     const config = join(home, ".cursor/mcp.json");
     await mkdir(join(home, ".cursor"), { recursive: true });
-    const current = join(root, "rea");
-    await symlink(resolve("scripts/rea.mjs"), current);
+    const current = join(root, "magnt");
+    await symlink(resolve("scripts/magnt.mjs"), current);
     const other = join(root, "other");
     await mkdir(join(other, "child"), { recursive: true });
-    await writeFile(join(other, "rea"), "#!/bin/sh\nprintf foreign\n", {
+    await writeFile(join(other, "magnt"), "#!/bin/sh\nprintf foreign\n", {
       mode: 0o700,
     });
     await symlink(join(other, "child"), join(root, "link"));
-    const candidate = `${root}/link/../rea`;
+    const candidate = `${root}/link/../magnt`;
     expect(await readFile(candidate, "utf8")).toContain("printf foreign");
     const original = JSON.stringify({
       mcpServers: {
-        rea: { command: candidate, args: ["mcp"] },
+        magnt: { command: candidate, args: ["mcp"] },
         unrelated: { command: "other-server" },
       },
     });

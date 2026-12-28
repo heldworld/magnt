@@ -1053,7 +1053,7 @@ it("requires Windows execution evidence for an entirely skipped portable PR sele
   await expect(verify()).rejects.toMatchObject({
     stderr: expect.stringContaining("ENOENT"),
   });
-  const windowsRoot = "D:\\a\\rea\\rea";
+  const windowsRoot = "D:\\a\\magnt\\magnt";
   for (const conflict of [
     { reason: "interrupted" },
     { unhandledErrors: 1 },

@@ -39,18 +39,18 @@ describe("MCP tool deadline allowance for a Ghidra decompile limit", () => {
     expect(recommendedMcpToolTimeoutMs(allowance)).toBe(450_000);
   });
 
-  it("derives the registration allowance from REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS", () => {
+  it("derives the registration allowance from MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS", () => {
     const details = clientRegistrationEnvironmentDetails(
       expectResultValue(
         parseClientConfiguration(
           JSON.stringify({
             mcpServers: {
-              rea: {
-                command: "rea",
+              magnt: {
+                command: "magnt",
                 args: ["mcp"],
                 env: {
-                  REA_ANALYSIS_PROVIDER: "ghidra",
-                  REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "600",
+                  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+                  MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "600",
                 },
               },
             },
@@ -75,16 +75,16 @@ describe("MCP tool deadline allowance for a Ghidra decompile limit", () => {
   it("forwards selected launch and response limits without copying transport credentials or unrelated settings", () => {
     expect(
       explicitSetupRegistrationEnvironment({
-        REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "600",
-        REA_ASAR_MAX_HEADER_BYTES: "33554432",
-        REA_MCP_MAX_RESPONSE_BYTES: "20971520",
-        REA_TOKEN: "transport-only",
+        MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "600",
+        MAGNT_ASAR_MAX_HEADER_BYTES: "33554432",
+        MAGNT_MCP_MAX_RESPONSE_BYTES: "20971520",
+        MAGNT_TOKEN: "transport-only",
         UNRELATED: "dropped",
       }),
     ).toEqual({
-      REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "600",
-      REA_ASAR_MAX_HEADER_BYTES: "33554432",
-      REA_MCP_MAX_RESPONSE_BYTES: "20971520",
+      MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "600",
+      MAGNT_ASAR_MAX_HEADER_BYTES: "33554432",
+      MAGNT_MCP_MAX_RESPONSE_BYTES: "20971520",
     });
   });
 });

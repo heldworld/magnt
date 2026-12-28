@@ -8,13 +8,13 @@ const descendant = spawn(
     "setInterval(() => {}, 1_000); setTimeout(() => process.exit(0), 30_000);",
   ],
   {
-    detached: process.env.REA_MCP_DOCTOR_DESCENDANT_DETACHED === "1",
+    detached: process.env.MAGNT_MCP_DOCTOR_DESCENDANT_DETACHED === "1",
     stdio: "inherit",
   },
 );
-if (process.env.REA_MCP_DOCTOR_PID_PATH !== undefined)
+if (process.env.MAGNT_MCP_DOCTOR_PID_PATH !== undefined)
   await writeFile(
-    process.env.REA_MCP_DOCTOR_PID_PATH,
+    process.env.MAGNT_MCP_DOCTOR_PID_PATH,
     JSON.stringify({ launcher: process.pid, descendant: descendant.pid }),
   );
 process.exit(0);

@@ -10,7 +10,7 @@ import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 import { cliTest } from "../../support/cli/cliFixture.js";
 
 const [launcherCommand, ...launcherArgs] = currentClientRegistrationCommand({
-  entrypointPath: resolve("scripts/rea.mjs"),
+  entrypointPath: resolve("scripts/magnt.mjs"),
 });
 
 cliTest(
@@ -97,12 +97,12 @@ cliTest(
     const [cursor, codex] = configured;
     const launcher = { command: launcherCommand, args: launcherArgs };
     const cursorServers = JSON.parse(cursor ?? "").mcpServers;
-    expect(Object.keys(cursorServers)).toEqual(["rea"]);
-    expect(cursorServers.rea).toMatchObject(launcher);
+    expect(Object.keys(cursorServers)).toEqual(["magnt"]);
+    expect(cursorServers.magnt).toMatchObject(launcher);
     const codexServers = parseToml(codex ?? "").mcp_servers;
-    expect(Object.keys(codexServers ?? {})).toEqual(["rea"]);
+    expect(Object.keys(codexServers ?? {})).toEqual(["magnt"]);
     expect(codexServers).toMatchObject({
-      rea: { ...launcher, startup_timeout_sec: 30, tool_timeout_sec: 450 },
+      magnt: { ...launcher, startup_timeout_sec: 30, tool_timeout_sec: 450 },
     });
     const repeated = await run(combined, "--yes");
     expect(repeated.exitCode, repeated.stdout).toBe(0);
@@ -158,9 +158,9 @@ cliTest(
     const removed = await run(["uninstall"]);
     expect(removed.exitCode, removed.stderr).toBe(0);
     expect(removed.json).toMatchObject({ status: "complete" });
-    const recovery = `${config}.rea.backup.${createHash("sha256").update(current).digest("hex")}.recovery`;
+    const recovery = `${config}.magnt.backup.${createHash("sha256").update(current).digest("hex")}.recovery`;
     expect(await readFile(recovery, "utf8")).toBe(current);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     expect(JSON.parse(await readFile(config, "utf8"))).toEqual({
       mcpServers: { other: { command: "edited-server" } },
     });

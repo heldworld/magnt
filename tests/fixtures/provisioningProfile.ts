@@ -43,7 +43,7 @@ export const profilePlist = ({
   readonly extra?: string;
   readonly certificate?: string;
 } = {}): string =>
-  plist(`<key>Name</key><string>REA Fixture Profile</string>
+  plist(`<key>Name</key><string>magnt Fixture Profile</string>
 <key>TeamIdentifier</key><array><string>ABCDE12345</string></array>
 <key>ExpirationDate</key><date>2030-01-01T00:00:00Z</date>${devices}
 <key>Entitlements</key>${PROFILE_ENTITLEMENTS}
@@ -93,7 +93,7 @@ export const derProfilePayload = (
   overrides: Readonly<Record<string, DerValue>> = {},
 ): Uint8Array =>
   derDictionary({
-    Name: "REA Fixture Profile",
+    Name: "magnt Fixture Profile",
     TeamIdentifier: ["ABCDE12345"],
     ExpirationDate: new Date("2030-01-01T00:00:00Z"),
     ProvisionedDevices: ["00000000-0000000000000000"],

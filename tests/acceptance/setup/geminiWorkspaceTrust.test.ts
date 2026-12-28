@@ -127,7 +127,7 @@ cliTest(
     );
     await fixture.expectUserUnchanged();
     await expect(
-      access(`${fixture.workspace}.rea.backup`),
+      access(`${fixture.workspace}.magnt.backup`),
     ).rejects.toMatchObject({
       code: "ENOENT",
     });
@@ -146,7 +146,7 @@ cliTest(
         diagnostic: "Invalid JSON/JSONC",
       },
       {
-        text: JSON.stringify({ mcp: { excluded: ["rea"] } }),
+        text: JSON.stringify({ mcp: { excluded: ["magnt"] } }),
         state: "stale",
         diagnostic: "mcp.excluded",
       },
@@ -162,7 +162,7 @@ cliTest(
       );
       await fixture.expectUserUnchanged();
       await expect(
-        access(`${fixture.workspace}.rea.backup`),
+        access(`${fixture.workspace}.magnt.backup`),
       ).rejects.toMatchObject({
         code: "ENOENT",
       });

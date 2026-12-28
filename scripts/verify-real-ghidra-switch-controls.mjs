@@ -99,14 +99,14 @@ export async function verifySwitchEvidenceControls({
     const output = `${snapshot.stdout.text}\n${snapshot.stderr.text}`;
     assert.equal(snapshot.exitCode, 0, output);
     const reports = [
-      ...output.matchAll(/REA_SWITCH_EVIDENCE_PROBE_JSON (\{[^\r\n]*\})/gu),
+      ...output.matchAll(/MAGNT_SWITCH_EVIDENCE_PROBE_JSON (\{[^\r\n]*\})/gu),
     ];
     assert.equal(
       reports.length,
       1,
       `Expected one production guard report: ${output}`,
     );
-    assert.ok(output.includes("REA_SWITCH_EVIDENCE_PROBE_COMPLETE"), output);
+    assert.ok(output.includes("MAGNT_SWITCH_EVIDENCE_PROBE_COMPLETE"), output);
     const report = JSON.parse(reports[0][1]);
     assertControlReport(
       report,

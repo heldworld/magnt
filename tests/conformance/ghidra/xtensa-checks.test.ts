@@ -174,7 +174,7 @@ describe("Xtensa lane oracle and assertions", () => {
     ).toThrow(/no reference to its literal/u);
   });
 
-  it("writes a fixture REA admits, and the declaration mutations the lane checks", async () => {
+  it("writes a fixture magnt admits, and the declaration mutations the lane checks", async () => {
     const directory = await createTestTempDirectory("rea-xtensa-fixture-");
     const fixture = await writeXtensaFixture(directory);
     const target = await parseBinaryTarget(fixture.path);
@@ -421,7 +421,7 @@ const ROM_CALLER = (body: string) =>
   `int __call0 rea_xtensa_call0_rom_caller(int param_1)\n\n{\n  int iVar1;\n  \n  ${body}\n}\n`;
 
 describe("Xtensa call0 lane fixture", () => {
-  it("writes a call0 fixture REA admits, which the lane can declare windowed", async () => {
+  it("writes a call0 fixture magnt admits, which the lane can declare windowed", async () => {
     const directory = await createTestTempDirectory("rea-xtensa-call0-");
     const fixture = await writeXtensaCall0Fixture(directory);
     const target = await parseBinaryTarget(fixture.path);

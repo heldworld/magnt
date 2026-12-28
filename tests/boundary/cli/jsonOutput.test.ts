@@ -952,7 +952,7 @@ describe("streamed CLI filtered selections", () => {
       const text = readText();
       if (expected === "JSONL_BOUNDARY_ERROR")
         expect(JSON.parse(text)).toMatchObject({
-          $rea: "jsonl/v1",
+          $magnt: "jsonl/v1",
           type: "error",
           result: { code: "invalid_request", category: "invalid_input" },
         });
@@ -966,7 +966,7 @@ it("refreshes the operation lookup after registering another command", () => {
   registerCliCommand(cli, "existing", { run: () => new CliOutcome(undefined) });
   const commands = cliCommands(cli);
   const lookup = () =>
-    cliCommandForOperation("fixture_late_operation", commands, "rea");
+    cliCommandForOperation("fixture_late_operation", commands, "magnt");
   expect(lookup()).toBeUndefined();
   registerCliCommand(
     cli,
@@ -976,7 +976,7 @@ it("refreshes the operation lookup after registering another command", () => {
       operations: [{ name: "fixture_late_operation", flags: {} }],
     },
   );
-  expect(lookup()).toBe("rea fixture-late-operation");
+  expect(lookup()).toBe("magnt fixture-late-operation");
 });
 
 it("rejects JSON delivery when the output closes without a write acknowledgement", async () => {

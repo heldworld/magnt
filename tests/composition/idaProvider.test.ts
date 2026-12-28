@@ -40,7 +40,7 @@ const registerIda = async (
 ) => {
   const path = join(root, "registration.json");
   await writeFile(path, JSON.stringify(registration));
-  const config = parseConfig({ REA_IDA_MCP_CONFIG: path });
+  const config = parseConfig({ MAGNT_IDA_MCP_CONFIG: path });
   if (!config.ok) throw config.error;
   return { config: config.value, path };
 };
@@ -269,7 +269,10 @@ describe("IDA provider selection cancellation", () => {
     const { root, target } = await createIdaTarget();
     roots.push(root);
     const config = parseConfig({
-      REA_IDA_MCP_CONFIG: join(root, "registration-that-must-not-be-read.json"),
+      MAGNT_IDA_MCP_CONFIG: join(
+        root,
+        "registration-that-must-not-be-read.json",
+      ),
     });
     if (!config.ok) throw config.error;
     const reason = new Error("cancel before IDA profile inspection");

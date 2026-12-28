@@ -1,9 +1,9 @@
 ---
-name: rea-changelog-update
-description: Prepare or rewrite REA release changelogs and GitHub release notes from pinned Git history, with verified contributor thanks and Release Please synchronization.
+name: magnt-changelog-update
+description: Prepare or rewrite magnt release changelogs and GitHub release notes from pinned Git history, with verified contributor thanks and Release Please synchronization.
 ---
 
-# REA changelog update
+# magnt changelog update
 
 Use this for release-note preparation and contributor attribution. This skill
 prepares notes; it does not authorize merging, tagging, or publishing.
@@ -21,13 +21,13 @@ never overwritten, so a rerun needs a new output path.
 
 Fetch complete history and tags. Select the published baseline tag from
 `.release-please-manifest.json` on the release PR's **base branch**, and pin that
-branch's exact SHA as the editorial target. REA tags are `rea-agents-VERSION`.
+branch's exact SHA as the editorial target. magnt tags are `magnt-VERSION`.
 Use the proposed version, including its prerelease suffix, and keep Release
 Please's `always-bump-minor` strategy.
 
 ```bash
 npm run release:notes -- inventory \
-  --repository morluto/rea --base rea-agents-PREVIOUS \
+  --repository morluto/rea --base magnt-PREVIOUS \
   --target FULL_BASE_BRANCH_SHA --version VERSION \
   --manifest /tmp/rea-VERSION.contributions.json
 npm run release:notes -- record \
@@ -77,11 +77,11 @@ closing-issue reporters. Grouping preserves all those credits in one line.
 When Highlights, detailed entries or migrations reference the same work,
 put its thanks in one of those entries, not all of them. Include issue links.
 Direct-commit bullets carry the commit link and known human credit.
-Exclude GitHub bots and known agent accounts. REA's observed Anthropic, Cursor,
+Exclude GitHub bots and known agent accounts. magnt's observed Anthropic, Cursor,
 Codex, and Copilot co-author trailers resolve to `@claude`, `@cursoragent`,
 `@codex`, and `@Copilot` with GitHub type `User`; the credit policy excludes
 them while retaining their metadata.
-At the REA maintainer's request, omit `@morluto` self-thanks while preserving
+At the magnt maintainer's request, omit `@morluto` self-thanks while preserving
 authorship in the inventory. Other human contributors remain eligible.
 Use explicit GitHub links for cross-repository references to avoid ambiguous
 `#NNN` numbers. Unknown handles stay unknown; they are not fabricated credit.
@@ -99,7 +99,7 @@ prose-only correction can reuse the snapshot.
 Have authorization before changing the live release PR; local preparation and
 validation can proceed without it. The release guide explains each guard.
 
-1. Add `rea:release-notes-finalized` to the open release PR **before** editing
+1. Add `magnt:release-notes-finalized` to the open release PR **before** editing
    its branch or body, after any running proposal finishes.
 2. On the release branch, save the reviewed inventory as
    `docs/releases/VERSION.contributions.json`, alongside the edited

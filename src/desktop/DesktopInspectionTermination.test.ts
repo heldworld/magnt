@@ -172,7 +172,7 @@ it
       rows,
     );
     vi.spyOn(systemProcessOwnershipHost, "environment").mockImplementation(
-      async () => ({ REA_PROCESS_RUN_ID: runId }),
+      async () => ({ MAGNT_PROCESS_RUN_ID: runId }),
     );
     vi.spyOn(systemProcessOwnershipHost, "runTokens").mockImplementation(
       async () => new Map([[42, { state: "readable", runId }]]),

@@ -265,11 +265,11 @@
   "src/desktop/BuildComputerController.ts": {
     "\"The Linux single-argument transport allowance\"": {
       "class": "protocol",
-      "reason": "REA checks the controller script against Linux MAX_ARG_STRLEN for a 4 KiB page, excluding the terminating NUL."
+      "reason": "magnt checks the controller script against Linux MAX_ARG_STRLEN for a 4 KiB page, excluding the terminating NUL."
     },
     "\"The Linux command argument vector allowance\"": {
       "class": "protocol",
-      "reason": "REA uses a conservative Linux argument-vector ceiling and leaves room for the environment counted by the kernel."
+      "reason": "magnt uses a conservative Linux argument-vector ceiling and leaves room for the environment counted by the kernel."
     }
   },
   "src/domain/analysisErrorCore.ts": {
@@ -303,7 +303,7 @@
   "src/domain/apiContract/GraphqlDocuments.ts": {
     "`The GraphQL AST nesting allowance of ${String(GRAPHQL_CONTRACT_LIMITS.astDepth)} levels`": {
       "class": "representation",
-      "reason": "Bounds the parsed AST depth that REA's recursive selection-set generators (collectSelections, nested yield*) and graphql-js's recursive print and schema building walk, so a deeply nested document cannot exhaust the call stack or make nested generator delegation quadratic."
+      "reason": "Bounds the parsed AST depth that magnt's recursive selection-set generators (collectSelections, nested yield*) and graphql-js's recursive print and schema building walk, so a deeply nested document cannot exhaust the call stack or make nested generator delegation quadratic."
     }
   },
   "src/domain/fixedAllowanceRemediation.ts": {
@@ -360,7 +360,7 @@
   "src/ghidra/GhidraInstallationProperties.ts": {
     "\"The Ghidra installation-properties read allowance\"": {
       "class": "protocol",
-      "reason": "Bounds Ghidra's own Ghidra/application.properties, a short key=value installation descriptor of the bring-your-own provider (about 1 KiB); no analysis input passes through it, and a larger file is not a Ghidra installation REA can drive."
+      "reason": "Bounds Ghidra's own Ghidra/application.properties, a short key=value installation descriptor of the bring-your-own provider (about 1 KiB); no analysis input passes through it, and a larger file is not a Ghidra installation magnt can drive."
     }
   },
   "src/ghidra/GhidraLanguageCatalog.ts": {
@@ -399,7 +399,7 @@
   "src/ida/IdaMcpConnection.ts": {
     "{ ...outputLimit.ceiling, narrowing: \"Request a smaller result from IDA, such as a narrower address range or fewer items.\", }": {
       "class": "protocol",
-      "reason": "REA bounds each stdio message from the upstream IDA MCP server at a fixed frame size; the transport, not the analysis, sets it."
+      "reason": "magnt bounds each stdio message from the upstream IDA MCP server at a fixed frame size; the transport, not the analysis, sets it."
     }
   },
   "src/il2cpp/Il2cppGhidraSeeds.ts": {
@@ -448,9 +448,9 @@
     }
   },
   "src/jvm/VineflowerFiles.ts": {
-    "\"The JVM inventory metadata budget at REA startup\"": {
+    "\"The JVM inventory metadata budget at magnt startup\"": {
       "class": "derived",
-      "reason": "The path inventory and manifest allowance is 1/32 of the Node.js heap limit at REA startup. It changes when REA starts with a different heap limit."
+      "reason": "The path inventory and manifest allowance is 1/32 of the Node.js heap limit at magnt startup. It changes when magnt starts with a different heap limit."
     }
   },
   "src/kuna/KunaCommand.ts": {
@@ -495,7 +495,7 @@
     "allowance(maximum)": {
       "class": "pending",
       "issue": 14235,
-      "reason": "Model header, report, representation, exact-offset and nesting allowances are REA resource policies without a per-call control."
+      "reason": "Model header, report, representation, exact-offset and nesting allowances are magnt resource policies without a per-call control."
     }
   },
   "src/model/PytorchArtifactReader.ts": {
@@ -640,7 +640,7 @@
   "src/providers/Utf8McpResponse.ts": {
     "`The ${label} message allowance of ${String(limit)} bytes`": {
       "class": "protocol",
-      "reason": "REA bounds each MCP message an upstream HTTP server (IDA, JEB, Binary Ninja, agentenv driver) sends, the whole JSON body or one SSE event, at the consumer's fixed message size before the SDK buffers or parses it, matching the stdio frame bound; the transport, not the analysis, sets it."
+      "reason": "magnt bounds each MCP message an upstream HTTP server (IDA, JEB, Binary Ninja, agentenv driver) sends, the whole JSON body or one SSE event, at the consumer's fixed message size before the SDK buffers or parses it, matching the stdio frame bound; the transport, not the analysis, sets it."
     }
   },
   "src/resources/artifactReadBudget.ts": {
@@ -652,24 +652,24 @@
   "src/server/toolResultEncoding.ts": {
     "\"The MCP response single-string allowance\"": {
       "class": "representation",
-      "reason": "One MCP text reply is materialized as one JavaScript string, so a reply is bounded by REA's reserved limit 1024 code units under Node's MAX_STRING_LENGTH; neither the response budget nor host memory raises it."
+      "reason": "One MCP text reply is materialized as one JavaScript string, so a reply is bounded by magnt's reserved limit 1024 code units under Node's MAX_STRING_LENGTH; neither the response budget nor host memory raises it."
     }
   },
   "src/sqlite/SqliteDatabaseFailures.ts": {
     "`The SQLite worker diagnostic capture allowance of ${String(SQLITE_DATABASE_LIMITS.diagnosticBytes)} bytes (this release has no runtime override; worker_timeout_ms does not raise it)`": {
       "class": "protocol",
-      "reason": "Bounds stdout and stderr of REA's own SQLite worker, which answers through its reply file; only startup failures and runtime warnings reach these streams, and no database content or analysis result passes through them."
+      "reason": "Bounds stdout and stderr of magnt's own SQLite worker, which answers through its reply file; only startup failures and runtime warnings reach these streams, and no database content or analysis result passes through them."
     }
   },
   "src/sqlite/SqliteDatabaseWorkerExecution.ts": {
     "\"The SQLite value/record, SQL statement and worker reply allowance\"": {
       "class": "pending",
       "issue": 14237,
-      "reason": "The 16 MiB value/record, statement and worker reply allowance bounds what the parent decodes from REA's SQLite worker; it is a resource policy that should become a per-call control together with the worker heap."
+      "reason": "The 16 MiB value/record, statement and worker reply allowance bounds what the parent decodes from magnt's SQLite worker; it is a resource policy that should become a per-call control together with the worker heap."
     },
     "\"SQLite's result-column limit for this connection\"": {
       "class": "format",
-      "reason": "SQLite's own result-column limit (SQLITE_LIMIT_COLUMN) for the private connection, reported by the engine with the reply; REA does not set it."
+      "reason": "SQLite's own result-column limit (SQLITE_LIMIT_COLUMN) for the private connection, reported by the engine with the reply; magnt does not set it."
     }
   },
   "src/artifacts/LuaBytecodeArtifactReader.ts": {
@@ -693,23 +693,23 @@
   "src/artifacts/AmigaHunkArtifactReader.ts": {
     "\"The Amiga Hunk file allowance\"": {
       "class": "representation",
-      "reason": "Bounds the admitted image at 64 MiB so every relocation offset can be checked without an unbounded buffer. This is a REA representation bound, not an AmigaDOS maximum, and this release has no runtime override."
+      "reason": "Bounds the admitted image at 64 MiB so every relocation offset can be checked without an unbounded buffer. This is a magnt representation bound, not an AmigaDOS maximum, and this release has no runtime override."
     },
     "\"The Amiga Hunk hunk-count allowance\"": {
       "class": "representation",
-      "reason": "Bounds the header hunk table at 1024 hunks before the size words are read. This is a REA representation bound, not an AmigaDOS maximum, and this release has no runtime override."
+      "reason": "Bounds the header hunk table at 1024 hunks before the size words are read. This is a magnt representation bound, not an AmigaDOS maximum, and this release has no runtime override."
     },
     "\"The Amiga Hunk relocation allowance\"": {
       "class": "representation",
-      "reason": "Bounds counted relocations in one hunk at 65536. Offsets are not retained. This is a REA representation bound, not an AmigaDOS maximum, and this release has no runtime override."
+      "reason": "Bounds counted relocations in one hunk at 65536. Offsets are not retained. This is a magnt representation bound, not an AmigaDOS maximum, and this release has no runtime override."
     },
     "\"The Amiga Hunk relocation-record allowance\"": {
       "class": "representation",
-      "reason": "Bounds distinct relocation records (kind and target) retained across the file at 65536, because the per-hunk relocation count does not bound them file-wide. This is a REA representation bound, not an AmigaDOS maximum, and this release has no runtime override."
+      "reason": "Bounds distinct relocation records (kind and target) retained across the file at 65536, because the per-hunk relocation count does not bound them file-wide. This is a magnt representation bound, not an AmigaDOS maximum, and this release has no runtime override."
     },
     "\"The Amiga Hunk symbol-byte allowance\"": {
       "class": "representation",
-      "reason": "Bounds resident-library, hunk, symbol and object-file unit name bytes at 65536, charged before a name is decoded. This is a REA representation bound, not an AmigaDOS maximum, and this release has no runtime override."
+      "reason": "Bounds resident-library, hunk, symbol and object-file unit name bytes at 65536, charged before a name is decoded. This is a magnt representation bound, not an AmigaDOS maximum, and this release has no runtime override."
     }
   },
   "src/artifacts/ApplePefArtifactReader.ts": {

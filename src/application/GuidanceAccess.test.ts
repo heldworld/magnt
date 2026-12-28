@@ -362,7 +362,7 @@ it("ranks co-located terms before broader matches and treats heading words as ow
       { query: "recovery alphaword" },
       async (path) =>
         path === "SKILL.md"
-          ? "# REA\n\n## Focused\n\nThe alphaword recovery recipe.\n"
+          ? "# magnt\n\n## Focused\n\nThe alphaword recovery recipe.\n"
           : nestedReader(path),
       new ArtifactResourceScope(),
     ),

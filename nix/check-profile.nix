@@ -2,16 +2,16 @@
   runCommand,
   buildEnv,
   jq,
-  rea,
+  magnt,
   nodejs,
 }:
 
 let
   profile = buildEnv {
     name = "profile";
-    paths = [ rea ];
+    paths = [ magnt ];
   };
-  inherit (import ./next-profile.nix { inherit runCommand rea nodejs; }) nextNode nextRea;
+  inherit (import ./next-profile.nix { inherit runCommand magnt nodejs; }) nextNode nextRea;
   homePath = buildEnv {
     name = "home-manager-path";
     paths = [ nextRea ];
@@ -26,42 +26,42 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   mkdir "$HOME"
   cd "$HOME"
   ln -s ${profile} .nix-profile
-  cli="$HOME/.nix-profile/bin/rea"
+  cli="$HOME/.nix-profile/bin/magnt"
   setup() {
     env -i HOME="$HOME" PATH=/no-ambient-tools "$cli" setup --client claude_code --json "$@"
   }
   mkdir -p .local/bin
-  ln -s ../../.nix-profile/bin/rea .local/bin/rea
-  cli="$HOME/.local/bin/rea" setup --yes > setup.json
+  ln -s ../../.nix-profile/bin/magnt .local/bin/magnt
+  cli="$HOME/.local/bin/magnt" setup --yes > setup.json
   jq -e '.status == "ready"' setup.json
-  jq -e --arg cli "$cli" '.mcpServers.rea | .command == $cli and .args == ["mcp"]' .claude.json
+  jq -e --arg cli "$cli" '.mcpServers.magnt | .command == $cli and .args == ["mcp"]' .claude.json
   cp .claude.json before.json
 
-  editorCli="$HOME/.nix-profile/bin/rea-agents"
+  editorCli="$HOME/.nix-profile/bin/magnt"
   setupEditors() {
     env -i HOME="$HOME" PATH=/no-ambient-tools "$1" setup --client codex --client cursor --skill=false --yes --json
   }
-  ln -s "$editorCli" .local/bin/rea-agents
-  ln -s rea-agents .local/bin/selected
+  ln -s "$editorCli" .local/bin/magnt
+  ln -s magnt .local/bin/selected
   setupEditors "$HOME/.local/bin/selected" > editors.json
   unlink .local/bin/selected
-  unlink .local/bin/rea-agents
-  unlink .local/bin/rea
+  unlink .local/bin/magnt
+  unlink .local/bin/magnt
   jq -e '.status == "ready"' editors.json
   cp .codex/config.toml before.toml
   cp .cursor/mcp.json cursor.json
-  jq -e --arg cli "$editorCli" '.mcpServers.rea | .command == $cli and .args == ["mcp"]' cursor.json
+  jq -e --arg cli "$editorCli" '.mcpServers.magnt | .command == $cli and .args == ["mcp"]' cursor.json
   ${nodejs}/bin/node - "$editorCli" <<'JS'
   const assert = require("node:assert/strict");
   const fs = require("node:fs");
   const cli = process.argv[2];
   const { parse } = require("node:module").createRequire(fs.realpathSync(cli))("smol-toml");
-  const saved = parse(fs.readFileSync("before.toml", "utf8")).mcp_servers.rea;
+  const saved = parse(fs.readFileSync("before.toml", "utf8")).mcp_servers.magnt;
   assert.equal(saved.command, cli);
   assert.deepEqual(saved.args, ["mcp"]);
   JS
 
-  mapfile -t command < <(jq -r '.mcpServers.rea | .command, .args[]' .claude.json)
+  mapfile -t command < <(jq -r '.mcpServers.magnt | .command, .args[]' .claude.json)
   cat > record.cjs <<'JS'
   const fs = require("node:fs");
   if (process.argv[2] === "mcp" && process.argv[3] === "doctor") {
@@ -69,7 +69,7 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   }
   JS
   checkGeneration() {
-    printf '%s\n' "$1/bin/node" "$2/lib/node_modules/rea-agents/scripts/rea.mjs" > expected
+    printf '%s\n' "$1/bin/node" "$2/lib/node_modules/magnt/scripts/magnt.mjs" > expected
     rm -f selected
     env -i HOME="$HOME" PATH=/no-ambient-tools NODE_OPTIONS="--require=$HOME/record.cjs" \
       "''${command[@]}" doctor --json > mcp.json
@@ -77,7 +77,7 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
     jq -e '.healthy and .inventory.tools.observed > 0' mcp.json
     cmp before.json .claude.json
     if ! test "$editorCli" -ef "$cli"; then
-      echo "Profile launchers must select the same REA script" >&2
+      echo "Profile launchers must select the same magnt script" >&2
       exit 1
     fi
     setupEditors "$cli" > editors-again.json
@@ -85,14 +85,14 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
     cmp before.toml .codex/config.toml
     cmp cursor.json .cursor/mcp.json
   }
-  cli=${rea}/bin/rea-agents setup --yes > same.json
+  cli=${magnt}/bin/magnt setup --yes > same.json
   jq -e '.status == "ready" and .appliedActions == []' same.json
   cmp before.json .claude.json
-  cli=${nextRea}/bin/rea setup --dry-run > other.json
+  cli=${nextRea}/bin/magnt setup --dry-run > other.json
   jq -e 'any(.plannedActions[]; .kind == "configure_client")' other.json
   cmp before.json .claude.json
 
-  checkGeneration ${nodejs} ${rea}
+  checkGeneration ${nodejs} ${magnt}
   ln -s ${homePath} home-path
   ln -sfn home-path .nix-profile
   checkGeneration ${nextNode} ${nextRea}
@@ -102,14 +102,14 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   ln -sfn ${systemPath} .nix-profile
   checkGeneration ${nextNode} ${nextRea}
   ln -sfn ${profile} .nix-profile
-  checkGeneration ${nodejs} ${rea}
+  checkGeneration ${nodejs} ${magnt}
   setup --yes > second.json
   jq -e '.status == "ready" and .appliedActions == []' second.json
   cmp before.json .claude.json
 
   ln -s ${profile} "other profile"
   old="$HOME/.nix-profile/bin"
-  selected="$HOME/other profile/bin/rea-agents"
+  selected="$HOME/other profile/bin/magnt"
   choose() {
     env -i HOME="$HOME" PATH="$old" "$selected" setup --client claude_code --json "$@"
   }
@@ -122,12 +122,12 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   jq -e 'any(.plannedActions[]; .kind == "configure_client")' plan-switch.json
   cmp before.json .claude.json
   choose --yes > switched.json
-  jq -e --arg selected "$selected" '.mcpServers.rea | .command == $selected and .args == ["mcp"]' .claude.json
+  jq -e --arg selected "$selected" '.mcpServers.magnt | .command == $selected and .args == ["mcp"]' .claude.json
   cp .claude.json selected.json
-  selected="$HOME/other profile/bin/rea"
+  selected="$HOME/other profile/bin/magnt"
   choose --yes > same-profile.json
   jq -e '.appliedActions == []' same-profile.json
-  env -i HOME="$HOME" PATH="$old" ${rea}/bin/rea setup --client claude_code --yes --json > store.json
+  env -i HOME="$HOME" PATH="$old" ${magnt}/bin/magnt setup --client claude_code --yes --json > store.json
   cmp selected.json .claude.json
   setup --yes > returned.json
   cmp before.json .claude.json
@@ -135,13 +135,13 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   mkdir session
   ln -s ${profile} session/temporary
   env -i HOME="$HOME" PATH="$old" XDG_RUNTIME_DIR="$HOME/session" \
-    "$HOME/session/temporary/bin/rea" setup --client claude_code --yes --json > temporary.json
+    "$HOME/session/temporary/bin/magnt" setup --client claude_code --yes --json > temporary.json
   jq -e '.status == "ready" and .appliedActions == []' temporary.json
   cmp before.json .claude.json
 
   pinLauncher() {
     jq --arg node "${nodejs}/bin/node" --arg cli "$1" '
-      .mcpServers.rea.command = $node | .mcpServers.rea.args = [$cli, "mcp"]
+      .mcpServers.magnt.command = $node | .mcpServers.magnt.args = [$cli, "mcp"]
     ' before.json > .claude.json
     cp .claude.json pinned.json
   }
@@ -151,14 +151,14 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
     cmp pinned.json .claude.json
     setup --yes > refreshed.json
     jq -e '.status == "ready"' refreshed.json
-    jq -e --slurp '.[0].mcpServers.rea == .[1].mcpServers.rea' before.json .claude.json
+    jq -e --slurp '.[0].mcpServers.magnt == .[1].mcpServers.magnt' before.json .claude.json
   }
   pinLauncher "$cli"
   refreshLauncher
-  pinLauncher /nix/store/00000000000000000000000000000000-rea-agents-0.0.0/bin/rea
+  pinLauncher /nix/store/00000000000000000000000000000000-magnt-0.0.0/bin/magnt
   refreshLauncher
 
-  pinLauncher "$HOME/legacy/bin/rea"
+  pinLauncher "$HOME/legacy/bin/magnt"
   if setup --yes > unresolved.json; then exit 1; fi
   jq -e '.status == "needs_human" and .appliedActions == []' unresolved.json
   cmp pinned.json .claude.json
@@ -185,7 +185,7 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
     ' removal.json
   }
   unlink .nix-profile
-  uninstall ${rea}/bin/rea retained
+  uninstall ${magnt}/bin/magnt retained
   cmp shared.json .claude.json
   cmp before.toml .codex/config.toml
   cmp cursor.json .cursor/mcp.json
@@ -201,9 +201,9 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   mkdir "$HOME"
   cd "$HOME"
   ln -s ${homePath} .nix-profile
-  cli="$HOME/.nix-profile/bin/rea-agents"
+  cli="$HOME/.nix-profile/bin/magnt"
   setup --skill=false --yes > prerelease.json
-  jq -e --arg cli "$cli" '.mcpServers.rea | .command == $cli and .args == ["mcp"]' .claude.json
+  jq -e --arg cli "$cli" '.mcpServers.magnt | .command == $cli and .args == ["mcp"]' .claude.json
   cp .claude.json prerelease-client.json
   ln -sfn ${profile} .nix-profile
   setup --skill=false --yes > rollback.json
@@ -213,11 +213,11 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   export HOME="$TMPDIR/other"
   mkdir "$HOME"
   cd "$HOME"
-  ln -s ${rea} result
-  cli="$HOME/result/bin/rea"
+  ln -s ${magnt} result
+  cli="$HOME/result/bin/magnt"
   setup --yes > local.json
-  jq -e --arg node "${nodejs}/bin/node" --arg cli "${rea}/bin/rea" '
-    .mcpServers.rea | .command == $node and .args == [$cli, "mcp"]
+  jq -e --arg node "${nodejs}/bin/node" --arg cli "${magnt}/bin/magnt" '
+    .mcpServers.magnt | .command == $node and .args == [$cli, "mcp"]
   ' .claude.json
   unlink result
   export HOME="$TMPDIR/directory-link"
@@ -226,13 +226,13 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   ln -s ${profile} .nix-profile
   ln -s dotfiles/tools .local
   ln -s ../../.nix-profile/bin .local/bin
-  cli="$HOME/.local/bin/rea" setup --skill=false --yes > setup.json
-  setupEditors "$HOME/.local/bin/rea-agents" > editors.json
+  cli="$HOME/.local/bin/magnt" setup --skill=false --yes > setup.json
+  setupEditors "$HOME/.local/bin/magnt" > editors.json
   unlink .local/bin
-  cli="$HOME/.nix-profile/bin/rea"
-  editorCli="$HOME/.nix-profile/bin/rea-agents"
-  jq -e --arg cli "$cli" '.mcpServers.rea | .command == $cli and .args == ["mcp"]' .claude.json
-  jq -e --arg cli "$editorCli" '.mcpServers.rea | .command == $cli and .args == ["mcp"]' .cursor/mcp.json
+  cli="$HOME/.nix-profile/bin/magnt"
+  editorCli="$HOME/.nix-profile/bin/magnt"
+  jq -e --arg cli "$cli" '.mcpServers.magnt | .command == $cli and .args == ["mcp"]' .claude.json
+  jq -e --arg cli "$editorCli" '.mcpServers.magnt | .command == $cli and .args == ["mcp"]' .cursor/mcp.json
   grep -Fx "command = \"$editorCli\"" .codex/config.toml
   ln -sfn ${homePath} .nix-profile
   setup --skill=false --yes > again.json
@@ -244,21 +244,21 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   export HOME="$TMPDIR/numbered"
   mkdir "$HOME"
   cd "$HOME"
-  ln -s ${rea} selected
+  ln -s ${magnt} selected
   ln -s selected result-2
-  cli="$HOME/result-2/bin/rea-agents"
+  cli="$HOME/result-2/bin/magnt"
   setup --yes > numbered.json
-  jq -e --arg node "${nodejs}/bin/node" --arg cli "${rea}/bin/rea-agents" '
-    .mcpServers.rea | .command == $node and .args == [$cli, "mcp"]
+  jq -e --arg node "${nodejs}/bin/node" --arg cli "${magnt}/bin/magnt" '
+    .mcpServers.magnt | .command == $node and .args == [$cli, "mcp"]
   ' .claude.json
   export HOME="$TMPDIR/custom"
   mkdir "$HOME"
   cd "$HOME"
-  ln -s ${rea} result-local
-  cli="$HOME/result-local/bin/rea"
+  ln -s ${magnt} result-local
+  cli="$HOME/result-local/bin/magnt"
   setup --yes > custom.json
   jq -e --arg node "${nodejs}/bin/node" --arg cli "$cli" '
-    .mcpServers.rea | .command == $node and .args == [$cli, "mcp"]
+    .mcpServers.magnt | .command == $node and .args == [$cli, "mcp"]
   ' .claude.json
   touch "$out"
 ''

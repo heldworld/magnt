@@ -852,7 +852,7 @@ const closedReport = (
     status === "unsupported"
       ? {
           operation: "external_decompression",
-          rationale: `Decompress this ${payload.codec ?? "unrecognized"} payload with an external utility into a separate file, then call inspect_kernel_build_config on that file. REA inflates only a gzip payload inside an x86 bzImage.`,
+          rationale: `Decompress this ${payload.codec ?? "unrecognized"} payload with an external utility into a separate file, then call inspect_kernel_build_config on that file. magnt inflates only a gzip payload inside an x86 bzImage.`,
         }
       : null,
   banner: absentBanner("unknown"),

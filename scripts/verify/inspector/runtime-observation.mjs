@@ -47,7 +47,7 @@ const names = [
 await withVerifierFixture(rootFixture, async () => {
   const transport = await createOwnedMcpStdioTransport({
     command: process.execPath,
-    arguments: ["scripts/rea.mjs", "mcp"],
+    arguments: ["scripts/magnt.mjs", "mcp"],
     cwd: repository,
     env: environment,
     hostEnvironment: getDefaultEnvironment(),
@@ -239,7 +239,7 @@ async function inspectorUrl(process_) {
 async function runCli(arguments_) {
   const { stdout } = await execute(
     process.execPath,
-    ["scripts/rea.mjs", ...arguments_],
+    ["scripts/magnt.mjs", ...arguments_],
     {
       cwd: repository,
       env: environment,

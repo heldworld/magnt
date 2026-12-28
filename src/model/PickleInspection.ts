@@ -181,7 +181,7 @@ const callableLimitations = (groups: readonly CallableGroup[]): string[] => {
   );
   if (foreign.length > 0)
     limitations.push(
-      `Loading this file with an unrestricted unpickler would import or call ${String(foreign.length)} callable(s) outside the tensor-rebuild allow-list: ${listedGroups(foreign, (group) => String(group.name))}. REA recorded these references without importing or calling them.`,
+      `Loading this file with an unrestricted unpickler would import or call ${String(foreign.length)} callable(s) outside the tensor-rebuild allow-list: ${listedGroups(foreign, (group) => String(group.name))}. magnt recorded these references without importing or calling them.`,
     );
   const extensions = groups.filter(
     (group) => group.extension_code !== undefined,

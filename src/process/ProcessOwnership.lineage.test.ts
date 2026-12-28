@@ -115,7 +115,7 @@ it.each(
       platform: "linux",
       listProcesses: async () => [launcher],
       environment: async () =>
-        runId === undefined ? {} : { REA_PROCESS_RUN_ID: runId },
+        runId === undefined ? {} : { MAGNT_PROCESS_RUN_ID: runId },
       ...(native
         ? {
             processIdentities: identitiesOf([launcher], nativeIdentity),
@@ -136,7 +136,7 @@ it.each(
       status: "unavailable",
       reason:
         runId === undefined
-          ? expect.stringMatching(/REA_PROCESS_RUN_ID.*PID 100.*unverified/iu)
+          ? expect.stringMatching(/MAGNT_PROCESS_RUN_ID.*PID 100.*unverified/iu)
           : expect.stringMatching(/unowned.*PID.reused/iu),
     });
     await expect(
@@ -358,7 +358,7 @@ it.each([
     const host: ProcessOwnershipHost = {
       listProcesses: async () =>
         phase === "observing" ? [launcher, child, grandchild] : [],
-      environment: async () => ({ REA_PROCESS_RUN_ID: ownership.runId }),
+      environment: async () => ({ MAGNT_PROCESS_RUN_ID: ownership.runId }),
       runTokens: tokensOf((pid) =>
         pid === child.pid && token === "unavailable"
           ? TOKEN_DENIED
@@ -448,7 +448,7 @@ it("retains a live native descendant behind an exited table ancestor", async () 
     listProcesses: async () => [launcher, child, grandchild],
     environment: async (pid) => {
       tokenReads.push(pid);
-      return { REA_PROCESS_RUN_ID: "run" };
+      return { MAGNT_PROCESS_RUN_ID: "run" };
     },
     processIdentities: identitiesOf([launcher, child, grandchild], (row) =>
       row.pid === child.pid ? ABSENT : nativeIdentity(row),
@@ -528,7 +528,7 @@ it("retains a verified child before rejecting an unreadable launcher identity", 
   const { evidenceOwner, ownership } = ownedRun();
   const host: ProcessOwnershipHost = {
     listProcesses: async () => [launcher, child],
-    environment: async () => ({ REA_PROCESS_RUN_ID: "run" }),
+    environment: async () => ({ MAGNT_PROCESS_RUN_ID: "run" }),
     processIdentities: identitiesOf([launcher, child], (row) =>
       row.pid === launcher.pid ? IDENTITY_DENIED : nativeIdentity(row),
     ),
@@ -562,7 +562,9 @@ it.each(["initial", "final"] as const)(
       listProcesses: async () => [launcher, child],
       environment: async (pid) => {
         tokenReads.push(pid);
-        return { REA_PROCESS_RUN_ID: pid === launcher.pid ? "run" : "foreign" };
+        return {
+          MAGNT_PROCESS_RUN_ID: pid === launcher.pid ? "run" : "foreign",
+        };
       },
       processIdentities: identitiesOf([launcher, child], (row) => {
         if (row.pid === launcher.pid) return nativeIdentity(row);
@@ -603,7 +605,7 @@ it.each(["none", "unresolved", "known"] as const)(
       listProcesses: async () =>
         phase === "cleanup" ? [replacement] : [launcher, child],
       environment: async (pid) => ({
-        REA_PROCESS_RUN_ID: pid === launcher.pid ? "run" : "foreign",
+        MAGNT_PROCESS_RUN_ID: pid === launcher.pid ? "run" : "foreign",
       }),
       processIdentities: async (rows) => {
         identityReads += 1;
@@ -758,7 +760,7 @@ it("keeps an exiting descendant whose termination cannot be confirmed", async ()
   const signalGroup = vi.fn();
   const host: ProcessOwnershipHost = {
     listProcesses: async () => (omitted ? [] : [launcher, child]),
-    environment: async () => ({ REA_PROCESS_RUN_ID: "run" }),
+    environment: async () => ({ MAGNT_PROCESS_RUN_ID: "run" }),
     processIdentities: async (rows) => {
       identityReads += 1;
       return identitiesOf([launcher, child], (row) =>
@@ -833,7 +835,7 @@ it.each(
           : [launcher, phase === "absent" && reparented ? replacement : child],
       environment: async (pid) => {
         tokenReads.push(pid);
-        return { REA_PROCESS_RUN_ID: pid === stale.pid ? "foreign" : "run" };
+        return { MAGNT_PROCESS_RUN_ID: pid === stale.pid ? "foreign" : "run" };
       },
       processIdentities: async (rows) => {
         identityReads += 1;

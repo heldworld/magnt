@@ -296,7 +296,7 @@ describe("multi-group observation short-circuit", () => {
     const listProcesses = vi.fn(() => Promise.resolve(processes));
     const environment = vi.fn((pid: number) =>
       Promise.resolve({
-        REA_PROCESS_RUN_ID: pid === 100 ? "other-run" : ownership.runId,
+        MAGNT_PROCESS_RUN_ID: pid === 100 ? "other-run" : ownership.runId,
       }),
     );
     const runTokens = vi.fn<NonNullable<ProcessOwnershipHost["runTokens"]>>(
@@ -345,8 +345,8 @@ it("builds lineage from same-generation native parent/group facts", async () => 
 
 it("observes group and lineage with one batch each and falls back only for missing rows", async () => {
   const { adapter } = host({
-    100: { REA_PROCESS_RUN_ID: ownership.runId },
-    101: { REA_PROCESS_RUN_ID: ownership.runId },
+    100: { MAGNT_PROCESS_RUN_ID: ownership.runId },
+    101: { MAGNT_PROCESS_RUN_ID: ownership.runId },
   });
   const environment = vi.fn(adapter.environment);
   const runTokens = vi.fn<NonNullable<ProcessOwnershipHost["runTokens"]>>(() =>
@@ -384,7 +384,7 @@ it.each(["batch", "environment"] as const)(
       async (_pid, signal) => {
         expect(signal).toBe(controller.signal);
         controller.abort(reason);
-        return { REA_PROCESS_RUN_ID: ownership.runId };
+        return { MAGNT_PROCESS_RUN_ID: ownership.runId };
       },
     );
     const runTokens = vi.fn<NonNullable<ProcessOwnershipHost["runTokens"]>>(
@@ -419,7 +419,7 @@ it.each([100, 101])(
       .mockResolvedValueOnce(processes)
       .mockResolvedValue(processes.filter(({ pid }) => pid !== exitedPid));
     const environment = vi.fn(() =>
-      Promise.resolve({ REA_PROCESS_RUN_ID: ownership.runId }),
+      Promise.resolve({ MAGNT_PROCESS_RUN_ID: ownership.runId }),
     );
     const observedHost: ProcessOwnershipHost = {
       listProcesses,

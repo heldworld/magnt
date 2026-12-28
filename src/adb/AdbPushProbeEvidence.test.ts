@@ -49,7 +49,7 @@ it.each([false, true])(
       : "unrecognized sha256sum fixture output\n";
     const adb = join(root, "adb");
     await writeFile(adb, adbFixture(root, digestOutput), { mode: 0o755 });
-    const provider = new AdbProvider({ environment: { REA_ADB_PATH: adb } });
+    const provider = new AdbProvider({ environment: { MAGNT_ADB_PATH: adb } });
     onTestFinished(() => provider.close());
     const result = await provider.execute({
       operation: "push_adb_file",

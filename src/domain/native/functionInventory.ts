@@ -197,8 +197,8 @@ class ReadByteCoordinateUnverifiedError extends EvidenceIntegrityError {
   ) {
     super(
       selection.reason === "address_space_unverified"
-        ? "REA cannot verify the address space of the selected read_bytes Evidence."
-        : "REA cannot verify the requested address of the selected read_bytes Evidence.",
+        ? "magnt cannot verify the address space of the selected read_bytes Evidence."
+        : "magnt cannot verify the requested address of the selected read_bytes Evidence.",
     );
   }
 

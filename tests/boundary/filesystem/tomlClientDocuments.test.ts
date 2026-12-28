@@ -41,7 +41,7 @@ it.each([
     const configured = await file.read();
     expect(configured.startsWith(original.trimEnd())).toBe(true);
     expect(parseToml(configured)).toMatchObject({
-      mcp_servers: { other: { command: "other-local-control" }, rea: {} },
+      mcp_servers: { other: { command: "other-local-control" }, magnt: {} },
     });
     expect((await file.setup()).status).toBe("unchanged");
     expect(await file.read()).toBe(configured);
@@ -64,25 +64,25 @@ it("keeps signed 64-bit integers exactly through setup and removal", async () =>
   expect(await file.readBackup()).toBe(original);
   const configured = await file.read();
   expect(configured.startsWith(original)).toBe(true);
-  expect(configured).toContain("[mcp_servers.rea]");
+  expect(configured).toContain("[mcp_servers.magnt]");
   expect((await file.setup()).status).toBe("unchanged");
   expect((await file.uninstall()).status).toBe("removed");
   expect(await file.read()).toBe(original);
 });
 
-it("keeps exact integers and a large REA timeout in an inline server table", async () => {
+it("keeps exact integers and a large magnt timeout in an inline server table", async () => {
   const file = await tomlClient(
     "codex",
     "# retained comment\n" +
       'mcp_servers = { other = { command = "other", budget = 9007199254740993 }, ' +
-      'rea = { command = "npx", args = ["-y", "rea-agents@6.1.0", "mcp"], tool_timeout_sec = 9223372036854775807 } }\n',
+      'magnt = { command = "npx", args = ["-y", "magnt@6.1.0", "mcp"], tool_timeout_sec = 9223372036854775807 } }\n',
   );
   expect((await file.setup()).status).toBe("configured");
   const configured = await file.read();
   expect(configured.startsWith("# retained comment\n")).toBe(true);
   expect(configured).toContain("budget = 9007199254740993");
   expect(configured).toContain("tool_timeout_sec = 9223372036854775807");
-  expect(configured).not.toContain("rea-agents@6.1.0");
+  expect(configured).not.toContain("magnt@6.1.0");
 });
 
 it.each(["9223372036854775808", "-9223372036854775809"])(

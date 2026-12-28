@@ -1,15 +1,15 @@
-$ rea inspect-byte-entropy --llms
+$ magnt inspect-byte-entropy --llms
 exit: 0
 --- stdout
-# rea
+# magnt
 
 Reverse engineer anything from your terminal or agent.
 
 | Command | Description |
 |---------|-------------|
-| `rea inspect-byte-entropy <path>` | Inspect file-wide and block byte entropy without executing the file |
+| `magnt inspect-byte-entropy <path>` | Inspect file-wide and block byte entropy without executing the file |
 
-Run `rea --llms-full` for full manifest. Run `rea <command> --schema` for argument details.
+Run `magnt --llms-full` for full manifest. Run `magnt <command> --schema` for argument details.
 <end>
 --- stderr
 <end>

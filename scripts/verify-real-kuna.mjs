@@ -49,12 +49,12 @@ const { values } = parseArgs({
 });
 const entrypoint =
   values.entrypoint === undefined
-    ? fileURLToPath(new URL("./rea.mjs", import.meta.url))
+    ? fileURLToPath(new URL("./magnt.mjs", import.meta.url))
     : resolve(values.entrypoint);
-const kuna = process.env.REA_KUNA_COMMAND;
+const kuna = process.env.MAGNT_KUNA_COMMAND;
 assert.ok(
   kuna !== undefined && kuna.startsWith("/"),
-  "Kuna lane prerequisite missing: REA_KUNA_COMMAND must name a caller-supplied kuna by absolute path (bring your own)",
+  "Kuna lane prerequisite missing: MAGNT_KUNA_COMMAND must name a caller-supplied kuna by absolute path (bring your own)",
 );
 if (values["compare-ghidra"]) {
   assert.ok(
@@ -91,7 +91,7 @@ let kunaVersion;
 const FIXTURE_SOURCE = String.raw`
 #include <stdio.h>
 #include <stdlib.h>
-static const char rea_kuna_utf8[] __attribute__((used)) = "＿φ( °-°)/ REA unicode marker";
+static const char rea_kuna_utf8[] __attribute__((used)) = "＿φ( °-°)/ magnt unicode marker";
 /* The leading NUL unit ends any UTF-16 run that bytes before this array would
    start: the UTF-8 marker's last byte and NUL decode as the unit 'r', so on
    layouts where it precedes this array Kuna reports "rREA wide marker". */
@@ -121,7 +121,9 @@ int main(int argc, char **argv) {
 `;
 
 const symbolAddresses = async (binary, names) => {
-  const { stdout } = await commands.exec(process.env.REA_NM ?? "nm", [binary]);
+  const { stdout } = await commands.exec(process.env.MAGNT_NM ?? "nm", [
+    binary,
+  ]);
   const found = new Map();
   for (const line of stdout.split("\n")) {
     const [address, type, symbol] = line.trim().split(/\s+/u);
@@ -178,10 +180,10 @@ const openServer = async (provider, kunaSettings = {}) => {
     env: {
       PATH: process.env.PATH ?? "/usr/bin:/bin",
       HOME: process.env.HOME ?? workspace,
-      REA_LOG_LEVEL: "silent",
-      REA_PROCESS_RUN_ID: run.run_id,
-      REA_KUNA_COMMAND: kuna,
-      REA_KUNA_CACHE_DIR: cacheRoot,
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_PROCESS_RUN_ID: run.run_id,
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: cacheRoot,
       ...kunaSettings,
       ...(process.env.GHIDRA_INSTALL_DIR === undefined
         ? {}
@@ -310,9 +312,9 @@ const openServer = async (provider, kunaSettings = {}) => {
 const verifyProjectTimeoutRecovery = async (path, address) => {
   const before = await sha256File(path);
   const settings = {
-    REA_KUNA_JOBS: "2",
-    REA_KUNA_TIMEOUT_MS: "60000",
-    REA_KUNA_PROJECT_TIMEOUT_MS: "1",
+    MAGNT_KUNA_JOBS: "2",
+    MAGNT_KUNA_TIMEOUT_MS: "60000",
+    MAGNT_KUNA_PROJECT_TIMEOUT_MS: "1",
   };
   const timed = await openServer({ path, id: "kuna" }, settings);
   let timedFailure;
@@ -322,8 +324,8 @@ const verifyProjectTimeoutRecovery = async (path, address) => {
     });
     assert.equal(failure.code, "capability_unavailable");
     assert.match(failure.message, /kuna functions/u);
-    assert.match(failure.remediation.action, /REA_KUNA_PROJECT_TIMEOUT_MS/u);
-    assert.doesNotMatch(failure.remediation.action, /REA_KUNA_JOBS/u);
+    assert.match(failure.remediation.action, /MAGNT_KUNA_PROJECT_TIMEOUT_MS/u);
+    assert.doesNotMatch(failure.remediation.action, /MAGNT_KUNA_JOBS/u);
   } catch (cause) {
     timedFailure = cause;
   } finally {
@@ -331,7 +333,7 @@ const verifyProjectTimeoutRecovery = async (path, address) => {
   }
   const retry = await openServer(
     { path, id: "kuna" },
-    { ...settings, REA_KUNA_PROJECT_TIMEOUT_MS: "60000" },
+    { ...settings, MAGNT_KUNA_PROJECT_TIMEOUT_MS: "60000" },
   );
   let retryFailure;
   try {
@@ -715,7 +717,7 @@ const callerTargetSelection =
 let inspectionResourcesClean = true;
 try {
   const installation = await inspectKunaInstallation(
-    { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: cacheRoot },
+    { MAGNT_KUNA_COMMAND: kuna, MAGNT_KUNA_CACHE_DIR: cacheRoot },
     { platform: HOST_PLATFORM.platform, resourceScope },
   );
   assert.ok(
@@ -753,10 +755,15 @@ try {
   const source = join(fixtureDir, "fixture.c");
   await writeFile(source, FIXTURE_SOURCE);
   const built = join(fixtureDir, "rea-kuna-fixture");
-  await commands.exec(process.env.REA_CC ?? "cc", ["-O2", "-o", built, source]);
+  await commands.exec(process.env.MAGNT_CC ?? "cc", [
+    "-O2",
+    "-o",
+    built,
+    source,
+  ]);
   const stripped = `${built}.stripped`;
   await writeFile(stripped, await readFile(built));
-  await commands.exec(process.env.REA_STRIP ?? "strip", [stripped]);
+  await commands.exec(process.env.MAGNT_STRIP ?? "strip", [stripped]);
   const fixtureFunctions = await symbolAddresses(built, [
     "rea_checksum",
     "rea_classify",
@@ -770,7 +777,10 @@ try {
       binary: binary.slice(workspace.length + 1),
       kuna: await verifyKuna(binary, [...fixtureFunctions], {
         expectedCaller: fixtureMain,
-        expectedStrings: ["＿φ( °-°)/ REA unicode marker", "REA wide marker"],
+        expectedStrings: [
+          "＿φ( °-°)/ magnt unicode marker",
+          "magnt wide marker",
+        ],
         verifyNamedTrace: binary === built,
         minimumTraceReferences: { rea_checksum: 2 },
       }),

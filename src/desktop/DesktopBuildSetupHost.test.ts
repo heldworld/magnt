@@ -40,14 +40,17 @@ it.skipIf(process.platform === "win32")(
     const selected = `${root}/link/../archive.tar.xz`;
     const resources = closedAfterTest(new ArtifactResourceScope());
     const facts = await systemDesktopBuildSetupHost(
-      { ...process.env, REA_BUILD_COMPUTER_REA_ARCHIVE: selected },
+      { ...process.env, MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: selected },
       process.platform,
       undefined,
       resources,
     ).facts([]);
-    expect(facts.settings.REA_BUILD_COMPUTER_REA_ARCHIVE).toBe(selected);
+    expect(facts.settings.MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE).toBe(selected);
     expect(
-      await readFile(facts.settings.REA_BUILD_COMPUTER_REA_ARCHIVE!, "utf8"),
+      await readFile(
+        facts.settings.MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE!,
+        "utf8",
+      ),
     ).toBe("selected archive");
   },
 );
@@ -75,7 +78,7 @@ it("keeps a failed probe under supervision without publishing its version", asyn
         PATH: root,
         HOME: root,
         LOCALAPPDATA: root,
-        REA_AGENT_ENV_COMMAND: agent,
+        MAGNT_AGENT_ENV_COMMAND: agent,
       },
       process.platform,
       undefined,
@@ -163,10 +166,10 @@ it.skipIf(process.platform === "win32")(
     const root = await createTestTempDirectory("rea-owned-agentenv-install-");
     const uv = join(root, "uv");
     const log = join(root, "arguments");
-    await program(uv, 'printf "%s\\n" "$@" > "$REA_TEST_UV_LOG"');
+    await program(uv, 'printf "%s\\n" "$@" > "$MAGNT_TEST_UV_LOG"');
     const resources = closedAfterTest(new ArtifactResourceScope());
     const host = systemDesktopBuildSetupHost(
-      { ...process.env, REA_TEST_UV_LOG: log },
+      { ...process.env, MAGNT_TEST_UV_LOG: log },
       process.platform,
       undefined,
       resources,
@@ -188,12 +191,12 @@ const registeredFacts = async (root: string, archive: string) => {
     join(home, ".claude.json"),
     JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           command: process.execPath,
-          args: ["/opt/rea/scripts/rea.mjs", "mcp"],
+          args: ["/opt/magnt/scripts/magnt.mjs", "mcp"],
           env: {
-            REA_DOCKER_COMMAND: "/custom/docker",
-            REA_BUILD_COMPUTER_REA_ARCHIVE: archive,
+            MAGNT_DOCKER_COMMAND: "/custom/docker",
+            MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: archive,
           },
         },
       },
@@ -229,7 +232,7 @@ it.skipIf(process.platform === "win32").each([
     const bin = join(root, "bin");
     const home = join(root, "home");
     const cache = join(root, "cache");
-    const owned = join(cache, "rea/build-computer");
+    const owned = join(cache, "magnt/build-computer");
     await mkdir(bin);
     await mkdir(owned, { recursive: true });
     await program(join(bin, "agent-env"), 'echo "agent-env 0.9.1485"');
@@ -245,9 +248,9 @@ it.skipIf(process.platform === "win32").each([
     );
     expect(facts).toMatchObject({
       settings: {
-        REA_AGENT_ENV_COMMAND: join(bin, "agent-env"),
-        REA_DOCKER_COMMAND: join(bin, "docker"),
-        REA_BUILD_COMPUTER_REA_ARCHIVE: join(
+        MAGNT_AGENT_ENV_COMMAND: join(bin, "agent-env"),
+        MAGNT_DOCKER_COMMAND: join(bin, "docker"),
+        MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: join(
           owned,
           `rea-${PRODUCT_IDENTITY.packageVersion}.tar.xz`,
         ),
@@ -260,8 +263,8 @@ it.skipIf(process.platform === "win32").each([
       },
       recorded: {
         claude_code: kept
-          ? ["REA_DOCKER_COMMAND", "REA_BUILD_COMPUTER_REA_ARCHIVE"]
-          : ["REA_DOCKER_COMMAND"],
+          ? ["MAGNT_DOCKER_COMMAND", "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE"]
+          : ["MAGNT_DOCKER_COMMAND"],
       },
     });
   },
@@ -273,9 +276,12 @@ it.skipIf(process.platform === "win32")(
     const root = await createTestTempDirectory("rea-desktop-setup-runner-");
     await mkdir(join(root, "bin"));
     const facts = await registeredFacts(root, "/srv/rea-mine.tar.xz");
-    expect(facts.settings).not.toHaveProperty("REA_AGENT_ENV_COMMAND");
+    expect(facts.settings).not.toHaveProperty("MAGNT_AGENT_ENV_COMMAND");
     expect(facts.recorded).toEqual({
-      claude_code: ["REA_DOCKER_COMMAND", "REA_BUILD_COMPUTER_REA_ARCHIVE"],
+      claude_code: [
+        "MAGNT_DOCKER_COMMAND",
+        "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
+      ],
     });
   },
 );

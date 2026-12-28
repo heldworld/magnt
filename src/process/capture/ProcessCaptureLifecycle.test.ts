@@ -389,7 +389,7 @@ it("stops waiting for a hung delivery once the exit is observed", async () => {
       signal: "SIGTERM",
       delivery: "unverified",
       reason:
-        "delivery did not settle within REA's fixed 1000 ms signal-delivery grace; this release has no runtime override and a larger finalization_ms does not extend it",
+        "delivery did not settle within magnt's fixed 1000 ms signal-delivery grace; this release has no runtime override and a larger finalization_ms does not extend it",
     },
   ]);
   expect(exit.signal, "the observed exit is kept").toBe(0);
@@ -459,7 +459,7 @@ it("stops waiting when the escalation delivery never settles and no exit arrives
     signal: "SIGKILL",
     delivery: "unverified",
     reason:
-      "delivery did not settle within REA's fixed 1000 ms signal-delivery grace; this release has no runtime override and a larger finalization_ms does not extend it",
+      "delivery did not settle within magnt's fixed 1000 ms signal-delivery grace; this release has no runtime override and a larger finalization_ms does not extend it",
   });
   expect(result.finalization).toMatchObject({
     elapsed_ms: null,

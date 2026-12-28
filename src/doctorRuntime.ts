@@ -258,7 +258,7 @@ export const settingAffectsProbe = (
     case "jadx":
       return name !== "PATH" || read("JAVA_HOME") === undefined;
     case "ghidra":
-      if (name === "REA_GHIDRA_PROJECT_PATH") return platform === "win32";
+      if (name === "MAGNT_GHIDRA_PROJECT_PATH") return platform === "win32";
       return (
         name !== "PATH" ||
         read("GHIDRA_INSTALL_DIR") === undefined ||
@@ -299,10 +299,10 @@ const providerSettingOrigins = (
 
 const PROVIDER_CONFIGURATION_KEYS: Readonly<Record<string, string>> = {
   ghidra: "GHIDRA_INSTALL_DIR",
-  ida: "REA_IDA_MCP_CONFIG",
+  ida: "MAGNT_IDA_MCP_CONFIG",
   "binary-ninja": BINARY_NINJA_DOCTOR_SETTINGS[0],
-  jadx: "REA_JADX_MCP_JAR",
-  kuna: "REA_KUNA_COMMAND",
+  jadx: "MAGNT_JADX_MCP_JAR",
+  kuna: "MAGNT_KUNA_COMMAND",
 };
 
 const providerConfigurationPresent = (
@@ -484,7 +484,7 @@ export const createSystemDoctorHost = (
         if (provider.savedLookup !== undefined) {
           const defaults = await readProviderDefaults(provider.savedLookup);
           if (!defaults.ok) return defaults;
-          path = defaults.value.REA_IDA_MCP_CONFIG;
+          path = defaults.value.MAGNT_IDA_MCP_CONFIG;
         }
         if (path === undefined) continue;
         const registration = await provider.read(
@@ -555,7 +555,7 @@ export const createSystemDoctorHost = (
                 : "The selected client's registration could not be read or resolved.",
             remediation:
               selection.unavailable === "project_scope"
-                ? "Run rea doctor with --provider and provider settings you selected in the terminal."
+                ? "Run magnt doctor with --provider and provider settings you selected in the terminal."
                 : "Inspect the selected client's registration on the host and rerun doctor.",
           },
         };
@@ -677,13 +677,13 @@ export const createSystemDoctorHost = (
           ? Promise.resolve(idaUnresolved)
           : withProbeResourceScope(resourceScope, "ida-doctor", (probeScope) =>
               inspectIdaRegistration(
-                inspectionEnvironment.REA_IDA_MCP_CONFIG,
+                inspectionEnvironment.MAGNT_IDA_MCP_CONFIG,
                 probeScope,
                 inspectionSignal,
-                inspectionEnvironment.REA_IDA_MCP_CONFIG === undefined
+                inspectionEnvironment.MAGNT_IDA_MCP_CONFIG === undefined
                   ? undefined
                   : readIdaRegistration(
-                      inspectionEnvironment.REA_IDA_MCP_CONFIG,
+                      inspectionEnvironment.MAGNT_IDA_MCP_CONFIG,
                       resourceScope,
                       inspectionSignal,
                     ),
@@ -696,14 +696,14 @@ export const createSystemDoctorHost = (
               "binary-ninja-doctor",
               (probeScope) =>
                 inspectBinaryNinjaRegistration(
-                  inspectionEnvironment.REA_BINARY_NINJA_MCP_CONFIG,
+                  inspectionEnvironment.MAGNT_BINARY_NINJA_MCP_CONFIG,
                   probeScope,
                   inspectionSignal,
-                  inspectionEnvironment.REA_BINARY_NINJA_MCP_CONFIG ===
+                  inspectionEnvironment.MAGNT_BINARY_NINJA_MCP_CONFIG ===
                     undefined
                     ? undefined
                     : readBinaryNinjaRegistration(
-                        inspectionEnvironment.REA_BINARY_NINJA_MCP_CONFIG,
+                        inspectionEnvironment.MAGNT_BINARY_NINJA_MCP_CONFIG,
                         resourceScope,
                         inspectionSignal,
                       ),
@@ -871,20 +871,20 @@ const inspectLinuxHopperDemoRuntime = async (
       ? undefined
       : pythonFailure.reason === "runtime_unavailable"
         ? pythonFailure.message +
-          " On a supported system run rea setup --install-hopper, then rerun rea doctor --provider hopper. This checks the system interpreter; a custom Hopper Python interpreter needs its own matching shared runtime."
+          " On a supported system run magnt setup --install-hopper, then rerun magnt doctor --provider hopper. This checks the system interpreter; a custom Hopper Python interpreter needs its own matching shared runtime."
         : pythonFailure.reason === "configuration_unknown"
           ? pythonFailure.message +
-            " Inspect this interpreter's shared-runtime configuration, then rerun rea doctor --provider hopper."
+            " Inspect this interpreter's shared-runtime configuration, then rerun magnt doctor --provider hopper."
           : pythonFailure.message +
-            " Retry rea doctor --provider hopper and inspect /usr/bin/python3 if its runtime remains unknown.";
+            " Retry magnt doctor --provider hopper and inspect /usr/bin/python3 if its runtime remains unknown.";
   const displayRemediation = selection.ok
     ? undefined
     : value.failure_code === "x11_socket_directory_unusable"
-      ? "Enable unprivileged user and mount namespaces, or provide a writable mode-1777 /tmp/.X11-unix directory. Do not mutate the current host mount with sudo; then rerun rea doctor --provider hopper."
+      ? "Enable unprivileged user and mount namespaces, or provide a writable mode-1777 /tmp/.X11-unix directory. Do not mutate the current host mount with sudo; then rerun magnt doctor --provider hopper."
       : value.failure_code === "runtime_dependency_unavailable" ||
           value.failure_code === "x11_authorization_failed"
-        ? "Install Xvfb, xauth, Python 3, libX11, and libXtst, then rerun rea doctor --provider hopper."
-        : "Inspect the private-display diagnostic, correct the reported local condition, and rerun rea doctor --provider hopper.";
+        ? "Install Xvfb, xauth, Python 3, libX11, and libXtst, then rerun magnt doctor --provider hopper."
+        : "Inspect the private-display diagnostic, correct the reported local condition, and rerun magnt doctor --provider hopper.";
   return {
     name: "hopper-demo-runtime",
     ok: false,

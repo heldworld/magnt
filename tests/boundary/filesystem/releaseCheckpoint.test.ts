@@ -29,7 +29,7 @@ const pluginManifestPaths = [
 const pluginManifest = (version: string, launch = version) => ({
   version,
   mcpServers: {
-    rea: {
+    magnt: {
       command: "node",
       args: ["${CLAUDE_PLUGIN_ROOT}/scripts/plugin-mcp-launcher.mjs", launch],
     },
@@ -38,7 +38,7 @@ const pluginManifest = (version: string, launch = version) => ({
 
 const codexServerConfig = (version: string, launch = version) => ({
   mcpServers: {
-    rea: {
+    magnt: {
       command: "node",
       args: ["./scripts/plugin-mcp-launcher.mjs", launch],
       cwd: ".",
@@ -66,25 +66,25 @@ async function metadata(
     ".cursor-plugin/plugin.json": { version },
     "mcp.json": {
       mcpServers: {
-        rea: {
+        magnt: {
           command: "npx",
-          args: ["-y", `rea-agents@${version}`, "mcp"],
+          args: ["-y", `magnt@${version}`, "mcp"],
         },
       },
     },
     "package.json": {
-      name: "rea-agents",
+      name: "magnt",
       version,
       repository: {
         type: "git",
-        url: "git+https://github.com/fixture/rea.git",
+        url: "git+https://github.com/fixture/magnt.git",
       },
     },
     "package-lock.json": { version, packages: { "": { version } } },
     ".release-please-manifest.json": { ".": version },
     "server.json": {
       version,
-      packages: [{ registryType: "npm", identifier: "rea-agents", version }],
+      packages: [{ registryType: "npm", identifier: "magnt", version }],
     },
     "release-please-config.json": {
       ...(versioning === undefined ? {} : { versioning }),
@@ -146,9 +146,9 @@ const releaseSeed = (versioning?: string): Promise<ReleaseSeed> => {
     );
     const releasedSha = await git(directory, ["rev-parse", "HEAD"]);
     await git(directory, ["config", "--local", "tag.gpgsign", "true"]);
-    await git(directory, ["-c", "core.editor=true", "tag", "rea-agents-5.0.0"]);
+    await git(directory, ["-c", "core.editor=true", "tag", "magnt-5.0.0"]);
     expect(
-      await git(directory, ["cat-file", "-t", "refs/tags/rea-agents-5.0.0"]),
+      await git(directory, ["cat-file", "-t", "refs/tags/magnt-5.0.0"]),
     ).toBe("commit");
     await git(directory, ["switch", "main"]);
     return {
@@ -548,12 +548,12 @@ it.each([
   {
     label: "local descriptive PR link with a different candidate repository",
     candidateRepository: "https://github.com/elsewhere/other.git",
-    reference: () => "[paths](https://github.com/fixture/rea/pull/948)",
+    reference: () => "[paths](https://github.com/fixture/magnt/pull/948)",
     accepted: true,
   },
   {
     label: "local descriptive issue link",
-    reference: () => "[paths](https://github.com/fixture/rea/issues/948)",
+    reference: () => "[paths](https://github.com/fixture/magnt/issues/948)",
     accepted: true,
   },
   {
@@ -581,7 +581,7 @@ it.each([
   {
     label: "local descriptive commit link",
     reference: (sha: string) =>
-      `[paths](HTTPS://GitHub.COM/fixture/rea/commit/${sha})`,
+      `[paths](HTTPS://GitHub.COM/fixture/magnt/commit/${sha})`,
     accepted: true,
   },
   {
@@ -598,7 +598,7 @@ it.each([
     if (legacySource === true) {
       await writeFile(
         join(f.directory, "package.json"),
-        '{"name":"rea-agents","version":"5.0.0"}',
+        '{"name":"magnt","version":"5.0.0"}',
       );
       await git(f.directory, ["add", "package.json"]);
       await git(f.directory, [
@@ -619,7 +619,7 @@ it.each([
         ? {}
         : {
             "package.json": JSON.stringify({
-              name: "rea-agents",
+              name: "magnt",
               version: "6.0.0",
               repository: { url: candidateRepository },
             }),
@@ -752,8 +752,9 @@ it.each([
   {
     form: "a different value inside an inline command",
     footer:
-      'Run `rea capture --name "two  spaces"` before collecting Evidence.',
-    notes: 'Run `rea capture --name "two spaces"` before collecting Evidence.',
+      'Run `magnt capture --name "two  spaces"` before collecting Evidence.',
+    notes:
+      'Run `magnt capture --name "two spaces"` before collecting Evidence.',
     accepted: false,
   },
   {
@@ -1019,7 +1020,7 @@ it.each(["6.01.0", "6.0", "not-a-version", "6.0.0+build"])(
 it.each([
   {
     path: "package.json",
-    content: JSON.stringify({ name: "rea-agents", version: "5.1.0" }),
+    content: JSON.stringify({ name: "magnt", version: "5.1.0" }),
     location: "package.json",
   },
   {
@@ -1035,10 +1036,10 @@ it.each([
     content: JSON.stringify({
       version: "6.0.0",
       packages: [
-        { registryType: "npm", identifier: "rea-agents", version: "5.1.0" },
+        { registryType: "npm", identifier: "magnt", version: "5.1.0" },
       ],
     }),
-    location: "server.json rea-agents package",
+    location: "server.json magnt package",
   },
   {
     path: "src/generatedPackageMetadata.ts",
@@ -1062,15 +1063,13 @@ it.each([
 it.each([
   {
     label: "non-npm",
-    packages: [
-      { registryType: "oci", identifier: "rea-agents", version: "6.0.0" },
-    ],
+    packages: [{ registryType: "oci", identifier: "magnt", version: "6.0.0" }],
   },
   {
     label: "ambiguous",
     packages: [
-      { registryType: "npm", identifier: "rea-agents", version: "6.0.0" },
-      { registryType: "npm", identifier: "rea-agents", version: "5.1.0" },
+      { registryType: "npm", identifier: "magnt", version: "6.0.0" },
+      { registryType: "npm", identifier: "magnt", version: "5.1.0" },
     ],
   },
 ])("refuses invalid MCP package entries: $label", async ({ packages }) => {
@@ -1122,11 +1121,10 @@ it.each([
     path: "mcp.json",
     manifest: {
       mcpServers: {
-        rea: { command: "npx", args: ["-y", "rea-agents@5.1.0", "mcp"] },
+        magnt: { command: "npx", args: ["-y", "magnt@5.1.0", "mcp"] },
       },
     },
-    failure:
-      "launches rea-agents@5.1.0; release branch requires rea-agents@6.0.0",
+    failure: "launches magnt@5.1.0; release branch requires magnt@6.0.0",
   },
 ])(
   "rejects a stale release pin in $path",
@@ -1208,7 +1206,7 @@ it("reports other omitted entries for review without inventing a breaking change
 
 it("reports a missing published tag with recovery advice", async () => {
   const f = await fixture();
-  await git(f.directory, ["tag", "-d", "rea-agents-5.0.0"]);
+  await git(f.directory, ["tag", "-d", "magnt-5.0.0"]);
   await expect(verify(f, "6.0.0", "prepare", "source")).rejects.toMatchObject({
     code: 1,
     stderr: expect.stringContaining("Fetch release tags"),
@@ -1218,7 +1216,7 @@ it("reports a missing published tag with recovery advice", async () => {
 it("rejects a published baseline outside the selected ancestry", async () => {
   const f = await fixture();
   const next = await candidate(f, "6.0.0");
-  await git(f.directory, ["tag", "-f", "rea-agents-5.0.0", next]);
+  await git(f.directory, ["tag", "-f", "magnt-5.0.0", next]);
   await expect(verify(f, "6.0.0", "prepare", "source")).rejects.toMatchObject({
     code: 1,
     stderr: expect.stringContaining(

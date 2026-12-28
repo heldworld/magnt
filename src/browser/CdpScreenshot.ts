@@ -237,11 +237,11 @@ export const captureCdpScreenshot = async (
     limitations: [
       ...(unverified ? [unverifiedDocumentLimitation(selected)] : []),
       "The screenshot contains the visible viewport, including on-screen content.",
-      "REA does not scroll, evaluate JavaScript, or capture beyond the current viewport.",
+      "magnt does not scroll, evaluate JavaScript, or capture beyond the current viewport.",
       ...(documentFile === undefined
         ? []
         : [
-            "The file digest describes REA's local filesystem at this path. The browser may use a different filesystem; it does not prove which bytes the browser loaded.",
+            "The file digest describes magnt's local filesystem at this path. The browser may use a different filesystem; it does not prove which bytes the browser loaded.",
             documentFileLimitation(documentFile),
           ]),
       ...(documentFile?.closeFailed === true
@@ -270,14 +270,14 @@ const documentFileLimitation = (file: DocumentFile): string => {
     case undefined:
       return "The page's file is hashed after capture; a change to the file between page load and hashing is not detected.";
     case "not_regular_file":
-      return `${file.path} is not a regular file, so REA did not read it and the page's file has no digest.`;
+      return `${file.path} is not a regular file, so magnt did not read it and the page's file has no digest.`;
     case "changed":
-      return `${file.path} changed or was replaced while REA hashed it, so the page's file has no digest.`;
+      return `${file.path} changed or was replaced while magnt hashed it, so the page's file has no digest.`;
     case "cancelled":
       return "Hashing the page's file stopped at cancellation after the capture finished, so the page's file has no digest.";
     case "unreadable":
     default:
-      return `REA could not read ${file.path} after capture, so the page's file has no digest.`;
+      return `magnt could not read ${file.path} after capture, so the page's file has no digest.`;
   }
 };
 

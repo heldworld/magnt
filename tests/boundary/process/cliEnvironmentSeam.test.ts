@@ -30,7 +30,7 @@ describe("the CLI takes its environment as an input", () => {
       executable,
       [
         "#!/bin/sh",
-        'printf "%s|%s\\n" "$REA_CAPTURE_INJECTED_MARKER" "$REA_CAPTURE_SCENARIO_OVERRIDE"',
+        'printf "%s|%s\\n" "$MAGNT_CAPTURE_INJECTED_MARKER" "$MAGNT_CAPTURE_SCENARIO_OVERRIDE"',
       ].join("\n"),
     );
     await chmod(executable, 0o755);
@@ -39,14 +39,14 @@ describe("the CLI takes its environment as an input", () => {
       JSON.stringify({
         executable: "rea-injected-process-probe",
         working_directory: root,
-        environment: { REA_CAPTURE_SCENARIO_OVERRIDE: "scenario-value" },
+        environment: { MAGNT_CAPTURE_SCENARIO_OVERRIDE: "scenario-value" },
       }),
     );
 
     const result = await captureProcessScenarioFile(scenarioPath, {
       PATH: bin,
-      REA_CAPTURE_INJECTED_MARKER: "injected-value",
-      REA_CAPTURE_SCENARIO_OVERRIDE: "host-value",
+      MAGNT_CAPTURE_INJECTED_MARKER: "injected-value",
+      MAGNT_CAPTURE_SCENARIO_OVERRIDE: "host-value",
     });
     if (!result.ok) throw result.error;
     const evidence = parseEvidence(result.value);
@@ -58,7 +58,7 @@ describe("the CLI takes its environment as an input", () => {
 
   it("reports session status from a supplied environment", async () => {
     const result = await createDirectAnalysis({
-      REA_LOG_LEVEL: "not-a-level",
+      MAGNT_LOG_LEVEL: "not-a-level",
     }).runSessionStatus();
     expect(result).toMatchObject({
       ok: false,

@@ -20,7 +20,7 @@
 #include <utility>
 #include <vector>
 
-namespace rea {
+namespace magnt {
 
 inline std::wstring ordinaryDriveSeparators(std::wstring path) {
   if (path.size() >= 3 && path[1] == L':' &&

@@ -55,21 +55,21 @@ if (installation.status !== "available")
   throw new Error(
     `verify:ghidra:com prerequisite unavailable: ${JSON.stringify(installation)}`,
   );
-const captureDirectory = process.env.REA_COM_PROOF_CAPTURE_DIR;
+const captureDirectory = process.env.MAGNT_COM_PROOF_CAPTURE_DIR;
 if (captureDirectory !== undefined) {
   assert.ok(
     isAbsolute(captureDirectory),
-    "REA_COM_PROOF_CAPTURE_DIR must be absolute",
+    "MAGNT_COM_PROOF_CAPTURE_DIR must be absolute",
   );
   await mkdir(captureDirectory, { recursive: true, mode: 0o700 });
 }
-const packageRoot = process.env.REA_COM_PROOF_PACKAGE_ROOT;
+const packageRoot = process.env.MAGNT_COM_PROOF_PACKAGE_ROOT;
 if (packageRoot !== undefined && !isAbsolute(packageRoot))
-  throw new Error("REA_COM_PROOF_PACKAGE_ROOT must be absolute");
+  throw new Error("MAGNT_COM_PROOF_PACKAGE_ROOT must be absolute");
 const entrypoint =
   packageRoot === undefined
-    ? fileURLToPath(new URL("./rea.mjs", import.meta.url))
-    : join(packageRoot, "scripts", "rea.mjs");
+    ? fileURLToPath(new URL("./magnt.mjs", import.meta.url))
+    : join(packageRoot, "scripts", "magnt.mjs");
 const run = createVerifierRun();
 const workspaceFixture = await VerifierFixture.open({
   prefix: "rea-com-proof-",
@@ -84,9 +84,9 @@ const sha256 = digest(fixture.bytes);
 const env = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   TMPDIR: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_PROCESS_RUN_ID: run.run_id,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
   HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
   GHIDRA_INSTALL_DIR: process.env.GHIDRA_INSTALL_DIR,
   ...(process.env.JAVA_HOME === undefined

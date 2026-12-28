@@ -9,7 +9,7 @@ import { createTestTempDirectory } from "../../tests/fixtures/temporaryDirectory
 import { parseMcpToolError } from "../../tests/fixtures/mcpToolError.js";
 
 it("delivers a bounded file validation error through inspect_analysis_view", async () => {
-  const root = await createTestTempDirectory("rea-mcp-bounded-issues-");
+  const root = await createTestTempDirectory("magnt-mcp-bounded-issues-");
   const source = analysisViewCaptureEvidence();
   const { client } = await createApplicationMcpHarness();
   const inspectFile = async (name: string, document: unknown) => {

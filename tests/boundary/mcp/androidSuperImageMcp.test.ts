@@ -21,9 +21,9 @@ import { parseMcpToolError } from "../../fixtures/mcpToolError.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
 const mcp = fileLocalToolsMcp({
-  REA_MCP_TOOL_FAMILIES: "session,artifact,application",
-  REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-  REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_TOOL_FAMILIES: "session,artifact,application",
+  MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
 });
 
 it("keeps the Android super record-limit error inline when the verified slot exceeds a default MCP frame", async () => {
@@ -31,7 +31,7 @@ it("keeps the Android super record-limit error inline when the verified slot exc
   const path = join(root, "super.img");
   await writeFile(path, largeAndroidSuperFixture());
   const { call } = await connectLocalToolsMcp(
-    { REA_MCP_TOOL_FAMILIES: "session,artifact,application" },
+    { MAGNT_MCP_TOOL_FAMILIES: "session,artifact,application" },
     undefined,
     {},
     undefined,

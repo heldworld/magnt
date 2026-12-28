@@ -509,7 +509,7 @@ export abstract class KunaJsonDocumentReader<Parsed> extends Writable {
         {
           measuredExhaustion: true,
           remediationAction:
-            "Close other targets in this REA process, or start REA with a larger Node.js heap (--max-old-space-size), then reopen the target.",
+            "Close other targets in this magnt process, or start magnt with a larger Node.js heap (--max-old-space-size), then reopen the target.",
         },
       );
     this.#nextAdmission = this.#projectedBytes + ADMISSION_INTERVAL_BYTES;

@@ -43,8 +43,8 @@ const nativeAnalysisEnvironment = (
   environment: Readonly<Record<string, string | undefined>>,
 ): Readonly<Record<string, string | undefined>> => {
   const {
-    REA_JEB_MCP_TIMEOUT_MS: _jebTimeout,
-    REA_JEB_MCP_URL: _jebUrl,
+    MAGNT_JEB_MCP_TIMEOUT_MS: _jebTimeout,
+    MAGNT_JEB_MCP_URL: _jebUrl,
     ...appEnvironment
   } = environment;
   return appEnvironment;
@@ -72,7 +72,7 @@ export const inspectNativeAnalysisConfiguration = (
     grace.length > 0 ||
     (saveWait.length > 0 &&
       parsed.ok &&
-      parsed.value.environment.REA_GHIDRA_CHECKPOINT_DIR !== undefined)
+      parsed.value.environment.MAGNT_GHIDRA_CHECKPOINT_DIR !== undefined)
   )
     unavailableProviders.add("ghidra");
   if (seeds.length > 0) {
@@ -105,7 +105,7 @@ export const inspectNativeAnalysisConfiguration = (
         }),
     ...(unavailableProviders.size === 0 ? {} : { unavailableProviders }),
   };
-  const configuredTimeout = environment.REA_HOPPER_STARTUP_TIMEOUT_MS;
+  const configuredTimeout = environment.MAGNT_HOPPER_STARTUP_TIMEOUT_MS;
   if (configuredTimeout === undefined) return inspection;
   const admitted = launchAnalysisSetting(
     "hopper.startup_timeout_ms",
@@ -122,10 +122,10 @@ export const inspectNativeAnalysisConfiguration = (
     configuredHopperStartupTimeout: timeout.success
       ? ok(timeout.data)
       : err(
-          new ConfigurationError("Invalid REA environment configuration", {
+          new ConfigurationError("Invalid magnt environment configuration", {
             cause: timeout.error,
             settings: timeout.error.issues.map(({ message }) => ({
-              setting: "REA_HOPPER_STARTUP_TIMEOUT_MS",
+              setting: "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
               constraint: message,
             })),
           }),
@@ -168,67 +168,67 @@ export const parseConfig = (
   const regexDeadline = admitted("regex.matching_deadline_ms");
   const regexHeap = admitted("regex.worker_heap_request_mib");
   return ok({
-    ...(env.REA_MCP_TOOL_FAMILIES === undefined
+    ...(env.MAGNT_MCP_TOOL_FAMILIES === undefined
       ? {}
-      : { mcpToolFamilies: env.REA_MCP_TOOL_FAMILIES }),
-    ...(env.REA_MCP_MAX_RESPONSE_BYTES === undefined
+      : { mcpToolFamilies: env.MAGNT_MCP_TOOL_FAMILIES }),
+    ...(env.MAGNT_MCP_MAX_RESPONSE_BYTES === undefined
       ? {}
-      : { mcpMaxResponseBytes: env.REA_MCP_MAX_RESPONSE_BYTES }),
-    ...(env.REA_MCP_MAX_INPUT_ELEMENTS === undefined
+      : { mcpMaxResponseBytes: env.MAGNT_MCP_MAX_RESPONSE_BYTES }),
+    ...(env.MAGNT_MCP_MAX_INPUT_ELEMENTS === undefined
       ? {}
-      : { mcpMaxInputElements: env.REA_MCP_MAX_INPUT_ELEMENTS }),
-    ...(env.REA_MCP_TOOLS_LIST_PAGE_BYTES === undefined
+      : { mcpMaxInputElements: env.MAGNT_MCP_MAX_INPUT_ELEMENTS }),
+    ...(env.MAGNT_MCP_TOOLS_LIST_PAGE_BYTES === undefined
       ? {}
       : {
           mcpToolsListPageBudget: {
             ...DEFAULT_MCP_TOOLS_LIST_PAGE_BUDGET,
-            bytes: env.REA_MCP_TOOLS_LIST_PAGE_BYTES,
+            bytes: env.MAGNT_MCP_TOOLS_LIST_PAGE_BYTES,
             source: "setting",
           },
         }),
-    ...(env.REA_MCP_OUTPUT_SCHEMA_PROFILE === undefined
+    ...(env.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE === undefined
       ? {}
-      : { mcpOutputSchemaProfile: env.REA_MCP_OUTPUT_SCHEMA_PROFILE }),
-    ...(env.REA_MCP_TOOL_CATALOG_PROFILE === undefined
+      : { mcpOutputSchemaProfile: env.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE }),
+    ...(env.MAGNT_MCP_TOOL_CATALOG_PROFILE === undefined
       ? {}
-      : { mcpToolCatalogProfile: env.REA_MCP_TOOL_CATALOG_PROFILE }),
-    analysisProvider: env.REA_ANALYSIS_PROVIDER,
-    ...(env.REA_IDA_MCP_CONFIG === undefined
+      : { mcpToolCatalogProfile: env.MAGNT_MCP_TOOL_CATALOG_PROFILE }),
+    analysisProvider: env.MAGNT_ANALYSIS_PROVIDER,
+    ...(env.MAGNT_IDA_MCP_CONFIG === undefined
       ? {}
-      : { idaMcpConfigPath: env.REA_IDA_MCP_CONFIG }),
+      : { idaMcpConfigPath: env.MAGNT_IDA_MCP_CONFIG }),
     ...(providerFailures.ida === undefined
       ? {}
       : { idaConfigurationFailure: providerFailures.ida }),
-    ...(env.REA_BINARY_NINJA_MCP_CONFIG === undefined
+    ...(env.MAGNT_BINARY_NINJA_MCP_CONFIG === undefined
       ? {}
-      : { binaryNinjaMcpConfigPath: env.REA_BINARY_NINJA_MCP_CONFIG }),
+      : { binaryNinjaMcpConfigPath: env.MAGNT_BINARY_NINJA_MCP_CONFIG }),
     ...(providerFailures["binary-ninja"] === undefined
       ? {}
       : { binaryNinjaConfigurationFailure: providerFailures["binary-ninja"] }),
     ...(providerFailures.ghidra === undefined
       ? {}
       : { ghidraConfigurationFailure: providerFailures.ghidra }),
-    ...(env.REA_GHIDRA_PROJECT_PATH === undefined
+    ...(env.MAGNT_GHIDRA_PROJECT_PATH === undefined
       ? {}
       : {
           ghidraExistingProject: {
-            path: env.REA_GHIDRA_PROJECT_PATH,
-            ...(env.REA_GHIDRA_PROGRAM_NAME === undefined
+            path: env.MAGNT_GHIDRA_PROJECT_PATH,
+            ...(env.MAGNT_GHIDRA_PROGRAM_NAME === undefined
               ? {}
-              : { programName: env.REA_GHIDRA_PROGRAM_NAME }),
+              : { programName: env.MAGNT_GHIDRA_PROGRAM_NAME }),
           },
         }),
     ghidraInstallDir: env.GHIDRA_INSTALL_DIR,
-    ...(env.REA_GHIDRA_CHECKPOINT_DIR === undefined
+    ...(env.MAGNT_GHIDRA_CHECKPOINT_DIR === undefined
       ? {}
-      : { ghidraCheckpointDirectory: env.REA_GHIDRA_CHECKPOINT_DIR }),
+      : { ghidraCheckpointDirectory: env.MAGNT_GHIDRA_CHECKPOINT_DIR }),
     ghidraCheckpointSaveWait: parseGhidraCheckpointSaveWait(
-      environment.REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS,
+      environment.MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS,
     ),
     ghidraJavaHome: env.JAVA_HOME,
     ghidraStartupTimeoutMs: ghidraStartup ?? DEFAULT_GHIDRA_STARTUP_TIMEOUT_MS,
     ghidraCancelGrace: parseGhidraCancelGrace(
-      environment.REA_GHIDRA_CANCEL_GRACE_MS,
+      environment.MAGNT_GHIDRA_CANCEL_GRACE_MS,
     ),
     ...(decompilePayload === undefined || decompilePayload === null
       ? {}
@@ -249,57 +249,57 @@ export const parseConfig = (
     ...(decompileTimeout === undefined || decompileTimeout === null
       ? {}
       : { ghidraDecompileTimeoutSeconds: decompileTimeout }),
-    ...(env.REA_GHIDRA_LANGUAGE_ID === undefined
+    ...(env.MAGNT_GHIDRA_LANGUAGE_ID === undefined
       ? {}
       : {
           ghidraLanguageOverride: {
-            languageId: env.REA_GHIDRA_LANGUAGE_ID,
-            ...(env.REA_GHIDRA_COMPILER_SPEC_ID === undefined
+            languageId: env.MAGNT_GHIDRA_LANGUAGE_ID,
+            ...(env.MAGNT_GHIDRA_COMPILER_SPEC_ID === undefined
               ? {}
-              : { compilerSpecId: env.REA_GHIDRA_COMPILER_SPEC_ID }),
+              : { compilerSpecId: env.MAGNT_GHIDRA_COMPILER_SPEC_ID }),
           },
         }),
-    ...(env.REA_GHIDRA_SEED_FILE === undefined
+    ...(env.MAGNT_GHIDRA_SEED_FILE === undefined
       ? {}
-      : { ghidraSeedFile: env.REA_GHIDRA_SEED_FILE }),
-    ...(env.REA_GHIDRA_DIAGNOSTICS_DIR === undefined
+      : { ghidraSeedFile: env.MAGNT_GHIDRA_SEED_FILE }),
+    ...(env.MAGNT_GHIDRA_DIAGNOSTICS_DIR === undefined
       ? {}
-      : { ghidraDiagnosticsDir: env.REA_GHIDRA_DIAGNOSTICS_DIR }),
-    ...(env.REA_GHIDRA_DISABLED_ANALYZERS === undefined
+      : { ghidraDiagnosticsDir: env.MAGNT_GHIDRA_DIAGNOSTICS_DIR }),
+    ...(env.MAGNT_GHIDRA_DISABLED_ANALYZERS === undefined
       ? {}
-      : { ghidraDisabledAnalyzers: env.REA_GHIDRA_DISABLED_ANALYZERS }),
-    ...(env.REA_GHIDRA_ANALYZER_OPTIONS === undefined
+      : { ghidraDisabledAnalyzers: env.MAGNT_GHIDRA_DISABLED_ANALYZERS }),
+    ...(env.MAGNT_GHIDRA_ANALYZER_OPTIONS === undefined
       ? {}
-      : { ghidraAnalyzerOptions: env.REA_GHIDRA_ANALYZER_OPTIONS }),
-    ...(env.REA_GHIDRA_NATIVEAOT_JAR === undefined
+      : { ghidraAnalyzerOptions: env.MAGNT_GHIDRA_ANALYZER_OPTIONS }),
+    ...(env.MAGNT_GHIDRA_NATIVEAOT_JAR === undefined
       ? {}
-      : { ghidraNativeAotJar: env.REA_GHIDRA_NATIVEAOT_JAR }),
-    ilspyCmdPath: env.REA_ILSPY_CMD_PATH,
+      : { ghidraNativeAotJar: env.MAGNT_GHIDRA_NATIVEAOT_JAR }),
+    ilspyCmdPath: env.MAGNT_ILSPY_CMD_PATH,
     hopperLauncherPath: env.HOPPER_LAUNCHER_PATH,
     hopperStartupTimeoutMs: hopperStartup ?? DEFAULT_HOPPER_STARTUP_TIMEOUT_MS,
     hopperStartupTimeoutSource:
-      environment.REA_HOPPER_STARTUP_TIMEOUT_MS === undefined ||
+      environment.MAGNT_HOPPER_STARTUP_TIMEOUT_MS === undefined ||
       hopperStartup === undefined
         ? "default"
         : "setting",
     hopperCallerScanBudget: hopperCallerScanBudgetFromEnvironment(
       callerScan === undefined ||
-        environment.REA_HOPPER_CALLER_SCAN_BUDGET_MS === undefined
+        environment.MAGNT_HOPPER_CALLER_SCAN_BUDGET_MS === undefined
         ? undefined
-        : environment.REA_HOPPER_CALLER_SCAN_BUDGET_MS,
+        : environment.MAGNT_HOPPER_CALLER_SCAN_BUDGET_MS,
       callerScan ?? DEFAULT_HOPPER_CALLER_SCAN_BUDGET_MS,
     ),
     hopperTargetPath: env.HOPPER_TARGET_PATH,
     hopperTargetKind: env.HOPPER_TARGET_KIND,
     hopperLoaderArgs: env.loaderArgs,
-    logLevel: env.REA_LOG_LEVEL,
+    logLevel: env.MAGNT_LOG_LEVEL,
     referenceSourcePolicy: {
       secretPatterns: env.referenceSecretPatterns,
     },
     bridgeMaxRequestBytes:
       bridgeBytes === undefined ||
       bridgeBytes === null ||
-      environment.REA_BRIDGE_MAX_REQUEST_BYTES === undefined
+      environment.MAGNT_BRIDGE_MAX_REQUEST_BYTES === undefined
         ? DEFAULT_BRIDGE_MAX_REQUEST
         : {
             maximumBytes: bridgeBytes,
@@ -308,7 +308,7 @@ export const parseConfig = (
     bridgeMaxReplyBytes:
       bridgeReplyBytes === undefined ||
       bridgeReplyBytes === null ||
-      environment.REA_BRIDGE_MAX_REPLY_BYTES === undefined
+      environment.MAGNT_BRIDGE_MAX_REPLY_BYTES === undefined
         ? DEFAULT_BRIDGE_MAX_REPLY
         : {
             maximumBytes: bridgeReplyBytes,
@@ -317,7 +317,7 @@ export const parseConfig = (
     regexMatchingDeadline:
       regexDeadline === undefined ||
       regexDeadline === null ||
-      environment.REA_REGEX_MATCHING_DEADLINE_MS === undefined
+      environment.MAGNT_REGEX_MATCHING_DEADLINE_MS === undefined
         ? DEFAULT_REGEX_MATCHING_DEADLINE
         : {
             deadlineMs: regexDeadline,
@@ -326,7 +326,7 @@ export const parseConfig = (
     regexWorkerHeapRequest:
       regexHeap === undefined ||
       regexHeap === null ||
-      environment.REA_REGEX_WORKER_HEAP_REQUEST_MIB === undefined
+      environment.MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB === undefined
         ? DEFAULT_REGEX_WORKER_HEAP_REQUEST
         : {
             heapMiB: regexHeap,

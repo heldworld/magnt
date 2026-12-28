@@ -52,7 +52,7 @@ createInterface({ input: process.stdin }).on('line', line => {
     await chmod(provider, 0o700);
     const manager = new GdbSessionManager({
       platform: "linux",
-      environment: { REA_GDB_COMMAND: provider },
+      environment: { MAGNT_GDB_COMMAND: provider },
     });
     onTestFinished(() => manager.closeAll());
     const server = gdbMcpServer("gdb-disposition-test", manager);

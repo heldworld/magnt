@@ -19,7 +19,7 @@ import { apiContractSchema } from "../../../src/domain/apiContract/apiContract.j
 import { analysisViewResultSchema } from "../../../src/domain/analysisView/analysisViewResult.js";
 
 const sharedMcp = lazyLocalToolsMcp({
-  REA_MCP_TOOL_FAMILIES: "application,session",
+  MAGNT_MCP_TOOL_FAMILIES: "application,session",
 });
 
 type McpCall = Awaited<ReturnType<typeof connectLocalToolsMcp>>["call"];
@@ -601,7 +601,7 @@ cliTest(
     const bytes = '{"$ref":"https://u:p@h","":NaN}';
     await writeFile(path, bytes);
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "application",
+      MAGNT_MCP_TOOL_FAMILIES: "application",
     });
     const response = await call("inspect_api_contract", { path });
     const error = parseMcpToolError(response);
@@ -640,7 +640,7 @@ cliTest(
       "openapi: 3.1.0\ninfo: { title: Notes, version: '1' }\n",
     );
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "application",
+      MAGNT_MCP_TOOL_FAMILIES: "application",
     });
     const error = parseMcpToolError(
       await call("inspect_api_contract", { path }),
@@ -667,7 +667,7 @@ cliTest(
 
 it("reports only the invalid field when format is omitted through MCP", async () => {
   const { call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "application",
+    MAGNT_MCP_TOOL_FAMILIES: "application",
   });
   const response = await call("inspect_api_contract", {
     path: fileURLToPath(fixture),

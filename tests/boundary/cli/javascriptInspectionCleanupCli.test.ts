@@ -46,7 +46,7 @@ cliTest.skipIf(process.platform === "win32").for([
       [
         "--import",
         resolve("tests/fixtures/javascriptInspectionPreload.mjs"),
-        resolve("scripts/rea.mjs"),
+        resolve("scripts/magnt.mjs"),
         command,
         root,
         "--json",
@@ -54,8 +54,8 @@ cliTest.skipIf(process.platform === "win32").for([
       {
         env: {
           ...process.env,
-          REA_INSPECTION_TRACE: trace,
-          REA_INSPECTION_MODE: mode,
+          MAGNT_INSPECTION_TRACE: trace,
+          MAGNT_INSPECTION_MODE: mode,
         },
       },
     );

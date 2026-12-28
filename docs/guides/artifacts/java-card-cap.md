@@ -6,7 +6,7 @@ and applet identities to the root. Nothing is executed, and no card or
 simulator is needed.
 
 ```bash
-rea inspect-artifact wallet.cap --detail complete --json
+magnt inspect-artifact wallet.cap --detail complete --json
 ```
 
 A ZIP is treated as a CAP file when it contains `javacard/Header.cap`, at the top

@@ -9,8 +9,8 @@ export const HOPPER_C_ORACLE: Readonly<{
   entryProcedure: "rea_entry";
   branchProcedure: "rea_branch";
   leafProcedure: "rea_leaf";
-  entryString: "REA_C_ENTRY";
-  leafString: "REA_C_LEAF";
+  entryString: "MAGNT_C_ENTRY";
+  leafString: "MAGNT_C_LEAF";
   globalName: "rea_c_global";
 }>;
 export function sha256(value: string | Uint8Array): string;

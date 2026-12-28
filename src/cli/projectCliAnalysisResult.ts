@@ -47,7 +47,7 @@ const projectedCommand = (
   cliCommandForOperation(
     operation,
     context.commands,
-    context.cliName ?? "rea",
+    context.cliName ?? "magnt",
     context.recordedCommands,
   );
 
@@ -461,7 +461,7 @@ export const cliRefusalSpelling = (
       const selected = controls.find(({ name }) => name === operation);
       const command =
         selectedCommand !== undefined && selected !== undefined
-          ? `${context.cliName ?? "rea"} ${selectedCommand}${selected.selector === undefined ? "" : ` ${selected.selector}`}`
+          ? `${context.cliName ?? "magnt"} ${selectedCommand}${selected.selector === undefined ? "" : ` ${selected.selector}`}`
           : projectedCommand(context, operation);
       return command === undefined
         ? `the next ${operation} call`

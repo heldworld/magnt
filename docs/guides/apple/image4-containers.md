@@ -8,19 +8,19 @@ a known magic, is also claimed as `apple-img4`; inspection then reports it as
 `truncated` at the magic offset. Shorter prefixes, a mismatched magic byte, or
 a cut magic followed by more file bytes stay unrecognized.
 
-REA reads the container offline. It reports the payload type and description,
+magnt reads the container offline. It reports the payload type and description,
 whether a keybag is present, and the manifest properties it can decode. It
 does not decrypt payloads, expand compressed payloads, or check signatures
 or certificates.
 
 ```sh
-rea inspect-artifact ./kernelcache.im4p --json
-rea extract-artifact ./kernelcache.im4p --json
+magnt inspect-artifact ./kernelcache.im4p --json
+magnt extract-artifact ./kernelcache.im4p --json
 ```
 
 ## Interpret a cut identifier
 
-If the file ends inside the four-byte IA5String, REA can still recognize
+If the file ends inside the four-byte IA5String, magnt can still recognize
 Image4 from one to three matching identifier bytes. For example, a file
 consisting of `30 27 16 04 49 4d 34` declares a four-byte string but
 contains only `IM4`.
@@ -85,9 +85,9 @@ agree with that algorithm. Another algorithm is a limitation and
 four, such as `complzss`, disagrees with algorithm 1: that is a limitation
 and the declared algorithm is kept. An encrypted payload without a compression
 field, or a declared algorithm other than 1 with no recognizable magic, has
-compression `unknown`: encrypted bytes carry no readable magic, so REA does
+compression `unknown`: encrypted bytes carry no readable magic, so magnt does
 not report them as uncompressed. LZFSE and `complzss` payloads are marked
-compressed and returned as stored. REA does not expand them. A `complzss`
+compressed and returned as stored. magnt does not expand them. A `complzss`
 header stores a big-endian adler32 at offset 8 and the big-endian
 uncompressed size at offset 12.
 
@@ -139,7 +139,7 @@ compression magic. Without a keybag, compression is `none` and
 even though compression is `unknown`. The number gives the stored length.
 
 The encrypted payload stays in the inventory with `hash_status: "unavailable"`.
-REA refuses to open it. For an unencrypted compressed payload, extraction
+magnt refuses to open it. For an unencrypted compressed payload, extraction
 returns the stored bytes. Every entry has `decoded: false`. Pass an
 uncompressed image to the Mach-O tools or pass `manifest.der` back to
 `inspect-artifact` to read it as `IM4M`.

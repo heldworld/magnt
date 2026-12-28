@@ -101,7 +101,7 @@ it("keeps document ownership unknown when an unverified helper reports Spotlight
     targetPath,
     targetKind: "executable",
     loaderArgs: [helperPath, "--"],
-    bridgeScriptPath: "/rea/hopper_bridge.py",
+    bridgeScriptPath: "/magnt/hopper_bridge.py",
     launchMode: "native",
   });
   const client = trackFailedHelperClient(launcher);
@@ -149,7 +149,7 @@ it.skipIf(process.platform !== "darwin")(
         targetPath,
         targetKind: "executable",
         loaderArgs,
-        bridgeScriptPath: "/rea/hopper_bridge.py",
+        bridgeScriptPath: "/magnt/hopper_bridge.py",
         launchMode: "native",
       },
       { verifyNativeHelper: async () => "verified" },

@@ -1358,7 +1358,7 @@ it("verifies the exact caller-selected inferior TTY even under a smaller caller 
       );
     },
     {
-      environment: { REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "80" },
+      environment: { MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "80" },
     },
     {
       inferiorTty: tty,
@@ -1451,7 +1451,7 @@ it("rejects a truncated inferior TTY readback before publishing the session", as
 it("applies a lowered command output cap to a console command after the session starts", async () => {
   const { manager, id } = await startedGdb((child, token, command) => {
     child.stdout.write(
-      command.includes("echo REA_CAPPED")
+      command.includes("echo MAGNT_CAPPED")
         ? `~"${"x".repeat(80)}\\n"\n${token}^done\n`
         : command.includes("list-thread-groups")
           ? `${token}^done,groups=[]\n`
@@ -1463,7 +1463,7 @@ it("applies a lowered command output cap to a console command after the session 
       revision: 1,
       overrides: { "debugger.max_command_output_bytes": 40 },
     },
-    () => manager.execute(id, "echo REA_CAPPED\\n"),
+    () => manager.execute(id, "echo MAGNT_CAPPED\\n"),
   );
   expect(result.ok).toBe(true);
   if (!result.ok) return;
@@ -1484,7 +1484,7 @@ const managerWithFakeSpawner = (
     spawnProcess,
     verifyInferiorOutputSink: async () => undefined,
     ...options,
-    environment: { REA_GDB_COMMAND: "fake-gdb", ...options.environment },
+    environment: { MAGNT_GDB_COMMAND: "fake-gdb", ...options.environment },
   });
   managers.push(manager);
   return manager;
@@ -1531,7 +1531,7 @@ const managerFor = async (
   const manager = new GdbSessionManager({
     spawnProcess: fixtureOwner.spawnProcess,
     platform: "linux",
-    environment: { REA_GDB_COMMAND: await createProvider(body) },
+    environment: { MAGNT_GDB_COMMAND: await createProvider(body) },
     ...options,
   });
   managers.push(manager);
@@ -1591,7 +1591,7 @@ it("rejects a pre-cancelled GDB start and an unconfigured executable", async () 
   const missing = await new GdbSessionManager({
     spawnProcess: fixtureOwner.spawnProcess,
     platform: "linux",
-    environment: { REA_GDB_COMMAND: join(tmpdir(), "does-not-exist-gdb") },
+    environment: { MAGNT_GDB_COMMAND: join(tmpdir(), "does-not-exist-gdb") },
   }).start();
   expect(missing.ok).toBe(false);
   if (!missing.ok) {
@@ -1600,7 +1600,7 @@ it("rejects a pre-cancelled GDB start and an unconfigured executable", async () 
     expect(projectAnalysisError(missing.error)).toMatchObject({
       code: "capability_unavailable",
       message: expect.stringContaining("does-not-exist-gdb"),
-      remediation: { action: expect.stringContaining("REA_GDB_COMMAND") },
+      remediation: { action: expect.stringContaining("MAGNT_GDB_COMMAND") },
       details: {
         diagnostics: {
           boundary: "provider-launch",
@@ -1768,7 +1768,7 @@ it.each([
     tag: "AnalysisCapabilityUnavailableError",
     projected: {
       code: "capability_unavailable",
-      remediation: { action: expect.stringContaining("REA_GDB_COMMAND") },
+      remediation: { action: expect.stringContaining("MAGNT_GDB_COMMAND") },
     },
     boundary: "provider-launch",
   },
@@ -1844,7 +1844,7 @@ it("reports the configured deadline when GDB leaves the auto-load request unansw
       child.stdout.write(`${token}^error,msg="unexpected startup request"\n`);
   });
   const manager = managerWithFakeSpawner(fake.spawnProcess, {
-    environment: { REA_DEBUGGER_COMMAND_DEADLINE_MS: "25" },
+    environment: { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "25" },
   });
 
   const started = await manager.start();
@@ -1918,7 +1918,7 @@ it("maps startup command timeout and preserves initial no-inferior evidence when
   let retainedSessionId = "";
   const fake = createFakeSpawner((_child, _token, _command) => undefined);
   const manager = managerWithFakeSpawner(fake.spawnProcess, {
-    environment: { REA_DEBUGGER_COMMAND_DEADLINE_MS: "25" },
+    environment: { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "25" },
     stopProcess: async (session) => {
       retainedSessionId = (session as typeof session & { id: string }).id;
       const debuggerSession = session as typeof session & {
@@ -2171,7 +2171,7 @@ it("rejects the command queued behind a timed-out GDB request", async () => {
       fake.children[0]?.stdout.write(`${_token}^done\n`);
   });
   const manager = managerWithFakeSpawner(fake.spawnProcess, {
-    environment: { REA_DEBUGGER_COMMAND_DEADLINE_MS: "25" },
+    environment: { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "25" },
   });
   const started = await expectGdbSessionStarted(manager);
 
@@ -2208,8 +2208,8 @@ it("retains a multi-run console command through its completion query before disp
       );
       child.stdout.write('*stopped,reason="exited-normally"\n');
     } else if (command === "-gdb-show mi-async") completionToken = token;
-    else if (command.includes("REA_NEXT_COMMAND"))
-      child.stdout.write(`~"REA_NEXT_COMMAND\\n"\n${token}^done\n`);
+    else if (command.includes("MAGNT_NEXT_COMMAND"))
+      child.stdout.write(`~"MAGNT_NEXT_COMMAND\\n"\n${token}^done\n`);
     else acknowledge(child, token, command);
   });
   let settled = false;
@@ -2217,17 +2217,17 @@ it("retains a multi-run console command through its completion query before disp
   void source.then(() => {
     settled = true;
   });
-  const follower = manager.execute(id, "echo REA_NEXT_COMMAND\\n");
+  const follower = manager.execute(id, "echo MAGNT_NEXT_COMMAND\\n");
   await expect.poll(() => completionToken).not.toBe("");
   expect(settled).toBe(false);
-  expect(commands.some((command) => command.includes("REA_NEXT_COMMAND"))).toBe(
-    false,
-  );
+  expect(
+    commands.some((command) => command.includes("MAGNT_NEXT_COMMAND")),
+  ).toBe(false);
 
   child.stdout.write(
     '*running,thread-id="all"\n*stopped,reason="exited-normally"\n',
   );
-  child.stdout.write('~"REA_SOURCE_TAIL\\n"\n(gdb) \n');
+  child.stdout.write('~"MAGNT_SOURCE_TAIL\\n"\n(gdb) \n');
   expect(settled).toBe(false);
   child.stdout.write(`${completionToken}^done,value="off"\n(gdb) \n`);
   const result = await source;
@@ -2236,7 +2236,7 @@ it("retains a multi-run console command through its completion query before disp
     mi: `${sourceToken}^running`,
     completion_status: "complete",
     output_truncated: false,
-    console: '~"REA_SOURCE_TAIL\\n"',
+    console: '~"MAGNT_SOURCE_TAIL\\n"',
   });
   expect(
     result.value.result.records.filter((record) =>
@@ -2257,7 +2257,7 @@ it("retains a multi-run console command through its completion query before disp
   });
   const next = await follower;
   if (!next.ok) throw next.error;
-  expect(next.value.result.console).toBe('~"REA_NEXT_COMMAND\\n"');
+  expect(next.value.result.console).toBe('~"MAGNT_NEXT_COMMAND\\n"');
   expect(
     next.value.result.records.some((record) => record.startsWith("*stopped")),
   ).toBe(false);
@@ -2312,7 +2312,7 @@ it("retains unknown completion and partial Evidence when the completion query fa
     (child, token, command) => {
       if (command.includes("source commands.gdb"))
         child.stdout.write(
-          `${token}^running\n*stopped,reason="exited-normally"\n~"REA_SOURCE_TAIL\\n"\n`,
+          `${token}^running\n*stopped,reason="exited-normally"\n~"MAGNT_SOURCE_TAIL\\n"\n`,
         );
       else if (command === "-gdb-show mi-async")
         child.stdout.write(`${token}^error,msg="completion query failed"\n`);
@@ -2329,7 +2329,7 @@ it("retains unknown completion and partial Evidence when the completion query fa
     partialObservation: {
       normalized_result: {
         completion_status: "unknown",
-        console: '~"REA_SOURCE_TAIL\\n"',
+        console: '~"MAGNT_SOURCE_TAIL\\n"',
       },
     },
   });
@@ -2943,7 +2943,7 @@ it("retains ownership and sends no signal when MI state is saturated or unknown"
       fake.children[0]?.stdout.write(`${token}^error,msg="unknown"\n`);
   });
   const manager = managerWithFakeSpawner(fake.spawnProcess, {
-    environment: { REA_DEBUGGER_COMMAND_DEADLINE_MS: "20" },
+    environment: { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "20" },
   });
   const started = await expectGdbSessionStarted(manager);
 
@@ -3139,8 +3139,8 @@ it.each([new Error("simulated stop failure"), "simulated stop failure"])(
       spawnProcess: fixtureOwner.spawnProcess,
       platform: "linux",
       environment: {
-        REA_GDB_COMMAND: provider,
-        REA_DEBUGGER_COMMAND_DEADLINE_MS: "25",
+        MAGNT_GDB_COMMAND: provider,
+        MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "25",
       },
       stopProcess: async (session, name) => {
         stopCalls += 1;
@@ -3278,7 +3278,7 @@ it("returns partial command evidence when the active MI request times out after 
       else _child.stdout.write(`${token}^done\n`);
     },
     {
-      environment: { REA_DEBUGGER_COMMAND_DEADLINE_MS: "20" },
+      environment: { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "20" },
       stopProcess: async () => STOPPED,
     },
   );
@@ -3902,7 +3902,7 @@ it("reports command timeout when an incomplete stop cannot confirm process exit"
     fake.children[0]?.stdout.write(`${_token}^done\n`);
   });
   const manager = managerWithFakeSpawner(fake.spawnProcess, {
-    environment: { REA_DEBUGGER_COMMAND_DEADLINE_MS: "20" },
+    environment: { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "20" },
     stopProcess: async (session, name) =>
       (stopCalls += 1) === 1
         ? incompleteStop("simulated timeout stop uncertainty")

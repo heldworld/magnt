@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <string>
 
-namespace rea {
+namespace magnt {
 
 constexpr std::uint32_t kPrivateDaclAccessDenied = 5;
 

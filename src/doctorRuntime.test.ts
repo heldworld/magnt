@@ -219,8 +219,8 @@ test.each(["unavailable", "unknown"] as const)(
       });
       expect(check?.remediation).toContain(
         state === "unavailable"
-          ? "rea setup --install-hopper"
-          : "Retry rea doctor",
+          ? "magnt setup --install-hopper"
+          : "Retry magnt doctor",
       );
     } finally {
       python.mockRestore();
@@ -518,14 +518,14 @@ it("exposes jadx through the doctor provider selector", () => {
   expect(DOCTOR_PROVIDER_IDS).toContain("jadx");
 });
 
-it("carries a validated REA_JADX_MCP_JAR into the provider registration environment", async () => {
+it("carries a validated MAGNT_JADX_MCP_JAR into the provider registration environment", async () => {
   const root = await createTestTempDirectory("rea-jadx-registration-");
   const jar = join(root, "jadx-headless-mcp.jar");
   const javaHome = await createFakeJdk(root);
   await writeJadxJarInventory(jar);
 
   const host = createSystemDoctorHost({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
   });
   const inspections = await host.providerInspections?.([]);
@@ -533,16 +533,16 @@ it("carries a validated REA_JADX_MCP_JAR into the provider registration environm
 
   const environment = providerRegistrationEnvironment(inspections ?? []);
   expect(environment).toMatchObject({
-    REA_JADX_MCP_JAR: await realpath(jar),
+    MAGNT_JADX_MCP_JAR: await realpath(jar),
   });
 });
 
-it("omits REA_JADX_MCP_JAR from the provider registration environment when it is not configured", async () => {
+it("omits MAGNT_JADX_MCP_JAR from the provider registration environment when it is not configured", async () => {
   const host = createSystemDoctorHost({});
   const inspections = await host.providerInspections?.([]);
 
   const environment = providerRegistrationEnvironment(inspections ?? []);
-  expect(environment).not.toHaveProperty("REA_JADX_MCP_JAR");
+  expect(environment).not.toHaveProperty("MAGNT_JADX_MCP_JAR");
 });
 
 it("shares one parsed IDA registration between timeout-budget and doctor projections", async () => {
@@ -552,11 +552,11 @@ it("shares one parsed IDA registration between timeout-budget and doctor project
     registration,
     JSON.stringify({ command: "fixture", protocol: "native", timeoutMs: 3210 }),
   );
-  const host = createSystemDoctorHost({ REA_IDA_MCP_CONFIG: registration });
+  const host = createSystemDoctorHost({ MAGNT_IDA_MCP_CONFIG: registration });
   try {
     expect(
       await host.resolveProviderRequestBudget?.("ida", {
-        REA_IDA_MCP_CONFIG: registration,
+        MAGNT_IDA_MCP_CONFIG: registration,
       }),
     ).toEqual(ok(3210));
     await writeFile(registration, "not JSON anymore");
@@ -571,15 +571,15 @@ it("shares one parsed IDA registration between timeout-budget and doctor project
   }
 });
 
-it("carries a validated REA_KUNA_COMMAND into the provider registration environment", async () => {
+it("carries a validated MAGNT_KUNA_COMMAND into the provider registration environment", async () => {
   expect(DOCTOR_PROVIDER_IDS).toContain("kuna");
   const root = await createTestTempDirectory("rea-kuna-registration-");
   const kuna = join(root, "kuna");
   await writeFile(kuna, "#!/bin/sh\nprintf 'kuna 1.833\\n'\n", { mode: 0o700 });
 
   const inspections = await createSystemDoctorHost({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
   }).providerInspections?.([]);
 
   expect(inspections?.find(({ id }) => id === "kuna")).toMatchObject({
@@ -587,8 +587,8 @@ it("carries a validated REA_KUNA_COMMAND into the provider registration environm
     providerVersion: "1.833",
   });
   expect(providerRegistrationEnvironment(inspections ?? [])).toMatchObject({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
   });
 });
 
@@ -627,19 +627,19 @@ test.each([
       }),
     );
     if (savedIda) {
-      const directory = join(root, "rea");
+      const directory = join(root, "magnt");
       await mkdir(directory);
       await writeFile(
-        join(directory, "rea.json"),
-        JSON.stringify({ REA_IDA_MCP_CONFIG: ida }),
+        join(directory, "magnt.json"),
+        JSON.stringify({ MAGNT_IDA_MCP_CONFIG: ida }),
       );
     }
     const environment = {
       XDG_CONFIG_HOME: root,
-      REA_BINARY_NINJA_MCP_CONFIG: binaryNinja,
+      MAGNT_BINARY_NINJA_MCP_CONFIG: binaryNinja,
       ...(idaTimeout === undefined || savedIda
         ? {}
-        : { REA_IDA_MCP_CONFIG: ida }),
+        : { MAGNT_IDA_MCP_CONFIG: ida }),
     };
     const host = createSystemDoctorHost(environment);
     try {
@@ -652,7 +652,7 @@ test.each([
   },
 );
 
-test("carries a validated REA_BINARY_NINJA_MCP_CONFIG into the provider registration environment without connecting", async () => {
+test("carries a validated MAGNT_BINARY_NINJA_MCP_CONFIG into the provider registration environment without connecting", async () => {
   expect(DOCTOR_PROVIDER_IDS).toContain("binary-ninja");
   const root = await createTestTempDirectory("rea-binary-ninja-registration-");
   const registration = join(root, "binary-ninja-mcp.json");
@@ -662,7 +662,7 @@ test("carries a validated REA_BINARY_NINJA_MCP_CONFIG into the provider registra
   );
 
   const inspections = await createSystemDoctorHost({
-    REA_BINARY_NINJA_MCP_CONFIG: registration,
+    MAGNT_BINARY_NINJA_MCP_CONFIG: registration,
   }).providerInspections?.([]);
 
   expect(inspections?.find(({ id }) => id === "binary-ninja")).toMatchObject({
@@ -671,7 +671,7 @@ test("carries a validated REA_BINARY_NINJA_MCP_CONFIG into the provider registra
     checks: [{ name: "registration", ok: true, classification: "healthy" }],
   });
   expect(providerRegistrationEnvironment(inspections ?? [])).toMatchObject({
-    REA_BINARY_NINJA_MCP_CONFIG: registration,
+    MAGNT_BINARY_NINJA_MCP_CONFIG: registration,
   });
 });
 
@@ -685,23 +685,23 @@ it("does not save inherited cache defaults into a Kuna registration", async () =
   const inspections = await createSystemDoctorHost({
     HOME: home,
     XDG_CACHE_HOME: join(root, "xdg"),
-    REA_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_COMMAND: kuna,
   }).providerInspections?.([]);
 
   const environment = providerRegistrationEnvironment(inspections ?? []);
-  expect(environment).toMatchObject({ REA_KUNA_COMMAND: kuna });
+  expect(environment).toMatchObject({ MAGNT_KUNA_COMMAND: kuna });
   expect(environment).not.toHaveProperty("HOME");
   expect(environment).not.toHaveProperty("XDG_CACHE_HOME");
 });
 
 const dshRegistrationHeader = [
   "- insert:",
-  "    - id: rea-mcp",
+  "    - id: magnt-mcp",
   '      name: "@deepseek-ai/dsh-mcp-client"',
   "      config:",
-  "        serverName: rea",
+  "        serverName: magnt",
   "        transport: stdio",
-  "        command: rea",
+  "        command: magnt",
   "        args: [mcp]",
   "        env:",
 ] as const;
@@ -716,7 +716,7 @@ const opencodeRegistration = (
       join(directory, "opencode.json"),
       JSON.stringify({
         mcp: {
-          rea: {
+          magnt: {
             type: "local",
             command: [process.execPath, CURRENT_ENTRYPOINT_PATH, "mcp"],
             enabled: true,
@@ -732,7 +732,7 @@ test("probes the selected client's registration environment instead of the termi
   const home = await createTestTempDirectory("rea-opencode-doctor-env-");
   await opencodeRegistration(home, {
     GHIDRA_INSTALL_DIR: "/opt/ghidra",
-    REA_JADX_MCP_JAR: "/opt/jadx.jar",
+    MAGNT_JADX_MCP_JAR: "/opt/jadx.jar",
   });
   const host = createSystemDoctorHost({ HOME: home });
   try {
@@ -760,14 +760,14 @@ test.each(["literal", "expression"] as const)(
       join(home, ".qwen/settings.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: "node",
-            args: ["rea"],
+            args: ["magnt"],
             env: {
-              REA_BINARY_NINJA_MCP_CONFIG:
+              MAGNT_BINARY_NINJA_MCP_CONFIG:
                 mode === "literal"
                   ? registration
-                  : "${REA_BINARY_NINJA_MCP_CONFIG}",
+                  : "${MAGNT_BINARY_NINJA_MCP_CONFIG}",
             },
           },
         },
@@ -775,7 +775,7 @@ test.each(["literal", "expression"] as const)(
     );
     const host = createSystemDoctorHost({
       HOME: home,
-      REA_BINARY_NINJA_MCP_CONFIG:
+      MAGNT_BINARY_NINJA_MCP_CONFIG:
         mode === "literal" ? join(home, "missing.json") : registration,
     });
     try {
@@ -804,19 +804,21 @@ test.each(["native", "legacy user alias"] as const)(
       command: [process.execPath, CURRENT_ENTRYPOINT_PATH, "mcp"],
     };
     const setting = {
-      REA_KUNA_COMMAND: join(project, "unavailable-provider"),
+      MAGNT_KUNA_COMMAND: join(project, "unavailable-provider"),
     };
     if (layout === "legacy user alias") {
-      await writeFile(direct, JSON.stringify({ mcp: { rea: launcher } }));
+      await writeFile(direct, JSON.stringify({ mcp: { magnt: launcher } }));
       await writeFile(
         join(home, "opencode.json"),
-        JSON.stringify({ mcp: { rea: { ...launcher, environment: setting } } }),
+        JSON.stringify({
+          mcp: { magnt: { ...launcher, environment: setting } },
+        }),
       );
     } else {
       await writeFile(
         direct,
         JSON.stringify({
-          mcp: { servers: { rea: { ...launcher, environment: setting } } },
+          mcp: { servers: { magnt: { ...launcher, environment: setting } } },
         }),
       );
     }
@@ -884,10 +886,10 @@ test("decides whether an unresolved setting is one the probe actually reads", ()
   ).toBe(false);
   expect(settingAffectsProbe("jadx", "PATH", {}, "linux")).toBe(true);
   expect(
-    settingAffectsProbe("ghidra", "REA_GHIDRA_PROJECT_PATH", {}, "darwin"),
+    settingAffectsProbe("ghidra", "MAGNT_GHIDRA_PROJECT_PATH", {}, "darwin"),
   ).toBe(false);
   expect(
-    settingAffectsProbe("ghidra", "REA_GHIDRA_PROJECT_PATH", {}, "win32"),
+    settingAffectsProbe("ghidra", "MAGNT_GHIDRA_PROJECT_PATH", {}, "win32"),
   ).toBe(true);
   expect(
     settingAffectsProbe(
@@ -921,23 +923,23 @@ test("decides whether an unresolved setting is one the probe actually reads", ()
     settingAffectsProbe(
       "kuna",
       "HOME",
-      { REA_KUNA_CACHE_DIR: "/opt/cache" },
+      { MAGNT_KUNA_CACHE_DIR: "/opt/cache" },
       "linux",
     ),
   ).toBe(false);
   expect(
     settingAffectsProbe(
       "kuna",
-      "REA_KUNA_COMMAND",
-      { REA_KUNA_CACHE_DIR: "/opt/cache" },
+      "MAGNT_KUNA_COMMAND",
+      { MAGNT_KUNA_CACHE_DIR: "/opt/cache" },
       "linux",
     ),
   ).toBe(true);
   expect(
     settingAffectsProbe(
       "kuna",
-      "REA_KUNA_JOBS",
-      { REA_KUNA_CACHE_DIR: "/opt/cache" },
+      "MAGNT_KUNA_JOBS",
+      { MAGNT_KUNA_CACHE_DIR: "/opt/cache" },
       "linux",
     ),
   ).toBe(true);
@@ -945,7 +947,7 @@ test("decides whether an unresolved setting is one the probe actually reads", ()
 
 test("lets a selected client keep the terminal settings its registration omits", async () => {
   const home = await createTestTempDirectory("rea-opencode-doctor-overlay-");
-  await opencodeRegistration(home, { REA_JADX_MCP_JAR: "/opt/jadx.jar" });
+  await opencodeRegistration(home, { MAGNT_JADX_MCP_JAR: "/opt/jadx.jar" });
   const host = createSystemDoctorHost({
     HOME: home,
     GHIDRA_INSTALL_DIR: "/opt/ghidra",
@@ -969,7 +971,7 @@ test("does not fill a registration's unresolvable expression from the terminal",
     [
       ...dshRegistrationHeader,
       "          GHIDRA_INSTALL_DIR: !!js caller.ghidra",
-      "          REA_JADX_MCP_JAR: /opt/jadx.jar",
+      "          MAGNT_JADX_MCP_JAR: /opt/jadx.jar",
       "",
     ].join("\n"),
     { flag: "w" },
@@ -998,8 +1000,8 @@ test("keeps a Qwen registration's variable expression out of the probe", async (
     join(home, ".qwen/settings.json"),
     JSON.stringify({
       mcpServers: {
-        rea: {
-          command: "rea",
+        magnt: {
+          command: "magnt",
           args: ["mcp"],
           env: { PATH: "${PATH}:/opt/jdk/bin" },
         },
@@ -1038,8 +1040,8 @@ test.each([["win32"], ["linux"]] as const)(
       },
       {
         GHIDRA_INSTALL_DIR: "/terminal/ghidra",
-        REA_JADX_MCP_JAR: "/terminal/jadx.jar",
-        REA_GHIDRA_STARTUP_TIMEOUT_MS: "60000",
+        MAGNT_JADX_MCP_JAR: "/terminal/jadx.jar",
+        MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "60000",
         OTHER: "kept",
       },
       platform,
@@ -1047,17 +1049,17 @@ test.each([["win32"], ["linux"]] as const)(
     if (platform === "win32") {
       expect(settings).toEqual({
         GHIDRA_INSTALL_DIR: "/opt/ghidra",
-        REA_JADX_MCP_JAR: "/opt/jadx.jar",
+        MAGNT_JADX_MCP_JAR: "/opt/jadx.jar",
         OTHER: "kept",
       });
     } else {
       expect(settings).toEqual({
         GHIDRA_INSTALL_DIR: "/terminal/ghidra",
-        REA_JADX_MCP_JAR: "/terminal/jadx.jar",
+        MAGNT_JADX_MCP_JAR: "/terminal/jadx.jar",
         ghidra_install_dir: "/opt/ghidra",
         rea_ghidra_startup_timeout_ms: undefined,
         rea_jadx_mcp_jar: "/opt/jadx.jar",
-        REA_GHIDRA_STARTUP_TIMEOUT_MS: "60000",
+        MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "60000",
         OTHER: "kept",
       });
     }
@@ -1310,14 +1312,14 @@ test.each([
           : []),
         ...(timeout?.value === undefined
           ? []
-          : [`          REA_HOPPER_STARTUP_TIMEOUT_MS: ${timeout.value}`]),
+          : [`          MAGNT_HOPPER_STARTUP_TIMEOUT_MS: ${timeout.value}`]),
       ].join("\n"),
     );
     const host = createSystemDoctorHost(
       {
         HOME: home,
         USERPROFILE: fallbackHome,
-        REA_HOPPER_STARTUP_TIMEOUT_MS: timeout?.inherited,
+        MAGNT_HOPPER_STARTUP_TIMEOUT_MS: timeout?.inherited,
       },
       undefined,
       { platform: "darwin", architecture: "arm64" },
@@ -1362,7 +1364,9 @@ test.each([
             expect.objectContaining({
               ok: timeout.classification === "healthy",
               classification: timeout.classification,
-              detail: expect.stringContaining("REA_HOPPER_STARTUP_TIMEOUT_MS"),
+              detail: expect.stringContaining(
+                "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
+              ),
             }),
           ],
     );
@@ -1379,10 +1383,10 @@ test("keeps a Qwen PATH expression unresolved for provider readiness", async () 
     join(home, ".qwen/settings.json"),
     JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           command: "node",
-          args: ["rea"],
-          env: { PATH: "${PATH}", REA_JADX_MCP_JAR: jar },
+          args: ["magnt"],
+          env: { PATH: "${PATH}", MAGNT_JADX_MCP_JAR: jar },
         },
       },
     }),
@@ -1403,7 +1407,7 @@ test("keeps a Qwen PATH expression unresolved for provider readiness", async () 
   }
 });
 
-it.each(["REA_KUNA_COMMAND", "REA_KUNA_JOBS", "USERPROFILE"] as const)(
+it.each(["MAGNT_KUNA_COMMAND", "MAGNT_KUNA_JOBS", "USERPROFILE"] as const)(
   "keeps unresolved %s unknown when it affects Kuna readiness",
   async (unknown) => {
     const home = await createTestTempDirectory("rea-dsh-kuna-unknown-");
@@ -1418,10 +1422,10 @@ it.each(["REA_KUNA_COMMAND", "REA_KUNA_JOBS", "USERPROFILE"] as const)(
         ...dshRegistrationHeader,
         ...(unknown === "USERPROFILE"
           ? ["          HOME: ''", "          USERPROFILE: !!js caller.home"]
-          : [`          REA_KUNA_CACHE_DIR: ${join(home, "cache")}`]),
-        `          REA_KUNA_COMMAND: ${unknown === "REA_KUNA_COMMAND" ? "!!js caller.command" : kuna}`,
-        ...(unknown === "REA_KUNA_JOBS"
-          ? ["          REA_KUNA_JOBS: !!js caller.jobs"]
+          : [`          MAGNT_KUNA_CACHE_DIR: ${join(home, "cache")}`]),
+        `          MAGNT_KUNA_COMMAND: ${unknown === "MAGNT_KUNA_COMMAND" ? "!!js caller.command" : kuna}`,
+        ...(unknown === "MAGNT_KUNA_JOBS"
+          ? ["          MAGNT_KUNA_JOBS: !!js caller.jobs"]
           : []),
         "",
       ].join("\n"),
@@ -1430,7 +1434,7 @@ it.each(["REA_KUNA_COMMAND", "REA_KUNA_JOBS", "USERPROFILE"] as const)(
     try {
       const inspections = await host.providerInspections?.(["dsh"]);
       expect(inspections?.find(({ id }) => id === "kuna")).toMatchObject({
-        configured: unknown === "REA_KUNA_COMMAND" ? null : true,
+        configured: unknown === "MAGNT_KUNA_COMMAND" ? null : true,
         available: null,
         checks: [expect.objectContaining({ classification: "unknown" })],
       });
@@ -1461,7 +1465,7 @@ it.each([
         "          HOME: !!js caller.home",
         `          XDG_CONFIG_HOME: ${JSON.stringify(join(home, "config"))}`,
         `          XDG_CACHE_HOME: ${JSON.stringify(absoluteCache ? cache : "relative")}`,
-        `          REA_KUNA_COMMAND: ${JSON.stringify(command)}`,
+        `          MAGNT_KUNA_COMMAND: ${JSON.stringify(command)}`,
       ].join("\n"),
     );
     const host = createSystemDoctorHost({ HOME: home }, undefined, {
@@ -1478,7 +1482,7 @@ it.each([
             name: "cache",
             ok: true,
             details: expect.objectContaining({
-              cache_root: join(cache, "rea", "kuna"),
+              cache_root: join(cache, "magnt", "kuna"),
             }),
           }),
         );
@@ -1505,8 +1509,8 @@ it("probes Kuna when only the unused client PATH is unresolved", async () => {
     [
       ...dshRegistrationHeader,
       "          PATH: !!js caller.path",
-      `          REA_KUNA_COMMAND: ${JSON.stringify(kuna)}`,
-      `          REA_KUNA_CACHE_DIR: ${JSON.stringify(join(home, "cache"))}`,
+      `          MAGNT_KUNA_COMMAND: ${JSON.stringify(kuna)}`,
+      `          MAGNT_KUNA_CACHE_DIR: ${JSON.stringify(join(home, "cache"))}`,
       "",
     ].join("\n"),
   );
@@ -1533,7 +1537,7 @@ test.skipIf(process.platform !== "win32")(
       [
         ...dshRegistrationHeader,
         "          PATH: !!js caller.path",
-        `          REA_KUNA_COMMAND: ${JSON.stringify(join(home, "kuna.exe"))}`,
+        `          MAGNT_KUNA_COMMAND: ${JSON.stringify(join(home, "kuna.exe"))}`,
         "",
       ].join("\n"),
     );
@@ -1559,7 +1563,7 @@ test.skipIf(process.platform !== "win32")(
 test.each([
   [{}, true],
   [{ HOME: "/selected/home" }, false],
-  [{ REA_KUNA_CACHE_DIR: "/selected/cache" }, false],
+  [{ MAGNT_KUNA_CACHE_DIR: "/selected/cache" }, false],
 ])(
   "tracks USERPROFILE only when Kuna's home fallback needs it: %j",
   (environment, expected) => {

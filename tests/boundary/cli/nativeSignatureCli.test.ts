@@ -46,8 +46,8 @@ describe.skipIf(process.platform !== "darwin")(
           const result = await cli.run({
             arguments: ["inspect-signature", path, "--json"],
             environment: {
-              REA_LOG_LEVEL: "silent",
-              REA_ANALYSIS_PROVIDER: "auto",
+              MAGNT_LOG_LEVEL: "silent",
+              MAGNT_ANALYSIS_PROVIDER: "auto",
             },
           });
           expect(result.exitCode).toBe(0);
@@ -70,8 +70,8 @@ describe.skipIf(process.platform !== "darwin")(
         const identifier = await cli.run({
           arguments: ["inspect-signature", program, "--json"],
           environment: {
-            REA_LOG_LEVEL: "silent",
-            REA_ANALYSIS_PROVIDER: "auto",
+            MAGNT_LOG_LEVEL: "silent",
+            MAGNT_ANALYSIS_PROVIDER: "auto",
           },
         });
         expect(identifier.json).toMatchObject({
@@ -123,8 +123,8 @@ describe.skipIf(process.platform !== "darwin" || process.arch !== "arm64")(
         const result = await cli.run({
           arguments: ["inspect-signature", program, "--json"],
           environment: {
-            REA_LOG_LEVEL: "silent",
-            REA_ANALYSIS_PROVIDER: "auto",
+            MAGNT_LOG_LEVEL: "silent",
+            MAGNT_ANALYSIS_PROVIDER: "auto",
           },
         });
         expect(result.exitCode, result.stdout).toBe(0);

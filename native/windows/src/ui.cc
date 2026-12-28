@@ -13,7 +13,7 @@
 #include <sstream>
 #include <thread>
 
-namespace rea {
+namespace magnt {
 
 namespace {
 
@@ -1654,7 +1654,7 @@ napi_value uiCall(napi_env env, const std::wstring& operation,
     auto work = std::make_unique<UiObserveWork>(env, std::move(request));
     napi_value promise = nullptr;
     check(napi_create_promise(env, &work->deferred, &promise));
-    const auto label = string(env, std::string("REA Windows native UI observation"));
+    const auto label = string(env, std::string("magnt Windows native UI observation"));
     try {
       check(napi_create_async_work(env, nullptr, label, executeUiObserve,
                                    completeUiObserve, work.get(), &work->work));

@@ -48,7 +48,7 @@ const manifestSchema = z.strictObject({
 });
 
 export const defaultDarwinHelperCacheDirectory = (home: string): string =>
-  appendCallerPath(home, "Library/Caches/rea/process-helper", "darwin");
+  appendCallerPath(home, "Library/Caches/magnt/process-helper", "darwin");
 
 export const darwinHelperCacheDirectory = (selection: {
   readonly home: string | undefined;

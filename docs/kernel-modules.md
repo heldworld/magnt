@@ -10,7 +10,7 @@ observed file sizes of `.init.text` and `.exit.text`, and an optional appended
 signature trailer. It does not require a Linux host or the `modinfo` program.
 
 ```bash
-rea inspect-kernel-module /absolute/path/to/module.ko --json
+magnt inspect-kernel-module /absolute/path/to/module.ko --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -32,7 +32,7 @@ length. `applicability` is `applicable` only for `ET_REL`. Other ELF types are
 not examined.
 
 Before treating a module as having no metadata, run
-`rea inspect-kernel-module demo.ko --json` and check `applicability`
+`magnt inspect-kernel-module demo.ko --json` and check `applicability`
 and `modinfo.status` under `normalized_result`. For example, the
 following ELF inputs can all yield no decoded key/value pairs.
 
@@ -169,8 +169,8 @@ bytes readable. For example, consider a module with one NUL-terminated
 `alias=demo` record. Compare the same entry in the two JSON results.
 
 ```sh
-rea inspect-kernel-module demo.ko --max-modinfo-value-bytes 3 --json
-rea inspect-kernel-module demo.ko --max-modinfo-value-bytes 4 --json
+magnt inspect-kernel-module demo.ko --max-modinfo-value-bytes 3 --json
+magnt inspect-kernel-module demo.ko --max-modinfo-value-bytes 4 --json
 ```
 
 At three bytes the entry has `value: null` and `omitted_fields: ["value"]`.
@@ -219,7 +219,7 @@ signature.
 gzip (`1f 8b`), xz (`fd 37 7a 58 5a 00`), and zstd (`28 b5 2f fd`) whole-file
 containers are `unsupported`. The result names `external_decompression` as the
 next probe and does not claim the payload is a kernel module. This is an external
-step, not a REA operation: neither this tool nor `extract_artifact` decodes these
+step, not a magnt operation: neither this tool nor `extract_artifact` decodes these
 containers. Use an external gzip, xz, or zstd utility to decompress into a separate
 file, then call `inspect_kernel_module` on that file to inspect the `ET_REL` image.
 
@@ -242,7 +242,7 @@ These references establish the decoded layout, not runtime verification.
 
 Run from a built checkout with Docker available. This downloads a Debian kernel
 package into a disposable container, extracts a filesystem module, decompresses
-it when necessary, and inspects it with REA. It never installs or loads that
+it when necessary, and inspects it with magnt. It never installs or loads that
 kernel module. The temporary output is outside the repository; record the
 printed package version and module digest with results.
 
@@ -269,11 +269,11 @@ esac
 cat /out/package.txt
 sha256sum /out/module.ko
 CONTAINER
-node scripts/rea.mjs inspect-kernel-module "$module_lane/module.ko" --json > "$module_lane/rea.json"
+node scripts/magnt.mjs inspect-kernel-module "$module_lane/module.ko" --json > "$module_lane/magnt.json"
 python3 - "$module_lane" <<'PY'
 import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
-report = json.loads((root / 'rea.json').read_text())['normalized_result']
+report = json.loads((root / 'magnt.json').read_text())['normalized_result']
 entries = report['modinfo']['entries']
 assert entries and all(entry['status'] == 'observed' for entry in entries)
 keys = [entry['key'] for entry in entries]
@@ -284,7 +284,7 @@ print('Artifact:', report['artifact'])
 PY
 ```
 
-`parm` and `parmtype` are retained separately by REA. Synthetic tests cover
+`parm` and `parmtype` are retained separately by magnt. Synthetic tests cover
 their generic key/value representation and all four ELF class/byte-order
 combinations. A successful real lane verifies only the selected module and
 printed fields; it does not validate certificates. This lane has not run in the

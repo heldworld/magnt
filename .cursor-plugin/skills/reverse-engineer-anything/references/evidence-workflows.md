@@ -36,7 +36,7 @@ unchanged reference or rerun a producer merely to move an existing record.
 Export before closing the session when the source must survive it.
 
 If a task needs the complete JSON of one retained record, read its
-`complete-evidence` link or `rea://evidence/<evidence_id>` once with
+`complete-evidence` link or `magnt://evidence/<evidence_id>` once with
 `resources/read` when your MCP client supports it. For selected facts, use the
 producer’s views. If the client has no resource access, page with
 `inspect_analysis_view` and `view.kind: "evidence-json"`. A read refused for
@@ -47,7 +47,7 @@ workflows that advertise `--evidence-bundle`, the same reference JSON resolves
 against one explicitly selected authenticated bundle:
 
 ```bash
-rea trace-application-feature request.json --evidence-bundle /absolute/path/evidence.json --json
+magnt trace-application-feature request.json --evidence-bundle /absolute/path/evidence.json --json
 ```
 
 This includes JavaScript traces/comparisons and runtime reconciliation, managed
@@ -141,7 +141,7 @@ or absence:
 Process captures are opt-in behavioral evidence, not a security sandbox. V3
 captures cannot be upgraded to V4; rerun the original scenario. Distinguish root
 exit from descendant settlement and require freshness when the task needs it.
-A timed-out target that must write a final report needs `finalization_ms`: REA
+A timed-out target that must write a final report needs `finalization_ms`: magnt
 sends SIGTERM to the captured root, keeps observing, and sends SIGKILL once
 only if the target has not exited by the end of the interval.
 `exit.finalization.signals` lists each attempt with its delivery result; the
@@ -175,7 +175,7 @@ checked against the recordings. The state comes only from reads before the
 first related write; types, identity and list membership are inferences. The
 view also gives each state-changing tool a write plan, served only when a later
 recorded read confirms its effect and none contradicts it.
-`rea environment-serve manifest.json --evidence capture.json` derives that
+`magnt environment-serve manifest.json --evidence capture.json` derives that
 state at startup, answers read tools from it, serves the write tools whose plan
 is served, each applying its effect to that state, and serves `data/reset`,
 `data/add` and `data/get` on `/agentenv`; other write tools are not served, and
@@ -187,7 +187,7 @@ Use `view: {kind: "environment-coverage"}` with the same rules to see what an
 environment built from a capture would serve: read tools answered from the
 state or replayed with their reason, and each write tool served or withheld
 with a hint about what to record next; it does not apply the serve-time
-catalog and state size checks. `rea environment-build <capture.har> <dir>`
+catalog and state size checks. `magnt environment-build <capture.har> <dir>`
 inspects, projects and exports in one step and prints the same coverage, or
 `null` when the bundle serves replay.
 

@@ -34,9 +34,9 @@ cliTest.for([
       ],
       environment: {
         HOME: root,
-        REA_LOG_LEVEL: "silent",
-        REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
-          prefix: join(await realpath(root), ".rea-write-"),
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+          prefix: join(await realpath(root), ".magnt-write-"),
           marker,
           hardlink_failure: code,
         }),

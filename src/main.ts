@@ -112,7 +112,7 @@ export const run = async (
   ] as const)
     if (failure !== undefined)
       dependencies.writeStderr(
-        `${provider} is unavailable until its settings are corrected; other REA tools still work. ${projectAnalysisError(failure).message}\n`,
+        `${provider} is unavailable until its settings are corrected; other magnt tools still work. ${projectAnalysisError(failure).message}\n`,
       );
   if (
     RECORDED_MCP_CATALOG_SHA256 !== undefined &&

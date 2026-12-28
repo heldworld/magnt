@@ -336,7 +336,7 @@ const comparisonFixture = async (profile: "compact") => {
     clientIdentity: { name: "source-view", version: "1" },
     schemaValidator: schemaValidation,
     serverOptions: {
-      environment: { ...process.env, REA_MCP_INPUT_SCHEMA_PROFILE: profile },
+      environment: { ...process.env, MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile },
     },
   });
   expect(session.recordEvidence(application.value).ok).toBe(true);

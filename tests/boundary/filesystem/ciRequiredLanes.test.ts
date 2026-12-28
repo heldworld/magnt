@@ -229,7 +229,7 @@ it.skipIf(process.platform === "win32").each([
   async (release, fallback, statuses, exit) => {
     const step = z.object({
       run: z.string(),
-      env: z.object({ REA_NOBLE_AZURE_FALLBACK: z.string() }),
+      env: z.object({ MAGNT_NOBLE_AZURE_FALLBACK: z.string() }),
     });
     const { run, env } = z
       .object({ runs: z.object({ steps: z.tuple([step]) }) })
@@ -271,7 +271,7 @@ it.skipIf(process.platform === "win32").each([
         env: {
           fixture_etc: etc,
           fixture_statuses: statuses.join(" "),
-          REA_NOBLE_AZURE_FALLBACK: env.REA_NOBLE_AZURE_FALLBACK.replace(
+          MAGNT_NOBLE_AZURE_FALLBACK: env.MAGNT_NOBLE_AZURE_FALLBACK.replace(
             /^\$\{\{\s*inputs\.noble-azure-fallback\s*\}\}$/u,
             fallback,
           ),
@@ -414,15 +414,16 @@ it.skipIf(process.platform === "win32").each([
       );
     const matches = steps.filter(
       ({ run }) =>
-        run?.includes("REA_OS_RELEASE") && run.includes("REA_APT_SOURCES_ROOT"),
+        run?.includes("MAGNT_OS_RELEASE") &&
+        run.includes("MAGNT_APT_SOURCES_ROOT"),
     );
     const provision = matches[0]?.run;
     if (matches.length !== 1 || !provision)
       throw new Error("Expected exactly one recorded-crash APT step");
     const mock = `
       mode=$1
-      REA_OS_RELEASE=$2
-      REA_APT_SOURCES_ROOT=$3
+      MAGNT_OS_RELEASE=$2
+      MAGNT_APT_SOURCES_ROOT=$3
       default_archive=$4
       export TMPDIR="$5"
       refresh_calls=0
@@ -467,7 +468,7 @@ it.skipIf(process.platform === "win32").each([
             if [[ $mode == download ]]; then return 124; fi
             if [[ $mode == noble-download-fail ]]; then return 100; fi
             if [[ $mode == noble-download-fallback ]] &&
-              ! grep -Fq azure.archive.ubuntu.com "$REA_APT_SOURCES_ROOT/sources.list.d/ubuntu.sources"; then
+              ! grep -Fq azure.archive.ubuntu.com "$MAGNT_APT_SOURCES_ROOT/sources.list.d/ubuntu.sources"; then
               printf "verified package" > "$archives/dependency.deb" || return 96
               SECONDS=$((SECONDS + 100))
               return 100
@@ -1312,7 +1313,7 @@ it("retains and uploads the verified package only on full Linux x64 runs", async
   for (const step of [verifier, upload])
     expect(step["continue-on-error"] ?? false).toBe(false);
   const path = z.string().min(1).parse(upload.with?.path);
-  const directory = verifier.env?.REA_VERIFIED_PACKAGE_DIRECTORY?.trim();
+  const directory = verifier.env?.MAGNT_VERIFIED_PACKAGE_DIRECTORY?.trim();
   expect(directory ?? "").toMatch(/^\$\{\{.*\}\}$/su);
 
   for (const [platform, architecture, writer] of [
@@ -1385,7 +1386,7 @@ it("matches Windows test coverage using the case-insensitive checkout path", asy
   const reportDirectory = join(root, ".cache/ci-windows-test-report");
   await mkdir(reportDirectory, { recursive: true });
   const reportPath = join(reportDirectory, "test-timings.json");
-  const windowsRoot = "D:\\a\\rea\\rea";
+  const windowsRoot = "D:\\a\\magnt\\magnt";
   const jobs = {
     changes: {
       result: "success",
@@ -1519,7 +1520,7 @@ it("runs a selected PR subset in planner-owned groups and still gates it", async
   expect(selected?.env).toEqual({
     MATRIX_SHARD: "${{ matrix.shard }}",
     CI_TEST_SELECTION: "${{ needs.changes.outputs.test_selection }}",
-    REA_CI_TEST_HISTORY_DIRECTORY: ".cache/ci-test-history",
+    MAGNT_CI_TEST_HISTORY_DIRECTORY: ".cache/ci-test-history",
   });
 
   const planned = await gateOutputs(["code"]);
@@ -1928,7 +1929,7 @@ it("requires every client schema engine and adds meta-validation only for full b
   expect(steps.indexOf(restore)).toBeLessThan(steps.indexOf(check));
   expect(steps.indexOf(save)).toBeGreaterThan(steps.indexOf(check));
   expect(check["continue-on-error"] ?? false).toBe(false);
-  expect(check.env?.REA_REQUIRE_SCHEMA_ENGINES).toBe("1");
+  expect(check.env?.MAGNT_REQUIRE_SCHEMA_ENGINES).toBe("1");
   const options = check.env?.SCHEMA_CHECK_OPTIONS?.trim();
   expect(options).toMatch(/^\$\{\{.*\}\}$/su);
 
@@ -1959,7 +1960,7 @@ it("requires every client schema engine and adds meta-validation only for full b
     const mock = `
       PATH=/dev/null
       node() {
-        printf '%s\\0' "$REA_REQUIRE_SCHEMA_ENGINES" "$GOCACHE" "$@"
+        printf '%s\\0' "$MAGNT_REQUIRE_SCHEMA_ENGINES" "$GOCACHE" "$@"
         return "$fixture_exit"
       }
     `;

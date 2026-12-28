@@ -28,11 +28,11 @@ const service = \`
 export class FridaInstrumentationService {
   async listProcesses() { return { ok: true, value: { processes: [{ pid: 41, name: 'selected' }] } }; }
   async instrument() {
-    const pid = process.env.REA_PROBE_KIND === 'missing' ? undefined : ['correct', 'wrong-marker'].includes(process.env.REA_PROBE_KIND) ? 41 : 42;
-    return { ok: true, value: { cleanupError: null, evidence: { normalized_result: { pid, messages: [{ type: 'send', payload: { rea_frida_verification: 'ok', pid: process.env.REA_PROBE_KIND === 'wrong-marker' ? 42 : pid } }] } } } };
+    const pid = process.env.MAGNT_PROBE_KIND === 'missing' ? undefined : ['correct', 'wrong-marker'].includes(process.env.MAGNT_PROBE_KIND) ? 41 : 42;
+    return { ok: true, value: { cleanupError: null, evidence: { normalized_result: { pid, messages: [{ type: 'send', payload: { rea_frida_verification: 'ok', pid: process.env.MAGNT_PROBE_KIND === 'wrong-marker' ? 42 : pid } }] } } } };
   }
 }\`;
-const manager = \`export class FridaInstrumentationManager { async closeAll() { if (process.env.REA_PROBE_KIND === 'cleanup') throw new AggregateError([new Error('controlled EACCES removing the Frida fixture')], 'Frida cleanup failed'); } }\`;
+const manager = \`export class FridaInstrumentationManager { async closeAll() { if (process.env.MAGNT_PROBE_KIND === 'cleanup') throw new AggregateError([new Error('controlled EACCES removing the Frida fixture')], 'Frida cleanup failed'); } }\`;
 registerHooks({ resolve(specifier, context, next) {
   if (context.parentURL?.endsWith('/scripts/verify-frida.mjs')) {
     if (specifier.endsWith('/FridaInstrumentationService.js')) return { shortCircuit: true, url: 'data:text/javascript,' + encodeURIComponent(service) };
@@ -51,7 +51,7 @@ registerHooks({ resolve(specifier, context, next) {
         "scripts/verify-frida.mjs",
         ...(remote ? ["--address", "127.0.0.1:27042", "--pid", "41"] : []),
       ],
-      { env: { ...process.env, REA_PROBE_KIND: kind }, timeout: 10_000 },
+      { env: { ...process.env, MAGNT_PROBE_KIND: kind }, timeout: 10_000 },
     );
   for (const [kind, remote, message] of [
     ["missing", false, "Frida returned no valid target PID"],

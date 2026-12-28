@@ -1,16 +1,16 @@
 # Website observation with CDP
 
-Captured Debugger sources can be exported for REA's existing static JavaScript
+Captured Debugger sources can be exported for magnt's existing static JavaScript
 analysis with `export_web_scripts`. See [captured website scripts](website-script-export.md)
 for the capture options, source mappings, and browser/local resolution limits.
 Use [captured module relationships](website-module-trace.md) to resolve one
 exported script's native imports under an explicit URL/import-map context.
 
-REA can attach to a user-owned Chrome-family browser through the Chrome DevTools Protocol (CDP) and produce bounded Evidence about an existing page. This is a passive reverse-engineering capability, not a general browser automation or remote-control surface.
+magnt can attach to a user-owned Chrome-family browser through the Chrome DevTools Protocol (CDP) and produce bounded Evidence about an existing page. This is a passive reverse-engineering capability, not a general browser automation or remote-control surface.
 
 For request/response bodies and traffic debugging, see
 [Fiddler Everywhere captures and MCP](web-network-captures.md#reading-fiddler-captures-saz).
-Inspect native SAZ or HAR 1.2 offline with REA, or connect Everywhere's separate MCP server.
+Inspect native SAZ or HAR 1.2 offline with magnt, or connect Everywhere's separate MCP server.
 
 HTTP discovery and browser WebSocket inputs require an explicit port. An
 explicit default `:80` remains valid and is retained in the canonical endpoint;
@@ -21,8 +21,8 @@ authority are validated independently before selection and connection.
 
 ## Shipped surfaces
 
-- `list_browser_targets` / `rea list-browser-targets` discovers all eligible page targets at the endpoint by default, with an optional exact-origin filter.
-- `inspect_web_page` / `rea inspect-web-page` captures DOM structure, accessibility nodes, scripts, resources, safe response/DOM metadata, attach-window network and console metadata, WebSocket frame sizes, workers, quota, and optionally selected storage key names, redacted storage-content fingerprints, or script sources.
+- `list_browser_targets` / `magnt list-browser-targets` discovers all eligible page targets at the endpoint by default, with an optional exact-origin filter.
+- `inspect_web_page` / `magnt inspect-web-page` captures DOM structure, accessibility nodes, scripts, resources, safe response/DOM metadata, attach-window network and console metadata, WebSocket frame sizes, workers, quota, and optionally selected storage key names, redacted storage-content fingerprints, or script sources.
   An MCP call that omits `detail` returns the capture inline when its Evidence
   fits the [agent result budget](../../reference/limits-and-recovery.md#agent-result-budget). A larger capture is retained, and the call returns a
   summary with the small sections and counts. On a local page with 2,000 list
@@ -40,7 +40,7 @@ authority are validated independently before selection and connection.
   `{"kind":"retained-evidence","evidence_id":...}` in `compare_web_captures`
   instead of resending it; either the summary's or the complete record's ID
   works.
-- `analyze_web_bundle` / `rea analyze-web-bundle` parses page script artifacts without execution and derives chunk edges, route and endpoint candidates, vendor fingerprints, static WebMCP declarations, and optionally source-map/original-source evidence. Its analysis and completeness cover page scripts only. Worker target selection belongs to `inspect_web_page`; worker source and runtime evidence can be inspected and exported but is not included in static bundle analysis.
+- `analyze_web_bundle` / `magnt analyze-web-bundle` parses page script artifacts without execution and derives chunk edges, route and endpoint candidates, vendor fingerprints, static WebMCP declarations, and optionally source-map/original-source evidence. Its analysis and completeness cover page scripts only. Worker target selection belongs to `inspect_web_page`; worker source and runtime evidence can be inspected and exported but is not included in static bundle analysis.
   When looking for request URLs, check both `normalized_result.observations.endpoints`
   and `normalized_result.inferences`. For example, in an uncalled function
   with a `client` parameter, `fetch("/native")` puts `/native` in the first
@@ -57,10 +57,10 @@ authority are validated independently before selection and connection.
   A chunk edge `specifier` keeps the written text without URL username/password
   userinfo. When the userinfo cannot be cut from the written text, an absolute
   URL is recorded in its parsed form and any other edge is omitted.
-- `observe_web_session` / `rea observe-web-session` arms an observation window of the requested duration for an external user action and records ordered reload, SPA navigation, redirect, failure, lifecycle, and target-termination metadata.
-- `discover_webmcp_tools` / `rea discover-webmcp-tools` uses the experimental CDP WebMCP domain to return observed in-scope registrations and their complete observed `input_schema` declaration and canonical `input_schema_sha256` digest inline. Declarations are untrusted JSON data, including declared types, required fields, enums, examples and reference URLs. REA does not resolve schema references. An omitted optional `inputSchema` is a valid parameterless registration, represented by null schema and digest. Registrations with the same name and URL in distinct observed frames retain separate identities. `tool_key` includes the observed frame ID; it is not a stable identity across navigation or browser sessions. Same-frame registration updates replace that owner only, and removal leaves other owners intact. Declared `readOnly`, `untrustedContent`, `consequential`, and `autosubmit` annotation hints are reported per registration: `true`/`false` are declared values, `null` means the declaration did not provide the hint in that capture, and a missing `consequential` key means the observed annotation was invalid, so the hint was not recorded. Consult discovery completeness and exclusions to distinguish these cases. Malformed annotation values or registration stacks retain the registration with incomplete coverage and an `invalid_protocol_value` exclusion. Other malformed protocol payloads can fail discovery explicitly. REA never exposes `WebMCP.invokeTool`.
+- `observe_web_session` / `magnt observe-web-session` arms an observation window of the requested duration for an external user action and records ordered reload, SPA navigation, redirect, failure, lifecycle, and target-termination metadata.
+- `discover_webmcp_tools` / `magnt discover-webmcp-tools` uses the experimental CDP WebMCP domain to return observed in-scope registrations and their complete observed `input_schema` declaration and canonical `input_schema_sha256` digest inline. Declarations are untrusted JSON data, including declared types, required fields, enums, examples and reference URLs. magnt does not resolve schema references. An omitted optional `inputSchema` is a valid parameterless registration, represented by null schema and digest. Registrations with the same name and URL in distinct observed frames retain separate identities. `tool_key` includes the observed frame ID; it is not a stable identity across navigation or browser sessions. Same-frame registration updates replace that owner only, and removal leaves other owners intact. Declared `readOnly`, `untrustedContent`, `consequential`, and `autosubmit` annotation hints are reported per registration: `true`/`false` are declared values, `null` means the declaration did not provide the hint in that capture, and a missing `consequential` key means the observed annotation was invalid, so the hint was not recorded. Consult discovery completeness and exclusions to distinguish these cases. Malformed annotation values or registration stacks retain the registration with incomplete coverage and an `invalid_protocol_value` exclusion. Other malformed protocol payloads can fail discovery explicitly. magnt never exposes `WebMCP.invokeTool`.
 
-- `compare_web_captures` / `rea compare-web-captures` compares passive captures or exact-step-aligned browser scenarios. Scenario results commit reproducible literal normalization and expose alignment failures plus artifact-level action, screenshot, DOM, accessibility, URL, history, storage, and event differences. Missing or truncated evidence is never treated as equivalence. A passive-capture dimension that changed under incomplete coverage keeps a non-null `reason`, and its `total_changes` is a lower bound rather than an exact total.
+- `compare_web_captures` / `magnt compare-web-captures` compares passive captures or exact-step-aligned browser scenarios. Scenario results commit reproducible literal normalization and expose alignment failures plus artifact-level action, screenshot, DOM, accessibility, URL, history, storage, and event differences. Missing or truncated evidence is never treated as equivalence. A passive-capture dimension that changed under incomplete coverage keeps a non-null `reason`, and its `total_changes` is a lower bound rather than an exact total.
 
 For a compact route query, select `detail: "summary"` and a
 `view: {kind: "javascript-routes", collection: "routes", limit: 20}`. The
@@ -130,7 +130,7 @@ with a `missing_argument` issue for each side's `inspection` field.
 ```sh
 jq -e '{inspection: .normalized_result}' before.json > before-page.json &&
   jq -e '{inspection: .normalized_result}' after.json > after-page.json &&
-  rea compare-web-captures before-page.json after-page.json --json
+  magnt compare-web-captures before-page.json after-page.json --json
 ```
 
 If the same script declares a map on another origin and only one
@@ -162,8 +162,8 @@ the same omission rule as repeated HTTP samples. WebMCP dropped-tool counts also
 prevent equality, and two incomplete owner inventories cannot prove tool
 correspondence merely from their different retained registrations.
 
-- `capture_web_screenshot` / `rea capture-web-screenshot` returns a content-addressed visible-viewport PNG.
-- `compare_web_screenshots` / `rea compare-web-screenshots` performs bounded local PNG pixel comparison without OCR or external services. A `different` result also lists where pixels changed; see [Changed regions](#changed-regions).
+- `capture_web_screenshot` / `magnt capture-web-screenshot` returns a content-addressed visible-viewport PNG.
+- `compare_web_screenshots` / `magnt compare-web-screenshots` performs bounded local PNG pixel comparison without OCR or external services. A `different` result also lists where pixels changed; see [Changed regions](#changed-regions).
 - The CLI comparison commands accept captures and screenshot artifacts as
   inline JSON or JSON file paths. Use files for screenshot artifacts and
   scenario captures, whose embedded PNG bytes can exceed the host's
@@ -240,7 +240,7 @@ containing pixels whose RGBA channel delta exceeds `channel_threshold`.
 Coordinates are integer PNG pixels from the top-left, not CSS pixels; rectangles
 use `{x, y, width, height}` with exclusive right/bottom edges.
 
-If you saved two `rea capture-web-screenshot --json` replies as `before.json`
+If you saved two `magnt capture-web-screenshot --json` replies as `before.json`
 and `after.json`, extract each PNG artifact first. Passing the complete
 Evidence records to `compare-web-screenshots` returns `invalid_request`.
 For example, with `jq`:
@@ -248,7 +248,7 @@ For example, with `jq`:
 ```bash
 jq -e '.normalized_result.artifact' before.json > before-artifact.json &&
   jq -e '.normalized_result.artifact' after.json > after-artifact.json &&
-  rea compare-web-screenshots before-artifact.json after-artifact.json \
+  magnt compare-web-screenshots before-artifact.json after-artifact.json \
     --regions '[{"x":40,"y":80,"width":240,"height":160}]' \
     --channel-threshold 2 --json
 ```
@@ -296,7 +296,7 @@ are never silently truncated; a work refusal reports the effective budget,
 required visits and the option to change on the next call.
 
 Run `npm run verify:browser:screenshot-regions` with an absolute
-`REA_BROWSER_EXECUTABLE`. The owned Chromium fixture checks layout, text, color,
+`MAGNT_BROWSER_EXECUTABLE`. The owned Chromium fixture checks layout, text, color,
 missing elements, local repair, unchanged regions and click/keyboard transitions
 through public CLI/MCP comparisons at desktop/mobile sizes and device scale 2.
 
@@ -360,9 +360,9 @@ origin `file://`. HTTP(S) pages keep their own `allowed_origins` scope beside
 them.
 
 ```bash
-rea list-browser-targets http://127.0.0.1:9222 \
+magnt list-browser-targets http://127.0.0.1:9222 \
   --allowed-file-paths /Users/me/site/index.html --json
-rea capture-web-screenshot http://127.0.0.1:9222 TARGET_ID \
+magnt capture-web-screenshot http://127.0.0.1:9222 TARGET_ID \
   --allowed-file-paths /Users/me/site/index.html --json
 ```
 
@@ -371,7 +371,7 @@ titles and URLs. `--allowed-file-paths` only controls admission of file
 pages. To narrow the HTTP(S) results as well, supply both filters:
 
 ```bash
-rea list-browser-targets http://127.0.0.1:9222 \
+magnt list-browser-targets http://127.0.0.1:9222 \
   --allowed-file-paths /Users/me/site/index.html \
   --allowed-origins http://127.0.0.1:3000 --json
 ```
@@ -381,12 +381,12 @@ With those two pages open, another file contributes to
 `excluded.disallowed_origin`.
 
 A capture of a file page records `document_file` with the path, SHA-256 and
-size of the companion file in REA's local filesystem, read after the capture.
+size of the companion file in magnt's local filesystem, read after the capture.
 The browser may use a different filesystem, even through a loopback CDP
 endpoint. This digest does not prove which bytes the browser loaded.
-A change to the file between page load and hashing is not detected. A file REA cannot read, or a path that is
+A change to the file between page load and hashing is not detected. A file magnt cannot read, or a path that is
 not a regular file such as a named pipe, leaves the digest `null` with a
-limitation; REA does not wait on a pipe. A file that grows, shrinks or is
+limitation; magnt does not wait on a pipe. A file that grows, shrinks or is
 replaced while it is hashed also leaves the digest `null`. If closing the file
 fails after hashing, the digest is kept, a limitation says so, and the browser
 provider closes the file again when it shuts down. Cancelling while the file is hashed
@@ -413,11 +413,11 @@ suppress pauses with `Debugger.setSkipAllPauses` or resume the target. Their
 lack of explicit pause commands does not guarantee uninterrupted execution.
 
 CDP attachment is not a guarantee that the browser preserves all state.
-Chromium can clear another client's `navigator.platform` emulation when REA's
+Chromium can clear another client's `navigator.platform` emulation when magnt's
 page session disconnects, even if that session sent no emulation commands.
 This affects page inspection, bundle capture, session observation, screenshots,
 WebMCP discovery, and Electron page inspection; target listing alone does not
-attach a page session. REA cannot read the other client's complete
+attach a page session. magnt cannot read the other client's complete
 user-agent/client-hint configuration and does not replay guessed settings.
 Use a disposable browser when preserving externally configured emulation is
 required, or have the owning client reapply its complete configuration afterward.
@@ -438,7 +438,7 @@ google-chrome \
   http://127.0.0.1:3000
 ```
 
-REA does not launch, own, or terminate this browser. Use a dedicated profile and stop it yourself when the investigation is complete. Do not expose the debugging port on a non-loopback interface.
+magnt does not launch, own, or terminate this browser. Use a dedicated profile and stop it yourself when the investigation is complete. Do not expose the debugging port on a non-loopback interface.
 
 Other Chromium-family browsers, such as Chromium or Brave, work the same way
 with the same two flags. On macOS, run the executable inside the application
@@ -447,7 +447,7 @@ bundle, for example
 `"/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"`. Fedora installs
 Chromium as `chromium-browser`.
 
-REA attaches through the browser's HTTP discovery endpoint on a loopback port,
+magnt attaches through the browser's HTTP discovery endpoint on a loopback port,
 or, for some passive tools, through a
 [browser socket](#browsers-without-http-discovery). Connection failures report
 `endpoint_unreachable`; a reachable HTTP service that returns a non-200 or
@@ -461,7 +461,7 @@ restart the browser.
 On Linux, a reachable but locked desktop keyring can stall Chrome before its
 first navigation. For a dedicated investigation profile, add
 `--password-store=basic` to bypass that keyring. Empty or placeholder frame URLs
-then describe an unloaded page; REA continues to require an allowed, committed
+then describe an unloaded page; magnt continues to require an allowed, committed
 URL. See [the startup investigation](https://github.com/morluto/rea/issues/1384#issuecomment-6093781686).
 
 ### Browsers without HTTP discovery
@@ -476,11 +476,11 @@ in an existing profile.
 For such a browser, pass the browser socket instead of the HTTP endpoint:
 
 ```bash
-rea list-browser-targets "ws://127.0.0.1:9222/devtools/browser/<id>"
+magnt list-browser-targets "ws://127.0.0.1:9222/devtools/browser/<id>"
 ```
 
 Chrome writes the port and the `/devtools/browser/<id>` path to the
-`DevToolsActivePort` file in its user data directory. REA does not read that
+`DevToolsActivePort` file in its user data directory. magnt does not read that
 file for you.
 
 - `list_browser_targets`, `inspect_web_page`, `analyze_web_bundle`,
@@ -518,7 +518,7 @@ file for you.
   the origins you are investigating.
 
 A browser driven only through `--remote-debugging-pipe` or a vendor's private
-automation channel has neither endpoint, and REA cannot attach to it. To
+automation channel has neither endpoint, and magnt cannot attach to it. To
 inspect such a page, reproduce it in a Chromium-family browser started with
 `--remote-debugging-port`.
 
@@ -547,8 +547,8 @@ Pass the endpoint and selected target for each call. An origin filter is
 optional and narrows the target set.
 
 ```bash
-rea list-browser-targets http://127.0.0.1:9222 --json
-rea inspect-web-page http://127.0.0.1:9222 TARGET_ID \
+magnt list-browser-targets http://127.0.0.1:9222 --json
+magnt inspect-web-page http://127.0.0.1:9222 TARGET_ID \
   --observation-ms 1000 \
   --json
 ```
@@ -561,11 +561,11 @@ collection early. `window_elapsed` identifies completion of the requested wait.
 Static bundle analysis and a user-driven observation window are separate operations:
 
 ```bash
-rea analyze-web-bundle http://127.0.0.1:9222 TARGET_ID \
+magnt analyze-web-bundle http://127.0.0.1:9222 TARGET_ID \
   --json
-rea observe-web-session http://127.0.0.1:9222 TARGET_ID \
+magnt observe-web-session http://127.0.0.1:9222 TARGET_ID \
   --observation-ms 10000 --json
-rea discover-webmcp-tools http://127.0.0.1:9222 TARGET_ID \
+magnt discover-webmcp-tools http://127.0.0.1:9222 TARGET_ID \
   --json
 ```
 
@@ -612,16 +612,16 @@ registered tools reflect what the protocol delivered. If an in-scope subframe
 already exists when discovery attaches, `webmcp_tools` remains attach-limited:
 Chromium replay may omit its older registrations. Later live registrations
 retain their frame ownership but do not establish recovery of those missing
-descriptors. REA does not reload, evaluate, or invoke tools to fill that gap.
+descriptors. magnt does not reload, evaluate, or invoke tools to fill that gap.
 
 Passive page inspection observes one CDP page session. Chromium can put child
 iframes in separate processes and omit their documents from that session's frame
-tree, DOM, accessibility tree, scripts and resources. REA checks the browser target
+tree, DOM, accessibility tree, scripts and resources. magnt checks the browser target
 inventory and marks those sections and their derived metadata/source maps
 attach-limited when it finds an unobserved child-frame target. Missing target
 inventory or unattributed iframe targets also leave that coverage unknown. The
 capture retains its observed facts and explains the gap; capture comparison
-cannot report those incomplete dimensions as unchanged. REA does not attach to
+cannot report those incomplete dimensions as unchanged. magnt does not attach to
 the child targets to fill the gap. Electron page inspection applies the same
 rule to its frame, DOM, script and resource sections. WebMCP discovery also
 leaves tool-registration coverage attach-limited for these omitted child targets.
@@ -629,7 +629,7 @@ leaves tool-registration coverage attach-limited for these omitted child targets
 Accessibility names/descriptions, console primitive text, JSON body shapes, WebSocket shapes, script content, and storage key names are selected independently:
 
 ```bash
-rea inspect-web-page http://127.0.0.1:9222 TARGET_ID \
+magnt inspect-web-page http://127.0.0.1:9222 TARGET_ID \
   --include-accessibility-text \
   --include-console-text \
   --include-json-body-shapes \
@@ -644,7 +644,7 @@ Accessibility text, script content, query values, and explicitly requested primi
 Screenshot capture returns the complete visible viewport as an inline image artifact:
 
 ```bash
-rea capture-web-screenshot http://127.0.0.1:9222 TARGET_ID \
+magnt capture-web-screenshot http://127.0.0.1:9222 TARGET_ID \
   --json
 ```
 
@@ -663,9 +663,9 @@ Collection budgets can omit records. Check the omission fields for the capture y
 window, and CDP protocol limits still apply; any incomplete or truncated values
 are reported in the result.
 
-Call `list_browser_targets` first because target IDs are browser-instance-specific. REA rechecks the selected target's current type and origin immediately before attaching. Without an origin filter, discovery lists all eligible pages; an individual capture defaults to the selected page's current origin.
+Call `list_browser_targets` first because target IDs are browser-instance-specific. magnt rechecks the selected target's current type and origin immediately before attaching. Without an origin filter, discovery lists all eligible pages; an individual capture defaults to the selected page's current origin.
 
-REA establishes a main-frame origin boundary before enabling Runtime, Debugger, or Network observation, rechecks it before document capture, and validates it again afterward. If the main frame navigates during final capture, REA discards the mixed result and returns `target_changed`.
+magnt establishes a main-frame origin boundary before enabling Runtime, Debugger, or Network observation, rechecks it before document capture, and validates it again afterward. If the main frame navigates during final capture, magnt discards the mixed result and returns `target_changed`.
 An observed navigation also takes precedence over failures from stale
 document reads, such as a script ID invalidated by reload; cancellation remains
 cancellation. Retry after navigation settles, or refresh target discovery if
@@ -683,7 +683,7 @@ main frame.
 
 The web-session timeline uses CDP monotonic seconds where the event producer
 provides a comparable timestamp; absent or invalid timestamps are `null` rather
-than a synthetic zero. After enabling the Page domain, REA buffers timeline
+than a synthetic zero. After enabling the Page domain, magnt buffers timeline
 events through preparation and clock sampling. Timestamped rows describe
 events after the sampled boundary; earlier requests can still identify a
 document load failure that occurs inside the window. A buffered event without a
@@ -720,7 +720,7 @@ instead of guessing scope. Armed timeline rows keep a separate counter.
 Each row counts its retained strings plus a fixed overhead for its numbers.
 That counter defaults to the same 8 MiB (`browser.timeline_retained_bytes`).
 One call can pass `timeline_retained_bytes` (CLI `--timeline-retained-bytes`).
-A running REA changes the default for later calls with
+A running magnt changes the default for later calls with
 `update_analysis_settings`. The range is 1 to `Number.MAX_SAFE_INTEGER`.
 A row that does not fit fails the observation with `payload_limit` and
 `details.limit`, and does not return a shorter timeline.
@@ -774,10 +774,10 @@ The allowance has no runtime override. Protocol messages and JSON input parsing
 remain subject to their separate transport admission; this output allowance does
 not bound the whole process heap.
 
-REA retains local observation data and removes only URL userinfo credentials, explicitly declared scenario secrets, and values from structured credential/storage fields:
+magnt retains local observation data and removes only URL userinfo credentials, explicitly declared scenario secrets, and values from structured credential/storage fields:
 
 - URL observations preserve the complete local URL, including query values, fragments, duplicate parameters, and their order. Only username/password userinfo is removed; malformed original URL strings remain available with `origin: null`.
-- DOM snapshots retain node types, node names, value lengths, and attribute names, but not text or attribute values. `dom.node_value_length_unit` is `utf16-code-units` for web observations and applies to every node's `node_value_length`; it counts JavaScript string code units, not Unicode code points or UTF-8 bytes. Electron observations declare `utf8-bytes` instead. A snapshot without the unit is malformed; REA does not infer a unit or convert stored lengths.
+- DOM snapshots retain node types, node names, value lengths, and attribute names, but not text or attribute values. `dom.node_value_length_unit` is `utf16-code-units` for web observations and applies to every node's `node_value_length`; it counts JavaScript string code units, not Unicode code points or UTF-8 bytes. Electron observations declare `utf8-bytes` instead. A snapshot without the unit is malformed; magnt does not infer a unit or convert stored lengths.
 - Supported DOM URL attributes are projected separately as resolved destinations. Empty `action` on HTML or XHTML forms and empty `formaction` on HTML or XHTML submit controls resolve to the document URL; other relative URL attributes resolve against the captured document base.
   In `inspect-web-page --detail complete --json`, check
   `normalized_result.metadata.dom_urls[].destination_scope` when `url` is
@@ -887,7 +887,7 @@ defaults to 30000 and, after response cleanup completes, is an item limitation, 
 controls are also available as CLI flags with hyphenated names. Worker protocol
 and result byte budgets have no runtime override.
 
-One web-bundle capture/analysis is admitted per REA process at a time. Completed
+One web-bundle capture/analysis is admitted per magnt process at a time. Completed
 script results share an 8 MiB serialized transfer budget, with host heap
 reservation checked before decoding and validating another result.
 When the host reservation is what reaches zero, the failure names that heap
@@ -905,7 +905,7 @@ old-space flags; Bun ignores them. Windows Bun instead uses an owned process
 commit limit with a 512 MiB runtime reserve; other Bun hosts have no enforced
 memory limit. An allocation failure before that Windows limit is reported as
 reached still names the configured limit and says it was not reached. These
-bounds do not establish an aggregate host-memory limit across other REA
+bounds do not establish an aggregate host-memory limit across other magnt
 operations or external processes.
 
 Resource-tree inventories distinguish a valid empty `resources` array from a
@@ -941,7 +941,7 @@ budget. A stalled handshake or command reports
 `provider_timeout` and names `command_timeout_ms` only when that operation
 accepts it; caller cancellation still reports cancellation. WebSocket messages
 remain subject to the [64 MiB limit](#request-boundary), which has no runtime
-override. REA does
+override. magnt does
 not impose a message-count or pending-command quota. On cancellation, it closes
 only its own WebSocket,
 waiting up to one second before terminating it. Malformed unsolicited events
@@ -950,7 +950,7 @@ commands fail closed. A correlated reply's session ID must match the command's
 selected session. An optional method is unavailable only when the browser
 rejects it as unknown; other command rejections retain their reported failure.
 
-Network and console coverage starts only after REA attaches and enables the relevant CDP domains. `prior_activity_available` is always `false`; absence from these arrays is not evidence that an event never occurred. Scripts are different: scripts the page parsed before REA attached are still reported under `scripts`. A page that loaded before attach can therefore list its scripts while `network.requests` lacks the requests that fetched them. If CDP reuses a request ID without supplying redirect metadata, REA retains the predecessor observation and marks network coverage incomplete.
+Network and console coverage starts only after magnt attaches and enables the relevant CDP domains. `prior_activity_available` is always `false`; absence from these arrays is not evidence that an event never occurred. Scripts are different: scripts the page parsed before magnt attached are still reported under `scripts`. A page that loaded before attach can therefore list its scripts while `network.requests` lacks the requests that fetched them. If CDP reuses a request ID without supplying redirect metadata, magnt retains the predecessor observation and marks network coverage incomplete.
 
 Source maps are not fetched by inspection. Bundle analysis fetches them only when `fetch_source_maps` is selected, with exact-origin redirect checks and no credentials, cookies, or referrer. A script that declares its map inline (`sourceMappingURL=data:…`) needs no fetch: passive inventory reports its `source_map_url` as `data:` without the encoded map, bundle analysis decodes the declaration locally under the same `source_map_limits`, original sources resolve against the script URL, and the item reports `declared_url: "data:"` and `effective_url: null` with an `inline-data-url-bytes` response identity when one is retained. Each fetch operation uses `source_map_fetch_timeout_ms` (default 30000) and a default 64 MiB aggregate streamed-response budget across redirects. Select `source_map_limits.fetch_bytes` to change byte admission for the next call. After response cleanup completes, a fetch overrun is an item limitation, not a thrown analysis timeout. Pending or failed response cleanup instead returns an error retaining its owner. A deadline or byte-limit failure remains explicitly unavailable and makes bundle completeness partial. Source-map decoding defaults to 64 MiB for raw resolved identities and 32 MiB for aggregate inline evidence; `source_map_limits.fetch_bytes` and `source_map_limits.output_bytes` own those independent admissions. Failed maps preserve their failure context when it fits; if another context cannot fit, collection stops with the full requested count, the returned processed count, and an explicit unknown-results limitation. Retained mappings and original sources are returned inline. See [source-location limits](web-source-location.md) for the structural decoder bounds. Original source artifacts with `.ts`, `.tsx`, `.mts`, or `.cts` suffixes carry `text/typescript`; other source names retain `text/javascript`.
 
@@ -998,12 +998,12 @@ validation.
 
 ## Non-goals and threat model
 
-The browser provider deliberately does not expose generic CDP commands, `Runtime.evaluate`, WebMCP invocation, navigation, input, downloads, page closure, or browser closure. Screenshot capture is the sole pixel surface and returns an image only when requested. REA disables the domains it enabled, detaches the target session, and closes only its own WebSocket.
-Discovery and attachment errors remain primary if closing REA's socket also
+The browser provider deliberately does not expose generic CDP commands, `Runtime.evaluate`, WebMCP invocation, navigation, input, downloads, page closure, or browser closure. Screenshot capture is the sole pixel surface and returns an image only when requested. magnt disables the domains it enabled, detaches the target session, and closes only its own WebSocket.
+Discovery and attachment errors remain primary if closing magnt's socket also
 fails. The cleanup failure is reported alongside the original command failure;
 it cannot replace the operation diagnostic.
 
-This feature is not a browser sandbox or network containment mechanism. The attached page and browser continue running with their existing privileges and may make external requests independently of REA. CDP gives deep access to the selected browser profile, so use a dedicated profile, include only origins you intend to inspect, and treat other same-user processes as outside this boundary.
+This feature is not a browser sandbox or network containment mechanism. The attached page and browser continue running with their existing privileges and may make external requests independently of magnt. CDP gives deep access to the selected browser profile, so use a dedicated profile, include only origins you intend to inspect, and treat other same-user processes as outside this boundary.
 
 Response metadata normalizes a `Referrer-Policy` fallback list to its last recognized nonempty policy, including mixed-case tokens. Unknown policy names are skipped; malformed token syntax and lists without a recognized policy remain `null`. This reports the response's declared policy, not the effective policy of a document or an inferred browser default.
 
@@ -1050,7 +1050,7 @@ To observe one explicitly, supply its known target ID:
 The CLI equivalent adds `--worker-target-ids SHARED_WORKER_ID`.
 
 Worker runtime attachment requires a browser-level CDP WebSocket. With a direct
-page transport, REA retains available worker inventory and explicit selections,
+page transport, magnt retains available worker inventory and explicit selections,
 but reports worker scripts and network requests as unavailable with a transport
 limitation. It does not issue browser attachment commands on that page socket.
 Explicit selection retains unknown page ownership and still enforces the allowed
@@ -1074,7 +1074,7 @@ Workers omitted for unknown page ownership contribute to the aggregate coverage
 counts. Runtime matching uses the retained observations.
 Worker requests are scoped to that worker; request IDs must not be joined across
 worker sessions. Worker attachments and domains are released on completion,
-failure and cancellation; REA does not terminate workers or the user-owned page.
+failure and cancellation; magnt does not terminate workers or the user-owned page.
 Worker capture uses the existing runtime limits (8 MiB observed event metadata,
 32 MiB retained source), with an explicit failure rather than silent truncation.
 Worker source reads are serialized across sessions. A worker that detaches during

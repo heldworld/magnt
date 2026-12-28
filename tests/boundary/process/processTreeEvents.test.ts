@@ -109,7 +109,7 @@ const connect = async () => {
   });
   const server = createServer(
     { kind: "session", session },
-    { environment: { REA_MCP_MAX_INPUT_ELEMENTS: "4096" } },
+    { environment: { MAGNT_MCP_MAX_INPUT_ELEMENTS: "4096" } },
   );
   const client = new Client(
     { name: "process-tree-events", version: "1" },
@@ -134,7 +134,7 @@ const connect = async () => {
 const cli = async (...args: readonly string[]): Promise<Evidence> => {
   const { stdout } = await exec(
     process.execPath,
-    ["scripts/rea.mjs", ...args, "--json"],
+    ["scripts/magnt.mjs", ...args, "--json"],
     { timeout: 30_000, maxBuffer: 32 * 1_024 * 1_024 },
   );
   return parseEvidence(JSON.parse(stdout));

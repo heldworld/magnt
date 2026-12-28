@@ -67,7 +67,7 @@ export const fakeGhidraSessionInfo = ({
   timedOut,
   existingProject = false,
 }) => ({
-  name: "REA Ghidra bridge",
+  name: "magnt Ghidra bridge",
   run_id: runId,
   profile_digest: profileDigest,
   provider: { id: "ghidra", version: providerVersion },

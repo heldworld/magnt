@@ -46,7 +46,7 @@ export const JAVASCRIPT_APPLICATION_VERSION_COMPARISON_EXAMPLE =
         unknownTarget("derived-from-linked-evidence"),
         {
           id: "rea-javascript-runtime-reconciliation",
-          name: "REA JavaScript runtime reconciliation",
+          name: "magnt JavaScript runtime reconciliation",
           version: "1",
         },
         {
@@ -112,7 +112,7 @@ export const SOURCE_TO_BUNDLE_COMPARISON_EXAMPLE = {
     manifests: [],
     vcs: { kind: "none", head: null, dirty: null },
     provenance: {
-      importer: "rea",
+      importer: "magnt",
       importer_version: "1",
       caller: "contract-example",
     },

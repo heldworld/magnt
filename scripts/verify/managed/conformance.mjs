@@ -427,12 +427,12 @@ const { completionReportInput, finalReport } = await withVerifierFixture(
         ...(ilspyOracle === null ? [] : ["ilspy-reconstruction-oracle"]),
       ],
       managedAppManifest: {
-        env: "REA_MANAGED_APP_MANIFEST_PATH",
+        env: "MAGNT_MANAGED_APP_MANIFEST_PATH",
         selfTest: manifestSelfTest,
         operator: operatorManifest ?? { configured: false },
       },
       ilspyOracle: ilspyOracle ?? {
-        env: "REA_ILSPY_CMD_PATH",
+        env: "MAGNT_ILSPY_CMD_PATH",
         configured: false,
       },
     };

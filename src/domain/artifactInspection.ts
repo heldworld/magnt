@@ -835,7 +835,7 @@ const directoryMemberProbes = (
         {
           operation: "analyze_javascript_application",
           rationale:
-            "Recover the application's JavaScript graph. Hermes bytecode bundles are reported as present but unanalyzed; REA recognizes them and does not decompile them.",
+            "Recover the application's JavaScript graph. Hermes bytecode bundles are reported as present but unanalyzed; magnt recognizes them and does not decompile them.",
           authority: "ast-static-analysis",
         },
       ]

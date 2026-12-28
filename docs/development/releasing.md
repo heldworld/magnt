@@ -1,4 +1,4 @@
-# Releasing REA
+# Releasing magnt
 
 Pushes to main automatically open or refresh a Release Please PR with the next
 version and changelog. The required `CI required` check runs full qualification
@@ -98,9 +98,9 @@ success or failure without replacing your shell's own trap.
   python3 -m venv "$work/engines"
   "$work/engines/bin/pip" install --require-hashes \
     -r scripts/verify/advertised-schemas/requirements.txt
-  REA_REQUIRE_SCHEMA_ENGINES=1 REA_SCHEMA_ENGINES_PYTHON="$work/engines/bin/python" \
+  MAGNT_REQUIRE_SCHEMA_ENGINES=1 MAGNT_SCHEMA_ENGINES_PYTHON="$work/engines/bin/python" \
     node scripts/verify-advertised-schemas.mjs --complete \
-    --package-root="$work/prefix/node_modules/rea-agents"
+    --package-root="$work/prefix/node_modules/magnt"
 )
 ```
 
@@ -221,7 +221,7 @@ already-applied patch fails closed.
 
 ## Contributor-aware release notes
 
-Use [the rea-changelog-update skill](https://github.com/morluto/rea/blob/main/.agents/skills/rea-changelog-update/SKILL.md)
+Use [the magnt-changelog-update skill](https://github.com/morluto/rea/blob/main/.agents/skills/magnt-changelog-update/SKILL.md)
 to turn the bot draft into grouped Highlights, Changes, and Fixes with inline
 `Thanks @...` credit. `npm run release:notes -- inventory` collects the full
 selected Git range and paginated GitHub PR/author/closing-issue metadata;
@@ -243,7 +243,7 @@ and checkpoint checks. The contribution inventory is a reviewed snapshot, not
 a signed attestation; the offline checker verifies local range coverage and
 credit consistency, not GitHub's authorship independently.
 
-Before editing the live PR, add `rea:release-notes-finalized` to prevent ordinary
+Before editing the live PR, add `magnt:release-notes-finalized` to prevent ordinary
 main-push proposals from overwriting the editorial notes. Wait for any already
 running proposal to finish. The guard applies to main-push automation; do not
 run manual checkpoint preparation over finalized notes. Remove the label to
@@ -298,7 +298,7 @@ registry metadata or changelog disagrees with that version before creating a tag
 Before publishing a candidate, review its changelog's breaking changes and the
 migration notes for the release being prepared.
 
-REA uses Release Please's `always-bump-minor` strategy: every release increments
+magnt uses Release Please's `always-bump-minor` strategy: every release increments
 minor and resets patch, including releases with breaking changes. For example,
 the next release after 6.0.0 is 6.1.0. Version numbers use the SemVer format,
 but a minor increment does not promise backward compatibility.
@@ -461,14 +461,14 @@ server declaration (`.codex-plugin/mcp.json`), the Cursor Marketplace manifest
 (`.cursor-plugin/plugin.json`) and server pin (`mcp.json`), both
 marketplaces (`.claude-plugin/marketplace.json` and
 `.agents/plugins/marketplace.json`), the GitHub Actions example
-(`examples/github-actions/rea-analysis.yml`), and the versioned documentation
+(`examples/github-actions/magnt-analysis.yml`), and the versioned documentation
 examples. Run `npm run docs:generate`, `npm run docs:check`, and the release configuration
 tests against the combined tree. After the merge, verify that the released
 tag is an ancestor of main:
 
 ```bash
 git fetch origin main --tags
-git merge-base --is-ancestor rea-agents-5.0.0 origin/main
+git merge-base --is-ancestor magnt-5.0.0 origin/main
 ```
 
 Close the superseded main proposal before merging the synchronization PR.

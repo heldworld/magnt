@@ -45,7 +45,7 @@ it.runIf(supportedHost)(
     let rootRemovalAllowed = false;
     let releaseFixture: (() => Promise<void>) | undefined;
     const provider = new PwntoolsLayoutProvider(
-      { REA_PWNTOOLS_PYTHON: process.execPath },
+      { MAGNT_PWNTOOLS_PYTHON: process.execPath },
       async (input) => {
         launches++;
         ownedPath = input.cwd ?? "";
@@ -163,7 +163,7 @@ it.runIf(supportedHost)(
       prefix: "owned-",
     });
     const provider = new PwntoolsLayoutProvider(
-      { REA_PWNTOOLS_PYTHON: process.execPath },
+      { MAGNT_PWNTOOLS_PYTHON: process.execPath },
       async (input) => {
         launches++;
         return spawnOwnedProviderProcess({
@@ -220,7 +220,7 @@ it.runIf(supportedHost)(
     const launch = phaseGate();
     let launches = 0;
     const provider = new PwntoolsLayoutProvider(
-      { REA_PWNTOOLS_PYTHON: process.execPath },
+      { MAGNT_PWNTOOLS_PYTHON: process.execPath },
       async (input) => {
         launches++;
         await launch.hold();

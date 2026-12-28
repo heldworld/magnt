@@ -39,7 +39,7 @@ const startRizinWithProvider = async (
   manager: RizinDebugSessionManager;
   sessionId: string | undefined;
 }> => {
-  const manager = createRizinTestManager({ REA_RIZIN_COMMAND: provider });
+  const manager = createRizinTestManager({ MAGNT_RIZIN_COMMAND: provider });
   managers.push(manager);
   const started = await manager.start({
     path: "/tmp/fixture.bin",
@@ -58,7 +58,7 @@ const startRizinWithOwnedStop = async (
 ) => {
   let debuggerProcess: ProviderProcessHandle | undefined;
   const manager = new RizinDebugSessionManager(
-    { ...process.env, REA_RIZIN_COMMAND: provider, ...environment },
+    { ...process.env, MAGNT_RIZIN_COMMAND: provider, ...environment },
     {
       platform: "linux",
       spawnProcess: async (options) => {
@@ -205,7 +205,7 @@ it("refuses a Rizin start made after closeAll began as owner-closed, keeping a c
 
 it("keeps persistent Rizin sessions unavailable on Windows", async () => {
   const rizin = await createRizinTestManager(
-    { REA_RIZIN_COMMAND: "/missing/rizin" },
+    { MAGNT_RIZIN_COMMAND: "/missing/rizin" },
     { platform: "win32" },
   ).start({
     path: "/tmp/fixture.bin",
@@ -228,7 +228,7 @@ it.skipIf(process.platform === "win32")(
       },
     });
     const manager = createRizinTestManager(
-      { REA_RIZIN_COMMAND: "injected-rizin" },
+      { MAGNT_RIZIN_COMMAND: "injected-rizin" },
       { spawnProcess: injected.spawnProcess },
     );
     managers.push(manager);
@@ -259,7 +259,7 @@ it.skipIf(process.platform === "win32")(
       startup: (control) => control.output("partial startup diagnostic"),
     });
     const manager = createRizinTestManager(
-      { REA_RIZIN_COMMAND: "injected-rizin" },
+      { MAGNT_RIZIN_COMMAND: "injected-rizin" },
       { spawnProcess: injected.spawnProcess, startupTimeoutMs: 25 },
     );
     managers.push(manager);
@@ -433,7 +433,7 @@ it.skipIf(process.platform === "win32")(
       rizinCommandLoop(`if (!line.startsWith("!echo ")) process.stdout.write("command output\\0");
 else process.stdout.write(line.slice(6) + "\\0");`),
     );
-    const manager = createRizinTestManager({ REA_RIZIN_COMMAND: provider });
+    const manager = createRizinTestManager({ MAGNT_RIZIN_COMMAND: provider });
     managers.push(manager);
     const callerSelectedPath = "./relative/../fixture.bin";
     const resolvedPath = absoluteCallerPath(callerSelectedPath);
@@ -580,7 +580,7 @@ if (line === "dc") blocked = true;`)}
 setInterval(() => {}, 1000);`,
     );
     const { manager, sessionId } = await startRizinWithOwnedStop(provider, {
-      REA_DEBUGGER_COMMAND_DEADLINE_MS: "50",
+      MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "50",
     });
 
     const result = await manager.execute(sessionId, "dc");
@@ -621,7 +621,7 @@ if (line === "dc") blocked = true;`)}
 setInterval(() => {}, 1000);`,
     );
     const { manager, sessionId } = await startRizinWithOwnedStop(provider, {
-      REA_DEBUGGER_COMMAND_DEADLINE_MS: "2000",
+      MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "2000",
     });
 
     const executed = manager.execute(sessionId, "dc");
@@ -664,13 +664,13 @@ it.skipIf(process.platform !== "linux")(
       `import { writeFile } from "node:fs/promises";
 await writeFile(${JSON.stringify(pidPath)}, String(process.pid));
 ${rizinCommandLoop(`if (line === "slow") continue;
-if (line.startsWith("!echo __REA_COMMAND_COMPLETE_")) continue;
+if (line.startsWith("!echo __MAGNT_COMMAND_COMPLETE_")) continue;
 if (line.startsWith("!echo ")) process.stdout.write(line.slice(6) + "\\0");
 else if (line === "olj") process.stdout.write("[]\\0");`)}
 setInterval(() => {}, 1000);`,
     );
     const { manager, sessionId } = await startRizinWithOwnedStop(provider, {
-      REA_DEBUGGER_COMMAND_DEADLINE_MS: "50",
+      MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "50",
     });
 
     const result = await manager.execute(sessionId, "slow");
@@ -711,8 +711,8 @@ ${rizinCommandLoop(`if (line === "slow") {
 else if (line.startsWith("!echo ") && !stalled) process.stdout.write(line.slice(6) + "\\n\\0");`)}`,
     );
     const manager = createRizinTestManager({
-      REA_RIZIN_COMMAND: provider,
-      REA_DEBUGGER_COMMAND_DEADLINE_MS: "5000",
+      MAGNT_RIZIN_COMMAND: provider,
+      MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "5000",
     });
     managers.push(manager);
     const callerSelectedPath = "./cancelled/../fixture.bin";
@@ -766,7 +766,7 @@ process.stdout.write("\\0");
 process.stdin.resume();`,
     );
     const manager = createRizinTestManager({
-      REA_RIZIN_COMMAND: provider,
+      MAGNT_RIZIN_COMMAND: provider,
     });
     managers.push(manager);
     const started = await manager.start({
@@ -795,7 +795,7 @@ it.skipIf(process.platform === "win32")(
     await chmod(provider, 0o700);
     const rizinSpawn = phaseArrival();
     const manager = createRizinTestManager(
-      { REA_RIZIN_COMMAND: provider },
+      { MAGNT_RIZIN_COMMAND: provider },
       {
         spawnProcess: async (options) => {
           const launched = await spawnOwnedProviderProcess(options);
@@ -844,7 +844,7 @@ ${rizinCommandLoop(`if (line === "exit-now") {
     );
     let writerObserved = false;
     const manager = createRizinTestManager(
-      { REA_RIZIN_COMMAND: provider },
+      { MAGNT_RIZIN_COMMAND: provider },
       {
         stopProcess: async () => {
           const writerPid = Number(await readFile(writerPidPath, "utf8"));

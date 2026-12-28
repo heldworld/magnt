@@ -19,13 +19,13 @@ const CURSOR_BINDINGS = {
       "document",
     ],
     remediation:
-      "Select the original target, analysis profile or Ghidra project, pattern, mask, bounds, and document. When a saved project was used, start REA with the same REA_GHIDRA_PROJECT_PATH and REA_GHIDRA_PROGRAM_NAME. Or start a new search without the cursor. Do not repeat the unchanged call.",
+      "Select the original target, analysis profile or Ghidra project, pattern, mask, bounds, and document. When a saved project was used, start magnt with the same MAGNT_GHIDRA_PROJECT_PATH and MAGNT_GHIDRA_PROGRAM_NAME. Or start a new search without the cursor. Do not repeat the unchanged call.",
   },
   instruction_search_cursor_mismatch: {
     operation: "search_instructions",
     boundTo: ["target", "analysis_profile", "query", "scope", "document"],
     remediation:
-      "Select the original target, analysis profile or Ghidra project, query (mnemonic, operand, scalar, scalar_mask, mode and case_sensitive), scope (procedure, start and end), and document. When a saved project was used, start REA with the same REA_GHIDRA_PROJECT_PATH and REA_GHIDRA_PROGRAM_NAME. Or start a new search without the cursor. Do not repeat the unchanged call.",
+      "Select the original target, analysis profile or Ghidra project, query (mnemonic, operand, scalar, scalar_mask, mode and case_sensitive), scope (procedure, start and end), and document. When a saved project was used, start magnt with the same MAGNT_GHIDRA_PROJECT_PATH and MAGNT_GHIDRA_PROGRAM_NAME. Or start a new search without the cursor. Do not repeat the unchanged call.",
   },
 } as const;
 

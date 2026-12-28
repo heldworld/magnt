@@ -24,7 +24,7 @@ export const clientConfigurationFile = (
   client: Client,
   command: readonly string[],
 ) => {
-  const backup = `${client.configPath}.rea.backup`;
+  const backup = `${client.configPath}.magnt.backup`;
   return {
     home,
     client,

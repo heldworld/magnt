@@ -92,13 +92,16 @@ if (values["expect-timeout"])
     );
 const environment = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "auto",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "auto",
   HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
 };
 const transport = await createOwnedMcpStdioTransport({
   command: process.execPath,
-  arguments: [fileURLToPath(new URL("../../rea.mjs", import.meta.url)), "mcp"],
+  arguments: [
+    fileURLToPath(new URL("../../magnt.mjs", import.meta.url)),
+    "mcp",
+  ],
   hostEnvironment: getDefaultEnvironment(),
   env: environment,
   expectedCommand: null,
@@ -363,7 +366,7 @@ await withVerifierCleanup(async () => {
     const result = await ownedCommand(
       process.execPath,
       [
-        fileURLToPath(new URL("../../rea.mjs", import.meta.url)),
+        fileURLToPath(new URL("../../magnt.mjs", import.meta.url)),
         "trace-application-feature",
         request,
         "--json",

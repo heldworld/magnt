@@ -11,7 +11,7 @@
 #include <sstream>
 #include <utility>
 
-namespace rea {
+namespace magnt {
 
 namespace {
 
@@ -823,7 +823,7 @@ napi_value processSampleCall(napi_env env, const std::wstring& operation,
     napi_value promise = nullptr;
     check(napi_create_promise(env, &work->deferred, &promise));
     const auto label =
-        string(env, std::string("REA Windows read-only process sampling"));
+        string(env, std::string("magnt Windows read-only process sampling"));
     try {
       check(napi_create_async_work(env, nullptr, label, executeProcessSampleWork,
                                    completeProcessSampleWork, work.get(),

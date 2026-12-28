@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>REA FAQ: Setup, Updates and Troubleshooting</title>
+    <title>magnt FAQ: Setup, Updates and Troubleshooting</title>
     <meta
       name="description"
-      content="Answers to common REA questions: installation, updates, analysis tools, coding agents, troubleshooting and sharing examples."
+      content="Answers to common magnt questions: installation, updates, analysis tools, coding agents, troubleshooting and sharing examples."
     />
     <!-- website:theme:start -->
     <meta name="theme-color" content="#0b0e11" />
@@ -91,12 +91,12 @@
     <link rel="alternate" hreflang="x-default" href="https://rea.tools/faq/" />
     <!-- website:languages:end -->
     <meta property="og:type" content="website" />
-    <link rel="apple-touch-icon" href="../assets/rea-icon.png" />
-    <meta property="og:site_name" content="REA" />
+    <link rel="apple-touch-icon" href="../assets/magnt-icon.png" />
+    <meta property="og:site_name" content="magnt" />
     <!-- prettier-ignore -->
-    <meta property="og:title" content="REA FAQ: Setup, Updates and Troubleshooting" />
+    <meta property="og:title" content="magnt FAQ: Setup, Updates and Troubleshooting" />
     <!-- prettier-ignore -->
-    <meta property="og:description" content="Answers to common REA questions: installation, updates, analysis tools, coding agents, troubleshooting and sharing examples." />
+    <meta property="og:description" content="Answers to common magnt questions: installation, updates, analysis tools, coding agents, troubleshooting and sharing examples." />
     <!-- prettier-ignore -->
     <meta property="og:url" content="https://rea.tools/faq/" />
     <!-- prettier-ignore -->
@@ -110,20 +110,20 @@
     <!-- prettier-ignore -->
     <meta
       property="og:image:alt"
-      content="Blue REA lettering beside disassembly, hex data and an agent workflow."
+      content="Blue magnt lettering beside disassembly, hex data and an agent workflow."
     />
-    <link rel="icon" sizes="192x192" href="../assets/rea-icon.png" />
+    <link rel="icon" sizes="192x192" href="../assets/magnt-icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- prettier-ignore -->
-    <meta name="twitter:title" content="REA FAQ: Setup, Updates and Troubleshooting" />
+    <meta name="twitter:title" content="magnt FAQ: Setup, Updates and Troubleshooting" />
     <!-- prettier-ignore -->
-    <meta name="twitter:description" content="Answers to common REA questions: installation, updates, analysis tools, coding agents, troubleshooting and sharing examples." />
+    <meta name="twitter:description" content="Answers to common magnt questions: installation, updates, analysis tools, coding agents, troubleshooting and sharing examples." />
     <!-- prettier-ignore -->
     <meta name="twitter:image" content="https://rea.tools/assets/rea-social-card.png" />
     <!-- prettier-ignore -->
     <meta
       name="twitter:image:alt"
-      content="Blue REA lettering beside disassembly, hex data and an agent workflow."
+      content="Blue magnt lettering beside disassembly, hex data and an agent workflow."
     />
     <!-- website:sharing:end -->
     <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml" />
@@ -135,8 +135,8 @@
     <!-- prettier-ignore -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="../" aria-label="REA home"
-          ><span class="brand-name">REA</span
+        <a class="brand" href="../" aria-label="magnt home"
+          ><span class="brand-name">magnt</span
           ><span class="brand-caption" data-i18n-skip>Reverse Engineer Anything</span></a
         >
         <nav class="navigation" aria-label="Main navigation">
@@ -160,8 +160,8 @@
           <a
             class="nav-github"
             href="https://github.com/morluto/rea"
-            aria-label="REA on GitHub"
-            title="REA on GitHub"
+            aria-label="magnt on GitHub"
+            title="magnt on GitHub"
           >
             <svg
               width="22"
@@ -192,8 +192,8 @@
           <a
             class="nav-discord"
             href="https://discord.gg/GkcryMnJDM"
-            aria-label="Join REA on Discord"
-            title="Join REA on Discord"
+            aria-label="Join magnt on Discord"
+            title="Join magnt on Discord"
           >
             <svg
               width="22"
@@ -211,8 +211,8 @@
           <a
             class="nav-x"
             href="https://x.com/intent/follow?screen_name=reatools"
-            aria-label="Follow REA on X"
-            title="Follow REA on X"
+            aria-label="Follow magnt on X"
+            title="Follow magnt on X"
           >
             <svg
               width="18"
@@ -234,7 +234,7 @@
     <main id="main" class="container">
       <div class="page-heading">
         <p class="breadcrumb"><a href="../">Home</a> / FAQ</p>
-        <h1>REA FAQ.</h1>
+        <h1>magnt FAQ.</h1>
         <p class="lede">Setup, updates, analysis and troubleshooting.</p>
       </div>
       <div class="article-layout">
@@ -250,13 +250,13 @@
         <article
           class="article"
           data-faq
-          aria-label="Frequently asked questions about REA"
+          aria-label="Frequently asked questions about magnt"
         >
           <section class="article-section" id="setup">
             <h2>Setup and updates</h2>
             <div class="faq-list">
               <details class="faq-item" id="install">
-                <summary>How do I install REA?</summary>
+                <summary>How do I install magnt?</summary>
                 <p>
                   With <span translate="no">Node.js</span> and npm available,
                   run setup, choose your coding agent and review the proposed
@@ -269,48 +269,48 @@
                       class="copy-button"
                       type="button"
                       data-copy="faq-setup"
-                      aria-label="Copy REA setup command"
+                      aria-label="Copy magnt setup command"
                     >
                       Copy
                     </button>
                   </div>
-                  <pre><code id="faq-setup">npx rea-agents setup</code></pre>
+                  <pre><code id="faq-setup">npx magnt setup</code></pre>
                 </div>
                 <p>
-                  Setup registers REA's MCP connection and installs the matching
-                  investigation skill. Restart your agent when it finishes, then
-                  give it a target path and a question.
+                  Setup registers magnt's MCP connection and installs the
+                  matching investigation skill. Restart your agent when it
+                  finishes, then give it a target path and a question.
                   <a href="../get-started/">Follow the setup guide</a> for
                   prerequisites and your first analysis.
                 </p>
               </details>
               <details class="faq-item" id="official">
-                <summary>Where do I get REA safely?</summary>
+                <summary>Where do I get magnt safely?</summary>
                 <p>
-                  REA comes from three official places: the
+                  magnt comes from three official places: the
                   <a href="https://github.com/morluto/rea">morluto/rea</a>
                   repository on GitHub, the
-                  <a href="https://www.npmjs.com/package/rea-agents"
-                    ><span translate="no">rea-agents</span></a
+                  <a href="https://www.npmjs.com/package/magnt"
+                    ><span translate="no">magnt</span></a
                   >
                   package on npm, and this website. You install it by running
-                  <code>npx rea-agents setup</code>. Agent plugin marketplaces
-                  and the MCP Registry install the same npm package.
+                  <code>npx magnt setup</code>. Agent plugin marketplaces and
+                  the MCP Registry install the same npm package.
                 </p>
                 <p>
-                  There is no REA <code>.exe</code> or app to download. Treat
+                  There is no magnt <code>.exe</code> or app to download. Treat
                   any other download, or a copied repository with a similar
                   name, as unofficial.
                 </p>
               </details>
               <details class="faq-item" id="free">
-                <summary>Is REA free?</summary>
+                <summary>Is magnt free?</summary>
                 <p>
-                  Yes. REA is open source under the MIT license. You use your
+                  Yes. magnt is open source under the MIT license. You use your
                   own coding agent and pay for its model as usual.
                 </p>
                 <p>
-                  For native apps, Ghidra is free, and REA also works with
+                  For native apps, Ghidra is free, and magnt also works with
                   Hopper's free demo mode, which has limits set by Hopper's
                   maker. IDA Free also works through a separate free plugin,
                   with your app open in IDA; its decompiler runs in Hex-Rays'
@@ -322,7 +322,7 @@
                 <summary>Do I need to know how to code?</summary>
                 <p>
                   No. You ask your agent questions in plain words, and it uses
-                  REA to look inside the app. You do need to install an agent
+                  magnt to look inside the app. You do need to install an agent
                   and paste a few commands, and the setup guide walks you
                   through each one.
                 </p>
@@ -334,9 +334,9 @@
                 </p>
               </details>
               <details class="faq-item" id="platforms">
-                <summary>Does REA work on Windows, macOS and Linux?</summary>
+                <summary>Does magnt work on Windows, macOS and Linux?</summary>
                 <p>
-                  Yes. The analysis tools REA works with differ by system:
+                  Yes. The analysis tools magnt works with differ by system:
                   <span translate="no">Hopper</span> runs on macOS and Linux,
                   and <span translate="no">Ghidra</span> support on Windows is
                   experimental. A few kinds of analysis need Linux.
@@ -349,7 +349,7 @@
                 </p>
               </details>
               <details class="faq-item" id="agents">
-                <summary>Which coding agents can use REA?</summary>
+                <summary>Which coding agents can use magnt?</summary>
                 <p>
                   Any agent that supports local MCP servers. Setup includes
                   Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI,
@@ -369,7 +369,7 @@
                   <span translate="no">Claude Code</span> or
                   <span translate="no">Claude Desktop</span> if you use Claude,
                   or <span translate="no">OpenCode</span> if you want to choose
-                  the AI model yourself. REA works the same way in each.
+                  the AI model yourself. magnt works the same way in each.
                 </p>
                 <p>
                   <a href="../guides/new-to-ai-agents/#pick"
@@ -378,9 +378,9 @@
                 </p>
               </details>
               <details class="faq-item" id="update">
-                <summary>How do I update REA?</summary>
+                <summary>How do I update magnt?</summary>
                 <p>
-                  REA releases frequently, including bug fixes. If you set up
+                  magnt releases frequently, including bug fixes. If you set up
                   your agent with <code>npx</code>, run setup again:
                 </p>
                 <div class="code-block">
@@ -395,12 +395,12 @@
                       Copy
                     </button>
                   </div>
-                  <pre><code id="faq-update-agent">npx rea-agents@latest setup</code></pre>
+                  <pre><code id="faq-update-agent">npx magnt@latest setup</code></pre>
                 </div>
                 <p>
                   Review the changes and restart your agent. Running setup again
                   points your agent at the new release. You can also ask your
-                  agent to update REA for you.
+                  agent to update magnt for you.
                 </p>
                 <p>If you installed the CLI with npm:</p>
                 <div class="code-block">
@@ -410,42 +410,42 @@
                       class="copy-button"
                       type="button"
                       data-copy="faq-update-cli"
-                      aria-label="Copy REA update command"
+                      aria-label="Copy magnt update command"
                     >
                       Copy
                     </button>
                   </div>
-                  <pre><code id="faq-update-cli">rea update</code></pre>
+                  <pre><code id="faq-update-cli">magnt update</code></pre>
                 </div>
                 <p>
                   Follow the setup refresh command printed by the update. For
                   one-off CLI commands, use
-                  <code>npx -y rea-agents@latest</code> followed by the command.
+                  <code>npx -y magnt@latest</code> followed by the command.
                 </p>
               </details>
               <details class="faq-item" id="remove">
-                <summary>How do I remove REA?</summary>
+                <summary>How do I remove magnt?</summary>
                 <p>Run this in a terminal, then restart your agent:</p>
                 <div class="code-block">
                   <div class="code-header">
-                    <span>Terminal · remove REA</span
+                    <span>Terminal · remove magnt</span
                     ><button
                       class="copy-button"
                       type="button"
                       data-copy="faq-uninstall"
-                      aria-label="Copy REA removal command"
+                      aria-label="Copy magnt removal command"
                     >
                       Copy
                     </button>
                   </div>
-                  <pre><code id="faq-uninstall">npx -y rea-agents@latest uninstall</code></pre>
+                  <pre><code id="faq-uninstall">npx -y magnt@latest uninstall</code></pre>
                 </div>
                 <p>
-                  It removes REA's connection to your agents and its skill
+                  It removes magnt's connection to your agents and its skill
                   files. It keeps <span translate="no">Hopper</span>,
                   <span translate="no">Node.js</span>, your other tools and the
                   results you saved. Add <code>--purge-data</code> to also
-                  delete REA's cache.
+                  delete magnt's cache.
                 </p>
               </details>
               <details class="faq-item" id="skill">
@@ -454,9 +454,9 @@
                 </summary>
                 <p>
                   The skill gives your agent investigation instructions. Run
-                  <a href="#install">REA setup</a> to connect the MCP server and
-                  install the matching skill, then restart your agent so it can
-                  call the tools.
+                  <a href="#install">magnt setup</a> to connect the MCP server
+                  and install the matching skill, then restart your agent so it
+                  can call the tools.
                 </p>
               </details>
             </div>
@@ -466,7 +466,7 @@
             <h2>Analysis</h2>
             <div class="faq-list">
               <details class="faq-item" id="targets">
-                <summary>What can I analyze with REA?</summary>
+                <summary>What can I analyze with magnt?</summary>
                 <p>Start with the kind of software you have:</p>
                 <ul>
                   <li>
@@ -485,7 +485,7 @@
                   </li>
                 </ul>
                 <p>
-                  REA also has workflows for managed assemblies, Android APKs,
+                  magnt also has workflows for managed assemblies, Android APKs,
                   firmware and packaged resources.
                   <a href="../showcase/">See the case studies</a> for worked
                   investigations.
@@ -506,7 +506,7 @@
                 </p>
               </details>
               <details class="faq-item" id="cli">
-                <summary>Can I use REA without a coding agent?</summary>
+                <summary>Can I use magnt without a coding agent?</summary>
                 <p>
                   Yes. The CLI uses the same analysis workflows. For a local
                   JavaScript or Electron app:
@@ -518,12 +518,12 @@
                       class="copy-button"
                       type="button"
                       data-copy="faq-cli-analysis"
-                      aria-label="Copy REA CLI analysis command"
+                      aria-label="Copy magnt CLI analysis command"
                     >
                       Copy
                     </button>
                   </div>
-                  <pre><code id="faq-cli-analysis">npx -y rea-agents@latest analyze-javascript-application \
+                  <pre><code id="faq-cli-analysis">npx -y magnt@latest analyze-javascript-application \
   /absolute/path/to/app --json</code></pre>
                 </div>
                 <p>
@@ -533,10 +533,10 @@
                 </p>
               </details>
               <details class="faq-item" id="code">
-                <summary>Does REA recover the original source code?</summary>
+                <summary>Does magnt recover the original source code?</summary>
                 <p>
                   No. Compiled apps don't contain their original source code.
-                  REA returns what can be read from the app: assembly and
+                  magnt returns what can be read from the app: assembly and
                   pseudocode for native apps, and modules and source locations
                   for JavaScript.
                 </p>
@@ -555,20 +555,21 @@
               </details>
               <details class="faq-item" id="different">
                 <summary>
-                  How is REA different from asking my agent to use Ghidra, or
+                  How is magnt different from asking my agent to use Ghidra, or
                   from a Ghidra or IDA MCP server?
                 </summary>
                 <p>
-                  Those connect your agent to one tool. REA gives your agent one
-                  set of tools for native apps (through Hopper, Ghidra or IDA),
-                  JavaScript and Electron apps, websites, Android apps and .NET.
+                  Those connect your agent to one tool. magnt gives your agent
+                  one set of tools for native apps (through Hopper, Ghidra or
+                  IDA), JavaScript and Electron apps, websites, Android apps and
+                  .NET.
                 </p>
                 <p>
                   Its answers say where each finding came from and what it could
-                  not check, and setup connects REA to your agent for you. You
+                  not check, and setup connects magnt to your agent for you. You
                   can keep asking follow-up questions in the same conversation.
                   <a href="../guides/ghidra-ida-ai-agent/"
-                    >Use Ghidra or IDA with REA</a
+                    >Use Ghidra or IDA with magnt</a
                   >.
                 </p>
               </details>
@@ -584,10 +585,12 @@
                 </p>
               </details>
               <details class="faq-item" id="protection">
-                <summary>Can REA crack apps or remove copy protection?</summary>
+                <summary>
+                  Can magnt crack apps or remove copy protection?
+                </summary>
                 <p>
-                  No. REA reads and observes programs to explain how they work.
-                  It doesn't change them or break copy protection.
+                  No. magnt reads and observes programs to explain how they
+                  work. It doesn't change them or break copy protection.
                 </p>
               </details>
               <details class="faq-item" id="untrusted">
@@ -628,7 +631,7 @@
                   <p class="terminal-prompt">
                     <span class="prompt-symbol" aria-hidden="true">›</span
                     ><span id="faq-analysis-prompt"
-                      >Use REA to analyze
+                      >Use magnt to analyze
                       <span translate="no">/absolute/path/to/app</span> and
                       explain how it exports data. Show the relevant code and
                       source locations.</span
@@ -648,9 +651,9 @@
             <h2>Troubleshooting</h2>
             <div class="faq-list">
               <details class="faq-item" id="connection">
-                <summary>Why can't my agent see the REA tools?</summary>
+                <summary>Why can't my agent see the magnt tools?</summary>
                 <p>
-                  Restart or reconnect your agent after setup. Check its REA
+                  Restart or reconnect your agent after setup. Check its magnt
                   registration with <code>doctor</code>; for Codex:
                 </p>
                 <div class="code-block">
@@ -665,7 +668,7 @@
                       Copy
                     </button>
                   </div>
-                  <pre><code id="faq-doctor">npx -y rea-agents@latest doctor --client codex --json</code></pre>
+                  <pre><code id="faq-doctor">npx -y magnt@latest doctor --client codex --json</code></pre>
                 </div>
                 <p>
                   Replace <code>codex</code> with your client ID, such as
@@ -685,7 +688,7 @@
                       Copy
                     </button>
                   </div>
-                  <pre><code id="faq-repair">npx rea-agents@latest setup --client codex</code></pre>
+                  <pre><code id="faq-repair">npx magnt@latest setup --client codex</code></pre>
                 </div>
                 <p>
                   Review its plan and restart the client. If registration is
@@ -697,7 +700,7 @@
               <details class="faq-item" id="hopper">
                 <summary>Do I need to start Hopper first?</summary>
                 <p>
-                  REA starts Hopper when an operation needs it. On macOS,
+                  magnt starts Hopper when an operation needs it. On macOS,
                   complete the first-run choice of demo mode or license
                   activation before unattended analysis.
                   <a href="../get-started/#native">See native provider setup</a
@@ -707,17 +710,18 @@
               <details class="faq-item" id="bugs">
                 <summary>What should I do if I hit a bug?</summary>
                 <p>
-                  <a href="#update">Update REA</a>, restart your agent and retry
-                  the same task. A recent release may already fix the problem.
+                  <a href="#update">Update magnt</a>, restart your agent and
+                  retry the same task. A recent release may already fix the
+                  problem.
                 </p>
                 <p>
                   If it persists,
                   <a href="https://github.com/morluto/rea/issues/new/choose"
                     >open an issue</a
                   >
-                  with your REA version, operating system, target type, steps to
-                  reproduce and error output. Include the provider name when the
-                  problem involves native analysis.
+                  with your magnt version, operating system, target type, steps
+                  to reproduce and error output. Include the provider name when
+                  the problem involves native analysis.
                 </p>
               </details>
             </div>
@@ -727,11 +731,11 @@
             <h2>Data and sharing</h2>
             <div class="faq-list">
               <details class="faq-item" id="privacy">
-                <summary>Does REA upload my app?</summary>
+                <summary>Does magnt upload my app?</summary>
                 <p>
-                  No. REA analyzes the app on your own computer. Your agent does
-                  send your questions, and what it reads to answer them, to the
-                  AI company that runs it, so that company's privacy policy
+                  No. magnt analyzes the app on your own computer. Your agent
+                  does send your questions, and what it reads to answer them, to
+                  the AI company that runs it, so that company's privacy policy
                   applies.
                 </p>
                 <p>
@@ -742,7 +746,7 @@
               <details class="faq-item" id="contribute">
                 <summary>How can I share an example or contribute?</summary>
                 <p>
-                  Have a useful REA example? We'd love to see it. Share the
+                  Have a useful magnt example? We'd love to see it. Share the
                   target, your question, the findings and how you checked them
                   in an
                   <a href="https://github.com/morluto/rea/issues/new/choose"
@@ -771,7 +775,7 @@
         <div class="footer-grid">
           <div class="footer-about">
             <a class="footer-brand" href="../"
-              ><span class="brand-name">REA</span
+              ><span class="brand-name">magnt</span
               ><span class="footer-caption" data-i18n-skip>Reverse Engineer Anything</span></a
             >
             <p>Understand how any app works, with your coding agent. Free and open source for macOS, Windows and Linux.</p>

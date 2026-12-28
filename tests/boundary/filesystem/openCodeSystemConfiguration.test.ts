@@ -44,7 +44,7 @@ const platform = process.platform;
 const command = currentClientRegistrationCommand({ platform });
 const registration = (launcher: readonly string[]) =>
   JSON.stringify({
-    mcp: { rea: { type: "local", command: launcher, enabled: true } },
+    mcp: { magnt: { type: "local", command: launcher, enabled: true } },
   });
 
 beforeEach(clearClientLocationEnvironment);
@@ -115,7 +115,7 @@ it.each(["opencode.json", "opencode.jsonc"])(
   },
 );
 
-it("keeps reporting the user row when the system files omit REA", async () => {
+it("keeps reporting the user row when the system files omit magnt", async () => {
   const { user, status } = await layers({
     "opencode.json": JSON.stringify({ mcp: {} }),
   });
@@ -145,7 +145,7 @@ it("refuses a setup write the system entry would override, editing neither", asy
 it("refuses a setup write that an owned but different system entry overrides", async () => {
   const { directory, row } = await layers({
     "opencode.json": JSON.stringify({
-      mcp: { rea: { type: "local", command, enabled: false } },
+      mcp: { magnt: { type: "local", command, enabled: false } },
     }),
   });
   expect(
@@ -156,7 +156,7 @@ it("refuses a setup write that an owned but different system entry overrides", a
   ).toMatchObject({
     alignment: "refused",
     remediation: expect.stringContaining(
-      `${join(directory, "opencode.json")} overrides REA's rea registration`,
+      `${join(directory, "opencode.json")} overrides magnt's magnt registration`,
     ),
   });
 });
@@ -174,19 +174,19 @@ it("checks the writable OpenCode dialect when the upper row replaces its environ
   });
   await writeFile(
     user,
-    JSON.stringify({ mcp: { servers: { rea: { type: "local", command } } } }),
+    JSON.stringify({ mcp: { servers: { magnt: { type: "local", command } } } }),
   );
 
   expect(
     await inspectClientConfiguration(
       row,
-      { REA_MCP_TOOL_FAMILIES: "electron" },
+      { MAGNT_MCP_TOOL_FAMILIES: "electron" },
       command,
     ),
   ).toMatchObject({
     status: "invalid",
     remediation: expect.stringContaining(
-      `${join(directory, "opencode.json")} overrides REA's rea registration`,
+      `${join(directory, "opencode.json")} overrides magnt's magnt registration`,
     ),
   });
 });
@@ -229,7 +229,7 @@ it("applies the system entry above a project entry", async () => {
     value: {
       overridingConfigPath: join(directory, "opencode.json"),
       document: {
-        servers: { rea: { command: ["/system/node", "server.js"] } },
+        servers: { magnt: { command: ["/system/node", "server.js"] } },
       },
     },
   });
@@ -243,7 +243,7 @@ it("leaves OpenCode unresolved when a system file cannot be parsed", async () =>
 it("keeps the system files as separate layers under native replacement", async () => {
   const { user, row } = await layers({
     "opencode.json": JSON.stringify({
-      mcp: { rea: { type: "local", command, environment: { OLD: "1" } } },
+      mcp: { magnt: { type: "local", command, environment: { OLD: "1" } } },
     }),
     "opencode.jsonc": registration(command),
   });
@@ -254,7 +254,7 @@ it("keeps the system files as separate layers under native replacement", async (
     platform,
   );
   if (!effective.ok) throw new Error(effective.error.detail);
-  expect(effective.value.document?.servers.rea).toEqual({
+  expect(effective.value.document?.servers.magnt).toEqual({
     type: "local",
     command,
     disabled: false,
@@ -311,7 +311,7 @@ it("refuses a project registration the system entry would override", async () =>
 
 const managedFile = "ai.opencode.managed.plist";
 const preferences = (entry: readonly string[]) => ({
-  mcp: { rea: { type: "local", command: [...entry], enabled: true } },
+  mcp: { magnt: { type: "local", command: [...entry], enabled: true } },
 });
 
 const managed = async (files: {
@@ -351,7 +351,7 @@ const effectiveCommand = async (row: SetupClient) => {
   );
   if (!effective.ok) throw new Error(effective.error.detail);
   return {
-    command: effective.value.document?.servers.rea,
+    command: effective.value.document?.servers.magnt,
     file: effective.value.overridingConfigPath,
   };
 };
@@ -395,18 +395,18 @@ const deny = (resource: string, effect = "deny") => ({
 });
 
 it.each([
-  ["a policy", { policies: [deny("rea")] }],
+  ["a policy", { policies: [deny("magnt")] }],
   ["a wildcard", { policies: [deny("r?a*")] }],
   ["an experimental policy", { experimental: { policies: [deny("*")] } }],
   [
     "a prefixed integration policy",
     {
       policies: [
-        { action: "integration.use", resource: "mcp:rea", effect: "deny" },
+        { action: "integration.use", resource: "mcp:magnt", effect: "deny" },
       ],
     },
   ],
-])("blocks REA under a system file with %s", async (_, document) => {
+])("blocks magnt under a system file with %s", async (_, document) => {
   const { directory, row, status } = await layers({
     "opencode.json": JSON.stringify(document),
   });
@@ -428,9 +428,9 @@ it.each([
 
 it.each([
   ["another server", [deny("github")]],
-  ["a later allow", [deny("*"), deny("rea", "allow")]],
+  ["a later allow", [deny("*"), deny("magnt", "allow")]],
   ["an invalid statement", [{ action: "mcp.use", effect: "deny" }]],
-])("keeps REA aligned when the policy names %s", async (_, policies) => {
+])("keeps magnt aligned when the policy names %s", async (_, policies) => {
   const { status } = await layers({
     "opencode.json": JSON.stringify({ policies }),
   });
@@ -473,7 +473,7 @@ it("rechecks OpenCode's global policy during registration verification", async (
 
   await writeFile(
     join(directory, "opencode.json"),
-    JSON.stringify({ policies: [deny("rea")] }),
+    JSON.stringify({ policies: [deny("magnt")] }),
   );
   expect(
     await verifyEffectiveRegistration(prepared.value, prepared.value.contents),
@@ -485,13 +485,13 @@ it("rechecks OpenCode's global policy during registration verification", async (
 
 it("lets a system deny outrank a user allow", async () => {
   const { user, status } = await layers({
-    "opencode.json": JSON.stringify({ policies: [deny("rea")] }),
+    "opencode.json": JSON.stringify({ policies: [deny("magnt")] }),
   });
   await writeFile(
     user,
     JSON.stringify({
       ...(JSON.parse(registration(command)) as object),
-      policies: [deny("rea", "allow")],
+      policies: [deny("magnt", "allow")],
     }),
   );
   expect(await status()).toMatchObject({ state: "stale" });
@@ -499,7 +499,7 @@ it("lets a system deny outrank a user allow", async () => {
 
 it("refuses a project registration a system policy blocks", async () => {
   const { home, selectRegistration } = await layers({
-    "opencode.json": JSON.stringify({ policies: [deny("rea")] }),
+    "opencode.json": JSON.stringify({ policies: [deny("magnt")] }),
   });
   const project = join(home, "project");
   await mkdir(join(project, ".git"), { recursive: true });
@@ -523,7 +523,7 @@ it("refuses a project registration a system policy blocks", async () => {
 it("keeps the project launcher when the system entry sets only environment", async () => {
   const { home, directory, status, systemPaths } = await layers({
     "opencode.json": JSON.stringify({
-      mcp: { rea: { environment: { NOTE: "system" } } },
+      mcp: { magnt: { environment: { NOTE: "system" } } },
     }),
   });
   const project = join(home, "project");
@@ -531,7 +531,7 @@ it("keeps the project launcher when the system entry sets only environment", asy
   const projectFile = join(project, "opencode.json");
   await writeFile(
     projectFile,
-    registration(["npx", "-y", "rea-agents@0.0.1", "mcp"]),
+    registration(["npx", "-y", "magnt@0.0.1", "mcp"]),
   );
   vi.spyOn(process, "cwd").mockReturnValue(project);
   const reported = (
@@ -549,8 +549,8 @@ it("keeps the project launcher when the system entry sets only environment", asy
 it.each([
   ["global", true, registration(["/system/node", "server.js"])],
   ["project", false, registration(["/system/node", "server.js"])],
-  ["global", true, JSON.stringify({ policies: [deny("rea")] })],
-  ["project", false, JSON.stringify({ policies: [deny("rea")] })],
+  ["global", true, JSON.stringify({ policies: [deny("magnt")] })],
+  ["project", false, JSON.stringify({ policies: [deny("magnt")] })],
 ])(
   "rereads a system file created after %s selection (global %s): %s",
   async (_, global, late) => {
@@ -663,7 +663,7 @@ it.each([
   [
     "a policy deny",
     JSON.stringify({
-      policies: [{ action: "mcp.use", resource: "rea", effect: "deny" }],
+      policies: [{ action: "mcp.use", resource: "magnt", effect: "deny" }],
     }),
   ],
 ])(
@@ -694,7 +694,7 @@ it.each([
 it("asks a Windows user to check every system file that applies", async () => {
   const { home, directory, systemPaths } = await layers({
     "opencode.json": JSON.stringify({
-      policies: [{ action: "mcp.use", resource: "rea", effect: "deny" }],
+      policies: [{ action: "mcp.use", resource: "magnt", effect: "deny" }],
     }),
     "opencode.jsonc": "{}",
   });
@@ -715,13 +715,13 @@ it.each(["deny", "allow"] as const)(
       user,
       JSON.stringify({
         ...(JSON.parse(registration(command)) as object),
-        policies: [deny("rea", effect)],
+        policies: [deny("magnt", effect)],
       }),
     );
     await writeFile(
       join(dirname(user), "opencode.jsonc"),
       JSON.stringify({
-        policies: [deny("rea", later)],
+        policies: [deny("magnt", later)],
       }),
     );
     expect(await status()).toMatchObject({
@@ -738,10 +738,10 @@ it("reports ambiguity when OpenCode V1 and V2 select different legacy environmen
     user,
     JSON.stringify({
       mcp: {
-        rea: {
+        magnt: {
           type: "local",
           command,
-          environment: { REA_MCP_TOOL_FAMILIES: "electron" },
+          environment: { MAGNT_MCP_TOOL_FAMILIES: "electron" },
         },
       },
     }),
@@ -770,7 +770,7 @@ it.each(["win32", "linux"] as const)(
   "matches OpenCode server policy case on %s",
   async (targetPlatform) => {
     const { status } = await layers({
-      "opencode.json": JSON.stringify({ policies: [deny("REA")] }),
+      "opencode.json": JSON.stringify({ policies: [deny("magnt")] }),
     });
     const reported = await status(targetPlatform);
     expect(reported?.remediation?.includes("denies mcp.use") ?? false).toBe(
@@ -781,7 +781,7 @@ it.each(["win32", "linux"] as const)(
 
 it("preserves the decisive OpenCode rule in a large generated policy", async () => {
   const policies = Array.from({ length: 150_000 }, () => deny("unrelated"));
-  policies.push(deny("rea"));
+  policies.push(deny("magnt"));
   const { status } = await layers({
     "opencode.json": JSON.stringify({ policies }),
   });

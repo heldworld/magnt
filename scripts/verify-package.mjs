@@ -33,7 +33,7 @@ import { VerifierFixture } from "./lib/verifier-fixture.mjs";
 import { removePackageSubdirectories } from "./lib/package-workspace-cleanup.mjs";
 
 const root = process.cwd();
-const retentionDirectory = process.env.REA_VERIFIED_PACKAGE_DIRECTORY;
+const retentionDirectory = process.env.MAGNT_VERIFIED_PACKAGE_DIRECTORY;
 const verifierRun = createVerifierRun();
 const fixture = await VerifierFixture.open({
   prefix: "rea-package-",

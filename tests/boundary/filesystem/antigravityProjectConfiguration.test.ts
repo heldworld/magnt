@@ -46,17 +46,17 @@ const fixture = async (git = true) => {
   };
 };
 
-it("treats workspace .agents/mcp_config.json rea over the global file without leaking global env", async () => {
+it("treats workspace .agents/mcp_config.json magnt over the global file without leaking global env", async () => {
   const { client, projectDirectory, read } = await fixture();
   const project = join(projectDirectory, ".agents", "mcp_config.json");
   await writeConfiguration(client.configPath, {
     mcpServers: {
-      rea: { ...server("/user/node"), env: { CALLER_SETTING: "user" } },
+      magnt: { ...server("/user/node"), env: { CALLER_SETTING: "user" } },
       peer: server("/user/peer"),
     },
   });
   await writeConfiguration(project, {
-    mcpServers: { rea: server("/project/node") },
+    mcpServers: { magnt: server("/project/node") },
   });
 
   const result = await read();
@@ -80,13 +80,13 @@ it("loads .agents/mcp_config.json from the working directory up to the repositor
   const rootConfig = join(repository, ".agents", "mcp_config.json");
   const childConfig = join(projectDirectory, ".agents", "mcp_config.json");
   await writeConfiguration(aboveRoot, {
-    mcpServers: { rea: server("above-root") },
+    mcpServers: { magnt: server("above-root") },
   });
   await writeConfiguration(rootConfig, {
-    mcpServers: { rea: server("root") },
+    mcpServers: { magnt: server("root") },
   });
   await writeConfiguration(childConfig, {
-    mcpServers: { rea: server("child") },
+    mcpServers: { magnt: server("child") },
   });
 
   const closest = await read();
@@ -110,7 +110,7 @@ it("loads .agents/mcp_config.json from the working directory up to the repositor
 it("reads only the working directory outside a Git repository", async () => {
   const { repository, projectDirectory, read } = await fixture(false);
   await writeConfiguration(join(repository, ".agents", "mcp_config.json"), {
-    mcpServers: { rea: server("ancestor") },
+    mcpServers: { magnt: server("ancestor") },
   });
 
   const stopped = await read();
@@ -119,7 +119,7 @@ it("reads only the working directory outside a Git repository", async () => {
   expect(readReaServer(stopped.value.document)).toBeUndefined();
 
   const local = join(projectDirectory, ".agents", "mcp_config.json");
-  await writeConfiguration(local, { mcpServers: { rea: server("local") } });
+  await writeConfiguration(local, { mcpServers: { magnt: server("local") } });
   const loaded = await read();
   if (!loaded.ok) throw Error(loaded.error.detail);
   expect(loaded.value.configPath).toBe(local);
@@ -129,7 +129,7 @@ it("reads only the working directory outside a Git repository", async () => {
 it("falls back to global config when workspace .agents/mcp_config.json defines only other servers", async () => {
   const { client, projectDirectory, read } = await fixture();
   await writeConfiguration(client.configPath, {
-    mcpServers: { rea: server("/user/node") },
+    mcpServers: { magnt: server("/user/node") },
   });
   await writeConfiguration(
     join(projectDirectory, ".agents", "mcp_config.json"),
@@ -154,9 +154,9 @@ it("reports workspace .agents/mcp_config.json in client status even without glob
   const project = join(projectDirectory, ".agents", "mcp_config.json");
   await writeConfiguration(project, {
     mcpServers: {
-      rea: {
+      magnt: {
         command: "npx",
-        args: ["-y", "rea-agents@1.0.0", "mcp"],
+        args: ["-y", "magnt@1.0.0", "mcp"],
       },
     },
   });
@@ -247,11 +247,11 @@ it("keeps workspace registration writes inside the selected directory", async ()
     },
   });
   expect(await readFile(client.configPath, "utf8")).toBe(original);
-  await expect(access(`${client.configPath}.rea.backup`)).rejects.toMatchObject(
-    {
-      code: "ENOENT",
-    },
-  );
+  await expect(
+    access(`${client.configPath}.magnt.backup`),
+  ).rejects.toMatchObject({
+    code: "ENOENT",
+  });
   await unlink(dirname(project));
   const outside = join(root, "separate", "mcp_config.json");
   await writeConfiguration(outside, {
@@ -268,7 +268,7 @@ it("keeps workspace registration writes inside the selected directory", async ()
     },
   });
   expect(await readFile(outside, "utf8")).toBe(outsideOriginal);
-  await expect(access(`${outside}.rea.backup`)).rejects.toMatchObject({
+  await expect(access(`${outside}.magnt.backup`)).rejects.toMatchObject({
     code: "ENOENT",
   });
   await unlink(dirname(project));
@@ -284,7 +284,7 @@ it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
   async () => {
     const { client, home, projectDirectory } = await fixture();
     await writeConfiguration(client.configPath, {
-      mcpServers: { rea: server(process.execPath) },
+      mcpServers: { magnt: server(process.execPath) },
     });
     const getStatus = async () =>
       (

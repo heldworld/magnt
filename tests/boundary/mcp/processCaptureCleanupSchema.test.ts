@@ -23,7 +23,7 @@ it.each(["compact"] as const)(
       {
         environment: {
           ...process.env,
-          REA_MCP_INPUT_SCHEMA_PROFILE: profile,
+          MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
         },
       },
     );

@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -14,7 +14,7 @@ public final class ReaSeedRegressionProbe extends GhidraScript {
         runScript("ReaGhidraApplySeeds.java", new String[] { getScriptArgs()[0] });
         JsonObject report = JsonParser.parseString(
             currentProgram.getOptions(Program.PROGRAM_INFO)
-                .getString("REA analysis seeds", null)
+                .getString("magnt analysis seeds", null)
         ).getAsJsonObject();
         require(report.get("entries").getAsInt() == 5, "all seeds accounted for");
         require(report.get("function_created").getAsInt() == 2,
@@ -28,7 +28,7 @@ public final class ReaSeedRegressionProbe extends GhidraScript {
         require(report.get("unmapped").getAsInt() == 2,
             "only out-of-range function and uninitialized code seed are skipped");
         require(report.get("code_decoded").getAsInt() == 0, "BSS is not decoded");
-        println("REA_SEED_REGRESSION_OK " + report);
+        println("MAGNT_SEED_REGRESSION_OK " + report);
     }
 
     private void require(boolean condition, String message) {

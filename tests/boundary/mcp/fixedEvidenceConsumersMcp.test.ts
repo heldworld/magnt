@@ -138,7 +138,7 @@ const providerIdentity = () => ({
 const server = createServer(
   { kind: "fixed", analysis: { execute } },
   {
-    environment: { REA_MCP_TOOL_FAMILIES: "application,electron" },
+    environment: { MAGNT_MCP_TOOL_FAMILIES: "application,electron" },
     electronObservation: {
       identity: providerIdentity,
       listTargets: observe,

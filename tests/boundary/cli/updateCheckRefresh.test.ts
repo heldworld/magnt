@@ -17,7 +17,7 @@ const cacheFile = (root: string) =>
   `${root}/incur/updates/${encodeURIComponent(PRODUCT_IDENTITY.packageName)}.json`;
 
 cliTest.for(["", "/"])(
-  "the detached update check uses REA_RELEASES_URL with suffix %j and records the latest version before installation",
+  "the detached update check uses MAGNT_RELEASES_URL with suffix %j and records the latest version before installation",
   async (suffix, { cli }) => {
     const workspace = await createTestWorkspace("rea-update-check-");
     const releases = await startReleaseServer(() => ({
@@ -32,7 +32,7 @@ cliTest.for(["", "/"])(
           XDG_CACHE_HOME: workspace.path("cache"),
           npm_config_cache: workspace.path("npm-cache"),
           npm_config_prefix: workspace.path("npm-prefix"),
-          REA_RELEASES_URL: releases.url + suffix,
+          MAGNT_RELEASES_URL: releases.url + suffix,
           NODE_USE_ENV_PROXY: "1",
           HTTPS_PROXY: "http://127.0.0.1:9/",
           NO_PROXY: "127.0.0.1",
@@ -65,7 +65,7 @@ cliTest(
         environment: {
           ...workspace.environment,
           XDG_CACHE_HOME: workspace.path("cache"),
-          REA_RELEASES_URL: "http://127.0.0.1:9/",
+          MAGNT_RELEASES_URL: "http://127.0.0.1:9/",
         },
       });
       expect(result).toMatchObject({ exitCode: 0, stdout: "", stderr: "" });

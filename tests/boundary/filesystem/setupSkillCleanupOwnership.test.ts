@@ -106,7 +106,7 @@ describe("setup skill backup cleanup ownership", () => {
         "linux",
         original,
       );
-      const firstBackup = `${manifest}.rea.backup`;
+      const firstBackup = `${manifest}.magnt.backup`;
       const backup =
         stage === "recovery"
           ? `${firstBackup}.${createHash("sha256").update(original).digest("hex")}.recovery`

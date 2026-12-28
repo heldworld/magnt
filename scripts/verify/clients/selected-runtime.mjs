@@ -14,7 +14,7 @@ export async function importSelectedRuntime(
     assert.notEqual(
       module[name],
       undefined,
-      `Selected REA runtime ${runtimeRoot} has no ${name} export in dist/${distModule}`,
+      `Selected magnt runtime ${runtimeRoot} has no ${name} export in dist/${distModule}`,
     );
   return module;
 }

@@ -6,7 +6,7 @@ DWARF 2 through 5, including compressed ELF sections. It does not execute the
 image and does not require a disassembler.
 
 ```bash
-rea inspect-dwarf-units /absolute/path/to/program --json
+magnt inspect-dwarf-units /absolute/path/to/program --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -98,7 +98,7 @@ is absent. For ELF and PE, the limitations then name
 whether `.gnu_debuglink` was observed. `.gnu_debuglink` contents and GNU build-id
 notes are not decoded here.
 
-For example, run `rea inspect-dwarf-units program --limit 1 --json` on an
+For example, run `magnt inspect-dwarf-units program --limit 1 --json` on an
 ELF file containing two DWARF 4 units. A problem in the first unit can
 affect whether the second is reachable.
 

@@ -65,7 +65,7 @@ describe("persistent debugger session managers", () => {
     const manager = new GdbSessionManager({
       spawnProcess: fixtureOwner.spawnProcess,
       platform: "linux",
-      environment: { REA_GDB_COMMAND: provider },
+      environment: { MAGNT_GDB_COMMAND: provider },
     });
     managers.push(manager);
 
@@ -101,19 +101,19 @@ describe("persistent debugger session managers", () => {
     await writeFile(provider, gdbFixture(directory));
     await chmod(provider, 0o700);
     const environment = {
-      REA_GDB_COMMAND: provider,
-      REA_DEBUGGER_COMMAND_DEADLINE_MS: "invalid",
-      REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "invalid",
-      REA_DEBUGGER_MAX_PENDING_COMMANDS: "1",
+      MAGNT_GDB_COMMAND: provider,
+      MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "invalid",
+      MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "invalid",
+      MAGNT_DEBUGGER_MAX_PENDING_COMMANDS: "1",
     };
     const deadline = {
       setting: "debugger.command_deadline_ms",
-      seed: "REA_DEBUGGER_COMMAND_DEADLINE_MS",
+      seed: "MAGNT_DEBUGGER_COMMAND_DEADLINE_MS",
       value: 5000,
     };
     const output = {
       setting: "debugger.max_command_output_bytes",
-      seed: "REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES",
+      seed: "MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES",
       value: 4096,
     };
     const settings = new AnalysisSettings(environment);
@@ -179,7 +179,7 @@ describe("persistent debugger session managers", () => {
       const manager = new GdbSessionManager({
         spawnProcess: fixtureOwner.spawnProcess,
         platform: "linux",
-        environment: { REA_GDB_COMMAND: provider },
+        environment: { MAGNT_GDB_COMMAND: provider },
       });
       managers.push(manager);
 
@@ -264,7 +264,7 @@ process.stdin.on("data", (chunk) => {
   const manager = new GdbSessionManager({
     spawnProcess: owner.spawnProcess,
     platform: "linux",
-    environment: { REA_GDB_COMMAND: provider },
+    environment: { MAGNT_GDB_COMMAND: provider },
   });
   try {
     const started = await manager.start();

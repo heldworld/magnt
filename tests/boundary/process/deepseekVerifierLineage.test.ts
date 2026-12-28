@@ -23,7 +23,7 @@ export async function createOpenAiModelFixture({ onRequest }) {
   await onRequest({
     body: { messages: [] },
     tools: TOOL_CONTRACTS.map(({ name }) => ({
-      name: "mcp__rea__" + name,
+      name: "mcp__magnt__" + name,
       parameters: { type: "string", pattern: "^fixture$" },
     })),
   });
@@ -52,7 +52,7 @@ export { createVerifierRun, assertVerifierCleanupComplete } from ${JSON.stringif
 
 export async function completeVerifierRun(run) {
   const child = spawn(process.execPath, ["-e", "process.stdin.resume()"], {
-    env: { REA_PROCESS_RUN_ID: ${scenario === "foreign token" ? '"foreign-probe-token"' : "run.run_id"} },
+    env: { MAGNT_PROCESS_RUN_ID: ${scenario === "foreign token" ? '"foreign-probe-token"' : "run.run_id"} },
     stdio: ["pipe", "ignore", "ignore"],
   });
   const closed = once(child, "close");
@@ -88,7 +88,7 @@ registerHooks({
 if [ "$1" = --version ]; then
   printf '%s\\n' 'lineage fixture'
 else
-  printf '%s\\n' '{"type":"final","text":"REA_CLIENT_COMPATIBILITY_OK"}'
+  printf '%s\\n' '{"type":"final","text":"MAGNT_CLIENT_COMPATIBILITY_OK"}'
 fi
 `,
       { mode: 0o700 },
@@ -101,7 +101,7 @@ fi
         env: {
           ...process.env,
           TMPDIR: state,
-          REA_VERIFY_DEEPSEEK_COMMAND: client,
+          MAGNT_VERIFY_DEEPSEEK_COMMAND: client,
         },
       },
     );

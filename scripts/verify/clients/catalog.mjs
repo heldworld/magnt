@@ -14,7 +14,7 @@ export function clientCatalogFixture(
     assert.deepEqual(
       [...names].sort(),
       expected.map(({ name }) => prefix + name).sort(),
-      "The native client must expose exactly the configured REA catalog",
+      "The native client must expose exactly the configured magnt catalog",
     );
   };
   return {
@@ -22,14 +22,14 @@ export function clientCatalogFixture(
     assertNames,
     check(tools, prefix) {
       const known = new Set(all.map(({ name }) => prefix + name));
-      const rea = tools.filter(({ name }) =>
+      const magnt = tools.filter(({ name }) =>
         prefix ? name.startsWith(prefix) : known.has(name),
       );
       assertNames(
-        rea.map(({ name }) => name),
+        magnt.map(({ name }) => name),
         prefix,
       );
-      return rea;
+      return magnt;
     },
   };
 }

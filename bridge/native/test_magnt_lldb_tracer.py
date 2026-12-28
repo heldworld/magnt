@@ -18,7 +18,7 @@ fake_lldb.eLaunchFlagStopAtEntry = 4
 fake_lldb.eStateExited = 10
 fake_lldb.SBEvent = lambda: object()
 spec = importlib.util.spec_from_file_location(
-    "rea_lldb_tracer", os.path.join(os.path.dirname(__file__), "rea_lldb_tracer.py")
+    "magnt_lldb_tracer", os.path.join(os.path.dirname(__file__), "magnt_lldb_tracer.py")
 )
 tracer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tracer)

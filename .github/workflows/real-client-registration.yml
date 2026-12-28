@@ -13,7 +13,7 @@ on:
       - "native/windows/src/**"
       - "scripts/build-windows-native.mjs"
       - "scripts/verify-windows-native-artifact.mjs"
-      - "scripts/rea.mjs"
+      - "scripts/magnt.mjs"
       - "scripts/verify-*-client.mjs"
       - "scripts/verify/clients/**"
       - "scripts/lib/**"
@@ -87,7 +87,7 @@ jobs:
           # Only tracked source and these three inputs enter the container.
           git archive HEAD | docker run --pull=never -i --name native-client --user node \
             -e CLIENT -e CLIENT_PACKAGE -e CLIENT_VERSION \
-            -e REA_VERIFY_CODEX_FAILURE_PATH=/tmp/codex-registration-failure.json \
+            -e MAGNT_VERIFY_CODEX_FAILURE_PATH=/tmp/codex-registration-failure.json \
             "$image" bash -eu -o pipefail -c '
               cd "$(mktemp -d)"
               tar -xf -
@@ -171,16 +171,16 @@ jobs:
           New-Item -ItemType Directory -Force -Path $packageDirectory | Out-Null
           $source = (git rev-parse HEAD).Trim()
           if ($source -ne $env:EXPECTED_SHA) { throw 'Unexpected package source revision' }
-          $packageName = 'rea-agents'
+          $packageName = 'magnt'
           $packed = corepack npm pack --json --silent --pack-destination $packageDirectory | ConvertFrom-Json -NoEnumerate
           if ($packed.Count -ne 1 -or $packed[0].name -cne $packageName) { throw 'Unexpected runtime package' }
           $tarball = Join-Path $packageDirectory $packed[0].filename
           $digest = (Get-FileHash $tarball -Algorithm SHA256).Hash.ToLowerInvariant()
           corepack npm install --prefix $runtimePrefix --no-package-lock --no-save --no-audit --no-fund "$packageName@$tarball"
           corepack npm install --prefix $clientPrefix --no-package-lock --no-audit --no-fund '@opencode/cli@2.2.7'
-          $env:REA_VERIFY_RUNTIME_ROOT = Join-Path $runtimePrefix "node_modules/$packageName"
-          $env:REA_VERIFY_OPENCODE_DIALECT = 'v2'
-          $env:REA_VERIFY_OPENCODE_COMMAND = Join-Path $clientPrefix 'node_modules/.bin/opencode.cmd'
+          $env:MAGNT_VERIFY_RUNTIME_ROOT = Join-Path $runtimePrefix "node_modules/$packageName"
+          $env:MAGNT_VERIFY_OPENCODE_DIALECT = 'v2'
+          $env:MAGNT_VERIFY_OPENCODE_COMMAND = Join-Path $clientPrefix 'node_modules/.bin/opencode.cmd'
           node scripts/verify-opencode-client.mjs call | Tee-Object -FilePath (Join-Path $proof 'call.jsonl')
           $receipt = Get-Content (Join-Path $proof 'call.jsonl') -Tail 1 | ConvertFrom-Json
           if (!$receipt.passed -or !$receipt.evidenceSeen -or !$receipt.skillLoaded -or !$receipt.finalSeen -or $receipt.host.platform -ne 'win32') {

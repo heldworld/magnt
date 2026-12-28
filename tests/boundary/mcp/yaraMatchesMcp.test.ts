@@ -157,7 +157,7 @@ mcpTest(
         {
           environment: {
             ...process.env,
-            REA_YARA_COMMAND: join(root, "missing-yara"),
+            MAGNT_YARA_COMMAND: join(root, "missing-yara"),
           },
         },
       ),
@@ -168,7 +168,7 @@ mcpTest(
     });
     const { error } = parseMcpToolError(response);
     expect(error.code).toBe("capability_unavailable");
-    expect(error.remediation.action).toContain("REA_YARA_COMMAND");
+    expect(error.remediation.action).toContain("MAGNT_YARA_COMMAND");
     const entropy = await client.callTool({
       name: "inspect_byte_entropy",
       arguments: { path: sample },

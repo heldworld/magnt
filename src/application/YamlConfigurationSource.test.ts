@@ -58,7 +58,7 @@ describe.each([
   ])(
     "preserves $style prompt text through setup and removal",
     ({ source, prompt }) => {
-      const path = [section, "rea"];
+      const path = [section, "magnt"];
       const other = "summary: >-\n  Other prompt\n";
       const added = edit(source + other, path, { enabled: true });
       for (const text of [added, edit(added, path, undefined)]) {
@@ -82,7 +82,7 @@ describe.each([
       'settings: {"a\\Nb": "A\\x7f\\x9b31m\\LB\\P\\ufffe\\uffff"}\n';
     for (const text of [
       stringify({ settings }),
-      edit(source, [section, "rea"], { enabled: true }),
+      edit(source, [section, "magnt"], { enabled: true }),
     ]) {
       expect(text).not.toMatch(/[\u007f-\u009f\u2028\u2029\ufffe\uffff]/u);
       expect(parse(text)).toMatchObject({ settings });

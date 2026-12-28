@@ -30,7 +30,7 @@ const parent = (): AnalysisViewParent => {
     },
     {
       id: "go-build-info",
-      name: "REA Go build-information reader",
+      name: "magnt Go build-information reader",
       version: "1",
     },
     {
@@ -324,7 +324,7 @@ it("fits Go string_literals pages to the byte budget, respects fields, and deliv
     },
     {
       id: "go-build-info",
-      name: "REA Go build-information reader",
+      name: "magnt Go build-information reader",
       version: "1",
     },
     {
@@ -420,7 +420,7 @@ it("fits Go string_literals pages to the byte budget, respects fields, and deliv
     },
     {
       id: "go-build-info",
-      name: "REA Go build-information reader",
+      name: "magnt Go build-information reader",
       version: "1",
     },
     {

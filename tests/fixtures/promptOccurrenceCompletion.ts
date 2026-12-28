@@ -90,7 +90,7 @@ const graphSha256 = artifactGraphDigest({
 });
 const evidence = createEvidence(
   { path: "synthetic-inventory.zip", sha256, format: "zip" },
-  { id: "rea-artifact", name: "REA artifact graph", version: "1" },
+  { id: "rea-artifact", name: "magnt artifact graph", version: "1" },
   {
     operation: "inventory_artifact",
     parameters: {},

@@ -26,7 +26,7 @@ describe.skipIf(process.platform !== "darwin")(
             "1",
             "--json",
           ],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(output.exitCode, `${output.stdout}\n${output.stderr}`).toBe(0);
         const result = nativeDispatchMetadataResultSchema.parse(

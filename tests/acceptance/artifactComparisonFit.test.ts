@@ -15,8 +15,8 @@ import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
 it("compares FIT declarations while preserving layout independence and unknowns", async () => {
   const root = await createTestTempDirectory("rea-fit-comparison-");
   const { call, compare } = await connectArtifactComparisonMcp({
-    REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-    REA_MCP_TOOL_FAMILIES: "artifact,application,session",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_TOOL_FAMILIES: "artifact,application,session",
   });
   const properties = {
     type: dtString("kernel"),

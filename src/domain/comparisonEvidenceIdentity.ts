@@ -8,19 +8,19 @@ import {
 
 export const CDP_BROWSER_PROVIDER_IDENTITY = Object.freeze({
   id: "rea-cdp-browser",
-  name: "REA Chrome DevTools Protocol observation provider",
+  name: "magnt Chrome DevTools Protocol observation provider",
   version: "2",
 } as const);
 
 export const ARTIFACT_COMPARISON_PROVIDER = {
   id: "rea-artifact-comparison",
-  name: "REA artifact comparison",
+  name: "magnt artifact comparison",
   version: "1",
 } as const;
 
 export const FUNCTION_COMPARISON_PROVIDER = {
   id: "rea-function-comparison",
-  name: "REA function comparison",
+  name: "magnt function comparison",
   version: "1",
 } as const;
 

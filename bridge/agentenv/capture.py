@@ -1,14 +1,14 @@
-"""Run REA inside an agentenv build computer for REA on the host: capture the app, draft its task and export it.
+"""Run magnt inside an agentenv build computer for magnt on the host: capture the app, draft its task and export it.
 
-REA sends this file's source through the computer's ``computer-exec/v1`` route as
+magnt sends this file's source through the computer's ``computer-exec/v1`` route as
 ``python3 -I -c <source> <command> <JSON arguments>``. JSON that would exceed the bytes Linux
 passes as one string travels as several arguments, which this file joins before parsing. Each command prints
 one JSON line and exits. ``start``
 leaves the capture running on its own: its stdin is a FIFO it holds open for reading and writing, so it never
 sees the end of its input, and ``mark`` and ``stop`` write their requests there and wait for the capture's own
 acknowledgement on its progress log. A small shell around the capture writes its exit status to a file, the
-mark a later command reads. REA runs as the session user in the home, with no ``AGENTENV_*`` variable, so
-neither REA nor the app it launches holds the computer's control token, and with ``APT_CONFIG`` naming the
+mark a later command reads. magnt runs as the session user in the home, with no ``AGENTENV_*`` variable, so
+neither magnt nor the app it launches holds the computer's control token, and with ``APT_CONFIG`` naming the
 package lists ``start`` downloads as that user, so the capture finds the package's sources.
 """
 
@@ -96,7 +96,7 @@ def _exit_code(capture: str):
 
 
 def _ended(capture: str, code: int) -> dict:
-    """A capture that has exited: its status, the end of its progress log and its output's size, which REA reads
+    """A capture that has exited: its status, the end of its progress log and its output's size, which magnt reads
     whole for the Evidence or failure it ended with, whichever step was waiting on it."""
     return {"exited": code, "progress": _tail(os.path.join(capture, "progress.log")),
             "output_bytes": os.path.getsize(os.path.join(capture, "capture.out"))}
@@ -143,7 +143,7 @@ def _within(path: str, folder: str) -> bool:
 
 
 def _state_paths(values: list, work: str):
-    """Each state path as an absolute path strictly under the home and outside REA's work folder, both as named
+    """Each state path as an absolute path strictly under the home and outside magnt's work folder, both as named
     and with its links resolved, or the refusal of the first that is not. The capture resolves the links again
     and retains what they lead to, so a link out of the home is refused here. Each passes on as named, so the
     capture keeps what its spelling means, such as a hidden settings folder."""
@@ -160,16 +160,16 @@ def _state_paths(values: list, work: str):
         if not resolved.startswith(real_home + os.sep):
             return None, f"The state path {value} leads through a link to {resolved}, which is not under the computer's home, {home}."
         if _within(path, work) or _within(resolved, real_work):
-            return None, f"The state path {value} is in REA's work folder {work}, which every capture leaves out."
+            return None, f"The state path {value} is in magnt's work folder {work}, which every capture leaves out."
         paths.append(path)
     return paths, None
 
 
 def start(arguments: dict) -> int:
     work, capture = os.path.abspath(arguments["work"]), os.path.abspath(arguments["capture"])
-    rea = shutil.which("rea")
-    if rea is None:
-        return _say({"error": "REA is not installed in this computer; start the computer from a request, which installs it."})
+    magnt = shutil.which("magnt")
+    if magnt is None:
+        return _say({"error": "magnt is not installed in this computer; start the computer from a request, which installs it."})
     state_paths, refusal = _state_paths(arguments.get("state_paths", []), work)
     if refusal is not None:
         return _say({"refused": refusal})
@@ -182,7 +182,7 @@ def start(arguments: dict) -> int:
         return _say({"error": f"a stop claimed {capture} before the capture launched", "apt": apt})
     control = os.path.join(capture, "control")
     os.mkfifo(control, 0o600)
-    argv = [rea, "capture-desktop-application", "--desktop-entry", arguments["desktop_entry"],
+    argv = [magnt, "capture-desktop-application", "--desktop-entry", arguments["desktop_entry"],
             "--output", os.path.join(capture, "capture"), "--exclude", work, "--json"]
     for value in arguments.get("arguments", []):
         argv += ["--argument", value]
@@ -333,10 +333,10 @@ def stop(arguments: dict) -> int:
 
 
 def run(arguments: dict) -> int:
-    """Run one REA command with its output in a file, after writing the files it reads."""
-    rea = shutil.which("rea")
-    if rea is None:
-        return _say({"error": "REA is not installed in this computer"})
+    """Run one magnt command with its output in a file, after writing the files it reads."""
+    magnt = shutil.which("magnt")
+    if magnt is None:
+        return _say({"error": "magnt is not installed in this computer"})
     os.makedirs(os.path.dirname(arguments["stdout"]), exist_ok=True)
     for path, text in arguments.get("files", {}).items():
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -344,7 +344,7 @@ def run(arguments: dict) -> int:
             handle.write(text)
     with open(arguments["stdout"], "wb") as out:
         try:
-            done = subprocess.run([rea, *arguments["argv"]], cwd=os.path.expanduser("~"),
+            done = subprocess.run([magnt, *arguments["argv"]], cwd=os.path.expanduser("~"),
                                   env=_environment(os.path.abspath(arguments["work"])), stdin=subprocess.DEVNULL, stdout=out,
                                   stderr=subprocess.PIPE, timeout=arguments.get("timeout_s", 1800))
         except subprocess.TimeoutExpired:
@@ -586,10 +586,10 @@ def write_result():
         result.setdefault("timed_out", timed_out)
         result.setdefault("cancelled", interrupted and not timed_out)
         if stderr_errors and "error" not in result:
-            result["error"] = f"The REA command's stderr could not be read: {stderr_errors[0]}"
+            result["error"] = f"The magnt command's stderr could not be read: {stderr_errors[0]}"
         if leader_unsettled:
             result["settled"] = False
-            result.setdefault("error", "The REA command did not exit after SIGINT, SIGTERM, and SIGKILL.")
+            result.setdefault("error", "The magnt command did not exit after SIGINT, SIGTERM, and SIGKILL.")
         elif output_incomplete:
             result["settled"] = False
             result.setdefault(
@@ -600,7 +600,7 @@ def write_result():
             result["settled"] = True
         else:
             result["settled"] = False
-            result.setdefault("error", "The REA command supervisor lost the command before it exited.")
+            result.setdefault("error", "The magnt command supervisor lost the command before it exited.")
     temporary = os.path.join(job, "result.tmp")
     with open(temporary, "w", encoding="utf-8") as out:
         json.dump(result, out)
@@ -623,9 +623,9 @@ try:
                       "timed_out": timed_out, "cancelled": interrupted and not timed_out,
                       "stderr": bytes(stderr_tail).decode("utf-8", "replace")}
             if stderr_errors:
-                result["error"] = f"The REA command's stderr could not be read: {stderr_errors[0]}"
+                result["error"] = f"The magnt command's stderr could not be read: {stderr_errors[0]}"
 except Exception as error:
-    result["error"] = f"The REA command supervisor failed: {error}"
+    result["error"] = f"The magnt command supervisor failed: {error}"
     # The supervisor can no longer report a normal exit, so stop processes it still owns.
     force_stop = True
     finish_stop()
@@ -634,10 +634,10 @@ write_result()
 
 
 def run_begin(arguments: dict) -> int:
-    """Start one long REA command in its own capture-owned job folder."""
-    rea = shutil.which("rea")
-    if rea is None:
-        return _say({"error": "REA is not installed in this computer"})
+    """Start one long magnt command in its own capture-owned job folder."""
+    magnt = shutil.which("magnt")
+    if magnt is None:
+        return _say({"error": "magnt is not installed in this computer"})
     job = os.path.abspath(arguments["job"])
     os.makedirs(os.path.dirname(job), exist_ok=True)
     try:
@@ -653,7 +653,7 @@ def run_begin(arguments: dict) -> int:
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write(text)
         os.makedirs(os.path.dirname(arguments["stdout"]), exist_ok=True)
-        request = json.dumps({"argv": [rea, *arguments["argv"]], "stdout": arguments["stdout"],
+        request = json.dumps({"argv": [magnt, *arguments["argv"]], "stdout": arguments["stdout"],
                               "home": os.path.expanduser("~"), "timeout_s": arguments["timeout_s"]})
         chunks = [request[i:i + 60000] for i in range(0, len(request), 60000)]
         with open(os.path.join(job, "supervisor.log"), "wb") as log:
@@ -662,7 +662,7 @@ def run_begin(arguments: dict) -> int:
                                        stdout=log, stderr=log, start_new_session=True)
     except (OSError, ValueError) as error:
         stage = "did not start" if process is None else "started but its setup did not finish"
-        result = {"error": f"The REA command supervisor {stage}: {error}"}
+        result = {"error": f"The magnt command supervisor {stage}: {error}"}
         if process is None:
             temporary = os.path.join(job, "result.tmp")
             with open(temporary, "w", encoding="utf-8") as out:
@@ -736,7 +736,7 @@ def listing(arguments: dict) -> int:
     """Every regular file under a folder, by its path relative to the home, with its size and SHA-256.
 
     The list goes to the file ``output`` names, outside the folder, and the answer gives its size: a large
-    bundle's list outgrows the 1 MiB of stdout a command answers with, so REA reads it through ``data/get``.
+    bundle's list outgrows the 1 MiB of stdout a command answers with, so magnt reads it through ``data/get``.
     """
     home = os.path.expanduser("~")
     files, skipped = [], []

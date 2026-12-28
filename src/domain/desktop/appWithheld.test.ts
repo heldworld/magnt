@@ -125,7 +125,7 @@ describe("withheld file settings", () => {
       {
         file: ".config/Typora/mAxvdiPNmi",
         setting: "config_typora_maxvdipnmi",
-        variable: "REA_TYPORA_CONFIG_TYPORA_MAXVDIPNMI",
+        variable: "MAGNT_TYPORA_CONFIG_TYPORA_MAXVDIPNMI",
         handle: "rea-typora-config-typora-maxvdipnmi",
       },
     ]);
@@ -136,7 +136,7 @@ describe("withheld file settings", () => {
       ".config/a_b",
     ]);
     expect(named?.handle.length).toBeLessThanOrEqual(63);
-    expect(named?.variable).toMatch(/^REA_AN_APP_\w+_[0-9A-F]{8}$/u);
+    expect(named?.variable).toMatch(/^MAGNT_AN_APP_\w+_[0-9A-F]{8}$/u);
     expect(other?.setting).not.toBe(again?.setting);
     expect(other?.variable).not.toBe(again?.variable);
   });
@@ -190,9 +190,13 @@ describe("withheld file settings", () => {
 
   it("never generates a host-control variable for a withheld file", () => {
     for (const [app, file, reserved] of [
-      ["agent", ".env-command", "REA_AGENT_ENV_COMMAND"],
-      ["docker", ".command", "REA_DOCKER_COMMAND"],
-      ["build-computer", ".rea-archive", "REA_BUILD_COMPUTER_REA_ARCHIVE"],
+      ["agent", ".env-command", "MAGNT_AGENT_ENV_COMMAND"],
+      ["docker", ".command", "MAGNT_DOCKER_COMMAND"],
+      [
+        "build-computer",
+        ".magnt-archive",
+        "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
+      ],
     ] as const) {
       const [item] = withheldSettings(app, [file]);
       expect(item?.variable).not.toBe(reserved);
@@ -232,7 +236,7 @@ describe("withheld file settings", () => {
 it("keeps a shortened variable distinct from a matching ordinary filename", () => {
   const long = "settings/".repeat(12) + "profile";
   const [shortened] = withheldSettings("notes", [long]);
-  const ordinary = shortened!.variable.slice("REA_NOTES_".length);
+  const ordinary = shortened!.variable.slice("MAGNT_NOTES_".length);
   const files = withheldSettings("notes", [ordinary, long]);
   expect(new Set(files.map((item) => item.variable)).size).toBe(2);
   expect(new Set(files.map((item) => item.handle)).size).toBe(2);

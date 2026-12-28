@@ -24,8 +24,8 @@ type Probe = {
 const admits = (schema: z.ZodType, value: unknown): boolean =>
   schema.safeParse(value).success;
 
-const ABSOLUTE = process.platform === "win32" ? "C:\\rea\\x" : "/rea/x";
-const RELATIVE = "rea/x";
+const ABSOLUTE = process.platform === "win32" ? "C:\\magnt\\x" : "/magnt/x";
+const RELATIVE = "magnt/x";
 
 const refusesAsRelativeHostPath = (contract: z.ZodType): boolean =>
   contract

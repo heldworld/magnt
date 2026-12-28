@@ -9,7 +9,7 @@ import { positiveDecimalIntegerSchema } from "../domain/positiveDecimalInteger.j
 import { currentAnalysisSettingOverride } from "../domain/analysisOperationSnapshot.js";
 
 export const CAPTURE_DECODER_OLD_GENERATION_SETTING =
-  "REA_CAPTURE_DECODER_OLD_GENERATION_MIB";
+  "MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB";
 
 export interface CaptureDecoderHeap {
   readonly oldGenerationMiB: number;
@@ -64,7 +64,7 @@ const captureDecoderHeapFacts = (heap: CaptureDecoderHeap): string =>
 export const captureDecoderHeapRecovery = (heap: CaptureDecoderHeap): string =>
   [
     captureDecoderHeapFacts(heap),
-    `Set ${CAPTURE_DECODER_OLD_GENERATION_SETTING} in the environment that starts the next REA invocation. It must be a decimal integer from ${String(CAPTURE_DECODER_SEMI_SPACE_MIB)} to ${String(MAXIMUM_CAPTURE_DECODER_OLD_GENERATION_MIB)}.`,
+    `Set ${CAPTURE_DECODER_OLD_GENERATION_SETTING} in the environment that starts the next magnt invocation. It must be a decimal integer from ${String(CAPTURE_DECODER_SEMI_SPACE_MIB)} to ${String(MAXIMUM_CAPTURE_DECODER_OLD_GENERATION_MIB)}.`,
   ].join(" ");
 
 export const captureDecoderHeapContinuingRecovery = (

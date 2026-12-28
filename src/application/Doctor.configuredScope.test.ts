@@ -35,20 +35,20 @@ const registration = (
         command_identity: "unknown",
         command: [],
         state,
-        remediation: "Run rea setup to refresh this registration.",
+        remediation: "Run magnt setup to refresh this registration.",
       }
     : state === "stale"
       ? {
           ...base,
           command_identity: "owned",
-          command: ["/old/rea", "mcp"],
+          command: ["/old/magnt", "mcp"],
           state,
-          remediation: "Run rea setup to refresh this registration.",
+          remediation: "Run magnt setup to refresh this registration.",
         }
       : {
           ...base,
           command_identity: "owned",
-          command: ["/current/rea", "mcp"],
+          command: ["/current/magnt", "mcp"],
           state,
           remediation: null,
         };
@@ -130,33 +130,33 @@ const suggestedScope = {
 
 describe("doctor configured scope", () => {
   it.each([
-    [{ REA_IDA_MCP_CONFIG: "relative.json" }, ["ghidra"]],
-    [{ REA_GHIDRA_PROGRAM_NAME: "unpaired" }, ["ida"]],
-    [{ REA_GHIDRA_STARTUP_TIMEOUT_MS: "invalid" }, ["ida"]],
-    [{ REA_GHIDRA_CANCEL_GRACE_MS: "99" }, ["ida"]],
-    [{ REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "49" }, ["ghidra", "ida"]],
+    [{ MAGNT_IDA_MCP_CONFIG: "relative.json" }, ["ghidra"]],
+    [{ MAGNT_GHIDRA_PROGRAM_NAME: "unpaired" }, ["ida"]],
+    [{ MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "invalid" }, ["ida"]],
+    [{ MAGNT_GHIDRA_CANCEL_GRACE_MS: "99" }, ["ida"]],
+    [{ MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "49" }, ["ghidra", "ida"]],
     [
       {
-        REA_GHIDRA_CHECKPOINT_DIR: "/checkpoints",
-        REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "49",
+        MAGNT_GHIDRA_CHECKPOINT_DIR: "/checkpoints",
+        MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "49",
       },
       ["ida"],
     ],
     [
       {
-        REA_GHIDRA_CHECKPOINT_DIR: "/checkpoints",
-        REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "50",
-        REA_GHIDRA_CANCEL_GRACE_MS: "100",
-        REA_IDA_MCP_CONFIG: "relative.json",
+        MAGNT_GHIDRA_CHECKPOINT_DIR: "/checkpoints",
+        MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "50",
+        MAGNT_GHIDRA_CANCEL_GRACE_MS: "100",
+        MAGNT_IDA_MCP_CONFIG: "relative.json",
       },
       ["ghidra"],
     ],
-    [{ REA_HOPPER_STARTUP_TIMEOUT_MS: "invalid" }, ["ghidra", "ida"]],
-    [{ REA_REGEX_MATCHING_DEADLINE_MS: "bad" }, ["ghidra", "ida"]],
+    [{ MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "invalid" }, ["ghidra", "ida"]],
+    [{ MAGNT_REGEX_MATCHING_DEADLINE_MS: "bad" }, ["ghidra", "ida"]],
     [
       {
-        REA_IDA_MCP_CONFIG: "relative.json",
-        REA_GHIDRA_PROGRAM_NAME: "unpaired",
+        MAGNT_IDA_MCP_CONFIG: "relative.json",
+        MAGNT_GHIDRA_PROGRAM_NAME: "unpaired",
       },
       [],
     ],
@@ -279,7 +279,7 @@ describe("doctor configured scope", () => {
       skill: true,
       healthy: true,
       argv: [
-        "rea",
+        "magnt",
         "doctor",
         "--client",
         "cursor",
@@ -290,7 +290,7 @@ describe("doctor configured scope", () => {
         "--skill",
       ],
       command:
-        "rea doctor --client cursor --provider ghidra --provider hopper --skill",
+        "magnt doctor --client cursor --provider ghidra --provider hopper --skill",
       failing_checks: [],
     });
 
@@ -485,7 +485,7 @@ describe("doctor configured scope edge cases", () => {
 
   it("retains a broken first Linux launcher instead of choosing a healthy later one", async () => {
     const first = "/opt/hopper/bin/Hopper";
-    const later = "/fixture/home/.local/share/rea/hopper/bin/Hopper";
+    const later = "/fixture/home/.local/share/magnt/hopper/bin/Hopper";
     const checked: string[] = [];
     const audit = await runDoctor(undefined, {
       ...workstation(true),
@@ -527,7 +527,7 @@ describe("doctor configured scope edge cases", () => {
     "keeps Linux launcher presence separate from %s readiness",
     async (state) => {
       const home = await createTestTempDirectory("rea-doctor-linker-");
-      const launcher = join(home, ".local/share/rea/hopper/bin/Hopper");
+      const launcher = join(home, ".local/share/magnt/hopper/bin/Hopper");
       if (state !== "missing") {
         await mkdir(dirname(launcher), { recursive: true });
         await writeFile(launcher, "#!/bin/sh\nexit 99\n", { mode: 0o700 });
@@ -638,7 +638,7 @@ describe("doctor configured scope edge cases", () => {
       "doctor",
     ]);
     expect(audit.configured_scope?.command).toMatch(
-      /^npx -y rea-agents@\S+ doctor --client cursor /u,
+      /^npx -y magnt@\S+ doctor --client cursor /u,
     );
     expect(
       systemDoctorHost({

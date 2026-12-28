@@ -1,11 +1,11 @@
 # Windows Prefetch files
 
-REA inventories Windows Prefetch (`.pf`) files through `inspect-artifact` /
+magnt inventories Windows Prefetch (`.pf`) files through `inspect-artifact` /
 `inspect_artifact`. Parsing is static, needs no Windows host, and never touches a
 live endpoint.
 
 ```sh
-rea inspect-artifact ./GOOGLE.EXE-1A2B3C4D.pf --json
+magnt inspect-artifact ./GOOGLE.EXE-1A2B3C4D.pf --json
 ```
 
 For MCP, open the file with `open_binary`, then call `inspect_artifact`.
@@ -35,13 +35,13 @@ version byte is an incomplete header, not an unknown container.
 For example, an 8-byte file starting with `MAM` and `0x84` returns
 `details.failure_kind: "truncated"` with `details.field: "mam_header"` and
 `details.required_bytes: 12`. The same length with `0x04` gives a complete
-header. Both forms of complete header return `unsupported` because REA
+header. Both forms of complete header return `unsupported` because magnt
 does not decode compressed Prefetch files. Use an uncompressed capture
 to inspect the Prefetch fields.
 
 ### Check the common header before the version
 
-For an uncompressed capture, REA checks that the 84-byte common header
+For an uncompressed capture, magnt checks that the 84-byte common header
 fits before deciding whether it supports the recorded version. For example,
 a v26 file with the `SCCA` signature and 83 captured bytes reports
 `details.failure_kind: "truncated"` for `common_header`, with 84 bytes
@@ -65,7 +65,7 @@ For the v17 and v23 generations this reader reports:
 
 ### Compare the header with the capture name
 
-For example, run `rea inspect-artifact OTHER.EXE-12345678.pf --detail complete --json`
+For example, run `magnt inspect-artifact OTHER.EXE-12345678.pf --detail complete --json`
 on a v23 capture that stores `Tool.EXE` at offset 16 and `bc 0a 00 00`
 at offset `0x4c`. The root occurrence's `format_metadata` reports
 `executable_name: "Tool.EXE"` and `executable_path_hash: "00000abc"`.

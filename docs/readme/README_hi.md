@@ -1,39 +1,39 @@
 <div align="center">
 
-<img src="../assets/rea-logo.png" alt="REA: Reverse Engineer Anything का लोगो" width="200">
+<img src="../assets/magnt-logo.png" alt="magnt: Reverse Engineer Anything का लोगो" width="200">
 
-# REA: Reverse Engineer Anything
+# magnt: Reverse Engineer Anything
 
 **कोई फ़ीचर पसंद आया? समझें कि वह कैसे काम करता है, बाइनरी स्तर तक।**
 
-अपने कोडिंग एजेंट से किसी ऐप, गेम या वेबसाइट के बारे में पूछें। REA उसे अंदर झाँकने देता है,<br />
+अपने कोडिंग एजेंट से किसी ऐप, गेम या वेबसाइट के बारे में पूछें। magnt उसे अंदर झाँकने देता है,<br />
 ताकि वह समझा सके कि कोई फ़ीचर कैसे काम करता है, सबूत दिखा सके और आपके प्रोजेक्ट के लिए उसका एक वर्शन बना सके।
 
 [![GitHub स्टार](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![हर महीने के npm डाउनलोड](https://img.shields.io/npm/dm/rea-agents?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/rea-agents)
+[![हर महीने के npm डाउनलोड](https://img.shields.io/npm/dm/magnt?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/magnt)
 [![MIT लाइसेंस](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · **हिन्दी** · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
 
-<a href="https://rea.tools/hi/get-started/"><img alt="शुरू करें" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Discord पर हमसे जुड़ें" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="X पर REA को फ़ॉलो करें" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="https://rea.tools/hi/get-started/"><img alt="शुरू करें" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Discord पर हमसे जुड़ें" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="X पर magnt को फ़ॉलो करें" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
 
 <br />
 
-<img src="../assets/readme/hero.jpg" alt="आपका कोडिंग एजेंट REA से पूछता है कि /usr/bin/true क्या करता है। REA उसे Hopper में खोलता है, 0x100000368 पर एंट्री पॉइंट ढूँढता है और दो इंस्ट्रक्शन दिखाता है: mov w0, #0x0 और ret। प्रोग्राम सफलता बताकर बंद हो जाता है।" width="1000" />
+<img src="../assets/readme/hero.jpg" alt="आपका कोडिंग एजेंट magnt से पूछता है कि /usr/bin/true क्या करता है। magnt उसे Hopper में खोलता है, 0x100000368 पर एंट्री पॉइंट ढूँढता है और दो इंस्ट्रक्शन दिखाता है: mov w0, #0x0 और ret। प्रोग्राम सफलता बताकर बंद हो जाता है।" width="1000" />
 
-<sub>REA एक एजेंट के लिए Hopper में एक असली प्रोग्राम खोल रहा है। जवाब के साथ उसके पीछे के इंस्ट्रक्शन भी मिलते हैं।</sub>
+<sub>magnt एक एजेंट के लिए Hopper में एक असली प्रोग्राम खोल रहा है। जवाब के साथ उसके पीछे के इंस्ट्रक्शन भी मिलते हैं।</sub>
 
 </div>
 
-## REA क्या करता है
+## magnt क्या करता है
 
 किसी ऐप में कोई ऐसा फ़ीचर देखा जो आप अपने प्रोडक्ट में चाहते हैं? अपने एजेंट
-से कहें कि वह REA की मदद से उसकी जाँच करे। वह सोर्स कोड के बिना ऐप को जाँच
+से कहें कि वह magnt की मदद से उसकी जाँच करे। वह सोर्स कोड के बिना ऐप को जाँच
 सकता है, समझा सकता है कि फ़ीचर कैसे काम करता है, सबूत दिखा सकता है और आपके
 प्रोजेक्ट के लिए उसका एक वर्शन बना सकता है।
 
-REA आपके एजेंट को नेटिव बाइनरी, JavaScript और Electron ऐप, .NET असेंबली और
+magnt आपके एजेंट को नेटिव बाइनरी, JavaScript और Electron ऐप, .NET असेंबली और
 वेबसाइट जाँचने वाले टूल से जोड़ता है। आप यही टूल अपने टर्मिनल से भी इस्तेमाल
 कर सकते हैं। एनालिसिस आपके कंप्यूटर पर ही चलता है, और नतीजों में हर निष्कर्ष
 के पीछे के सबूत और सीमाएँ शामिल होती हैं।
@@ -42,7 +42,7 @@ REA आपके एजेंट को नेटिव बाइनरी, Java
 
 **[rea.tools पर सेटअप गाइड देखें](https://rea.tools/hi/get-started/)**। यह आपके
 कंप्यूटर और एजेंट के लिए हर स्टेप समझाती है, और एक प्रॉम्प्ट देती है जिसे आप
-पेस्ट कर सकते हैं ताकि आपका एजेंट आपके लिए REA सेट अप कर दे।
+पेस्ट कर सकते हैं ताकि आपका एजेंट आपके लिए magnt सेट अप कर दे।
 
 कभी AI एजेंट इस्तेमाल नहीं किया? [शुरुआती गाइड](https://rea.tools/hi/guides/new-to-ai-agents/) से शुरू करें। यह शब्द नया है? पढ़ें [रिवर्स इंजीनियरिंग क्या है](https://rea.tools/hi/guides/what-is-reverse-engineering/)।
 
@@ -50,7 +50,7 @@ REA आपके एजेंट को नेटिव बाइनरी, Java
 प्रोजेक्ट का एनालिसिस करना है उसके बाहर किसी भरोसेमंद फ़ोल्डर से यह चलाएँ:
 
 ```bash
-npx rea-agents setup
+npx magnt setup
 ```
 
 अपना एजेंट चुनें, सेटअप प्लान को मंज़ूरी दें, फिर अपने एजेंट को रीस्टार्ट करें।
@@ -59,10 +59,10 @@ Ghidra, IDA या Kuna में से कोई है, तो नेटि�
 सेटअप आपसे पूछकर Hopper इंस्टॉल भी कर सकता है। फिर
 [अपनी पहली जाँच](https://rea.tools/hi/first-investigation/) आज़माएँ।
 
-बाद में अपडेट करने के लिए `npx rea-agents@latest setup` फिर से चलाएँ, या अपने
-एजेंट से REA अपडेट करने को कहें। REA सिर्फ़ इसी रिपॉज़िटरी,
+बाद में अपडेट करने के लिए `npx magnt@latest setup` फिर से चलाएँ, या अपने
+एजेंट से magnt अपडेट करने को कहें। magnt सिर्फ़ इसी रिपॉज़िटरी,
 [rea.tools](https://rea.tools/hi/) या
-[rea-agents npm पैकेज](https://www.npmjs.com/package/rea-agents) से लें।
+[magnt npm पैकेज](https://www.npmjs.com/package/magnt) से लें।
 
 सेटअप [सपोर्ट किए गए एजेंट](../getting-started/installation.md#supported-agents) के
 साथ काम करता है; लोकल MCP सर्वर सपोर्ट करने वाले दूसरे एजेंट
@@ -72,7 +72,7 @@ Ghidra, IDA या Kuna में से कोई है, तो नेटि�
 
 ## केस स्टडी
 
-हर उदाहरण एजेंट से पूछे गए एक सवाल से शुरू होता है। REA ने कौन-से सबूत लौटाए
+हर उदाहरण एजेंट से पूछे गए एक सवाल से शुरू होता है। magnt ने कौन-से सबूत लौटाए
 और नतीजे को कैसे जाँचा गया, यह देखने के लिए केस स्टडी पढ़ें।
 
 ### डायनासोर गेम: बदलें कि वह कितना तेज़ चलता है
@@ -124,28 +124,28 @@ DownUnderCTF के masked squares चैलेंज में जाँचे�
 
 [सभी केस स्टडी देखें](https://rea.tools/hi/showcase/)
 
-REA से कुछ दिलचस्प किया? उसे किसी [issue](https://github.com/morluto/rea/issues)
+magnt से कुछ दिलचस्प किया? उसे किसी [issue](https://github.com/morluto/rea/issues)
 या [pull request](https://github.com/morluto/rea/pulls) में शेयर करें, और बताएँ
 कि टारगेट क्या था, आपका सवाल क्या था और आपको क्या मिला।
 
-## REA कैसे काम करता है
+## magnt कैसे काम करता है
 
 1. **आप पूछते हैं** अपने एजेंट से, अपने कंप्यूटर पर मौजूद किसी ऐप, गेम या
    वेबसाइट के बारे में।
-2. **REA अंदर झाँकता है** आपके एजेंट के लिए, Hopper, Ghidra या IDA जैसे टूल
+2. **magnt अंदर झाँकता है** आपके एजेंट के लिए, Hopper, Ghidra या IDA जैसे टूल
    की मदद से, और फ़ीचर के पीछे का कोड ढूँढता है।
 3. **आपका एजेंट सबूत पढ़ता है**: कोड, वह कहाँ इस्तेमाल होता है और क्या अब भी
-   पता नहीं है। वह REA से आगे के सवाल भी पूछ सकता है।
+   पता नहीं है। वह magnt से आगे के सवाल भी पूछ सकता है।
 4. **आपका एजेंट सीखी हुई बातों का इस्तेमाल करता है** फ़ीचर समझाने के लिए, या
    आपके प्रोजेक्ट के लिए उसका एक वर्शन बनाने और टेस्ट करने के लिए।
 
-एजेंट MCP के ज़रिए REA से जुड़ते हैं, और कमांड-लाइन टूल भी यही स्टेप चलाता है।
+एजेंट MCP के ज़रिए magnt से जुड़ते हैं, और कमांड-लाइन टूल भी यही स्टेप चलाता है।
 
 <a id="current-status"></a>
 
 ## आप क्या एनालाइज़ कर सकते हैं
 
-REA नेटिव बाइनरी, JavaScript और Electron ऐप, वेबसाइट, .NET असेंबली, Android
+magnt नेटिव बाइनरी, JavaScript और Electron ऐप, वेबसाइट, .NET असेंबली, Android
 ऐप, फ़र्मवेयर, और रिकॉर्ड की गई रनटाइम व नेटवर्क गतिविधि को कवर करता है।
 [सपोर्ट किए गए टारगेट और ज़रूरतें](../reference/supported-targets.md) और
 [गाइड](https://rea.tools/hi/guides/) देखें।
@@ -162,7 +162,7 @@ REA नेटिव बाइनरी, JavaScript और Electron ऐप, व�
 ## साथ में और क्या मिलता है
 
 - **एक कमांड-लाइन टूल।** यही एनालिसिस अपने टर्मिनल से चलाएँ, जैसे
-  `npx -y rea-agents@latest analyze-javascript-application /path/to/app --json`।
+  `npx -y magnt@latest analyze-javascript-application /path/to/app --json`।
   [CLI और Evidence गाइड](../getting-started/cli.md) देखें।
 - **एजेंट के लिए अभ्यास के माहौल।** रिकॉर्ड किए गए वेब सेशन या Linux डेस्कटॉप
   ऐप की एक लोकल कॉपी बनाएँ, ताकि एजेंट कोई टास्क अभ्यास कर सके और अपना नतीजा
@@ -196,24 +196,24 @@ REA नेटिव बाइनरी, JavaScript और Electron ऐप, व�
 
 ## योगदान दें
 
-REA में आपकी मदद का हमें इंतज़ार है! बग रिपोर्ट करने या कोई फ़ीचर सुझाने के लिए
+magnt में आपकी मदद का हमें इंतज़ार है! बग रिपोर्ट करने या कोई फ़ीचर सुझाने के लिए
 [एक issue खोलें](https://github.com/morluto/rea/issues), या कोड या डॉक्यूमेंटेशन
 बेहतर बनाने के लिए [pull request भेजें](https://github.com/morluto/rea/pulls)।
 डेवलपमेंट सेटअप और जाँचों के लिए [CONTRIBUTING.md](../../CONTRIBUTING.md) देखें,
 और वेरिफ़िकेशन के अलग-अलग चरणों के लिए [टेस्टिंग गाइड](../development/testing.md) देखें।
 
-REA इस्तेमाल करने, बग रिपोर्ट करने, बिल्ड टेस्ट करने और फ़िक्स में योगदान देने
+magnt इस्तेमाल करने, बग रिपोर्ट करने, बिल्ड टेस्ट करने और फ़िक्स में योगदान देने
 वाले हर व्यक्ति का धन्यवाद।
 
 <a href="https://rea.tools/hi/contributors/">
-  <img src="../../website/public/contributors/avatars.png" alt="REA के योगदानकर्ता" />
+  <img src="../../website/public/contributors/avatars.png" alt="magnt के योगदानकर्ता" />
 </a>
 
 <a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="REA की GitHub स्टार हिस्ट्री" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
+    <img alt="magnt की GitHub स्टार हिस्ट्री" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
   </picture>
 </a>
 
@@ -221,24 +221,24 @@ REA इस्तेमाल करने, बग रिपोर्ट कर�
 
 ज़िम्मेदार इस्तेमाल से जुड़े मार्गदर्शन के लिए [DISCLAIMER.md](../../DISCLAIMER.md) देखें।
 
-ग़ैरक़ानूनी या बिना अनुमति इस्तेमाल पर प्रोजेक्ट का रुख़ REA के सभी वर्शन,
+ग़ैरक़ानूनी या बिना अनुमति इस्तेमाल पर प्रोजेक्ट का रुख़ magnt के सभी वर्शन,
 डिस्ट्रिब्यूशन चैनल और प्लेटफ़ॉर्म पर लागू होता है; हर कॉपी पर उसके लागू लाइसेंस
 बने रहते हैं।
 
-REA क़ानूनी रिसर्च, शिक्षा, इंटरऑपरेबिलिटी, सॉफ़्टवेयर संरक्षण और ऐसे सॉफ़्टवेयर
+magnt क़ानूनी रिसर्च, शिक्षा, इंटरऑपरेबिलिटी, सॉफ़्टवेयर संरक्षण और ऐसे सॉफ़्टवेयर
 के एनालिसिस के लिए है जो आपका है या जिसे जाँचने की आपको अनुमति है।
 
 ## लाइसेंस
 
 [MIT](../../LICENSE)
 
-REA का लिखा कोड MIT लाइसेंस के तहत है। थर्ड-पार्टी सामग्री पर उसके अपने लाइसेंस
+magnt का लिखा कोड MIT लाइसेंस के तहत है। थर्ड-पार्टी सामग्री पर उसके अपने लाइसेंस
 और कॉपीराइट नोटिस लागू रहते हैं; डिपेंडेंसी की सूची, सहेजे गए लाइसेंस टेक्स्ट
 और बाहरी टूल की शर्तों के लिए [थर्ड-पार्टी नोटिस](../../THIRD_PARTY_NOTICES.md) देखें।
 
 **कमर्शियल टूल आपको क़ानूनी रूप से हासिल करने होंगे और उन्हें इस्तेमाल करने का अधिकार होना चाहिए**,
 जिनमें IDA Pro / Hex-Rays डीकंपाइलर, Hopper और JEB शामिल हैं, उनके लागू लाइसेंस के तहत।
-REA किसी टूल का लाइसेंस, की या एक्टिवेशन का अधिकार नहीं देता। ट्रायल और डेमो
+magnt किसी टूल का लाइसेंस, की या एक्टिवेशन का अधिकार नहीं देता। ट्रायल और डेमो
 वेंडर की शर्तों के अधीन रहते हैं, जिनमें यूज़र, फ़ीचर, ऑटोमेशन और आउटपुट शेयर करने
 से जुड़ी पाबंदियाँ शामिल हैं। क्रैक की गई कॉपी, चोरी की गई की, बिना अनुमति की शेयर करना
 और लाइसेंस की पाबंदियों को बायपास करना अनुमति में शामिल नहीं है। यह मार्गदर्शन MIT या थर्ड-पार्टी लाइसेंस में कोई बदलाव नहीं करता।

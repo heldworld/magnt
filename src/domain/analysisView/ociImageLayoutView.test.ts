@@ -74,7 +74,7 @@ const parent = (): AnalysisViewParent => {
     },
     {
       id: "rea-oci-image-layout",
-      name: "REA OCI image layout reader",
+      name: "magnt OCI image layout reader",
       version: "1",
     },
     {

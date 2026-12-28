@@ -8,7 +8,7 @@ that join is known. It reads the file without executing it and does not invoke
 the dynamic loader, `ldd`, or a disassembler.
 
 ```bash
-rea inspect-elf-dependencies /absolute/path/to/program --json
+magnt inspect-elf-dependencies /absolute/path/to/program --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -42,8 +42,8 @@ suppose an ELF image declares `liba.so`, `liba.so` and `libb.so` in
 that order. The first two records share one string-table offset.
 
 ```sh
-rea inspect-elf-dependencies demo.elf --max-needed 2 --json
-rea inspect-elf-dependencies demo.elf --max-needed 3 --json
+magnt inspect-elf-dependencies demo.elf --max-needed 2 --json
+magnt inspect-elf-dependencies demo.elf --max-needed 3 --json
 ```
 
 The first call returns `resource_constraint` with
@@ -86,7 +86,7 @@ For example, consider an image with these two requirements for
 | 2             | `GLIBC_2.2.5` | `false`      |
 | 3             | `GLIBC_2.34`  | `true`       |
 
-Running `rea inspect-elf-dependencies ./program --detail complete --json`
+Running `magnt inspect-elf-dependencies ./program --detail complete --json`
 reports `GLIBC_2.34` in `derived_version_maxima` even though the only
 import resolves to `GLIBC_2.2.5`. Clearing the weak flag on index 3
 leaves the maximum unchanged. Check `version_requirements.files[].versions`
@@ -98,9 +98,9 @@ file-mapped prefix. A conflict later in that span leaves earlier complete
 records available and limits the reported range to the admitted bytes.
 
 Check `coverage.status` before interpreting an empty `imports` array. On a
-stripped image without `SHT_DYNSYM`, REA needs a symbol count from `DT_HASH`
+stripped image without `SHT_DYNSYM`, magnt needs a symbol count from `DT_HASH`
 or `DT_GNU_HASH`. If both are missing, or the only hash table is a GNU table
-with all buckets empty, REA reports `partial` coverage and a
+with all buckets empty, magnt reports `partial` coverage and a
 `table_unavailable` issue for the symbol count. The `needed` array can still
 list every declared library even though the imports remain unknown.
 
@@ -152,7 +152,7 @@ bytes. A prefix of the ELF magic or the four magic bytes alone gives
 `truncated` with `field: "identification"` and `required_bytes: 16`.
 A short file that differs from the magic is `unrecognized`.
 
-Once all 16 identification bytes are present, REA checks the ELF class
+Once all 16 identification bytes are present, magnt checks the ELF class
 before requesting the rest of the header. For example, with a valid
 little-endian ELF64 identification and no further bytes,
 `inspect-elf-dependencies` reports `truncated` at `offset: 0` with
@@ -193,8 +193,8 @@ the agent result budget. The MCP transport limit still applies.
 `--evidence_output` to save the complete Evidence bundle.
 
 ```sh
-rea inspect-elf-dependencies /absolute/path/to/program --json
-rea inspect-elf-dependencies /absolute/path/to/program --detail summary \
+magnt inspect-elf-dependencies /absolute/path/to/program --json
+magnt inspect-elf-dependencies /absolute/path/to/program --detail summary \
   --evidence_output /absolute/path/to/dependencies.bundle.json --json
 ```
 

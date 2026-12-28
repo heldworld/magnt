@@ -102,7 +102,7 @@ it.for(["retained", "refused"] as const)(
     const resource = "fixture inspection handle";
     const close = vi.spyOn(inspectionSession, "close").mockResolvedValueOnce(
       resultErr(
-        new ProviderCleanupError("rea", [resource], {
+        new ProviderCleanupError("magnt", [resource], {
           reason: "controlled close refusal",
         }),
       ),

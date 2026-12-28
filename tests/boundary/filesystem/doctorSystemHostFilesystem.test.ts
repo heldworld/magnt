@@ -34,7 +34,7 @@ it("threads the selected host and environment into system diagnostics", async ()
       calls.push({ command, arguments: arguments_, environment: options?.env });
       if (command === "/usr/bin/sw_vers") return commandOutput("15.0\n");
       if (command === "ldd") return commandOutput("linux-vdso.so.1");
-      if (command === "which") return commandOutput("/selected/bin/rea\n");
+      if (command === "which") return commandOutput("/selected/bin/magnt\n");
       throw new Error(`Unexpected diagnostic command: ${command}`);
     },
   });
@@ -312,12 +312,12 @@ it("reports no Homebrew Hopper when the cask has no receipt", async () => {
 
 it("groups the Windows npm shims `where` lists under one installation", async () => {
   const npm = "C:\\Users\\user\\AppData\\Roaming\\npm";
-  const other = "D:\\tools\\rea";
+  const other = "D:\\tools\\magnt";
   const listed = [
-    `${npm}\\rea`,
-    `${npm}\\rea.cmd`,
-    `${npm}\\REA.ps1`,
-    `${other}\\rea.cmd`,
+    `${npm}\\magnt`,
+    `${npm}\\magnt.cmd`,
+    `${npm}\\magnt.ps1`,
+    `${other}\\magnt.cmd`,
   ];
   const host = systemDoctorHost({
     platform: "win32",
@@ -341,13 +341,13 @@ it.skipIf(process.platform === "win32")(
   "resolves POSIX launchers that reach one package through symlinks",
   async () => {
     const root = await createTestTempDirectory("rea-doctor-launchers-");
-    const scripts = join(root, "lib/node_modules/rea-agents/scripts");
+    const scripts = join(root, "lib/node_modules/magnt/scripts");
     await mkdir(scripts, { recursive: true });
-    await writeFile(join(scripts, "rea.mjs"), "", { mode: 0o755 });
-    const launchers = [join(root, "bin/rea"), join(root, "home/bin/rea")];
+    await writeFile(join(scripts, "magnt.mjs"), "", { mode: 0o755 });
+    const launchers = [join(root, "bin/magnt"), join(root, "home/bin/magnt")];
     for (const launcher of launchers) {
       await mkdir(dirname(launcher), { recursive: true });
-      await symlink(join(scripts, "rea.mjs"), launcher);
+      await symlink(join(scripts, "magnt.mjs"), launcher);
     }
     const host = systemDoctorHost({
       platform: "linux",

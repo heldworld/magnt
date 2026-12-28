@@ -325,7 +325,7 @@ it("reports omitted primary when a retained provider source precedes an authenti
       maximumRepresentationBytes: 1000000,
       availableAuthenticationBytes: () => 0,
     },
-    { ...process.env, REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
+    { ...process.env, MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
   );
   expect(await refusedCall()).toMatchObject(HEADROOM_OMISSION);
   expect(records.statistics().evidenceRecords).toBe(1);

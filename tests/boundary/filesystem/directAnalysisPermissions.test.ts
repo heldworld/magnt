@@ -13,7 +13,7 @@ describe("direct analysis snapshot files", () => {
   it("forwards the CLI provider selector ahead of the environment preference", async () => {
     const targetPath = await createStubHopperProject("rea-direct-provider-");
     vi.stubEnv("HOPPER_LAUNCHER_PATH", process.execPath);
-    vi.stubEnv("REA_ANALYSIS_PROVIDER", "environment-provider");
+    vi.stubEnv("MAGNT_ANALYSIS_PROVIDER", "environment-provider");
 
     await expect(
       createDirectAnalysis(process.env)

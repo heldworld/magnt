@@ -619,7 +619,7 @@ export class PcapProvider {
       if (version === null)
         throw new PcapConfigurationFailure(
           `${name}_version_unresolved`,
-          `The selected ${name} command did not report a version. Set REA_${name.toUpperCase()}_COMMAND to its absolute executable path.`,
+          `The selected ${name} command did not report a version. Set MAGNT_${name.toUpperCase()}_COMMAND to its absolute executable path.`,
         );
     }
     const tsharkIdentity = this.wiresharkIdentities.get(

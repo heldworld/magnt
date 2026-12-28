@@ -21,7 +21,7 @@ import { loadRealHopperFixtureTargets } from "./lib/real-hopper-fixture.mjs";
 
 assert.equal(platform(), "darwin", "This lane requires native macOS Hopper");
 const fixtures = await loadRealHopperFixtureTargets(
-  process.env.REA_HOPPER_CONFORMANCE_MANIFEST_PATH ??
+  process.env.MAGNT_HOPPER_CONFORMANCE_MANIFEST_PATH ??
     "build/conformance/manifest.json",
 );
 const workspace = await VerifierFixture.open({

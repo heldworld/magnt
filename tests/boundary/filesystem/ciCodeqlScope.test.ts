@@ -116,10 +116,10 @@ it.each([
   "src/application/ClientConfigurationPublication.ts",
   "bridge/pwndbg/launch.py",
   "bridge/pwntools/layout_impl.py",
-  "bridge/native/rea_lldb_tracer.py",
+  "bridge/native/magnt_lldb_tracer.py",
   "bridge/ghidra/ReaGhidraBridge.java",
   "install.sh",
-  "scripts/rea.mjs",
+  "scripts/magnt.mjs",
   "scripts/prepack.mjs",
   "scripts/hopper-demo-x11.py",
   "scripts/ci/release-recovery.mjs",
@@ -223,7 +223,7 @@ it("allocates a language selector only for active pull requests", () => {
         repository,
         event: { pull_request: { head: { repo: { fork } } } },
       },
-      vars: { REA_CODEQL_ADVANCED: enabled },
+      vars: { MAGNT_CODEQL_ADVANCED: enabled },
       cancelled: () => cancelled,
       needs: {
         scope: {
@@ -263,7 +263,7 @@ it("allocates a language selector only for active pull requests", () => {
   expect(evaluate(pr, "failure", [], fromFork)).toEqual([true, []]);
   for (const inactive of [
     { enabled: "" },
-    { ...fromFork, repository: "other/rea" },
+    { ...fromFork, repository: "other/magnt" },
     { ...disabled, fork: true },
   ]) {
     expect(evaluate(pr, "skipped", [], inactive)).toEqual([false, []]);

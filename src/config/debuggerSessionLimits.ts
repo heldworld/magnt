@@ -20,12 +20,12 @@ import { err, ok, type Result } from "../domain/result.js";
 import { positiveDecimalIntegerSchema } from "../domain/positiveDecimalInteger.js";
 
 export const DEBUGGER_COMMAND_DEADLINE_SETTING =
-  "REA_DEBUGGER_COMMAND_DEADLINE_MS";
-export const DEBUGGER_MAX_SESSIONS_SETTING = "REA_DEBUGGER_MAX_SESSIONS";
+  "MAGNT_DEBUGGER_COMMAND_DEADLINE_MS";
+export const DEBUGGER_MAX_SESSIONS_SETTING = "MAGNT_DEBUGGER_MAX_SESSIONS";
 export const DEBUGGER_MAX_PENDING_COMMANDS_SETTING =
-  "REA_DEBUGGER_MAX_PENDING_COMMANDS";
+  "MAGNT_DEBUGGER_MAX_PENDING_COMMANDS";
 export const DEBUGGER_MAX_COMMAND_OUTPUT_BYTES_SETTING =
-  "REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES";
+  "MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES";
 
 export interface DebuggerAdmissionLimit {
   readonly setting: string;
@@ -267,7 +267,7 @@ export const parseDebuggerSessionLimits = (
     !maxCommandOutputBytes.ok
   )
     return err(
-      new ConfigurationError("Invalid REA environment configuration", {
+      new ConfigurationError("Invalid magnt environment configuration", {
         settings,
       }),
     );
@@ -303,7 +303,7 @@ export const debuggerConstructionLimits = (
 
 /**
  * Fixed budget for Rizin cleanup readback and GDB startup or detach MI.
- * This is not `REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES`. A caller cap below
+ * This is not `MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES`. A caller cap below
  * this budget must not truncate those required replies, and recovery for
  * this budget is not an environment setting.
  */

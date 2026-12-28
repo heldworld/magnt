@@ -33,7 +33,7 @@ const run = (config: string, target: string, report: string) =>
       ],
       cwd: process.cwd(),
       runId: `rea-binary-ninja-report-${randomUUID()}`,
-      env: { REA_BINARY_NINJA_MCP_CONFIG: config },
+      env: { MAGNT_BINARY_NINJA_MCP_CONFIG: config },
     },
     { timeoutMs: 90_000, diagnosticBytes: 16_384, acceptNonZeroExit: true },
   );

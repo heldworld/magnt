@@ -43,7 +43,7 @@ export const purgeSelectedData = async (
     directories.push(
       ghidraBridgeBundleCacheDirectory(environment, platform, home),
     );
-    custom = environment.REA_KUNA_CACHE_DIR;
+    custom = environment.MAGNT_KUNA_CACHE_DIR;
     if (
       custom !== undefined &&
       custom !== defaultCache &&
@@ -65,7 +65,7 @@ export const purgeSelectedData = async (
     if (hopper.ok) directories.push(hopper.value);
     else items.push(item("hopper-releases", "failed", hopper.error.message));
   }
-  const reaRoot = appendCallerPath(home, ".rea");
+  const reaRoot = appendCallerPath(home, ".magnt");
   const resolve = async (path: string): Promise<string[] | undefined> => {
     const lexical = hasParentTraversal(path) ? [] : [path];
     if (fileSystem.realpath === undefined)
@@ -136,7 +136,7 @@ const purgeManagedData = async (
         item(
           name,
           "retained",
-          `REA did not remove this item because its managed data root ${root} is ${linked ? "a symbolic link" : "not a directory"}. Verify the root before removing its data manually.`,
+          `magnt did not remove this item because its managed data root ${root} is ${linked ? "a symbolic link" : "not a directory"}. Verify the root before removing its data manually.`,
         ),
       );
   } catch (cause: unknown) {
@@ -173,7 +173,7 @@ const removeManagedPath = async (
       return item(
         name,
         "retained",
-        "REA did not remove this item because its managed path is a symbolic link. Verify the link target before removing it manually.",
+        "magnt did not remove this item because its managed path is a symbolic link. Verify the link target before removing it manually.",
       );
     await fileSystem.remove(path);
     return item(name, "removed", `Removed ${path}.`);
@@ -193,7 +193,7 @@ const removeManagedPath = async (
       ? item(
           name,
           "failed",
-          `${path} may be partly removed: ${blocked} is in use or protected (${code}). Close REA and any agent app that uses it, then delete ${path} by hand or run uninstall with purge again.`,
+          `${path} may be partly removed: ${blocked} is in use or protected (${code}). Close magnt and any agent app that uses it, then delete ${path} by hand or run uninstall with purge again.`,
         )
       : item(
           name,
@@ -266,7 +266,7 @@ export const inspectManagedSkill = async (
       : item(name, "failed", "Skill manifest could not be read.");
   }
   if (!isManagedSkillManifest(content))
-    return item(name, "retained", "Skill manifest is not REA-owned.");
+    return item(name, "retained", "Skill manifest is not magnt-owned.");
 
   return undefined;
 };
@@ -298,7 +298,7 @@ const removeManagedSkill = async (
       item(
         name,
         "retained",
-        "REA ownership manifest was retained because a managed file could not be safely removed.",
+        "magnt ownership manifest was retained because a managed file could not be safely removed.",
       ),
     );
   else {
@@ -328,7 +328,7 @@ const removeManagedSkill = async (
   return item(
     name,
     removed ? "removed" : "skipped",
-    "REA-managed skill files were removed; other files were preserved.",
+    "magnt-managed skill files were removed; other files were preserved.",
   );
 };
 

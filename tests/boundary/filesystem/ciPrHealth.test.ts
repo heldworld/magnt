@@ -28,7 +28,7 @@ const collectFixtureHealth = (
   now = observedAt,
 ) =>
   collectPrCiHealth({
-    repository: "owner/rea",
+    repository: "owner/magnt",
     repositoryId: 11,
     defaultBranch: "main",
     now,
@@ -604,7 +604,7 @@ process.exitCode = response.exitCode ?? 0;
       env: {
         ...process.env,
         PATH: `${fixture.fakeBin}${delimiter}${process.env.PATH ?? ""}`,
-        CI_REPOSITORY: "owner/rea",
+        CI_REPOSITORY: "owner/magnt",
         CI_REPOSITORY_ID: "11",
         CI_DEFAULT_BRANCH: "main",
         CI_PR_HEALTH_DIRECTORY: outputDirectory,
@@ -680,7 +680,7 @@ require("node:module").syncBuiltinESMExports();
       import { createGhApiRequest, createGhReportingClient } from ${JSON.stringify(transport)};
       const start = 100_000;
       const budget = { requests: 0, startedAt: start, limitMs: 120_000 };
-      const endpoint = "repos/owner/rea/pulls";
+      const endpoint = "repos/owner/magnt/pulls";
       const gh = globalThis.ghFixture;
       await assert.rejects(createGhApiRequest({ now: () => start })("POST", endpoint, budget), /read-only GET/);
       assert.equal(gh.requests.length, 0);
@@ -727,7 +727,7 @@ require("node:module").syncBuiltinESMExports();
         now += 59999;
         await assert.rejects(exhausted.apiRequest("GET", endpoint, budget), /github_api_rate_limited/);
         assert.equal(gh.requests.length, 1);
-        assert.deepEqual(await exhausted.apiHeadLookup("owner/rea", ["topic"], budget), { data: {} });
+        assert.deepEqual(await exhausted.apiHeadLookup("owner/magnt", ["topic"], budget), { data: {} });
         now += 1;
         assert.deepEqual(await exhausted.apiRequest("GET", endpoint, budget), { ok: true });
       }
@@ -741,14 +741,14 @@ require("node:module").syncBuiltinESMExports();
       now = 104999;
       await assert.rejects(last("GET", endpoint, budget), /github_api_rate_limited/);
       assert.equal(gh.requests.length, 1);
-      assert.deepEqual(await quota.apiHeadLookup("owner/rea", ["topic"], budget), { data: {} });
+      assert.deepEqual(await quota.apiHeadLookup("owner/magnt", ["topic"], budget), { data: {} });
       await assert.rejects(last("GET", endpoint, budget), /github_api_rate_limited/);
       assert.equal(gh.requests.length, 2);
       now = 105000;
       assert.deepEqual(await last("GET", endpoint, budget), { ok: true });
       now = start;
       const client = createGhReportingClient({ now: () => now });
-      const heads = () => client.apiHeadLookup("owner/rea", ["topic"], budget);
+      const heads = () => client.apiHeadLookup("owner/magnt", ["topic"], budget);
       const pulls = () => client.apiRequest("GET", endpoint, budget);
       gh.requests.length = 0;
       gh.failure = ["HTTP/2.0 429 Too Many Requests", "Retry-After: 2", "", "{}"].join("\\r\\n");
@@ -772,7 +772,7 @@ require("node:module").syncBuiltinESMExports();
       const partial = createGhReportingClient({ now: () => now });
       gh.requests.length = 0;
       gh.graphql = { data: { repository: null }, errors: [{ type: "RATE_LIMITED" }] };
-      await assert.rejects(partial.apiHeadLookup("owner/rea", ["topic"], budget), /github_api_rate_limited/);
+      await assert.rejects(partial.apiHeadLookup("owner/magnt", ["topic"], budget), /github_api_rate_limited/);
       gh.graphql = undefined;
       await assert.rejects(partial.apiRequest("GET", endpoint, budget), /github_api_rate_limited/);
       assert.equal(gh.requests.length, 1);
@@ -789,7 +789,7 @@ require("node:module").syncBuiltinESMExports();
         gh.requests.length = 0;
         gh.failure = JSON.stringify({ data: null, errors: [error] });
         gh.diagnostic = "gh: " + error.message;
-        await assert.rejects(scoped.apiHeadLookup("owner/rea", ["topic"], budget),
+        await assert.rejects(scoped.apiHeadLookup("owner/magnt", ["topic"], budget),
           throttled ? /github_api_rate_limited/ : /GitHub fixture rejected/);
         gh.failure = null;
         if (throttled) {
@@ -1000,7 +1000,7 @@ it("queries workflow runs with full ISO timestamp precision across the configure
   expect(report.scan.cutoff).toBe("2026-10-14T06:17:00.000Z");
   expect(report.pullRequests.map((pull) => pull.number)).toEqual([91]);
   expect(endpoints).toContain(
-    "repos/owner/rea/actions/workflows/ci.yml/runs?event=pull_request&created=%3E%3D2026-10-14T06%3A17%3A00.000Z&per_page=100&page=1",
+    "repos/owner/magnt/actions/workflows/ci.yml/runs?event=pull_request&created=%3E%3D2026-10-14T06%3A17%3A00.000Z&per_page=100&page=1",
   );
 });
 
@@ -1053,12 +1053,12 @@ function rawPull(number: number, overrides: Record<string, unknown> = {}) {
     number,
     draft: false,
     created_at: "2026-10-13T18:00:00Z",
-    html_url: `https://github.com/owner/rea/pull/${String(number)}`,
+    html_url: `https://github.com/owner/magnt/pull/${String(number)}`,
     base: { ref: "main", repo: { id: 11 } },
     head: {
       ref: `feature-${String(number)}`,
       sha: headSha,
-      repo: { id: 73, full_name: "contributor/rea" },
+      repo: { id: 73, full_name: "contributor/magnt" },
     },
     ...overrides,
   };
@@ -1526,7 +1526,7 @@ it("reserves mergeability lookups for PRs with a verifiable head", async () => {
   expect(report.pullRequests[40]?.ci.category).toBe("merge_conflict");
   expect(report.pullRequests[0]?.ci.category).toBe("unknown");
   expect(requests).toHaveLength(40);
-  expect(requests).not.toContain("repos/owner/rea/pulls/1");
+  expect(requests).not.toContain("repos/owner/magnt/pulls/1");
 });
 
 it("keeps PR observations with unknown numbers separate", async () => {

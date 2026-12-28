@@ -306,7 +306,7 @@ export function assertCdpCommand(
 ): asserts method is CdpCommand {
   if (!isCdpCommand(method))
     throw new BrowserObservationError(operation, "protocol_error", {
-      detail: `REA refused to send CDP command ${JSON.stringify(method)}: no result schema is registered for it.`,
+      detail: `magnt refused to send CDP command ${JSON.stringify(method)}: no result schema is registered for it.`,
     });
 }
 

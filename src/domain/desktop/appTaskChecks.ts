@@ -555,7 +555,7 @@ export const evaluateTaskChecks = (
     id: check.id,
     ...(check.kind === "screen_judge"
       ? unread(
-          "a screen judge's question is answered from the computer's screen by the bundle's judge, which REA's evaluator does not run",
+          "a screen judge's question is answered from the computer's screen by the bundle's judge, which magnt's evaluator does not run",
         )
       : verdict(
           check,

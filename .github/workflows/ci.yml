@@ -136,7 +136,7 @@ jobs:
           GIT_HTTP_LOW_SPEED_TIME: "30"
         with:
           ref: ${{ inputs.source_sha || github.sha }}
-          fetch-depth: ${{ (env.CI_FULL == 'true' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.REA_CI_FULL_ON_PUSH != 'true') || (github.event_name == 'schedule' && github.event.schedule != '23 1,5,7,11,13,17,19,23 * * *')) && 1 || 0 }}
+          fetch-depth: ${{ (env.CI_FULL == 'true' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.MAGNT_CI_FULL_ON_PUSH != 'true') || (github.event_name == 'schedule' && github.event.schedule != '23 1,5,7,11,13,17,19,23 * * *')) && 1 || 0 }}
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.nvmrc
@@ -171,7 +171,7 @@ jobs:
         id: baseline
         if: >-
           inputs.source_sha == '' &&
-          ((github.event_name == 'push' && vars.REA_CI_FULL_ON_PUSH == 'true') ||
+          ((github.event_name == 'push' && vars.MAGNT_CI_FULL_ON_PUSH == 'true') ||
           (github.event_name == 'schedule' && github.event.schedule == '23 1,5,7,11,13,17,19,23 * * *' &&
            steps.qualification.outputs.run_full != 'false'))
         env:
@@ -218,7 +218,7 @@ jobs:
           BASELINE_REASON: ${{ steps.baseline.outputs.reason }}
           HEAD_SHA: ${{ inputs.source_sha || github.event.pull_request.head.sha || github.sha }}
           CI_SKIP_FULL: ${{ steps.qualification.outputs.run_full == 'false' }}
-          CI_PUSH_WARM_ONLY: ${{ github.event_name == 'push' && inputs.source_sha == '' && vars.REA_CI_FULL_ON_PUSH != 'true' }}
+          CI_PUSH_WARM_ONLY: ${{ github.event_name == 'push' && inputs.source_sha == '' && vars.MAGNT_CI_FULL_ON_PUSH != 'true' }}
           CI_SCHEDULE_FAST: ${{ github.event_name == 'schedule' && inputs.source_sha == '' && github.event.schedule == '23 1,5,7,11,13,17,19,23 * * *' }}
         run: node scripts/ci/plan.mjs
       - name: Record affected-test prediction before the full suite
@@ -517,7 +517,7 @@ jobs:
         if: needs.changes.outputs.tier == 'full'
         run: node --run test:ci:shard:run -- --shard=${{ matrix.shard }} --coverage.reporter=text-summary
         env:
-          REA_CI_TEST_HISTORY_DIRECTORY: .cache/ci-test-history
+          MAGNT_CI_TEST_HISTORY_DIRECTORY: .cache/ci-test-history
       - name: Run built-dependent tests for fast feedback
         id: built
         if: needs.changes.outputs.tier == 'fast' && needs.changes.outputs.test_mode == 'full'
@@ -528,9 +528,9 @@ jobs:
           MATRIX_SHARD: ${{ matrix.shard }}
           NODE_COMPILE_CACHE: ${{ runner.temp }}/vitest-bytecode
           VITEST_BLOB_LABEL: built-${{ strategy.job-index }}
-          REA_SHARD_DEADLINE_SECONDS: ${{ steps.budget.outputs.deadline }}
-          REA_SHARD_JOURNAL: ${{ runner.temp }}/shard.jsonl
-          REA_CI_TEST_HISTORY_DIRECTORY: .cache/ci-test-history
+          MAGNT_SHARD_DEADLINE_SECONDS: ${{ steps.budget.outputs.deadline }}
+          MAGNT_SHARD_JOURNAL: ${{ runner.temp }}/shard.jsonl
+          MAGNT_CI_TEST_HISTORY_DIRECTORY: .cache/ci-test-history
       - name: Upload shard progress artifact
         if: failure() && steps.built.outcome == 'failure'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -547,7 +547,7 @@ jobs:
         env:
           MATRIX_SHARD: ${{ matrix.shard }}
           CI_TEST_SELECTION: ${{ needs.changes.outputs.test_selection }}
-          REA_CI_TEST_HISTORY_DIRECTORY: .cache/ci-test-history
+          MAGNT_CI_TEST_HISTORY_DIRECTORY: .cache/ci-test-history
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: >-
           !cancelled() && (success() || steps.full.outcome == 'failure' ||
@@ -785,11 +785,11 @@ jobs:
       - name: Check advertised schemas with client engines and validators
         if: needs.changes.outputs.advertised_schema_checks == 'true'
         env:
-          REA_REQUIRE_SCHEMA_ENGINES: "1"
+          MAGNT_REQUIRE_SCHEMA_ENGINES: "1"
           SCHEMA_CHECK_OPTIONS: ${{ needs.changes.outputs.tier == 'full' && '--complete' || '' }}
         run: |
           GOCACHE="$HOME/.cache/rea-schema-engines/go-build" \
-          REA_SCHEMA_ENGINES_PYTHON="$HOME/.cache/rea-schema-engines/bin/python" \
+          MAGNT_SCHEMA_ENGINES_PYTHON="$HOME/.cache/rea-schema-engines/bin/python" \
             node scripts/verify-advertised-schemas.mjs ${SCHEMA_CHECK_OPTIONS:+"$SCHEMA_CHECK_OPTIONS"}
       - name: Save advertised schema engines
         if: needs.changes.outputs.advertised_schema_checks == 'true' && steps.schema-engines.outputs.cache-hit != 'true'
@@ -1117,7 +1117,7 @@ jobs:
       - run: node --run verify:package
         env:
           npm_config_cache: ${{ steps.npm-cache.outputs.path }}
-          REA_VERIFIED_PACKAGE_DIRECTORY: ${{ needs.changes.outputs.tier == 'full' && matrix.platform == 'linux' && matrix.architecture == 'x64' && '.cache/verified-package' || '' }}
+          MAGNT_VERIFIED_PACKAGE_DIRECTORY: ${{ needs.changes.outputs.tier == 'full' && matrix.platform == 'linux' && matrix.architecture == 'x64' && '.cache/verified-package' || '' }}
       - name: Verify real Node Inspector discovery and observation
         timeout-minutes: 10
         run: node scripts/verify/inspector/runtime-observation.mjs
@@ -1167,7 +1167,7 @@ jobs:
       - name: Verify Apple artifact formats and metadata
         if: matrix.suite == 'formats'
         env:
-          REA_ARTIFACT_NODE_COMPILE_CACHE: ${{ runner.temp }}/rea-artifact-node-cache
+          MAGNT_ARTIFACT_NODE_COMPILE_CACHE: ${{ runner.temp }}/rea-artifact-node-cache
         run: |
           npm run build:cached
           node scripts/verify/apple/keyed-archive.mjs
@@ -1217,7 +1217,7 @@ jobs:
         uses: ./.github/actions/portable-build-cache
       - name: Verify static CLI/MCP journeys and synthetic report conformance
         env:
-          REA_READINESS_REPORT_PATH: readiness-report.json
+          MAGNT_READINESS_REPORT_PATH: readiness-report.json
         run: |
           set -o pipefail
           npm run verify:readiness | tee readiness.log
@@ -1265,7 +1265,7 @@ jobs:
         if: matrix.suite == 'typecheck'
         env:
           GOMAXPROCS: "2"
-          REA_WINDOWS_APPLICATION_TYPECHECK_GOMAXPROCS: "4"
+          MAGNT_WINDOWS_APPLICATION_TYPECHECK_GOMAXPROCS: "4"
           GOMEMLIMIT: "3GiB"
         run: node scripts/run-turbo.mjs run typecheck --cache-dir=.turbo/windows-typecheck
       - name: Save Windows typecheck cache
@@ -1319,7 +1319,7 @@ jobs:
       - name: Run curated Windows capability tests
         if: matrix.suite == 'capabilities' && needs.changes.outputs.package == 'true'
         env:
-          REA_CI_WINDOWS_CURATED: "1"
+          MAGNT_CI_WINDOWS_CURATED: "1"
         run: >-
           npx vitest run --coverage.enabled=false
           --reporter=default --reporter=./scripts/ci/test-timing-reporter.mjs
@@ -1435,7 +1435,7 @@ jobs:
         run: |
           $runtime = Split-Path -Parent (Get-Command node).Source
           $prepared = Join-Path $env:RUNNER_TEMP 'rea-portable-prepared'
-          $portable = Join-Path $env:RUNNER_TEMP 'rea %PATH% & !NAME! 便携包'
+          $portable = Join-Path $env:RUNNER_TEMP 'magnt %PATH% & !NAME! 便携包'
           npm run package:portable:windows -- --node-directory "$runtime" --output-directory "$prepared"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Move-Item -LiteralPath $prepared -Destination $portable
@@ -1444,20 +1444,20 @@ jobs:
         if: matrix.suite == 'portable'
         timeout-minutes: 10
         run: |
-          $portable = Join-Path $env:RUNNER_TEMP 'rea %PATH% & !NAME! 便携包'
+          $portable = Join-Path $env:RUNNER_TEMP 'magnt %PATH% & !NAME! 便携包'
           node scripts/verify-portable-windows.mjs --directory "$portable"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify portable runtime with PowerShell 7
         if: matrix.suite == 'portable'
         timeout-minutes: 10
         run: |
-          $portable = Join-Path $env:RUNNER_TEMP 'rea %PATH% & !NAME! 便携包'
+          $portable = Join-Path $env:RUNNER_TEMP 'magnt %PATH% & !NAME! 便携包'
           node scripts/verify-portable-windows.mjs --directory "$portable" --powershell (Get-Command pwsh).Source
       - name: Verify portable runtime from a UNC share
         if: matrix.suite == 'portable'
         timeout-minutes: 15
         run: |
-          $portable = Join-Path $env:RUNNER_TEMP 'rea %PATH% & !NAME! 便携包'
+          $portable = Join-Path $env:RUNNER_TEMP 'magnt %PATH% & !NAME! 便携包'
           $shareName = 'Rea-' + [Guid]::NewGuid().ToString('N')
           $uncHost = $env:COMPUTERNAME.ToUpperInvariant()
           $identity = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
@@ -1518,7 +1518,7 @@ jobs:
         uses: ./.github/actions/portable-build-cache
       - name: Check documented numeric limits
         if: needs.changes.outputs.code != 'true'
-        run: node scripts/verify/rea-numeric-limits.mjs
+        run: node scripts/verify/magnt-numeric-limits.mjs
       - run: npm run docs:check
       - name: Verify published routes, source links and local anchors
         run: npm run verify:docs:routes

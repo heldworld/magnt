@@ -225,8 +225,8 @@ workspaceCliTest.for([
       arguments: ["decompile", target, "main", "--provider", "ida", "--json"],
       environment: {
         ...workspace.environment,
-        REA_IDA_MCP_CONFIG: registration,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_IDA_MCP_CONFIG: registration,
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.stderr).toBe("");

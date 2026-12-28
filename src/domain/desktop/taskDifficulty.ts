@@ -98,7 +98,10 @@ export type DifficultyRecord = {
   readonly failures_per_check: Record<string, number>;
   readonly solves: SolveRecord[];
   readonly task_sha256: string;
-  readonly versions: { readonly rea: string; readonly agentenv: string | null };
+  readonly versions: {
+    readonly magnt: string;
+    readonly agentenv: string | null;
+  };
 };
 
 const cents = (usd: number): number => Math.round(usd * 1e6) / 1e6;
@@ -158,7 +161,7 @@ export const difficultySection = (
 ): string =>
   `${DIFFICULTY_HEADING}
 
-\`difficulty.json\` records each task's solves in fresh computers, by REA's \`measure_build_task\`: 3 solves, 2 more
+\`difficulty.json\` records each task's solves in fresh computers, by magnt's \`measure_build_task\`: 3 solves, 2 more
 unless they pass none or all, and a task is in the band when it passes 1 to 3 of 5.
 
 ${Object.entries(records)

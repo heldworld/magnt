@@ -41,7 +41,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
           : {}),
         HOME: home,
         HOPPER_LAUNCHER_PATH: launcher,
-        REA_HOPPER_STARTUP_TIMEOUT_MS: timeout,
+        MAGNT_HOPPER_STARTUP_TIMEOUT_MS: timeout,
         GHIDRA_INSTALL_DIR: join(home, "missing-ghidra"),
       };
       const providers = await cli.run({
@@ -65,7 +65,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
             name: "hopper-startup-timeout",
             ok: accepted,
             classification: accepted ? "healthy" : "config_drift",
-            detail: expect.stringContaining("REA_HOPPER_STARTUP_TIMEOUT_MS"),
+            detail: expect.stringContaining("MAGNT_HOPPER_STARTUP_TIMEOUT_MS"),
           }),
           ...unbundledLauncherChecks,
         ]),
@@ -89,8 +89,8 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       arguments: ["doctor", "--provider", "hopper", "--json"],
       environment: {
         ...shared,
-        REA_ANALYSIS_PROVIDER: "Hopper",
-        REA_GHIDRA_STARTUP_TIMEOUT_MS: "abc",
+        MAGNT_ANALYSIS_PROVIDER: "Hopper",
+        MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "abc",
       },
     });
     expect(invalid.exitCode, invalid.stderr).toBe(1);
@@ -98,16 +98,16 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       healthy: false,
       native_analysis: {
         status: "blocked",
-        blocking_checks: ["runtime-configuration:REA_ANALYSIS_PROVIDER"],
+        blocking_checks: ["runtime-configuration:MAGNT_ANALYSIS_PROVIDER"],
       },
       scope_checks: expect.arrayContaining([
         expect.objectContaining({
-          name: "runtime-configuration:REA_ANALYSIS_PROVIDER",
+          name: "runtime-configuration:MAGNT_ANALYSIS_PROVIDER",
           ok: false,
           classification: "config_drift",
         }),
         expect.objectContaining({
-          name: "runtime-configuration:REA_GHIDRA_STARTUP_TIMEOUT_MS",
+          name: "runtime-configuration:MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
           ok: false,
           classification: "config_drift",
         }),
@@ -116,7 +116,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
 
     const jebOnly = await cli.run({
       arguments: ["doctor", "--provider", "hopper", "--json"],
-      environment: { ...shared, REA_JEB_MCP_TIMEOUT_MS: "abc" },
+      environment: { ...shared, MAGNT_JEB_MCP_TIMEOUT_MS: "abc" },
     });
     const checks = (jebOnly.json as { checks?: { name: string }[] } | undefined)
       ?.checks;
@@ -131,7 +131,7 @@ cliTest(
   async ({ cli }) => {
     const doctor = await cli.run({
       arguments: ["--json", "doctor", "--client", "codex"],
-      environment: { REA_GHIDRA_STARTUP_TIMEOUT_MS: "abc" },
+      environment: { MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "abc" },
     });
     expect(doctor.exitCode, doctor.stderr).toBe(1);
     expect(doctor.stderr).toBe("");
@@ -140,7 +140,7 @@ cliTest(
       scope: { mode: "explicit", clients: ["codex"], providers: [] },
       scope_checks: expect.arrayContaining([
         expect.objectContaining({
-          name: "runtime-configuration:REA_GHIDRA_STARTUP_TIMEOUT_MS",
+          name: "runtime-configuration:MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
           ok: false,
         }),
       ]),
@@ -157,7 +157,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
     await mkdir(join(home, "bin"), { recursive: true });
     await writeFile(
       launcher,
-      '#!/bin/sh\nprintf launched > "$REA_HOPPER_TEST_MARKER"\nexit 99\n',
+      '#!/bin/sh\nprintf launched > "$MAGNT_HOPPER_TEST_MARKER"\nexit 99\n',
     );
     await chmod(launcher, 0o700);
     const loaderMarker = join(home, "loader-checked-launcher");
@@ -169,7 +169,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
           "#!/bin/sh",
           'test "$#" -eq 1 || exit 87',
           'test "$1" = "$HOPPER_LAUNCHER_PATH" || exit 88',
-          'printf "%s" "$1" > "$REA_HOPPER_LDD_TEST_MARKER"',
+          'printf "%s" "$1" > "$MAGNT_HOPPER_LDD_TEST_MARKER"',
           'printf "%s\\n" "libc.so.6 => /fixture/libc.so.6 (0x1)"',
           "",
         ].join("\n"),
@@ -181,14 +181,14 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       ...(process.platform === "linux"
         ? {
             PATH: [join(home, "bin"), process.env.PATH ?? ""].join(delimiter),
-            REA_HOPPER_LDD_TEST_MARKER: loaderMarker,
+            MAGNT_HOPPER_LDD_TEST_MARKER: loaderMarker,
             NODE_OPTIONS: `--import=${new URL("../../fixtures/hopperRejectionFeed.mjs", import.meta.url).href}`,
           }
         : {}),
       HOME: home,
       USERPROFILE: home,
       HOPPER_LAUNCHER_PATH: launcher,
-      REA_HOPPER_TEST_MARKER: launchMarker,
+      MAGNT_HOPPER_TEST_MARKER: launchMarker,
       GHIDRA_INSTALL_DIR: join(home, "missing-ghidra"),
     };
     const result = await cli.run({
@@ -279,7 +279,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
     await mkdir(join(home, ".cursor"));
     const config = join(home, ".cursor", "mcp.json");
     const launcher = fileURLToPath(
-      new URL("../../../scripts/rea.mjs", import.meta.url),
+      new URL("../../../scripts/magnt.mjs", import.meta.url),
     );
     for (const [saved, shell, healthy] of [
       ["warn", "verbose", true],
@@ -287,10 +287,10 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
     ] as const) {
       const file = JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: process.execPath,
             args: [launcher, "mcp"],
-            env: { REA_LOG_LEVEL: saved },
+            env: { MAGNT_LOG_LEVEL: saved },
           },
         },
       });
@@ -304,7 +304,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
           XDG_CONFIG_HOME: join(home, ".config"),
           GHIDRA_INSTALL_DIR: join(home, "missing-ghidra"),
           HOPPER_LAUNCHER_PATH: join(home, "missing-hopper"),
-          REA_LOG_LEVEL: shell,
+          MAGNT_LOG_LEVEL: shell,
         },
       });
       expect(result.exitCode, result.stderr).toBe(healthy ? 0 : 1);

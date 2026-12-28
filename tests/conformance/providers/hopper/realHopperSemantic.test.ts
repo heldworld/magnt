@@ -200,7 +200,7 @@ const receiptDossier = (
       {
         address,
         kind: "comment",
-        text: "REA real-Hopper conformance verifier",
+        text: "magnt real-Hopper conformance verifier",
       },
     ],
     callers: [{ address: receiptAddress(caller), name: caller }],

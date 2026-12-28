@@ -10,7 +10,7 @@ describe("scenario CLI schema diagnostics", () => {
   cliTest("reports browser scenario schema paths", async ({ cli }) => {
     const result = await cli.run({
       arguments: ["capture-browser-scenario", "{}", "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
 
     expect(result.exitCode).not.toBe(0);
@@ -57,7 +57,7 @@ describe("scenario CLI schema diagnostics", () => {
           "summary",
           "--json",
         ],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
 
       expect(result.exitCode).not.toBe(0);
@@ -74,7 +74,7 @@ describe("scenario CLI schema diagnostics", () => {
   cliTest("reports Electron scenario schema paths", async ({ cli }) => {
     const result = await cli.run({
       arguments: ["capture-electron-scenario", "{}", "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
 
     expect(result.exitCode).not.toBe(0);
@@ -119,7 +119,7 @@ for (const field of [
         }),
         "--json",
       ],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(result.exitCode).toBe(1);
     expect(result.json).toMatchObject({
@@ -157,7 +157,7 @@ cliTest.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
           }),
           "--json",
         ],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       }),
     );
     expect(result.exitCode).toBe(1);

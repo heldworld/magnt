@@ -59,7 +59,7 @@ it.skipIf(yara === undefined)(
     const { sample, rule } = await sampleFile();
     const service = createYaraMatchesService({
       ...process.env,
-      REA_YARA_COMMAND: yara,
+      MAGNT_YARA_COMMAND: yara,
     });
     const result = await service.inspect({ path: sample, rule_paths: [rule] });
     expect(result.ok, JSON.stringify(result)).toBe(true);
@@ -94,7 +94,7 @@ it.skipIf(yara === undefined)(
     await writeFile(bad, "rule Bad { condition: nope }\n");
     const service = createYaraMatchesService({
       ...process.env,
-      REA_YARA_COMMAND: yara,
+      MAGNT_YARA_COMMAND: yara,
     });
     const result = await service.inspect({ path: sample, rule_paths: [bad] });
     expect(result.ok).toBe(false);
@@ -172,7 +172,7 @@ it.skipIf(yara === undefined)(
         planted.push(dirname(decoy));
         await writeFile(decoy, "rule DecoyRule { condition: true }\n");
       } catch {
-        // A working directory REA chose may not be writable; nothing to plant.
+        // A working directory magnt chose may not be writable; nothing to plant.
       }
       return spawnOwnedProviderProcess(spawn);
     };

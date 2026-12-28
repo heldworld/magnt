@@ -29,7 +29,7 @@ const openTargetInventory = (capabilities: readonly CapabilityDescriptor[]) =>
 it("carries an unreadable IDA registration's launch-environment repair into discovery", async () => {
   const root = await createTestTempDirectory("rea-ida-discovery-repair-");
   const config = parseConfig({
-    REA_IDA_MCP_CONFIG: join(root, "missing.json"),
+    MAGNT_IDA_MCP_CONFIG: join(root, "missing.json"),
   });
   if (!config.ok) throw config.error;
   const connect = vi.fn(() => {
@@ -41,8 +41,8 @@ it("carries an unreadable IDA registration's launch-environment repair into disc
       await provider.inspectReadinessSnapshot();
     if (availability.status !== "unavailable")
       throw new Error("A missing registration must be unavailable");
-    expect(availability.remediation).toContain("REA_IDA_MCP_CONFIG");
-    expect(availability.remediation).toContain("environment that starts REA");
+    expect(availability.remediation).toContain("MAGNT_IDA_MCP_CONFIG");
+    expect(availability.remediation).toContain("environment that starts magnt");
     expect(availability.remediation).not.toBe(availability.reason);
     const inventory = openTargetInventory(capabilities);
     for (const name of ["analyze_function", "procedure_pseudo_code"])
@@ -59,14 +59,14 @@ it("carries an unreadable IDA registration's launch-environment repair into disc
 });
 
 it.skipIf(process.platform === "win32").each([
-  { setting: "REA_KUNA_JOBS", value: "33" },
-  { setting: "REA_KUNA_TIMEOUT_MS", value: "0" },
-  { setting: "REA_KUNA_CACHE_DIR", value: "relative" },
+  { setting: "MAGNT_KUNA_JOBS", value: "33" },
+  { setting: "MAGNT_KUNA_TIMEOUT_MS", value: "0" },
+  { setting: "MAGNT_KUNA_CACHE_DIR", value: "relative" },
 ])(
   "keeps the Kuna configuration owner's repair for invalid $setting through discovery and doctor",
   async ({ setting, value }) => {
     const environment = {
-      REA_KUNA_COMMAND: "/audit/not-invoked/kuna",
+      MAGNT_KUNA_COMMAND: "/audit/not-invoked/kuna",
       [setting]: value,
     };
     const owner = readKunaConfiguration(environment, HOST_PLATFORM.platform);
@@ -98,8 +98,8 @@ it.skipIf(process.platform === "win32").each([
 
 it("keeps the Kuna command repair separate from the not-configured observation", async () => {
   const owner = readKunaConfiguration({}, HOST_PLATFORM.platform);
-  if (owner.ok) throw new Error("An unset REA_KUNA_COMMAND must be refused");
-  expect(owner.error.reason).toBe("REA_KUNA_COMMAND is not set.");
+  if (owner.ok) throw new Error("An unset MAGNT_KUNA_COMMAND must be refused");
+  expect(owner.error.reason).toBe("MAGNT_KUNA_COMMAND is not set.");
   expect(owner.error.remediation).not.toBe(owner.error.reason);
   const executed = await new KunaProvider({})
     .createClient({

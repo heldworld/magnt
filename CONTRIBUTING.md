@@ -1,6 +1,6 @@
-# Contributing to REA
+# Contributing to magnt
 
-REA welcomes focused bug fixes, documentation improvements, tests, and reverse-engineering workflows. For large contract or architecture changes, explain the intended scope and link the relevant issue or design discussion.
+magnt welcomes focused bug fixes, documentation improvements, tests, and reverse-engineering workflows. For large contract or architecture changes, explain the intended scope and link the relevant issue or design discussion.
 
 ## Choosing a contribution
 
@@ -13,12 +13,12 @@ cosmetic-only suggestions in an issue rather than separate PRs.
 Finish or consolidate open work before starting more PRs. Agree on the scope
 and sequence with a maintainer before opening a large series.
 
-To fix a reproduced defect, use the [bug fix skill](.agents/skills/rea-bug-fix/SKILL.md)
+To fix a reproduced defect, use the [bug fix skill](.agents/skills/magnt-bug-fix/SKILL.md)
 to trace it to the boundary that owns it, prove it with an independent
 regression, and remove what the fix supersedes.
 
 To add a file format to artifact inspection, use the
-[artifact format skill](.agents/skills/rea-artifact-format/SKILL.md) and the
+[artifact format skill](.agents/skills/magnt-artifact-format/SKILL.md) and the
 [artifact format guide](docs/development/artifact-formats.md).
 
 For provider wiring, start with
@@ -59,7 +59,7 @@ For analysis workflows and agent interfaces, follow the
 [performance priorities](AGENTS.md#performance). Explain the selected output
 scope, reuse/cache decisions, and relevant before/after measurements when these
 costs change.
-Use the [analysis optimization skill](.agents/skills/rea-analysis-optimization/SKILL.md)
+Use the [analysis optimization skill](.agents/skills/magnt-analysis-optimization/SKILL.md)
 to locate provider and shared-workflow bottlenecks, preserve Evidence, and
 compare equivalent real tasks before claiming an improvement.
 
@@ -92,7 +92,7 @@ are welcome. Maintainers can investigate reports and help resolve open questions
 
 Issues receive routing labels from the selected area and recognized title prefix.
 PRs receive labels from the Conventional Commit title, changed paths, and area
-or provider labels on REA issues they close. The workflow adds matches on open,
+or provider labels on magnt issues they close. The workflow adds matches on open,
 edit, reopen, and PR updates. Maintainers can remove obsolete labels after a scope
 change. Apply `needs fixture` when a sample or command is missing, and clear it
 once supplied. Apply `false completeness` when analysis claims complete coverage
@@ -109,7 +109,7 @@ These requirements also apply to maintainer-authored PRs.
 Before requesting maintainer review, the human owner must:
 
 - Review the final diff and relevant existing code. Be able to explain the
-  problem, the chosen approach, how it fits REA, and meaningful edge cases.
+  problem, the chosen approach, how it fits magnt, and meaningful edge cases.
 - Provide evidence that the change works. Summarize what was checked, the
   observed results, and meaningful gaps in the PR body. Use focused tests,
   representative CLI/MCP output, CI artifacts, screenshots, or other checks
@@ -177,11 +177,11 @@ Close fully superseded PRs and link the replacement.
 
 ## Contribution scope
 
-REA focuses on software structure, runtime behavior, and evidence through
+magnt focuses on software structure, runtime behavior, and evidence through
 general-purpose reverse-engineering workflows. Evaluate a proposal by its actual
 capabilities, side effects, defaults, and complete workflow. A tool name or a
 reference to vulnerability research, malware analysis, or CTFs does not determine
-whether it belongs in REA.
+whether it belongs in magnt.
 
 Supported contributions include format inspection, ordinary archive and standard
 compression extraction, disassembly, decompilation, cross-references, general
@@ -198,7 +198,7 @@ every workflow built on it. General-purpose interfaces are not classified as
 dedicated bypass workflows solely because caller-provided code could be misused;
 their execution and mutation authority must still be reviewed.
 
-REA does not integrate or officially distribute:
+magnt does not integrate or officially distribute:
 
 - Purpose-built workflows to defeat commercial packing or code-virtualization
   protections and automatically recover protected code.
@@ -253,7 +253,7 @@ Maintainers and implementers work together to resolve the following before
 integration:
 
 - The concrete analyst question, requested inputs and outputs, and why existing
-  REA operations are insufficient.
+  magnt operations are insufficient.
 - Why the workflow fits this scope, its non-goals, and any protection recovery,
   bypass, or attack automation it would expose.
 - The selected targets and every execution, injection, mutation, network, or
@@ -290,12 +290,12 @@ nix build --no-link -L ".#checks.$system.toolchain" ".#checks.$system.native-add
 The [Nix workflow](.github/workflows/nix.yml) runs on x86_64 and aarch64
 Linux for pull requests that change the flake, its toolchain and dependency
 pins, or the profile launcher. After checking the flake, each runner uses
-`nix run .` and `nix run .#rea` offline. Both apps must report the package
+`nix run .` and `nix run .#magnt` offline. Both apps must report the package
 version, and repeating setup with the named app must preserve the client
 file written by the default app. The runner then boots the
 [NixOS guest](docs/getting-started/installation.md#declarative-nixos-installation).
 
-To check the Home Manager activation packages with REA disabled, enabled
+To check the Home Manager activation packages with magnt disabled, enabled
 and overridden, run
 
 ```sh
@@ -308,14 +308,14 @@ package. The saved command must follow the selected profile even when
 setup runs again without `XDG_STATE_HOME`.
 
 Add `vm` at the end of the command to run the activation test in a separate
-offline NixOS guest. One user enables REA, runs
-setup, disables REA and reactivates the original generation. The user then
-switches to an override with different REA and Node store paths and back.
+offline NixOS guest. One user enables magnt, runs
+setup, disables magnt and reactivates the original generation. The user then
+switches to an override with different magnt and Node store paths and back.
 Each active generation must run the saved MCP command without rewriting
 the client configuration.
 
-A second user gets REA through the NixOS Home Manager module with
-`home-manager.useUserPackages`. The saved MCP command must start REA
+A second user gets magnt through the NixOS Home Manager module with
+`home-manager.useUserPackages`. The saved MCP command must start magnt
 from that user's profile without relying on `PATH`. If a system copy is
 also installed, the client must keep following the user's package.
 
@@ -355,7 +355,7 @@ The Nix shell points `node-gyp` at the matching local headers through
 compiles and loads a small Node-API module. The lockfile hook uses the same
 headers and the pinned npm's `node-gyp`. When updating Nixpkgs, check the
 hook's Node.js substitutions and the npm configuration key in
-`nix/package.nix`. The installed REA package keeps the headers out of its
+`nix/package.nix`. The installed magnt package keeps the headers out of its
 runtime dependencies.
 
 Check `npm --version` against the `packageManager` pin. If the npm bundled with
@@ -476,7 +476,7 @@ Build from source without Turborepo using:
 ```bash
 npm ci --include=dev
 npm run build:direct
-node scripts/rea.mjs --help
+node scripts/magnt.mjs --help
 ```
 
 `npm run build:direct` checks lockfile freshness (`deps:check`) and runs
@@ -535,7 +535,7 @@ navigation, public links and
 [documentation checks](docs/development/documentation.md#generated-ownership-and-checks).
 The VitePress site uses the Markdown files in `docs/`. Run `npm run docs:dev`
 for live editing and `npm run docs:preview` to serve an existing build at
-`/rea/`. The `Documentation` CI job runs the documentation and rendered-route
+`/magnt/`. The `Documentation` CI job runs the documentation and rendered-route
 checks; the manual VitePress workflow in `.github/workflows/pages.yml` builds
 these guides for verification.
 
@@ -589,7 +589,7 @@ suite fresh, including the fast Python producer checks. Packaging/setup/distribu
 matching real-provider lane. State which host/provider workflows ran.
 
 For CI/test correctness, drift, or performance investigations, use the
-[`rea-ci-tests-audit` contributor skill](.agents/skills/rea-ci-tests-audit/SKILL.md).
+[`magnt-ci-tests-audit` contributor skill](.agents/skills/magnt-ci-tests-audit/SKILL.md).
 It guides reproduction and comparable measurements before changing checks.
 
 `docs:check` also runs the onboarding example consistency suite for README-only
@@ -638,10 +638,10 @@ directory deletion, using the case's `finally` or `afterEach`; Vitest runs
 `afterEach` before `onTestFinished` and awaits finish hooks in reverse
 registration order.
 `npm run verify:test-temp-hygiene` runs the suite under a fresh `TMPDIR` and
-rejects remaining REA-owned paths. It cannot detect duplicate deletion owners or
+rejects remaining magnt-owned paths. It cannot detect duplicate deletion owners or
 prove resource-close ordering. Never glob-clean shared `/tmp/rea-*` content.
 
-`REA_LOG_LEVEL` selects `trace`, `debug`, `info`, `warn`, `error`, `fatal`, or
+`MAGNT_LOG_LEVEL` selects `trace`, `debug`, `info`, `warn`, `error`, `fatal`, or
 `silent`. Logs go to stderr: MCP defaults to `info`, and one-shot CLI logging
 is opt-in, so stdout carries only protocol messages and command results.
 Request arguments, bridge tokens, and environment data are redacted from
@@ -658,7 +658,7 @@ for prerequisites and scope, and [Hopper setup](docs/getting-started/installatio
 for supported hosts and unattended startup.
 
 Use the default `build/conformance/manifest.json` unless explicitly verifying
-another source-built manifest with `REA_HOPPER_CONFORMANCE_MANIFEST_PATH`.
+another source-built manifest with `MAGNT_HOPPER_CONFORMANCE_MANIFEST_PATH`.
 Generated fixtures and manifests remain ignored.
 
 ## Maintainer release checklist

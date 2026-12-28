@@ -38,10 +38,12 @@ if (process.platform !== "linux")
   throw new Error(
     "Real packet capture verification requires Linux with util-linux prlimit.",
   );
-if (!isAbsolute(process.env.REA_TSHARK_COMMAND ?? ""))
-  throw new Error("Supply absolute REA_TSHARK_COMMAND for TShark 4.x or 5.x.");
+if (!isAbsolute(process.env.MAGNT_TSHARK_COMMAND ?? ""))
+  throw new Error(
+    "Supply absolute MAGNT_TSHARK_COMMAND for TShark 4.x or 5.x.",
+  );
 const entrypoint =
-  process.argv[2] ?? fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  process.argv[2] ?? fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 const root = await VerifierFixture.open({
   prefix: "rea-capture-verifier-",
@@ -107,7 +109,7 @@ const dnsQuery = Buffer.from(
   "hex",
 );
 const source = pcap(1, [
-  udp(5554, Buffer.from("REA")),
+  udp(5554, Buffer.from("magnt")),
   udp(5555, dnsQuery),
   udp(5555, dnsQuery),
 ]);
@@ -115,8 +117,8 @@ const bluetoothSource = pcap(187, [Buffer.from("01030c00", "hex")]);
 let cases = 0;
 const discoveryMeasurements = [];
 const verifyAddressSpace = await captureAddressSpaceVerifier(
-  process.env.REA_TSHARK_COMMAND,
-  process.env.REA_TSHARK_PRLIMIT_COMMAND,
+  process.env.MAGNT_TSHARK_COMMAND,
+  process.env.MAGNT_TSHARK_PRLIMIT_COMMAND,
 );
 
 root.releaseAfter(() => client.close());
@@ -277,7 +279,7 @@ await withVerifierFixture(root, async () => {
   for (const capturePath of [path, bluetooth]) {
     const capinfosOutput = (
       await commands.exec(
-        process.env.REA_CAPINFOS_COMMAND ?? "capinfos",
+        process.env.MAGNT_CAPINFOS_COMMAND ?? "capinfos",
         ["-M", "-S", "--", capturePath],
         {
           env: { ...environment, LC_ALL: "C", LANG: "C" },
@@ -396,7 +398,7 @@ await withVerifierFixture(root, async () => {
   const nativeProfile = join(root.path, "native-profile");
   await mkdir(nativeProfile);
   const native = (
-    await commands.exec(process.env.REA_TSHARK_COMMAND, ["-G", "fields"], {
+    await commands.exec(process.env.MAGNT_TSHARK_COMMAND, ["-G", "fields"], {
       env: { ...environment, WIRESHARK_CONFIG_DIR: nativeProfile },
       timeout: 30000,
       maxBuffer: 32 * 1024 * 1024,

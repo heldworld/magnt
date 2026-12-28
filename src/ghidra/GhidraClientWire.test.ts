@@ -144,7 +144,7 @@ it("admits the exact UTF-8 request boundary without changing reply ownership on 
       const result = await refused;
       if (result.ok) throw new Error("Expected a request ceiling refusal");
       expect(result.error.kind).toBe("admission");
-      expect(result.error.message).toContain("REA_BRIDGE_MAX_REQUEST_BYTES");
+      expect(result.error.message).toContain("MAGNT_BRIDGE_MAX_REQUEST_BYTES");
       expect(result.error.cause).toBeInstanceOf(
         AnalysisResourceConstraintError,
       );
@@ -191,7 +191,7 @@ it("refuses an invalid request seed without sending or leaving a pending reply",
   const refusal = new ConfigurationError("Invalid request seed", {
     settings: [
       {
-        setting: "REA_BRIDGE_MAX_REQUEST_BYTES",
+        setting: "MAGNT_BRIDGE_MAX_REQUEST_BYTES",
         constraint: "a positive decimal integer",
       },
     ],

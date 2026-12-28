@@ -218,7 +218,7 @@ class Proxy:
             command.extend(["--set", "http3=false"])
         self.process = subprocess.Popen(command, stdout=self.log, stderr=subprocess.STDOUT,
                                         start_new_session=True)
-        lease = {"runId": os.environ["REA_PROCESS_RUN_ID"], "leaderPid": self.process.pid,
+        lease = {"runId": os.environ["MAGNT_PROCESS_RUN_ID"], "leaderPid": self.process.pid,
                  "processGroupId": self.process.pid}
         with (self.root / "process-groups.jsonl").open("a") as handle:
             handle.write(json.dumps(lease) + "\n")

@@ -33,7 +33,7 @@ import {
   supportedClientRegistrationProfile,
 } from "../../fixtures/clientRegistrationProfile.js";
 
-const staleOwnedCommand = ["npx", "-y", "rea-agents@6.6.0", "mcp"] as const;
+const staleOwnedCommand = ["npx", "-y", "magnt@6.6.0", "mcp"] as const;
 
 it.each([
   {
@@ -75,7 +75,7 @@ it.each([
     const configPath = join(root, "mcp.json");
     const original = JSON.stringify({
       mcpServers: {
-        rea: { command: "npx", args: ["-y", "rea-agents@6.6.0", "mcp"], env },
+        magnt: { command: "npx", args: ["-y", "magnt@6.6.0", "mcp"], env },
       },
     });
     await writeFile(configPath, original);
@@ -96,13 +96,13 @@ it.each([
       ),
     ).toEqual({
       status: "configured",
-      backupPath: `${configPath}.rea.backup`,
+      backupPath: `${configPath}.magnt.backup`,
     });
     const current = expectResultValue(
       parseClientConfiguration(await readFile(configPath, "utf8"), "kimi"),
     );
-    expect(current.servers.rea).toMatchObject({ toolTimeoutMs: deadline });
-    expect(current.servers.rea).toHaveProperty("env", env);
+    expect(current.servers.magnt).toMatchObject({ toolTimeoutMs: deadline });
+    expect(current.servers.magnt).toHaveProperty("env", env);
   },
 );
 
@@ -110,15 +110,15 @@ it("preserves owner-parsed registration facts and revalidates later inspections"
   const home = await createTestTempDirectory("rea-registration-snapshot-");
   const configPath = join(home, "mcp.json");
   const environment = {
-    REA_ANALYSIS_PROVIDER: "ida",
-    REA_IDA_MCP_CONFIG: "/tmp/rea-registration.json/",
-    REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_ANALYSIS_PROVIDER: "ida",
+    MAGNT_IDA_MCP_CONFIG: "/tmp/rea-registration.json/",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
   };
   const original = JSON.stringify({
     mcpServers: {
-      rea: {
+      magnt: {
         command: "npx",
-        args: ["-y", "rea-agents@6.6.0", "mcp"],
+        args: ["-y", "magnt@6.6.0", "mcp"],
         env: environment,
         startupTimeoutMs: MCP_STARTUP_POLICY.clientStartupTimeoutMs,
         toolTimeoutMs: 450_000,
@@ -138,8 +138,8 @@ it("preserves owner-parsed registration facts and revalidates later inspections"
     provider: string,
     observedEnvironment: Readonly<Record<string, string>>,
   ) => {
-    expect(observedEnvironment.REA_IDA_MCP_CONFIG).toBe(
-      environment.REA_IDA_MCP_CONFIG,
+    expect(observedEnvironment.MAGNT_IDA_MCP_CONFIG).toBe(
+      environment.MAGNT_IDA_MCP_CONFIG,
     );
     expect(provider).toBe("ida");
     observedBudgets.add(providerTimeoutMs);
@@ -172,10 +172,10 @@ it("preserves owner-parsed registration facts and revalidates later inspections"
       staleOwnedCommand,
       resolveBudget,
     ),
-  ).toEqual({ status: "update", backupPath: `${configPath}.rea.backup` });
+  ).toEqual({ status: "update", backupPath: `${configPath}.magnt.backup` });
   expect(observedBudgets.has(providerTimeoutMs)).toBe(true);
   expect(await readFile(configPath, "utf8")).toBe(original);
-  await expect(access(`${configPath}.rea.backup`)).rejects.toMatchObject({
+  await expect(access(`${configPath}.magnt.backup`)).rejects.toMatchObject({
     code: "ENOENT",
   });
 });
@@ -190,7 +190,7 @@ it.each(["win32", "linux"] as const)(
       path,
       JSON.stringify({
         mcpServers: {
-          rea: clientRegistrationEntry(
+          magnt: clientRegistrationEntry(
             "json",
             currentClientRegistrationCommand({ platform }),
             { rea_analysis_provider: "invalid provider" },
@@ -215,7 +215,7 @@ it.each(["win32", "linux"] as const)(
 it.skipIf(process.platform !== "win32").each([
   {
     key: "rea_analysis_provider",
-    override: "REA_ANALYSIS_PROVIDER",
+    override: "MAGNT_ANALYSIS_PROVIDER",
     value: "ghidra",
     duplicate: false,
   },
@@ -223,7 +223,7 @@ it.skipIf(process.platform !== "win32").each([
   { key: '"true"', override: "true", value: "chosen", duplicate: true },
   {
     key: "rea_analysis_provider",
-    override: "REA_ANALYSIS_PROVIDER",
+    override: "MAGNT_ANALYSIS_PROVIDER",
     value: "ghidra",
     duplicate: true,
   },
@@ -232,7 +232,7 @@ it.skipIf(process.platform !== "win32").each([
   async ({ key, override, value, duplicate }) => {
     const root = await createTestTempDirectory("rea-dsh-alias-comments-");
     const configPath = join(root, "cordis.patch.yml");
-    const source = `- insert:\n    - id: rea-mcp\n      name: "@deepseek-ai/dsh-mcp-client"\n      config:\n        serverName: rea\n        transport: stdio\n        command: old-rea\n        args: [mcp]\n        env:\n          # retain preceding rationale\n          ${key}: "hopper" # retain inline rationale\n${duplicate ? `          ${override}: "ghidra" # retain winning rationale\n` : ""}          CUSTOM: !!js caller.custom\n`;
+    const source = `- insert:\n    - id: magnt-mcp\n      name: "@deepseek-ai/dsh-mcp-client"\n      config:\n        serverName: magnt\n        transport: stdio\n        command: old-magnt\n        args: [mcp]\n        env:\n          # retain preceding rationale\n          ${key}: "hopper" # retain inline rationale\n${duplicate ? `          ${override}: "ghidra" # retain winning rationale\n` : ""}          CUSTOM: !!js caller.custom\n`;
     await writeFile(configPath, source);
     const client = {
       name: "dsh",
@@ -265,7 +265,7 @@ it.skipIf(process.platform !== "win32").each([
         (name) => name.toUpperCase() === override.toUpperCase(),
       ),
     ).toEqual([override]);
-    expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(source);
+    expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(source);
     expect(
       await configureClientConfiguration(
         client,
@@ -284,7 +284,7 @@ it("preserves a lowercase explicit Kimi schema profile instead of inserting a co
     configPath,
     JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           command: staleOwnedCommand[0],
           args: staleOwnedCommand.slice(1),
           env: { rea_mcp_input_schema_profile: "compact" },
@@ -305,7 +305,7 @@ it("preserves a lowercase explicit Kimi schema profile instead of inserting a co
   const parsed = expectResultValue(
     parseClientConfiguration(await readFile(configPath, "utf8"), "kimi"),
   );
-  expect(effectiveClientServer(parsed, "rea")).toHaveProperty("env", {
+  expect(effectiveClientServer(parsed, "magnt")).toHaveProperty("env", {
     rea_mcp_input_schema_profile: "compact",
   });
   const statuses = await readClientRegistrationStatuses(home, command[1], {
@@ -324,7 +324,7 @@ it
   async (stored) => {
     const root = await createTestTempDirectory("rea-dsh-case-");
     const configPath = join(root, "cordis.patch.yml");
-    const source = `- insert:\n    - id: rea-mcp\n      name: "@deepseek-ai/dsh-mcp-client"\n      config:\n        serverName: rea\n        transport: stdio\n        command: old-rea\n        args: [mcp]\n        env:\n          rea_analysis_provider: ${stored}\n          CUSTOM: !!js caller.custom\n`;
+    const source = `- insert:\n    - id: magnt-mcp\n      name: "@deepseek-ai/dsh-mcp-client"\n      config:\n        serverName: magnt\n        transport: stdio\n        command: old-magnt\n        args: [mcp]\n        env:\n          rea_analysis_provider: ${stored}\n          CUSTOM: !!js caller.custom\n`;
     await writeFile(configPath, source);
     const client = {
       name: "dsh",
@@ -332,7 +332,7 @@ it
       format: "dsh",
       configPath,
     } as const;
-    const overrides = { REA_ANALYSIS_PROVIDER: "ghidra" };
+    const overrides = { MAGNT_ANALYSIS_PROVIDER: "ghidra" };
     const configured = await configureClientConfiguration(
       client,
       overrides,
@@ -343,7 +343,7 @@ it
     });
     const text = await readFile(configPath, "utf8");
     expect(text).not.toContain("rea_analysis_provider:");
-    expect(text).toContain("REA_ANALYSIS_PROVIDER: ghidra");
+    expect(text).toContain("MAGNT_ANALYSIS_PROVIDER: ghidra");
     expect(text).toContain("!!js caller.custom");
     const details = clientRegistrationEnvironmentDetails(
       expectResultValue(parseClientConfiguration(text, "dsh")),
@@ -361,11 +361,11 @@ it
 it.skipIf(process.platform !== "win32").each([
   {
     existing: { rea_analysis_provider: "hopper" },
-    overrides: { REA_ANALYSIS_PROVIDER: "ghidra" },
+    overrides: { MAGNT_ANALYSIS_PROVIDER: "ghidra" },
     expected: "ghidra",
   },
   {
-    existing: { REA_ANALYSIS_PROVIDER: "ghidra" },
+    existing: { MAGNT_ANALYSIS_PROVIDER: "ghidra" },
     overrides: { rea_analysis_provider: "hopper" },
     expected: "hopper",
   },
@@ -376,9 +376,9 @@ it.skipIf(process.platform !== "win32").each([
       parseClientConfiguration(
         JSON.stringify({
           mcpServers: {
-            rea: {
+            magnt: {
               command: "npx",
-              args: ["-y", "rea-agents@6.6.0", "mcp"],
+              args: ["-y", "magnt@6.6.0", "mcp"],
               env: existing,
             },
           },
@@ -396,12 +396,12 @@ it.skipIf(process.platform !== "win32").each([
     expect(result.value.timeoutInputs?.analysisProvider).toBe(expected);
     expect(
       snapshotEnvironment(result.value.values, process.platform)
-        .REA_ANALYSIS_PROVIDER,
+        .MAGNT_ANALYSIS_PROVIDER,
     ).toBe(expected);
     expect(Object.keys(result.value.values)).toHaveLength(1);
     const child = spawnSync(
       process.execPath,
-      ["-e", "process.stdout.write(process.env.REA_ANALYSIS_PROVIDER ?? '')"],
+      ["-e", "process.stdout.write(process.env.MAGNT_ANALYSIS_PROVIDER ?? '')"],
       {
         env: result.value.values,
         encoding: "utf8",
@@ -422,9 +422,9 @@ it.skipIf(process.platform !== "win32")(
     const configPath = join(root, "config.json");
     const original = JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           command: "npx",
-          args: ["-y", "rea-agents@6.6.0", "mcp"],
+          args: ["-y", "magnt@6.6.0", "mcp"],
           env: { rea_analysis_provider: "invalid provider" },
         },
       },
@@ -437,7 +437,7 @@ it.skipIf(process.platform !== "win32")(
     );
     expect(result).toMatchObject({ status: "failed" });
     expect(await readFile(configPath, "utf8")).toBe(original);
-    await expect(access(`${configPath}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${configPath}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -460,15 +460,15 @@ it.each([
       configPath,
     };
     const custom = {
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
-      REA_MCP_MAX_RESPONSE_BYTES: "33554432",
-      REA_BROWSER_EXECUTABLE: join(root, "custom-browser"),
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+      MAGNT_MCP_MAX_RESPONSE_BYTES: "33554432",
+      MAGNT_BROWSER_EXECUTABLE: join(root, "custom-browser"),
       GHIDRA_INSTALL_DIR: join(root, "old-ghidra"),
       HOPPER_LOADER_ARGS_JSON: '["", "--loader", "Mach-O"]',
-      REA_REFERENCE_SECRET_PATTERNS_JSON: '["*.private", "local/**"]',
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
-      REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
+      MAGNT_REFERENCE_SECRET_PATTERNS_JSON: '["*.private", "local/**"]',
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
       CALLER_SETTING: "preserve exactly = caller value",
       ["__proto__"]: "caller prototype setting",
       constructor: "caller constructor setting",
@@ -478,7 +478,7 @@ it.each([
       {
         ["__proto__"]: { caller: "retain root value" },
         [serversKey]: {
-          rea: clientRegistrationEntry(format, staleOwnedCommand, custom),
+          magnt: clientRegistrationEntry(format, staleOwnedCommand, custom),
           other: clientRegistrationEntry(format, ["other"], { OTHER: "keep" }),
           ["__proto__"]: clientRegistrationEntry(format, ["peer"], {}),
         },
@@ -511,14 +511,14 @@ it.each([
     expect(effectiveClientServer(parsed, "__proto__")).toEqual(
       effectiveClientServer(originalParsed, "__proto__"),
     );
-    expect(effectiveClientServer(parsed, "rea")).toHaveProperty(
+    expect(effectiveClientServer(parsed, "magnt")).toHaveProperty(
       environmentKey,
       { ...custom, ...providers },
     );
     expect(effectiveClientServer(parsed, "other")).toEqual(
       effectiveClientServer(originalParsed, "other"),
     );
-    expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(original);
     expect(await clientConfigurationAligned(client, providers, command)).toBe(
       true,
     );
@@ -536,12 +536,12 @@ it.each(["linux", "win32"] as const)(
   "retains every literal Cordis environment key for %s",
   (platform) => {
     const source = `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
-        command: rea
+        command: magnt
         args: [mcp]
         env:
           "__proto__": selected
@@ -569,11 +569,11 @@ it("retains an unresolved JEB endpoint expression until a selected literal repla
   const parsed = expectResultValue(
     parseClientConfiguration(
       `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
         env:
-          REA_JEB_MCP_URL: !!js caller.endpoint
+          MAGNT_JEB_MCP_URL: !!js caller.endpoint
 `,
       "dsh",
     ),
@@ -588,7 +588,7 @@ it("retains an unresolved JEB endpoint expression until a selected literal repla
   );
   if (!unresolved.ok) throw unresolved.error;
   expect(unresolved.value.unresolvedSettings).toEqual(
-    new Set(["REA_JEB_MCP_URL"]),
+    new Set(["MAGNT_JEB_MCP_URL"]),
   );
   const endpoint = "http://127.0.0.1:8426/mcp/";
   const selected = clientRegistrationEnvironmentDetails(
@@ -596,21 +596,21 @@ it("retains an unresolved JEB endpoint expression until a selected literal repla
     undefined,
     HOST_PLATFORM.platform,
     {
-      REA_JEB_MCP_URL: endpoint,
+      MAGNT_JEB_MCP_URL: endpoint,
     },
   );
   if (!selected.ok) throw selected.error;
-  expect(selected.value.values.REA_JEB_MCP_URL).toBe(endpoint);
+  expect(selected.value.values.MAGNT_JEB_MCP_URL).toBe(endpoint);
   expect(selected.value.unresolvedSettings.size).toBe(0);
 });
 
 it.each(
   [
-    "REA_ANALYSIS_PROVIDER",
-    "REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
-    "REA_GHIDRA_STARTUP_TIMEOUT_MS",
-    "REA_HOPPER_STARTUP_TIMEOUT_MS",
-    "REA_JEB_MCP_TIMEOUT_MS",
+    "MAGNT_ANALYSIS_PROVIDER",
+    "MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
+    "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
+    "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
+    "MAGNT_JEB_MCP_TIMEOUT_MS",
   ].flatMap((setting) =>
     (["linux", "win32"] as const).map((platform) => ({ setting, platform })),
   ),
@@ -620,7 +620,7 @@ it.each(
     const parsed = expectResultValue(
       parseClientConfiguration(
         `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
         env:
@@ -674,7 +674,7 @@ it.each(
       undefined,
       platform,
       {
-        [setting]: setting === "REA_ANALYSIS_PROVIDER" ? "ghidra" : "17000",
+        [setting]: setting === "MAGNT_ANALYSIS_PROVIDER" ? "ghidra" : "17000",
       },
       "effective",
     );
@@ -687,20 +687,20 @@ it.each(
     };
     expect(overridden.value.timeoutInputs).toEqual(
       {
-        REA_ANALYSIS_PROVIDER: { ...defaults, analysisProvider: "ghidra" },
-        REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: {
+        MAGNT_ANALYSIS_PROVIDER: { ...defaults, analysisProvider: "ghidra" },
+        MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: {
           ...defaults,
           ghidraDecompileTimeoutMs: 17_000_000,
         },
-        REA_GHIDRA_STARTUP_TIMEOUT_MS: {
+        MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: {
           ...defaults,
           ghidraStartupTimeoutMs: 17_000,
         },
-        REA_HOPPER_STARTUP_TIMEOUT_MS: {
+        MAGNT_HOPPER_STARTUP_TIMEOUT_MS: {
           ...defaults,
           hopperStartupTimeoutMs: 17_000,
         },
-        REA_JEB_MCP_TIMEOUT_MS: { ...defaults, jebMcpTimeoutMs: 17_000 },
+        MAGNT_JEB_MCP_TIMEOUT_MS: { ...defaults, jebMcpTimeoutMs: 17_000 },
       }[setting],
     );
   },
@@ -710,13 +710,13 @@ it("retains an unknown companion while deriving unrelated literal timeout facts"
   const parsed = expectResultValue(
     parseClientConfiguration(
       `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
         env:
-          REA_GHIDRA_LANGUAGE_ID: !!js caller.language
-          REA_GHIDRA_COMPILER_SPEC_ID: borlandcpp
-          REA_GHIDRA_STARTUP_TIMEOUT_MS: "17000"
+          MAGNT_GHIDRA_LANGUAGE_ID: !!js caller.language
+          MAGNT_GHIDRA_COMPILER_SPEC_ID: borlandcpp
+          MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "17000"
 `,
       "dsh",
     ),
@@ -728,7 +728,7 @@ it("retains an unknown companion while deriving unrelated literal timeout facts"
   );
   if (!details.ok) throw details.error;
   expect(details.value.unresolvedSettings).toEqual(
-    new Set(["REA_GHIDRA_LANGUAGE_ID"]),
+    new Set(["MAGNT_GHIDRA_LANGUAGE_ID"]),
   );
   expect(details.value.timeoutInputs?.ghidraStartupTimeoutMs).toBe(17000);
 });
@@ -737,12 +737,12 @@ it("does not resolve a provider budget from an expression omitted from literal v
   const parsed = expectResultValue(
     parseClientConfiguration(
       `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
         env:
-          REA_ANALYSIS_PROVIDER: ida
-          REA_IDA_MCP_CONFIG: !!js caller.idaConfig
+          MAGNT_ANALYSIS_PROVIDER: ida
+          MAGNT_IDA_MCP_CONFIG: !!js caller.idaConfig
 `,
       "dsh",
     ),
@@ -752,7 +752,7 @@ it("does not resolve a provider budget from an expression omitted from literal v
     provider: string,
     environment: Readonly<Record<string, string>>,
   ) => {
-    observations.push(provider, environment.REA_IDA_MCP_CONFIG ?? "missing");
+    observations.push(provider, environment.MAGNT_IDA_MCP_CONFIG ?? "missing");
     return ok(17);
   };
   expect(
@@ -779,13 +779,13 @@ it("does not resolve a provider budget from an expression omitted from literal v
     ),
   ).toMatchObject({
     ok: false,
-    error: { settings: [{ setting: "REA_IDA_MCP_CONFIG" }] },
+    error: { settings: [{ setting: "MAGNT_IDA_MCP_CONFIG" }] },
   });
   expect(observations).toEqual([]);
   const resolved = await clientRegistrationEnvironmentDetailsWithBudget(
     parsed,
     undefined,
-    { REA_IDA_MCP_CONFIG: "/selected/ida.json/" },
+    { MAGNT_IDA_MCP_CONFIG: "/selected/ida.json/" },
     "effective",
     resolveBudget,
     HOST_PLATFORM.platform,
@@ -803,8 +803,8 @@ it("does not hide an invalid JEB endpoint in an untouched configuration layer", 
   const configPath = join(root, "opencode.json");
   const bad = JSON.stringify({
     mcp: {
-      rea: clientRegistrationEntry("opencode", staleOwnedCommand, {
-        REA_JEB_MCP_URL: "https://example.com/mcp",
+      magnt: clientRegistrationEntry("opencode", staleOwnedCommand, {
+        MAGNT_JEB_MCP_URL: "https://example.com/mcp",
       }),
     },
   });
@@ -817,7 +817,7 @@ it("does not hide an invalid JEB endpoint in an untouched configuration layer", 
     configPath,
     configPaths: [lower, configPath],
   } as const;
-  const selected = { REA_JEB_MCP_URL: "http://127.0.0.1:8426/mcp" };
+  const selected = { MAGNT_JEB_MCP_URL: "http://127.0.0.1:8426/mcp" };
   expect(
     await inspectClientConfiguration(client, selected, staleOwnedCommand),
   ).toMatchObject({
@@ -843,8 +843,8 @@ it("preserves OpenCode environment and policy tokens during migration to the nat
     format: "opencode",
     configPath,
   } as const;
-  const custom = { REA_MCP_INPUT_SCHEMA_PROFILE: "compact" };
-  const original = `{"mcp":{"rea":{
+  const custom = { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" };
+  const original = `{"mcp":{"magnt":{
     "type":"local","command":${JSON.stringify(staleOwnedCommand)},"enabled":true,
     "environment":${JSON.stringify(custom)},
     "future_policy":{/* local preference */"id":9007199254740993}
@@ -856,12 +856,12 @@ it("preserves OpenCode environment and policy tokens during migration to the nat
   const migrated = await readFile(configPath, "utf8");
   expect(migrated).toContain("9007199254740993");
   expect(migrated).toContain("/* local preference */");
-  expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(original);
+  expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(original);
   const parsed = expectResultValue(
     parseClientConfiguration(migrated, "opencode"),
   );
   expect(parsed.legacyServers).toEqual({});
-  expect(parsed.servers.rea).toEqual({
+  expect(parsed.servers.magnt).toEqual({
     ...clientRegistrationEntry("opencode_v2", staleOwnedCommand, custom),
     future_policy: { id: expect.any(Number) },
   });
@@ -878,92 +878,92 @@ it("preserves OpenCode environment and policy tokens during migration to the nat
 const registrationWithEnvironment = (env: unknown): string =>
   JSON.stringify({
     mcpServers: {
-      rea: { command: "npx", args: ["-y", "rea-agents@6.6.0", "mcp"], env },
+      magnt: { command: "npx", args: ["-y", "magnt@6.6.0", "mcp"], env },
     },
   });
 
 it.each([
   [
     "non-string member",
-    { REA_MCP_INPUT_SCHEMA_PROFILE: "compact", PORT: 8080 },
+    { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact", PORT: 8080 },
     "env.PORT",
   ],
   [
     "boolean member",
-    { REA_MCP_INPUT_SCHEMA_PROFILE: "compact", FLAG: true },
+    { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact", FLAG: true },
     "env.FLAG",
   ],
   [
     "null member",
-    { REA_MCP_INPUT_SCHEMA_PROFILE: "compact", VALUE: null },
+    { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact", VALUE: null },
     "env.VALUE",
   ],
   ["string", "not-a-map", "env"],
   ["null map", null, "env"],
   [
     "empty profile",
-    { REA_MCP_INPUT_SCHEMA_PROFILE: "" },
-    "REA_MCP_INPUT_SCHEMA_PROFILE",
+    { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "" },
+    "MAGNT_MCP_INPUT_SCHEMA_PROFILE",
   ],
   [
     "empty output profile",
-    { REA_MCP_OUTPUT_SCHEMA_PROFILE: "" },
-    "REA_MCP_OUTPUT_SCHEMA_PROFILE",
+    { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "" },
+    "MAGNT_MCP_OUTPUT_SCHEMA_PROFILE",
   ],
   [
     "invalid output profile",
-    { REA_MCP_OUTPUT_SCHEMA_PROFILE: "bogus" },
-    "REA_MCP_OUTPUT_SCHEMA_PROFILE",
+    { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "bogus" },
+    "MAGNT_MCP_OUTPUT_SCHEMA_PROFILE",
   ],
   [
     "invalid response budget",
-    { REA_MCP_MAX_RESPONSE_BYTES: "1" },
-    "REA_MCP_MAX_RESPONSE_BYTES",
+    { MAGNT_MCP_MAX_RESPONSE_BYTES: "1" },
+    "MAGNT_MCP_MAX_RESPONSE_BYTES",
   ],
   [
     "regex matching deadline of zero",
-    { REA_REGEX_MATCHING_DEADLINE_MS: "0" },
-    "REA_REGEX_MATCHING_DEADLINE_MS",
+    { MAGNT_REGEX_MATCHING_DEADLINE_MS: "0" },
+    "MAGNT_REGEX_MATCHING_DEADLINE_MS",
   ],
   [
     "capture decoder heap below its floor",
-    { REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "7" },
-    "REA_CAPTURE_DECODER_OLD_GENERATION_MIB",
+    { MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "7" },
+    "MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB",
   ],
   [
     "regex worker heap request below its floor",
-    { REA_REGEX_WORKER_HEAP_REQUEST_MIB: "6" },
-    "REA_REGEX_WORKER_HEAP_REQUEST_MIB",
+    { MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: "6" },
+    "MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB",
   ],
   [
     "bridge request ceiling below its floor",
-    { REA_BRIDGE_MAX_REQUEST_BYTES: "7463" },
-    "REA_BRIDGE_MAX_REQUEST_BYTES",
+    { MAGNT_BRIDGE_MAX_REQUEST_BYTES: "7463" },
+    "MAGNT_BRIDGE_MAX_REQUEST_BYTES",
   ],
   [
     "bridge request ceiling above its maximum",
-    { REA_BRIDGE_MAX_REQUEST_BYTES: "536870888" },
-    "REA_BRIDGE_MAX_REQUEST_BYTES",
+    { MAGNT_BRIDGE_MAX_REQUEST_BYTES: "536870888" },
+    "MAGNT_BRIDGE_MAX_REQUEST_BYTES",
   ],
   [
     "MCP initialize budget of zero",
-    { REA_MCP_INITIALIZE_BUDGET_MS: "0" },
-    "REA_MCP_INITIALIZE_BUDGET_MS",
+    { MAGNT_MCP_INITIALIZE_BUDGET_MS: "0" },
+    "MAGNT_MCP_INITIALIZE_BUDGET_MS",
   ],
   [
     "MCP tools/list budget above its maximum",
-    { REA_MCP_TOOLS_LIST_BUDGET_MS: "2147483648" },
-    "REA_MCP_TOOLS_LIST_BUDGET_MS",
+    { MAGNT_MCP_TOOLS_LIST_BUDGET_MS: "2147483648" },
+    "MAGNT_MCP_TOOLS_LIST_BUDGET_MS",
   ],
   [
     "MCP first-catalog budget with a leading zero",
-    { REA_MCP_FIRST_CATALOG_BUDGET_MS: "020000" },
-    "REA_MCP_FIRST_CATALOG_BUDGET_MS",
+    { MAGNT_MCP_FIRST_CATALOG_BUDGET_MS: "020000" },
+    "MAGNT_MCP_FIRST_CATALOG_BUDGET_MS",
   ],
   [
     "MCP doctor deadline that is not decimal",
-    { REA_MCP_DOCTOR_DEADLINE_MS: "30_000" },
-    "REA_MCP_DOCTOR_DEADLINE_MS",
+    { MAGNT_MCP_DOCTOR_DEADLINE_MS: "30_000" },
+    "MAGNT_MCP_DOCTOR_DEADLINE_MS",
   ],
   [
     "malformed loader JSON",
@@ -982,28 +982,28 @@ it.each([
   ],
   [
     "malformed exclusion JSON",
-    { REA_REFERENCE_SECRET_PATTERNS_JSON: "{" },
-    "REA_REFERENCE_SECRET_PATTERNS_JSON",
+    { MAGNT_REFERENCE_SECRET_PATTERNS_JSON: "{" },
+    "MAGNT_REFERENCE_SECRET_PATTERNS_JSON",
   ],
   [
     "empty exclusion pattern",
-    { REA_REFERENCE_SECRET_PATTERNS_JSON: '[""]' },
-    "REA_REFERENCE_SECRET_PATTERNS_JSON",
+    { MAGNT_REFERENCE_SECRET_PATTERNS_JSON: '[""]' },
+    "MAGNT_REFERENCE_SECRET_PATTERNS_JSON",
   ],
   [
     "Windows ChangeTime drift window of zero",
-    { REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "0" },
-    "REA_WINDOWS_CHANGE_TIME_DRIFT_MS",
+    { MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "0" },
+    "MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS",
   ],
   [
     "Windows ChangeTime poll that is not decimal",
-    { REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "1e2" },
-    "REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS",
+    { MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "1e2" },
+    "MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS",
   ],
   [
     "Windows ChangeTime poll budget above its maximum",
-    { REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1001" },
-    "REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS",
+    { MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1001" },
+    "MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS",
   ],
 ] as const)(
   "identifies the malformed registration setting for %s",
@@ -1036,18 +1036,18 @@ it.each([
   ["array", [], "env"],
   [
     "invalid profile",
-    { REA_MCP_INPUT_SCHEMA_PROFILE: "bogus" },
-    "REA_MCP_INPUT_SCHEMA_PROFILE",
+    { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "bogus" },
+    "MAGNT_MCP_INPUT_SCHEMA_PROFILE",
   ],
   [
     "ASAR header admission above its maximum",
-    { REA_ASAR_MAX_HEADER_BYTES: "268435457" },
-    "REA_ASAR_MAX_HEADER_BYTES",
+    { MAGNT_ASAR_MAX_HEADER_BYTES: "268435457" },
+    "MAGNT_ASAR_MAX_HEADER_BYTES",
   ],
   [
     "unpaired compiler specification",
-    { REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp" },
-    "REA_GHIDRA_COMPILER_SPEC_ID",
+    { MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp" },
+    "MAGNT_GHIDRA_COMPILER_SPEC_ID",
   ],
 ] as const)(
   "refuses %s before changing the configuration",
@@ -1071,7 +1071,7 @@ it.each([
     expect(
       await clientConfigurationAligned(client, {}, staleOwnedCommand),
     ).toBe(false);
-    const statuses = await readClientRegistrationStatuses(home, "rea", {
+    const statuses = await readClientRegistrationStatuses(home, "magnt", {
       platform: HOST_PLATFORM.platform,
       environment: {},
     });
@@ -1081,7 +1081,7 @@ it.each([
     });
     expect(JSON.stringify(statuses)).not.toContain("callerValue");
     expect(await readFile(configPath, "utf8")).toBe(original);
-    await expect(access(`${configPath}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${configPath}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -1114,9 +1114,9 @@ it("treats a variable-expanding client's recorded expression as unresolved", () 
     parseClientConfiguration(
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: "npx",
-            args: ["-y", "rea-agents@6.6.0", "mcp"],
+            args: ["-y", "magnt@6.6.0", "mcp"],
             env: { PATH: "${PATH}:/opt/jdk/bin", JAVA_HOME: "/opt/jdk" },
           },
         },
@@ -1154,10 +1154,10 @@ it("keeps a typed Qwen setting unresolved without discarding its recorded expres
     parseClientConfiguration(
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: "npx",
-            args: ["-y", "rea-agents@6.6.0", "mcp"],
-            env: { REA_GHIDRA_STARTUP_TIMEOUT_MS: "${JOBS}" },
+            args: ["-y", "magnt@6.6.0", "mcp"],
+            env: { MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "${JOBS}" },
           },
         },
       }),
@@ -1174,9 +1174,9 @@ it("keeps a typed Qwen setting unresolved without discarding its recorded expres
   );
   expect(details.ok).toBe(true);
   if (!details.ok) return;
-  expect(details.value.values.REA_GHIDRA_STARTUP_TIMEOUT_MS).toBe("${JOBS}");
+  expect(details.value.values.MAGNT_GHIDRA_STARTUP_TIMEOUT_MS).toBe("${JOBS}");
   expect(details.value.unresolvedSettings).toEqual(
-    new Set(["REA_GHIDRA_STARTUP_TIMEOUT_MS"]),
+    new Set(["MAGNT_GHIDRA_STARTUP_TIMEOUT_MS"]),
   );
 });
 
@@ -1185,9 +1185,9 @@ it("keeps a differently cased Qwen expression unresolved on Windows", () => {
     parseClientConfiguration(
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: "npx",
-            args: ["-y", "rea-agents@6.6.0", "mcp"],
+            args: ["-y", "magnt@6.6.0", "mcp"],
             env: { rea_ghidra_startup_timeout_ms: "${JOBS}" },
           },
         },
@@ -1207,7 +1207,7 @@ it("keeps a differently cased Qwen expression unresolved on Windows", () => {
   );
   if (!details.ok) throw details.error;
   expect(details.value.unresolvedSettings).toEqual(
-    new Set(["REA_GHIDRA_STARTUP_TIMEOUT_MS"]),
+    new Set(["MAGNT_GHIDRA_STARTUP_TIMEOUT_MS"]),
   );
   expect(details.value.timeoutInputs).toBeUndefined();
   expect(details.value.values.rea_ghidra_startup_timeout_ms).toBe("${JOBS}");
@@ -1224,7 +1224,7 @@ it.each([
       parseClientConfiguration(
         JSON.stringify({
           mcpServers: {
-            rea: {
+            magnt: {
               command: "outer",
               env: { SELECTED: "outer" },
               transport: {

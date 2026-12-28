@@ -98,7 +98,7 @@ export const tableHost = (
       const token = tokenAt(pid, read);
       if (token instanceof Error) return Promise.reject(token);
       return Promise.resolve(
-        token === undefined ? {} : { REA_PROCESS_RUN_ID: token },
+        token === undefined ? {} : { MAGNT_PROCESS_RUN_ID: token },
       );
     },
     signalGroup,

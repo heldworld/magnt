@@ -182,10 +182,10 @@ export const runtimeAsarHeaderAdmission = (
   read?: AnalysisSettingsReader,
 ): AsarHeaderAdmission => {
   const parsed = parseAsarHeaderAdmission(
-    environment.REA_ASAR_MAX_HEADER_BYTES,
+    environment.MAGNT_ASAR_MAX_HEADER_BYTES,
   );
   const listing = parseAsarListingAdmission(
-    environment.REA_ASAR_MAX_LISTING_BYTES,
+    environment.MAGNT_ASAR_MAX_LISTING_BYTES,
   );
   const header = () => {
     const override =
@@ -228,7 +228,7 @@ export const runtimeCaptureDecoderHeap = (
   read?: AnalysisSettingsReader,
 ): CaptureDecoderHeap => {
   const parsed = parseCaptureDecoderHeap(
-    environment.REA_CAPTURE_DECODER_OLD_GENERATION_MIB,
+    environment.MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB,
   );
   const effective = () => {
     const override =

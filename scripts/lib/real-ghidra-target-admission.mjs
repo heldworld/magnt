@@ -38,7 +38,7 @@ export async function verifyGhidraTargetAdmission({
     const before = await call("binary_session");
     const changed = Buffer.concat([
       original,
-      Buffer.from("REA_SOURCE_CHANGED_AFTER_OPEN"),
+      Buffer.from("MAGNT_SOURCE_CHANGED_AFTER_OPEN"),
     ]);
     const changedSha256 = createHash("sha256").update(changed).digest("hex");
     await writeFile(source, changed);

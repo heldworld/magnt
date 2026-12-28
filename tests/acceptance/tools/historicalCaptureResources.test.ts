@@ -19,7 +19,9 @@ import { parseMcpToolError } from "../../fixtures/mcpToolError.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
 const execute = promisify(execFile);
-const cli = fileURLToPath(new URL("../../../scripts/rea.mjs", import.meta.url));
+const cli = fileURLToPath(
+  new URL("../../../scripts/magnt.mjs", import.meta.url),
+);
 const entry = JSON.stringify({
   startedDateTime: "2026-01-01T00:00:00.000Z",
   time: 1,
@@ -110,7 +112,7 @@ it.skipIf(
       },
     });
     expect(JSON.stringify(response)).not.toContain("caller-marked");
-    expect(JSON.stringify(response)).not.toContain("rea doctor");
+    expect(JSON.stringify(response)).not.toContain("magnt doctor");
     const remediation = String(exhausted.error.remediation?.action ?? "");
     expect(remediation).toContain(
       captureDecoderHeapContinuingRecovery(testHeap),
@@ -156,7 +158,7 @@ it.skipIf(
       },
       remediation: {
         action: expect.stringContaining(
-          "Set REA_CAPTURE_DECODER_OLD_GENERATION_MIB",
+          "Set MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB",
         ),
       },
     });

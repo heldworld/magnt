@@ -18,7 +18,7 @@ export async function verifyGhidraEntryAliases({
   env,
 }) {
   const exec = promisify(execFile);
-  const compiler = process.env.REA_CC ?? "cc";
+  const compiler = process.env.MAGNT_CC ?? "cc";
   const workspace = await mkdtemp(join(tmpdir(), "rea-ghidra-entry-aliases-"));
   const source = fileURLToPath(
     new URL("../../tests/conformance/ghidra/entry-aliases.c", import.meta.url),

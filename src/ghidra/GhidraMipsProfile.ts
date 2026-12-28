@@ -423,13 +423,13 @@ export const ghidraMipsEarlierIsaLimitations = (
   const loadDelay = isMips1Header(target) ? [MIPS1_LOAD_DELAY] : [];
   if (providerPinned)
     return [
-      `${declaration} REA pins the generic 32-bit MIPS language, which also decodes later MIPS32 instructions; ${consequence}`,
+      `${declaration} magnt pins the generic 32-bit MIPS language, which also decodes later MIPS32 instructions; ${consequence}`,
       ...loadDelay,
     ];
   return [
     importLanguage === undefined
       ? `${declaration} No import language is committed to the profile, so the decoder's ${isa.name} conformance is not established from the header alone.`
-      : `${declaration} REA imports it with the caller-selected ${importLanguage.languageId} language, which may decode instructions outside the ${isa.name} subset; ${consequence}`,
+      : `${declaration} magnt imports it with the caller-selected ${importLanguage.languageId} language, which may decode instructions outside the ${isa.name} subset; ${consequence}`,
     ...loadDelay,
   ];
 };
@@ -465,7 +465,7 @@ export const ghidraMipsSoftFloatLimitations = (
 ): readonly string[] =>
   expected
     ? [
-        "Soft-float o32: Ghidra's MIPS32 compiler specifications model hard-float o32 only. After analysis REA installs a program-specific `__rea_soft_float` prototype, derived from the default o32 model without its floating-point registers and rules, and assigns it to every function, external function and function-pointer definition whose declared types use float or double, so those values keep their types and use integer registers and stack slots.",
+        "Soft-float o32: Ghidra's MIPS32 compiler specifications model hard-float o32 only. After analysis magnt installs a program-specific `__rea_soft_float` prototype, derived from the default o32 model without its floating-point registers and rules, and assigns it to every function, external function and function-pointer definition whose declared types use float or double, so those values keep their types and use integer registers and stack slots.",
         ...(report === undefined
           ? []
           : [
@@ -526,7 +526,7 @@ export const ghidraMipsSharedLimitations = (
   if (!isGhidraMipsStandardSharedTarget(target)) return [];
   const load = target.mips.sharedLoad;
   return [
-    "Shared MIPS ELF: REA loads the image at its ELF link base, so returned addresses equal the addresses readelf and objdump report, not a process's runtime addresses. The source bytes remain unchanged; inspect_native_load_image retains original relocation bytes, loaded memory bytes and provider relocation status.",
+    "Shared MIPS ELF: magnt loads the image at its ELF link base, so returned addresses equal the addresses readelf and objdump report, not a process's runtime addresses. The source bytes remain unchanged; inspect_native_load_image retains original relocation bytes, loaded memory bytes and provider relocation status.",
     "Ghidra fills local and global GOT entries itself; global entries for undefined symbols point at the EXTERNAL block, or at an imported function's .MIPS.stubs lazy-binding stub, so calls through them name the imported function without resolving its defining image. External GOT bindings remain unverified without their defining images.",
     ...(target.mips.hasInterpreter === true &&
     load?.status === "complete" &&
@@ -738,7 +738,7 @@ export const ghidraMipsProfileMismatchReason = (
       parameters.mips_abi_basis !== expectedBasis ||
       parameters.mips_fp_abi_basis !== expected.mips_fp_abi_basis)
   )
-    return "The committed MIPS analysis lane was resolved for a different target or by another REA version; reopen the target to resolve a new profile.";
+    return "The committed MIPS analysis lane was resolved for a different target or by another magnt version; reopen the target to resolve a new profile.";
   if (
     expected.mips_elf !== undefined &&
     !isDeepStrictEqual(parameters.mips_elf, expected.mips_elf)

@@ -187,7 +187,7 @@ it("cancels active discovery sockets, stops queued probes and recovers on the sa
     );
   }
   const service = new CutterBridgeService(
-    new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: root }),
+    new CutterBridgeClient({ MAGNT_CUTTER_BRIDGE_DIR: root }),
   );
   let settled = false;
   const list = service.listSessions.bind(service);
@@ -303,7 +303,7 @@ it.skipIf(process.platform === "win32")(
       throw new Error("Missing listener");
     await writeDescriptor(directory, sessionId, address.port, token);
     const service = new CutterBridgeService(
-      new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: directory }),
+      new CutterBridgeClient({ MAGNT_CUTTER_BRIDGE_DIR: directory }),
     );
     const server = cutterMcpServer("cutter-generation-proof", service);
     const client = await linkFixtureClient(server, {

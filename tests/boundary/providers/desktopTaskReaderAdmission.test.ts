@@ -19,7 +19,7 @@ const reader = {
   argv: [
     "python3",
     "-c",
-    'import sys\nprint("REA " + open(sys.argv[1]).read())',
+    'import sys\nprint("magnt " + open(sys.argv[1]).read())',
     "{file}",
   ],
   output: "json" as const,

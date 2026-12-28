@@ -19,7 +19,7 @@ it.each(
       "normal",
       undefined,
       undefined,
-      { REA_JADX_OPERATION_TIMEOUT_MS: "2000" },
+      { MAGNT_JADX_OPERATION_TIMEOUT_MS: "2000" },
     );
     const mapping = join(dirname(apk), "mapping.txt");
     const mappingText = "example.Original -> fixture.Target:\n";

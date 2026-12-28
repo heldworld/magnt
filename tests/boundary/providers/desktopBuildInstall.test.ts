@@ -169,7 +169,7 @@ describe("download install scripts", () => {
     },
   );
 
-  it("unpacks a tarball without xz under its folder and installs the entry REA wrote for its program", async () => {
+  it("unpacks a tarball without xz under its folder and installs the entry magnt wrote for its program", async () => {
     const root = await stage("rea-tarball-install-");
     const program = join(root, "src/notes-2.0/bin/notes");
     await mkdir(dirname(program), { recursive: true });
@@ -372,7 +372,7 @@ const shellQuote = (value: string): string =>
   `'${value.replaceAll("'", `'"'"'`)}'`;
 
 it.each([
-  { folder: "REA Build", link: null, cached: false, problem: null },
+  { folder: "magnt Build", link: null, cached: false, problem: null },
   { folder: "runtime", link: "cli.mjs", cached: false, problem: null },
   {
     folder: ".runtime",
@@ -410,10 +410,11 @@ it.each([
       join(payloadDir, "..", "package.json"),
       JSON.stringify({ version: PRODUCT_IDENTITY.packageVersion }),
     );
-    if (link === null) await writeFile(join(payloadDir, "rea.mjs"), entrypoint);
+    if (link === null)
+      await writeFile(join(payloadDir, "magnt.mjs"), entrypoint);
     else {
       if (problem === null) await writeFile(join(payloadDir, link), entrypoint);
-      await symlink(link, join(payloadDir, "rea.mjs"));
+      await symlink(link, join(payloadDir, "magnt.mjs"));
     }
     await execute("tar", [
       "-cJf",
@@ -436,7 +437,7 @@ it.each([
       USERPROFILE: root,
       PATH: "",
       XDG_CACHE_HOME: join(root, "cache"),
-      ...(cached ? {} : { REA_BUILD_COMPUTER_REA_ARCHIVE: archive }),
+      ...(cached ? {} : { MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: archive }),
     };
     if (cached) {
       const cachePath = defaultBuildComputerArchive(environment, "linux");
@@ -475,11 +476,11 @@ it.each([
       request({ kind: "archive", package: "mousepad", extra_packages: [] }),
       localPayload,
     );
-    const script = text(bundle.files, "envs/mousepad/install-rea.sh")
-      .replaceAll("/opt/rea", join(root, "opt/rea"))
+    const script = text(bundle.files, "envs/mousepad/install-magnt.sh")
+      .replaceAll("/opt/magnt", join(root, "opt/magnt"))
       .replaceAll("/usr/local/bin", join(root, "bin"));
     await mkdir(join(root, "bin"), { recursive: true });
-    const scriptPath = join(root, "install-rea.sh");
+    const scriptPath = join(root, "install-magnt.sh");
     await writeFile(scriptPath, script);
     const installed = execute("sh", [scriptPath], { cwd: root });
     if (problem !== null) {
@@ -490,12 +491,12 @@ it.each([
     }
     await installed;
 
-    const linked = join(root, "opt/rea/rea.mjs");
+    const linked = join(root, "opt/magnt/magnt.mjs");
     expect(await readlink(linked)).toBe(
-      join(root, "opt/rea/payload", folder, "scripts/rea.mjs"),
+      join(root, "opt/magnt/payload", folder, "scripts/magnt.mjs"),
     );
     expect(await readFile(linked, "utf8")).toBe(entrypoint);
-    await execute(join(root, "bin/rea"), ["--version"]);
+    await execute(join(root, "bin/magnt"), ["--version"]);
     expect(await readFile(marker, "utf8")).toBe(`${linked}\n--version\n`);
   },
 );
@@ -510,7 +511,7 @@ describe("installed launch paths", () => {
     },
     {
       name: "wrapped command with a literal replacement character",
-      prefix: "/usr/bin/env -- REA_TEST_ENV=selected ",
+      prefix: "/usr/bin/env -- MAGNT_TEST_ENV=selected ",
       displayName: Buffer.from("Typora \uFFFD"),
       valid: true,
     },
@@ -536,16 +537,16 @@ describe("installed launch paths", () => {
         localPayload,
       );
       const root = await createTestTempDirectory("rea-electron-launch-");
-      const runtime = join(root, "opt/rea/payload/rea");
+      const runtime = join(root, "opt/magnt/payload/magnt");
       const policy = join(runtime, "dist/domain/desktop/appExportInstall.js");
       await mkdir(dirname(policy), { recursive: true });
-      const launcher = join(runtime, "scripts/rea.mjs");
+      const launcher = join(runtime, "scripts/magnt.mjs");
       await mkdir(dirname(launcher), { recursive: true });
       await writeFile(launcher, "");
-      await symlink(launcher, join(root, "opt/rea/rea.mjs"));
+      await symlink(launcher, join(root, "opt/magnt/magnt.mjs"));
       const unrelatedPolicy = join(
         root,
-        "opt/rea/payload/unrelated/dist/domain/desktop/appExportInstall.js",
+        "opt/magnt/payload/unrelated/dist/domain/desktop/appExportInstall.js",
       );
       await mkdir(dirname(unrelatedPolicy), { recursive: true });
       await writeFile(unrelatedPolicy, "");
@@ -565,9 +566,13 @@ describe("installed launch paths", () => {
       const bin = join(root, "bin");
       await mkdir(bin, { recursive: true });
       const app = join(bin, "typora");
-      await writeFile(app, '#!/bin/sh\nprintf "%s\\n" "$REA_TEST_ENV" "$@"\n', {
-        mode: 0o755,
-      });
+      await writeFile(
+        app,
+        '#!/bin/sh\nprintf "%s\\n" "$MAGNT_TEST_ENV" "$@"\n',
+        {
+          mode: 0o755,
+        },
+      );
       const exec = `${prefix}${app} --title=sample -- APP_MODE=argument %U`;
       const original = Buffer.concat([
         Buffer.from("[Desktop Entry]\nType=Application\nName="),
@@ -586,7 +591,7 @@ describe("installed launch paths", () => {
         bundle.files,
         "envs/typora/prepare-electron-launch.sh",
       )
-        .replaceAll("/opt/rea", join(root, "opt/rea"))
+        .replaceAll("/opt/magnt", join(root, "opt/magnt"))
         .replaceAll("/usr/local/bin", bin);
       const scriptPath = join(root, "prepare-electron-launch.sh");
       await writeFile(scriptPath, script);

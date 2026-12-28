@@ -1,21 +1,21 @@
 {
   nixpkgs,
   pkgs,
-  rea,
+  magnt,
 }:
 let
   system = pkgs.stdenv.hostPlatform.system;
-  package = rea.packages.${system}.default;
-  alternate = pkgs.writeShellScriptBin "rea" "exit 0";
+  package = magnt.packages.${system}.default;
+  alternate = pkgs.writeShellScriptBin "magnt" "exit 0";
   systemPackages =
     settings:
     (nixpkgs.lib.nixosSystem {
       inherit system;
       modules = [
-        rea.nixosModules.default
+        magnt.nixosModules.default
         {
           system.stateVersion = "26.05";
-          programs.rea = settings;
+          programs.magnt = settings;
         }
       ];
     }).config.environment.systemPackages;
@@ -24,13 +24,13 @@ let
     (nixpkgs.lib.evalModules {
       specialArgs = { inherit pkgs; };
       modules = [
-        rea.homeModules.default
+        magnt.homeModules.default
         {
           options.home.packages = pkgs.lib.mkOption {
             type = pkgs.lib.types.listOf pkgs.lib.types.package;
             default = [ ];
           };
-          config.programs.rea = settings;
+          config.programs.magnt = settings;
         }
       ];
     }).config.home.packages;

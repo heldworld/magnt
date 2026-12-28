@@ -13,7 +13,8 @@ import {
   MINIMUM_BRIDGE_MAX_REQUEST_BYTES,
 } from "../domain/analysisResourceLimits.js";
 
-export const BRIDGE_MAX_REQUEST_BYTES_SETTING = "REA_BRIDGE_MAX_REQUEST_BYTES";
+export const BRIDGE_MAX_REQUEST_BYTES_SETTING =
+  "MAGNT_BRIDGE_MAX_REQUEST_BYTES";
 
 export interface BridgeMaxRequestBytes {
   readonly maximumBytes: number;
@@ -27,7 +28,7 @@ export const DEFAULT_BRIDGE_MAX_REQUEST: BridgeMaxRequestBytes = {
 
 /**
  * Peer a ceiling refusal is reported for. Ghidra differs from the other two:
- * its Java bridge reads no request ceiling, so only the REA client enforces
+ * its Java bridge reads no request ceiling, so only the magnt client enforces
  * this setting for Ghidra and recovery must not ask for a bridge restart.
  */
 export type BridgePeer = "Hopper" | "Cutter" | "Ghidra";
@@ -71,7 +72,7 @@ export const bridgeMaxRequestBytesRecovery = (
   [
     `The effective bridge.max_request_bytes value is ${String(limit.maximumBytes)} bytes (source ${limit.source}; default ${String(DEFAULT_BRIDGE_MAX_REQUEST_BYTES)}, floor ${String(MINIMUM_BRIDGE_MAX_REQUEST_BYTES)}, maximum ${String(MAXIMUM_BRIDGE_MAX_REQUEST_BYTES)}). It can be changed at runtime with update_analysis_settings. The launch seed is ${BRIDGE_MAX_REQUEST_BYTES_SETTING}.`,
     peer === "Ghidra"
-      ? `The Ghidra bridge enforces no request ceiling of its own, so only the REA client applies bridge.max_request_bytes to Ghidra requests.`
+      ? `The Ghidra bridge enforces no request ceiling of its own, so only the magnt client applies bridge.max_request_bytes to Ghidra requests.`
       : "The Hopper or Cutter bridge keeps the ceiling it started with until that bridge starts again.",
   ].join(" ");
 
@@ -121,9 +122,9 @@ export const bridgeRequestLimitMismatchError = (
     bridgeMaxRequestBytesRecovery(limit, peer),
     bridgeMaxRequestBytesSchema.safeParse(String(bridgeBytes)).success
       ? `Set bridge.max_request_bytes to ${String(bridgeBytes)} with update_analysis_settings to match the ${peer} bridge, or set ${BRIDGE_MAX_REQUEST_BYTES_SETTING} to ${String(limit.maximumBytes)} for the ${peer} bridge and restart it.`
-      : `The advertised ${peer} ceiling is outside the admitted range. Set ${BRIDGE_MAX_REQUEST_BYTES_SETTING} to ${String(limit.maximumBytes)} for the ${peer} bridge and restart it to match the REA client.`,
+      : `The advertised ${peer} ceiling is outside the admitted range. Set ${BRIDGE_MAX_REQUEST_BYTES_SETTING} to ${String(limit.maximumBytes)} for the ${peer} bridge and restart it to match the magnt client.`,
   ].join(" ");
-  const message = `The ${peer} bridge ceiling is ${String(bridgeBytes)} bytes and the REA client ceiling is ${String(limit.maximumBytes)} bytes. ${sent} An out-of-band ${peer} process defaults to ${String(DEFAULT_BRIDGE_MAX_REQUEST_BYTES)} bytes when ${BRIDGE_MAX_REQUEST_BYTES_SETTING} is unset. ${recovery}`;
+  const message = `The ${peer} bridge ceiling is ${String(bridgeBytes)} bytes and the magnt client ceiling is ${String(limit.maximumBytes)} bytes. ${sent} An out-of-band ${peer} process defaults to ${String(DEFAULT_BRIDGE_MAX_REQUEST_BYTES)} bytes when ${BRIDGE_MAX_REQUEST_BYTES_SETTING} is unset. ${recovery}`;
   return new ConfigurationError(message, {
     userMessage: message,
     remediationAction: recovery,

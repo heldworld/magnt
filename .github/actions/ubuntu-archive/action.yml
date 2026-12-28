@@ -9,10 +9,10 @@ runs:
   steps:
     - shell: bash
       env:
-        REA_NOBLE_AZURE_FALLBACK: ${{ inputs.noble-azure-fallback }}
+        MAGNT_NOBLE_AZURE_FALLBACK: ${{ inputs.noble-azure-fallback }}
       run: |
         . /etc/os-release
-        if [[ "$REA_NOBLE_AZURE_FALLBACK" == 'true' &&
+        if [[ "$MAGNT_NOBLE_AZURE_FALLBACK" == 'true' &&
               ( "${ID:-}" != ubuntu || "${VERSION_CODENAME:-}" != noble ) ]]; then
           echo 'The Azure archive fallback is only configured for Ubuntu Noble' >&2
           exit 1
@@ -34,7 +34,7 @@ runs:
         # Three attempts, including kill grace and backoff, consume at most
         # 165 seconds. Fail even when APT could continue with stale indexes.
         for attempt in 1 2 3; do
-          if [[ "$REA_NOBLE_AZURE_FALLBACK" == 'true' && "$attempt" -eq 3 ]]; then
+          if [[ "$MAGNT_NOBLE_AZURE_FALLBACK" == 'true' && "$attempt" -eq 3 ]]; then
             echo 'Retrying the Noble index refresh using the Ubuntu Azure archive' >&2
             for source in "${sources[@]}"; do
               if [ -f "$source" ]; then

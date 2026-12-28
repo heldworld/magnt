@@ -223,9 +223,9 @@ it("shares a helper only for the default toolchain and an absolute home", () => 
       moduleCachePath: undefined,
       ...overrides,
     });
-  expect(select({})).toBe("/Users/analyst/Library/Caches/rea/process-helper");
+  expect(select({})).toBe("/Users/analyst/Library/Caches/magnt/process-helper");
   expect(select({ moduleCachePath: "" })).toBe(
-    "/Users/analyst/Library/Caches/rea/process-helper",
+    "/Users/analyst/Library/Caches/magnt/process-helper",
   );
   expect(select({ moduleCachePath: "/boundary/modules" })).toBeUndefined();
   expect(select({ compilerSelected: true })).toBeUndefined();
@@ -235,7 +235,7 @@ it("shares a helper only for the default toolchain and an absolute home", () => 
 
 it("keeps the caller's home path segments instead of normalizing them", () => {
   expect(defaultDarwinHelperCacheDirectory("/Users/analyst/link/../home")).toBe(
-    "/Users/analyst/link/../home/Library/Caches/rea/process-helper",
+    "/Users/analyst/link/../home/Library/Caches/magnt/process-helper",
   );
 });
 
@@ -275,7 +275,7 @@ it.skipIf(!posix)(
     const directory = await createTestTempDirectory("rea-direct-toolchain-");
     const xcrun = await writeFakeXcrun(directory);
     const host = createSystemProcessOwnershipHost("darwin", {
-      REA_DARWIN_SWIFTC_PATH: xcrun.swiftc,
+      MAGNT_DARWIN_SWIFTC_PATH: xcrun.swiftc,
       SDKROOT: xcrun.sdk,
     });
     try {
@@ -579,10 +579,10 @@ it.skipIf(!onDarwin)(
   "reuses the real default-toolchain helper in a later host without compiling",
   async () => {
     const home = await createTestTempDirectory("rea-helper-cache-home-");
-    const cacheRoot = join(home, "Library/Caches/rea/process-helper");
+    const cacheRoot = join(home, "Library/Caches/magnt/process-helper");
     const environment: NodeJS.ProcessEnv = { ...process.env, HOME: home };
-    delete environment.REA_DARWIN_SWIFTC_PATH;
-    delete environment.REA_DARWIN_MODULE_CACHE_PATH;
+    delete environment.MAGNT_DARWIN_SWIFTC_PATH;
+    delete environment.MAGNT_DARWIN_MODULE_CACHE_PATH;
     const prepare = async (selected: NodeJS.ProcessEnv) => {
       const host = createSystemProcessOwnershipHost("darwin", selected);
       try {

@@ -54,15 +54,15 @@ export const planDesktopBuild = async (
   if (uv !== undefined) actions.push(installAction(uv.agentEnv));
   if (
     !facts.archivePacked &&
-    !facts.selected.includes("REA_BUILD_COMPUTER_REA_ARCHIVE")
+    !facts.selected.includes("MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE")
   ) {
     if (facts.packBlocker !== undefined) return inert(facts.packBlocker);
     actions.push(packAction(facts.archive));
   }
   const settings: SetupProviderEnvironment = {
     ...facts.settings,
-    ...(uv !== undefined && !facts.selected.includes("REA_AGENT_ENV_COMMAND")
-      ? { REA_AGENT_ENV_COMMAND: uv.agentEnv }
+    ...(uv !== undefined && !facts.selected.includes("MAGNT_AGENT_ENV_COMMAND")
+      ? { MAGNT_AGENT_ENV_COMMAND: uv.agentEnv }
       : {}),
   };
   const remediation = agentenvRemediation(pinned, install, uv);
@@ -93,15 +93,15 @@ export const planDesktopBuild = async (
         signal,
         failed: (kind) => {
           if (kind === "pack_build_runtime")
-            failed.add("REA_BUILD_COMPUTER_REA_ARCHIVE");
-          else if (!facts.selected.includes("REA_AGENT_ENV_COMMAND"))
-            failed.add("REA_AGENT_ENV_COMMAND");
+            failed.add("MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE");
+          else if (!facts.selected.includes("MAGNT_AGENT_ENV_COMMAND"))
+            failed.add("MAGNT_AGENT_ENV_COMMAND");
         },
       }),
     readinessRemediation: (healthy) =>
       healthy
         ? undefined
-        : `Run rea doctor --provider ${DESKTOP_BUILD_PROVIDER_ID} and apply each reported fix.`,
+        : `Run magnt doctor --provider ${DESKTOP_BUILD_PROVIDER_ID} and apply each reported fix.`,
   };
 };
 
@@ -148,7 +148,7 @@ const applyActions = async (
     failures.push(
       kind === "install_agentenv"
         ? `Installing agentenv failed: ${failure} Run ${AGENTENV_INSTALL_COMMAND} yourself, then rerun setup.`
-        : `Packing REA's build-computer runtime failed: ${failure} Fix the reported problem, then rerun setup with --desktop-build.`,
+        : `Packing magnt's build-computer runtime failed: ${failure} Fix the reported problem, then rerun setup with --desktop-build.`,
     );
   }
   return failures.length === 0 ? undefined : failures.join(" ");
@@ -160,7 +160,7 @@ const installAction = (agentEnv: string): SetupAction => ({
   label: `agentenv-framework ${DESKTOP_EXPORT_FRAMEWORK_VERSION}`,
   target: agentEnv,
   detail:
-    "Install the agentenv-framework release that desktop bundles target as a uv tool; REA runs its agent-env program for build computers.",
+    "Install the agentenv-framework release that desktop bundles target as a uv tool; magnt runs its agent-env program for build computers.",
   external: true,
   operation: "install",
   networkOrigins: ["https://pypi.org", "https://files.pythonhosted.org"],
@@ -170,10 +170,10 @@ const installAction = (agentEnv: string): SetupAction => ({
 const packAction = (archive: string): SetupAction => ({
   id: "pack_build_runtime",
   kind: "pack_build_runtime",
-  label: "REA build-computer runtime",
+  label: "magnt build-computer runtime",
   target: archive,
   detail:
-    "Pack this REA checkout as the runtime a build computer installs: npm pack, its production dependencies from npm ci --omit=dev --omit=optional, then a .tar.xz named by this REA version, packed again when the version changes.",
+    "Pack this magnt checkout as the runtime a build computer installs: npm pack, its production dependencies from npm ci --omit=dev --omit=optional, then a .tar.xz named by this magnt version, packed again when the version changes.",
   external: true,
   operation: "create",
   networkOrigins: ["https://registry.npmjs.org"],

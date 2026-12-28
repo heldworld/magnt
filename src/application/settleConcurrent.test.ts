@@ -19,7 +19,7 @@ import {
 import { ProviderAdapterError } from "../domain/providerAdapterError.js";
 
 it("keeps a sibling cleanup live until release, then reveals the doctor failure", async () => {
-  const primary = new ProviderAdapterError("rea", "doctor");
+  const primary = new ProviderAdapterError("magnt", "doctor");
   const claim = { cleanupReleased: false };
   const sibling = new AnalysisCancelledError("doctor", {
     cleanup: { reason: "pending", resources: ["probe"] },

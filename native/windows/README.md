@@ -1,6 +1,6 @@
 # Windows native controls
 
-REA ships one Windows x64 Node-API 8 addon. Users do not compile it or install
+magnt ships one Windows x64 Node-API 8 addon. Users do not compile it or install
 another runtime. Ghidra and a full JDK remain bring-your-own prerequisites.
 The addon uses Windows 10+ APIs. Its filesystem ownership controls admit fixed local NTFS/ReFS volumes only.
 
@@ -9,14 +9,14 @@ ABI, Node-API compatibility, PE architecture, and SHA-256 before loading it.
 There is no environment override for loading an arbitrary native module.
 
 The loader keeps a verified copy of the addon at
-`~/.rea/cache/native/windows/<digest>/rea-windows-x64.node`. Before loading
-it, REA checks that your account owns the Windows cache folder, the digest
-folder and the copy, and that only your account and SYSTEM have access. REA
+`~/.magnt/cache/native/windows/<digest>/rea-windows-x64.node`. Before loading
+it, magnt checks that your account owns the Windows cache folder, the digest
+folder and the copy, and that only your account and SYSTEM have access. magnt
 refuses to repair permissions if it cannot confirm ownership or if the repair
 could affect unrelated files. Packaged helper processes use the same copy. Native
 `loaded_image_verify` ties the loaded module to that copy by file identity
-before authority is granted. `rea uninstall --purge-data` removes the folder with
-the rest of `~/.rea/cache` once no REA process is running; deleting it by hand
+before authority is granted. `magnt uninstall --purge-data` removes the folder with
+the rest of `~/.magnt/cache` once no magnt process is running; deleting it by hand
 is safe.
 
 ## Build
@@ -76,7 +76,7 @@ cannot establish who published that archive.
 ### Published Windows x64 addon digests
 
 Compare `artifactSha256` from `npm run verify:windows-native:artifact` with the
-row for your exact `rea-agents` version. These SHA-256 values cover the bytes of
+row for your exact `magnt` version. These SHA-256 values cover the bytes of
 `package/native/windows/build/rea-windows-x64.node` in the npm archive.
 The registry's `dist.integrity` covers the entire archive.
 
@@ -100,7 +100,7 @@ The registry's `dist.integrity` covers the entire archive.
 
 The table covers the versions available on npm from 4.1.0 through 7.2.0
 that include the addon. Two versions can contain the same addon. Releases
-through [7.2.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0)
+through [7.2.0](https://github.com/morluto/rea/releases/tag/magnt-7.2.0)
 predate the relative linker output path. Rebuilding one of those tags in a
 different checkout can change the digest even with the same compiler.
 
@@ -108,9 +108,9 @@ different checkout can change the digest even with the same compiler.
 
 The source tree omits `native/windows/build/` from Git. To run Windows
 provider-backed workflows from a checkout without the MinGW build lane, extract
-the two files from the published `rea-agents` tarball whose version exactly
+the two files from the published `magnt` tarball whose version exactly
 matches the checkout's `package.json` version. Do not use `latest` or copy files
-from another REA version; the loader verifies the manifest version, ABI,
+from another magnt version; the loader verifies the manifest version, ABI,
 architecture, and addon digest before it grants authority.
 
 An unreleased source checkout can require new native operations while retaining
@@ -132,7 +132,7 @@ In PowerShell (Windows 10+):
 ```powershell
 $version = node -p "require('./package.json').version"
 if ($LASTEXITCODE -ne 0) { throw 'Could not read the checkout version.' }
-$package = "rea-agents@$version"
+$package = "magnt@$version"
 $manifest = 'package/native/windows/build/manifest.json'
 $addon = 'package/native/windows/build/rea-windows-x64.node'
 $stage = (New-Item -ItemType Directory -ErrorAction Stop -Path (
@@ -143,7 +143,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Could not read the npm registry digest.' }
   npm pack $package --ignore-scripts --pack-destination $stage
   if ($LASTEXITCODE -ne 0) { throw 'Could not download the matching archive.' }
-  $archive = Join-Path $stage "rea-agents-$version.tgz"
+  $archive = Join-Path $stage "magnt-$version.tgz"
   $actual = node -e "const { createHash } = require('node:crypto'); const bytes = require('node:fs').readFileSync(process.argv[1]); console.log('sha512-' + createHash('sha512').update(bytes).digest('base64'))" $archive
   if ($LASTEXITCODE -ne 0 -or $actual -cne $expected) {
     throw 'The archive digest does not match the npm registry.'
@@ -167,14 +167,14 @@ In POSIX shell (Git Bash or WSL):
 (
   set -eu
   version=$(node -p "require('./package.json').version")
-  package="rea-agents@$version"
+  package="magnt@$version"
   manifest=package/native/windows/build/manifest.json
   addon=package/native/windows/build/rea-windows-x64.node
   stage=$(mktemp -d "${TMPDIR:-/tmp}/rea-windows.XXXXXXXX")
   trap 'rm -rf -- "$stage"' EXIT
   expected=$(npm view "$package" dist.integrity)
   npm pack "$package" --ignore-scripts --pack-destination "$stage"
-  archive="$stage/rea-agents-$version.tgz"
+  archive="$stage/magnt-$version.tgz"
   actual=$(node -e "const { createHash } = require('node:crypto'); const bytes = require('node:fs').readFileSync(process.argv[1]); console.log('sha512-' + createHash('sha512').update(bytes).digest('base64'))" "$archive")
   if [ "$actual" != "$expected" ]; then
     printf '%s\n' 'The archive digest does not match the npm registry.' >&2
@@ -188,17 +188,17 @@ In POSIX shell (Git Bash or WSL):
 )
 ```
 
-This is a manual recovery step. REA does not fetch or install the artifact
+This is a manual recovery step. magnt does not fetch or install the artifact
 automatically. Alternatively, build it using the Linux/MinGW lane above.
 
 ## Diagnose private-directory self-test failures
 
-If `rea doctor` reports `Private root DACL allows inheritance`, Windows
+If `magnt doctor` reports `Private root DACL allows inheritance`, Windows
 returned a private directory whose access list still allows inherited
-permissions. Run `rea doctor` from a normal PowerShell session outside the
+permissions. Run `magnt doctor` from a normal PowerShell session outside the
 editor, service, or automation runner that started the failing command. If
 that succeeds, compare the two launch environments with your administrator.
-The private-directory check must succeed in the environment that will run REA.
+The private-directory check must succeed in the environment that will run magnt.
 
 ## Boundaries
 
@@ -244,7 +244,7 @@ The private-directory check must succeed in the environment that will run REA.
   after a JavaScript out-of-memory exception or 3 after a panic), so callers
   classify by the notification. `inspect` reports `jobMemoryLimit` only after
   creating such a job and port. An artifact without that capability refuses a
-  requested limit rather than launching an unlimited process. REA requests
+  requested limit rather than launching an unlimited process. magnt requests
   limits only for its JavaScript helpers when running on Bun, which ignores
   their V8 heap flags; Node.js launches are unchanged.
 - Only the suspended child's default file owner is normalized. Caller token
@@ -379,7 +379,7 @@ A separately built `tests/fixtures/windows/processBoundary.cc` executable adds
 breakaway, caller/child token and environment semantics observations and an
 in-place ancestor reparse attempt. It independently reports the volume's
 filesystem and persistent ACL support so the verifier can check source, runtime,
-inspection and snapshot identities. When `REA_TEST_CROSS_VOLUME_SOURCE` names a
+inspection and snapshot identities. When `MAGNT_TEST_CROSS_VOLUME_SOURCE` names a
 fixture on the other admitted volume, the verifier also proves that snapshot
 source and destination identities remain distinct. The lane skips these
 additional observations when the executable is absent, so both Windows workflows cross-build it in the same

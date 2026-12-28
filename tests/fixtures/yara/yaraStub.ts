@@ -124,7 +124,7 @@ const args = process.argv.slice(2);
 if (process.env.YARA_STUB_ARGS) fs.writeFileSync(process.env.YARA_STUB_ARGS, JSON.stringify({ args, cwd: process.cwd() }));
 const recording = JSON.parse(process.env.YR_STUB_RECORDING);
 const recordedRules = JSON.parse(process.env.YR_STUB_RULES ?? "[]");
-const rules = args.filter((value) => value.startsWith("rea:")).map((value) => value.slice(4));
+const rules = args.filter((value) => value.startsWith("magnt:")).map((value) => value.slice(4));
 const rewrite = (text) => {
   let result = text.replaceAll(recording.target, args.at(-1));
   recordedRules.forEach((recorded, index) => {

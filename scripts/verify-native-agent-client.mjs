@@ -34,21 +34,21 @@ assert(
   "This real-client lane requires POSIX; native Windows is unverified.",
 );
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const runtimeRoot = process.env.REA_VERIFY_RUNTIME_ROOT ?? repo;
+const runtimeRoot = process.env.MAGNT_VERIFY_RUNTIME_ROOT ?? repo;
 const { TOOL_CONTRACTS, toolContract } = await importSelectedRuntime(
   runtimeRoot,
   "contracts/toolContracts.js",
   ["TOOL_CONTRACTS", "toolContract"],
 );
 const command =
-  process.env[`REA_VERIFY_${client.toUpperCase()}_COMMAND`] ?? client;
+  process.env[`MAGNT_VERIFY_${client.toUpperCase()}_COMMAND`] ?? client;
 const { path: lab } = await VerifierFixture.keepArtifacts({
   prefix: `rea-${client}-client-`,
 });
 const account = join(lab, "account");
 const profile = join(lab, "selected profile");
 const stickyHermes =
-  client === "hermes" && process.env.REA_VERIFY_HERMES_STICKY_PROFILE === "1";
+  client === "hermes" && process.env.MAGNT_VERIFY_HERMES_STICKY_PROFILE === "1";
 const selectedProfile = stickyHermes
   ? join(profile, "profiles", "coder")
   : profile;
@@ -91,7 +91,7 @@ await withVerifierCleanup(async () => {
       USERPROFILE: account,
       [client === "pi" ? "PI_CODING_AGENT_DIR" : "HERMES_HOME"]: profile,
       PI_OFFLINE: "1",
-      REA_PROCESS_RUN_ID: verifier.run_id,
+      MAGNT_PROCESS_RUN_ID: verifier.run_id,
     };
     const configPath = join(
       selectedProfile,
@@ -116,7 +116,7 @@ await withVerifierCleanup(async () => {
     ]) {
       const result = await commands.exec(
         process.execPath,
-        [join(runtimeRoot, "scripts/rea.mjs"), ...args, "--json"],
+        [join(runtimeRoot, "scripts/magnt.mjs"), ...args, "--json"],
         {
           env: environment,
           cwd: workspace,
@@ -139,7 +139,10 @@ await withVerifierCleanup(async () => {
         result.stdout,
       );
     }
-    assert.equal(await readFile(`${configPath}.rea.backup`, "utf8"), original);
+    assert.equal(
+      await readFile(`${configPath}.magnt.backup`, "utf8"),
+      original,
+    );
     const installedConfiguration = await readFile(configPath, "utf8");
     assert(installedConfiguration.includes("unrelated-server"));
     if (client === "hermes")
@@ -147,7 +150,7 @@ await withVerifierCleanup(async () => {
     const repeated = await commands.exec(
       process.execPath,
       [
-        join(runtimeRoot, "scripts/rea.mjs"),
+        join(runtimeRoot, "scripts/magnt.mjs"),
         "setup",
         "--client",
         client,
@@ -163,7 +166,10 @@ await withVerifierCleanup(async () => {
     );
     assert.deepEqual(JSON.parse(repeated.stdout).appliedActions, []);
     assert.equal(await readFile(configPath, "utf8"), installedConfiguration);
-    assert.equal(await readFile(`${configPath}.rea.backup`, "utf8"), original);
+    assert.equal(
+      await readFile(`${configPath}.magnt.backup`, "utf8"),
+      original,
+    );
     assert(
       (await readFile(skillPath, "utf8")).includes(
         "name: reverse-engineer-anything",
@@ -211,7 +217,7 @@ await withVerifierCleanup(async () => {
         if (
           client === "pi" &&
           callRequested &&
-          serializedTools.includes("REA_CLIENT_FIXTURE")
+          serializedTools.includes("MAGNT_CLIENT_FIXTURE")
         ) {
           const fact = toolMessages
             .flatMap((m) => {
@@ -219,7 +225,7 @@ await withVerifierCleanup(async () => {
                 typeof m.content === "string"
                   ? m.content
                   : JSON.stringify(m.content);
-              const marker = text.indexOf('{"REA_CLIENT_FIXTURE":true');
+              const marker = text.indexOf('{"MAGNT_CLIENT_FIXTURE":true');
               if (marker < 0) return [];
               const end = text.indexOf("}\n", marker);
               try {
@@ -243,10 +249,10 @@ await withVerifierCleanup(async () => {
         } else if (client === "hermes") {
           const search = tools.find((t) => t.name === "tool_search");
           const exposed = tools
-            .filter((t) => t.name.startsWith("mcp__rea__"))
+            .filter((t) => t.name.startsWith("mcp__magnt__"))
             .map((t) => t.name.slice(10));
           const deferred = [
-            ...(search?.description ?? "").matchAll(/^- mcp__rea__(\w+):/gmu),
+            ...(search?.description ?? "").matchAll(/^- mcp__magnt__(\w+):/gmu),
           ].map((m) => m[1]);
           const native = [...new Set([...exposed, ...deferred])];
           if (native.length)
@@ -267,7 +273,10 @@ await withVerifierCleanup(async () => {
         }
         if (mode === "chat" || evidenceSeen) {
           finalSeen = true;
-          return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+          return {
+            role: "assistant",
+            content: "MAGNT_CLIENT_COMPATIBILITY_OK",
+          };
         }
         if (client === "pi") {
           const tool = tools.find((t) => t.name === "codemode");
@@ -277,11 +286,11 @@ await withVerifierCleanup(async () => {
           );
           assert(
             JSON.stringify(messages).includes(skillPath),
-            "Pi must advertise the installed REA skill.",
+            "Pi must advertise the installed magnt skill.",
           );
           callRequested = true;
           return call(tool.name, {
-            code: `await describeNamespace("rea"); const skill = await tools.read({path:${JSON.stringify(skillPath)}}); const result = await tools.mcp__rea__analyze_javascript_application({input_path:${JSON.stringify(target)},format:"directory"}); if(result.isError) throw new Error(JSON.stringify(result)); const evidence = result.structuredContent ?? JSON.parse(result.content.find(c=>c.type==="text").text); await tools.write({path:${JSON.stringify(artifactPath)},content:JSON.stringify(evidence)}); text({REA_CLIENT_FIXTURE:true,skill_loaded:typeof skill==="string"&&skill.includes("name: reverse-engineer-anything"),catalog:ALL_TOOLS.filter(t=>t.name.startsWith("mcp__rea__")).map(t=>t.name.slice(10))});`,
+            code: `await describeNamespace("magnt"); const skill = await tools.read({path:${JSON.stringify(skillPath)}}); const result = await tools.mcp__magnt__analyze_javascript_application({input_path:${JSON.stringify(target)},format:"directory"}); if(result.isError) throw new Error(JSON.stringify(result)); const evidence = result.structuredContent ?? JSON.parse(result.content.find(c=>c.type==="text").text); await tools.write({path:${JSON.stringify(artifactPath)},content:JSON.stringify(evidence)}); text({MAGNT_CLIENT_FIXTURE:true,skill_loaded:typeof skill==="string"&&skill.includes("name: reverse-engineer-anything"),catalog:ALL_TOOLS.filter(t=>t.name.startsWith("mcp__magnt__")).map(t=>t.name.slice(10))});`,
           });
         }
         if (!skillRequested) {
@@ -299,7 +308,9 @@ await withVerifierCleanup(async () => {
           });
         }
         assert(
-          serializedTools.includes("mcp__rea__analyze_javascript_application"),
+          serializedTools.includes(
+            "mcp__magnt__analyze_javascript_application",
+          ),
           "Hermes must discover the analysis tool.",
         );
         if (!describeRequested) {
@@ -307,7 +318,7 @@ await withVerifierCleanup(async () => {
           assert(tool, "Hermes must load the actual parameter schema.");
           describeRequested = true;
           return call(tool.name, {
-            names: ["mcp__rea__analyze_javascript_application"],
+            names: ["mcp__magnt__analyze_javascript_application"],
           });
         }
         const tool = tools.find((t) => t.name === "tool_call");
@@ -316,7 +327,7 @@ await withVerifierCleanup(async () => {
         return call(tool.name, {
           calls: [
             {
-              name: "mcp__rea__analyze_javascript_application",
+              name: "mcp__magnt__analyze_javascript_application",
               arguments: { input_path: target, format: "directory" },
             },
           ],
@@ -367,13 +378,13 @@ await withVerifierCleanup(async () => {
             "-p",
             mode === "chat"
               ? "Say hello briefly."
-              : `Use REA to analyze ${target}.`,
+              : `Use magnt to analyze ${target}.`,
           ]
         : [
             "--oneshot",
             mode === "chat"
               ? "Say hello briefly."
-              : `Use REA to analyze ${target}.`,
+              : `Use magnt to analyze ${target}.`,
             "--provider",
             "custom",
             "--model",
@@ -401,7 +412,7 @@ await withVerifierCleanup(async () => {
     );
     assert.equal(fixture.failure, undefined);
     assert(finalSeen);
-    assert(result.stdout.includes("REA_CLIENT_COMPATIBILITY_OK"));
+    assert(result.stdout.includes("MAGNT_CLIENT_COMPATIBILITY_OK"));
     if (mode === "call") {
       assert(evidenceSeen);
       assert(
@@ -411,7 +422,7 @@ await withVerifierCleanup(async () => {
       assert.deepEqual(
         catalog?.sort(),
         TOOL_CONTRACTS.map((t) => t.name).sort(),
-        "The complete REA catalog must survive native client discovery.",
+        "The complete magnt catalog must survive native client discovery.",
       );
     }
   }, [

@@ -156,8 +156,8 @@ export const clientDeadlineAdvisories = (
           : `${setting.key} is unset, so the ${coverage(deadline)} timeout`;
     const need =
       deadline.covers === "startup"
-        ? `REA's ${formatValue(requiredMs, setting)} client startup recommendation`
-        : `the ${formatValue(requiredMs, setting)} REA recommends: its known provider allowance (${String(mcpProviderDeadlineAllowanceMs(inputs))} ms) plus ${formatValue(MCP_STARTUP_POLICY.toolOperationHeadroomMs, setting)} of operation headroom`;
+        ? `magnt's ${formatValue(requiredMs, setting)} client startup recommendation`
+        : `the ${formatValue(requiredMs, setting)} magnt recommends: its known provider allowance (${String(mcpProviderDeadlineAllowanceMs(inputs))} ms) plus ${formatValue(MCP_STARTUP_POLICY.toolOperationHeadroomMs, setting)} of operation headroom`;
     const repair =
       write === undefined
         ? ""

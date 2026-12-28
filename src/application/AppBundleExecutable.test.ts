@@ -33,7 +33,7 @@ it.each([
     await mkdir(join(bundle, ...programDirectory), { recursive: true });
     await writeFile(
       plistPath,
-      '<plist version="1.0"><?rea ignored?><dict><?rea ignored?><key>CFBundleExecutable</key><?rea ignored?><string>Fixture</string><?rea ignored?></dict><?rea ignored?></plist>',
+      '<plist version="1.0"><?magnt ignored?><dict><?magnt ignored?><key>CFBundleExecutable</key><?magnt ignored?><string>Fixture</string><?magnt ignored?></dict><?magnt ignored?></plist>',
     );
     await writeFile(executable, "inert fixture; never executed");
 

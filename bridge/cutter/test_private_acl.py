@@ -23,7 +23,7 @@ def _install_host_stubs():
 
 _install_host_stubs()
 spec = importlib.util.spec_from_file_location(
-    "rea_cutter_bridge_acl", os.path.join(os.path.dirname(__file__), "rea_bridge.py")
+    "rea_cutter_bridge_acl", os.path.join(os.path.dirname(__file__), "magnt_bridge.py")
 )
 bridge = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bridge)

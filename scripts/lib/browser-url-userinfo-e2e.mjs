@@ -92,8 +92,8 @@ export async function verifyBrowserUrlUserInfo(endpoint, origin) {
       ]),
     );
     transport = browserVerifierMcpTransport(
-      fileURLToPath(new URL("../rea.mjs", import.meta.url)),
-      { ...process.env, REA_LOG_LEVEL: "silent" },
+      fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
+      { ...process.env, MAGNT_LOG_LEVEL: "silent" },
     );
     client = browserVerifierMcpClient("browser-url-userinfo-e2e");
     await client.connect(transport);

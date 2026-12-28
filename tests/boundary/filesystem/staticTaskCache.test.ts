@@ -887,19 +887,19 @@ it.skipIf(resolveTypeScriptCompiler().name !== "tsrs")(
   },
 );
 
-it("passes REA_OXLINT_THREADS and GITHUB_ACTIONS through Turbo lint without changing its cache hash", async () => {
+it("passes MAGNT_OXLINT_THREADS and GITHUB_ACTIONS through Turbo lint without changing its cache hash", async () => {
   const config = await readRootConfig();
   const lintTask = config.tasks.lint;
   expect(lintTask).toBeDefined();
   const passThroughEnv = z.array(z.string()).parse(lintTask?.passThroughEnv);
   expect(passThroughEnv).toEqual(
-    expect.arrayContaining(["REA_OXLINT_THREADS", "GITHUB_ACTIONS"]),
+    expect.arrayContaining(["MAGNT_OXLINT_THREADS", "GITHUB_ACTIONS"]),
   );
   const root = await createTestTempDirectory("rea-turbo-lint-env-");
   const cache = join(root, ".turbo-cache");
   const observed = join(root, "observed.json");
   await writeTaskFixture(root, ["lint"], {
-    lint: `node -e 'const fs=require("node:fs"); fs.writeFileSync(${JSON.stringify(observed)}, JSON.stringify({threads: process.env.REA_OXLINT_THREADS ?? null, ci: process.env.GITHUB_ACTIONS ?? null})); fs.mkdirSync(".cache/static-checks", {recursive: true}); fs.writeFileSync(".cache/static-checks/oxlint.json", "{}");'`,
+    lint: `node -e 'const fs=require("node:fs"); fs.writeFileSync(${JSON.stringify(observed)}, JSON.stringify({threads: process.env.MAGNT_OXLINT_THREADS ?? null, ci: process.env.GITHUB_ACTIONS ?? null})); fs.mkdirSync(".cache/static-checks", {recursive: true}); fs.writeFileSync(".cache/static-checks/oxlint.json", "{}");'`,
   });
   await writeFile(
     join(root, ".gitignore"),
@@ -929,15 +929,15 @@ it("passes REA_OXLINT_THREADS and GITHUB_ACTIONS through Turbo lint without chan
       },
     );
   const hashOne = dryRunSchema
-    .parse(JSON.parse(runWithEnv({ REA_OXLINT_THREADS: "1" }, true).stdout))
+    .parse(JSON.parse(runWithEnv({ MAGNT_OXLINT_THREADS: "1" }, true).stdout))
     .tasks.find((entry) => entry.taskId === "lint")?.hash;
   const hashTwo = dryRunSchema
-    .parse(JSON.parse(runWithEnv({ REA_OXLINT_THREADS: "3" }, true).stdout))
+    .parse(JSON.parse(runWithEnv({ MAGNT_OXLINT_THREADS: "3" }, true).stdout))
     .tasks.find((entry) => entry.taskId === "lint")?.hash;
   expect(hashOne).toBeDefined();
   expect(hashTwo).toBe(hashOne);
   const executed = runWithEnv({
-    REA_OXLINT_THREADS: "1",
+    MAGNT_OXLINT_THREADS: "1",
     GITHUB_ACTIONS: "true",
   });
   expect(executed.status, executed.stdout + executed.stderr).toBe(0);

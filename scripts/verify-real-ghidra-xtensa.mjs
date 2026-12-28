@@ -69,7 +69,7 @@ if (!["linux", "darwin"].includes(process.platform))
   throw new Error("This optional lane requires a Linux/macOS Ghidra host.");
 if (process.env.GHIDRA_INSTALL_DIR === undefined)
   throw new Error("Missing prerequisite: caller-supplied GHIDRA_INSTALL_DIR");
-for (const key of ["REA_GHIDRA_LANGUAGE_ID", "REA_GHIDRA_COMPILER_SPEC_ID"])
+for (const key of ["MAGNT_GHIDRA_LANGUAGE_ID", "MAGNT_GHIDRA_COMPILER_SPEC_ID"])
   if (process.env[key] !== undefined)
     throw new Error(
       `Unset ${key}: this lane verifies the header-selected language.`,
@@ -84,7 +84,7 @@ const installation = await inspectVerifierGhidraInstallation({
 assert.equal(installation.status, "available", JSON.stringify(installation));
 assert.equal(installation.providerVersion, SUPPORTED_GHIDRA_VERSION);
 
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 await requireLaneToolchain("xtensa");
 const workspaceFixture = await VerifierFixture.open({
@@ -103,9 +103,9 @@ await mkdir(checkpointDirectory);
 const env = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   TMPDIR: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_PROCESS_RUN_ID: run.run_id,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
   GHIDRA_INSTALL_DIR: installation.installDir,
   JAVA_HOME: installation.javaHome,
 };
@@ -118,7 +118,7 @@ const { untilInterrupted } = commandInterruption;
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [entrypoint, "mcp"],
-  env: { ...env, REA_GHIDRA_CHECKPOINT_DIR: checkpointDirectory },
+  env: { ...env, MAGNT_GHIDRA_CHECKPOINT_DIR: checkpointDirectory },
   stderr: "pipe",
 });
 const client = new Client({ name: "rea-real-xtensa-proof", version: "1" });
@@ -167,7 +167,7 @@ try {
   assert.deepEqual(
     resolved.value.xtensa,
     independent.xtensa,
-    "REA ELF interpretation disagrees with readelf",
+    "magnt ELF interpretation disagrees with readelf",
   );
   const symbol = (name) => hex(XTENSA_FIXTURE_SYMBOLS[name].address);
   const assertProfile = (profile, abi = "windowed") => {
@@ -576,7 +576,7 @@ try {
     "Ghidra reported a function at the mask-ROM address",
   );
   const outcome =
-    /^Call0 prototype outcome: REA assigned __call0 to (\d+) functions \(external functions included; thunks follow their targets\) and (\d+) function definitions\.$/u;
+    /^Call0 prototype outcome: magnt assigned __call0 to (\d+) functions \(external functions included; thunks follow their targets\) and (\d+) function definitions\.$/u;
   const call0Delivered = await call0Limitations(call0Inventory);
   const reported = call0Delivered
     .map((limitation) => outcome.exec(limitation))
@@ -785,16 +785,16 @@ try {
   });
 
   const call0Builds = [];
-  if (process.env.REA_XTENSA_LX106_CC !== undefined)
+  if (process.env.MAGNT_XTENSA_LX106_CC !== undefined)
     call0Builds.push({
       fixture: "c-compiled-call0-lx106",
-      compiler: process.env.REA_XTENSA_LX106_CC,
+      compiler: process.env.MAGNT_XTENSA_LX106_CC,
       flags: [],
     });
-  if (process.env.REA_XTENSA_CC !== undefined)
+  if (process.env.MAGNT_XTENSA_CC !== undefined)
     call0Builds.push({
       fixture: "c-compiled-call0-mabi",
-      compiler: process.env.REA_XTENSA_CC,
+      compiler: process.env.MAGNT_XTENSA_CC,
       flags: ["-mabi=call0"],
     });
   for (const { fixture: label, compiler: command, flags } of call0Builds) {
@@ -856,7 +856,7 @@ try {
     });
   }
 
-  const compiler = process.env.REA_XTENSA_CC;
+  const compiler = process.env.MAGNT_XTENSA_CC;
   if (compiler !== undefined) {
     const built = await buildXtensaCFixture(workspace, compiler, owned);
     const cNames = ["rea_xtensa_c_entry", "rea_xtensa_c_scale"];
@@ -1024,9 +1024,10 @@ console.log(
       mocked: false,
       host: { platform: process.platform, architecture: process.arch },
       provider: { id: "ghidra", version: installation.providerVersion },
-      c_fixture: process.env.REA_XTENSA_CC === undefined ? "skipped" : "built",
+      c_fixture:
+        process.env.MAGNT_XTENSA_CC === undefined ? "skipped" : "built",
       lx106_fixture:
-        process.env.REA_XTENSA_LX106_CC === undefined ? "skipped" : "built",
+        process.env.MAGNT_XTENSA_LX106_CC === undefined ? "skipped" : "built",
       fixtures: reports,
       cleanup: "complete",
     },

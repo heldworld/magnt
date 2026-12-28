@@ -88,12 +88,12 @@ const connect = async (
 ) => {
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [...nodeArguments, resolve("scripts/rea.mjs"), "mcp"],
+    args: [...nodeArguments, resolve("scripts/magnt.mjs"), "mcp"],
     cwd: process.cwd(),
     env: {
       PATH: process.env.PATH ?? "",
       HOME: process.env.HOME ?? "",
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
       ...(compileCache === "" ? {} : { NODE_COMPILE_CACHE: compileCache }),
       ...environment,
     },
@@ -118,13 +118,13 @@ const connect = async (
 };
 
 it.each([
-  { mode: "legacy", environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "off" } },
+  { mode: "legacy", environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off" } },
   { mode: "auto", environment: {} },
   {
     mode: "auto",
     environment: {
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
-      REA_MCP_TOOL_FAMILIES: "session,application,artifact",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_TOOL_FAMILIES: "session,application,artifact",
     },
   },
 ] as const)(
@@ -133,13 +133,13 @@ it.each([
     const path = sqliteProbePath;
     const { client, stderr } = await connect(mode, {
       ...environment,
-      REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
     });
     const initial = await client.listTools();
     expect(new Set(initial.tools.map(({ name }) => name))).toEqual(
       new Set([...HOT_TOOL_NAMES, "discover_tools"]),
     );
-    if (environment.REA_MCP_OUTPUT_SCHEMA_PROFILE !== "compact")
+    if (environment.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE !== "compact")
       expect(
         initial.tools.every((tool) => tool.outputSchema === undefined),
       ).toBe(true);
@@ -170,7 +170,7 @@ it.each([
       limit: { type: "integer", minimum: 1, maximum: 20 },
     });
     expect(JSON.stringify(discovery.inputSchema)).not.toContain('"default"');
-    if (environment.REA_MCP_OUTPUT_SCHEMA_PROFILE === "compact") {
+    if (environment.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE === "compact") {
       const canonical = DISCOVER_TOOLS.outputSchema[
         "~standard"
       ].jsonSchema.output({
@@ -186,7 +186,7 @@ it.each([
       );
     }
     const call = async (name: string, args: Record<string, unknown>) => {
-      if (environment.REA_MCP_OUTPUT_SCHEMA_PROFILE !== "compact") {
+      if (environment.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE !== "compact") {
         const definition = (await client.listTools()).tools.find(
           (tool) => tool.name === name,
         );
@@ -262,7 +262,7 @@ it.each([
     expect((await client.listTools()).tools).toHaveLength(
       initial.tools.length + 2,
     );
-    if ("REA_MCP_TOOL_FAMILIES" in environment) {
+    if ("MAGNT_MCP_TOOL_FAMILIES" in environment) {
       expect(
         (await call("discover_tools", { names: ["current_address"] })).isError,
       ).toBe(true);
@@ -283,7 +283,7 @@ const analysisModules = [
 ];
 
 const observeRuntimeModules = async () => {
-  const directory = await createTestTempDirectory("rea-mcp-module-loads-");
+  const directory = await createTestTempDirectory("magnt-mcp-module-loads-");
   const log = join(directory, "loaded.jsonl");
   await writeFile(log, "");
   const hook = `data:text/javascript,${encodeURIComponent(`
@@ -296,7 +296,7 @@ registerHooks({
     const source = loaded.source?.toString() ?? "";
     const names = modules.filter((name) =>
       url.endsWith("/dist/" + name) || source.includes("\\n// dist/" + name + "\\n"));
-    if (url.endsWith("/scripts/rea.mjs")) names.push("entrypoint");
+    if (url.endsWith("/scripts/magnt.mjs")) names.push("entrypoint");
     for (const name of names)
       appendFileSync(${JSON.stringify(log)}, JSON.stringify(name) + "\\n");
     return loaded;
@@ -320,7 +320,7 @@ const withoutDirect = TOOL_FAMILY_IDS.filter((id) => id !== "direct").join(",");
 
 it("warns before work starts when the scoped catalog excludes session records", async () => {
   const { client } = await connect("legacy", {
-    REA_MCP_TOOL_FAMILIES: "direct,electron,application",
+    MAGNT_MCP_TOOL_FAMILIES: "direct,electron,application",
   });
   expect(client.getInstructions()).toContain("cannot list Unknowns");
   for (const name of ["list_unknowns", "export_evidence_bundle"]) {
@@ -334,46 +334,47 @@ it.each([
   { name: "deferred", environment: {} },
   {
     name: "family-scoped deferred",
-    environment: { REA_MCP_TOOL_FAMILIES: "artifact,session" },
+    environment: { MAGNT_MCP_TOOL_FAMILIES: "artifact,session" },
     scope: "artifact,session",
   },
   {
     name: "hot/cold with every family selected",
     environment: {
-      REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
-      REA_MCP_TOOL_FAMILIES: [...TOOL_FAMILY_IDS.toReversed(), "session"].join(
-        ",",
-      ),
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+      MAGNT_MCP_TOOL_FAMILIES: [
+        ...TOOL_FAMILY_IDS.toReversed(),
+        "session",
+      ].join(","),
     },
   },
   {
     name: "hot/cold scoped compact output",
     environment: {
-      REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
-      REA_MCP_TOOL_FAMILIES: "artifact,session",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+      MAGNT_MCP_TOOL_FAMILIES: "artifact,session",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
     },
     scope: "artifact,session",
   },
   {
     name: "hot/cold missing one family",
     environment: {
-      REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
-      REA_MCP_TOOL_FAMILIES: `${withoutDirect},session`,
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+      MAGNT_MCP_TOOL_FAMILIES: `${withoutDirect},session`,
     },
     scope: withoutDirect,
   },
   {
     name: "hot/cold deferred",
-    environment: { REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold" },
+    environment: { MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold" },
   },
   {
     name: "compact deferred",
-    environment: { REA_MCP_INPUT_SCHEMA_PROFILE: "compact" },
+    environment: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" },
   },
   {
     name: "output-compact deferred",
-    environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
+    environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
   },
 ])(
   "loads compiled analysis at the intended phase for $name startup",
@@ -387,14 +388,14 @@ it.each([
     const instructions = client.getInstructions();
     expect(instructions).not.toContain("cannot list Unknowns");
     if (scope !== undefined) {
-      expect(instructions).toContain(`REA_MCP_TOOL_FAMILIES=${scope} `);
+      expect(instructions).toContain(`MAGNT_MCP_TOOL_FAMILIES=${scope} `);
       expect(instructions).toContain("#choosing-families-for-common-workflows");
     } else {
-      expect(instructions).not.toContain("REA_MCP_TOOL_FAMILIES=");
+      expect(instructions).not.toContain("MAGNT_MCP_TOOL_FAMILIES=");
     }
     let discovery = await client.listTools();
     await client.listPrompts();
-    if (environment.REA_MCP_TOOL_CATALOG_PROFILE === "hot-cold") {
+    if (environment.MAGNT_MCP_TOOL_CATALOG_PROFILE === "hot-cold") {
       expect(discovery.tools.some(({ name }) => name === "list_unknowns")).toBe(
         false,
       );
@@ -427,7 +428,7 @@ it.each(["get", "complete"] as const)(
     const { nodeArguments, loadedModules } = await observeRuntimeModules();
     const { client, stderr } = await connect(
       "auto",
-      { REA_MCP_TOOL_FAMILIES: "artifact,session" },
+      { MAGNT_MCP_TOOL_FAMILIES: "artifact,session" },
       nodeArguments,
     );
     const listing = await client.listPrompts();
@@ -495,7 +496,7 @@ it("records only the output schema material needed by the deferred catalog", asy
 });
 
 it.each([
-  { mode: "legacy", environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "off" } },
+  { mode: "legacy", environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off" } },
   { mode: "auto", environment: {} },
 ] as const)(
   "serves discovery and canonical handlers over $mode negotiation",
@@ -513,7 +514,7 @@ it.each([
     }) => tool;
     if (mode === "legacy") {
       const eager = await connect(mode, {
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
       });
       const canonical = await eager.client.listTools();
       expect(
@@ -614,7 +615,7 @@ it.each(["legacy", "auto"] as const)(
 );
 
 it("preserves connection creation time across deferred materialization", async () => {
-  const directory = await createTestTempDirectory("rea-mcp-started-at-");
+  const directory = await createTestTempDirectory("magnt-mcp-started-at-");
   const clock = join(directory, "clock");
   const startedAt = "2020-01-01T00:00:00.000Z";
   await writeFile(clock, startedAt);
@@ -663,7 +664,7 @@ it.each([
 import assert from "node:assert/strict";
 import { runDeferred } from "./dist/main/deferredRuntime.js";
 import { parseConfig } from "./dist/config/parseConfig.js";
-const config = parseConfig({ HOME: process.env.HOME, REA_LOG_LEVEL: ${JSON.stringify(level)} });
+const config = parseConfig({ HOME: process.env.HOME, MAGNT_LOG_LEVEL: ${JSON.stringify(level)} });
 assert.equal(config.ok, true);
 const output = [];
 let closeCalls = 0;
@@ -705,7 +706,7 @@ console.log(JSON.stringify({ result, output, closeCalls, unregistrations }));
     } else {
       expect(JSON.parse(child.stderr)).toMatchObject({
         level: 50,
-        application: "rea",
+        application: "magnt",
         mode: "mcp",
         layer: "server",
         error: "transport setup reason",
@@ -731,7 +732,7 @@ const deferredLifecycle = async (
   const { runDeferred } = (await import(
     runtime.href
   )) as typeof import("../../../src/main/deferredRuntime.js");
-  const config = parseConfig({ REA_LOG_LEVEL: "silent" });
+  const config = parseConfig({ MAGNT_LOG_LEVEL: "silent" });
   if (!config.ok) throw config.error;
   let pendingClose: (() => Promise<void>) | undefined;
   let requestClose: (() => void) | undefined;
@@ -929,7 +930,7 @@ registerHooks({
         `
 import { runDeferred } from "./dist/main/deferredRuntime.js";
 import { parseConfig } from "./dist/config/parseConfig.js";
-const parsed = parseConfig({ HOME: process.env.HOME, REA_LOG_LEVEL: "silent" });
+const parsed = parseConfig({ HOME: process.env.HOME, MAGNT_LOG_LEVEL: "silent" });
 if (!parsed.ok) throw parsed.error;
 const exitCodes = [];
 let releaseCleanup;
@@ -1013,7 +1014,7 @@ it("runs the real static artifact workflow after deferred initialization", async
   const { client } = await connect("legacy");
   const opened = await client.callTool({
     name: "open_binary",
-    arguments: { path: resolve("scripts/rea.mjs") },
+    arguments: { path: resolve("scripts/magnt.mjs") },
   });
   expect(opened.isError, JSON.stringify(opened)).not.toBe(true);
   const inspected = await client.callTool({
@@ -1044,7 +1045,7 @@ const copyCompiledPackage = async (prefix: string): Promise<string> => {
   const directory = await createTestTempDirectory(prefix);
   cpSync(resolve("dist"), join(directory, "dist"), { recursive: true });
   await mkdir(join(directory, "scripts/lib"), { recursive: true });
-  await cp(resolve("scripts/rea.mjs"), join(directory, "scripts/rea.mjs"));
+  await cp(resolve("scripts/magnt.mjs"), join(directory, "scripts/magnt.mjs"));
   const manifest = JSON.parse(await readFile("package.json", "utf8")) as {
     files: string[];
   };
@@ -1098,8 +1099,8 @@ syncBuiltinESMExports();
       TMPDIR: temporary,
       TMP: temporary,
       TEMP: temporary,
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
     }),
     encoding: "utf8",
     timeout: 30000,
@@ -1232,7 +1233,7 @@ it("rejects a corrupted build-owned catalog before starting the connection", asy
   await writeFile(join(directory, "dist/mcp-catalog.json"), "{}");
   const child = spawnSync(
     process.execPath,
-    [join(directory, "scripts/rea.mjs"), "mcp"],
+    [join(directory, "scripts/magnt.mjs"), "mcp"],
     {
       cwd: directory,
       env: withCompileCache(process.env),
@@ -1259,7 +1260,7 @@ import { PassThrough } from "node:stream";
 import { serveStdio, StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { runDeferred } from "./dist/main/deferredRuntime.js";
 import { parseConfig } from "./dist/config/parseConfig.js";
-const parsed = parseConfig({ REA_LOG_LEVEL: "silent" });
+const parsed = parseConfig({ MAGNT_LOG_LEVEL: "silent" });
 assert.equal(parsed.ok, true);
 const input = new PassThrough();
 const output = new PassThrough();
@@ -1290,7 +1291,7 @@ const held = new Promise(resolve => { release = resolve; });
 let close;
 let hookCloses = 0;
 const result = await runDeferred({
-  env: { REA_LOG_LEVEL: "silent" }, stdin: input,
+  env: { MAGNT_LOG_LEVEL: "silent" }, stdin: input,
   serve: (factory, options) => serveStdio(context => {
     const server = factory(context);
     server.registerCloseHook(async () => { hookCloses++; });
@@ -1337,7 +1338,7 @@ it("distinguishes an exhausted production discovery page from an unmatched query
   const { client } = await connect(
     "auto",
     {
-      REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
     },
     ["--max-old-space-size=1024"],
   );

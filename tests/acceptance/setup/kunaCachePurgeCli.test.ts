@@ -18,13 +18,13 @@ cliTest
       home,
       process.platform === "darwin" ? "Library/Caches" : "cache",
     );
-    const cache = join(cacheRoot, "rea", "kuna");
+    const cache = join(cacheRoot, "magnt", "kuna");
     const custom = `${cache}${suffix}`;
     await mkdir(cache, { recursive: true });
     await mkdir(custom, { recursive: true });
     await writeFile(join(cache, "owned"), "owned cache");
     await writeFile(join(custom, "selected"), "caller evidence");
-    const sibling = join(cacheRoot, "rea", "caller-evidence");
+    const sibling = join(cacheRoot, "magnt", "caller-evidence");
     await writeFile(sibling, "unrelated evidence");
 
     const result = await cli.run({
@@ -41,7 +41,7 @@ cliTest
           "system/gemini-defaults.json",
         ),
         GEMINI_CLI_TRUSTED_FOLDERS_PATH: join(home, ".gemini/trusted.json"),
-        REA_KUNA_CACHE_DIR: custom,
+        MAGNT_KUNA_CACHE_DIR: custom,
       },
     });
     expect(result.exitCode, result.stdout + result.stderr).toBe(0);

@@ -32,7 +32,7 @@ it.each([
 
 it("recognizes only the complete NixOS wrapper", () => {
   const selected = {
-    shim: "/opt/tools/rea",
+    shim: "/opt/tools/magnt",
     fallbackRuntime: "/opt/node/bin/node",
     wrapper: "nixos",
   } as const;

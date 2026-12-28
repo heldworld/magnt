@@ -57,14 +57,14 @@ const connect = async (
     { kind: "session", session },
     {
       environment: {
-        REA_TSHARK_COMMAND: path("tshark"),
-        REA_SIGROK_COMMAND: path("sigrok-cli"),
-        REA_BINWALK_COMMAND: path("binwalk"),
-        REA_UNBLOB_COMMAND: path("unblob"),
-        REA_PWNTOOLS_PYTHON: path("python3"),
-        REA_WAKARU_COMMAND: path("wakaru"),
-        REA_EVM_PRLIMIT_COMMAND: path("missing-prlimit"),
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+        MAGNT_TSHARK_COMMAND: path("tshark"),
+        MAGNT_SIGROK_COMMAND: path("sigrok-cli"),
+        MAGNT_BINWALK_COMMAND: path("binwalk"),
+        MAGNT_UNBLOB_COMMAND: path("unblob"),
+        MAGNT_PWNTOOLS_PYTHON: path("python3"),
+        MAGNT_WAKARU_COMMAND: path("wakaru"),
+        MAGNT_EVM_PRLIMIT_COMMAND: path("missing-prlimit"),
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
       },
       host: { platform, architecture },
       ...options,
@@ -213,8 +213,8 @@ it("gates execution of the default providers by the server's selected host", asy
 
 const processOptions = {
   environment: {
-    REA_MCP_TOOL_FAMILIES: "session,electron,artifact",
-    REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+    MAGNT_MCP_TOOL_FAMILIES: "session,electron,artifact",
+    MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
   },
 };
 
@@ -288,7 +288,7 @@ it.each([
       "rea-process-token-reader",
       new Error("missing execute permission"),
     ),
-    "Reinstall REA",
+    "Reinstall magnt",
   ],
   [
     "linux",

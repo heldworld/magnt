@@ -309,7 +309,7 @@ export class CiTestSequencer extends BaseSequencer {
   override async shard(
     files: TestSpecification[],
   ): Promise<TestSpecification[]> {
-    const historyDirectory = process.env.REA_CI_TEST_HISTORY_DIRECTORY;
+    const historyDirectory = process.env.MAGNT_CI_TEST_HISTORY_DIRECTORY;
     const shard = this.ctx.config.shard;
     if (!historyDirectory || !shard) return super.shard(files);
     const root = this.ctx.config.root;

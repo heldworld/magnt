@@ -29,7 +29,7 @@ export async function verifyPackagePack({ root, workspace, commands }) {
   appendFileSync(process.env.OWNERSHIP_EVENTS, JSON.stringify({ kind: "pack", root, workspace }) + "\\n");
   const tarball = join(workspace, "authored.tgz");
   writeFileSync(tarball, "authored archive boundary");
-  return { tarball, installSpec: "rea-agents@" + tarball };
+  return { tarball, installSpec: "magnt@" + tarball };
 }
 `;
 
@@ -79,7 +79,7 @@ packageCommands = await createActualCommands({
   ...options,
   launcher: async (input) => {
     const nested = input.arguments.includes(nestedVerifier);
-    if (nested) appendFileSync(process.env.OWNERSHIP_EVENTS, JSON.stringify({ kind: "command", runId: input.runId, inheritedRunId: process.env.REA_PROCESS_RUN_ID }) + "\\n");
+    if (nested) appendFileSync(process.env.OWNERSHIP_EVENTS, JSON.stringify({ kind: "command", runId: input.runId, inheritedRunId: process.env.MAGNT_PROCESS_RUN_ID }) + "\\n");
     const acquired = await spawnOwnedProviderProcess(input);
     if (!nested) return acquired;
     return {
@@ -110,7 +110,7 @@ process.on("SIGTERM", () => {
   appendFileSync(process.env.OWNERSHIP_EVENTS, JSON.stringify({ kind: "descendant-stopped", rootExists: existsSync(dirname(process.env.HOME)) }) + "\\n");
   process.exit(0);
 });
-process.send({ pid: process.pid, runId: process.env.REA_PROCESS_RUN_ID });
+process.send({ pid: process.pid, runId: process.env.MAGNT_PROCESS_RUN_ID });
 setInterval(() => {}, 1000);
 `)};
 const child = spawn(process.execPath, ["--eval", childSource], { stdio: ["ignore", "ignore", "ignore", "ipc"] });
@@ -122,7 +122,7 @@ process.on("SIGTERM", () => {
   record({ kind: "leader-stopped", rootExists: existsSync(runtime) });
   process.exit(0);
 });
-record({ kind: "ready", runtime, leader: process.pid, descendant: ready.pid, runId: process.env.REA_PROCESS_RUN_ID, descendantRunId: ready.runId });
+record({ kind: "ready", runtime, leader: process.pid, descendant: ready.pid, runId: process.env.MAGNT_PROCESS_RUN_ID, descendantRunId: ready.runId });
 process.stdout.write("nested ready\\n");
 setInterval(() => {}, 1000);
 `;
@@ -357,7 +357,7 @@ it.skipIf(process.platform === "win32").each([
       ]);
       expect(recorded.filter(({ kind }) => kind === "install")).toEqual([
         expect.objectContaining({
-          spec: `rea-agents@${resolve(observed.runtime, "authored.tgz")}`,
+          spec: `magnt@${resolve(observed.runtime, "authored.tgz")}`,
         }),
       ]);
       expectOwnedCleanup(recorded, observed.runtime, observed.pids);

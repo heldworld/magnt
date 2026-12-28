@@ -79,7 +79,7 @@ const extract = async (
 const evidenceOf = (path: string, inventory: ArtifactInventoryResult) =>
   createEvidence(
     artifactInventorySubject(path, inventory),
-    { id: "rea-artifact-graph", name: "REA artifact graph", version: "1" },
+    { id: "rea-artifact-graph", name: "magnt artifact graph", version: "1" },
     { operation: "inventory_artifact", parameters: {}, result: inventory },
   );
 

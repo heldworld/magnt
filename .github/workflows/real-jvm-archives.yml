@@ -79,10 +79,10 @@ jobs:
           grep -E "os\\.arch = ${arch}[[:space:]]*$" "$RUNNER_TEMP/jvm-host.txt"
           "$jdk/bin/java" -Xmx256m -XX:ActiveProcessorCount=2 tests/fixtures/jvm/ArchiveFixture.java "$root"
           if [[ "$RUNNER_OS" == Windows ]]; then root="$(cygpath -w "$root")"; fi
-          echo "REA_TEST_JVM_ARCHIVES=$root" >> "$GITHUB_ENV"
+          echo "MAGNT_TEST_JVM_ARCHIVES=$root" >> "$GITHUB_ENV"
       - run: npm ci
       - name: Check fixture handoff
-        run: node -e 'require("node:fs").accessSync(require("node:path").join(process.env.REA_TEST_JVM_ARCHIVES, "server.ear"))'
+        run: node -e 'require("node:fs").accessSync(require("node:path").join(process.env.MAGNT_TEST_JVM_ARCHIVES, "server.ear"))'
       - name: Verify archive selection through CLI and MCP
         if: runner.os != 'Windows'
         run: npm run test:focused -- tests/acceptance/applications/jvmArchiveCarriers.test.ts tests/acceptance/artifactClassification.test.ts tests/acceptance/jvmDebugMetadataCli.test.ts

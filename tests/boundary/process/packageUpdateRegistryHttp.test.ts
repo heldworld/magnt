@@ -60,7 +60,7 @@ const observeRegistry = async (
   await Promise.all([
     writeFile(
       join(packageRoot, "package.json"),
-      JSON.stringify({ name: "rea-agents", version: "6.0.0" }),
+      JSON.stringify({ name: "magnt", version: "6.0.0" }),
     ),
     writeFile(
       join(packageRoot, "dist", "generatedPackageMetadata.js"),
@@ -108,7 +108,7 @@ const registryRequest = (
 it("reuses the verified download for retries across multiple hash chunks", async () => {
   const archive = "abc🚀".repeat(160_000);
   const reply = await observeRegistry(archive, async (registry, tarball) => {
-    const metadata = await httpRequest(registry, "/rea-agents", "GET");
+    const metadata = await httpRequest(registry, "/magnt", "GET");
     expect(JSON.parse(metadata.body) as unknown).toMatchObject({
       versions: {
         "6.0.0": {
@@ -144,7 +144,7 @@ it.each([
   ["/unlisted?x=a%20b&x=2", "/unlisted?x=a%20b&x=2"],
   ["http://other.invalid:9999/unlisted?x=%2F", "/unlisted?x=%2F"],
   ["//other.invalid/unlisted?x=1", "//other.invalid/unlisted?x=1"],
-  ["//other.invalid/rea-agents?x=1", "//other.invalid/rea-agents?x=1"],
+  ["//other.invalid/magnt?x=1", "//other.invalid/magnt?x=1"],
   ["/%40scope%2fpackage?escaped=%252f", "/%40scope%2fpackage?escaped=%252f"],
 ])(
   "forwards %s to the fixed npm origin with its path and query",
@@ -173,7 +173,7 @@ it.each([
 );
 
 it.each([
-  ["GET", "http://other.invalid/rea-agents", "metadata"],
+  ["GET", "http://other.invalid/magnt", "metadata"],
   ["GET", "/release.tgz", "archive"],
   ["POST", "/unlisted", "{}"],
 ])("keeps the local %s %s fixture route", async (method, target, body) => {
@@ -190,7 +190,7 @@ it.each([
   expect(reply.status).toBe(200);
   if (body === "metadata")
     expect(JSON.parse(reply.body) as unknown).toMatchObject({
-      name: "rea-agents",
+      name: "magnt",
       "dist-tags": { latest: "6.0.0" },
       versions: {
         "6.0.0": {

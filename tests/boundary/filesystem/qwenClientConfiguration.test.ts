@@ -98,7 +98,7 @@ describe("Qwen Code client lifecycle", () => {
     return { home, client };
   };
 
-  it("registers rea in mcpServers while preserving unrelated settings and comments", async () => {
+  it("registers magnt in mcpServers while preserving unrelated settings and comments", async () => {
     const { home, client } = await qwenClient();
     await writeFile(
       client.configPath,
@@ -118,7 +118,7 @@ describe("Qwen Code client lifecycle", () => {
       model: { name: "qwen3-coder-plus" },
       mcpServers: {
         other: { command: "other-server" },
-        rea: { command: command[0], args: command.slice(1) },
+        magnt: { command: command[0], args: command.slice(1) },
       },
     });
     expect(await configureClientConfiguration(client, {}, command)).toEqual({
@@ -144,13 +144,13 @@ describe("Qwen Code client lifecycle", () => {
       client.configPath,
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: command[0],
             args: command.slice(1),
             env: {
               PATH: "/opt/bin:${PATH}",
-              REA_GHIDRA_PROJECT_PATH: projectPath,
-              REA_GHIDRA_LANGUAGE_ID: language,
+              MAGNT_GHIDRA_PROJECT_PATH: projectPath,
+              MAGNT_GHIDRA_LANGUAGE_ID: language,
             },
           },
         },
@@ -160,22 +160,22 @@ describe("Qwen Code client lifecycle", () => {
       (
         await configureClientConfiguration(
           client,
-          { REA_KUNA_JOBS: "4" },
+          { MAGNT_KUNA_JOBS: "4" },
           command,
         )
       ).status,
     ).toBe("configured");
     const text = await readFile(client.configPath, "utf8");
-    expect(parseJsonc(text).mcpServers.rea.env).toEqual({
+    expect(parseJsonc(text).mcpServers.magnt.env).toEqual({
       PATH: "/opt/bin:${PATH}",
-      REA_GHIDRA_PROJECT_PATH: projectPath,
-      REA_GHIDRA_LANGUAGE_ID: language,
-      REA_KUNA_JOBS: "4",
+      MAGNT_GHIDRA_PROJECT_PATH: projectPath,
+      MAGNT_GHIDRA_LANGUAGE_ID: language,
+      MAGNT_KUNA_JOBS: "4",
     });
     expect(
       await configureClientConfiguration(
         client,
-        { REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default" },
+        { MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default" },
         command,
       ),
     ).toMatchObject({ status: "failed", reason: "readback" });
@@ -253,7 +253,7 @@ describe("Qwen Code effective settings", () => {
     const { client, cwd, defaults, environment, project, status, write } =
       await qwenSettings();
     await write(defaults, {
-      mcpServers: { rea: { command: command[0], args: ["default"] } },
+      mcpServers: { magnt: { command: command[0], args: ["default"] } },
       security: { folderTrust: { enabled: true } },
     });
     expect(await status()).toMatchObject({
@@ -261,9 +261,9 @@ describe("Qwen Code effective settings", () => {
       command: [command[0], "default"],
     });
     await write(client.configPath, {
-      mcpServers: { rea: { command: command[0], args: command.slice(1) } },
+      mcpServers: { magnt: { command: command[0], args: command.slice(1) } },
     });
-    await write(project, { mcpServers: { rea: { command: command[0] } } });
+    await write(project, { mcpServers: { magnt: { command: command[0] } } });
     expect(await status()).toMatchObject({
       config_path: client.configPath,
       state: "aligned",
@@ -278,7 +278,7 @@ describe("Qwen Code effective settings", () => {
       state: "unknown",
       remediation: expect.stringContaining("qwen mcp list"),
     });
-    await write(project, { mcpServers: { rea: { command: 42 } } });
+    await write(project, { mcpServers: { magnt: { command: 42 } } });
     expect(await status()).toMatchObject({
       config_path: project,
       scope: "project",
@@ -286,7 +286,7 @@ describe("Qwen Code effective settings", () => {
       remediation: expect.stringContaining(project),
     });
     await write(environment.QWEN_CODE_SYSTEM_SETTINGS_PATH, {
-      mcpServers: { rea: { command: command[0], args: ["system"] } },
+      mcpServers: { magnt: { command: command[0], args: ["system"] } },
     });
     expect(await status()).toMatchObject({
       config_path: environment.QWEN_CODE_SYSTEM_SETTINGS_PATH,
@@ -294,7 +294,7 @@ describe("Qwen Code effective settings", () => {
       state: "stale",
     });
     await write(environment.QWEN_CODE_SYSTEM_SETTINGS_PATH, {
-      mcpServers: { rea: { command: command[0], args: command.slice(1) } },
+      mcpServers: { magnt: { command: command[0], args: command.slice(1) } },
     });
     expect(await status()).toMatchObject({
       config_path: environment.QWEN_CODE_SYSTEM_SETTINGS_PATH,
@@ -314,7 +314,7 @@ describe("Qwen Code effective settings", () => {
     const { client, inWorkspace, project, status, write } =
       await qwenSettings();
     await write(client.configPath, {
-      mcpServers: { rea: { command: command[0], args: command.slice(1) } },
+      mcpServers: { magnt: { command: command[0], args: command.slice(1) } },
     });
     expect(await status()).toMatchObject({
       config_path: client.configPath,
@@ -338,14 +338,14 @@ describe("Qwen Code effective settings", () => {
       await qwenSettings();
     await write(defaults, {
       mcpServers: {
-        rea: {
+        magnt: {
           command: "npx",
-          args: ["-y", "rea-agents@1.0.0", "mcp"],
+          args: ["-y", "magnt@1.0.0", "mcp"],
           env: { CALLER_SETTING: "kept" },
         },
       },
     });
-    if (command[1] === undefined) throw new Error("missing REA entrypoint");
+    if (command[1] === undefined) throw new Error("missing magnt entrypoint");
     expect(await status()).toMatchObject({
       config_path: defaults,
       command_identity: "owned",
@@ -367,10 +367,10 @@ describe("Qwen Code effective settings", () => {
     );
     await write(defaults, {
       mcpServers: {
-        rea: {
+        magnt: {
           command: command[0],
           args: command.slice(1),
-          env: { REA_KUNA_JOBS: 42 },
+          env: { MAGNT_KUNA_JOBS: 42 },
         },
       },
     });
@@ -378,7 +378,7 @@ describe("Qwen Code effective settings", () => {
       config_path: defaults,
       command_identity: "owned",
       state: "invalid",
-      remediation: expect.stringContaining("REA_KUNA_JOBS"),
+      remediation: expect.stringContaining("MAGNT_KUNA_JOBS"),
     });
   });
 
@@ -388,7 +388,7 @@ describe("Qwen Code effective settings", () => {
       mcp: { excluded: ["r.a", "r?b"] },
     });
     await write(client.configPath, {
-      mcpServers: { rea: { command: command[0], args: command.slice(1) } },
+      mcpServers: { magnt: { command: command[0], args: command.slice(1) } },
     });
     expect(await status()).toMatchObject({ state: "aligned" });
     await write(defaults, {
@@ -404,16 +404,16 @@ describe("Qwen Code effective settings", () => {
   it.each([
     { user: { allowed: ["other"] }, rule: "mcp.allowed" },
     { user: { allowed: [] }, rule: "mcp.allowed" },
-    { user: { allowed: ["r.a", "REA"] }, rule: "mcp.allowed" },
+    { user: { allowed: ["r.a", "magnt"] }, rule: "mcp.allowed" },
     {
-      user: { allowed: ["other"], excluded: ["rea"] },
+      user: { allowed: ["other"], excluded: ["magnt"] },
       rule: "mcp.excluded",
     },
-    { user: { allowed: ["rea"], excluded: ["rea"] }, rule: "mcp.excluded" },
-    { user: { allowed: ["rea"] } },
+    { user: { allowed: ["magnt"], excluded: ["magnt"] }, rule: "mcp.excluded" },
+    { user: { allowed: ["magnt"] } },
     { user: { allowed: ["re*"] } },
-    { user: { allowed: ["rea"] }, defaults: { allowed: ["other"] } },
-    { user: { allowed: ["rea"] }, system: { allowed: [] } },
+    { user: { allowed: ["magnt"] }, defaults: { allowed: ["other"] } },
+    { user: { allowed: ["magnt"] }, system: { allowed: [] } },
     { user: { allowed: ["other"] }, workspace: { allowed: ["r?a"] } },
   ])(
     "applies the combined Qwen MCP lists: %j",
@@ -422,7 +422,7 @@ describe("Qwen Code effective settings", () => {
       const { client, environment, inWorkspace, status, write } = qwen;
       await write(client.configPath, {
         mcp: user,
-        mcpServers: { rea: { command: command[0], args: command.slice(1) } },
+        mcpServers: { magnt: { command: command[0], args: command.slice(1) } },
       });
       if (defaults !== undefined) await write(qwen.defaults, { mcp: defaults });
       if (system !== undefined)
@@ -451,11 +451,11 @@ describe("Qwen Code effective settings", () => {
     },
   );
 
-  it("names the applied settings file whose MCP allowlist omits REA", async () => {
+  it("names the applied settings file whose MCP allowlist omits magnt", async () => {
     const { client, defaults, environment, project, status, write } =
       await qwenSettings(true);
     const registration = {
-      mcpServers: { rea: { command: command[0], args: command.slice(1) } },
+      mcpServers: { magnt: { command: command[0], args: command.slice(1) } },
     };
     await write(client.configPath, registration);
     await write(defaults, { mcp: { allowed: ["other"] } });
@@ -472,7 +472,7 @@ describe("Qwen Code effective settings", () => {
     await write(environment.QWEN_CODE_SYSTEM_SETTINGS_PATH, {
       security: { folderTrust: { enabled: true } },
     });
-    await write(project, { mcp: { allowed: ["rea"] } });
+    await write(project, { mcp: { allowed: ["magnt"] } });
     expect(await status()).toMatchObject({
       config_path: defaults,
       state: "manual",
@@ -495,7 +495,7 @@ describe("Qwen Code effective settings", () => {
       ),
     ).toMatchObject({ status: "failed" });
     expect(await readFile(client.configPath, "utf8")).toBe(before);
-    await write(client.configPath, { mcp: { allowed: ["rea"] } });
+    await write(client.configPath, { mcp: { allowed: ["magnt"] } });
     expect(
       await inWorkspace(() =>
         configureClientConfiguration(client, {}, command),

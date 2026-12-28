@@ -16,8 +16,8 @@ const runWithClosedReader = async (
 ) => {
   const child = processes.spawn(
     process.execPath,
-    [...nodeArguments, resolve("scripts/rea.mjs"), ...arguments_],
-    { env: { PATH: process.env.PATH ?? "", REA_LOG_LEVEL: "silent" } },
+    [...nodeArguments, resolve("scripts/magnt.mjs"), ...arguments_],
+    { env: { PATH: process.env.PATH ?? "", MAGNT_LOG_LEVEL: "silent" } },
   );
   let received = 0;
   if (bytes === 0) child.stdout.destroy();
@@ -55,14 +55,14 @@ describe.skipIf(process.platform === "win32")(
       "keeps the command status when the reader closes after the complete %s diagnostic",
       async (format, { processes }) => {
         const args = [
-          resolve("scripts/rea.mjs"),
+          resolve("scripts/magnt.mjs"),
           "demangle-swift",
           "missing",
           ...Array<string>(2048).fill("bad\nsymbol"),
           "--format",
           format,
         ];
-        const env = { PATH: process.env.PATH ?? "", REA_LOG_LEVEL: "silent" };
+        const env = { PATH: process.env.PATH ?? "", MAGNT_LOG_LEVEL: "silent" };
         const reference = await processes.run(process.execPath, args, { env });
         expect(reference).toMatchObject({ exitCode: 1, stderr: "" });
         expect(reference.stdout).toContain("symbols.2047");
@@ -75,7 +75,9 @@ describe.skipIf(process.platform === "win32")(
             resolve("tests/fixtures/stdoutReadCompletion.mjs"),
             ...args,
           ],
-          { env: { ...env, REA_TEST_DOCUMENT_BYTES: String(document.length) } },
+          {
+            env: { ...env, MAGNT_TEST_DOCUMENT_BYTES: String(document.length) },
+          },
         );
         const chunks: Buffer[] = [];
         let received = 0;

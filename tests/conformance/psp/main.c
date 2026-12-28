@@ -1,10 +1,10 @@
 #include <pspkernel.h>
 
 PSP_MODULE_INFO("rea_psp_fixture", 0, 1, 0);
-#ifndef REA_PSP_GLOBAL
-#define REA_PSP_GLOBAL 7
+#ifndef MAGNT_PSP_GLOBAL
+#define MAGNT_PSP_GLOBAL 7
 #endif
-volatile unsigned int rea_psp_global = REA_PSP_GLOBAL;
+volatile unsigned int rea_psp_global = MAGNT_PSP_GLOBAL;
 const char rea_psp_marker[] = "rea-psp-source-owned-fixture";
 unsigned int rea_psp_probe(void);
 

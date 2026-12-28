@@ -201,8 +201,8 @@ describe("inspect_yara_matches with a yara stand-in", () => {
     expect(recorded.args.slice(0, 5)).toEqual(["-s", "-L", "-m", "-g", "-q"]);
     const snapshotRuleArg = recorded.args[5]!;
     const snapshotTarget = recorded.args[6]!;
-    expect(snapshotRuleArg).toMatch(/^rea:.+rule-0\.yar$/u);
-    expect(snapshotRuleArg).not.toBe(`rea:${rule}`);
+    expect(snapshotRuleArg).toMatch(/^magnt:.+rule-0\.yar$/u);
+    expect(snapshotRuleArg).not.toBe(`magnt:${rule}`);
     expect(snapshotTarget).not.toBe(sample);
     expect(recorded.cwd).toBe(parse(snapshotTarget).root);
     await expect(stat(dirname(snapshotTarget))).rejects.toMatchObject({
@@ -310,7 +310,7 @@ describe("inspect_yara_matches with a yara stand-in", () => {
     const service = stubService(root.command, {
       ...process.env,
       YARA_STUB_MODE: "many",
-      REA_YARA_MAX_MATCHES: "5",
+      MAGNT_YARA_MAX_MATCHES: "5",
     });
     const result = await service.inspect({
       path: root.sample,
@@ -328,7 +328,7 @@ describe("inspect_yara_matches with a yara stand-in", () => {
     const root = await fixture("many");
     const service = stubService(root.command, {
       ...process.env,
-      REA_YARA_MAX_MATCHES: "0",
+      MAGNT_YARA_MAX_MATCHES: "0",
     });
     const result = await service.inspect({
       path: root.sample,
@@ -575,7 +575,7 @@ describe("inspect_yara_matches with a yara stand-in", () => {
         planted.push(dirname(decoy));
         await writeFile(decoy, "rule DecoyRule { condition: true }\n");
       } catch {
-        // A working directory REA chose may not be writable; nothing to plant.
+        // A working directory magnt chose may not be writable; nothing to plant.
       }
       return interpreterLauncher(spawn);
     };
@@ -1237,7 +1237,7 @@ describe("inspect_yara_matches with a yara stand-in", () => {
       name: "a missing configured path",
       environment: (root: string) => ({
         ...process.env,
-        REA_YARA_COMMAND: join(root, "missing-yara"),
+        MAGNT_YARA_COMMAND: join(root, "missing-yara"),
       }),
       reason: "was not found or is not an executable file",
     },
@@ -1245,7 +1245,7 @@ describe("inspect_yara_matches with a yara stand-in", () => {
       name: "a configured file without execute permission",
       environment: (root: string) => ({
         ...process.env,
-        REA_YARA_COMMAND: join(root, "packers.yar"),
+        MAGNT_YARA_COMMAND: join(root, "packers.yar"),
       }),
       reason: "was not found or is not an executable file",
     },
@@ -1257,7 +1257,7 @@ describe("inspect_yara_matches with a yara stand-in", () => {
     },
     {
       name: "a bare name with an explicitly empty PATH",
-      environment: () => ({ PATH: "", REA_YARA_COMMAND: "true" }),
+      environment: () => ({ PATH: "", MAGNT_YARA_COMMAND: "true" }),
       reason: "The yara command true was not found on PATH.",
     },
   ])(
@@ -1274,7 +1274,7 @@ describe("inspect_yara_matches with a yara stand-in", () => {
         expect(error.partialObservation).toBeUndefined();
         expect(error._tag).toBe("AnalysisCapabilityUnavailableError");
         expect(error.message).toContain(reason);
-        expect(error.userMessage).toContain("REA_YARA_COMMAND");
+        expect(error.userMessage).toContain("MAGNT_YARA_COMMAND");
         expect(error.userMessage).toContain("brew install yara-x");
       } finally {
         createRuntime.mockRestore();
@@ -1284,7 +1284,7 @@ describe("inspect_yara_matches with a yara stand-in", () => {
 
   it("searches Node's default /usr/bin:/bin for a bare name when PATH is unset", async () => {
     const { sample, rule } = await fixture("match");
-    const service = createYaraMatchesService({ REA_YARA_COMMAND: "true" });
+    const service = createYaraMatchesService({ MAGNT_YARA_COMMAND: "true" });
     const result = await service.inspect({ path: sample, rule_paths: [rule] });
     expect(result.ok, JSON.stringify(result)).toBe(true);
   });
@@ -1476,12 +1476,12 @@ describe("inspect_yara_matches with a yara stand-in", () => {
     });
   });
 
-  it("resolves a relative REA_YARA_COMMAND against cwd before launching from root", async () => {
+  it("resolves a relative MAGNT_YARA_COMMAND against cwd before launching from root", async () => {
     const { command, sample, rule, args } = await fixture("match");
     const relativeCommand = relative(process.cwd(), command);
     const service = createYaraMatchesService({
       ...process.env,
-      REA_YARA_COMMAND: relativeCommand,
+      MAGNT_YARA_COMMAND: relativeCommand,
       YARA_STUB_MODE: "match",
       YARA_STUB_ARGS: args,
     });
@@ -1609,7 +1609,7 @@ describe("inspect_yara_matches with a YARA-X yr stand-in", () => {
       "--print-tags",
       "--disable-console-logs",
     ]);
-    expect(argv[6]).toMatch(/^rea:.+rule-0\.yar$/u);
+    expect(argv[6]).toMatch(/^magnt:.+rule-0\.yar$/u);
     expect(argv).toHaveLength(8);
     expect(evidence.provider).toEqual({
       id: "yara.command",
@@ -1797,11 +1797,11 @@ describe("selecting the YARA implementation", () => {
     },
   );
 
-  it("runs REA_YARA_COMMAND named yr as YARA-X, ahead of yara on PATH", async () => {
+  it("runs MAGNT_YARA_COMMAND named yr as YARA-X, ahead of yara on PATH", async () => {
     const { bin, sample, rule } = await commandDirectory(["yara", "yr"]);
     const service = createYaraMatchesService({
       PATH: bin,
-      REA_YARA_COMMAND: join(bin, "yr"),
+      MAGNT_YARA_COMMAND: join(bin, "yr"),
     });
     const { evidence } = await scan(
       service.inspect({ path: sample, rule_paths: [rule] }),

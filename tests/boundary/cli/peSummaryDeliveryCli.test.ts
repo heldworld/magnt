@@ -125,7 +125,7 @@ cliTest(
     const bundle = join(root, "evidence.json");
     const reply = await cli.run({
       delivery: "budgeted",
-      environment: { REA_AGENT_RESULT_BUDGET_BYTES: "8192" },
+      environment: { MAGNT_AGENT_RESULT_BUDGET_BYTES: "8192" },
       arguments: [
         "inspect-pe-imports",
         path,

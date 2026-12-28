@@ -19,7 +19,7 @@ def launch(snapshot, cache):
     request_path = sys.argv[-1]
     request = json.loads(Path(request_path).read_text(encoding="utf-8"))
     bridge = str(Path(__file__).with_name("core_context.py"))
-    environment = dict(os.environ, REA_CORE_CONTEXT_REQUEST=request_path)
+    environment = dict(os.environ, MAGNT_CORE_CONTEXT_REQUEST=request_path)
     command = "python exec(compile(open(" + repr(bridge) + ", 'rb').read(), " + repr(bridge) + ", 'exec'), {'__name__':'__main__','__file__':" + repr(bridge) + "})"
     try:
         os.execve(request["gdb"], [request["gdb"], "-nx", "-nh", "--batch", "--quiet",

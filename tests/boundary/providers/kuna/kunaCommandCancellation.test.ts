@@ -100,7 +100,7 @@ it("keeps only the unconfirmed command after a mixed close and clears it on retr
   const fixture = await session(
     "rea-kuna-mixed-close-",
     { decompile: "hang" },
-    { REA_KUNA_TIMEOUT_MS: "500" },
+    { MAGNT_KUNA_TIMEOUT_MS: "500" },
     (options) => current.launcher(options),
     2,
   );

@@ -41,10 +41,10 @@ const { values } = parseArgs({
 if (
   values.target === undefined ||
   values.procedure === undefined ||
-  process.env.REA_BINARY_NINJA_MCP_CONFIG === undefined
+  process.env.MAGNT_BINARY_NINJA_MCP_CONFIG === undefined
 )
   throw new Error(
-    "Binary Ninja verification requires --target, --procedure and REA_BINARY_NINJA_MCP_CONFIG, with the target open in the Binary Ninja GUI and its MCP server started; see docs/providers/binary-ninja.md. No toolchain is installed by this lane.",
+    "Binary Ninja verification requires --target, --procedure and MAGNT_BINARY_NINJA_MCP_CONFIG, with the target open in the Binary Ninja GUI and its MCP server started; see docs/providers/binary-ninja.md. No toolchain is installed by this lane.",
   );
 if (
   (values["second-procedure"] === undefined) !==
@@ -60,7 +60,7 @@ const packageRoot = resolve(
   values["package-root"] ?? fileURLToPath(new URL("..", import.meta.url)),
 );
 const target = resolve(values.target);
-const entry = join(packageRoot, "scripts", "rea.mjs");
+const entry = join(packageRoot, "scripts", "magnt.mjs");
 const importBuilt = (path) =>
   import(pathToFileURL(join(packageRoot, "dist", path)).href);
 const [
@@ -88,7 +88,7 @@ const registrationResources = new ArtifactResourceScope();
 let registration;
 try {
   registration = await readBinaryNinjaConfiguration(
-    process.env.REA_BINARY_NINJA_MCP_CONFIG,
+    process.env.MAGNT_BINARY_NINJA_MCP_CONFIG,
     {
       resourceScope: registrationResources.forCloseOwners(),
     },
@@ -102,8 +102,8 @@ const run = createVerifierRun();
 const environment = Object.fromEntries(
   Object.entries({
     ...process.env,
-    REA_ANALYSIS_PROVIDER: "binary-ninja",
-    REA_LOG_LEVEL: "error",
+    MAGNT_ANALYSIS_PROVIDER: "binary-ninja",
+    MAGNT_LOG_LEVEL: "error",
   }).filter(([, value]) => value !== undefined),
 );
 const report = {

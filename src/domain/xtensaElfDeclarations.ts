@@ -53,7 +53,7 @@ function* readSectionNames(
     return err("ELF section name table is not a string table");
   if (header.value.size > BigInt(NAME_BYTES))
     return err(
-      `ELF section names declare ${String(header.value.size)} bytes, above REA's fixed ${NAME_BYTES}-byte structural budget. This release has no runtime override, and runtime analysis settings do not raise this bound.`,
+      `ELF section names declare ${String(header.value.size)} bytes, above magnt's fixed ${NAME_BYTES}-byte structural budget. This release has no runtime override, and runtime analysis settings do not raise this bound.`,
     );
   const raw = Buffer.alloc(Number(header.value.size));
   const offset = Number(header.value.offset);
@@ -77,7 +77,7 @@ function* readSectionNames(
       return err(decoded.message);
     case "limit":
       return err(
-        `Decoded ELF section names require ${String(decoded.requiredBytes)} bytes, above the ${String(decoded.maximumBytes)} bytes left in REA's fixed ${NAME_BYTES}-byte structural budget. This release has no runtime override, and runtime analysis settings do not raise this bound.`,
+        `Decoded ELF section names require ${String(decoded.requiredBytes)} bytes, above the ${String(decoded.maximumBytes)} bytes left in magnt's fixed ${NAME_BYTES}-byte structural budget. This release has no runtime override, and runtime analysis settings do not raise this bound.`,
       );
     case "unsupported":
       return err(
@@ -136,7 +136,7 @@ function* findXtensaInfoSection(
     );
     scanned += name.examinedBytes;
     if (scanned > NAME_BYTES)
-      return `Scanning ELF section names exceeds REA's fixed ${NAME_BYTES}-byte structural budget. This release has no runtime override, and runtime analysis settings do not raise this bound.`;
+      return `Scanning ELF section names exceeds magnt's fixed ${NAME_BYTES}-byte structural budget. This release has no runtime override, and runtime analysis settings do not raise this bound.`;
     if (name.state === "outside")
       limitation ??=
         "ELF section names are incomplete because a name offset is outside its string table";
@@ -171,12 +171,12 @@ export function* readXtensaElfDeclarations(
     return unavailable(".xtensa.info is not an SHT_NOTE section.");
   if ((info.flags & SHF_COMPRESSED) !== 0n)
     return unavailable(
-      ".xtensa.info is compressed (SHF_COMPRESSED); REA reads its note only from uncompressed section bytes.",
+      ".xtensa.info is compressed (SHF_COMPRESSED); magnt reads its note only from uncompressed section bytes.",
     );
   if (info.size > BigInt(XTENSA_INFO_MAX_BYTES))
     return undeclaredXtensaInfo({
       status: "unavailable",
-      reason: `.xtensa.info declares ${String(info.size)} bytes, above REA's fixed ${XTENSA_INFO_MAX_BYTES}-byte inspection bound. This release has no runtime override, and runtime analysis settings do not raise this bound.`,
+      reason: `.xtensa.info declares ${String(info.size)} bytes, above magnt's fixed ${XTENSA_INFO_MAX_BYTES}-byte inspection bound. This release has no runtime override, and runtime analysis settings do not raise this bound.`,
       limit: {
         boundary: "xtensa_info",
         maximum_bytes: XTENSA_INFO_MAX_BYTES,

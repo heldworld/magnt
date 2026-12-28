@@ -19,7 +19,7 @@ export async function verifyGhidraNamespaceAnnotations({
 }) {
   await requireNamespaceDemangler(env);
   const exec = promisify(execFile);
-  const compiler = process.env.REA_CC ?? "cc";
+  const compiler = process.env.MAGNT_CC ?? "cc";
   try {
     await exec(compiler, ["--version"], { env, timeout: 30000 });
   } catch (cause) {
@@ -501,6 +501,6 @@ async function requireNamespaceDemangler(env) {
     }
   }
   throw new Error(
-    `Ghidra namespace annotation verification requires the matching GNU demangler native component. Provide ${executable} for ${nativeDirectory} in GPL/DemanglerGnu/os or its build/os equivalent; REA does not build it. Checked: ${failures.join("; ")}`,
+    `Ghidra namespace annotation verification requires the matching GNU demangler native component. Provide ${executable} for ${nativeDirectory} in GPL/DemanglerGnu/os or its build/os equivalent; magnt does not build it. Checked: ${failures.join("; ")}`,
   );
 }

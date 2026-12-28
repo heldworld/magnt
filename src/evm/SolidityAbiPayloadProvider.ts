@@ -94,7 +94,7 @@ const keccakUnavailable = (): AnalysisCapabilityUnavailableError =>
     {
       retry: "change_first",
       userMessage:
-        "The Node.js running REA does not provide the Keccak-256 hash needed to read Solidity ABIs. Other REA tools still work.",
+        "The Node.js running magnt does not provide the Keccak-256 hash needed to read Solidity ABIs. Other magnt tools still work.",
       remediationAction:
         "Tell the user that decoding Solidity ABIs needs a different Node.js, and ask before changing it. The official Node.js 24 build from nodejs.org includes Keccak-256.",
     },

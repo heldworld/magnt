@@ -53,7 +53,7 @@ processTest.skipIf(hostLabel === undefined).for([
       TMPDIR: root,
       TMP: root,
       TEMP: root,
-      REA_CUTTER_BRIDGE_DIR: join(root, "absent-bridge"),
+      MAGNT_CUTTER_BRIDGE_DIR: join(root, "absent-bridge"),
     };
     if (selected === undefined) delete env.EXPECTED_PLATFORM;
     else env.EXPECTED_PLATFORM = selected;
@@ -66,7 +66,7 @@ processTest.skipIf(hostLabel === undefined).for([
     expect(result.stderr).toContain(diagnostic);
     if (diagnostic === "no_live_bridge_found")
       expect(result.stderr).toContain(
-        "Open upstream Cutter with the REA plugin",
+        "Open upstream Cutter with the magnt plugin",
       );
     expect(
       (await readdir(root)).filter((name) =>

@@ -33,7 +33,9 @@ it.each(["configuration", "artifact"] as const)(
       retryable: false,
       details: { resource: "memory" },
     });
-    expect(failure.remediation.action).not.toContain("REA_WABT_BIN_DIRECTORY");
+    expect(failure.remediation.action).not.toContain(
+      "MAGNT_WABT_BIN_DIRECTORY",
+    );
   },
 );
 
@@ -177,7 +179,7 @@ it.each([
         : undefined,
     );
     const probe: WabtVersionProbe = {
-      configuration_key: "REA_WABT_BIN_DIRECTORY",
+      configuration_key: "MAGNT_WABT_BIN_DIRECTORY",
       executable_path: "/tools/wasm2wat",
       tool: "wasm2wat",
       expected_version: WABT_VERSION,
@@ -224,7 +226,7 @@ it.each([
       retryable: false,
       remediation: { action: expect.stringContaining(action) },
     });
-    expect(projected.remediation.action).toContain("REA_WABT_BIN_DIRECTORY");
+    expect(projected.remediation.action).toContain("MAGNT_WABT_BIN_DIRECTORY");
   },
 );
 
@@ -366,7 +368,7 @@ it("keeps setup guidance when a version probe's output cannot be collected", () 
     wabtFailure(cause, "configuration", "/module.wasm"),
   );
   expect(projected).toMatchObject({ code: "capability_unavailable" });
-  expect(projected.remediation.action).toContain("REA_WABT_BIN_DIRECTORY");
+  expect(projected.remediation.action).toContain("MAGNT_WABT_BIN_DIRECTORY");
 });
 
 it.each([

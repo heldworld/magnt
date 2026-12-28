@@ -16,9 +16,9 @@ import {
 } from "../../../src/domain/firmware/androidSparseImage.fixture.js";
 
 const mcp = fileLocalToolsMcp({
-  REA_MCP_TOOL_FAMILIES: "session,artifact",
-  REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-  REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_TOOL_FAMILIES: "session,artifact",
+  MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
 });
 
 it("refuses a major version 2 sparse image through compiled MCP open_binary", async () => {

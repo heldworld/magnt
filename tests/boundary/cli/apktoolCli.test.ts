@@ -14,7 +14,7 @@ const MISSING_APKTOOL =
 
 const apktoolMissingRepair = toolSetupRemediation(
   "apktool",
-  "Set REA_APKTOOL_COMMAND",
+  "Set MAGNT_APKTOOL_COMMAND",
 );
 
 it.each([
@@ -27,13 +27,13 @@ it.each([
   [
     ["decode-android-resources", "/targets/app.apk", "--json"],
     "relative/apktool",
-    "REA_APKTOOL_COMMAND must be an absolute path to the apktool launcher",
-    "Set REA_APKTOOL_COMMAND to an absolute apktool launcher path",
+    "MAGNT_APKTOOL_COMMAND must be an absolute path to the apktool launcher",
+    "Set MAGNT_APKTOOL_COMMAND to an absolute apktool launcher path",
   ],
 ])(
-  "%j with REA_APKTOOL_COMMAND=%s names the host requirement",
+  "%j with MAGNT_APKTOOL_COMMAND=%s names the host requirement",
   async (argv, command, reason, repair) => {
-    const result = await serve(argv, { REA_APKTOOL_COMMAND: command });
+    const result = await serve(argv, { MAGNT_APKTOOL_COMMAND: command });
     expectConfigurationRefusal(result, reason, repair);
   },
 );
@@ -42,7 +42,7 @@ it("reports each invocation's effective exit status and restores the host status
   const originalExitCode = process.exitCode;
   process.exitCode = 23;
   try {
-    const environment = { REA_APKTOOL_COMMAND: MISSING_APKTOOL };
+    const environment = { MAGNT_APKTOOL_COMMAND: MISSING_APKTOOL };
     const failed = await serve(
       ["inspect-apktool-client", "--json"],
       environment,

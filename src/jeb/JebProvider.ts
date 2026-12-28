@@ -57,7 +57,7 @@ import {
 } from "./JebMcpConnection.js";
 import { errorMessage } from "../kernel/errorMessage.js";
 
-const JEB_CONNECTION_STEPS = `Start a JEB client serving MCP (default ${DEFAULT_JEB_MCP_ENDPOINT}) or set REA_JEB_MCP_URL to the running endpoint.`;
+const JEB_CONNECTION_STEPS = `Start a JEB client serving MCP (default ${DEFAULT_JEB_MCP_ENDPOINT}) or set MAGNT_JEB_MCP_URL to the running endpoint.`;
 const JEB_CONNECTION_REMEDIATION = toolSetupRemediation(
   "jeb",
   JEB_CONNECTION_STEPS,
@@ -231,11 +231,11 @@ export class JebProvider implements JebAnalysisPort {
 
   constructor(options: JebProviderOptions = {}) {
     const environment = options.environment ?? {};
-    const endpoint = parseJebMcpEndpoint(environment.REA_JEB_MCP_URL);
+    const endpoint = parseJebMcpEndpoint(environment.MAGNT_JEB_MCP_URL);
     if (!endpoint.ok) throw endpoint.error;
     this.#endpoint = endpoint.value;
     this.#selectedEndpoint =
-      environment.REA_JEB_MCP_URL || DEFAULT_JEB_MCP_ENDPOINT;
+      environment.MAGNT_JEB_MCP_URL || DEFAULT_JEB_MCP_ENDPOINT;
     const createConnection =
       options.connectionFactory ?? createStreamableHttpJebMcpConnection;
     const timeouts = {
@@ -493,7 +493,7 @@ export class JebProvider implements JebAnalysisPort {
       createAnalysisExecution(result, this.#identity(engine.version), {
         rawResult: payload,
         limitations: [
-          "JEB resolves and analyzes the artifact on the engine host; REA did not open the target itself.",
+          "JEB resolves and analyzes the artifact on the engine host; magnt did not open the target itself.",
         ],
       }),
     );

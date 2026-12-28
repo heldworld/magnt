@@ -106,7 +106,7 @@ itWithCaptureCapability.each(["SIGINT", "SIGTERM"] as const)(
     );
     const cli = spawn(
       process.execPath,
-      ["scripts/rea.mjs", "capture-process", scenario, "--format", "json"],
+      ["scripts/magnt.mjs", "capture-process", scenario, "--format", "json"],
       { stdio: ["ignore", "pipe", "pipe"] },
     );
     let stdout = "";
@@ -177,7 +177,7 @@ itWithCaptureCapability(
         [
           "--import",
           hook,
-          "scripts/rea.mjs",
+          "scripts/magnt.mjs",
           "capture-process",
           scenario,
           "--format",
@@ -187,8 +187,8 @@ itWithCaptureCapability(
           env: {
             ...process.env,
             TMPDIR: root,
-            REA_TEST_CANCEL_DURING_CLEANUP: cancel ? "1" : "0",
-            REA_TEST_CLEANUP_MARKER: cleanupMarker,
+            MAGNT_TEST_CANCEL_DURING_CLEANUP: cancel ? "1" : "0",
+            MAGNT_TEST_CLEANUP_MARKER: cleanupMarker,
           },
           stdio: ["ignore", "pipe", "pipe"],
         },

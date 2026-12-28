@@ -16,12 +16,12 @@
   ],
   "packages": {
     ".": {
-      "package-name": "rea-agents",
+      "package-name": "magnt",
       "extra-files": [
         { "type": "generic", "path": "docs/getting-started/installation.md" },
         {
           "type": "generic",
-          "path": "examples/github-actions/rea-analysis.yml"
+          "path": "examples/github-actions/magnt-analysis.yml"
         },
         {
           "type": "generic",
@@ -45,7 +45,7 @@
         {
           "type": "json",
           "path": ".claude-plugin/plugin.json",
-          "jsonpath": "$.mcpServers.rea.args[1]"
+          "jsonpath": "$.mcpServers.magnt.args[1]"
         },
         {
           "type": "json",
@@ -55,7 +55,7 @@
         {
           "type": "json",
           "path": ".codex-plugin/mcp.json",
-          "jsonpath": "$.mcpServers.rea.args[1]"
+          "jsonpath": "$.mcpServers.magnt.args[1]"
         },
         {
           "type": "generic",
@@ -69,7 +69,7 @@
         {
           "type": "json",
           "path": "mcp.json",
-          "jsonpath": "$.mcpServers.rea.args[1]"
+          "jsonpath": "$.mcpServers.magnt.args[1]"
         },
         {
           "type": "json",

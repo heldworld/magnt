@@ -75,7 +75,7 @@ buildNpmPackage {
       ../third_party/wabt
       ../licenses
       ../install.sh
-      ../assets/rea-plugin.png
+      ../assets/magnt-plugin.png
       ../mcp.json
       ../website/public/assets/licenses/dinosaur.txt
       ../README.md
@@ -127,24 +127,24 @@ buildNpmPackage {
     npm prune --omit=dev --no-save --ignore-scripts --no-audit --no-fund
     rm -rf node_modules/frida node_modules/*-linux-*-musl node_modules/@*/*-linux-*-musl
     archive=$(npm pack --silent --ignore-scripts)
-    root="$out/lib/node_modules/rea-agents"
+    root="$out/lib/node_modules/magnt"
     mkdir -p "$root" "$out/bin"
     tar -xzf "$archive" --strip-components=1 -C "$root"
     cp -r node_modules "$root/node_modules"
-    substituteInPlace "$root/scripts/rea.mjs" \
+    substituteInPlace "$root/scripts/magnt.mjs" \
       --replace-fail '#!/usr/bin/env node' '#!${nodejs}/bin/node
     process.env.PATH = ["${runtimePath}", process.env.PATH].filter(Boolean).join(":");'
-    chmod +x "$root/scripts/rea.mjs"
-    ln -s "$root/scripts/rea.mjs" "$out/bin/rea"
-    ln -s "$root/scripts/rea.mjs" "$out/bin/rea-agents"
+    chmod +x "$root/scripts/magnt.mjs"
+    ln -s "$root/scripts/magnt.mjs" "$out/bin/magnt"
+    ln -s "$root/scripts/magnt.mjs" "$out/bin/magnt"
     runHook postInstall
   '';
 
   doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
-    node "$out/lib/node_modules/rea-agents/scripts/prepack.mjs"
-    for command in rea rea-agents; do
+    node "$out/lib/node_modules/magnt/scripts/prepack.mjs"
+    for command in magnt magnt; do
       test "$(PATH=/no-ambient-tools "$out/bin/$command" --version)" = "$version"
     done
     runHook postInstallCheck
@@ -153,7 +153,7 @@ buildNpmPackage {
   meta = {
     inherit (manifest) description homepage;
     license = lib.licenses.mit;
-    mainProgram = "rea";
+    mainProgram = "magnt";
     platforms = [
       "x86_64-linux"
       "aarch64-linux"

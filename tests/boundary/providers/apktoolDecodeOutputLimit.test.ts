@@ -25,7 +25,7 @@ const YML = [
 ].join("\n");
 const MANIFEST = [
   '<?xml version="1.0" encoding="utf-8" standalone="no"?>',
-  '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.rea.apktool.probe"/>',
+  '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.magnt.apktool.probe"/>',
   "",
 ].join("\n");
 const DECODE_OUTPUT_BYTES = DEFAULT_APKTOOL_DECODE_OUTPUT_BYTES + 1;
@@ -57,7 +57,7 @@ it.skipIf(process.platform === "win32")(
     await writeFile(apk, "apk-bytes");
     const provider = closedAfterTest(
       new ApktoolProvider({
-        environment: { REA_APKTOOL_COMMAND: command },
+        environment: { MAGNT_APKTOOL_COMMAND: command },
       }),
     );
     const decode = (producerLimits?: { output_bytes: number }) =>
@@ -100,7 +100,7 @@ it.skipIf(process.platform === "win32")(
     const raised = await decode({ output_bytes: DECODE_OUTPUT_BYTES });
     if (!raised.ok) throw raised.error;
     expect(raised.value.result).toMatchObject({
-      metadata: { package_name: "com.rea.apktool.probe" },
+      metadata: { package_name: "com.magnt.apktool.probe" },
     });
   },
 );
@@ -132,7 +132,7 @@ it.skipIf(process.platform === "win32")(
     await writeFile(apk, "apk-bytes");
     const provider = closedAfterTest(
       new ApktoolProvider({
-        environment: { REA_APKTOOL_COMMAND: command },
+        environment: { MAGNT_APKTOOL_COMMAND: command },
       }),
     );
     const decode = () =>
@@ -161,7 +161,7 @@ it.skipIf(process.platform === "win32")(
     );
     if (!raised.ok) throw raised.error;
     expect(raised.value.result).toMatchObject({
-      metadata: { package_name: "com.rea.apktool.probe" },
+      metadata: { package_name: "com.magnt.apktool.probe" },
     });
   },
 );

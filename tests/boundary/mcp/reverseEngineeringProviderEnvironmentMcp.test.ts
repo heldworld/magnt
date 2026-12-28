@@ -108,7 +108,7 @@ it("uses the server-selected environment unless a provider environment overrides
         },
       });
       const notRizin = expect.arrayContaining([
-        expect.stringContaining("REA_RIZIN_COMMAND selected radare2 6.1.8"),
+        expect.stringContaining("MAGNT_RIZIN_COMMAND selected radare2 6.1.8"),
       ]);
       if (scenario.tool.name === "Rizin")
         expect(result.structuredContent).not.toMatchObject({

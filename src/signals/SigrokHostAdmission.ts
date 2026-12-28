@@ -7,7 +7,7 @@ export const SIGROK_UNSUPPORTED_HOST_REASON =
   "Signal decoding requires an enforceable native memory bound: Linux with util-linux prlimit. This host's signal-recording boundary remains unsupported.";
 
 export const SIGROK_HOST_REMEDIATION =
-  "Run signal decoding on Linux with util-linux prlimit; no REA setting makes this host support it.";
+  "Run signal decoding on Linux with util-linux prlimit; no magnt setting makes this host support it.";
 
 export const sigrokUnsupportedHostError = (
   operation: string,

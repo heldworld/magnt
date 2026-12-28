@@ -24,7 +24,7 @@ describe.skipIf(process.platform !== "darwin")(
         const sha256 = createHash("sha256").update(bytes).digest("hex");
         const cliReply = await cli.run({
           arguments: ["inspect-native-dispatch-metadata", path, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(cliReply.exitCode, cliReply.stderr).toBe(0);
         const cliResult = nativeDispatchMetadataResultSchema.parse(
@@ -86,7 +86,7 @@ describe.skipIf(process.platform !== "darwin")(
         );
         const output = await cli.run({
           arguments: ["inspect-native-dispatch-metadata", path, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(output.exitCode, `${output.stdout}\n${output.stderr}`).toBe(0);
         expect(output.json).toMatchObject({
@@ -117,7 +117,7 @@ describe.skipIf(process.platform !== "darwin")(
         await writeFile(path, machoWithPropertyAttributes(attributes));
         const output = await cli.run({
           arguments: ["inspect-native-dispatch-metadata", path, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(output.exitCode, `${output.stdout}\n${output.stderr}`).toBe(0);
         const property = {
@@ -178,7 +178,7 @@ describe.skipIf(process.platform !== "darwin")(
         await writeFile(path, machoWithPropertyAttributes("Tq,N", layout));
         const output = await cli.run({
           arguments: ["inspect-native-dispatch-metadata", path, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(output.exitCode, `${output.stdout}\n${output.stderr}`).toBe(0);
         expect(output.json).toMatchObject({
@@ -230,8 +230,8 @@ describe.skipIf(process.platform !== "darwin")(
             "--json",
           ],
           environment: {
-            REA_LOG_LEVEL: "silent",
-            REA_ANALYSIS_PROVIDER: configured,
+            MAGNT_LOG_LEVEL: "silent",
+            MAGNT_ANALYSIS_PROVIDER: configured,
           },
         });
         expect(output.exitCode, `${output.stdout}\n${output.stderr}`).toBe(

@@ -56,7 +56,7 @@ describe("Nintendo 64 ROM reader", () => {
         destination_code: "E",
         destination_name: "North America",
         media_name: "cartridge",
-        title_ascii: "REA TEST".padEnd(20, " "),
+        title_ascii: "magnt TEST".padEnd(20, " "),
         crc: { status: "match" },
       });
       expect(result.coverage[0]).toMatchObject({

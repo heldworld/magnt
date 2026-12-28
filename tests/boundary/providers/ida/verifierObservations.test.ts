@@ -94,7 +94,7 @@ const observation = (
         z
           .array(z.string())
           .parse(args.queries)
-          // IDA answers "Not found" for a name it does not know; REA's shared
+          // IDA answers "Not found" for a name it does not know; magnt's shared
           // selector owner asks for unknown xrefs names through this lookup.
           .map((query) => {
             const address =
@@ -328,7 +328,7 @@ it.each([
           runId: `rea-ida-verifier-${randomUUID()}`,
           cwd: process.cwd(),
           env: {
-            REA_IDA_MCP_CONFIG: upstream.config,
+            MAGNT_IDA_MCP_CONFIG: upstream.config,
             NODE_OPTIONS: "--max-old-space-size=1024",
             ...(process.env.NODE_V8_COVERAGE === undefined &&
             sharedCompileCache !== ""

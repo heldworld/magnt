@@ -89,7 +89,7 @@ await withVerifierFixture(fixture, async () => {
     join(appPath, "Contents", "Info.plist"),
     `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>CFBundleExecutable</key><string>Fixture</string><key>CFBundleIdentifier</key><string>dev.rea.interface-builder-fixture</string></dict></plist>\n`,
+<plist version="1.0"><dict><key>CFBundleExecutable</key><string>Fixture</string><key>CFBundleIdentifier</key><string>dev.magnt.interface-builder-fixture</string></dict></plist>\n`,
   );
   await compileNib(mainSource);
   await exec("cc", [join(sourceRoot, "fixture.c"), "-o", executablePath]);

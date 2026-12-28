@@ -108,7 +108,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       // The host's own Ghidra or Java must not satisfy this fixture.
       PATH: "/usr/bin:/bin",
       HOPPER_LAUNCHER_PATH: join(root, "missing-hopper"),
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
     };
     const terminal = {
       ...clientEnvironment,
@@ -120,10 +120,10 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       z
         .object({
           mcpServers: z.object({
-            rea: z.object({ env: z.record(z.string(), z.string()) }),
+            magnt: z.object({ env: z.record(z.string(), z.string()) }),
           }),
         })
-        .parse(JSON.parse(await readFile(configPath, "utf8"))).mcpServers.rea
+        .parse(JSON.parse(await readFile(configPath, "utf8"))).mcpServers.magnt
         .env;
 
     const unconfigured = await run(
@@ -169,7 +169,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
             providers: ["ghidra"],
           },
           remediation: expect.stringContaining(
-            "rea setup --client claude_code --skill=false --dry-run",
+            "magnt setup --client claude_code --skill=false --dry-run",
           ),
         }),
       );
@@ -214,7 +214,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       GHIDRA_INSTALL_DIR: install,
       JAVA_HOME: jdk,
     });
-    expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(before);
+    expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(before);
 
     const recorded = await doctor(cli, ["--provider", "ghidra"], terminal);
     expect(recorded.exitCode).toBe(0);
@@ -257,7 +257,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       USERPROFILE: home,
       PATH: "/usr/bin:/bin",
       HOPPER_LAUNCHER_PATH: join(root, "missing-hopper"),
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
     };
     await run(
       cli,

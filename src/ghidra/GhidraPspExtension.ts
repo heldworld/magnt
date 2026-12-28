@@ -230,7 +230,7 @@ const GHIDRA_PSP_INSPECTION_DIALECT: ProviderFailureDialect = {
     const admission =
       primary instanceof GhidraAdmissionError ? primary : undefined;
     const identity = admission?.code ?? errorMessage(primary);
-    const reason = `PSP_EXTENSION_UNAVAILABLE: ${identity} Use a compatible caller-installed ghidra-allegrex under GHIDRA_INSTALL_DIR/Ghidra/Extensions; REA does not install it.`;
+    const reason = `PSP_EXTENSION_UNAVAILABLE: ${identity} Use a compatible caller-installed ghidra-allegrex under GHIDRA_INSTALL_DIR/Ghidra/Extensions; magnt does not install it.`;
     return new AnalysisCapabilityUnavailableError(
       "ghidra",
       "resolve_analysis_profile",

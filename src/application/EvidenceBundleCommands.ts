@@ -86,7 +86,7 @@ export const exportEvidenceBundleCommand = async (
         { operation: "export_evidence_bundle" },
       ),
     {
-      providerId: "rea",
+      providerId: "magnt",
       operation: "export_evidence_bundle",
       signal,
       close: dispatchQueuedInterrupts,
@@ -253,7 +253,7 @@ const withBundleReadResources = async <Value extends JsonValue>(
 ): Promise<Result<Value, AnalysisError>> => {
   const resources = new ArtifactResourceScope();
   return finalizeBundleWork(() => read(resources), {
-    providerId: "rea",
+    providerId: "magnt",
     operation,
     signal,
     close: async (primary) => {

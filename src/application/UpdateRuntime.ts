@@ -181,7 +181,7 @@ export const systemUpdateHost = (
       const result = await commands.runProbe(
         [
           process.execPath,
-          join(installation.packageRoot, "scripts", "rea.mjs"),
+          join(installation.packageRoot, "scripts", "magnt.mjs"),
           "--version",
         ],
         environment,
@@ -198,7 +198,7 @@ export const systemUpdateHost = (
     planMaintenance: (installation) =>
       planIntegrationMaintenance(
         home ?? homeDirectoryFromEnvironment(environment, platform),
-        join(installation.packageRoot, "scripts", "rea.mjs"),
+        join(installation.packageRoot, "scripts", "magnt.mjs"),
         environment,
         async (command) => {
           const result = await commands.runProbe(command, environment);

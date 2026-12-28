@@ -80,7 +80,7 @@ await withTemporaryDirectory(
       mode === "--owned-partial"
         ? await compress(archive)
         : await withTemporaryDirectory(
-            join(dirname(archive), ".rea-pack-"),
+            join(dirname(archive), ".magnt-pack-"),
             async (staging) => {
               const pending = join(staging, "runtime.tar.xz");
               const bytes = await compress(pending);
@@ -89,7 +89,7 @@ await withTemporaryDirectory(
             },
           );
     process.stdout.write(
-      `${archive} (${(size / 1024 / 1024).toFixed(1)} MiB): set REA_BUILD_COMPUTER_REA_ARCHIVE to it.\n`,
+      `${archive} (${(size / 1024 / 1024).toFixed(1)} MiB): set MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE to it.\n`,
     );
   },
 );

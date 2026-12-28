@@ -30,11 +30,11 @@ export const BINARY_NINJA_OPERATIONS = Object.freeze([
 export type BinaryNinjaOperation = (typeof BINARY_NINJA_OPERATIONS)[number];
 
 export const BINARY_NINJA_LIMITATIONS = Object.freeze([
-  "Provider version identifies the REA Binary Ninja adapter. The Binary Ninja build is unknown; MCP serverInfo is reported separately.",
+  "Provider version identifies the magnt Binary Ninja adapter. The Binary Ninja build is unknown; MCP serverInfo is reported separately.",
   "Results describe the current Binary Ninja analysis of the open file. The Raw view digest binds the loaded bytes to the selected target, but user annotations, analysis settings, and analysis completeness remain unknown.",
   "Live results are never replayed from analysis snapshots. View checks before and after a request do not lock the GUI against external changes.",
-  "REA selects the target's BinaryView as the MCP server's active view. That selection is shared by every MCP client of the same Binary Ninja instance.",
-  "Binary Ninja MCP does not pass cancellation to its tools; a cancelled REA request stops waiting but does not interrupt Binary Ninja work already started.",
+  "magnt selects the target's BinaryView as the MCP server's active view. That selection is shared by every MCP client of the same Binary Ninja instance.",
+  "Binary Ninja MCP does not pass cancellation to its tools; a cancelled magnt request stops waiting but does not interrupt Binary Ninja work already started.",
   "Complete function body ranges, typed references, comments, referenced data, and basic blocks are unavailable in this adapter. Empty unsupported dossier facets are unknown, not observed absence.",
 ]);
 

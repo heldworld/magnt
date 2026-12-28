@@ -7,8 +7,8 @@ reads the selected files without executing them and does not search the
 filesystem or the network.
 
 ```bash
-rea inspect-elf-debug-link /absolute/path/to/program --json
-rea inspect-elf-debug-link /absolute/path/to/program --candidate-path /absolute/path/to/program.debug --json
+magnt inspect-elf-debug-link /absolute/path/to/program --json
+magnt inspect-elf-debug-link /absolute/path/to/program --candidate-path /absolute/path/to/program.debug --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -81,7 +81,7 @@ verification result. For example, suppose the only link section is
 `.gnu_debugaltlink` and its ID equals the GNU build ID in `alt.debug`.
 
 ```sh
-rea inspect-elf-debug-link program --candidate-path alt.debug --json
+magnt inspect-elf-debug-link program --candidate-path alt.debug --json
 ```
 
 If `program` has no GNU build-ID note, the report lists an
@@ -117,8 +117,8 @@ checks and `long.debug` contains the same bytes followed by one extra
 zero byte.
 
 ```sh
-rea inspect-elf-debug-link linked.elf --candidate-path prog.debug --json
-rea inspect-elf-debug-link linked.elf --candidate-path long.debug --json
+magnt inspect-elf-debug-link linked.elf --candidate-path prog.debug --json
+magnt inspect-elf-debug-link linked.elf --candidate-path long.debug --json
 ```
 
 Both results have `verification.build_id.status: "match"`. The second
@@ -142,7 +142,7 @@ the candidate's observed CRC32 alone leaves the result at `cannot_verify`.
 
 Read `debuglink.status` even when `coverage.status` is `complete`.
 Two identical `.gnu_debuglink` sections produce `malformed` with reason
-`debuglink_duplicate_section`. REA reports both sections in
+`debuglink_duplicate_section`. magnt reports both sections in
 `coverage.examined_sections` but leaves the link's `location`, `filename`
 and `crc32_hex` null.
 

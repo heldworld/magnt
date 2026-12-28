@@ -59,12 +59,12 @@ type LaunchOptions = ConstructorParameters<
 >[0];
 const TOOLS = {
   objdump: {
-    setting: "REA_OBJDUMP_COMMAND",
+    setting: "MAGNT_OBJDUMP_COMMAND",
     providerId: "objdump.command",
     operation: "inspect_with_objdump",
   },
   rizin: {
-    setting: "REA_RIZIN_COMMAND",
+    setting: "MAGNT_RIZIN_COMMAND",
     providerId: "rizin",
     operation: "execute_rizin_command",
   },
@@ -161,7 +161,7 @@ it.each(["ENOENT", "EACCES", "EPERM", "ENOTDIR", "EIO"] as const)(
       expect(projected.message).toContain(
         code === "EIO" ? `EIO from spawn ${command}` : code,
       );
-      expect(remediation).toContain("REA_OBJDUMP_COMMAND");
+      expect(remediation).toContain("MAGNT_OBJDUMP_COMMAND");
       expect(remediation).toContain("execute permission");
       expect(remediation).not.toContain("another target");
     }
@@ -245,7 +245,7 @@ it("preserves missing Linux ps prerequisite error without blaming configured com
   expect(projected).toMatchObject(ownershipFailure());
   expect(projected.message).toContain("procps-compatible ps");
   expect(remediation).toContain(LINUX_PROCESS_OWNERSHIP_REMEDIATION);
-  expect(remediation).not.toContain("REA_OBJDUMP_COMMAND");
+  expect(remediation).not.toContain("MAGNT_OBJDUMP_COMMAND");
   expect(launchFailures).toEqual({});
 });
 
@@ -284,7 +284,7 @@ it("preserves Darwin process ownership inspection preparation error without blam
   });
   expect(projected.message).toContain("Swift compiler failed");
   expect(remediation).toContain(DARWIN_PROCESS_OWNERSHIP_REMEDIATION);
-  expect(remediation).toContain("REA_OBJDUMP_COMMAND");
+  expect(remediation).toContain("MAGNT_OBJDUMP_COMMAND");
   expect(launchFailures).toEqual({});
 });
 
@@ -303,7 +303,7 @@ it("preserves Darwin process ownership inspection error with cleanup state witho
     details: { provider_id: "process-ownership" },
   });
   expect(remediation).toContain(DARWIN_PROCESS_OWNERSHIP_REMEDIATION);
-  expect(remediation).toContain("REA_RIZIN_COMMAND");
+  expect(remediation).toContain("MAGNT_RIZIN_COMMAND");
   expect(error.cleanupIncomplete).toBe(true);
   expect(error.cleanup).toEqual(helperCleanupFailure.cleanup);
   expect(launchFailures).toEqual({});
@@ -340,7 +340,7 @@ it.each([
     expect(error.cleanupIncomplete).toBe(cleanupFailure !== undefined);
     expect(error.cleanup).toEqual(cleanupFailure?.cleanup);
     expect(remediation).toContain("command_timeout_ms");
-    expect(remediation).not.toContain("REA_OBJDUMP_COMMAND");
+    expect(remediation).not.toContain("MAGNT_OBJDUMP_COMMAND");
     expect(launchFailures).toEqual({});
   },
 );
@@ -510,7 +510,7 @@ it.each(["EIO", "EPERM"] as const)(
     expect(remediation).toContain(
       processOwnershipAdmissionRecovery("baseline_unavailable", "linux", code),
     );
-    expect(remediation).not.toMatch(/procps|PATH|REA_OBJDUMP_COMMAND/u);
+    expect(remediation).not.toMatch(/procps|PATH|MAGNT_OBJDUMP_COMMAND/u);
     expect(launchFailures).toEqual({});
   },
 );
@@ -641,7 +641,7 @@ it("keeps Windows native runner load and self-test failures out of command-launc
         failureStage: "self-test",
         retryable: true,
         reason:
-          "REA Windows native self-test failed: Job Object assignment denied",
+          "magnt Windows native self-test failed: Job Object assignment denied",
       }),
     ),
   );
@@ -655,8 +655,8 @@ it("keeps Windows native runner load and self-test failures out of command-launc
   expect(projected.details).toMatchObject({
     operation: "prepare_owned_process",
   });
-  expect(remediation).toContain("REA_OBJDUMP_COMMAND");
-  expect(remediation).not.toContain("Set REA_OBJDUMP_COMMAND");
+  expect(remediation).toContain("MAGNT_OBJDUMP_COMMAND");
+  expect(remediation).not.toContain("Set MAGNT_OBJDUMP_COMMAND");
   expect(launchFailures).toEqual({});
 });
 
@@ -715,8 +715,8 @@ it("keeps Windows process_spawn host-control rejections out of command-launch st
   const authority = fakeWindowsAuthority(() => failure);
   const service = launchService({
     environment: {
-      REA_OBJDUMP_COMMAND: commands.objdump,
-      REA_RIZIN_COMMAND: commands.rizin,
+      MAGNT_OBJDUMP_COMMAND: commands.objdump,
+      MAGNT_RIZIN_COMMAND: commands.rizin,
     },
     runOwned: async (spawn) => {
       new WindowsOwnedProcess(
@@ -740,7 +740,7 @@ it("keeps Windows process_spawn host-control rejections out of command-launch st
     [
       "objdump",
       "Caller CPU affinity cannot bound an owned process in another processor group",
-      "ERR_REA_WINDOWS_NATIVE",
+      "ERR_MAGNT_WINDOWS_NATIVE",
       87,
     ],
     [

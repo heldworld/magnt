@@ -463,7 +463,7 @@ describe("named Ghidra one-shot snapshot replay", () => {
       expect(first.limitations).toEqual(
         expect.arrayContaining([
           expect.stringContaining(
-            'REA resolved "VirtualAlloc" to KERNEL32.DLL::VirtualAlloc at EXTERNAL:0x4d (import_name)',
+            'magnt resolved "VirtualAlloc" to KERNEL32.DLL::VirtualAlloc at EXTERNAL:0x4d (import_name)',
           ),
         ]),
       );
@@ -516,7 +516,7 @@ describe("named Ghidra one-shot snapshot replay", () => {
     expect(first.value.limitations).toEqual(
       expect.arrayContaining([
         expect.stringContaining(
-          'REA resolved "VirtualAlloc" to KERNEL32.DLL::VirtualAlloc at EXTERNAL:0x4d (import_name)',
+          'magnt resolved "VirtualAlloc" to KERNEL32.DLL::VirtualAlloc at EXTERNAL:0x4d (import_name)',
         ),
       ]),
     );
@@ -541,9 +541,9 @@ describe("named Ghidra one-shot snapshot replay", () => {
     expect(replay.value.limitations).toEqual(
       expect.arrayContaining([
         expect.stringContaining(
-          'REA resolved "VirtualAlloc" to KERNEL32.DLL::VirtualAlloc at EXTERNAL:0x4d (import_name)',
+          'magnt resolved "VirtualAlloc" to KERNEL32.DLL::VirtualAlloc at EXTERNAL:0x4d (import_name)',
         ),
-        expect.stringContaining("Loaded from a local REA analysis snapshot"),
+        expect.stringContaining("Loaded from a local magnt analysis snapshot"),
       ]),
     );
     expect(provider.calls).toEqual(callsBeforeReplay);

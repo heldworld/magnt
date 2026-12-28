@@ -68,7 +68,7 @@ describe("macOS Hopper launcher paths", () => {
         `${home}/Applications/Hopper Disassembler.app/Contents/MacOS/hopper`,
       );
       expect(linuxHopperLauncherCandidates(home)[1]).toBe(
-        `${home}/.local/share/rea/hopper/bin/Hopper`,
+        `${home}/.local/share/magnt/hopper/bin/Hopper`,
       );
       const source = join(temporary, "source.app");
       await mkdir(join(source, "Contents/MacOS"), { recursive: true });
@@ -79,7 +79,7 @@ describe("macOS Hopper launcher paths", () => {
         false,
         {
           createStagingRoot: (parent) =>
-            mkdtemp(`${parent}/.rea-hopper-stage-`),
+            mkdtemp(`${parent}/.magnt-hopper-stage-`),
           copyBundle: async (from, to) => {
             await mkdir(`${to}/Contents/MacOS`, { recursive: true });
             await writeFile(

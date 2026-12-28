@@ -11,7 +11,7 @@ import {
 } from "../domain/native/hopperCallerReconciliation.js";
 
 export const HOPPER_CALLER_SCAN_BUDGET_SETTING =
-  "REA_HOPPER_CALLER_SCAN_BUDGET_MS";
+  "MAGNT_HOPPER_CALLER_SCAN_BUDGET_MS";
 
 export interface HopperCallerScanBudget {
   readonly setting: typeof HOPPER_CALLER_SCAN_BUDGET_SETTING;

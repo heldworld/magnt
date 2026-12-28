@@ -7,7 +7,7 @@
     "GOMAXPROCS",
     "GOMEMLIMIT",
     "UV_THREADPOOL_SIZE",
-    "REA_TYPESCRIPT_COMPILER"
+    "MAGNT_TYPESCRIPT_COMPILER"
   ],
   "tasks": {
     "compile": {
@@ -34,7 +34,7 @@
       "outputs": ["dist/**"]
     },
     "typecheck": {
-      "passThroughEnv": ["REA_WINDOWS_APPLICATION_TYPECHECK_GOMAXPROCS"],
+      "passThroughEnv": ["MAGNT_WINDOWS_APPLICATION_TYPECHECK_GOMAXPROCS"],
       "inputs": [
         "package.json",
         "package-lock.json",
@@ -58,7 +58,7 @@
         "!docs/.vitepress/dist/**"
       ],
       "outputs": [],
-      "env": ["REA_TYPESCRIPT_COMPILER", "TSRS_BINARY"]
+      "env": ["MAGNT_TYPESCRIPT_COMPILER", "TSRS_BINARY"]
     },
     "metadata:check": {
       "inputs": [
@@ -75,7 +75,7 @@
       ]
     },
     "lint": {
-      "passThroughEnv": ["REA_OXLINT_THREADS", "GITHUB_ACTIONS"],
+      "passThroughEnv": ["MAGNT_OXLINT_THREADS", "GITHUB_ACTIONS"],
       "outputs": [".cache/static-checks/oxlint.json"],
       "inputs": [
         ".gitignore",
@@ -88,7 +88,7 @@
         "src/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}",
         "tests/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}",
         "docs/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}",
-        "docs/reference/rea-limit-inventory.md",
+        "docs/reference/magnt-limit-inventory.md",
         ".github/actions/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}",
         "website/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}",
         "src/**/*.{json,md,py,yaml,yml}",

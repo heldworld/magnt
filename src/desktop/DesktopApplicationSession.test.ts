@@ -241,7 +241,7 @@ describe.skipIf(process.platform !== "linux")("runDesktopSession", () => {
       expect.arrayContaining([
         "NOT_AGENTENV_KEPT",
         "PATH",
-        "REA_PROCESS_RUN_ID",
+        "MAGNT_PROCESS_RUN_ID",
       ]),
     );
   });

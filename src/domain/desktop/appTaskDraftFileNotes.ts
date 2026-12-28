@@ -63,14 +63,14 @@ export const fileNotes = (
       file,
       message:
         change.format === "binary"
-          ? `REA reads ${home} as binary, so no check can look inside it on its own: give the task one of its readers, the app's own headless command printing what the file holds, and check that reader's view; or save it in a format the app offers that REA reads, such as XML, JSON or text, plain or gzip-compressed, or a zip document, and capture again.`
-          : `REA could not read ${home} at one end the same way as at the other, so no check can look inside it; its versions' view_error says why.`,
+          ? `magnt reads ${home} as binary, so no check can look inside it on its own: give the task one of its readers, the app's own headless command printing what the file holds, and check that reader's view; or save it in a format the app offers that magnt reads, such as XML, JSON or text, plain or gzip-compressed, or a zip document, and capture again.`
+          : `magnt could not read ${home} at one end the same way as at the other, so no check can look inside it; its versions' view_error says why.`,
     });
   else if (change.kind === "content" || change.complete === false)
     notes.push({
       code: "cut_view",
       file,
-      message: `REA's view of ${home} holds only part of it, so the change may lie outside what a check can see; check what the views do show, or keep the document smaller.`,
+      message: `magnt's view of ${home} holds only part of it, so the change may lie outside what a check can see; check what the views do show, or keep the document smaller.`,
     });
   if (facts === undefined) return notes;
   if (facts.positional > 0 || facts.changes === 0) {

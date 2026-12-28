@@ -6,7 +6,7 @@ inputs are local files. It runs offline: no signature database, RPC, wallet or
 execution.
 
 ```bash
-rea decode-solidity-abi-payload /absolute/path/Token.json /absolute/path/revert.hex hex revert_data --json
+magnt decode-solidity-abi-payload /absolute/path/Token.json /absolute/path/revert.hex hex revert_data --json
 ```
 
 The ABI file can be a JSON ABI array, a Hardhat or Foundry artifact (`abi`), or
@@ -21,11 +21,11 @@ solc metadata (`output.abi`). The payload is raw bytes or hex text.
 | `revert_data` | Bytes returned by a failed call | Nothing                                                        |
 | `event_log`   | The log's data, without topics  | `topics`, every topic in order; omit only if the log has none  |
 
-Return data does not say which function produced it, so REA asks instead of
+Return data does not say which function produced it, so magnt asks instead of
 guessing. On the CLI, repeat `--topics` once for each topic:
 
 ```bash
-rea decode-solidity-abi-payload /absolute/path/Token.json /absolute/path/data.hex hex event_log \
+magnt decode-solidity-abi-payload /absolute/path/Token.json /absolute/path/data.hex hex event_log \
   --topics 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef \
   --topics 0x0000000000000000000000000000000000000000000000000000000000000001 \
   --topics 0x0000000000000000000000000000000000000000000000000000000000000002 --json
@@ -35,7 +35,7 @@ rea decode-solidity-abi-payload /absolute/path/Token.json /absolute/path/data.he
 
 `match` is `none`, `unique` or `ambiguous`, and `ambiguous` repeats the last case
 as a boolean. `candidates` keeps every matching ABI entry, including those that
-fail to decode and entries the ABI repeats. REA does not pick one.
+fail to decode and entries the ABI repeats. magnt does not pick one.
 
 Each candidate records its `abi_index`, `signature` and how it was
 `identified_by`:
@@ -85,7 +85,7 @@ an ERC-20 `Transfer` declaration is used for an ERC-721 log.
 
 ## ABI entries that cannot be used
 
-`abi.rejected` lists what REA could not use, with the entry's index and a
+`abi.rejected` lists what magnt could not use, with the entry's index and a
 reason. The rest of the ABI is still used. When `part` is `entry`, the whole entry
 is unavailable. When it is `outputs`, only the function's return data cannot be
 decoded; such a function stays a `return_data` candidate with the status
@@ -113,9 +113,9 @@ bytecode, see the [EVM bytecode guide](evm-bytecode.md).
 `npm run verify:solidity:abi` uses an existing caller-selected solc 0.8.30 module:
 
 ```sh
-REA_VERIFY_SOLC_MODULE=/absolute/path/to/solc/index.js npm run verify:solidity:abi
+MAGNT_VERIFY_SOLC_MODULE=/absolute/path/to/solc/index.js npm run verify:solidity:abi
 ```
 
-It compiles an owned fixture and compares REA's function selectors, error
+It compiles an owned fixture and compares magnt's function selectors, error
 selectors and event topics with the compiler's own, for all three ABI file
 shapes. It does not execute the contract or check decoded payload values.

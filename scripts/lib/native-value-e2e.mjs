@@ -28,14 +28,16 @@ import {
   completeEvidenceClient,
 } from "./complete-evidence.mjs";
 
-const defaultEntrypoint = fileURLToPath(new URL("../rea.mjs", import.meta.url));
+const defaultEntrypoint = fileURLToPath(
+  new URL("../magnt.mjs", import.meta.url),
+);
 const environment = () => ({
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   ...(process.env.NODE_OPTIONS === undefined
     ? {}
     : { NODE_OPTIONS: process.env.NODE_OPTIONS }),
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
   HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
   ...(process.env.GHIDRA_INSTALL_DIR === undefined
     ? {}

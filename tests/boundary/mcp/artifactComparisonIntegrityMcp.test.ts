@@ -19,7 +19,7 @@ const verifyRetainedComparison = async (
     unknownTarget("derived-from-linked-evidence"),
     {
       id: "rea-artifact-comparison",
-      name: "REA artifact comparison",
+      name: "magnt artifact comparison",
       version: "1",
     },
     {

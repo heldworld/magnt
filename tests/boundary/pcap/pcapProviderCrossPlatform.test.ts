@@ -50,8 +50,8 @@ const capinfosStub = isWindows
 const providerOver = (launcher?: PcapCommandLauncher): PcapProvider => {
   const provider = new PcapProvider({
     environment: {
-      REA_TSHARK_COMMAND: tsharkStub,
-      REA_CAPINFOS_COMMAND: capinfosStub,
+      MAGNT_TSHARK_COMMAND: tsharkStub,
+      MAGNT_CAPINFOS_COMMAND: capinfosStub,
     },
     ...(launcher === undefined ? {} : { launcher }),
   });
@@ -83,11 +83,11 @@ printf '%s|%s|%s\\n' "$PCAP_TEST_PROFILE" "$PCAP_TEST_EMPTY" "\${PCAP_TEST_ABSEN
       PCAP_TEST_EMPTY: "",
     };
     delete environment.PCAP_TEST_ABSENT;
-    delete environment.REA_TSHARK_COMMAND;
-    delete environment.REA_CAPINFOS_COMMAND;
+    delete environment.MAGNT_TSHARK_COMMAND;
+    delete environment.MAGNT_CAPINFOS_COMMAND;
     if (selection === "explicit") {
-      environment.REA_TSHARK_COMMAND = join(root, "tshark");
-      environment.REA_CAPINFOS_COMMAND = join(root, "capinfos");
+      environment.MAGNT_TSHARK_COMMAND = join(root, "tshark");
+      environment.MAGNT_CAPINFOS_COMMAND = join(root, "capinfos");
     }
     const provider = new PcapProvider({ environment });
     onTestFinished(() => provider.close());
@@ -105,8 +105,8 @@ printf '%s|%s|%s\\n' "$PCAP_TEST_PROFILE" "$PCAP_TEST_EMPTY" "\${PCAP_TEST_ABSEN
     environment.PCAP_TEST_EMPTY = "later";
     environment.PCAP_TEST_ABSENT = "later";
     if (selection === "explicit") {
-      environment.REA_TSHARK_COMMAND = join(root, "missing-tshark");
-      environment.REA_CAPINFOS_COMMAND = join(root, "missing-capinfos");
+      environment.MAGNT_TSHARK_COMMAND = join(root, "missing-tshark");
+      environment.MAGNT_CAPINFOS_COMMAND = join(root, "missing-capinfos");
     }
     const repeated = await service.execute("inspect_pcap_client", {});
     if (!repeated.ok) throw repeated.error;
@@ -153,8 +153,8 @@ it.skipIf(isWindows)(
     ).toBe("TShark (Wireshark) 4.6.6-stub");
     const provider = new PcapProvider({
       environment: {
-        REA_TSHARK_COMMAND: tshark,
-        REA_CAPINFOS_COMMAND: capinfos,
+        MAGNT_TSHARK_COMMAND: tshark,
+        MAGNT_CAPINFOS_COMMAND: capinfos,
       },
     });
     onTestFinished(() => provider.close());
@@ -237,8 +237,8 @@ it.skipIf(isWindows)("inspects both tools through POSIX stubs", () =>
 it("projects a missing configured tool as a capability gap", async () => {
   const provider = new PcapProvider({
     environment: {
-      REA_TSHARK_COMMAND: tsharkStub,
-      REA_CAPINFOS_COMMAND: join(import.meta.dirname, "missing-capinfos"),
+      MAGNT_TSHARK_COMMAND: tsharkStub,
+      MAGNT_CAPINFOS_COMMAND: join(import.meta.dirname, "missing-capinfos"),
     },
   });
   onTestFinished(() => provider.close());
@@ -277,8 +277,8 @@ exit 2
     await symlink(capinfosStub, capinfos);
     const provider = new PcapProvider({
       environment: {
-        REA_TSHARK_COMMAND: tshark,
-        REA_CAPINFOS_COMMAND: capinfos,
+        MAGNT_TSHARK_COMMAND: tshark,
+        MAGNT_CAPINFOS_COMMAND: capinfos,
       },
     });
     onTestFinished(() => provider.close());
@@ -333,8 +333,8 @@ it.each([0, 7])(
     };
     const provider = new PcapProvider({
       environment: {
-        REA_TSHARK_COMMAND: probe,
-        REA_CAPINFOS_COMMAND: capinfosStub,
+        MAGNT_TSHARK_COMMAND: probe,
+        MAGNT_CAPINFOS_COMMAND: capinfosStub,
       },
       launcher,
     });
@@ -451,7 +451,7 @@ it.runIf(hasNativeBound)(
 it("reports a missing binary as a capability gap", async () => {
   const provider = new PcapProvider({
     platform: "linux",
-    environment: { REA_TSHARK_COMMAND: "/nonexistent/tshark" },
+    environment: { MAGNT_TSHARK_COMMAND: "/nonexistent/tshark" },
   });
   expect(await provider.inspectAvailability()).toMatchObject({
     status: "unavailable",
@@ -515,7 +515,7 @@ it.runIf(!hasNativeBound)(
 it("refuses an unsupported host before resolving TShark, in availability and execution alike", async () => {
   const provider = new PcapProvider({
     platform: "darwin",
-    environment: { REA_TSHARK_COMMAND: "/nonexistent/tshark" },
+    environment: { MAGNT_TSHARK_COMMAND: "/nonexistent/tshark" },
   });
   onTestFinished(() => provider.close());
   expect(await provider.inspectAvailability()).toEqual({
@@ -577,8 +577,8 @@ it.each(["tshark", "capinfos"] as const)(
     const root = await createTestTempDirectory("rea-pcap-tool-directory-");
     const provider = new PcapProvider({
       environment: {
-        REA_TSHARK_COMMAND: tool === "tshark" ? root : tsharkStub,
-        REA_CAPINFOS_COMMAND: tool === "capinfos" ? root : capinfosStub,
+        MAGNT_TSHARK_COMMAND: tool === "tshark" ? root : tsharkStub,
+        MAGNT_CAPINFOS_COMMAND: tool === "capinfos" ? root : capinfosStub,
       },
     });
     onTestFinished(() => provider.close());
@@ -606,8 +606,8 @@ it.skipIf(isWindows).each([
   async (platform, expected) => {
     const provider = new PcapProvider({
       environment: {
-        REA_TSHARK_COMMAND: `/${tsharkStub}`,
-        REA_CAPINFOS_COMMAND: `/${capinfosStub}`,
+        MAGNT_TSHARK_COMMAND: `/${tsharkStub}`,
+        MAGNT_CAPINFOS_COMMAND: `/${capinfosStub}`,
       },
       platform,
     });
@@ -629,8 +629,8 @@ it.each(["availability", "execution"] as const)(
     const provider = new PcapProvider({
       platform: isWindows ? "win32" : "linux",
       environment: {
-        REA_TSHARK_COMMAND: missing,
-        REA_CAPINFOS_COMMAND: capinfosStub,
+        MAGNT_TSHARK_COMMAND: missing,
+        MAGNT_CAPINFOS_COMMAND: capinfosStub,
       },
       artifactReader: async (path, _maximumBytes, _signal, _kind, scope) => {
         expect(path).toBe(capinfosPath);
@@ -696,8 +696,8 @@ it.skipIf(!hasNativeBound)(
 
     const provider = new PcapProvider({
       environment: {
-        REA_TSHARK_COMMAND: tsharkStub,
-        REA_CAPINFOS_COMMAND: capinfosStub,
+        MAGNT_TSHARK_COMMAND: tsharkStub,
+        MAGNT_CAPINFOS_COMMAND: capinfosStub,
       },
       artifactReader: async (path, maximumBytes, signal, kind, scope) => {
         if ((await realpath(path)) === resolvedCapinfos) {

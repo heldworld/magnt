@@ -86,7 +86,7 @@ vi.mock("node:fs/promises", async (importOriginal) => {
     rmdir: async (...values: Parameters<typeof original.rmdir>) => {
       if (
         state.rejectStageRemoval &&
-        String(values[0]).includes(".rea-config-")
+        String(values[0]).includes(".magnt-config-")
       )
         throw new Error("injected staging directory removal failure");
       return original.rmdir(...values);
@@ -175,7 +175,7 @@ const configDirectory = async () => {
   return { root, path: join(root, "client.json") };
 };
 const registeredConfig = (rest: object = {}) =>
-  `${JSON.stringify({ mcpServers: { rea: ownedPackageRegistration }, ...rest })}\n`;
+  `${JSON.stringify({ mcpServers: { magnt: ownedPackageRegistration }, ...rest })}\n`;
 const setup = (path: string) =>
   configureClientConfiguration(cursorJsonClient(path), {}, ownedPackageCommand);
 const setupHost = (root: string) => {
@@ -192,7 +192,9 @@ const uninstallHost = (root: string) => {
   return host;
 };
 const stagingDirectories = async (parent: string) =>
-  (await fs.readdir(parent)).filter((name) => name.startsWith(".rea-config-"));
+  (await fs.readdir(parent)).filter((name) =>
+    name.startsWith(".magnt-config-"),
+  );
 const ownReadHandle = async (path: string) => {
   const owner = new OwnedFileHandle(await fs.open(path, "r"));
   onTestFinished(() => owner.close());
@@ -223,7 +225,7 @@ it.each([
   "reports the verified snapshot after failed rollback with $state",
   async ({ previousBackup }) => {
     const { path } = await configDirectory();
-    const firstBackup = `${path}.rea.backup`;
+    const firstBackup = `${path}.magnt.backup`;
     const original = '{"keep":"current"}\n';
     await fs.writeFile(path, original);
     if (previousBackup !== undefined)
@@ -251,7 +253,7 @@ it.each([
       expect(await fs.readFile(firstBackup, "utf8")).toBe(previousBackup);
     expect(JSON.parse(await fs.readFile(path, "utf8"))).toMatchObject({
       keep: "current",
-      mcpServers: { rea: ownedPackageRegistration },
+      mcpServers: { magnt: ownedPackageRegistration },
     });
   },
 );
@@ -261,7 +263,7 @@ it("does not write config when a recovery copy disappears before verification", 
   const firstOriginal = '{"keep":"first"}\n';
   const currentOriginal = '{"keep":"current"}\n';
   await fs.writeFile(path, currentOriginal);
-  await fs.writeFile(`${path}.rea.backup`, firstOriginal);
+  await fs.writeFile(`${path}.magnt.backup`, firstOriginal);
   state.removeCopiedRecovery = true;
   let published = false;
   state.afterPublication = async () => {
@@ -272,7 +274,7 @@ it("does not write config when a recovery copy disappears before verification", 
   expect(published).toBe(false);
   expect(result).toEqual({ status: "failed", reason: "backup" });
   expect(await fs.readFile(path, "utf8")).toBe(currentOriginal);
-  expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(firstOriginal);
+  expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(firstOriginal);
 });
 
 it("does not roll back or remove config when its initial read cleanup fails", async () => {
@@ -308,7 +310,7 @@ it("retains first-run configuration for manual recovery without deleting by path
   });
   expect(result).not.toHaveProperty("backupPath");
   expect(JSON.parse(await fs.readFile(path, "utf8"))).toMatchObject({
-    mcpServers: { rea: ownedPackageRegistration },
+    mcpServers: { magnt: ownedPackageRegistration },
   });
 });
 
@@ -338,7 +340,7 @@ it("retains readback cleanup ownership when rollback also fails", async () => {
 
   if (!(caught instanceof ConfigurationError)) throw caught;
   expect(caught.message).toContain("injected restore write failure");
-  expect(caught.message).toContain(`${path}.rea.backup`);
+  expect(caught.message).toContain(`${path}.magnt.backup`);
   const cleanupOwnerError = caught.cause;
   if (!(cleanupOwnerError instanceof RegularFileCleanupFailure))
     throw new Error("Configuration failure lost its read owner");
@@ -348,7 +350,7 @@ it("retains readback cleanup ownership when rollback also fails", async () => {
     cleanupCause: expect.any(AggregateError),
   });
   expect(cleanupOwnerError.owner).toBe(owner);
-  expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+  expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
 });
 
 it.each(["existing", "first-run"] as const)(
@@ -371,7 +373,7 @@ it.each(["existing", "first-run"] as const)(
     expect((await fs.lstat(path)).isSymbolicLink()).toBe(true);
     expect(result).toMatchObject({ status: "failed", reason: "conflict" });
     if (kind === "existing")
-      expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+      expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
@@ -389,7 +391,7 @@ it("retains a replacement regular file when readback fails", async () => {
 
   expect(await fs.readFile(path, "utf8")).toBe(foreign);
   expect(result).toMatchObject({ status: "failed", reason: "conflict" });
-  expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+  expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
 });
 
 it("retains and retries both readback and publication descriptors after mixed close failures", async () => {
@@ -434,7 +436,7 @@ it("rejects a replaced publication even when the replacement passes registration
     reason: "conflict",
   });
   expect(await fs.readFile(path, "utf8")).toBe(foreign);
-  expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+  expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
 });
 
 it("retains concurrent edits to the published inode rather than overwriting them", async () => {
@@ -449,7 +451,7 @@ it("retains concurrent edits to the published inode rather than overwriting them
     reason: "conflict",
   });
   expect(await fs.readFile(path, "utf8")).toBe(edited);
-  expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+  expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
 });
 
 it("does not adopt a descriptor named by an opaque publication close rejection", async () => {
@@ -502,7 +504,7 @@ it.each(["symlink", "regular", "valid-readback"] as const)(
     }
     expect(result.status).toBe("failed");
     expect(result.detail).not.toContain("The original was restored");
-    expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
@@ -523,7 +525,7 @@ it("uninstall retains concurrent edits to the published inode and reports failur
   expect(result.status).toBe("failed");
   expect(result.detail).not.toContain("The original was restored");
   expect(await fs.readFile(path, "utf8")).toBe(edited);
-  expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+  expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
 });
 
 it("uninstall retains both readback and publication owners until cleanup retry", async () => {
@@ -571,7 +573,7 @@ it("uninstall retains the exact owner of a failed initial config read", async ()
   expect(await host.close?.()).toBeUndefined();
   expect(owner.handle.fd).toBe(-1);
   expect(await fs.readFile(path, "utf8")).toBe(original);
-  await expect(fs.readFile(`${path}.rea.backup`)).rejects.toMatchObject({
+  await expect(fs.readFile(`${path}.magnt.backup`)).rejects.toMatchObject({
     code: "ENOENT",
   });
 });
@@ -832,7 +834,7 @@ it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     expect(result.detail).toContain("The original was restored");
     expect(await fs.readFile(path, "utf8")).toBe(original);
     expect((await fs.lstat(path)).mode & 0o777).toBe(0o400);
-    expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     expect(state.publicationHandles[0]!.fd).toBe(-1);
   },
 );
@@ -865,7 +867,7 @@ it.each(["setup", "uninstall"] as const)(
     }
     expect(await fs.readFile(foreign, "utf8")).toBe(unrelated);
     expect((await fs.lstat(path)).isSymbolicLink()).toBe(true);
-    expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
@@ -876,7 +878,7 @@ const runConfigurationChange = async (
 ) => {
   if (operation === "setup")
     return configureClientConfiguration(cursorJsonClient(path), {}, [
-      "new-rea",
+      "new-magnt",
       "mcp",
     ]);
   const host = uninstallHost(root);
@@ -906,7 +908,7 @@ it.each([
     );
     if (change === "edit") expect(await fs.readFile(path, "utf8")).toBe(edited);
     else await expect(fs.lstat(path)).rejects.toMatchObject({ code: "ENOENT" });
-    expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     expect(await stagingDirectories(root)).toEqual([]);
   },
 );
@@ -927,7 +929,7 @@ it.each(["setup", "uninstall"] as const)(
       "failed",
     );
     expect(await fs.readFile(path, "utf8")).toBe(edited);
-    expect(await fs.readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(await fs.readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     expect(await stagingDirectories(root)).toEqual([]);
   },
 );
@@ -958,7 +960,7 @@ it.each(["setup", "uninstall"] as const)(
     if (operation === "setup") {
       await expect(
         (host as ReturnType<typeof setupHost>).configureClient(client, {}, [
-          "new-rea",
+          "new-magnt",
           "mcp",
         ]),
       ).rejects.toMatchObject({
@@ -1071,7 +1073,7 @@ it.each(["setup", "uninstall"] as const)(
       unrelated,
     );
     expect(
-      await fs.readFile(join(selected, "client.json.rea.backup"), "utf8"),
+      await fs.readFile(join(selected, "client.json.magnt.backup"), "utf8"),
     ).toBe(original);
   },
 );

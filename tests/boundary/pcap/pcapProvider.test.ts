@@ -40,7 +40,10 @@ const providerWith = async (
   const root = await createTestTempDirectory("rea-pcap-");
   const { tshark, capinfos } = await writeStubTools(root, options);
   const provider = new PcapProvider({
-    environment: { REA_TSHARK_COMMAND: tshark, REA_CAPINFOS_COMMAND: capinfos },
+    environment: {
+      MAGNT_TSHARK_COMMAND: tshark,
+      MAGNT_CAPINFOS_COMMAND: capinfos,
+    },
     ...(options.launcher === undefined ? {} : { launcher: options.launcher }),
   });
   onTestFinished(async () => {
@@ -479,10 +482,10 @@ it("reports relative configuration and missing capinfos as capability gaps", asy
   const root = await createTestTempDirectory("rea-pcap-config-");
   const { tshark } = await writeStubTools(root);
   for (const environment of [
-    { REA_TSHARK_COMMAND: "relative/tshark" },
+    { MAGNT_TSHARK_COMMAND: "relative/tshark" },
     {
-      REA_TSHARK_COMMAND: tshark,
-      REA_CAPINFOS_COMMAND: join(root, "missing-capinfos"),
+      MAGNT_TSHARK_COMMAND: tshark,
+      MAGNT_CAPINFOS_COMMAND: join(root, "missing-capinfos"),
     },
   ]) {
     const provider = new PcapProvider({ environment });
@@ -511,9 +514,9 @@ posixIt(
     const provider = new PcapProvider({
       platform: "linux",
       environment: {
-        REA_TSHARK_COMMAND: tools.tshark,
-        REA_CAPINFOS_COMMAND: tools.capinfos,
-        REA_TSHARK_PRLIMIT_COMMAND: configured,
+        MAGNT_TSHARK_COMMAND: tools.tshark,
+        MAGNT_CAPINFOS_COMMAND: tools.capinfos,
+        MAGNT_TSHARK_PRLIMIT_COMMAND: configured,
       },
     });
     onTestFinished(() => provider.close());
@@ -522,7 +525,7 @@ posixIt(
       status: "unavailable",
       reason: expect.stringContaining("Cannot establish the selected Linux"),
       remediation: expect.stringMatching(
-        /REA_TSHARK_PRLIMIT_COMMAND.*\/usr\/bin\/prlimit.*absolute.*executable.*util-linux prlimit/iu,
+        /MAGNT_TSHARK_PRLIMIT_COMMAND.*\/usr\/bin\/prlimit.*absolute.*executable.*util-linux prlimit/iu,
       ),
     });
     if (availability.status !== "unavailable")
@@ -540,7 +543,7 @@ posixIt(
         provider_id: "pcap",
         operation: "inspect_pcap_capture",
         diagnostics: {
-          configuration_key: "REA_TSHARK_PRLIMIT_COMMAND",
+          configuration_key: "MAGNT_TSHARK_PRLIMIT_COMMAND",
           configured,
         },
       },
@@ -554,9 +557,9 @@ it("rejects a different util-linux command before opening capture bytes", async 
   const configured = "/usr/bin/lsblk";
   const provider = new PcapProvider({
     environment: {
-      REA_TSHARK_COMMAND: tools.tshark,
-      REA_CAPINFOS_COMMAND: tools.capinfos,
-      REA_TSHARK_PRLIMIT_COMMAND: configured,
+      MAGNT_TSHARK_COMMAND: tools.tshark,
+      MAGNT_CAPINFOS_COMMAND: tools.capinfos,
+      MAGNT_TSHARK_PRLIMIT_COMMAND: configured,
     },
   });
   try {
@@ -569,7 +572,7 @@ it("rejects a different util-linux command before opening capture bytes", async 
       code: "capability_unavailable",
       details: {
         diagnostics: {
-          configuration_key: "REA_TSHARK_PRLIMIT_COMMAND",
+          configuration_key: "MAGNT_TSHARK_PRLIMIT_COMMAND",
           configured,
         },
         captured_output: { stdout: expect.stringContaining("--output") },
@@ -588,9 +591,9 @@ it("accepts real prlimit selected through differently named symlinks", async () 
     await symlink("/usr/bin/prlimit", limiter);
     const provider = new PcapProvider({
       environment: {
-        REA_TSHARK_COMMAND: tools.tshark,
-        REA_CAPINFOS_COMMAND: tools.capinfos,
-        REA_TSHARK_PRLIMIT_COMMAND: limiter,
+        MAGNT_TSHARK_COMMAND: tools.tshark,
+        MAGNT_CAPINFOS_COMMAND: tools.capinfos,
+        MAGNT_TSHARK_PRLIMIT_COMMAND: limiter,
       },
     });
     try {
@@ -746,7 +749,10 @@ fs.chmodSync(selected, 0o600); fs.writeFileSync(selected, 'changed private snaps
 console.log(process.argv.includes("-x") ? ${JSON.stringify(TSHARK_DNS_JSON)} : ${JSON.stringify(TSHARK_JSON)});`,
   );
   const provider = new PcapProvider({
-    environment: { REA_TSHARK_COMMAND: tshark, REA_CAPINFOS_COMMAND: capinfos },
+    environment: {
+      MAGNT_TSHARK_COMMAND: tshark,
+      MAGNT_CAPINFOS_COMMAND: capinfos,
+    },
   });
   onTestFinished(() => provider.close());
   const result = await provider.execute({
@@ -781,7 +787,10 @@ const selected = process.argv[process.argv.indexOf('-r') + 1];
 console.log(JSON.stringify([{_source:{layers:{'frame.number':['1'],'frame.protocols':['ip'],'ip.src':[fs.readFileSync(selected,'utf8')]}}}]));`,
   );
   const provider = new PcapProvider({
-    environment: { REA_TSHARK_COMMAND: tshark, REA_CAPINFOS_COMMAND: capinfos },
+    environment: {
+      MAGNT_TSHARK_COMMAND: tshark,
+      MAGNT_CAPINFOS_COMMAND: capinfos,
+    },
   });
   onTestFinished(() => provider.close());
   const result = await provider.execute({
@@ -816,8 +825,8 @@ fs.writeFileSync(${JSON.stringify(marker)}, 'ready'); setInterval(() => {}, 1000
     const path = await captureFixture(root);
     const provider = new PcapProvider({
       environment: {
-        REA_TSHARK_COMMAND: phase === "capinfos" ? tshark : slow,
-        REA_CAPINFOS_COMMAND: phase === "capinfos" ? slow : capinfos,
+        MAGNT_TSHARK_COMMAND: phase === "capinfos" ? tshark : slow,
+        MAGNT_CAPINFOS_COMMAND: phase === "capinfos" ? slow : capinfos,
       },
     });
     onTestFinished(() => provider.close());

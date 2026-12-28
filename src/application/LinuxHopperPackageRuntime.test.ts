@@ -41,7 +41,7 @@ describe("Linux Hopper package runtime", () => {
       { XDG_CACHE_HOME: directory },
       async () => undefined,
     );
-    const archive = "/tmp/rea test/hopper's package.rpm";
+    const archive = "/tmp/magnt test/hopper's package.rpm";
     const command = vi
       .spyOn(boundedCommands, "execFileBoundedOutput")
       .mockResolvedValue({

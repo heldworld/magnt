@@ -9,7 +9,7 @@ import { positiveDecimalIntegerSchema } from "../domain/positiveDecimalInteger.j
 import { currentAnalysisSettingOverride } from "../domain/analysisOperationSnapshot.js";
 
 export const REGEX_WORKER_HEAP_REQUEST_SETTING =
-  "REA_REGEX_WORKER_HEAP_REQUEST_MIB";
+  "MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB";
 
 export interface RegexWorkerHeapRequest {
   readonly heapMiB: number;
@@ -60,7 +60,7 @@ export const regexWorkerHeapRequestRecovery = (
 ): string =>
   [
     regexWorkerHeapFacts(request),
-    `Set ${REGEX_WORKER_HEAP_REQUEST_SETTING} in the environment that starts the next REA invocation. It must be a decimal integer from ${String(MINIMUM_REGEX_WORKER_HEAP_REQUEST_MIB)} to ${String(MAXIMUM_REGEX_WORKER_HEAP_REQUEST_MIB)}.`,
+    `Set ${REGEX_WORKER_HEAP_REQUEST_SETTING} in the environment that starts the next magnt invocation. It must be a decimal integer from ${String(MINIMUM_REGEX_WORKER_HEAP_REQUEST_MIB)} to ${String(MAXIMUM_REGEX_WORKER_HEAP_REQUEST_MIB)}.`,
     "A positive Node --max-old-space-size, including NODE_OPTIONS, overrides this request and sets the effective heap. That flag is not limited by this setting's floor or maximum. Raising host memory alone does not raise the request.",
   ].join(" ");
 

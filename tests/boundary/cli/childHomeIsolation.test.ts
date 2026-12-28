@@ -9,10 +9,10 @@ import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 const SETTING = "GHIDRA_INSTALL_DIR";
 
 const saveSetting = async (home: string, value: string) => {
-  const directory = join(home, ".config", "rea");
+  const directory = join(home, ".config", "magnt");
   await mkdir(directory, { recursive: true });
   await writeFile(
-    join(directory, "rea.json"),
+    join(directory, "magnt.json"),
     JSON.stringify({ [SETTING]: value }),
   );
 };

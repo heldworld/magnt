@@ -66,7 +66,11 @@ export const session = async (
   };
   const cacheRoot = join(root, "cache");
   const provider = new KunaProvider(
-    { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: cacheRoot, ...environment },
+    {
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: cacheRoot,
+      ...environment,
+    },
     {
       platform: process.platform,
       ...(launcher === undefined ? {} : { launcher }),

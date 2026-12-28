@@ -8,7 +8,7 @@ import {
 const mismatch = (actual: unknown, expected: unknown) =>
   expect.objectContaining({ actual, expected });
 
-const value = "REA_UTF8_é_😀";
+const value = "MAGNT_UTF8_é_😀";
 const address = "0x402020";
 const bytes = Buffer.from(`${value}\0`);
 const item = {
@@ -31,7 +31,7 @@ const expectation = {
 const fragments = [
   {
     ...item,
-    value: "REA_",
+    value: "MAGNT_",
     string: { ...item.string, termination: "missing" as const, byte_length: 4 },
   },
   {
@@ -182,7 +182,7 @@ it.each([
     "wrong decoded value",
     {},
     { ...item, value: "wrong" },
-    mismatch("wrong", "REA_UTF8_é_😀"),
+    mismatch("wrong", "MAGNT_UTF8_é_😀"),
   ],
   [
     "wrong decoded extent",

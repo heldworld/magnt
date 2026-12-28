@@ -1,4 +1,4 @@
-name: Publish REA website
+name: Publish magnt website
 
 on:
   workflow_dispatch:
@@ -159,7 +159,7 @@ jobs:
           def open_public(url, accept=None):
               headers = {
                   "Cache-Control": "no-cache",
-                  "User-Agent": "REA-Website-Verifier/1.0 (+https://github.com/morluto/rea)",
+                  "User-Agent": "magnt-Website-Verifier/1.0 (+https://github.com/morluto/rea)",
               }
               if accept:
                   headers["Accept"] = accept
@@ -198,7 +198,7 @@ jobs:
           for name, base in hosts.items():
               with open_public(urljoin(base, ".well-known/agent-skills/index.json")) as response:
                   skill, = json.load(response)["skills"]
-              # Fetch from each selected host, including the /rea/ mirror.
+              # Fetch from each selected host, including the /magnt/ mirror.
               artifact_url = urljoin(base, urlsplit(skill["url"]).path.lstrip("/"))
               with open_public(artifact_url) as response:
                   digest = "sha256:" + hashlib.sha256(response.read()).hexdigest()

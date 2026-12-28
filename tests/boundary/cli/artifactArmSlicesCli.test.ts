@@ -43,7 +43,7 @@ describe.skipIf(process.platform !== "darwin")(
             "--json",
             "--full-output",
           ],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(inspected.exitCode, inspected.stdout + inspected.stderr).toBe(0);
         const cliInspection = parseEvidence(
@@ -62,7 +62,7 @@ describe.skipIf(process.platform !== "darwin")(
             "--json",
             "--full-output",
           ],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(cliResult.exitCode, cliResult.stdout + cliResult.stderr).toBe(0);
         const cliExtractionEvidence = parseEvidence(

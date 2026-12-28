@@ -294,7 +294,7 @@ cliTest(
     );
     expect(JSON.stringify(report)).not.toMatch(/kept-source-only|fragment|KEY/);
     const { client, call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "application,session",
+      MAGNT_MCP_TOOL_FAMILIES: "application,session",
     });
     const schemas = await advertisedMcpToolSchemas(
       client,

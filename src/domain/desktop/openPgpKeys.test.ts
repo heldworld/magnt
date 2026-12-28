@@ -116,11 +116,11 @@ describe("verifyingKey", () => {
   it("refuses a keyring without the verifying key and a file it cannot split", () => {
     expect(verifyingKey(BOTH, "0".repeat(40))).toEqual({
       ok: false,
-      error: `the key file holds 2 keys and REA found none with the verifying fingerprint ${"0".repeat(40)}`,
+      error: `the key file holds 2 keys and magnt found none with the verifying fingerprint ${"0".repeat(40)}`,
     });
     expect(verifyingKey(Buffer.from("KBXf"), VENDOR_A.fingerprint)).toEqual({
       ok: false,
-      error: "REA could not split the key file into OpenPGP keys",
+      error: "magnt could not split the key file into OpenPGP keys",
     });
   });
 });

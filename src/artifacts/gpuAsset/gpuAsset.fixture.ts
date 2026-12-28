@@ -87,7 +87,7 @@ export const glbFixture = ({ external = false } = {}): Buffer => {
   positions.writeFloatLE(1, 4);
   const bin = Buffer.concat([positions, GLB_IMAGE]);
   const json = JSON.stringify({
-    asset: { version: "2.0", generator: "rea fixture" },
+    asset: { version: "2.0", generator: "magnt fixture" },
     buffers: [
       { byteLength: bin.length },
       ...(external ? [{ uri: "textures.bin", byteLength: 64 }] : []),

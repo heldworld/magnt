@@ -9,7 +9,7 @@ it("verifies canonical names, converted schemas and session metadata together", 
   const harness = closedAfterTest(
     await createApplicationMcpHarness({
       serverOptions: {
-        environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
+        environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
       },
     }),
   );

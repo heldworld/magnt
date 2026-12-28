@@ -32,7 +32,7 @@ it.skipIf(process.platform === "win32")(
           inferior: { state: "none_observed" },
         }),
       },
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "10" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "10" },
     );
     if (!started.ok) throw started.error;
     const result = await manager.execute(started.value.session_id, "wait");
@@ -57,7 +57,7 @@ it.skipIf(process.platform === "win32")(
       ),
       expect.stringMatching(/launch file could not be hashed.*unknown/iu),
       expect.stringMatching(
-        /timed out.*10 ms.*REA_DEBUGGER_COMMAND_DEADLINE_MS.*partial.*completion is unknown/iu,
+        /timed out.*10 ms.*MAGNT_DEBUGGER_COMMAND_DEADLINE_MS.*partial.*completion is unknown/iu,
       ),
       expect.stringMatching(/session.*stopped.*output correlation/iu),
       expect.stringMatching(/unrestricted.*shell.*network.*mutate/iu),
@@ -87,7 +87,7 @@ it.skipIf(process.platform === "win32")(
           inferior: { state: "none_observed" },
         }),
       },
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
     );
     expect(started.ok).toBe(true);
     if (!started.ok) return;
@@ -115,7 +115,7 @@ it.skipIf(process.platform === "win32")(
     const { manager, started } = await startInjected(
       injected.spawnProcess,
       {},
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
     );
     expect(started.ok).toBe(true);
     if (!started.ok) return;
@@ -161,7 +161,7 @@ it.skipIf(process.platform === "win32")(
           inferior: { state: "none_observed" },
         }),
       },
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "100" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "100" },
     );
     expect(started.ok).toBe(true);
     if (!started.ok) return;
@@ -245,7 +245,7 @@ it.skipIf(process.platform === "win32")(
       },
     });
     const manager = createManager(
-      { REA_RIZIN_COMMAND: "injected-rizin" },
+      { MAGNT_RIZIN_COMMAND: "injected-rizin" },
       {
         spawnProcess: injected.spawnProcess,
         stopProcess: stopOwnedDebuggerProcess,
@@ -386,7 +386,7 @@ it.skipIf(process.platform === "win32").each([false, true])(
               }
             : { status: "stopped", inferior: { state: "none_observed" } },
       },
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
     );
     expect(started.ok).toBe(true);
     if (!started.ok) return;
@@ -570,7 +570,7 @@ it.skipIf(process.platform === "win32")(
         if (marker === undefined) return;
         if (text.startsWith("noisy\n"))
           control.output(`too much output\0${marker}\0`);
-        else if (text.startsWith("!echo __REA_CLEANUP_SYNC_"))
+        else if (text.startsWith("!echo __MAGNT_CLEANUP_SYNC_"))
           control.output(`stale frame\0${marker}\0`);
         else if (text.startsWith("olj\n")) control.output(`[]\0${marker}\0`);
         else throw new Error(`Unexpected cleanup command: ${text}`);
@@ -598,7 +598,7 @@ it.skipIf(process.platform === "win32")(
           }
         },
       },
-      { REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "8" },
+      { MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "8" },
     );
     if (!started.ok) throw started.error;
     const result = await manager.execute(started.value.session_id, "noisy");
@@ -627,7 +627,7 @@ it.skipIf(process.platform === "win32")(
     const { manager, started } = await startInjected(
       injected.spawnProcess,
       { stopProcess: stopOwnedDebuggerProcess },
-      { REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "8" },
+      { MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "8" },
     );
     if (!started.ok) throw started.error;
     const result = await manager.execute(started.value.session_id, "noisy");
@@ -651,7 +651,7 @@ it.skipIf(process.platform === "win32")(
       onWrite: (text, control) => {
         const marker = /!echo (.+)\n/u.exec(text)?.[1];
         if (marker === undefined) return;
-        if (text.startsWith("!echo __REA_CLEANUP_SYNC_"))
+        if (text.startsWith("!echo __MAGNT_CLEANUP_SYNC_"))
           control.output(`${marker}\0`);
         else if (text.startsWith("olj\n")) control.output(`[]\0${marker}\0`);
         else throw new Error(`Unexpected command: ${text}`);
@@ -721,8 +721,9 @@ it.skipIf(process.platform === "win32").each([
         },
       },
       {
-        REA_DEBUGGER_COMMAND_DEADLINE_MS: "10",
-        REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: stage === "output" ? "8" : "128",
+        MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "10",
+        MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES:
+          stage === "output" ? "8" : "128",
       },
     );
     if (!started.ok) throw started.error;
@@ -795,7 +796,7 @@ it.skipIf(process.platform === "win32")(
           }
         },
       },
-      { REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "8" },
+      { MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "8" },
     );
     if (!started.ok) throw started.error;
     const executed = await manager.execute(started.value.session_id, "ok");
@@ -844,7 +845,7 @@ it.skipIf(process.platform === "win32").each([false, true])(
     });
     let retained = true;
     const manager = createManager(
-      { REA_RIZIN_COMMAND: "injected-rizin" },
+      { MAGNT_RIZIN_COMMAND: "injected-rizin" },
       {
         spawnProcess: injected.spawnProcess,
         stopProcess: async () => {
@@ -909,7 +910,7 @@ it.skipIf(process.platform === "win32")(
         },
       });
       const manager = createManager(
-        { REA_RIZIN_COMMAND: "injected-rizin" },
+        { MAGNT_RIZIN_COMMAND: "injected-rizin" },
         { spawnProcess: injected.spawnProcess },
       );
       const started = await manager.start({

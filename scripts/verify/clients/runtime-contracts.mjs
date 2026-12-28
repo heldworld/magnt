@@ -29,12 +29,12 @@ export async function matchingClientRuntimeContracts(
   assert.equal(
     selectedPackage.name,
     checkoutPackage.name,
-    `REA_VERIFY_RUNTIME_ROOT must be a ${checkoutPackage.name} package`,
+    `MAGNT_VERIFY_RUNTIME_ROOT must be a ${checkoutPackage.name} package`,
   );
   assert.equal(
     selectedPackage.version,
     checkoutPackage.version,
-    `REA_VERIFY_RUNTIME_ROOT must match this checkout's package version (${checkoutPackage.version}); got ${selectedPackage.version}.`,
+    `MAGNT_VERIFY_RUNTIME_ROOT must match this checkout's package version (${checkoutPackage.version}); got ${selectedPackage.version}.`,
   );
   const [selected, checkout] = await Promise.all([
     loadContracts(selectedPath),
@@ -49,7 +49,7 @@ export async function matchingClientRuntimeContracts(
       .contractsForToolFamilies(undefined)
       .map(({ name }) => name)
       .sort(),
-    "REA_VERIFY_RUNTIME_ROOT tool names must match this checkout",
+    "MAGNT_VERIFY_RUNTIME_ROOT tool names must match this checkout",
   );
   return selected;
 }

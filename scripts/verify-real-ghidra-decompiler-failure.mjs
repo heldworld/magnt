@@ -74,7 +74,7 @@ await withVerifierFixture(workspaceFixture, async () => {
     process.platform === "darwin" ? "cross-format.dylib" : "cross-format.so",
   );
   const compiler = {
-    command: process.env.REA_CC ?? "cc",
+    command: process.env.MAGNT_CC ?? "cc",
     arguments: [
       ...(process.platform === "darwin" ? ["-dynamiclib"] : ["-shared"]),
       "-fPIC",
@@ -146,7 +146,9 @@ await withVerifierFixture(workspaceFixture, async () => {
     const output = `${snapshot.stdout.text}\n${snapshot.stderr.text}`;
     assert.equal(snapshot.exitCode, 0, output);
     const reports = [
-      ...output.matchAll(/REA_DECOMPILER_FAILURE_PROBE_JSON (\{[^\r\n]*\})/gu),
+      ...output.matchAll(
+        /MAGNT_DECOMPILER_FAILURE_PROBE_JSON (\{[^\r\n]*\})/gu,
+      ),
     ];
     assert.equal(reports.length, 1, output);
     probe = JSON.parse(reports[0][1]);
@@ -256,7 +258,7 @@ await withVerifierFixture(workspaceFixture, async () => {
       !result.value.limitations.some((item) => item.includes(injected)),
     );
     const functionLimitCapability = result.value.limitations.find((item) =>
-      item.includes("REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS"),
+      item.includes("MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS"),
     );
     assert.ok(functionLimitCapability?.includes("per-function limit"));
     assert.ok(

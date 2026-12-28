@@ -646,7 +646,7 @@ const projectCheck = (
 ): DoctorCheck => {
   const domain =
     bundle.state === "known" ? bundle.identifier : "<Hopper bundle identifier>";
-  const setPythonPath = `Quit Hopper, then point its PythonPath default at an installed Python framework library, for example: defaults write ${domain} PythonPath /Library/Frameworks/Python.framework/Versions/<version>/Python. Then rerun rea doctor --provider hopper.`;
+  const setPythonPath = `Quit Hopper, then point its PythonPath default at an installed Python framework library, for example: defaults write ${domain} PythonPath /Library/Frameworks/Python.framework/Versions/<version>/Python. Then rerun magnt doctor --provider hopper.`;
   const check = (
     result: Omit<DoctorCheck, "name" | "details">,
   ): DoctorCheck => ({
@@ -670,7 +670,7 @@ const projectCheck = (
       ok: false,
       classification: "unknown",
       detail: `Hopper's PythonPath default could not be read: ${pythonPath.reason}`,
-      remediation: `Resolve the reported reason, or select Hopper's application launcher with HOPPER_LAUNCHER_PATH, then rerun rea doctor --provider hopper.`,
+      remediation: `Resolve the reported reason, or select Hopper's application launcher with HOPPER_LAUNCHER_PATH, then rerun magnt doctor --provider hopper.`,
     });
   if (pythonPath.state === "set") {
     const { image } = pythonPath;
@@ -694,14 +694,14 @@ const projectCheck = (
             image.state === "missing"
               ? `PythonPath does not name an existing file: ${path}`
               : `PythonPath does not name a loadable image: ${path} (${image.reason})`,
-          remediation: `Hopper loads no Python from this setting and does not fall back, so REA's bridge bootstrap will not run ("Cannot execute Python script"). ${setPythonPath} To let Hopper choose a framework instead, run: defaults delete ${domain} PythonPath.`,
+          remediation: `Hopper loads no Python from this setting and does not fall back, so magnt's bridge bootstrap will not run ("Cannot execute Python script"). ${setPythonPath} To let Hopper choose a framework instead, run: defaults delete ${domain} PythonPath.`,
         });
       case "unknown":
         return check({
           ok: false,
           classification: "unknown",
           detail: `PythonPath ${path} could not be checked: ${image.reason}`,
-          remediation: `Resolve the reported reason, for example by checking that this account can read ${path} or by pointing PythonPath at an image with a slice for this host, then rerun rea doctor --provider hopper.`,
+          remediation: `Resolve the reported reason, for example by checking that this account can read ${path} or by pointing PythonPath at an image with a slice for this host, then rerun magnt doctor --provider hopper.`,
         });
     }
   }
@@ -719,6 +719,6 @@ const projectCheck = (
     ok: false,
     classification: "unknown",
     detail: `PythonPath unset; no compatible Python framework found under ${facts.searchedRoots.join(", ")}${unchecked}`,
-    remediation: `Hopper embeds no Python and may then fail to run REA's bridge bootstrap ("Cannot execute Python script" or "Python is Unavailable"). Hopper's own search beyond these roots is not observed. ${setPythonPath}`,
+    remediation: `Hopper embeds no Python and may then fail to run magnt's bridge bootstrap ("Cannot execute Python script" or "Python is Unavailable"). Hopper's own search beyond these roots is not observed. ${setPythonPath}`,
   });
 };

@@ -35,7 +35,7 @@ describe("doctor Hopper startup timeout", () => {
   ): DoctorHost => ({
     ...systemDoctorHost({
       environment:
-        value === undefined ? {} : { REA_HOPPER_STARTUP_TIMEOUT_MS: value },
+        value === undefined ? {} : { MAGNT_HOPPER_STARTUP_TIMEOUT_MS: value },
     }),
     ...host({
       installationLaunchers: () => Promise.resolve([]),
@@ -87,7 +87,7 @@ describe("doctor Hopper startup timeout", () => {
         name: "hopper-startup-timeout",
         ok: false,
         classification: "config_drift",
-        remediation: expect.stringContaining("REA_HOPPER_STARTUP_TIMEOUT_MS"),
+        remediation: expect.stringContaining("MAGNT_HOPPER_STARTUP_TIMEOUT_MS"),
       }),
     );
     const valid = await runDoctor(undefined, timeoutHost("2147483647"), scope);
@@ -96,7 +96,7 @@ describe("doctor Hopper startup timeout", () => {
       expect.objectContaining({
         name: "hopper-startup-timeout",
         ok: true,
-        detail: "REA_HOPPER_STARTUP_TIMEOUT_MS=2147483647",
+        detail: "MAGNT_HOPPER_STARTUP_TIMEOUT_MS=2147483647",
       }),
     );
   });
@@ -179,21 +179,21 @@ describe("doctor Hopper startup timeout", () => {
 
 describe("doctor native analysis configuration", () => {
   it.each([
-    ["REA_ANALYSIS_PROVIDER", "Hopper"],
-    ["REA_REGEX_MATCHING_DEADLINE_MS", "0"],
-    ["REA_BRIDGE_MAX_REQUEST_BYTES", "7463"],
-    ["REA_CAPTURE_DECODER_OLD_GENERATION_MIB", "7"],
-    ["REA_REGEX_WORKER_HEAP_REQUEST_MIB", "6"],
-    ["REA_MCP_INITIALIZE_BUDGET_MS", "0"],
-    ["REA_MCP_TOOLS_LIST_BUDGET_MS", "0"],
-    ["REA_MCP_FIRST_CATALOG_BUDGET_MS", "0"],
-    ["REA_MCP_DOCTOR_DEADLINE_MS", "0"],
-    ["REA_GHIDRA_STARTUP_TIMEOUT_MS", "abc"],
-    ["REA_GHIDRA_CANCEL_GRACE_MS", "99"],
-    ["REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS", "49"],
-    ["REA_SWIFTC_COMPILE_TIMEOUT_MS", "0"],
-    ["REA_LOG_LEVEL", "verbose"],
-    ["REA_GHIDRA_COMPILER_SPEC_ID", "gcc"],
+    ["MAGNT_ANALYSIS_PROVIDER", "Hopper"],
+    ["MAGNT_REGEX_MATCHING_DEADLINE_MS", "0"],
+    ["MAGNT_BRIDGE_MAX_REQUEST_BYTES", "7463"],
+    ["MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB", "7"],
+    ["MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB", "6"],
+    ["MAGNT_MCP_INITIALIZE_BUDGET_MS", "0"],
+    ["MAGNT_MCP_TOOLS_LIST_BUDGET_MS", "0"],
+    ["MAGNT_MCP_FIRST_CATALOG_BUDGET_MS", "0"],
+    ["MAGNT_MCP_DOCTOR_DEADLINE_MS", "0"],
+    ["MAGNT_GHIDRA_STARTUP_TIMEOUT_MS", "abc"],
+    ["MAGNT_GHIDRA_CANCEL_GRACE_MS", "99"],
+    ["MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS", "49"],
+    ["MAGNT_SWIFTC_COMPILE_TIMEOUT_MS", "0"],
+    ["MAGNT_LOG_LEVEL", "verbose"],
+    ["MAGNT_GHIDRA_COMPILER_SPEC_ID", "gcc"],
   ] as const)(
     "rejects %s before scoped Hopper readiness reports success",
     async (setting, value) => {
@@ -222,9 +222,9 @@ describe("doctor native analysis configuration", () => {
   );
 
   it.each([
-    ["REA_GHIDRA_STARTUP_TIMEOUT_MS", "abc"],
+    ["MAGNT_GHIDRA_STARTUP_TIMEOUT_MS", "abc"],
     ["HOPPER_LOADER_ARGS_JSON", "{"],
-    ["REA_GHIDRA_COMPILER_SPEC_ID", "gcc"],
+    ["MAGNT_GHIDRA_COMPILER_SPEC_ID", "gcc"],
     ["CALLER_SETTING", "private\0value"],
   ] as const)(
     "keeps a valid supplied Hopper timeout when %s rejects native admission",
@@ -233,7 +233,7 @@ describe("doctor native analysis configuration", () => {
         undefined,
         configurationHost({
           [setting]: value,
-          REA_HOPPER_STARTUP_TIMEOUT_MS: "120001",
+          MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "120001",
         }),
         { providers: ["hopper"] },
       );
@@ -242,7 +242,7 @@ describe("doctor native analysis configuration", () => {
         expect.objectContaining({
           name: "hopper-startup-timeout",
           ok: true,
-          detail: "REA_HOPPER_STARTUP_TIMEOUT_MS=120001",
+          detail: "MAGNT_HOPPER_STARTUP_TIMEOUT_MS=120001",
         }),
       );
       expect(scopeChecksOf(result)).toContainEqual(
@@ -259,7 +259,7 @@ describe("doctor native analysis configuration", () => {
       undefined,
       configurationHost({
         CALLER_SETTING: "private\0value",
-        REA_HOPPER_STARTUP_TIMEOUT_MS: "0",
+        MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "0",
       }),
       { providers: ["hopper"] },
     );
@@ -269,7 +269,7 @@ describe("doctor native analysis configuration", () => {
         name: "hopper-startup-timeout",
         ok: false,
         detail: expect.stringMatching(
-          /REA_HOPPER_STARTUP_TIMEOUT_MS.*positive decimal integer/i,
+          /MAGNT_HOPPER_STARTUP_TIMEOUT_MS.*positive decimal integer/i,
         ),
       }),
     );
@@ -291,7 +291,7 @@ describe("doctor native analysis configuration", () => {
   it("keeps a lowercase provider preference ready for the selected engine", async () => {
     const result = await runDoctor(
       undefined,
-      configurationHost({ REA_ANALYSIS_PROVIDER: "hopper" }),
+      configurationHost({ MAGNT_ANALYSIS_PROVIDER: "hopper" }),
       { providers: ["hopper"] },
     );
 
@@ -306,18 +306,18 @@ describe("doctor native analysis configuration", () => {
   it("keeps an invalid native setting informational when nothing starts MCP", async () => {
     const result = await runDoctor(
       undefined,
-      configurationHost({ REA_GHIDRA_STARTUP_TIMEOUT_MS: "abc" }),
+      configurationHost({ MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "abc" }),
       { providers: [] },
     );
 
     expect(result.healthy).toBe(true);
     expect(result.environment_healthy).toBe(false);
     expect(scopeChecksOf(result).map(({ name }) => name)).not.toContain(
-      "runtime-configuration:REA_GHIDRA_STARTUP_TIMEOUT_MS",
+      "runtime-configuration:MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
     );
     expect(result.informational_checks).toContainEqual(
       expect.objectContaining({
-        name: "runtime-configuration:REA_GHIDRA_STARTUP_TIMEOUT_MS",
+        name: "runtime-configuration:MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
         ok: false,
       }),
     );
@@ -326,7 +326,7 @@ describe("doctor native analysis configuration", () => {
   it("does not treat a JEB-only timeout as native analysis configuration", async () => {
     const result = await runDoctor(
       undefined,
-      configurationHost({ REA_JEB_MCP_TIMEOUT_MS: "abc" }),
+      configurationHost({ MAGNT_JEB_MCP_TIMEOUT_MS: "abc" }),
       { providers: ["hopper"] },
     );
 
@@ -344,7 +344,7 @@ describe("doctor MCP startup readiness", () => {
     client: "codex",
     config_path: "/home/user/.codex/config.toml",
     command_identity: "owned",
-    command: ["/current/rea", "mcp"],
+    command: ["/current/magnt", "mcp"],
     state: "aligned",
     remediation: null,
   };
@@ -355,9 +355,9 @@ describe("doctor MCP startup readiness", () => {
     clientRegistrations: () => Promise.resolve([alignedCodex]),
   });
 
-  const ghidra = "runtime-configuration:REA_GHIDRA_STARTUP_TIMEOUT_MS";
-  const logLevel = "runtime-configuration:REA_LOG_LEVEL";
-  const malformedGhidra = { REA_GHIDRA_STARTUP_TIMEOUT_MS: "abc" };
+  const ghidra = "runtime-configuration:MAGNT_GHIDRA_STARTUP_TIMEOUT_MS";
+  const logLevel = "runtime-configuration:MAGNT_LOG_LEVEL";
+  const malformedGhidra = { MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "abc" };
   it.each([
     {
       kind: "registered client with invalid native settings",
@@ -369,7 +369,7 @@ describe("doctor MCP startup readiness", () => {
     {
       kind: "skill with invalid process and native settings",
       scope: { skill: true },
-      environment: { ...malformedGhidra, REA_LOG_LEVEL: "verbose" },
+      environment: { ...malformedGhidra, MAGNT_LOG_LEVEL: "verbose" },
       required: [logLevel],
       advisory: [ghidra],
     },
@@ -383,14 +383,14 @@ describe("doctor MCP startup readiness", () => {
     {
       kind: "registered client with invalid Hopper timeout",
       scope: { clients: ["codex"] },
-      environment: { REA_HOPPER_STARTUP_TIMEOUT_MS: "abc" },
+      environment: { MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "abc" },
       required: ["hopper-startup-timeout"],
       advisory: [],
     },
     {
       kind: "registered client and Hopper with invalid Hopper timeout",
       scope: { clients: ["codex"], providers: ["hopper"] },
-      environment: { REA_HOPPER_STARTUP_TIMEOUT_MS: "abc" },
+      environment: { MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "abc" },
       required: ["hopper-startup-timeout"],
       advisory: [],
     },
@@ -529,7 +529,7 @@ describe("doctor", () => {
       ),
     ).toEqual({
       node: `Install ${SUPPORTED_NODE_VERSION_PROSE}.`,
-      host: "REA supports macOS 12+, NixOS, Linux distributions with a recognized apt, dnf, or pacman package family, and the experimental Windows x64 Ghidra P0 boundary; automated Hopper setup on Linux additionally requires an x86_64 host running Ubuntu 24.04+, Fedora 41+, Nobara 44+, Arch Linux, CachyOS, or Omarchy.",
+      host: "magnt supports macOS 12+, NixOS, Linux distributions with a recognized apt, dnf, or pacman package family, and the experimental Windows x64 Ghidra P0 boundary; automated Hopper setup on Linux additionally requires an x86_64 host running Ubuntu 24.04+, Fedora 41+, Nobara 44+, Arch Linux, CachyOS, or Omarchy.",
       hopper: "Upgrade to macOS 12 or newer.",
     });
   });
@@ -581,11 +581,11 @@ describe("doctor", () => {
   it.each([
     [
       undefined,
-      "Hopper does not run on Windows, so setup cannot install it. For native analysis, set GHIDRA_INSTALL_DIR to your Ghidra folder or set up IDA, then run rea doctor again.",
+      "Hopper does not run on Windows, so setup cannot install it. For native analysis, set GHIDRA_INSTALL_DIR to your Ghidra folder or set up IDA, then run magnt doctor again.",
     ],
     [
       "C:\\tools\\Hopper.exe",
-      "Hopper does not run on Windows, so setup cannot install it. Remove HOPPER_LAUNCHER_PATH. For native analysis, set GHIDRA_INSTALL_DIR to your Ghidra folder or set up IDA, then run rea doctor again.",
+      "Hopper does not run on Windows, so setup cannot install it. Remove HOPPER_LAUNCHER_PATH. For native analysis, set GHIDRA_INSTALL_DIR to your Ghidra folder or set up IDA, then run magnt doctor again.",
     ],
   ])(
     "names the providers Windows can run instead of Hopper setup (launcher %s)",
@@ -682,7 +682,7 @@ describe("doctor", () => {
       classification: "config_drift",
       detail: "/missing/ilspycmd",
       remediation: expect.stringMatching(
-        /REA_ILSPY_CMD_PATH.*runnable ilspycmd/i,
+        /MAGNT_ILSPY_CMD_PATH.*runnable ilspycmd/i,
       ),
     });
   });
@@ -721,13 +721,13 @@ describe("doctor installation identity", () => {
             issues: [
               {
                 client: "claude_code",
-                path: "/home/.claude/skills/rea",
+                path: "/home/.claude/skills/magnt",
                 kind: "stale",
                 detail: "Selected skill copy is stale",
               },
               {
                 client: "shared",
-                path: "/home/.agents/skills/rea",
+                path: "/home/.agents/skills/magnt",
                 kind: "missing",
                 detail: "Selected skill copy is missing",
               },
@@ -737,16 +737,16 @@ describe("doctor installation identity", () => {
     );
     expect(result.identity?.skill).toMatchObject({ state: "stale" });
     expect(result.identity?.skill.remediation).toContain(
-      "rea setup --skill-client claude_code --skill",
+      "magnt setup --skill-client claude_code --skill",
     );
     expect(result.identity?.skill.remediation).toContain(
-      "rea setup --skill-client shared --skill",
+      "magnt setup --skill-client shared --skill",
     );
     expect(result.identity?.skill.remediation).toContain(
-      "/home/.claude/skills/rea",
+      "/home/.claude/skills/magnt",
     );
     expect(result.identity?.skill.remediation).toContain(
-      "/home/.agents/skills/rea",
+      "/home/.agents/skills/magnt",
     );
   });
 
@@ -757,7 +757,7 @@ describe("doctor installation identity", () => {
         installationLaunchers: () =>
           Promise.resolve(
             ["/usr/local/bin", "/home/user/bin"].map((installation) => ({
-              path: `${installation}/rea`,
+              path: `${installation}/magnt`,
               installation,
             })),
           ),
@@ -776,7 +776,7 @@ describe("doctor installation identity", () => {
       skill: {
         installed_version: "10",
         state: "stale",
-        remediation: expect.stringMatching(/rea setup.*update.*skill/i),
+        remediation: expect.stringMatching(/magnt setup.*update.*skill/i),
       },
     });
   });
@@ -790,7 +790,7 @@ describe("doctor installation identity", () => {
     expect(result.identity?.skill).toMatchObject({
       state: "missing",
       remediation: expect.stringContaining(
-        "rea setup --skill-client shared --skill",
+        "magnt setup --skill-client shared --skill",
       ),
     });
     expect(result.checks).toContainEqual({
@@ -813,7 +813,7 @@ describe("doctor installation identity", () => {
             issues: [
               {
                 client: "shared",
-                path: "/home/.agents/skills/rea",
+                path: "/home/.agents/skills/magnt",
                 kind: "unreadable",
                 detail: "Selected skill copy could not be read",
               },
@@ -841,10 +841,10 @@ describe("doctor installation identity", () => {
               client: "codex",
               config_path: "/home/user/.codex/config.toml",
               command_identity: "owned",
-              command: ["/old/rea", "mcp"],
+              command: ["/old/magnt", "mcp"],
               state: "stale",
               remediation:
-                "Run rea setup to refresh this registration, then restart the client.",
+                "Run magnt setup to refresh this registration, then restart the client.",
             },
           ]),
       }),
@@ -907,7 +907,7 @@ describe("doctor scoped readiness", () => {
         client: "codex",
         config_path: "/home/user/.codex/config.toml",
         command_identity: "owned",
-        command: ["/current/rea", "mcp"],
+        command: ["/current/magnt", "mcp"],
         state: "aligned",
         remediation: null,
       },
@@ -915,9 +915,9 @@ describe("doctor scoped readiness", () => {
         client: "cursor",
         config_path: "/home/user/.cursor/mcp.json",
         command_identity: "unknown",
-        command: ["/old/rea", "mcp"],
+        command: ["/old/magnt", "mcp"],
         state: "unknown",
-        remediation: "Run rea setup to refresh this registration.",
+        remediation: "Run magnt setup to refresh this registration.",
       },
     ];
     const scoped = await runDoctor(
@@ -957,7 +957,7 @@ it("reports project-scoped client registrations in doctor identity and check det
       client: "pi",
       config_path: "/project/.pi/mcp.json",
       scope: "project",
-      command: ["/current/rea", "mcp"],
+      command: ["/current/magnt", "mcp"],
       command_identity: "owned",
       state: "aligned",
       remediation: null,
@@ -1002,7 +1002,7 @@ it("keeps a caller-selected short timeout healthy and reports its advisory as in
             client: "kimi",
             config_path: "/home/user/.kimi-code/mcp.json",
             command_identity: "owned",
-            command: ["/current/rea", "mcp"],
+            command: ["/current/magnt", "mcp"],
             state: "aligned",
             remediation: null,
             advisory: "The configured toolTimeoutMs is shorter than startup.",
@@ -1032,7 +1032,7 @@ describe("Apple Events attribution advisory", () => {
       client,
       config_path: `/fixture/home/${client}.json`,
       command_identity: "owned",
-      command: ["/current/rea", "mcp"],
+      command: ["/current/magnt", "mcp"],
       state: "aligned",
       remediation: null,
     }) satisfies ClientRegistrationStatus;
@@ -1063,7 +1063,7 @@ describe("Apple Events attribution advisory", () => {
         ok: true,
         classification: "healthy",
         detail: expect.stringContaining(
-          "npx rea-agents@latest setup --client claude_code",
+          "npx magnt@latest setup --client claude_code",
         ),
       }),
     );
@@ -1124,7 +1124,7 @@ describe("Apple Events attribution advisory", () => {
     expect(appleEventsChecks(result.checks)).toHaveLength(1);
   });
 
-  it("advises for a launcher saved in REA's user configuration that is not runnable", async () => {
+  it("advises for a launcher saved in magnt's user configuration that is not runnable", async () => {
     const providerHost = host({
       configuredHopperPath: "/saved/missing",
       executable: () => Promise.resolve(false),
@@ -1170,7 +1170,7 @@ describe("Apple Events attribution advisory", () => {
     expect(appleEventsChecks(result.checks)).toEqual([]);
   });
 
-  it("adds no advisory when the client has no REA registration", async () => {
+  it("adds no advisory when the client has no magnt registration", async () => {
     const result = await runDoctor(
       undefined,
       host({
@@ -1183,7 +1183,7 @@ describe("Apple Events attribution advisory", () => {
               command_identity: "unknown",
               command: [],
               state: "missing",
-              remediation: "Run rea setup.",
+              remediation: "Run magnt setup.",
             },
           ]),
       }),
@@ -1261,7 +1261,7 @@ describe("doctor scoped readiness", () => {
               client: "codex",
               config_path: "/home/user/.codex/config.toml",
               command_identity: "owned",
-              command: ["rea", "mcp"],
+              command: ["magnt", "mcp"],
               state: "aligned",
               remediation: null,
             },
@@ -1310,7 +1310,7 @@ describe("doctor scoped readiness", () => {
       )?.remediation;
       expect(advice).toContain(`on ${architecture}`);
       expect(advice).not.toMatch(/Ghidra|IDA/);
-      expect(advice).not.toContain("Run rea setup to install Hopper");
+      expect(advice).not.toContain("Run magnt setup to install Hopper");
     },
   );
 
@@ -1401,7 +1401,7 @@ describe("doctor scoped readiness", () => {
 
 describe("doctor Linux and Hopper discovery", () => {
   it("accepts an officially supported Linux distribution", async () => {
-    const path = "/home/user/.local/share/rea/hopper/bin/Hopper";
+    const path = "/home/user/.local/share/magnt/hopper/bin/Hopper";
     const result = await runDoctor(
       undefined,
       host({
@@ -1509,7 +1509,7 @@ describe("doctor Linux and Hopper discovery", () => {
     expect(hopper?.remediation).toContain("does not run on Windows");
     expect(hopper?.remediation).toContain("set up IDA");
     expect(hopper?.remediation).not.toContain(
-      "Run rea setup to install Hopper",
+      "Run magnt setup to install Hopper",
     );
   });
   it("sends a supported macOS host to the Hopper installer", async () => {
@@ -1526,7 +1526,7 @@ describe("doctor Linux and Hopper discovery", () => {
     ).toBe(
       toolSetupRemediation(
         "hopper",
-        "Run rea setup to install Hopper, or set HOPPER_LAUNCHER_PATH.",
+        "Run magnt setup to install Hopper, or set HOPPER_LAUNCHER_PATH.",
       ),
     );
   });
@@ -1870,73 +1870,73 @@ const PNPM_KEY_64 = "a".repeat(64);
 const PNPM_KEY_32 = "b".repeat(32);
 
 const POSIX_CACHE_SHIMS = [
-  `/__rea_doctor_fixture__/.npm/_npx/${NPX_KEY}/node_modules/.bin/rea`,
-  `/__rea_doctor_fixture__/custom-cache/dlx/${PNPM_KEY_64}/pkg/node_modules/.bin/rea`,
-  `/__rea_doctor_fixture__/pnpm-cache/dlx/${PNPM_KEY_64}/19a0bc1-1c/node_modules/.bin/rea`,
-  `/__rea_doctor_fixture__/custom-cache/dlx/${PNPM_KEY_32}/mip2flf3-5z/node_modules/.bin/rea`,
-  "/private/tmp/xfs-904b1c07/dlx-74/node_modules/.bin/rea",
-  "/private/tmp/xfs-100000000/dlx-74/node_modules/.bin/rea",
-  "/private/tmp/xfs-0a1b2c3d/rea",
-  "/private/tmp/xfs-100000000/rea",
-  "/__rea_doctor_fixture__/.bun/install/cache/.bunx-1000/rea@1.2.3/node_modules/.bin/rea",
-  "/__rea_doctor_fixture__/.bun/install/cache/.bunx-1000/@scope/rea@1.2.3/node_modules/.bin/rea",
-  "/tmp/bunx-0-rea@1.2.3/node_modules/.bin/rea",
-  "/tmp/bunx-1000-@scope/rea@1.2.3/node_modules/.bin/rea",
+  `/__rea_doctor_fixture__/.npm/_npx/${NPX_KEY}/node_modules/.bin/magnt`,
+  `/__rea_doctor_fixture__/custom-cache/dlx/${PNPM_KEY_64}/pkg/node_modules/.bin/magnt`,
+  `/__rea_doctor_fixture__/pnpm-cache/dlx/${PNPM_KEY_64}/19a0bc1-1c/node_modules/.bin/magnt`,
+  `/__rea_doctor_fixture__/custom-cache/dlx/${PNPM_KEY_32}/mip2flf3-5z/node_modules/.bin/magnt`,
+  "/private/tmp/xfs-904b1c07/dlx-74/node_modules/.bin/magnt",
+  "/private/tmp/xfs-100000000/dlx-74/node_modules/.bin/magnt",
+  "/private/tmp/xfs-0a1b2c3d/magnt",
+  "/private/tmp/xfs-100000000/magnt",
+  "/__rea_doctor_fixture__/.bun/install/cache/.bunx-1000/magnt@1.2.3/node_modules/.bin/magnt",
+  "/__rea_doctor_fixture__/.bun/install/cache/.bunx-1000/@scope/magnt@1.2.3/node_modules/.bin/magnt",
+  "/tmp/bunx-0-magnt@1.2.3/node_modules/.bin/magnt",
+  "/tmp/bunx-1000-@scope/magnt@1.2.3/node_modules/.bin/magnt",
 ] as const;
 
 const POSIX_INSTALLATIONS = [
-  "/__rea_doctor_fixture__/usr/local/bin/rea",
-  "/__rea_doctor_fixture__/opt/_npx/bin/rea",
-  "/__rea_doctor_fixture__/opt/pnpm/dlx/bin/rea",
-  "/__rea_doctor_fixture__/.bun/bin/rea",
-  "/__rea_doctor_fixture__/.yarn/bin/rea",
-  "/__rea_doctor_fixture__/src/rea/node_modules/.bin/rea",
-  `/__rea_doctor_fixture__/cache/_NPX/${NPX_KEY}/node_modules/.bin/rea`,
-  `/__rea_doctor_fixture__/cache/_npx/${NPX_KEY.toUpperCase()}/node_modules/.bin/rea`,
-  "/__rea_doctor_fixture__/cache/_npx/af752b9a0123456/node_modules/.bin/rea",
-  "/__rea_doctor_fixture__/cache/dlx/abcdef0123456789/pkg/node_modules/.bin/rea",
-  "/__rea_doctor_fixture__/opt/xfs-904b1c0/dlx-74/node_modules/.bin/rea",
-  "/__rea_doctor_fixture__/opt/tools/dlx-74/node_modules/.bin/rea",
-  "/__rea_doctor_fixture__/opt/xfs-904b1c0/rea",
-  "/__rea_doctor_fixture__/opt/xfs-904b1c0/bin/rea",
-  "/__rea_doctor_fixture__/opt/xfs-deadbeef/bin/rea",
-  "/__rea_doctor_fixture__/work/xfs-deadbeef/project/node_modules/.bin/rea",
-  "/__rea_doctor_fixture__/work/xfs-deadbeef/dlx-tools/node_modules/.bin/rea",
-  "/__rea_doctor_fixture__/work/xfs-deadbeef/node_modules/.bin/rea",
-  "/__rea_doctor_fixture__/cache\\_npx\\af752b9a01234567\\node_modules\\.bin\\rea",
+  "/__rea_doctor_fixture__/usr/local/bin/magnt",
+  "/__rea_doctor_fixture__/opt/_npx/bin/magnt",
+  "/__rea_doctor_fixture__/opt/pnpm/dlx/bin/magnt",
+  "/__rea_doctor_fixture__/.bun/bin/magnt",
+  "/__rea_doctor_fixture__/.yarn/bin/magnt",
+  "/__rea_doctor_fixture__/src/magnt/node_modules/.bin/magnt",
+  `/__rea_doctor_fixture__/cache/_NPX/${NPX_KEY}/node_modules/.bin/magnt`,
+  `/__rea_doctor_fixture__/cache/_npx/${NPX_KEY.toUpperCase()}/node_modules/.bin/magnt`,
+  "/__rea_doctor_fixture__/cache/_npx/af752b9a0123456/node_modules/.bin/magnt",
+  "/__rea_doctor_fixture__/cache/dlx/abcdef0123456789/pkg/node_modules/.bin/magnt",
+  "/__rea_doctor_fixture__/opt/xfs-904b1c0/dlx-74/node_modules/.bin/magnt",
+  "/__rea_doctor_fixture__/opt/tools/dlx-74/node_modules/.bin/magnt",
+  "/__rea_doctor_fixture__/opt/xfs-904b1c0/magnt",
+  "/__rea_doctor_fixture__/opt/xfs-904b1c0/bin/magnt",
+  "/__rea_doctor_fixture__/opt/xfs-deadbeef/bin/magnt",
+  "/__rea_doctor_fixture__/work/xfs-deadbeef/project/node_modules/.bin/magnt",
+  "/__rea_doctor_fixture__/work/xfs-deadbeef/dlx-tools/node_modules/.bin/magnt",
+  "/__rea_doctor_fixture__/work/xfs-deadbeef/node_modules/.bin/magnt",
+  "/__rea_doctor_fixture__/cache\\_npx\\af752b9a01234567\\node_modules\\.bin\\magnt",
 ] as const;
 
 const WINDOWS_CACHE_SHIMS = [
-  `C:\\__rea_doctor_fixture__\\npm-cache\\_NPX\\${NPX_KEY.toUpperCase()}\\NODE_MODULES\\.BIN\\rea.cmd`,
-  `C:\\__rea_doctor_fixture__\\pnpm-cache\\DLX\\${PNPM_KEY_64.toUpperCase()}\\PKG\\NODE_MODULES\\.BIN\\rea.cmd`,
-  `C:\\__rea_doctor_fixture__\\custom\\DLX\\${PNPM_KEY_32.toUpperCase()}\\19A0BC1-1C\\NODE_MODULES\\.BIN\\rea.CMD`,
-  "C:\\Users\\a\\AppData\\Local\\Temp\\xfs-904B1C07\\dlx-18596\\node_modules\\.bin\\rea.cmd",
-  "C:\\Users\\a\\AppData\\Local\\Temp\\xfs-904B1C07\\rea.cmd",
-  "C:\\Users\\a\\AppData\\Local\\Temp\\BUNX-501-Rea@1.2.3\\NODE_MODULES\\.BIN\\rea.CMD",
-  "C:\\Users\\a\\AppData\\Local\\Temp\\bunx-501-@Scope\\rea@1.2.3\\node_modules\\.bin\\rea.exe",
-  "C:\\__rea_doctor_fixture__\\.bun\\install\\cache\\.BUNX-1000\\@scope\\rea@1.2.3\\node_modules\\.bin\\rea.exe",
+  `C:\\__rea_doctor_fixture__\\npm-cache\\_NPX\\${NPX_KEY.toUpperCase()}\\NODE_MODULES\\.BIN\\magnt.cmd`,
+  `C:\\__rea_doctor_fixture__\\pnpm-cache\\DLX\\${PNPM_KEY_64.toUpperCase()}\\PKG\\NODE_MODULES\\.BIN\\magnt.cmd`,
+  `C:\\__rea_doctor_fixture__\\custom\\DLX\\${PNPM_KEY_32.toUpperCase()}\\19A0BC1-1C\\NODE_MODULES\\.BIN\\magnt.CMD`,
+  "C:\\Users\\a\\AppData\\Local\\Temp\\xfs-904B1C07\\dlx-18596\\node_modules\\.bin\\magnt.cmd",
+  "C:\\Users\\a\\AppData\\Local\\Temp\\xfs-904B1C07\\magnt.cmd",
+  "C:\\Users\\a\\AppData\\Local\\Temp\\BUNX-501-Rea@1.2.3\\NODE_MODULES\\.BIN\\magnt.CMD",
+  "C:\\Users\\a\\AppData\\Local\\Temp\\bunx-501-@Scope\\magnt@1.2.3\\node_modules\\.bin\\magnt.exe",
+  "C:\\__rea_doctor_fixture__\\.bun\\install\\cache\\.BUNX-1000\\@scope\\magnt@1.2.3\\node_modules\\.bin\\magnt.exe",
 ] as const;
 
 const WINDOWS_FORWARD_SLASH_SHIMS = [
-  `C:/__rea_doctor_fixture__/npm-cache/_NPX/${NPX_KEY.toUpperCase()}/NODE_MODULES/.BIN/rea.cmd`,
-  `C:/__rea_doctor_fixture__/custom-cache/dlx/${PNPM_KEY_32}/mip2flf3-5z/node_modules/.bin/rea.cmd`,
-  "C:/Users/a/AppData/Local/Temp/xfs-904B1C07/dlx-18596/node_modules/.bin/rea.cmd",
-  "C:/Users/a/AppData/Local/Temp/xfs-904B1C07/rea.cmd",
-  "C:/Users/a/AppData/Local/Temp/bunx-501-Rea@1.2.3/node_modules/.bin/rea.exe",
-  "C:/__rea_doctor_fixture__/.bun/install/cache/.BUNX-1000/@scope/rea@1.2.3/node_modules/.bin/rea.exe",
+  `C:/__rea_doctor_fixture__/npm-cache/_NPX/${NPX_KEY.toUpperCase()}/NODE_MODULES/.BIN/magnt.cmd`,
+  `C:/__rea_doctor_fixture__/custom-cache/dlx/${PNPM_KEY_32}/mip2flf3-5z/node_modules/.bin/magnt.cmd`,
+  "C:/Users/a/AppData/Local/Temp/xfs-904B1C07/dlx-18596/node_modules/.bin/magnt.cmd",
+  "C:/Users/a/AppData/Local/Temp/xfs-904B1C07/magnt.cmd",
+  "C:/Users/a/AppData/Local/Temp/bunx-501-Rea@1.2.3/node_modules/.bin/magnt.exe",
+  "C:/__rea_doctor_fixture__/.bun/install/cache/.BUNX-1000/@scope/magnt@1.2.3/node_modules/.bin/magnt.exe",
 ] as const;
 
 const WINDOWS_INSTALLATIONS = [
-  "C:\\__rea_doctor_fixture__\\nodejs\\rea.cmd",
-  "C:\\__rea_doctor_fixture__\\_npx\\bin\\rea.cmd",
-  "C:\\__rea_doctor_fixture__\\pnpm\\dlx\\bin\\rea.cmd",
-  "C:\\__rea_doctor_fixture__\\.bun\\bin\\rea.exe",
-  "C:\\__rea_doctor_fixture__\\.yarn\\bin\\rea.cmd",
-  "D:\\__rea_doctor_fixture__\\src\\rea\\node_modules\\.bin\\rea.cmd",
-  "C:\\__rea_doctor_fixture__\\tools\\xfs-DEADBEEF\\bin\\rea.cmd",
-  "C:\\__rea_doctor_fixture__\\work\\xfs-DEADBEEF\\project\\node_modules\\.bin\\rea.cmd",
-  "C:\\__rea_doctor_fixture__\\work\\xfs-DEADBEEF\\dlx-tools\\node_modules\\.bin\\rea.cmd",
-  "C:\\__rea_doctor_fixture__\\work\\xfs-DEADBEEF\\node_modules\\.bin\\rea.cmd",
+  "C:\\__rea_doctor_fixture__\\nodejs\\magnt.cmd",
+  "C:\\__rea_doctor_fixture__\\_npx\\bin\\magnt.cmd",
+  "C:\\__rea_doctor_fixture__\\pnpm\\dlx\\bin\\magnt.cmd",
+  "C:\\__rea_doctor_fixture__\\.bun\\bin\\magnt.exe",
+  "C:\\__rea_doctor_fixture__\\.yarn\\bin\\magnt.cmd",
+  "D:\\__rea_doctor_fixture__\\src\\magnt\\node_modules\\.bin\\magnt.cmd",
+  "C:\\__rea_doctor_fixture__\\tools\\xfs-DEADBEEF\\bin\\magnt.cmd",
+  "C:\\__rea_doctor_fixture__\\work\\xfs-DEADBEEF\\project\\node_modules\\.bin\\magnt.cmd",
+  "C:\\__rea_doctor_fixture__\\work\\xfs-DEADBEEF\\dlx-tools\\node_modules\\.bin\\magnt.cmd",
+  "C:\\__rea_doctor_fixture__\\work\\xfs-DEADBEEF\\node_modules\\.bin\\magnt.cmd",
 ] as const;
 
 const listedLaunchers = (
@@ -1970,8 +1970,8 @@ const installationsFrom = (
       execFileOutput: (command, arguments_) => {
         const listed =
           platform === "win32"
-            ? command === "where" && arguments_.join(" ") === "rea"
-            : command === "which" && arguments_.join(" ") === "-a rea";
+            ? command === "where" && arguments_.join(" ") === "magnt"
+            : command === "which" && arguments_.join(" ") === "-a magnt";
         return Promise.resolve(
           listed
             ? { ...silentCommand, stdout: lines.join("\n") }
@@ -1988,7 +1988,7 @@ describe("doctor installation count", () => {
       host({
         installationLaunchers: () =>
           Promise.resolve(
-            ["rea", "rea.cmd"].map((name) => ({
+            ["magnt", "magnt.cmd"].map((name) => ({
               path: `C:\\npm\\${name}`,
               installation: "c:\\npm",
             })),
@@ -1996,7 +1996,7 @@ describe("doctor installation count", () => {
       }),
     );
     expect(result.identity?.installations).toEqual({
-      paths: ["C:\\npm\\rea", "C:\\npm\\rea.cmd"],
+      paths: ["C:\\npm\\magnt", "C:\\npm\\magnt.cmd"],
       state: "single",
     });
   });

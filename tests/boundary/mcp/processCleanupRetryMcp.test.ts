@@ -24,7 +24,7 @@ import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 import { linkFixtureClient } from "../../support/mcp/mcpFixture.js";
 
 const createTemporaryRoot = (): Promise<string> =>
-  createTestTempDirectory("rea-mcp-process-cleanup-retry-");
+  createTestTempDirectory("magnt-mcp-process-cleanup-retry-");
 
 const cleanupOptions = (
   root: string,

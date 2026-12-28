@@ -18,7 +18,7 @@ import {
 } from "../../support/process/processFixture.js";
 
 const chromeExecutable = [
-  process.env.REA_BROWSER_EXECUTABLE,
+  process.env.MAGNT_BROWSER_EXECUTABLE,
   "/usr/bin/google-chrome-stable",
   "/usr/bin/google-chrome",
   "/usr/bin/chromium",
@@ -66,7 +66,9 @@ const inspectChromePage = async ({
   let stderr = "";
   const child = processes.spawn(executable, [
     "--headless=new",
-    ...(process.env.REA_BROWSER_NO_SANDBOX === "true" ? ["--no-sandbox"] : []),
+    ...(process.env.MAGNT_BROWSER_NO_SANDBOX === "true"
+      ? ["--no-sandbox"]
+      : []),
     "--remote-debugging-address=127.0.0.1",
     "--remote-debugging-port=0",
     `--user-data-dir=${profile}`,

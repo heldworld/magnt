@@ -207,7 +207,7 @@ process.stdin.on("data", chunk => {
   await chmod(provider, 0o700);
   const manager = new GdbSessionManager({
     platform: "linux",
-    environment: { REA_GDB_COMMAND: provider },
+    environment: { MAGNT_GDB_COMMAND: provider },
     spawnProcess: owner.spawnProcess,
     ...options,
   });

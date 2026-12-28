@@ -350,14 +350,14 @@ cliTest(
     const transport = new StdioClientTransport({
       command: process.execPath,
       args: [
-        fileURLToPath(new URL("../../../scripts/rea.mjs", import.meta.url)),
+        fileURLToPath(new URL("../../../scripts/magnt.mjs", import.meta.url)),
         "mcp",
       ],
       cwd: root,
       env: {
         PATH: process.env.PATH ?? "",
         HOME: root,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
       },
       stderr: "pipe",
     });
@@ -466,7 +466,7 @@ cliTest(
     const relativeCli = await cli.run({
       arguments: ["compare", "left.json", "right.json", "--json"],
       cwd: root,
-      environment: { HOME: root, REA_LOG_LEVEL: "silent" },
+      environment: { HOME: root, MAGNT_LOG_LEVEL: "silent" },
     });
     expect(relativeCli.exitCode).toBe(0);
     const compared = bundleComparisonResultSchema.parse(relativeCli.json);

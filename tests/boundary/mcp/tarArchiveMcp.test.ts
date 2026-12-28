@@ -24,7 +24,7 @@ it("opens, inventories and extracts gzip tar with a long comment through MCP", a
     withGzipComment(gzipTarFixture(RELEASE_TAR_MEMBERS), "C".repeat(14000)),
   );
   const { call } = await connectLocalToolsMcp({
-    REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
   });
   let outputRoot: string | undefined;
   try {

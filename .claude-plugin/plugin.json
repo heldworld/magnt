@@ -1,5 +1,5 @@
 {
-  "name": "rea",
+  "name": "magnt",
   "version": "7.1.0",
   "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
   "author": {
@@ -17,7 +17,7 @@
   ],
   "skills": "./skills",
   "mcpServers": {
-    "rea": {
+    "magnt": {
       "command": "node",
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-mcp-launcher.mjs",
@@ -25,5 +25,5 @@
       ]
     }
   },
-  "icon": "./assets/rea-plugin.png"
+  "icon": "./assets/magnt-plugin.png"
 }

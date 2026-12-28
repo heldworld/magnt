@@ -9,7 +9,7 @@ export const EVTX_ARCHIVE_MAX_DIAGNOSTICS = 10_000;
 export const EVTX_ARCHIVE_OPERATION = "inspect_evtx_archive" as const;
 export const EVTX_ARCHIVE_PROVIDER = {
   id: "rea-evtx-archive",
-  name: "REA offline Windows event log inventory",
+  name: "magnt offline Windows event log inventory",
   version: "1",
 } as const;
 

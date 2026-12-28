@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import java.io.ByteArrayInputStream;
 import java.io.PrintWriter;
@@ -91,7 +91,7 @@ public final class ReaFileOffsetSourceProbe extends HeadlessScript {
         descriptorFile.toFile().deleteOnExit();
         for (String invalid : new String[] { "-1", "1.5", "9007199254740992", "true" }) {
             Files.writeString(descriptorFile, descriptorWithBase(invalid));
-            rejected(readDescriptor, null, "REA session descriptor is invalid", descriptorFile);
+            rejected(readDescriptor, null, "magnt session descriptor is invalid", descriptorFile);
         }
         Files.writeString(descriptorFile, descriptorWithBase("16384"));
         Object descriptor = readDescriptor.invoke(null, descriptorFile);
@@ -127,11 +127,11 @@ public final class ReaFileOffsetSourceProbe extends HeadlessScript {
         memory.createInitializedBlock("duplicate", toAddr(0x140201000L), duplicate, 0x200, 0x200, false);
         rejectedCode(resolve, bridge, "file_offset_ambiguous", "multiple loaded mappings",
             "file-offset:0x210", new JsonObject());
-        println("REA_FILE_OFFSET_SOURCE_OK foreign/partial/uninitialized/unmapped rejected; original round trip; duplicate ambiguity; injected backend failure context retained");
+        println("MAGNT_FILE_OFFSET_SOURCE_OK foreign/partial/uninitialized/unmapped rejected; original round trip; duplicate ambiguity; injected backend failure context retained");
     }
 
     private String descriptorWithBase(String base) {
-        return "{\"transport\":\"unix-socket\",\"endpoint_path\":\"/tmp/rea.sock\",\"token\":\"t\","
+        return "{\"transport\":\"unix-socket\",\"endpoint_path\":\"/tmp/magnt.sock\",\"token\":\"t\","
             + "\"run_id\":\"r\",\"target_sha256\":\"" + "a".repeat(64) + "\",\"provider_version\":\"12.2\","
             + "\"profile_digest\":\"p\",\"target_file_offset_base\":" + base + "}";
     }

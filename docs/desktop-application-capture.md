@@ -1,6 +1,6 @@
 # Desktop application capture
 
-`rea capture-desktop-application` launches an installed Linux desktop
+`magnt capture-desktop-application` launches an installed Linux desktop
 application, watches it while a person or a driver uses it, and records what
 it is, which windows it opened and how the files under the home directory
 changed. The result is the starting point for turning the application into an
@@ -15,7 +15,7 @@ as private data and keep it local.
 ## Host support
 
 Capture runs on Linux with an X11 display: `DISPLAY` must be set, and `xprop`
-(from `x11-utils`) must be installed, or `REA_XPROP_COMMAND` must name it.
+(from `x11-utils`) must be installed, or `MAGNT_XPROP_COMMAND` must name it.
 The window manager must support the EWMH client list (`_NET_CLIENT_LIST`,
 listed in `_NET_SUPPORTED`), as xfwm4, Mutter, KWin and Openbox do; without it
 the capture is refused, because no window could be seen. A supported list that
@@ -29,8 +29,8 @@ Name the application by its desktop entry id, the entry's absolute path, or an
 executable:
 
 ```sh
-rea capture-desktop-application --desktop-entry org.xfce.mousepad --output ./mousepad-capture
-rea capture-desktop-application --executable gnucash --argument /home/ada/books.gnucash --output ./gnucash-capture
+magnt capture-desktop-application --desktop-entry org.xfce.mousepad --output ./mousepad-capture
+magnt capture-desktop-application --executable gnucash --argument /home/ada/books.gnucash --output ./gnucash-capture
 ```
 
 Desktop entries are looked up in `$XDG_DATA_HOME/applications` and then each
@@ -65,15 +65,15 @@ individual variables. Assignments in the command are applied afterward.
 The short options can be combined, as in `env -iC /path/to/work app`.
 Inventory uses the resulting XDG roots and the Linux system search path
 when the prefix leaves `PATH` unset. For a direct launch that removes
-the inherited `HOME`, REA uses an absolute replacement if provided.
+the inherited `HOME`, magnt uses an absolute replacement if provided.
 Otherwise it reports that the application's default home paths are
 unknown and still discovers state in explicitly set absolute XDG roots.
-Use `--state-path` to include other known paths. During capture, REA
+Use `--state-path` to include other known paths. During capture, magnt
 passes its run token after the prefix's assignments so it can still
 identify the app's processes after the launcher exits.
 
 A nested desktop file uses a dashed ID: `vendor/app.desktop` has ID
-`vendor-app`. REA checks path spellings that can encode that ID within each
+`vendor-app`. magnt checks path spellings that can encode that ID within each
 XDG root before trying the next root. Unrelated directories do not affect
 selection. If an applicable path cannot be examined or the bounded search
 cannot establish absence, capture reports an incomplete desktop-entry search
@@ -89,7 +89,7 @@ beside a running instance can hand off to it, and that instance's unsaved
 state would be missing from the baseline. It then records the starting state,
 launches the application in its own process group with a run token in its
 environment, and reads commands from stdin, one per line. The application gets
-REA's environment without the `AGENTENV_*` variables an agent environment sets,
+magnt's environment without the `AGENTENV_*` variables an agent environment sets,
 such as its control token: an app the exported computer launches never has
 them, and an app captured inside a computer must not hold a credential to it.
 It also gets `LIBC_FATAL_STDERR_=1`, so glibc writes a fatal error, such as
@@ -102,7 +102,7 @@ that exits at launch reports it.
 | any other text except `stop`                | Record a checkpoint named by that text                      |
 | `stop`, or the end of stdin                 | Record a final checkpoint, close the application and finish |
 
-REA trims leading and trailing whitespace from each line before it
+magnt trims leading and trailing whitespace from each line before it
 interprets it. A line whose trimmed text is `stop` ends the session;
 surrounding whitespace does not make it a checkpoint name.
 `checkpoint  saved file` records the name `saved file`, and the text after
@@ -148,7 +148,7 @@ window title seen so far come first, then files named exactly by
 files under a selected folder, files in its state directories, and other
 files. Caches and WebKit, Chromium, or QtWebEngine storage come last unless
 a window title or exact selection gives them higher priority. Within each
-group, REA sorts by full path before shortening paths under the home directory.
+group, magnt sorts by full path before shortening paths under the home directory.
 `more_changed_files` counts the files beyond the first ten. Listing caches
 last helps keep a saved document in the list when the application rewrites
 dozens of cache files on save.
@@ -228,7 +228,7 @@ origin (`o=`) apt reports for each source in `source_origins`, such as `Ubuntu`
 for the Ubuntu archive and its mirrors or `LP-PPA-<name>` for a PPA; an empty
 source list means apt reports no source for the installed version.
 `package_lists_present` reports whether the lists are present. It is `null`
-when REA cannot read the lists directory. apt's lists folder,
+when magnt cannot read the lists directory. apt's lists folder,
 and the trusted keys below, are where `apt-config` resolves
 `Dir::State::Lists`, `Dir::Etc::TrustedParts` and `Dir::Etc::Trusted` under
 `Dir`, so an `APT_CONFIG` file that moves them is followed: on a computer
@@ -271,7 +271,7 @@ suite is `./` (Typora's `deb https://downloads.typora.io/linux ./`) or `/`
 `arch=` or `Architectures:` restriction, empty when it has none), `release`,
 the release's Suite (apt's `a=`) or else its Codename, and the key that signs
 it. A user name or password in an entry's URI (`https://user:password@host/…`)
-is never recorded: REA removes it from every URI it reads, in the sources file
+is never recorded: magnt removes it from every URI it reads, in the sources file
 and in `apt-get indextargets` and `apt-cache policy` output alike, so entries
 match whether or not apt prints it, and sets `uri_credentials_removed` on a repository whose URI held
 one (a capture written before this was recorded omits the field). The key is
@@ -282,16 +282,16 @@ parts folder and its trusted keyring, and each is checked with
 beside its index in apt's lists folder. A deb822 entry whose `Signed-By` field
 holds the armored key itself, as `add-apt-repository ppa:<owner>/<name>`
 writes it on Ubuntu 24.04, has that key as its only candidate, as apt trusts
-no other for it: REA reads the field's continuation lines as deb822 writes
+no other for it: magnt reads the field's continuation lines as deb822 writes
 them, a `.` line standing for an empty one, from the key block's `BEGIN` line
 to its last `END` line, and records the key's path as the entry's sources
 file. A fingerprint restriction in `Signed-By` leaves `signing_key` null.
-The reason names the restriction that REA could not verify. A key counts
+The reason names the restriction that magnt could not verify. A key counts
 when gpgv reports a valid signature by it and no bad,
 expired, revoked or unverifiable signature by it, whatever gpgv's exit status:
 a release also signed by a key the host lacks makes gpgv fail. Each candidate
 is copied, an armored key decoded to a binary keyring, into a private
-temporary folder that is removed afterwards; a folder REA cannot remove
+temporary folder that is removed afterwards; a folder magnt cannot remove
 fails the capture with the folder as its cleanup resource. The key that
 verifies is recorded in `signing_key` with its path,
 SHA-256, format (`binary` or `armored`) and primary fingerprint, and its bytes
@@ -310,7 +310,7 @@ Unless the installed version comes from the Ubuntu 24.04 archive, so for a
 vendor repository's package and for a local install that no apt source lists,
 `library_packages` lists the packages that own the shared libraries the
 executable loads at start; the walk runs beside the repository check, and not
-at all for an archive package, whose export does not use it. REA reads
+at all for an archive package, whose export does not use it. magnt reads
 DT_NEEDED from the resolved executable and from each library it finds, and
 looks each soname up as ld.so does: in the RPATH of the needing image and of
 each image up its chain of loaders to the executable when the needing image
@@ -354,7 +354,7 @@ physical target is an ownership fallback when the leaf has no known owner.
 A library is app-contained only when its required leaf and physical target are
 inside the application's folder and its required lookup aliases are captured
 there as well.
-A combination with another dollar expression that REA does not expand remains
+A combination with another dollar expression that magnt does not expand remains
 unresolved with a reason, rather than selecting a literal token-named file.
 Each candidate's ELF machine, class and byte order must match the
 needing image before it is selected or its dependencies are walked. A foreign
@@ -363,7 +363,7 @@ cache architecture flag alone does not establish compatibility. If a candidate's
 identity cannot be read, that lookup stays unresolved, without selecting its
 package or guessing that a later candidate would load. A compatible identity
 remains available if a later header or dependency-table check fails; its package
-is retained with an incompleteness reason. REA asks `dpkg-query -S` for the
+is retained with an incompleteness reason. magnt asks `dpkg-query -S` for the
 packages supplying external libraries and their required links. The inventory
 lists each unowned path once and omits the application's own package. One batched
 `apt-cache policy` then keeps only the packages the Ubuntu 24.04 archive or a
@@ -388,7 +388,7 @@ that could not finish is not proof that no package owns them. Completed batches
 retain their package and unowned-library facts. Paths containing package-query
 pattern characters stay unknown unless another candidate identifies an owner.
 
-A sources file, key or library whose handle REA cannot close fails the capture
+A sources file, key or library whose handle magnt cannot close fails the capture
 with the file as its cleanup resource. When the repository check and the
 library walk both fail, the capture reports both failures and every folder or
 file either could not release.
@@ -396,7 +396,7 @@ file either could not release.
 An application installed from a `.deb` file you downloaded, such as VariCAD
 from varicad.com, has no apt source a computer could install it from. Name
 that file with `--package-file` so the export can have the computer download
-it instead. REA reads the file's control fields with
+it instead. magnt reads the file's control fields with
 `dpkg-deb --field FILE Package Version Architecture Depends Pre-Depends`, and
 when its Package, Version and Architecture are the installed package's, it
 reads the file once more for its SHA-256 and size and records `package_file`:
@@ -417,7 +417,7 @@ these facts are kept.
 
 Snaps, flatpaks and
 AppImages are recognised from their paths, and flatpaks also from a
-`flatpak run` launch. REA reads the application ID from the first operand
+`flatpak run` launch. magnt reads the application ID from the first operand
 after Flatpak's options and their values. For example,
 `app/org.example.Notes/x86_64/stable` identifies `org.example.Notes`.
 An explicit `runtime/` reference supplies no application ID.
@@ -493,7 +493,7 @@ existing directory completely; differences under a directory that could not be
 listed, or that a truncated walk did not reach, are counted as unconfirmed
 instead. A walk does not enter a directory on another filesystem than its
 root, such as an NFS, sshfs or other FUSE mount under the home directory; the
-limitations list each such mount point. At baseline, REA selects observed
+limitations list each such mount point. At baseline, magnt selects observed
 regular files under the content roots for retention. Later checkpoints select
 observed regular-file versions that changed. A deleted file has no new version
 to retain. A change records the file's type, size, mode,
@@ -547,7 +547,7 @@ header or dynamic table. Values must be positive safe integers. A budget refusal
 names the field that needs headroom; partial package facts and unresolved
 coverage remain visible. A table whose declared range extends past the file
 is reported as truncated before the table budget is applied. The policy applies
-during this capture's admission, without restarting REA, and explicit selections
+during this capture's admission, without restarting magnt, and explicit selections
 are retained in Evidence. Raising content retention or a worker heap does not
 raise these inventory budgets.
 Choosing a new capture still launches the selected application; changing these

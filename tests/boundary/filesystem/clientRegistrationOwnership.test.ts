@@ -23,7 +23,7 @@ const ownedLauncher = [
 const codexSource = (invalid: string): string =>
   [
     'caller_root = "keep"',
-    "[mcp_servers.rea]",
+    "[mcp_servers.magnt]",
     `command = "${ownedLauncher[0]}"`,
     `args = ${JSON.stringify(ownedLauncher.slice(1))}`,
     invalid,
@@ -64,7 +64,7 @@ it.each([
       caller_root: "keep",
       mcp: {
         servers: {
-          rea: {
+          magnt: {
             type: "local",
             command: [...ownedLauncher],
             environment: { CALLER_SETTING: 42 },
@@ -87,7 +87,7 @@ it.each([
       caller_root: "keep",
       mcp: {
         servers: {
-          rea: {
+          magnt: {
             type: "remote",
             url: "https://caller.example/mcp",
             command: [...ownedLauncher],
@@ -137,12 +137,12 @@ it.each([
       expect(sample.parse(await readFile(configPath, "utf8"))).toEqual(
         sample.remaining,
       );
-      expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(
+      expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(
         sample.source,
       );
       expect((await readdir(dirname(configPath))).sort()).toEqual([
         basename(configPath),
-        `${basename(configPath)}.rea.backup`,
+        `${basename(configPath)}.magnt.backup`,
       ]);
     } finally {
       expect(await host.close?.()).toBeUndefined();
@@ -151,9 +151,9 @@ it.each([
 );
 
 it.each([
-  ["rea", "restore the launcher at its original path"],
-  ["rea-agents", "restore the launcher at its original path"],
-  ["another-tool", "not REA-owned"],
+  ["magnt", "restore the launcher at its original path"],
+  ["magnt", "restore the launcher at its original path"],
+  ["another-tool", "not magnt-owned"],
 ])(
   "explains a retained registration for %s without changing it",
   async (binary, detail) => {
@@ -165,7 +165,7 @@ it.each([
         : join(home, ".nix-profile", "bin", binary);
     const source = JSON.stringify({
       mcpServers: {
-        rea: { command, args: ["mcp"] },
+        magnt: { command, args: ["mcp"] },
         peer: { command: "peer", args: [] },
       },
     });
@@ -186,11 +186,11 @@ it.each([
       });
       if (binary !== "another-tool") {
         expect(result.detail).toContain("could not verify");
-        expect(result.detail).toContain("rea uninstall");
+        expect(result.detail).toContain("magnt uninstall");
         expect(result.detail).not.toContain(command);
       }
       expect(await readFile(configPath, "utf8")).toBe(source);
-      expect(await readdir(home)).not.toContain(".claude.json.rea.backup");
+      expect(await readdir(home)).not.toContain(".claude.json.magnt.backup");
     } finally {
       expect(await host.close?.()).toBeUndefined();
     }
@@ -201,13 +201,13 @@ const currentCommand = currentClientRegistrationCommand({
   platform: process.platform,
 });
 const currentScript = currentCommand[1]!;
-const reaManifest = { name: "rea-agents", bin: { rea: "scripts/rea.mjs" } };
+const reaManifest = { name: "magnt", bin: { magnt: "scripts/magnt.mjs" } };
 
 const installPackage = async (
   root: string,
   manifest: Readonly<Record<string, unknown>> | string,
 ): Promise<string> => {
-  const script = join(root, "scripts", "rea.mjs");
+  const script = join(root, "scripts", "magnt.mjs");
   await mkdir(dirname(script), { recursive: true });
   await writeFile(script, "");
   await writeFile(
@@ -230,7 +230,7 @@ describe("saved launcher ownership", () => {
     const [command, script] = await launch(home);
     const original = JSON.stringify({
       mcpServers: {
-        rea: { command, args: [script, "mcp"], env: { CUSTOM: "keep" } },
+        magnt: { command, args: [script, "mcp"], env: { CUSTOM: "keep" } },
         peer: { command: "peer" },
       },
     });
@@ -247,12 +247,12 @@ describe("saved launcher ownership", () => {
     return path;
   };
   const npx = ["npm-cache", "_npx", "af752b90495482d7", "node_modules"];
-  const cli = ["rea-agents", "scripts", "rea.mjs"];
-  const installed = "another installed rea-agents package or runtime";
+  const cli = ["magnt", "scripts", "magnt.mjs"];
+  const installed = "another installed magnt package or runtime";
   const npxRemoved =
-    "npx cache entry that npm has removed. Run npx rea-agents@latest setup";
+    "npx cache entry that npm has removed. Run npx magnt@latest setup";
   const bunRemoved =
-    "The saved REA launcher has disappeared from the Bun cache. Run npx rea-agents@latest setup";
+    "The saved magnt launcher has disappeared from the Bun cache. Run npx magnt@latest setup";
 
   it.each([
     ["this script under another runtime", "other", undefined, installed],
@@ -261,17 +261,22 @@ describe("saved launcher ownership", () => {
     ["another package whose Node is gone", "removed", "installed", installed],
     ["a removed npx entry", "current", [...npx, ...cli], npxRemoved],
     ["a removed npx entry and Node", "removed", [...npx, ...cli], npxRemoved],
-    ["a removed npx rea alias", "removed", [...npx, ".bin", "rea"], npxRemoved],
     [
-      "a removed npx rea-agents alias",
+      "a removed npx magnt alias",
+      "removed",
+      [...npx, ".bin", "magnt"],
+      npxRemoved,
+    ],
+    [
+      "a removed npx magnt alias",
       "current",
-      [...npx, ".bin", "rea-agents"],
+      [...npx, ".bin", "magnt"],
       npxRemoved,
     ],
     [
       "a removed temporary Bun entry",
       "removed",
-      ["bunx-501-rea-agents@latest", "node_modules", ...cli],
+      ["bunx-501-magnt@latest", "node_modules", ...cli],
       bunRemoved,
     ],
     [
@@ -282,7 +287,7 @@ describe("saved launcher ownership", () => {
         "install",
         "cache",
         ".bunx-501",
-        "rea-agents@7.1.0",
+        "magnt@7.1.0",
         "node_modules",
         ...cli,
       ],
@@ -297,7 +302,7 @@ describe("saved launcher ownership", () => {
           ? currentScript
           : script === "installed"
             ? await installPackage(
-                join(home, "node_modules", "rea-agents"),
+                join(home, "node_modules", "magnt"),
                 reaManifest,
               )
             : join(home, ...script),
@@ -310,7 +315,7 @@ describe("saved launcher ownership", () => {
       expect((await file.setup()).status).toBe("configured");
       expect(JSON.parse(await file.read())).toMatchObject({
         mcpServers: {
-          rea: {
+          magnt: {
             command: process.execPath,
             args: [currentScript, "mcp"],
             env: { CUSTOM: "keep" },
@@ -338,21 +343,21 @@ describe("saved launcher ownership", () => {
   it.each([
     [
       "another package name",
-      ["node_modules", "rea-agents"],
+      ["node_modules", "magnt"],
       { ...reaManifest, name: "other-agents" },
       "foreign",
     ],
-    ["a source checkout", ["checkout", "rea-agents"], reaManifest, "foreign"],
+    ["a source checkout", ["checkout", "magnt"], reaManifest, "foreign"],
     [
       "a different CLI script",
-      ["node_modules", "rea-agents"],
-      { ...reaManifest, bin: { rea: "scripts/other.mjs" } },
+      ["node_modules", "magnt"],
+      { ...reaManifest, bin: { magnt: "scripts/other.mjs" } },
       "foreign",
     ],
     [
-      "an unparseable REA manifest",
-      ["node_modules", "rea-agents"],
-      '{"name":"rea-agents",',
+      "an unparseable magnt manifest",
+      ["node_modules", "magnt"],
+      '{"name":"magnt",',
       "unknown",
     ],
   ] as const)(
@@ -372,21 +377,24 @@ describe("saved launcher ownership", () => {
     ["a global install", ["lib", "node_modules", ...cli]],
     [
       "a non-npx cache key",
-      ["_npx", "af752b90", "node_modules", ".bin", "rea"],
+      ["_npx", "af752b90", "node_modules", ".bin", "magnt"],
     ],
-    ["another package in npx", [...npx, "other-agents", "scripts", "rea.mjs"]],
+    [
+      "another package in npx",
+      [...npx, "other-agents", "scripts", "magnt.mjs"],
+    ],
     ["another bin in npx", [...npx, ".bin", "other"]],
     [
-      "a REA dependency of another bunx package",
+      "a magnt dependency of another bunx package",
       ["bunx-501-other-agents@latest", "node_modules", ...cli],
     ],
     [
-      "a REA alias of another bunx package",
-      ["bunx-501-other-agents@latest", "node_modules", ".bin", "rea"],
+      "a magnt alias of another bunx package",
+      ["bunx-501-other-agents@latest", "node_modules", ".bin", "magnt"],
     ],
     [
-      "another bin in a REA bunx package",
-      ["bunx-501-rea-agents@latest", "node_modules", ".bin", "other"],
+      "another bin in a magnt bunx package",
+      ["bunx-501-magnt@latest", "node_modules", ".bin", "other"],
     ],
   ])("refuses to replace a removed launcher of %s", async (_label, script) => {
     await expectRefusal(
@@ -403,7 +411,7 @@ describe("saved launcher ownership", () => {
     async () => {
       await expectRefusal(
         await registered(async (home) => {
-          const root = join(home, "pkg", "node_modules", "rea-agents");
+          const root = join(home, "pkg", "node_modules", "magnt");
           await installPackage(root, reaManifest);
           await mkdir(join(root, "lib"));
           await installPackage(join(home, "foreign"), { name: "foreign" });
@@ -414,7 +422,7 @@ describe("saved launcher ownership", () => {
           );
           return [
             await runtime(home, "other"),
-            `${home}/foreign/link/../scripts/rea.mjs`,
+            `${home}/foreign/link/../scripts/magnt.mjs`,
           ];
         }),
         "unknown",

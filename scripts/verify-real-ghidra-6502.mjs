@@ -41,8 +41,8 @@ if (process.env.GHIDRA_INSTALL_DIR === undefined)
   );
 const run = createVerifierRun();
 const root = fileURLToPath(new URL("..", import.meta.url));
-const ca65 = process.env.REA_CA65 ?? "ca65";
-const ld65 = process.env.REA_LD65 ?? "ld65";
+const ca65 = process.env.MAGNT_CA65 ?? "ca65";
+const ld65 = process.env.MAGNT_LD65 ?? "ld65";
 const toolchain = {};
 let workspaceFixture;
 const commands = await createVerifierCommands();
@@ -85,15 +85,15 @@ const workspace = workspaceFixture.path;
 const runtime = join(workspace, "runtime");
 const path = join(workspace, "image.bin");
 const object = join(workspace, "image.o");
-const entrypoint = join(root, "scripts", "rea.mjs");
+const entrypoint = join(root, "scripts", "magnt.mjs");
 const env = {
   ...process.env,
   TMPDIR: runtime,
   TMP: runtime,
   TEMP: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_PROCESS_RUN_ID: run.run_id,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
 };
 const { client, transport, readStderr } = createGhidraVerifierMcpSession(
   entrypoint,
@@ -454,7 +454,7 @@ await withVerifierFixture(workspaceFixture, async () => {
             diagnostics: {
               failure_kind: "start",
               failure_message: "Ghidra target snapshot failed admission",
-              failure_cause: { code: "ERR_REA_WINDOWS_NATIVE" },
+              failure_cause: { code: "ERR_MAGNT_WINDOWS_NATIVE" },
             },
           },
         });

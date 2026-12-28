@@ -109,8 +109,8 @@ const fixture = async (
   const provider = new PcapProvider({
     platform: "linux",
     environment: {
-      REA_TSHARK_COMMAND: tools.tshark,
-      REA_CAPINFOS_COMMAND: tools.capinfos,
+      MAGNT_TSHARK_COMMAND: tools.tshark,
+      MAGNT_CAPINFOS_COMMAND: tools.capinfos,
     },
     launcher,
     artifactReader,
@@ -165,8 +165,8 @@ const probeCleanupFixture = async (rereadCloseFailure = false) => {
   const provider = new PcapProvider({
     platform: "linux",
     environment: {
-      REA_TSHARK_COMMAND: tools.tshark,
-      REA_CAPINFOS_COMMAND: tools.capinfos,
+      MAGNT_TSHARK_COMMAND: tools.tshark,
+      MAGNT_CAPINFOS_COMMAND: tools.capinfos,
     },
     launcher,
     artifactReader,

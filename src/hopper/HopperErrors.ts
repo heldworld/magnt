@@ -103,15 +103,15 @@ export type HopperLauncherOutcome = {
 };
 
 const HOPPER_STARTUP_CHECKS =
-  'Review details.launcher and check Hopper for ongoing initial analysis or a pending loader, demo, or license dialog. On macOS, if Hopper shows "Python is Unavailable" or logs "Cannot execute Python script", run rea doctor --provider hopper to check PythonPath and installed frameworks. A script can fail even after Python loads. Keep Hopper\'s script error output for diagnosis.';
+  'Review details.launcher and check Hopper for ongoing initial analysis or a pending loader, demo, or license dialog. On macOS, if Hopper shows "Python is Unavailable" or logs "Cannot execute Python script", run magnt doctor --provider hopper to check PythonPath and installed frameworks. A script can fail even after Python loads. Keep Hopper\'s script error output for diagnosis.';
 
-export const HOPPER_STARTUP_TIMEOUT_REMEDIATION = `${HOPPER_STARTUP_CHECKS} For a large target, set REA_HOPPER_STARTUP_TIMEOUT_MS higher in the environment of a new REA invocation, then rerun the command; that invocation starts Hopper again. Resolve retained cleanup before rerunning.`;
+export const HOPPER_STARTUP_TIMEOUT_REMEDIATION = `${HOPPER_STARTUP_CHECKS} For a large target, set MAGNT_HOPPER_STARTUP_TIMEOUT_MS higher in the environment of a new magnt invocation, then rerun the command; that invocation starts Hopper again. Resolve retained cleanup before rerunning.`;
 
-const HOPPER_STARTUP_TIMEOUT_CONTINUING_REMEDIATION = `${HOPPER_STARTUP_CHECKS} For a large target, use update_analysis_settings with setting hopper.startup_timeout_ms and action set for the next startup attempt without restarting REA, or increase REA_HOPPER_STARTUP_TIMEOUT_MS for future REA processes. Allow at least that long in the MCP client. Resolve retained cleanup before reopening.`;
+const HOPPER_STARTUP_TIMEOUT_CONTINUING_REMEDIATION = `${HOPPER_STARTUP_CHECKS} For a large target, use update_analysis_settings with setting hopper.startup_timeout_ms and action set for the next startup attempt without restarting magnt, or increase MAGNT_HOPPER_STARTUP_TIMEOUT_MS for future magnt processes. Allow at least that long in the MCP client. Resolve retained cleanup before reopening.`;
 
 const RESTART_OWNED_PROVIDER =
   "Restart the owned provider by calling close_binary, then open the target again and retry.";
-const RESTART_UNREACHABLE_HOPPER = `${RESTART_OWNED_PROVIDER} close_binary preserves retained Evidence and Unknown history on this connection; export_evidence_bundle before ending the REA process if you need to resume later.`;
+const RESTART_UNREACHABLE_HOPPER = `${RESTART_OWNED_PROVIDER} close_binary preserves retained Evidence and Unknown history on this connection; export_evidence_bundle before ending the magnt process if you need to resume later.`;
 const RERUN_HOPPER_INVOCATION =
   "Review the reported Hopper state and resolve any incomplete cleanup before rerunning the command.";
 const READ_BACK_HOPPER_REQUEST =
@@ -122,9 +122,9 @@ const WAIT_AND_READ_BACK_HOPPER_REQUEST =
 const HOPPER_APPLE_EVENTS_ENTITLEMENT_ID =
   "com.apple.security.automation.apple-events" as const;
 
-const HOPPER_APPLE_EVENTS_AUTHORIZATION_MESSAGE = `macOS denied permission to send Apple Events to Hopper. A hardened-runtime application starting REA requires the ${HOPPER_APPLE_EVENTS_ENTITLEMENT_ID} entitlement before macOS will prompt for permission.`;
+const HOPPER_APPLE_EVENTS_AUTHORIZATION_MESSAGE = `macOS denied permission to send Apple Events to Hopper. A hardened-runtime application starting magnt requires the ${HOPPER_APPLE_EVENTS_ENTITLEMENT_ID} entitlement before macOS will prompt for permission.`;
 
-const HOPPER_APPLE_EVENTS_AUTHORIZATION_REMEDIATION = `Allow the application that macOS identifies as responsible for REA under System Settings > Privacy & Security > Automation. Some MCP clients, including Claude Desktop, disclaim responsibility so macOS attributes the request to the REA runtime (such as node), which cannot be authorized by changing the client's Automation setting. In that case start REA from a client macOS can authorize, such as Claude Code or Terminal. If the responsible client lacks the ${HOPPER_APPLE_EVENTS_ENTITLEMENT_ID} entitlement, ask its developer to add it. Retrying from the same unauthorized client will not succeed until authorization changes.`;
+const HOPPER_APPLE_EVENTS_AUTHORIZATION_REMEDIATION = `Allow the application that macOS identifies as responsible for magnt under System Settings > Privacy & Security > Automation. Some MCP clients, including Claude Desktop, disclaim responsibility so macOS attributes the request to the magnt runtime (such as node), which cannot be authorized by changing the client's Automation setting. In that case start magnt from a client macOS can authorize, such as Claude Code or Terminal. If the responsible client lacks the ${HOPPER_APPLE_EVENTS_ENTITLEMENT_ID} entitlement, ask its developer to add it. Retrying from the same unauthorized client will not succeed until authorization changes.`;
 
 export class HopperTimeoutError extends HopperError {
   readonly _tag = providerErrorTag("HopperTimeoutError");
@@ -184,7 +184,7 @@ export class HopperTimeoutError extends HopperError {
         : HOPPER_CLASSIFICATIONS.timeout),
       message:
         operation === undefined
-          ? "REA timed out waiting for Hopper bridge readiness, which includes initial analysis. Hopper may still be analyzing the target or waiting for a loader, demo, or license dialog. Review the captured launcher outcome and resolve retained cleanup before retrying."
+          ? "magnt timed out waiting for Hopper bridge readiness, which includes initial analysis. Hopper may still be analyzing the target or waiting for a loader, demo, or license dialog. Review the captured launcher outcome and resolve retained cleanup before retrying."
           : requestSent
             ? `Hopper timed out during ${operation} while the provider remained busy.`
             : `Hopper timed out during ${operation} before it started.`,
@@ -484,7 +484,7 @@ export class HopperRemoteError extends HopperError {
                 ? documentRefusal
                   ? "Call list_documents for an observed Hopper document name, set the document field to that name or omit document to use the current document, then retry."
                   : "Correct the reported address or arguments and retry. For an unknown document field, call list_documents and set document to an observed name, or omit document to use the current Hopper document."
-                : "Review the Hopper diagnostic details and correct the request or target; run `rea doctor` if the provider itself is failing. Repeating the unchanged request is not expected to succeed.",
+                : "Review the Hopper diagnostic details and correct the request or target; run `magnt doctor` if the provider itself is failing. Repeating the unchanged request is not expected to succeed.",
           }),
       details: {
         stage: "analysis",
@@ -638,7 +638,7 @@ export class HopperProcessError extends HopperError {
     }
     if (this.providerState === "unreachable")
       return `Hopper became unreachable during ${where}; its process exit was not observed.${startup}${request}`;
-    return `Hopper failed during ${where} and REA could not determine whether the provider is busy, exited, or unreachable.${startup}${request}`;
+    return `Hopper failed during ${where} and magnt could not determine whether the provider is busy, exited, or unreachable.${startup}${request}`;
   }
 
   #continuing(): AnalysisContinuingCallerGuidance | undefined {
@@ -743,7 +743,7 @@ export class HopperStartError extends HopperError {
         ? HOPPER_APPLE_EVENTS_AUTHORIZATION_REMEDIATION
         : this.ownerRunId === undefined
           ? "Check the Hopper launcher and target details, then retry opening the target."
-          : `Use the active REA session ${this.ownerRunId} or close it before opening this target again.`,
+          : `Use the active magnt session ${this.ownerRunId} or close it before opening this target again.`,
       ...(denied || unencodable || this.ownerRunId !== undefined
         ? { retry: "change_first" as const }
         : {}),
@@ -813,7 +813,7 @@ export const hopperErrorCatalogue =
     ),
     catalogueRow(
       providerErrorTag("HopperStartError"),
-      "Apple Events authorization denied, launch arguments not encodable, or another REA session owns the target",
+      "Apple Events authorization denied, launch arguments not encodable, or another magnt session owns the target",
       { ...HOPPER_CLASSIFICATIONS.unavailable, retry: "change_first" },
     ),
   ];

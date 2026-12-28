@@ -9,8 +9,8 @@ import { session } from "./kunaSessionFixture.js";
 const it = test.skipIf(process.platform === "win32");
 
 it.each([
-  ["REA_REGEX_MATCHING_DEADLINE_MS", "regex.matching_deadline_ms", 1000],
-  ["REA_REGEX_WORKER_HEAP_REQUEST_MIB", "regex.worker_heap_request_mib", 128],
+  ["MAGNT_REGEX_MATCHING_DEADLINE_MS", "regex.matching_deadline_ms", 1000],
+  ["MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB", "regex.worker_heap_request_mib", 128],
 ] as const)(
   "refuses invalid %s before acquisition, and honors override/reset",
   async (environmentName, setting, value) => {
@@ -18,8 +18,8 @@ it.each([
       "rea-kuna-regex-admit-",
     );
     const environment = {
-      REA_KUNA_COMMAND: kuna,
-      REA_KUNA_CACHE_DIR: cacheRoot,
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: cacheRoot,
       [environmentName]: "invalid",
     };
     const settings = new AnalysisSettings(environment);

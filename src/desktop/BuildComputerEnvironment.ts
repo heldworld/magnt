@@ -77,33 +77,33 @@ export const resolveBuildComputerEnvironment = async (
   const unset = (name: BuildComputerSetting) =>
     environment[name] === undefined || environment[name] === "";
   const search = { PATH: sources.searchPath ?? environment.PATH };
-  const agentEnv = unset("REA_AGENT_ENV_COMMAND")
+  const agentEnv = unset("MAGNT_AGENT_ENV_COMMAND")
     ? await resolveBuildComputerProgram(
-        environment.REA_AGENT_ENV_COMMAND,
+        environment.MAGNT_AGENT_ENV_COMMAND,
         "agent-env",
         search,
       )
     : undefined;
-  if (agentEnv !== undefined) defaults.REA_AGENT_ENV_COMMAND = agentEnv;
-  const docker = unset("REA_DOCKER_COMMAND")
+  if (agentEnv !== undefined) defaults.MAGNT_AGENT_ENV_COMMAND = agentEnv;
+  const docker = unset("MAGNT_DOCKER_COMMAND")
     ? await resolveBuildComputerProgram(
-        environment.REA_DOCKER_COMMAND,
+        environment.MAGNT_DOCKER_COMMAND,
         "docker",
         search,
       )
     : undefined;
-  if (docker !== undefined) defaults.REA_DOCKER_COMMAND = docker;
+  if (docker !== undefined) defaults.MAGNT_DOCKER_COMMAND = docker;
   const archive = defaultBuildComputerArchive(
     environment,
     platform,
     sources.archiveDirectory,
   );
   if (
-    unset("REA_BUILD_COMPUTER_REA_ARCHIVE") &&
+    unset("MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE") &&
     isAbsolute(archive) &&
     (await isFile(archive))
   )
-    defaults.REA_BUILD_COMPUTER_REA_ARCHIVE = archive;
+    defaults.MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE = archive;
   return Object.keys(defaults).length === 0
     ? environment
     : { ...environment, ...defaults };

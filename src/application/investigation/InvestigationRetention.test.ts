@@ -571,7 +571,7 @@ it("does not offer a same-call retry for a record larger than the whole allowanc
   expect(projected.remediation.action).toContain(
     "cannot fit the whole allowance",
   );
-  expect(projected.remediation.action).toContain("restart REA");
+  expect(projected.remediation.action).toContain("restart magnt");
   expect(projected.remediation.action).toContain(
     "semantic_analysis structure-only",
   );
@@ -584,7 +584,7 @@ it("does not offer a same-call retry for a record larger than the whole allowanc
   expect(invocation.remediation.action).toContain(
     "cannot fit the whole allowance",
   );
-  expect(invocation.remediation.action).toContain("next REA invocation");
+  expect(invocation.remediation.action).toContain("next magnt invocation");
   expect(invocation.remediation.action).toContain(
     "--semantic-analysis structure-only",
   );

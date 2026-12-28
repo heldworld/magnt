@@ -186,7 +186,7 @@ describe("canonical product catalog", () => {
       catalog.providers.find(({ id }) => id === BYTE_ENTROPY_PROVIDER.id),
     ).toEqual({
       id: "byte-entropy",
-      name: "REA byte entropy",
+      name: "magnt byte entropy",
       version: "1",
       capabilities: ["inspect_byte_entropy"],
     });
@@ -204,7 +204,7 @@ describe("canonical product catalog", () => {
 });
 
 describe("canonical CLI catalog", () => {
-  it("uses the same primary command names as the REA registry", () => {
+  it("uses the same primary command names as the magnt registry", () => {
     const inventory = createCliInventory(cliCommands(createCli()));
     expect(inventory.primary).toEqual([...CLI_COMMAND_NAMES].sort());
     expect(inventory.aliases).toEqual([]);

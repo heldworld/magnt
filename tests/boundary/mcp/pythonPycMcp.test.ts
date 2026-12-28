@@ -35,7 +35,7 @@ const connect = () =>
     serverOptions: {
       environment: {
         ...process.env,
-        REA_MCP_MAX_INPUT_ELEMENTS: process.env.REA_MCP_MAX_INPUT_ELEMENTS,
+        MAGNT_MCP_MAX_INPUT_ELEMENTS: process.env.MAGNT_MCP_MAX_INPUT_ELEMENTS,
       },
     },
     schemaValidator: schemaValidation,

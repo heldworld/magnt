@@ -103,7 +103,7 @@ mcpTest(
     expect(cli.exitCode, cli.stdout).toBe(0);
     expectMftInventory(JSON.parse(cli.stdout));
 
-    const configured = parseConfig({ REA_ANALYSIS_PROVIDER: "auto" });
+    const configured = parseConfig({ MAGNT_ANALYSIS_PROVIDER: "auto" });
     if (!configured.ok) throw configured.error;
     const session = createBinarySession(configured.value, silentLogger, {});
     onTestFinished(async () => {

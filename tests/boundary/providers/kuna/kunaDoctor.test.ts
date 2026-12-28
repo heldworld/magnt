@@ -50,14 +50,14 @@ it("reports an unconfigured Kuna as a missing optional engine", async () => {
 
 test.each([
   { name: "unset", environment: {}, configured: false },
-  { name: "empty", environment: { REA_KUNA_COMMAND: "" }, configured: false },
+  { name: "empty", environment: { MAGNT_KUNA_COMMAND: "" }, configured: false },
   {
     name: "set",
-    environment: { REA_KUNA_COMMAND: "/opt/kuna/bin/kuna" },
+    environment: { MAGNT_KUNA_COMMAND: "/opt/kuna/bin/kuna" },
     configured: true,
   },
 ])(
-  "reports the same configured state on an unsupported host when REA_KUNA_COMMAND is $name",
+  "reports the same configured state on an unsupported host when MAGNT_KUNA_COMMAND is $name",
   async ({ environment, configured }) => {
     expect(await inspectKunaProvider(environment, "win32")).toMatchObject({
       configured,
@@ -83,9 +83,9 @@ it("publishes the caller's explicit settings once the installation validates", a
   await mkdir(specs);
 
   const inspection = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: cache,
-    REA_KUNA_JOBS: "4",
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: cache,
+    MAGNT_KUNA_JOBS: "4",
     KUNA_SPECS: specs,
     UNRELATED: "not published",
   });
@@ -95,9 +95,9 @@ it("publishes the caller's explicit settings once the installation validates", a
     available: true,
     providerVersion: "1.1000",
     registrationEnvironment: {
-      REA_KUNA_COMMAND: kuna,
-      REA_KUNA_CACHE_DIR: cache,
-      REA_KUNA_JOBS: "4",
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: cache,
+      MAGNT_KUNA_JOBS: "4",
       KUNA_SPECS: specs,
     },
     checks: [
@@ -119,7 +119,7 @@ it("publishes the caller's explicit settings once the installation validates", a
       {
         name: "cache",
         ok: true,
-        detail: `REA creates the Kuna project cache at ${cache} on first use.`,
+        detail: `magnt creates the Kuna project cache at ${cache} on first use.`,
       },
     ],
   });
@@ -136,12 +136,12 @@ it("publishes selected specification roots into the client registration", async 
   await mkdir(specs);
   await mkdir(sleigh);
   const inspection = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_COMMAND: kuna,
     KUNA_SPECS: specs,
     SLEIGHHOME: sleigh,
   });
   expect(inspection.registrationEnvironment).toMatchObject({
-    REA_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_COMMAND: kuna,
     KUNA_SPECS: specs,
     SLEIGHHOME: sleigh,
   });
@@ -170,7 +170,7 @@ it("flags an unverified release without failing the installation", async () => {
     version: { stdout: "kuna 1.950\n" },
   });
 
-  const inspection = await inspectKunaProvider({ REA_KUNA_COMMAND: kuna });
+  const inspection = await inspectKunaProvider({ MAGNT_KUNA_COMMAND: kuna });
 
   expect(inspection.checks[1]).toMatchObject({
     name: "version",
@@ -178,12 +178,12 @@ it("flags an unverified release without failing the installation", async () => {
     detail: expect.stringContaining(
       "You may continue with the selected unverified release.",
     ),
-    remediation: expect.stringContaining("setting REA_KUNA_COMMAND"),
+    remediation: expect.stringContaining("setting MAGNT_KUNA_COMMAND"),
     details: { verified_version: "1.1000" },
   });
 });
 
-it("reports a cache root REA cannot use without creating anything", async () => {
+it("reports a cache root magnt cannot use without creating anything", async () => {
   const root = await createTestTempDirectory("rea-kuna-doctor-cache-");
   const kuna = await writeFakeKuna(root);
   const occupied = join(root, "occupied");
@@ -192,12 +192,12 @@ it("reports a cache root REA cannot use without creating anything", async () => 
   await mkdir(existing);
 
   const blocked = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: occupied,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: occupied,
   });
   const ready = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: existing,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: existing,
   });
 
   expect(blocked.available).toBe(true);
@@ -208,8 +208,8 @@ it("reports a cache root REA cannot use without creating anything", async () => 
     code: "open_options_invalid",
   });
   expect(blocked.registrationEnvironment).toMatchObject({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: occupied,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: occupied,
   });
   expect(ready.checks.find(({ name }) => name === "cache")).toMatchObject({
     name: "cache",
@@ -219,7 +219,7 @@ it("reports a cache root REA cannot use without creating anything", async () => 
 });
 
 test.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
-  "reports a cache root REA cannot create under its nearest read-only parent",
+  "reports a cache root magnt cannot create under its nearest read-only parent",
   async () => {
     const root = await createTestTempDirectory("rea-kuna-doctor-create-");
     const kuna = await writeFakeKuna(root);
@@ -227,8 +227,8 @@ test.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     await mkdir(readOnly, { mode: 0o500 });
 
     const underReadOnly = await inspectKunaProvider({
-      REA_KUNA_COMMAND: kuna,
-      REA_KUNA_CACHE_DIR: join(readOnly, "nested", "cache"),
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_KUNA_CACHE_DIR: join(readOnly, "nested", "cache"),
     });
 
     expect(
@@ -248,8 +248,8 @@ it("reports a cache root beneath a regular file as not a directory", async () =>
   await writeFile(occupied, "not a directory");
 
   const underFile = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: join(occupied, "cache"),
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: join(occupied, "cache"),
   });
 
   expect(underFile.checks.find(({ name }) => name === "cache")).toMatchObject({
@@ -271,24 +271,24 @@ it("reports a dangling cache link as unusable and accepts a resolving link", asy
   await symlink(target, resolving);
 
   const direct = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: dangling,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: dangling,
   });
   const trailing = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: `${dangling}${separator}`,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: `${dangling}${separator}`,
   });
   const beneath = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: join(dangling, "nested", "cache"),
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: join(dangling, "nested", "cache"),
   });
   const ready = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: resolving,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: resolving,
   });
   const readyTrailing = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: `${resolving}${separator}`,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: `${resolving}${separator}`,
   });
 
   for (const blocked of [direct, trailing, beneath]) {
@@ -333,8 +333,8 @@ it("keeps a trailing backslash as part of a POSIX cache path", async () => {
   await writeFile(named, "not-a-directory");
 
   const inspection = await inspectKunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: named,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: named,
   });
 
   expect(inspection.available).toBe(true);
@@ -354,8 +354,8 @@ const doctorEnvironment = (root: string, kuna: string): NodeJS.ProcessEnv => ({
   PATH: "",
   JAVA_HOME: join(root, "missing-jdk"),
   GHIDRA_INSTALL_DIR: join(root, "missing-ghidra"),
-  REA_KUNA_COMMAND: kuna,
-  REA_KUNA_CACHE_DIR: join(root, "cache"),
+  MAGNT_KUNA_COMMAND: kuna,
+  MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
 });
 
 it.each(["caller", "host"] as const)(
@@ -493,18 +493,18 @@ it("projects the fake Kuna through the completed doctor workflow", async () => {
 });
 
 it.each([
-  ["REA_KUNA_CACHE_DIR", "relative"],
-  ["REA_KUNA_CACHE_MAX_BYTES", "0"],
-  ["REA_KUNA_PROJECT_TIMEOUT_MS", "0"],
-  ["REA_KUNA_TIMEOUT_MS", "0"],
-  ["REA_KUNA_JOBS", "33"],
+  ["MAGNT_KUNA_CACHE_DIR", "relative"],
+  ["MAGNT_KUNA_CACHE_MAX_BYTES", "0"],
+  ["MAGNT_KUNA_PROJECT_TIMEOUT_MS", "0"],
+  ["MAGNT_KUNA_TIMEOUT_MS", "0"],
+  ["MAGNT_KUNA_JOBS", "33"],
 ] as const)(
   "recommends repairing %s without replacing a valid executable",
   async (setting, value) => {
     const root = await createTestTempDirectory("rea-kuna-setting-remediation-");
     const command = join(root, "caller-kuna");
     const inspection = await inspectKunaProvider({
-      REA_KUNA_COMMAND: command,
+      MAGNT_KUNA_COMMAND: command,
       [setting]: value,
     });
     expect(inspection.available).toBe(false);
@@ -514,7 +514,9 @@ it.each([
       details: { setting },
       remediation: expect.stringContaining(`Correct ${setting}`),
     });
-    expect(inspection.checks[0]?.remediation).not.toContain("REA_KUNA_COMMAND");
+    expect(inspection.checks[0]?.remediation).not.toContain(
+      "MAGNT_KUNA_COMMAND",
+    );
     await expect(lstat(command)).rejects.toMatchObject({ code: "ENOENT" });
   },
 );
@@ -533,7 +535,7 @@ it.each([
           setup === "probe" ? { version: { exit: 3 } } : {},
         );
   if (setup === "mode") await chmod(kuna, 0o644);
-  const environment = { REA_KUNA_COMMAND: kuna };
+  const environment = { MAGNT_KUNA_COMMAND: kuna };
 
   const doctor = await inspectKunaProvider(environment);
   const runtime = new KunaProvider(environment).inspectAvailability();
@@ -587,8 +589,8 @@ it("reports a spec read that exceeds the function timeout as a failed check", as
       { revision: 1, overrides: { "kuna.function_timeout_ms": 50 } },
       () =>
         inspectKunaProvider({
-          REA_KUNA_COMMAND: kuna,
-          REA_KUNA_CACHE_DIR: join(root, "cache"),
+          MAGNT_KUNA_COMMAND: kuna,
+          MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
           KUNA_SPECS: specs,
         }),
     );

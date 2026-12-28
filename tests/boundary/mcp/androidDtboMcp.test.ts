@@ -15,9 +15,9 @@ import {
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
 const mcp = fileLocalToolsMcp({
-  REA_MCP_TOOL_FAMILIES: "session,artifact",
-  REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-  REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_TOOL_FAMILIES: "session,artifact",
+  MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
 });
 
 const openDtbo = async (path: string) => {

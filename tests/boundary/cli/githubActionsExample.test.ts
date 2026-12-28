@@ -55,7 +55,7 @@ const example = async () =>
       parse(
         await readFile(
           new URL(
-            "../../../examples/github-actions/rea-analysis.yml",
+            "../../../examples/github-actions/magnt-analysis.yml",
             import.meta.url,
           ),
           "utf8",
@@ -80,8 +80,8 @@ it("keeps the example manually triggered, least-privileged, pinned and failure-p
     if (step.uses !== undefined) expect(step.uses).toMatch(/@[a-f0-9]{40}$/u);
   }
   expect(
-    job.steps.find((step) => step.name === "Install pinned REA")?.run,
-  ).toContain(`--save-exact rea-agents@${packageVersion}`);
+    job.steps.find((step) => step.name === "Install pinned magnt")?.run,
+  ).toContain(`--save-exact magnt@${packageVersion}`);
   const upload = job.steps.find((step) =>
     step.uses?.startsWith("actions/upload-artifact@"),
   );
@@ -112,12 +112,12 @@ it("links to the workflow asset outside the documentation site's base", async ()
       return typeof href === "string" ? [href] : [];
     })
     .filter((href) =>
-      href.endsWith("examples/github-actions/rea-analysis.yml"),
+      href.endsWith("examples/github-actions/magnt-analysis.yml"),
     );
   expect(workflowLinks.length).toBeGreaterThan(0);
   for (const href of workflowLinks)
     expect(href).toBe(
-      "https://github.com/morluto/rea/blob/main/examples/github-actions/rea-analysis.yml",
+      "https://github.com/morluto/rea/blob/main/examples/github-actions/magnt-analysis.yml",
     );
 });
 
@@ -148,7 +148,7 @@ describe.skipIf(process.platform === "win32")(
           for (const directory of [workspace, runner, home, bin])
             await mkdir(directory);
           await writeFile(outputs, "");
-          await symlink(resolve("scripts/rea.mjs"), join(bin, "rea"));
+          await symlink(resolve("scripts/magnt.mjs"), join(bin, "magnt"));
           const env = {
             PATH: [bin, dirname(process.execPath), "/usr/bin", "/bin"].join(
               delimiter,
@@ -171,7 +171,7 @@ describe.skipIf(process.platform === "win32")(
                 env,
               },
             );
-          const checkoutReports = join(workspace, "reports", "rea");
+          const checkoutReports = join(workspace, "reports", "magnt");
           await mkdir(checkoutReports, { recursive: true });
           await writeFile(
             join(checkoutReports, "analysis.json"),

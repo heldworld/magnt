@@ -18,7 +18,7 @@ const verifier = fileURLToPath(
   new URL("../../../scripts/verify-deepseek-client.mjs", import.meta.url),
 );
 
-const finalLine = '{"type":"final","text":"REA_CLIENT_COMPATIBILITY_OK"}\n';
+const finalLine = '{"type":"final","text":"MAGNT_CLIENT_COMPATIBILITY_OK"}\n';
 
 processTest
   .skipIf(process.platform === "win32")
@@ -51,7 +51,7 @@ if (process.argv.includes("--version")) {
     const child = processes.spawn(process.execPath, [verifier, "chat"], {
       env: {
         ...process.env,
-        REA_VERIFY_DEEPSEEK_COMMAND: client,
+        MAGNT_VERIFY_DEEPSEEK_COMMAND: client,
         TMPDIR: state,
       },
     });

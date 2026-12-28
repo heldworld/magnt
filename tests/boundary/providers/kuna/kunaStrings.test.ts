@@ -32,7 +32,7 @@ it("shares a typed string scan across concurrent searches and exact address read
   expect(literal.result).toEqual([
     {
       address: "0x3000",
-      value: "REA fixture prompt",
+      value: "magnt fixture prompt",
       string: {
         encoding: "ascii",
         encoding_status: "observed",
@@ -189,7 +189,7 @@ it("stops Kuna at the first contradictory row instead of awaiting the rest", asy
   const { open, kuna } = await session(
     "rea-kuna-strings-reject-",
     { strings: "invalid-then-hang" },
-    { REA_KUNA_PROJECT_TIMEOUT_MS: "60000" },
+    { MAGNT_KUNA_PROJECT_TIMEOUT_MS: "60000" },
   );
   const client = open();
   expect(
@@ -313,8 +313,8 @@ it("uses the whole-program deadline independently of the single-function budget"
     "rea-kuna-strings-deadline-",
     { stringDelayMs: 200 },
     {
-      REA_KUNA_TIMEOUT_MS: "20",
-      REA_KUNA_PROJECT_TIMEOUT_MS: "1000",
+      MAGNT_KUNA_TIMEOUT_MS: "20",
+      MAGNT_KUNA_PROJECT_TIMEOUT_MS: "1000",
     },
   );
   const client = open();
@@ -354,7 +354,7 @@ it.each([
       mode === "oversize"
         ? { stringStderrBytes: KUNA_DIAGNOSTIC_BYTES + 1 }
         : { strings: mode },
-      { REA_KUNA_PROJECT_TIMEOUT_MS: mode === "hang" ? "500" : "5000" },
+      { MAGNT_KUNA_PROJECT_TIMEOUT_MS: mode === "hang" ? "500" : "5000" },
     );
     const client = open();
     const other =

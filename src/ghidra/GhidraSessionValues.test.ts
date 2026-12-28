@@ -12,7 +12,7 @@ const expected = {
   expectedCompilerSpecId: "default",
 };
 const session = () => ({
-  name: "REA Ghidra bridge",
+  name: "magnt Ghidra bridge",
   run_id: expected.runId,
   profile_digest: expected.profileDigest,
   provider: { id: "ghidra", version: expected.providerVersion },
@@ -317,7 +317,7 @@ describe("Ghidra disabled analyzer report", () => {
       "an unknown analyzer reported as accepted",
       {
         ...valid,
-        analyzers: [{ name: "REA Unknown Analyzer", status: "unknown" }],
+        analyzers: [{ name: "magnt Unknown Analyzer", status: "unknown" }],
       },
     ],
     ["an empty outcome list", { ...valid, analyzers: [] }],

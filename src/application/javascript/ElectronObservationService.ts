@@ -79,7 +79,7 @@ export const inspectElectronPage = async (
             limitations: [
               ...report.data.limitations,
               partial.data.cleanup === "transport-closed"
-                ? "REA closed its CDP transport; this does not imply target shutdown."
+                ? "magnt closed its CDP transport; this does not imply target shutdown."
                 : "CDP transport cleanup remains incomplete.",
             ],
           } satisfies ElectronPageInspection;

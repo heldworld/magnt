@@ -31,7 +31,7 @@ const exitedPids =
 const unverifiedToken = (pid: number) => ({
   status: "unavailable",
   reason: expect.stringMatching(
-    new RegExp(`REA_PROCESS_RUN_ID.*PID ${String(pid)}.*unverified`, "iu"),
+    new RegExp(`MAGNT_PROCESS_RUN_ID.*PID ${String(pid)}.*unverified`, "iu"),
   ),
 });
 

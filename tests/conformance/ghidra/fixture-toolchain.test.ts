@@ -51,7 +51,7 @@ const refusalFor = async (lane: string, selected: string) => {
 
 const mipsBinutils = async (directory: string, target: string) => {
   vi.stubEnv(
-    "REA_MIPS_AS",
+    "MAGNT_MIPS_AS",
     await command(
       directory,
       "as",
@@ -59,14 +59,14 @@ const mipsBinutils = async (directory: string, target: string) => {
     ),
   );
   vi.stubEnv(
-    "REA_MIPS_LD",
+    "MAGNT_MIPS_LD",
     await command(
       directory,
       "ld",
       `GNU ld (GNU Binutils) 2.44\n  Supported emulations:\n   ${target.startsWith("mips") ? "elf32btsmip" : "elf_x86_64"}`,
     ),
   );
-  vi.stubEnv("REA_MIPS_READELF", await command(directory, "readelf", "x"));
+  vi.stubEnv("MAGNT_MIPS_READELF", await command(directory, "readelf", "x"));
 };
 
 it.skipIf(process.platform === "win32")(
@@ -75,13 +75,13 @@ it.skipIf(process.platform === "win32")(
     const directory = await createTestTempDirectory("rea-fixture-toolchain-");
     const clang = join(directory, "missing-clang");
     const readelf = await command(directory, "readelf", "LLVM readelf 19");
-    vi.stubEnv("REA_PPC_CLANG", clang);
-    vi.stubEnv("REA_PPC_READELF", readelf);
+    vi.stubEnv("MAGNT_PPC_CLANG", clang);
+    vi.stubEnv("MAGNT_PPC_READELF", readelf);
 
-    const [compiler] = await refusalFor("ppc", `REA_PPC_CLANG=${clang}`);
+    const [compiler] = await refusalFor("ppc", `MAGNT_PPC_CLANG=${clang}`);
     expect(compiler).toContain("powerpc-unknown-linux-gnu");
     expect(compiler).toContain("command not found");
-    const [reader] = await refusalFor("ppc", `REA_PPC_READELF=${readelf}`);
+    const [reader] = await refusalFor("ppc", `MAGNT_PPC_READELF=${readelf}`);
     expect(reader).toContain("LLVM readelf 19");
   },
 );
@@ -96,10 +96,10 @@ it.skipIf(process.platform === "win32")(
     const native = await createTestTempDirectory("rea-fixture-toolchain-");
     await mipsBinutils(native, "x86_64-linux-gnu");
     expect(
-      await refusalFor("mips-shared", `REA_MIPS_AS=${join(native, "as")}`),
+      await refusalFor("mips-shared", `MAGNT_MIPS_AS=${join(native, "as")}`),
     ).toHaveLength(1);
     expect(
-      await refusalFor("mips-shared", `REA_MIPS_LD=${join(native, "ld")}`),
+      await refusalFor("mips-shared", `MAGNT_MIPS_LD=${join(native, "ld")}`),
     ).toHaveLength(1);
   },
 );
@@ -108,20 +108,20 @@ it.skipIf(process.platform === "win32")(
   "checks the ESP lanes' RISC-V Clang and ld.lld through the shared variables",
   async () => {
     const directory = await createTestTempDirectory("rea-fixture-toolchain-");
-    vi.stubEnv("REA_RISCV_CLANG", await riscvCompiler(directory, "clang"));
-    vi.stubEnv("REA_RISCV_LLD", await command(directory, "ld.lld", "LLD 19"));
+    vi.stubEnv("MAGNT_RISCV_CLANG", await riscvCompiler(directory, "clang"));
+    vi.stubEnv("MAGNT_RISCV_LLD", await command(directory, "ld.lld", "LLD 19"));
     await expect(requireLaneToolchain("esp")).resolves.toBeUndefined();
 
     const host = await riscvCompiler(directory, "host-clang", false);
-    vi.stubEnv("REA_RISCV_CLANG", host);
-    const [compiler] = await refusalFor("esp", `REA_RISCV_CLANG=${host}`);
+    vi.stubEnv("MAGNT_RISCV_CLANG", host);
+    const [compiler] = await refusalFor("esp", `MAGNT_RISCV_CLANG=${host}`);
     expect(compiler).toContain("riscv32-unknown-elf");
     expect(compiler).toContain("unable to create target");
 
-    vi.stubEnv("REA_RISCV_CLANG", await riscvCompiler(directory, "clang"));
+    vi.stubEnv("MAGNT_RISCV_CLANG", await riscvCompiler(directory, "clang"));
     const linker = join(directory, "missing-ld.lld");
-    vi.stubEnv("REA_RISCV_LLD", linker);
-    const [missing] = await refusalFor("esp", `REA_RISCV_LLD=${linker}`);
+    vi.stubEnv("MAGNT_RISCV_LLD", linker);
+    const [missing] = await refusalFor("esp", `MAGNT_RISCV_LLD=${linker}`);
     expect(missing).toContain("command not found");
   },
 );

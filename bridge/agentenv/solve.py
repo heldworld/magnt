@@ -1,6 +1,6 @@
-"""Run one solve of a bundle's task in a fresh agentenv computer for REA and print how it ended.
+"""Run one solve of a bundle's task in a fresh agentenv computer for magnt and print how it ended.
 
-REA runs ``solve.py <bundle folder> <task> <model> <agent>`` with the agentenv runner's own interpreter, so
+magnt runs ``solve.py <bundle folder> <task> <model> <agent>`` with the agentenv runner's own interpreter, so
 ``agent_env`` imports. It runs the task once on this machine with ``run_bundle``, the solver deployed as the agent
 and asked on the model, the endpoint taken from the environment or agentenv's config as a run takes it, and the
 computer torn down as the run ends. It prints one JSON line: the run's outcome, instance id, seconds, each check's
@@ -43,12 +43,12 @@ MAX_SAFE_INTEGER = 2 ** 53 - 1
 
 
 def _count(value) -> int | None:
-    """A nonnegative safe integer as REA's report declares turns; bool is an int in Python but not a count."""
+    """A nonnegative safe integer as magnt's report declares turns; bool is an int in Python but not a count."""
     return value if type(value) is int and 0 <= value <= MAX_SAFE_INTEGER else None
 
 
 def _amount(value) -> float | None:
-    """A finite nonnegative number as REA's report declares cost; JSON has no NaN or infinity."""
+    """A finite nonnegative number as magnt's report declares cost; JSON has no NaN or infinity."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
     try:

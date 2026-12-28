@@ -1,7 +1,7 @@
 # Export Java source with Vineflower
 
 Use a local copy of Vineflower to reconstruct Java from a `.class`, JAR
-or ZIP. REA never runs the input bytecode or generated source. A Java
+or ZIP. magnt never runs the input bytecode or generated source. A Java
 reconstruction is an inference. Keep the original class bytes to check
 what the compiler emitted, especially for Kotlin and Scala.
 
@@ -26,8 +26,8 @@ MCP to check whether a class carries compiler-emitted line and local-variable
 tables before attaching a debugger. The command works without Java or Vineflower.
 
 ```sh
-rea inspect-jvm-debug-metadata /work/Example.class --json
-rea inspect-jvm-debug-metadata /work/application.jar \
+magnt inspect-jvm-debug-metadata /work/Example.class --json
+magnt inspect-jvm-debug-metadata /work/application.jar \
   --jar-class '{"internal_name":"example/Worker","java_release":17}' --json
 ```
 
@@ -35,11 +35,11 @@ In MCP, pass the same `path` and, for a JAR, the `jar_class` object. A Java
 release selects the effective class according to the JAR manifest and stored
 member names. The report carries both the archive digest and the selected
 member's exact stored path, release, size, and digest. Release 8 identifies
-the base member. JAR validation follows REA's shared ZIP reader and rejects
+the base member. JAR validation follows magnt's shared ZIP reader and rejects
 an incomplete directory or an ambiguous effective entry. The JAR directory
 uses the [`artifact.member_count` setting](../../reference/limits-and-recovery.md#artifact-reader-admission).
 On a running MCP session, raise the count with `update_analysis_settings`.
-For the CLI, set `REA_ARTIFACT_MEMBER_COUNT` before retrying.
+For the CLI, set `MAGNT_ARTIFACT_MEMBER_COUNT` before retrying.
 
 Use `method_name` and `descriptor` to select an overload. A line number table
 can map one bytecode position to several lines. Local rows identify a slot and
@@ -61,11 +61,11 @@ as `extension_offset` for more bytes. Treat the payload as opaque.
 
 | Selection           | Value                                                                                                                                                 |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Explicit executable | `REA_VINEFLOWER_COMMAND=/absolute/path/to/vineflower`                                                                                                 |
+| Explicit executable | `MAGNT_VINEFLOWER_COMMAND=/absolute/path/to/vineflower`                                                                                               |
 | PATH discovery      | An executable named `vineflower` on `PATH` (`vineflower.exe` on Windows)                                                                              |
 | Java runtime        | Configured by the caller's launcher; Vineflower 1.12 requires Java 17+ ([upstream runtime requirement](https://github.com/Vineflower/vineflower#use)) |
 
-- Set `REA_VINEFLOWER_COMMAND` to one trusted absolute executable path. Shell commands and JAR paths are invalid. An explicit choice takes precedence even if it fails. REA does not install Java or Vineflower.
+- Set `MAGNT_VINEFLOWER_COMMAND` to one trusted absolute executable path. Shell commands and JAR paths are invalid. An explicit choice takes precedence even if it fails. magnt does not install Java or Vineflower.
 - If using an upstream release JAR on macOS or Linux, create an executable launcher that forwards every argument. See [Vineflower usage](https://vineflower.org/usage/) for its native command line.
 
 ```sh
@@ -75,17 +75,17 @@ exec "/absolute/path/to/jdk/bin/java" -jar "/absolute/path/to/vineflower.jar" "$
 
 ```sh
 chmod +x /absolute/path/to/vineflower
-export REA_VINEFLOWER_COMMAND=/absolute/path/to/vineflower
-rea inspect-jvm-decompiler --json
+export MAGNT_VINEFLOWER_COMMAND=/absolute/path/to/vineflower
+magnt inspect-jvm-decompiler --json
 ```
 
-To use the same launcher in your MCP client, run `npx rea-agents@latest setup`
-with `REA_VINEFLOWER_COMMAND` set. You can ask your agent to run it.
+To use the same launcher in your MCP client, run `npx magnt@latest setup`
+with `MAGNT_VINEFLOWER_COMMAND` set. You can ask your agent to run it.
 Review the planned changes before approving them. Restart your client and
 call `inspect_jvm_decompiler` to check the saved path and version.
 
 If the CLI finds Vineflower but Qwen Code still reports an unavailable
-launcher, check `mcpServers.rea.env.REA_VINEFLOWER_COMMAND` in Qwen's
+launcher, check `mcpServers.magnt.env.MAGNT_VINEFLOWER_COMMAND` in Qwen's
 `settings.json`. Unsetting the variable in your shell and running setup
 again preserves the saved path. A successful setup can therefore leave
 the client pointing to an executable that has moved.
@@ -95,7 +95,7 @@ discovery on the client's `PATH`, pass an explicit empty value instead.
 For example, preview the change in a POSIX shell:
 
 ```sh
-REA_VINEFLOWER_COMMAND='' rea setup --client qwen_code --skill=false --dry-run
+MAGNT_VINEFLOWER_COMMAND='' magnt setup --client qwen_code --skill=false --dry-run
 ```
 
 After review, replace `--dry-run` with `--yes` to apply the plan. Restart
@@ -111,8 +111,8 @@ for an explicit launcher.
 | `decompile_jvm_artifact` | `decompile-jvm-artifact PATH OUTPUT_DIRECTORY` | Input and dependency identity, emitted Java sources, durable manifest, diagnostics, and limitations |
 
 ```sh
-rea decompile-jvm-artifact /work/Example.class /work/example-sources --json
-rea decompile-jvm-artifact /work/application.jar /work/application-sources \
+magnt decompile-jvm-artifact /work/Example.class /work/example-sources --json
+magnt decompile-jvm-artifact /work/application.jar /work/application-sources \
   --classpath /work/lib/dependency.jar \
   --classpath /work/lib/another-dependency.jar \
   --class-prefix org/example/Feature --json
@@ -135,7 +135,7 @@ In MCP, request `"detail": "summary"` with a session that retains Evidence. Read
 
 - Inputs and dependencies are absolute paths to regular local files.
 - The output directory must be absolute and absent; its parent must already exist. Existing destinations are rejected without overwriting caller files.
-- `classpath` supplies regular `.jar` or `.class` dependency files for type resolution only. REA snapshots each input and checks it again before publication. A missing selected file fails the request. Omitted libraries can change the source without producing a warning.
+- `classpath` supplies regular `.jar` or `.class` dependency files for type resolution only. magnt snapshots each input and checks it again before publication. A missing selected file fails the request. Omitted libraries can change the source without producing a warning.
 - `class_prefix` selects JVM member paths beginning with the supplied slash-separated prefix. Omit it to process the whole input. Use `org/example/Feature`, not a dotted Java class name.
 - If distinct emitted names collide on the destination filesystem, such as `Foo.java` and `foo.java`, publication fails and removes its owned partial output. Select a filesystem that can preserve those names.
 - No active native target or disassembler session is required.
@@ -176,7 +176,7 @@ field, without a `required_value` because capture stops at the first excess.
 Raise it on the next call, or use a quieter trusted launcher:
 
 ```bash
-rea decompile-jvm-artifact /work/app.jar /work/app-sources \
+magnt decompile-jvm-artifact /work/app.jar /work/app-sources \
   --producer-limits '{"diagnostic_bytes":16777216}'
 ```
 
@@ -184,10 +184,10 @@ The version probe keeps its own fixed 4 MiB allowance. Captured diagnostics also
 count toward the metadata allowance, so a large raise can need a larger heap.
 The metadata
 allowance is 1/32 of the V8 heap at startup. The error reports the effective
-byte limit. To raise it, start REA with a larger heap using
+byte limit. To raise it, start magnt with a larger heap using
 `NODE_OPTIONS=--max-old-space-size=<MiB>`.
 
-REA retries failed cleanup before accepting more work from the provider.
+magnt retries failed cleanup before accepting more work from the provider.
 If publication succeeded, keep the source files and manifest even when
 cleanup reports an error. Check `details.partial_observation` first. If the
 CLI cannot save a completed export during interruption or cleanup failure,

@@ -1,6 +1,6 @@
 # Firmware interrupt and trap vector tables
 
-`inspect_firmware_vector_table` (`rea inspect-firmware-vector-table`) decodes
+`inspect_firmware_vector_table` (`magnt inspect-firmware-vector-table`) decodes
 ARM M-profile exception/IRQ vector tables (`armv6-m`, `armv7-m`, `armv7e-m`,
 `armv8-m.base`, `armv8-m.main`, `armv8.1-m.main`, the same variant names
 `open_binary` accepts for raw images), classic ARM A/R-profile instruction
@@ -42,14 +42,14 @@ reset, fault, timer, and peripheral interrupt vectors rather than a hosted
   flagging infinite self-branches (`b .`).
 - Decode Atmel AVR (`avr`) flash interrupt vectors with 2-byte or 4-byte slots.
   A padded `RJMP` can look like two short slots with an empty interrupt.
-  When the width is ambiguous, REA reports only RESET. Use the device layout
+  When the width is ambiguous, magnt reports only RESET. Use the device layout
   to set both `avr_slot_bytes` (CLI `--avr-slot-bytes`) and `max_entries`
   (including RESET). This also
   keeps trailing startup code out of the interrupt table.
-  Use the byte address of file offset zero for `base_address`. REA also reports
+  Use the byte address of file offset zero for `base_address`. magnt also reports
   `slot_address`, `reset_code_address` and `target_code_address` in bytes.
   For example, if a listing gives a target as program word `0x10`, look
-  for byte address `0x20` in REA. The conversion is the same for both slot
+  for byte address `0x20` in magnt. The conversion is the same for both slot
   widths. If the listing already uses byte addresses, compare them directly.
 - Decode Motorola 68000 (`m68k`) 32-bit big-endian exception vector tables
   (`InitialSSP`, `Reset`, `BusError`, `AddressError`, `IllegalInstruction`,
@@ -64,14 +64,14 @@ reset, fault, timer, and peripheral interrupt vectors rather than a hosted
 ## CLI and MCP usage
 
 ```bash
-rea inspect-firmware-vector-table firmware.bin \
+magnt inspect-firmware-vector-table firmware.bin \
   --architecture armv7-m \
   --base-address 0x08000000 \
   --vector-table-offset 0 \
   --max-entries 128
 
 # Emit a bounded summary receipt while saving complete Evidence to a bundle
-rea inspect-firmware-vector-table firmware.bin \
+magnt inspect-firmware-vector-table firmware.bin \
   --architecture armv7-m \
   --base-address 0x08000000 \
   --detail summary \
@@ -108,13 +108,13 @@ retained Evidence with `inspect_analysis_view` (`kind:
 
 ## Locate an ARM vector table after a header
 
-Set `base_address` to the address of file byte zero. REA adds
+Set `base_address` to the address of file byte zero. magnt adds
 `vector_table_offset` in bytes to obtain `vector_table_address`. For example,
 if the image starts at `0x08000000` and the first 512 bytes are a header,
 the table starts at `0x08000200`.
 
 ```bash
-rea inspect-firmware-vector-table firmware.bin --architecture armv7-m \
+magnt inspect-firmware-vector-table firmware.bin --architecture armv7-m \
   --base-address 0x08000000 --vector-table-offset 512 \
   --max-entries 16 --detail complete --json
 ```

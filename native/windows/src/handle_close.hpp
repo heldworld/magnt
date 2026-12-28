@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <utility>
 
-namespace rea {
+namespace magnt {
 
 enum class HandleLiveness { Open, NotInTable, Unavailable };
 

@@ -347,7 +347,7 @@ const withRows = (id: number, name: string, row: number) => ({
 const card = (id: number, name: string, at: string | null) => ({
   id,
   name,
-  edit: at === null ? null : { at, by: "rea" },
+  edit: at === null ? null : { at, by: "magnt" },
 });
 const EDITED_AT = "2026-10-01T09:00:00.000Z";
 const CARDS = [

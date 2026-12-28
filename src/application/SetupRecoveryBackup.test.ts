@@ -14,12 +14,12 @@ describe("recovery backup preservation", () => {
       const source = join(directory, "SKILL.md");
       const original = "# skill\n";
       await writeFile(source, original);
-      await link(source, `${source}.rea.backup`);
+      await link(source, `${source}.magnt.backup`);
       const hash = createHash("sha256").update(original).digest("hex");
-      await link(source, `${source}.rea.backup.${hash}.recovery`);
+      await link(source, `${source}.magnt.backup.${hash}.recovery`);
 
       const preserved = await preserveCurrentRecoveryBackup(
-        `${source}.rea.backup`,
+        `${source}.magnt.backup`,
         source,
         original,
       );

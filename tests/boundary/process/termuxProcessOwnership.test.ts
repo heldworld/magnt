@@ -40,7 +40,7 @@ it.skipIf(process.platform !== "linux")(
     const runId = randomUUID();
     const leader = spawn(process.execPath, ["-e", leaderSource], {
       detached: true,
-      env: { ...process.env, REA_PROCESS_RUN_ID: runId },
+      env: { ...process.env, MAGNT_PROCESS_RUN_ID: runId },
       stdio: ["ignore", "pipe", "inherit"],
     });
     const leaderExited = new Promise<NodeJS.Signals | null>(
@@ -57,9 +57,9 @@ it.skipIf(process.platform !== "linux")(
         parentPid: leader.pid,
         processGroupId: leader.pid,
       });
-      expect((await termux.environment(descendantPid)).REA_PROCESS_RUN_ID).toBe(
-        runId,
-      );
+      expect(
+        (await termux.environment(descendantPid)).MAGNT_PROCESS_RUN_ID,
+      ).toBe(runId);
       expect(
         (await termux.processIdentities?.([{ pid: descendantPid }]))?.get(
           descendantPid,

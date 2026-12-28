@@ -48,14 +48,14 @@ it("keeps the 192 MiB decoder heap when the setting is unset", async () => {
   expect(command.arguments).toContain("--max-semi-space-size=8");
 });
 
-it("uses a valid REA_CAPTURE_DECODER_OLD_GENERATION_MIB override", async () => {
+it("uses a valid MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB override", async () => {
   expect(
     parseCaptureDecoderHeap(String(MAXIMUM_CAPTURE_DECODER_OLD_GENERATION_MIB)),
   ).toEqual({
     ok: true,
     value: configured(MAXIMUM_CAPTURE_DECODER_OLD_GENERATION_MIB),
   });
-  const environment = { REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "256" };
+  const environment = { MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "256" };
   const parsed = parseConfig(environment);
   if (!parsed.ok) throw new Error("valid heap was rejected");
   const adapter = new NodeCaptureAdapter("har", environment);
@@ -69,7 +69,7 @@ it("keeps a parsed heap instead of reading the adapter environment again", async
   const heap = configured(256);
   const adapter = new NodeCaptureAdapter(
     "har",
-    { REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "512" },
+    { MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "512" },
     heap,
   );
   expect(adapter.heap).toEqual(heap);
@@ -80,10 +80,10 @@ it("keeps a parsed heap instead of reading the adapter environment again", async
 
 it("reports the heap the selected adapter launches when decoder environment differs", async () => {
   const launched = new NodeCaptureAdapter("har", {
-    REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "256",
+    MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "256",
   });
   const other = new NodeCaptureAdapter("saz", {
-    REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "512",
+    MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "512",
   });
   const root = await createTestTempDirectory("rea-capture-heap-report-");
   const capturePath = join(root, "input.har");
@@ -120,7 +120,7 @@ it("reports the heap the selected adapter launches when decoder environment diff
     throw new Error(projectAnalysisError(reported.error).message);
   const limitations = reported.value.limitations.join("\n");
   expect(limitations).toMatch(
-    /REA_CAPTURE_DECODER_OLD_GENERATION_MIB.*256 MiB.*source setting/iu,
+    /MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB.*256 MiB.*source setting/iu,
   );
 
   command.mockRejectedValue(heapExhaustion());
@@ -132,7 +132,7 @@ it("reports the heap the selected adapter launches when decoder environment diff
     details: { resource: "memory" },
   });
   expect(projected.remediation.action).toContain(
-    "REA_CAPTURE_DECODER_OLD_GENERATION_MIB",
+    "MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB",
   );
   expect(projected.remediation.action).toContain("--max-old-space-size=256");
   expect(projected.remediation.action).toContain("update_analysis_settings");

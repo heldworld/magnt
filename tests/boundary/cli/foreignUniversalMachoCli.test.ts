@@ -9,7 +9,7 @@ import { listArchitecturesSchema } from "../../../src/domain/native/nativeInspec
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 import { cliTest } from "../../support/cli/cliFixture.js";
 
-const environment = { REA_LOG_LEVEL: "silent" } as const;
+const environment = { MAGNT_LOG_LEVEL: "silent" } as const;
 
 const foreign =
   process.arch === "arm64"

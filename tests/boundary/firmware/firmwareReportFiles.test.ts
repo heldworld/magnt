@@ -126,7 +126,7 @@ it.each([
         },
       },
     });
-    expect(projected.message).not.toContain("rea doctor");
+    expect(projected.message).not.toContain("magnt doctor");
     expect(projected.remediation.action).toContain("diagnostics.report_state");
     expect(projected.remediation.action).toContain("cannot be replayed as-is");
     if (state === "oversized") {
@@ -135,16 +135,16 @@ it.each([
         /unchanged request.*fails/iu,
       );
       expect(projected.remediation.action).not.toContain(
-        "Rerun the same REA request",
+        "Rerun the same magnt request",
       );
       expect(projected.message).toContain("no runtime override");
-      expect(projected.message).not.toContain("Rerun the same REA request");
+      expect(projected.message).not.toContain("Rerun the same magnt request");
     } else {
       expect(projected.remediation.action).toContain(
         "replacing every private path",
       );
       expect(projected.remediation.action).toContain(
-        "Rerun the same REA request",
+        "Rerun the same magnt request",
       );
       expect(projected.remediation.action).not.toMatch(
         /unchanged request.*fails/iu,
@@ -681,7 +681,7 @@ it.each([0, 1] as const)(
       details: { diagnostics: { report_state: "oversized" } },
     });
     expect(projected.remediation.action).toContain(
-      `REA inherited a ${String(inherited)}-byte file-size limit (RLIMIT_FSIZE)`,
+      `magnt inherited a ${String(inherited)}-byte file-size limit (RLIMIT_FSIZE)`,
     );
     expect(projected.remediation.action).not.toContain("max_output_files");
     expect(

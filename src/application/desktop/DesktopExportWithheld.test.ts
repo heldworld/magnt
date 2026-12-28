@@ -30,7 +30,7 @@ import {
 } from "./desktopCapture.fixture.js";
 
 const SETTINGS = ".config/notes/settings.ini";
-const VARIABLE = "REA_NOTES_CONFIG_NOTES_SETTINGS_INI";
+const VARIABLE = "MAGNT_NOTES_CONFIG_NOTES_SETTINGS_INI";
 const CONSENT = {
   consents: [
     {

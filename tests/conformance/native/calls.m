@@ -42,7 +42,7 @@ int main(int argc, char **argv) {
     for (long index = 0; index < 3; index++)
       printf("%s %d\n", [[greeter greet:@"world" times:index] UTF8String],
              rea_call_add((int)index, 40));
-    const char *marker = getenv("REA_CALLS_MARKER");
+    const char *marker = getenv("MAGNT_CALLS_MARKER");
     if (marker != NULL)
       printf("marker %s\n", marker);
   }

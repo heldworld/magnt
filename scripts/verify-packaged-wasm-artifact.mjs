@@ -49,9 +49,9 @@ const verifiedOutput = await withVerifierCleanup(async () => {
     ...(process.platform === "win32"
       ? ["node_modules"]
       : ["lib", "node_modules"]),
-    "rea-agents",
+    "magnt",
     "scripts",
-    "rea.mjs",
+    "magnt.mjs",
   );
   const verified = await commands.exec(
     process.execPath,

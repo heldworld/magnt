@@ -264,7 +264,7 @@ export const runPcapCommand = async (options: {
       const remediationAction =
         cause.reason === "invalid_comspec"
           ? "Set COMSPEC to an absolute cmd.exe path."
-          : "Remove quotes, line breaks, and percent expansions from the batch arguments, including REA runtime paths.";
+          : "Remove quotes, line breaks, and percent expansions from the batch arguments, including magnt runtime paths.";
       throw new ConfigurationError(message, {
         cause,
         ...cleanupDetails,

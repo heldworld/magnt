@@ -75,7 +75,7 @@ const comparisonFixture = async () => {
 };
 
 it("leaves the session unchanged after bundle comparison cancellation and permits a retry", async () => {
-  const root = await createTestTempDirectory("rea-mcp-compare-cancel-");
+  const root = await createTestTempDirectory("magnt-mcp-compare-cancel-");
   const leftPath = join(root, "left.json");
   const rightPath = join(root, "right.json");
   const provider = { id: "fixture", name: "Fixture", version: "1" };
@@ -270,7 +270,7 @@ it("stops hashing an authenticated comparison bundle when its SDK caller cancels
 });
 
 it("stops validating bundle comparison summary rows after SDK cancellation", async () => {
-  const root = await createTestTempDirectory("rea-mcp-bundle-summary-");
+  const root = await createTestTempDirectory("magnt-mcp-bundle-summary-");
   const leftPath = join(root, "left.json");
   const rightPath = join(root, "right.json");
   const count = 260;

@@ -12,7 +12,7 @@ import { err, ok, type Result } from "../domain/result.js";
 import { positiveDecimalIntegerSchema } from "../domain/positiveDecimalInteger.js";
 
 export const CAPTURE_PACKET_JSON_EXPANSION_SETTING =
-  "REA_CAPTURE_PACKET_JSON_EXPANSION_BYTES";
+  "MAGNT_CAPTURE_PACKET_JSON_EXPANSION_BYTES";
 
 export interface CapturePacketJsonExpansion {
   readonly maximumBytes: number;

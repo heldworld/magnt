@@ -703,7 +703,7 @@ const lineageTokenMismatchReason = (
   observedRunId: string | undefined,
 ): string =>
   observedRunId === undefined
-    ? `REA_PROCESS_RUN_ID was absent from the readable environment for PID ${String(pid)}; process lineage ownership remains unverified`
+    ? `MAGNT_PROCESS_RUN_ID was absent from the readable environment for PID ${String(pid)}; process lineage ownership remains unverified`
     : "process lineage contains an unowned or PID-reused process";
 
 const unavailableLineage = (
@@ -1170,8 +1170,8 @@ export const createSystemProcessOwnershipHost = (
     );
   const darwinModuleCachePath =
     options.darwinModuleCachePath ??
-    hostEnvironment.REA_DARWIN_MODULE_CACHE_PATH;
-  const swiftcPath = hostEnvironment.REA_DARWIN_SWIFTC_PATH;
+    hostEnvironment.MAGNT_DARWIN_MODULE_CACHE_PATH;
+  const swiftcPath = hostEnvironment.MAGNT_DARWIN_SWIFTC_PATH;
   const darwinCompiler =
     options.darwinCompiler ??
     (swiftcPath === undefined || swiftcPath === ""
@@ -1681,7 +1681,7 @@ export const createSystemProcessOwnershipHost = (
           );
         const environment: Record<string, string> = Object.create(null);
         if (observation.runId !== undefined)
-          environment.REA_PROCESS_RUN_ID = observation.runId;
+          environment.MAGNT_PROCESS_RUN_ID = observation.runId;
         return environment;
       }
       const { stdout } = await execFileOutput(
@@ -1846,7 +1846,7 @@ export const signalProcessWithStartIdentity = async (
   }
 };
 
-export const LINUX_PROCESS_OWNERSHIP_REMEDIATION = `Install your distribution's procps or procps-ng package so a procps-compatible ps exists at ${LINUX_SYSTEM_PS_LOCATIONS.join(", ")}; REA uses its own PATH only when none of those exists. Then retry.`;
+export const LINUX_PROCESS_OWNERSHIP_REMEDIATION = `Install your distribution's procps or procps-ng package so a procps-compatible ps exists at ${LINUX_SYSTEM_PS_LOCATIONS.join(", ")}; magnt uses its own PATH only when none of those exists. Then retry.`;
 
 export interface LinuxOwnedProcessPrerequisiteOptions {
   readonly missing?: boolean;
@@ -1899,7 +1899,7 @@ export class LinuxOwnedProcessPrerequisiteError extends AnalysisCapabilityUnavai
         : isMissing || typeof rawCode === "number"
           ? options.ps?.source === "path" &&
             options.ps.checkedLocations.length === 0
-            ? "Install a procps-compatible ps in REA's PATH, then retry."
+            ? "Install a procps-compatible ps in magnt's PATH, then retry."
             : LINUX_PROCESS_OWNERSHIP_REMEDIATION
           : processOwnershipAdmissionRecovery(
               "baseline_unavailable",
@@ -1927,7 +1927,7 @@ export class LinuxOwnedProcessPrerequisiteError extends AnalysisCapabilityUnavai
 }
 
 export const DARWIN_PROCESS_OWNERSHIP_REMEDIATION =
-  "Check the selected Xcode or Command Line Tools and Swift compiler configuration, then restart REA and retry.";
+  "Check the selected Xcode or Command Line Tools and Swift compiler configuration, then restart magnt and retry.";
 
 export const processOwnershipAdmissionRecovery = (
   code: string,
@@ -1937,12 +1937,12 @@ export const processOwnershipAdmissionRecovery = (
 ): string => {
   if (code === "identity_snapshot_unavailable")
     return platform === "darwin"
-      ? "Check host process churn and ensure REA has permission to inspect process identities, then retry once process state settles."
-      : "Check host process churn and ensure REA has permission to inspect /proc entries for running processes, then retry once process state settles.";
+      ? "Check host process churn and ensure magnt has permission to inspect process identities, then retry once process state settles."
+      : "Check host process churn and ensure magnt has permission to inspect /proc entries for running processes, then retry once process state settles.";
   if (code === "current_process_unreported")
     return platform === "darwin"
-      ? "Ensure the host process table reports the running REA process under ps, then retry."
-      : "Ensure the host process table reports the running REA process under /proc or ps, then retry.";
+      ? "Ensure the host process table reports the running magnt process under ps, then retry."
+      : "Ensure the host process table reports the running magnt process under /proc or ps, then retry.";
   if (code === "baseline_unavailable") {
     if (systemCode === "ENOENT")
       return platform === "darwin"

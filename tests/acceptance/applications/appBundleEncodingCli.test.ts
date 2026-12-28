@@ -10,7 +10,7 @@ import { cliTest } from "../../support/cli/cliFixture.js";
 
 const encodingFixture = () => {
   const xml =
-    '<?xml version="1.0" encoding="UTF-16"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>App</string><key>CFBundleIdentifier</key><string>dev.rea.encoding</string></dict></plist>';
+    '<?xml version="1.0" encoding="UTF-16"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>App</string><key>CFBundleIdentifier</key><string>dev.magnt.encoding</string></dict></plist>';
   const utf16 = Buffer.from(xml, "utf16le");
   const utf8 = xml.replace("UTF-16", "UTF-8");
   const cases = [
@@ -108,7 +108,7 @@ describe.skipIf(process.platform !== "darwin")(
             });
             const result = await cli.run({
               arguments: ["inspect-plist", app, "--json"],
-              environment: { REA_LOG_LEVEL: "silent" },
+              environment: { MAGNT_LOG_LEVEL: "silent" },
             });
             expect(
               result.exitCode,
@@ -118,7 +118,7 @@ describe.skipIf(process.platform !== "darwin")(
               normalized_result: {
                 value: {
                   CFBundleExecutable: "App",
-                  CFBundleIdentifier: "dev.rea.encoding",
+                  CFBundleIdentifier: "dev.magnt.encoding",
                 },
                 bundle: { executable: "App" },
               },
@@ -129,7 +129,7 @@ describe.skipIf(process.platform !== "darwin")(
               normalized_result: {
                 value: {
                   CFBundleExecutable: "App",
-                  CFBundleIdentifier: "dev.rea.encoding",
+                  CFBundleIdentifier: "dev.magnt.encoding",
                 },
               },
             });
@@ -151,7 +151,7 @@ describe.skipIf(process.platform !== "darwin")(
             if (cliFailureReason !== undefined) {
               const result = await cli.run({
                 arguments: ["inspect-plist", app, "--json"],
-                environment: { REA_LOG_LEVEL: "silent" },
+                environment: { MAGNT_LOG_LEVEL: "silent" },
               });
               expect(result.exitCode, result.stdout + result.stderr).toBe(1);
               expect(result.json).toMatchObject({

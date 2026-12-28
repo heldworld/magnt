@@ -2,12 +2,12 @@
 
 Qt applications and libraries often carry their QML files, `qmldir` files,
 images, translations and shaders inside the program. `inspect-artifact` and
-`extract-artifact` list and extract them on macOS, Linux and Windows. REA does
+`extract-artifact` list and extract them on macOS, Linux and Windows. magnt does
 not run the program and does not need Qt.
 
 ```sh
-rea inspect-artifact ./app.exe
-rea extract-artifact ./app.exe --output-root "$PWD/app-resources"
+magnt inspect-artifact ./app.exe
+magnt extract-artifact ./app.exe --output-root "$PWD/app-resources"
 ```
 
 Two kinds of input are read:
@@ -36,7 +36,7 @@ Each file is an occurrence:
 - `format_metadata` (`kind: "qt-rcc-entry"`) has the collection index, the
   compression, Qt's language and territory numbers, and `modified_ms`, the signed
   number of milliseconds since the Unix epoch. Version 1 has no timestamp and
-  reports `null`, as do values outside the safe integer range. REA preserves an
+  reports `null`, as do values outside the safe integer range. magnt preserves an
   encoded `0`, which Qt also uses when the time is unavailable.
 
 A file stored for one language gets a suffix with those numbers, for example
@@ -48,7 +48,7 @@ extracted. If one of them is damaged, that file is reported as unreadable.
 
 ## How resources in a program are found
 
-REA searches the whole program for resource trees. It accepts a tree only when
+magnt searches the whole program for resource trees. It accepts a tree only when
 its nodes are consistent and the names next to it match the hashes that Qt
 stores with them. It then looks for the data table beside the names.
 
@@ -82,7 +82,7 @@ The decompressed size of each file counts toward
 
 ## What is not read
 
-REA does not decode QML bytecode (`.qmlc`) or compiled shaders (`.qsb`). It
+magnt does not decode QML bytecode (`.qmlc`) or compiled shaders (`.qsb`). It
 extracts them as files. It does not read Qt's class metadata, signals or slots.
 
 ## Verification

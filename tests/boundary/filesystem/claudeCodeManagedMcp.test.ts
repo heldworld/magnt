@@ -67,9 +67,9 @@ it("reports the exclusive Claude MCP file and refuses writes to a shadowed regis
   });
   expect(await readFile(client.configPath, "utf8")).toBe(json);
   expect(await readFile(managed, "utf8")).toBe(empty);
-  await expect(access(`${client.configPath}.rea.backup`)).rejects.toMatchObject(
-    { code: "ENOENT" },
-  );
+  await expect(
+    access(`${client.configPath}.magnt.backup`),
+  ).rejects.toMatchObject({ code: "ENOENT" });
   await writeFile(managed, "{");
   expect(await report()).toMatchObject({
     state: "invalid",
@@ -93,7 +93,7 @@ it("applies local Claude denies to the full launcher and reports a provided serv
   });
   await write({
     managedMcpServers: {
-      rea: { type: "http", url: "https://example.invalid/mcp" },
+      magnt: { type: "http", url: "https://example.invalid/mcp" },
     },
   });
   expect(await report()).toMatchObject({ state: "manual", config_path: path });
@@ -158,7 +158,7 @@ it("reports a Claude name deny before suggesting an absent registration be creat
   expect(await report()).toMatchObject({ state: "missing" });
   await writeFile(
     path,
-    JSON.stringify({ deniedMcpServers: [{ serverName: "rea" }] }),
+    JSON.stringify({ deniedMcpServers: [{ serverName: "magnt" }] }),
   );
   expect(await report()).toMatchObject({
     state: "manual",
@@ -179,13 +179,13 @@ it("reports a locked Claude allowlist that cannot admit the registered launcher"
         ...settings,
       }),
     );
-  const name = { serverName: "rea" };
+  const name = { serverName: "magnt" };
   const other = { serverCommand: ["other"] };
   const url = { serverUrl: "https://example.invalid/*" };
 
   for (const [allowed, state] of [
     [[], "manual"],
-    ["rea", "manual"],
+    ["magnt", "manual"],
     [[{ serverName: "github" }], "manual"],
     [[url], "stale"],
     [[other], "stale"],
@@ -214,7 +214,7 @@ it("reports a locked Claude allowlist that cannot admit the registered launcher"
     [name, url],
     [{ serverCommand: command }],
     [other, { serverCommand: command }],
-    [other, { serverCommand: ["${REA_NODE}", ...command.slice(1)] }],
+    [other, { serverCommand: ["${MAGNT_NODE}", ...command.slice(1)] }],
     [{ serverName: "github", serverCommand: ["other"] }],
   ]) {
     await write(allowed);
@@ -236,7 +236,7 @@ it("reports a locked Claude allowlist that cannot admit the registered launcher"
   });
   await write([], {
     managedMcpServers: {
-      rea: { type: "streamable-http", url: "https://example.invalid/mcp" },
+      magnt: { type: "streamable-http", url: "https://example.invalid/mcp" },
     },
   });
   expect(await report()).toMatchObject({
@@ -268,7 +268,7 @@ it("leaves a Claude allowlist undecided when other settings can extend it", asyn
   await mkdir(dropIns);
   await writeFile(
     join(dropIns, "20-mcp.json"),
-    JSON.stringify({ allowedMcpServers: [{ serverName: "rea" }] }),
+    JSON.stringify({ allowedMcpServers: [{ serverName: "magnt" }] }),
   );
   expect(await report()).toMatchObject({ state: "aligned" });
 });

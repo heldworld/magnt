@@ -7,12 +7,12 @@ import { DesktopBuildComputers } from "../../../src/application/desktop/DesktopB
 import { readHostFile } from "../../../src/desktop/HostFileRead.js";
 
 const execute = promisify(execFile);
-const docker = process.env.REA_DOCKER_COMMAND ?? "";
+const docker = process.env.MAGNT_DOCKER_COMMAND ?? "";
 
-describe.skipIf(process.env.REA_BUILD_COMPUTER_REAL !== "1")(
+describe.skipIf(process.env.MAGNT_BUILD_COMPUTER_REAL !== "1")(
   "real agentenv build computer",
   () => {
-    it("builds Mousepad with REA inside, drives it, records it and leaves no container", async () => {
+    it("builds Mousepad with magnt inside, drives it, records it and leaves no container", async () => {
       const computers = new DesktopBuildComputers(process.env, readHostFile);
       const signal = new AbortController().signal;
       const started = await computers.start(
@@ -51,7 +51,7 @@ describe.skipIf(process.env.REA_BUILD_COMPUTER_REAL !== "1")(
         const { stdout: version } = await execute(docker, [
           "exec",
           `agent-${sandbox}`,
-          "rea",
+          "magnt",
           "--version",
         ]);
         expect(version.trim()).toMatch(/^\d+\.\d+\.\d+/u);

@@ -113,7 +113,7 @@ export const analyzeJavaScriptDirectory = async (
         "--format",
         "json",
       ],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(response.exitCode, response.stderr).toBe(0);
     document = response.json;
@@ -138,7 +138,7 @@ export const compareJavaScriptApplicationVersions = async (
   await writeFile(inputPath, JSON.stringify(versions));
   const response = await cli.run({
     arguments: ["compare-application-versions", inputPath, "--json"],
-    environment: { REA_LOG_LEVEL: "silent" },
+    environment: { MAGNT_LOG_LEVEL: "silent" },
   });
   expect(response.exitCode, response.stderr).toBe(0);
   return applicationVersionComparisonResultSchema.parse(

@@ -1,4 +1,4 @@
-$ rea --version
+$ magnt --version
 exit: 0
 --- stdout
 <version>

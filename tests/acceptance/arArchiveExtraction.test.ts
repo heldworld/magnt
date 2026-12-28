@@ -38,7 +38,7 @@ cliTest(
     expect(cliResult.exitCode, cliResult.stdout + cliResult.stderr).toBe(0);
 
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "artifact,session",
+      MAGNT_MCP_TOOL_FAMILIES: "artifact,session",
     });
     const opened = await call("open_binary", { path: source });
     expect(opened.isError, JSON.stringify(opened)).not.toBe(true);

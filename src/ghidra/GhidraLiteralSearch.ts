@@ -5,7 +5,7 @@ import {
 } from "../domain/analysisSearch.js";
 
 export const GHIDRA_LITERAL_CANDIDATES_LIMITATION =
-  "For this case-insensitive literal search, raw_result contains Ghidra's candidate rows before REA's Unicode-aware filtering; normalized_result contains the matches.";
+  "For this case-insensitive literal search, raw_result contains Ghidra's candidate rows before magnt's Unicode-aware filtering; normalized_result contains the matches.";
 
 const asciiFoldEquivalent = (
   character: string,

@@ -10,7 +10,7 @@ import type { GdbSessionManager } from "../../../src/gdb/GdbSessionManager.js";
 
 export const FAKE_GDB_VERSION = "99.1.rea-fake";
 
-export const fakeGdbVersionStream = `~"GNU gdb (REA fake) ${FAKE_GDB_VERSION}\\n"\n`;
+export const fakeGdbVersionStream = `~"GNU gdb (magnt fake) ${FAKE_GDB_VERSION}\\n"\n`;
 
 export const answerFakeGdbStartup = (
   stdout: { write(text: string): unknown },

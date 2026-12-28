@@ -58,7 +58,7 @@ export const readBinaryNinjaConfiguration = (
   },
 ): Promise<Result<BinaryNinjaConfiguration, ConfigurationError>> =>
   readProviderRegistration(path, options, {
-    setting: "REA_BINARY_NINJA_MCP_CONFIG",
+    setting: "MAGNT_BINARY_NINJA_MCP_CONFIG",
     label: "Binary Ninja MCP",
     operation: "binary-ninja:registration",
     parse: (input) => {
@@ -69,14 +69,14 @@ export const readBinaryNinjaConfiguration = (
       if (servers.length !== 1)
         return err(
           binaryNinjaConfigurationError(
-            "REA_BINARY_NINJA_MCP_CONFIG must name exactly one Binary Ninja MCP server.",
+            "MAGNT_BINARY_NINJA_MCP_CONFIG must name exactly one Binary Ninja MCP server.",
           ),
         );
       const parsed = registrationSchema.safeParse(servers[0]);
       if (!parsed.success)
         return err(
           binaryNinjaConfigurationError(
-            "REA_BINARY_NINJA_MCP_CONFIG must contain the Binary Ninja GUI MCP url and optional Authorization header; see docs/providers/binary-ninja.md.",
+            "MAGNT_BINARY_NINJA_MCP_CONFIG must contain the Binary Ninja GUI MCP url and optional Authorization header; see docs/providers/binary-ninja.md.",
             parsed.error,
           ),
         );
@@ -88,7 +88,7 @@ export const readBinaryNinjaConfiguration = (
       } catch {
         return err(
           binaryNinjaConfigurationError(
-            "REA_BINARY_NINJA_MCP_CONFIG headers must use valid HTTP names and values (no newlines or non-byte characters); see docs/providers/binary-ninja.md.",
+            "MAGNT_BINARY_NINJA_MCP_CONFIG headers must use valid HTTP names and values (no newlines or non-byte characters); see docs/providers/binary-ninja.md.",
           ),
         );
       }
@@ -101,5 +101,5 @@ export const binaryNinjaConfigurationError = (
 ): ConfigurationError =>
   new ConfigurationError(constraint, {
     ...(cause === undefined ? {} : { cause }),
-    settings: [{ setting: "REA_BINARY_NINJA_MCP_CONFIG", constraint }],
+    settings: [{ setting: "MAGNT_BINARY_NINJA_MCP_CONFIG", constraint }],
   });

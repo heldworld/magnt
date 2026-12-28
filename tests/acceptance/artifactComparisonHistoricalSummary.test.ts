@@ -129,8 +129,8 @@ it("rejects a fabricated pre-coverage FIT summary while accepting its current pr
   const path = join(root, "boot.itb");
   await writeFile(path, FIT_EMBEDDED);
   const { call } = await connectLocalToolsMcp({
-    REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-    REA_MCP_TOOL_FAMILIES: "artifact,application,session",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_TOOL_FAMILIES: "artifact,application,session",
   });
   const opened = await call("open_binary", { path });
   expect(opened.isError, JSON.stringify(opened)).not.toBe(true);

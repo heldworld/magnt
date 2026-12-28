@@ -1,41 +1,41 @@
 <div align="center">
 
-<img src="../assets/rea-logo.png" alt="REA: Reverse Engineer Anything ലോഗോ" width="200">
+<img src="../assets/magnt-logo.png" alt="magnt: Reverse Engineer Anything ലോഗോ" width="200">
 
-# REA: Reverse Engineer Anything
+# magnt: Reverse Engineer Anything
 
 **നിങ്ങൾക്ക് ഇഷ്ടപ്പെട്ട ഒരു feature കണ്ടോ? അത് എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് binary തലം വരെ മനസ്സിലാക്കൂ.**
 
-ഒരു app, game അല്ലെങ്കിൽ website-നെക്കുറിച്ച് നിങ്ങളുടെ coding agent-നോട് ചോദിക്കൂ. REA അതിന് ഉള്ളിലേക്ക് നോക്കാനും,<br />
+ഒരു app, game അല്ലെങ്കിൽ website-നെക്കുറിച്ച് നിങ്ങളുടെ coding agent-നോട് ചോദിക്കൂ. magnt അതിന് ഉള്ളിലേക്ക് നോക്കാനും,<br />
 ഒരു feature എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് വിശദീകരിക്കാനും, തെളിവുകൾ കാണിക്കാനും, നിങ്ങളുടെ project-നായി അതിന്റെ ഒരു പതിപ്പ് നിർമ്മിക്കാനും സഹായിക്കുന്നു.
 
 [![GitHub stars](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![പ്രതിമാസ npm ഡൗൺലോഡുകൾ](https://img.shields.io/npm/dm/rea-agents?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/rea-agents)
+[![പ്രതിമാസ npm ഡൗൺലോഡുകൾ](https://img.shields.io/npm/dm/magnt?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/magnt)
 [![MIT ലൈസൻസ്](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 [![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · **മലയാളം** · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
 
-<a href="https://rea.tools/ml/get-started/"><img alt="തുടങ്ങാം" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Discord-ൽ ഞങ്ങളോടൊപ്പം ചേരൂ" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="X-ൽ REA-യെ ഫോളോ ചെയ്യുക" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="https://rea.tools/ml/get-started/"><img alt="തുടങ്ങാം" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Discord-ൽ ഞങ്ങളോടൊപ്പം ചേരൂ" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="X-ൽ magnt-യെ ഫോളോ ചെയ്യുക" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
 
 <br />
 
-<img src="../assets/readme/hero.jpg" alt="/usr/bin/true എന്താണ് ചെയ്യുന്നതെന്ന് നിങ്ങളുടെ coding agent REA-യോട് ചോദിക്കുന്നു. REA അത് Hopper-ൽ തുറന്ന് 0x100000368-ലെ entry point കണ്ടെത്തുകയും mov w0, #0x0, ret എന്നീ രണ്ട് instructions കാണിക്കുകയും ചെയ്യുന്നു. Program വിജയം അറിയിച്ച് അവസാനിക്കുന്നു." width="1000" />
+<img src="../assets/readme/hero.jpg" alt="/usr/bin/true എന്താണ് ചെയ്യുന്നതെന്ന് നിങ്ങളുടെ coding agent magnt-യോട് ചോദിക്കുന്നു. magnt അത് Hopper-ൽ തുറന്ന് 0x100000368-ലെ entry point കണ്ടെത്തുകയും mov w0, #0x0, ret എന്നീ രണ്ട് instructions കാണിക്കുകയും ചെയ്യുന്നു. Program വിജയം അറിയിച്ച് അവസാനിക്കുന്നു." width="1000" />
 
-<sub>ഒരു agent-നായി REA ഒരു യഥാർത്ഥ program Hopper-ൽ തുറക്കുന്നു. ഉത്തരത്തോടൊപ്പം അതിന് പിന്നിലെ instructions-ഉം ലഭിക്കുന്നു.</sub>
+<sub>ഒരു agent-നായി magnt ഒരു യഥാർത്ഥ program Hopper-ൽ തുറക്കുന്നു. ഉത്തരത്തോടൊപ്പം അതിന് പിന്നിലെ instructions-ഉം ലഭിക്കുന്നു.</sub>
 
 </div>
 
-## REA എന്താണ് ചെയ്യുന്നത്
+## magnt എന്താണ് ചെയ്യുന്നത്
 
 നിങ്ങളുടെ സ്വന്തം product-ൽ ഉൾപ്പെടുത്താൻ ആഗ്രഹിക്കുന്ന ഒരു feature ഏതെങ്കിലും
-app-ൽ കണ്ടോ? REA ഉപയോഗിച്ച് അത് പരിശോധിക്കാൻ നിങ്ങളുടെ agent-നോട് ആവശ്യപ്പെടുക.
+app-ൽ കണ്ടോ? magnt ഉപയോഗിച്ച് അത് പരിശോധിക്കാൻ നിങ്ങളുടെ agent-നോട് ആവശ്യപ്പെടുക.
 Source code ഇല്ലാതെ തന്നെ അതിന് app പരിശോധിക്കാനും, feature എങ്ങനെ
 പ്രവർത്തിക്കുന്നുവെന്ന് വിശദീകരിക്കാനും, തെളിവുകൾ കാണിക്കാനും, നിങ്ങളുടെ
 project-നായി അതിന്റെ ഒരു പതിപ്പ് നിർമ്മിക്കാനും കഴിയും.
 
 Native binaries, JavaScript, Electron apps, .NET assemblies, websites എന്നിവ
-പരിശോധിക്കുന്നതിനുള്ള tools-ലേക്ക് REA നിങ്ങളുടെ agent-നെ ബന്ധിപ്പിക്കുന്നു. ഇതേ
+പരിശോധിക്കുന്നതിനുള്ള tools-ലേക്ക് magnt നിങ്ങളുടെ agent-നെ ബന്ധിപ്പിക്കുന്നു. ഇതേ
 tools നിങ്ങളുടെ terminal-ൽ നിന്നും ഉപയോഗിക്കാം. വിശകലനം നിങ്ങളുടെ computer-ൽ
 തന്നെയാണ് നടക്കുന്നത്; ഓരോ നിഗമനത്തിനും പിന്നിലെ തെളിവുകളും പരിമിതികളും
 ഫലങ്ങളിൽ ഉൾപ്പെടുന്നു.
@@ -44,7 +44,7 @@ tools നിങ്ങളുടെ terminal-ൽ നിന്നും ഉപയ�
 
 **[rea.tools-ലെ setup guide പിന്തുടരുക](https://rea.tools/ml/get-started/)**.
 നിങ്ങളുടെ computer-നും agent-നും വേണ്ട ഓരോ ഘട്ടവും അത് വിശദീകരിക്കുന്നു; നിങ്ങളുടെ
-agent തന്നെ REA സജ്ജമാക്കാൻ paste ചെയ്യാവുന്ന ഒരു prompt-ഉം അത് നൽകുന്നു.
+agent തന്നെ magnt സജ്ജമാക്കാൻ paste ചെയ്യാവുന്ന ഒരു prompt-ഉം അത് നൽകുന്നു.
 
 മുമ്പ് AI ഏജന്റ് ഉപയോഗിച്ചിട്ടില്ലേ? [തുടക്കക്കാർക്കുള്ള ഗൈഡിൽ](https://rea.tools/ml/guides/new-to-ai-agents/) നിന്ന് തുടങ്ങൂ. ഈ വാക്ക് പുതിയതാണോ? [എന്താണ് റിവേഴ്സ് എഞ്ചിനീയറിംഗ്](https://rea.tools/ml/guides/what-is-reverse-engineering/) എന്ന് വായിക്കൂ.
 
@@ -53,7 +53,7 @@ agent തന്നെ REA സജ്ജമാക്കാൻ paste ചെയ്�
 നിന്ന് ഇത് പ്രവർത്തിപ്പിക്കുക:
 
 ```bash
-npx rea-agents setup
+npx magnt setup
 ```
 
 നിങ്ങളുടെ agent തിരഞ്ഞെടുക്കുക, setup plan അംഗീകരിക്കുക, തുടർന്ന് agent വീണ്ടും
@@ -63,11 +63,11 @@ npx rea-agents setup
 കഴിയും. തുടർന്ന് [നിങ്ങളുടെ ആദ്യ അന്വേഷണം](https://rea.tools/ml/first-investigation/)
 പരീക്ഷിക്കൂ.
 
-പിന്നീട് അപ്‌ഡേറ്റ് ചെയ്യാൻ `npx rea-agents@latest setup` വീണ്ടും പ്രവർത്തിപ്പിക്കുക,
-അല്ലെങ്കിൽ REA അപ്‌ഡേറ്റ് ചെയ്യാൻ നിങ്ങളുടെ agent-നോട് ആവശ്യപ്പെടുക. ഈ repository,
+പിന്നീട് അപ്‌ഡേറ്റ് ചെയ്യാൻ `npx magnt@latest setup` വീണ്ടും പ്രവർത്തിപ്പിക്കുക,
+അല്ലെങ്കിൽ magnt അപ്‌ഡേറ്റ് ചെയ്യാൻ നിങ്ങളുടെ agent-നോട് ആവശ്യപ്പെടുക. ഈ repository,
 [rea.tools](https://rea.tools/ml/) അല്ലെങ്കിൽ
-[rea-agents npm package](https://www.npmjs.com/package/rea-agents) എന്നിവയിൽ
-നിന്ന് മാത്രം REA നേടുക.
+[magnt npm package](https://www.npmjs.com/package/magnt) എന്നിവയിൽ
+നിന്ന് മാത്രം magnt നേടുക.
 
 [പിന്തുണയ്ക്കുന്ന agents](../getting-started/installation.md#supported-agents)-ൽ
 setup പ്രവർത്തിക്കും; local MCP servers പിന്തുണയ്ക്കുന്ന മറ്റ് agents-ന്
@@ -77,7 +77,7 @@ setup പ്രവർത്തിക്കും; local MCP servers പിന്
 
 ## ഉദാഹരണങ്ങൾ
 
-ഓരോ ഉദാഹരണവും ഒരു agent-നോടുള്ള ഒരൊറ്റ ചോദ്യത്തിൽ നിന്നാണ് തുടങ്ങുന്നത്. REA
+ഓരോ ഉദാഹരണവും ഒരു agent-നോടുള്ള ഒരൊറ്റ ചോദ്യത്തിൽ നിന്നാണ് തുടങ്ങുന്നത്. magnt
 നൽകിയ തെളിവുകളും ഫലം എങ്ങനെ പരിശോധിച്ചു എന്നതും കാണാൻ case study വായിക്കുക.
 
 ### ദിനോസർ game: അത് ഓടുന്ന വേഗത മാറ്റുക
@@ -132,22 +132,22 @@ player-നെ എങ്ങനെ ലക്ഷ്യമാക്കുന്ന�
 
 [എല്ലാ കേസ് സ്റ്റഡികളും കാണുക](https://rea.tools/ml/showcase/)
 
-രസകരമായ എന്തിലെങ്കിലും REA ഉപയോഗിച്ചോ? Target, നിങ്ങളുടെ ചോദ്യം, നിങ്ങൾ
+രസകരമായ എന്തിലെങ്കിലും magnt ഉപയോഗിച്ചോ? Target, നിങ്ങളുടെ ചോദ്യം, നിങ്ങൾ
 കണ്ടെത്തിയത് എന്നിവ സഹിതം ഒരു [issue](https://github.com/morluto/rea/issues)
 അല്ലെങ്കിൽ [pull request](https://github.com/morluto/rea/pulls) വഴി പങ്കിടൂ.
 
-## REA എങ്ങനെ പ്രവർത്തിക്കുന്നു
+## magnt എങ്ങനെ പ്രവർത്തിക്കുന്നു
 
 1. **നിങ്ങൾ ചോദിക്കുന്നു**: നിങ്ങളുടെ computer-ലെ ഒരു app, game അല്ലെങ്കിൽ
    website-നെക്കുറിച്ച് agent-നോട്.
-2. **REA ഉള്ളിലേക്ക് നോക്കുന്നു**: Hopper, Ghidra, IDA പോലുള്ള tools ഉപയോഗിച്ച്
+2. **magnt ഉള്ളിലേക്ക് നോക്കുന്നു**: Hopper, Ghidra, IDA പോലുള്ള tools ഉപയോഗിച്ച്
    നിങ്ങളുടെ agent-നായി, feature-ന് പിന്നിലെ code കണ്ടെത്തുന്നു.
 3. **നിങ്ങളുടെ agent തെളിവുകൾ വായിക്കുന്നു**: code, അത് എവിടെ ഉപയോഗിക്കുന്നു,
-   ഇനിയും അറിയാത്തത് എന്ത് എന്നിവ. അതിന് REA-യോട് തുടർചോദ്യങ്ങൾ ചോദിക്കാം.
+   ഇനിയും അറിയാത്തത് എന്ത് എന്നിവ. അതിന് magnt-യോട് തുടർചോദ്യങ്ങൾ ചോദിക്കാം.
 4. **നിങ്ങളുടെ agent പഠിച്ചത് ഉപയോഗിക്കുന്നു**: feature വിശദീകരിക്കാൻ, അല്ലെങ്കിൽ
    നിങ്ങളുടെ project-നായി ഒരു പതിപ്പ് നിർമ്മിച്ച് പരിശോധിക്കാൻ.
 
-Agents MCP വഴി REA-യുമായി ബന്ധിപ്പിക്കുന്നു; command-line tool-ഉം ഇതേ ഘട്ടങ്ങൾ
+Agents MCP വഴി magnt-യുമായി ബന്ധിപ്പിക്കുന്നു; command-line tool-ഉം ഇതേ ഘട്ടങ്ങൾ
 തന്നെ പ്രവർത്തിപ്പിക്കുന്നു.
 
 <a id="current-status"></a>
@@ -155,7 +155,7 @@ Agents MCP വഴി REA-യുമായി ബന്ധിപ്പിക്ക
 ## എന്തൊക്കെ വിശകലനം ചെയ്യാം
 
 Native binaries, JavaScript, Electron apps, websites, .NET assemblies, Android
-apps, firmware, റെക്കോർഡ് ചെയ്ത runtime, network പ്രവർത്തനങ്ങൾ എന്നിവ REA
+apps, firmware, റെക്കോർഡ് ചെയ്ത runtime, network പ്രവർത്തനങ്ങൾ എന്നിവ magnt
 കൈകാര്യം ചെയ്യുന്നു.
 [പിന്തുണയ്ക്കുന്ന targets-ഉം ആവശ്യകതകളും](../reference/supported-targets.md),
 [guides](https://rea.tools/ml/guides/) എന്നിവ കാണുക.
@@ -175,7 +175,7 @@ Native decompilation-നായി, നിങ്ങളുടെ target format-ഉ
 
 - **ഒരു command-line tool.** ഇതേ analysis നിങ്ങളുടെ terminal-ൽ നിന്ന്
   പ്രവർത്തിപ്പിക്കാം, ഉദാഹരണത്തിന്
-  `npx -y rea-agents@latest analyze-javascript-application /path/to/app --json`.
+  `npx -y magnt@latest analyze-javascript-application /path/to/app --json`.
   [CLI and Evidence guide](../getting-started/cli.md) കാണുക.
 - **Agents-നുള്ള പരിശീലന environments.** റെക്കോർഡ് ചെയ്ത ഒരു web session-ന്റെയോ
   Linux desktop app-ന്റെയോ local പകർപ്പ് നിർമ്മിക്കുക; അതിൽ agent-ന് ഒരു ജോലി
@@ -210,25 +210,25 @@ Hopper വേണോ, നിങ്ങളുടെ app upload ചെയ്യപ�
 
 ## സംഭാവനകൾ
 
-REA-യ്ക്കായി നിങ്ങളുടെ സഹായം ഞങ്ങൾ സ്വാഗതം ചെയ്യുന്നു! Bug റിപ്പോർട്ട് ചെയ്യാനോ
+magnt-യ്ക്കായി നിങ്ങളുടെ സഹായം ഞങ്ങൾ സ്വാഗതം ചെയ്യുന്നു! Bug റിപ്പോർട്ട് ചെയ്യാനോ
 feature നിർദ്ദേശിക്കാനോ [issue തുറക്കുക](https://github.com/morluto/rea/issues),
 code അല്ലെങ്കിൽ docs മെച്ചപ്പെടുത്താൻ
 [pull request അയയ്ക്കുക](https://github.com/morluto/rea/pulls). Development
 setup-നും checks-നും [CONTRIBUTING.md](../../CONTRIBUTING.md), verification
 lanes-നായി [testing guide](../development/testing.md) എന്നിവ കാണുക.
 
-REA ഉപയോഗിക്കുന്നവർക്കും, bugs റിപ്പോർട്ട് ചെയ്യുന്നവർക്കും, builds
+magnt ഉപയോഗിക്കുന്നവർക്കും, bugs റിപ്പോർട്ട് ചെയ്യുന്നവർക്കും, builds
 പരിശോധിക്കുന്നവർക്കും, fixes സംഭാവന ചെയ്യുന്നവർക്കും നന്ദി.
 
 <a href="https://rea.tools/ml/contributors/">
-  <img src="../../website/public/contributors/avatars.png" alt="REA പദ്ധതിയിൽ സംഭാവന നൽകിയവർ" />
+  <img src="../../website/public/contributors/avatars.png" alt="magnt പദ്ധതിയിൽ സംഭാവന നൽകിയവർ" />
 </a>
 
 <a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="REA GitHub star ചരിത്രം" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
+    <img alt="magnt GitHub star ചരിത്രം" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
   </picture>
 </a>
 
@@ -237,18 +237,18 @@ REA ഉപയോഗിക്കുന്നവർക്കും, bugs റിപ
 ഉത്തരവാദിത്തത്തോടെ ഉപയോഗിക്കുന്നതിനുള്ള മാർഗനിർദ്ദേശങ്ങൾക്ക് [DISCLAIMER.md](../../DISCLAIMER.md) കാണുക.
 
 നിയമവിരുദ്ധമോ അനുമതിയില്ലാത്തതോ ആയ ഉപയോഗത്തെക്കുറിച്ചുള്ള project-ന്റെ നിലപാട്
-എല്ലാ REA versions-നും distribution channels-നും platforms-നും ബാധകമാണ്; ഓരോ
+എല്ലാ magnt versions-നും distribution channels-നും platforms-നും ബാധകമാണ്; ഓരോ
 copy-യും അതിന് ബാധകമായ licenses നിലനിർത്തുന്നു.
 
 നിയമാനുസൃതമായ research, education, interoperability, software preservation,
 കൂടാതെ നിങ്ങൾക്ക് സ്വന്തമായതോ പരിശോധിക്കാൻ അനുമതിയുള്ളതോ ആയ software-ന്റെ
-analysis എന്നിവയ്ക്കാണ് REA ഉദ്ദേശിച്ചിരിക്കുന്നത്.
+analysis എന്നിവയ്ക്കാണ് magnt ഉദ്ദേശിച്ചിരിക്കുന്നത്.
 
 ## ലൈസൻസ്
 
 [MIT](../../LICENSE)
 
-REA-യുടെ രചയിതാക്കൾ സൃഷ്ടിച്ച code MIT license പ്രകാരമാണ് ലൈസൻസ് ചെയ്തിരിക്കുന്നത്.
+magnt-യുടെ രചയിതാക്കൾ സൃഷ്ടിച്ച code MIT license പ്രകാരമാണ് ലൈസൻസ് ചെയ്തിരിക്കുന്നത്.
 Third-party material അതിന്റെ സ്വന്തം licenses-ഉം copyright notices-ഉം
 നിലനിർത്തുന്നു; dependencies-ന്റെ പട്ടിക, നിലനിർത്തിയ license text-ുകൾ, external
 tool നിബന്ധനകൾ എന്നിവയ്ക്കായി [Third-party notices](../../THIRD_PARTY_NOTICES.md)
@@ -256,7 +256,7 @@ tool നിബന്ധനകൾ എന്നിവയ്ക്കായി [Thi
 
 **IDA Pro / Hex-Rays decompilers, Hopper, JEB എന്നിവ ഉൾപ്പെടെയുള്ള commercial
 tools നിയമാനുസൃതമായി സ്വന്തമാക്കുകയും അവയുടെ ബാധകമായ licenses പ്രകാരം
-ഉപയോഗിക്കാൻ അനുമതിയുണ്ടെന്ന് ഉറപ്പാക്കുകയും വേണം.** REA ഒരു tool license-ഓ
+ഉപയോഗിക്കാൻ അനുമതിയുണ്ടെന്ന് ഉറപ്പാക്കുകയും വേണം.** magnt ഒരു tool license-ഓ
 key-യോ activation entitlement-ഓ നൽകുന്നില്ല. Trials-ഉം demos-ഉം ഉൾപ്പെടെ vendor
 നിബന്ധനകൾക്ക് വിധേയമാണ്; ഇതിൽ user, feature, automation, output sharing
 നിയന്ത്രണങ്ങളും ഉൾപ്പെടാം. Cracked copies, മോഷ്ടിച്ച keys, അനുമതിയില്ലാത്ത key

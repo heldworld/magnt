@@ -206,7 +206,7 @@ it("raises without a model endpoint, so the run fails rather than scoring the ag
   ).rejects.toThrow("the screen judge has no model endpoint");
 });
 
-it("judges a screenshot it is given when run as a script, as REA's witness runs it", async () => {
+it("judges a screenshot it is given when run as a script, as magnt's witness runs it", async () => {
   const run = await verifierFolder({ answers: [yes, yes, no] });
   const image = join(run.folder, "shot.jpg");
   await writeFile(image, Buffer.from("screen"));

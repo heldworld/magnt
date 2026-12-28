@@ -18,7 +18,7 @@ import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 import { cliTest } from "../../support/cli/cliFixture.js";
 
 const [launcherCommand, ...launcherArgs] = currentClientRegistrationCommand({
-  entrypointPath: resolve("scripts/rea.mjs"),
+  entrypointPath: resolve("scripts/magnt.mjs"),
 });
 
 cliTest.skipIf(process.platform === "win32")(
@@ -82,7 +82,7 @@ cliTest.skipIf(process.platform === "win32")(
     );
     expect(registered.document.model).toBe("selected-model");
     expect(registered.servers.other).toMatchObject({ command: "other-server" });
-    expect(registered.servers.rea).toEqual({
+    expect(registered.servers.magnt).toEqual({
       command: launcherCommand,
       args: launcherArgs,
       env: {
@@ -95,18 +95,20 @@ cliTest.skipIf(process.platform === "win32")(
     });
     const installed = await readFile(manifest, "utf8");
     expect(installed).toContain("name: reverse-engineer-anything");
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
-    expect(await readFile(`${manifest}.rea.backup`, "utf8")).toBe(
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${manifest}.magnt.backup`, "utf8")).toBe(
       originalSkill,
     );
     expect(await readFile(lexicalConfig, "utf8")).toBe(sentinel);
     expect(await readFile(lexicalManifest, "utf8")).toBe(sentinelSkill);
-    await expect(access(`${lexicalConfig}.rea.backup`)).rejects.toMatchObject({
-      code: "ENOENT",
-    });
-    await expect(access(`${lexicalManifest}.rea.backup`)).rejects.toMatchObject(
-      { code: "ENOENT" },
+    await expect(access(`${lexicalConfig}.magnt.backup`)).rejects.toMatchObject(
+      {
+        code: "ENOENT",
+      },
     );
+    await expect(
+      access(`${lexicalManifest}.magnt.backup`),
+    ).rejects.toMatchObject({ code: "ENOENT" });
     const before = await readFile(config);
     const repeated = await run();
     expect(repeated.exitCode, repeated.stdout + repeated.stderr).toBe(0);
@@ -120,7 +122,7 @@ cliTest.skipIf(process.platform === "win32")(
     expect(await readFile(lexicalManifest, "utf8")).toBe(sentinelSkill);
     expect(
       (await readdir(dirname(manifest))).filter((name) =>
-        name.startsWith(".rea-skill-"),
+        name.startsWith(".magnt-skill-"),
       ),
     ).toEqual([]);
   },
@@ -173,12 +175,12 @@ cliTest.skipIf(process.platform === "win32")(
     expect(installed).toContain("name: reverse-engineer-anything");
     const installedReference = await readFile(join(skill, reference), "utf8");
     expect(installedReference).not.toBe(oldReference);
-    expect(await readFile(join(skill, "SKILL.md.rea.backup"), "utf8")).toBe(
+    expect(await readFile(join(skill, "SKILL.md.magnt.backup"), "utf8")).toBe(
       original,
     );
-    expect(await readFile(`${join(skill, reference)}.rea.backup`, "utf8")).toBe(
-      oldReference,
-    );
+    expect(
+      await readFile(`${join(skill, reference)}.magnt.backup`, "utf8"),
+    ).toBe(oldReference);
     expect(await readFile(join(lexicalSkill, "SKILL.md"), "utf8")).toBe(
       sentinel,
     );
@@ -186,8 +188,8 @@ cliTest.skipIf(process.platform === "win32")(
       sentinelReference,
     );
     for (const path of [
-      join(lexicalSkill, "SKILL.md.rea.backup"),
-      `${join(lexicalSkill, reference)}.rea.backup`,
+      join(lexicalSkill, "SKILL.md.magnt.backup"),
+      `${join(lexicalSkill, reference)}.magnt.backup`,
     ])
       await expect(access(path)).rejects.toMatchObject({ code: "ENOENT" });
     const repeated = await run(["setup", "--skill-client", "shared", "--yes"]);
@@ -211,22 +213,22 @@ cliTest.skipIf(process.platform === "win32")(
       },
     });
     expect(
-      (await readdir(skill)).filter((name) => name.startsWith(".rea-skill-")),
+      (await readdir(skill)).filter((name) => name.startsWith(".magnt-skill-")),
     ).toEqual([]);
     expect(
       (await readdir(join(skill, "references"))).filter((name) =>
-        name.startsWith(".rea-skill-"),
+        name.startsWith(".magnt-skill-"),
       ),
     ).toEqual([]);
     const cacheRelative =
       process.platform === "darwin"
-        ? "Library/Caches/rea/kuna"
+        ? "Library/Caches/magnt/kuna"
         : process.platform === "linux"
-          ? ".cache/rea/kuna"
+          ? ".cache/magnt/kuna"
           : undefined;
     const cacheDirectories = [
-      ".rea/cache",
-      ".rea/state",
+      ".magnt/cache",
+      ".magnt/state",
       ...(cacheRelative === undefined ? [] : [cacheRelative]),
     ];
     for (const relative of cacheDirectories) {
@@ -235,7 +237,7 @@ cliTest.skipIf(process.platform === "win32")(
       await writeFile(join(selected, relative, "marker"), "selected cache");
       await writeFile(join(root, relative, "marker"), "unselected cache");
     }
-    const legacyUserNote = join(selected, ".rea/analyst-note.txt");
+    const legacyUserNote = join(selected, ".magnt/analyst-note.txt");
     await writeFile(legacyUserNote, "legacy user note\n");
     const userNote = join(skill, "analyst-note.txt");
     await writeFile(userNote, "selected user note\n");
@@ -260,11 +262,11 @@ cliTest.skipIf(process.platform === "win32")(
           code: "ENOENT",
         });
       expect(await readFile(userNote, "utf8")).toBe("selected user note\n");
-      expect(await readFile(join(skill, "SKILL.md.rea.backup"), "utf8")).toBe(
+      expect(await readFile(join(skill, "SKILL.md.magnt.backup"), "utf8")).toBe(
         original,
       );
       expect(
-        await readFile(`${join(skill, reference)}.rea.backup`, "utf8"),
+        await readFile(`${join(skill, reference)}.magnt.backup`, "utf8"),
       ).toBe(oldReference);
       expect(await readFile(join(lexicalSkill, "SKILL.md"), "utf8")).toBe(
         sentinel,

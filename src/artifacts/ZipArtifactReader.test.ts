@@ -761,7 +761,7 @@ it("dispatches only small deflated members to zip.js's inline path", async () =>
   const path = join(root, "mixed.zip");
   const cutoff = 64 * 1024;
   const incompressible = createHash("shake256", { outputLength: cutoff })
-    .update("REA ZIP routing fixture")
+    .update("magnt ZIP routing fixture")
     .digest();
   const members = [
     { name: "at-cutoff", content: Buffer.alloc(cutoff, 42), level: 6 },

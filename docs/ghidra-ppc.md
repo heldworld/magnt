@@ -43,7 +43,7 @@ The 32-bit lane therefore imports with `PowerPC:BE:32:default` and compiler
 spec `default`, commits that choice in the analysis profile as
 `language_selection: "provider-pinned"`, and checks the language Ghidra
 reports after import. A different language set through
-`REA_GHIDRA_LANGUAGE_ID` (and optionally `REA_GHIDRA_COMPILER_SPEC_ID`)
+`MAGNT_GHIDRA_LANGUAGE_ID` (and optionally `MAGNT_GHIDRA_COMPILER_SPEC_ID`)
 replaces the lane default and is admitted against the installed language
 catalog as usual; for example `PowerPC:BE:32:e500` for genuine e500 code.
 
@@ -58,7 +58,7 @@ imports with `PowerPC:LE:64:A2ALT` or `PowerPC:BE:64:A2ALT` by byte order and
 compiler spec `default`, commits it as `provider-pinned`, and checks the
 language Ghidra reports after import. Because the language is passed
 explicitly, a later loader that prefers another variant does not change how
-these files decode. `REA_GHIDRA_LANGUAGE_ID` replaces it as above, for example
+these files decode. `MAGNT_GHIDRA_LANGUAGE_ID` replaces it as above, for example
 with `PowerPC:LE:64:default` for G2-era code.
 
 PowerPC header facts are committed in the analysis profile so interpretation
@@ -79,7 +79,7 @@ prologue), and is where callers that share the TOC branch. Ghidra keeps the
 symbol name on the global entry, models it as a thunk, and puts the body in a
 function at the local entry whose name has a leading dot (`.name`).
 
-REA reports what Ghidra built. `analyze_function` or `rea function` on the
+magnt reports what Ghidra built. `analyze_function` or `magnt function` on the
 symbol returns the thunk, with `classification.thunk_target` naming the local
 entry, and its pseudocode follows the thunk into the body. Callees and
 assembly belong to the local entry, and direct calls between such functions
@@ -90,8 +90,8 @@ resolve to the callee's local entry.
 With a caller-installed Ghidra and compatible JDK on a supported Linux/macOS host:
 
 ```bash
-rea analyze /absolute/path/to/ppc.elf --provider ghidra --json
-rea function /absolute/path/to/ppc.elf function_name --provider ghidra --json
+magnt analyze /absolute/path/to/ppc.elf --provider ghidra --json
+magnt function /absolute/path/to/ppc.elf function_name --provider ghidra --json
 ```
 
 MCP uses the existing tools, including `open_binary` with an absolute path and
@@ -103,10 +103,10 @@ introduced.
 The source-owned freestanding fixture is `tests/conformance/c/ppc.c`. The
 optional cross-target lane requires a caller-supplied Clang with the PowerPC
 target, LLD, GNU `readelf`, Ghidra and its compatible JDK; ordinary host-native
-checks do not acquire these tools. `REA_PPC_CLANG` selects Clang and
-`REA_PPC_READELF` selects GNU readelf (for example
+checks do not acquire these tools. `MAGNT_PPC_CLANG` selects Clang and
+`MAGNT_PPC_READELF` selects GNU readelf (for example
 `/opt/homebrew/opt/binutils/bin/readelf` on macOS). These are test-time
-prerequisites, not REA runtime providers.
+prerequisites, not magnt runtime providers.
 
 ```bash
 GHIDRA_INSTALL_DIR=/absolute/path/to/ghidra npm run verify:ghidra:ppc
@@ -114,7 +114,7 @@ GHIDRA_INSTALL_DIR=/absolute/path/to/ghidra npm run verify:ghidra:ppc
 
 The lane compiles the fixture for a 750-family core (`-mcpu=750`) and never
 executes it. GNU readelf independently supplies header facts and symbol
-addresses, compared with the production REA target resolver before provider
+addresses, compared with the production magnt target resolver before provider
 startup. Its version, bounded command output and selected tool path are
 retained in the verification report. The parser deliberately recognizes only
 this fixture's GNU output, rejecting missing, ambiguous or unexpected fields

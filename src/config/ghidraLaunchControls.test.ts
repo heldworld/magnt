@@ -17,8 +17,8 @@ import {
   parseGhidraCheckpointSaveWait,
 } from "./ghidraCheckpointSaveWait.js";
 
-const CANCEL_GRACE = "REA_GHIDRA_CANCEL_GRACE_MS";
-const CHECKPOINT_SAVE_WAIT = "REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS";
+const CANCEL_GRACE = "MAGNT_GHIDRA_CANCEL_GRACE_MS";
+const CHECKPOINT_SAVE_WAIT = "MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS";
 
 const durations = [
   {
@@ -96,7 +96,7 @@ describe.each(durations)(
         `from ${minimum} to ${maximum}`,
       );
       expect(parsed.error.remediationAction).toContain(
-        "environment that starts REA",
+        "environment that starts magnt",
       );
       if (raw.trim().length > 2)
         expect(parsed.error.settings[0]?.constraint).not.toContain(raw);
@@ -131,7 +131,7 @@ describe.each(durations)(
       expect(
         explicitSetupRegistrationEnvironment({
           [setting]: selected,
-          REA_UNRELATED: "1",
+          MAGNT_UNRELATED: "1",
         }),
       ).toEqual({ [setting]: selected });
     });
@@ -146,7 +146,7 @@ it("keeps launch-only durations out of the runtime setting registry", () => {
   const seeds = Object.values(ANALYSIS_SETTINGS).map((definition) =>
     "environment" in definition ? definition.environment : undefined,
   );
-  expect(seeds).toContain("REA_GHIDRA_STARTUP_TIMEOUT_MS");
+  expect(seeds).toContain("MAGNT_GHIDRA_STARTUP_TIMEOUT_MS");
   for (const { setting } of durations) expect(seeds).not.toContain(setting);
 });
 
@@ -180,10 +180,10 @@ it("reports the control, effective value, source and range of an exhausted wait"
     `${CHECKPOINT_SAVE_WAIT} is 1200 ms (source launch environment`,
   );
   expect(raised).toContain("floor 50, maximum 600000");
-  expect(raised).toContain("restart REA");
+  expect(raised).toContain("restart magnt");
   expect(raised).toContain("update_analysis_settings does not change it");
   expect(raised).toContain(
-    "cannot make an MCP client wait longer: that client's own request deadline is separate and unknown to REA",
+    "cannot make an MCP client wait longer: that client's own request deadline is separate and unknown to magnt",
   );
   const unset = ghidraCheckpointSaveWaitRecovery({
     waitMs: 30_000,
@@ -197,7 +197,7 @@ it("reports the control, effective value, source and range of an exhausted wait"
   ).toContain("already at its maximum");
 });
 
-const PROJECT = { REA_GHIDRA_PROJECT_PATH: "/tmp/packed.gzf" };
+const PROJECT = { MAGNT_GHIDRA_PROJECT_PATH: "/tmp/packed.gzf" };
 
 describe("Ghidra launch settings", () => {
   it.each([
@@ -207,17 +207,17 @@ describe("Ghidra launch settings", () => {
         ...PROJECT,
         GHIDRA_INSTALL_DIR: "/opt/ghidra",
         JAVA_HOME: "/opt/jdk",
-        REA_GHIDRA_PROGRAM_NAME: "selected",
+        MAGNT_GHIDRA_PROGRAM_NAME: "selected",
       },
-      ["REA_GHIDRA_PROJECT_PATH"],
+      ["MAGNT_GHIDRA_PROJECT_PATH"],
     ],
     [
       "individually valid settings that conflict",
       {
-        REA_GHIDRA_PROJECT_PATH: "/tmp/saved.gpr",
-        REA_GHIDRA_CHECKPOINT_DIR: "/tmp/checkpoints",
+        MAGNT_GHIDRA_PROJECT_PATH: "/tmp/saved.gpr",
+        MAGNT_GHIDRA_CHECKPOINT_DIR: "/tmp/checkpoints",
       },
-      ["REA_GHIDRA_PROJECT_PATH"],
+      ["MAGNT_GHIDRA_PROJECT_PATH"],
     ],
     ["a relative Java home", { JAVA_HOME: "jdk" }, ["JAVA_HOME"]],
   ])(
@@ -225,7 +225,7 @@ describe("Ghidra launch settings", () => {
     (_name, settings, refused) => {
       const config = parseConfig({
         ...settings,
-        REA_MCP_TOOL_FAMILIES: "pcap",
+        MAGNT_MCP_TOOL_FAMILIES: "pcap",
       });
       if (!config.ok) throw config.error;
       const { ghidraConfigurationFailure, ...rest } = config.value;
@@ -254,8 +254,8 @@ describe("Ghidra launch settings", () => {
   );
 
   it.each([
-    ["REA_LOG_LEVEL", "loud"],
-    ["REA_MCP_TOOL_FAMILIES", "no-such-family"],
+    ["MAGNT_LOG_LEVEL", "loud"],
+    ["MAGNT_MCP_TOOL_FAMILIES", "no-such-family"],
     ["HOPPER_LOADER_ARGS_JSON", "not-json"],
   ])("still refuses an invalid %s next to them", (setting, value) => {
     const config = parseConfig({ ...PROJECT, [setting]: value });

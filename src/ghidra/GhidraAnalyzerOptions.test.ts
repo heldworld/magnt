@@ -6,7 +6,7 @@ const INSTALL = "/opt/ghidra_12.2_PUBLIC";
 const parseSetting = (setting: string, extra: Record<string, string> = {}) =>
   parseConfig({
     GHIDRA_INSTALL_DIR: INSTALL,
-    REA_GHIDRA_ANALYZER_OPTIONS: setting,
+    MAGNT_GHIDRA_ANALYZER_OPTIONS: setting,
     ...extra,
   });
 
@@ -16,7 +16,7 @@ const configured = (setting: string) => {
   return config.value.ghidraAnalyzerOptions;
 };
 
-describe("REA_GHIDRA_ANALYZER_OPTIONS", () => {
+describe("MAGNT_GHIDRA_ANALYZER_OPTIONS", () => {
   it("leaves an object without options unset", () => {
     for (const setting of ["{}", '{"Decompiler Switch Analysis":{}}'])
       expect(configured(setting)).toBeUndefined();
@@ -107,7 +107,9 @@ describe("REA_GHIDRA_ANALYZER_OPTIONS", () => {
       value: {
         ghidraConfigurationFailure: {
           settings: [
-            expect.objectContaining({ setting: "REA_GHIDRA_ANALYZER_OPTIONS" }),
+            expect.objectContaining({
+              setting: "MAGNT_GHIDRA_ANALYZER_OPTIONS",
+            }),
           ],
         },
       },
@@ -117,14 +119,16 @@ describe("REA_GHIDRA_ANALYZER_OPTIONS", () => {
   it("refuses an existing project, whose analysis is already stored", () => {
     expect(
       parseSetting('{"Stack":{"Create Local Variables":false}}', {
-        REA_GHIDRA_PROJECT_PATH: "/tmp/selected.gpr",
+        MAGNT_GHIDRA_PROJECT_PATH: "/tmp/selected.gpr",
       }),
     ).toMatchObject({
       ok: true,
       value: {
         ghidraConfigurationFailure: {
           settings: [
-            expect.objectContaining({ setting: "REA_GHIDRA_ANALYZER_OPTIONS" }),
+            expect.objectContaining({
+              setting: "MAGNT_GHIDRA_ANALYZER_OPTIONS",
+            }),
           ],
         },
       },

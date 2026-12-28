@@ -31,13 +31,13 @@ it("registers VS Code in VSCODE_APPDATA and preserves its configuration", async 
   expect(parse(await readFile(expectedPath, "utf8"))).toMatchObject({
     servers: {
       other: { command: "other" },
-      rea: ownedPackageRegistration,
+      magnt: ownedPackageRegistration,
     },
   });
   expect(await readFile(expectedPath, "utf8")).toContain(
     "// Keep this comment.",
   );
-  expect(await readFile(`${expectedPath}.rea.backup`, "utf8")).toBe(original);
+  expect(await readFile(`${expectedPath}.magnt.backup`, "utf8")).toBe(original);
   expect(
     await configureClientConfiguration(client, {}, ownedPackageCommand),
   ).toMatchObject({ status: "unchanged" });
@@ -81,7 +81,7 @@ it.each([
     await configureClientConfiguration(client, {}, ownedPackageCommand),
   ).toMatchObject({ status: "configured" });
   expect(parse(await readFile(expectedPath, "utf8"))).toMatchObject({
-    servers: { rea: ownedPackageRegistration },
+    servers: { magnt: ownedPackageRegistration },
   });
   await expect(access(join(home, ".config", "Code"))).rejects.toMatchObject({
     code: "ENOENT",

@@ -196,7 +196,7 @@ describe("file: page screenshots", () => {
       bytes: null,
     });
     expect(result.value.limitations).toContain(
-      `REA could not read ${page.path} after capture, so the page's file has no digest.`,
+      `magnt could not read ${page.path} after capture, so the page's file has no digest.`,
     );
   });
 
@@ -215,7 +215,7 @@ describe("file: page screenshots", () => {
         bytes: null,
       });
       expect(result.value.limitations).toContain(
-        `${page.path} is not a regular file, so REA did not read it and the page's file has no digest.`,
+        `${page.path} is not a regular file, so magnt did not read it and the page's file has no digest.`,
       );
     },
   );
@@ -332,7 +332,7 @@ describe("file: page screenshots", () => {
       bytes: null,
     });
     expect(result.value.limitations).toContain(
-      `${page.path} changed or was replaced while REA hashed it, so the page's file has no digest.`,
+      `${page.path} changed or was replaced while magnt hashed it, so the page's file has no digest.`,
     );
   });
 
@@ -434,7 +434,7 @@ it("drains an active file hash before retrying its failed close at shutdown", as
     await closing;
     expect(closeCalls).toBe(2);
     expect(result.value.limitations).toContain(
-      "The file digest describes REA's local filesystem at this path. The browser may use a different filesystem; it does not prove which bytes the browser loaded.",
+      "The file digest describes magnt's local filesystem at this path. The browser may use a different filesystem; it does not prove which bytes the browser loaded.",
     );
   } finally {
     reading.release();

@@ -13,10 +13,10 @@ export interface GhidraSeedEntry {
 }
 
 export const ghidraSeedLineError = (line: number, constraint: string) =>
-  new ConfigurationError("Invalid REA environment configuration", {
+  new ConfigurationError("Invalid magnt environment configuration", {
     settings: [
       {
-        setting: "REA_GHIDRA_SEED_FILE",
+        setting: "MAGNT_GHIDRA_SEED_FILE",
         constraint: `line ${line}: ${constraint}`,
       },
     ],

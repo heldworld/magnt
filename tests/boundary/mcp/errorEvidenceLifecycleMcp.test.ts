@@ -37,7 +37,7 @@ const fixture = (delivery = createToolResultDelivery(4096)) =>
       logger: silentLogger,
       delivery,
       environment: {
-        REA_MCP_MAX_INPUT_ELEMENTS: "1024",
+        MAGNT_MCP_MAX_INPUT_ELEMENTS: "1024",
       },
     },
   });
@@ -240,7 +240,7 @@ it.each([
   [
     "agent budget",
     createToolResultDelivery(undefined, {
-      REA_AGENT_RESULT_BUDGET_BYTES: "4096",
+      MAGNT_AGENT_RESULT_BUDGET_BYTES: "4096",
     }),
   ],
 ] as const)(

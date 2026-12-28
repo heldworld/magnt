@@ -48,16 +48,16 @@ interface ReleaseNotesSeed {
 let seed: ReleaseNotesSeed | undefined;
 let seedWorkspaceRoot: string | undefined;
 
-const githubActionsExample = "examples/github-actions/rea-analysis.yml";
+const githubActionsExample = "examples/github-actions/magnt-analysis.yml";
 const exampleWorkflow = (version: string, runner = "ubuntu-24.04") =>
   `on: workflow_dispatch
 jobs:
   analyze:
     runs-on: ${runner}
     steps:
-      - name: Install pinned REA
+      - name: Install pinned magnt
         run: |
-          npm install --ignore-scripts --save-exact rea-agents@${version} # x-release-please-version
+          npm install --ignore-scripts --save-exact magnt@${version} # x-release-please-version
 `;
 
 const pluginManifests = [
@@ -70,15 +70,15 @@ const pluginMarketplaces = [
   ".claude-plugin/marketplace.json",
   ".agents/plugins/marketplace.json",
 ] as const;
-const pluginMarketplace = (version: string, packageName = "rea-agents") => ({
+const pluginMarketplace = (version: string, packageName = "magnt") => ({
   plugins: [
-    { name: "rea", source: { source: "npm", package: packageName, version } },
+    { name: "magnt", source: { source: "npm", package: packageName, version } },
   ],
 });
 
 const pluginServer = (version: string, command = "node") => ({
   mcpServers: {
-    rea: {
+    magnt: {
       command,
       args: ["./scripts/plugin-mcp-launcher.mjs", version],
       startup_timeout_sec: 30,
@@ -100,7 +100,7 @@ const pluginManifestFor = (
     path === ".codex-plugin/plugin.json"
       ? "./.codex-plugin/mcp.json"
       : {
-          rea: {
+          magnt: {
             command,
             args: [
               "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-mcp-launcher.mjs",
@@ -153,7 +153,7 @@ beforeAll(async () => {
   await git(directory, ["add", "."]);
   await git(directory, ["commit", "-m", "chore: baseline"]);
   const base = await git(directory, ["rev-parse", "HEAD"]);
-  await git(directory, ["tag", "rea-agents-6.3.0"]);
+  await git(directory, ["tag", "magnt-6.3.0"]);
   await git(directory, ["switch", "-c", "feature"]);
   await writeFile(join(directory, "feature.txt"), "capability");
   await git(directory, ["add", "."]);
@@ -176,9 +176,9 @@ beforeAll(async () => {
   await mkdir(bin);
   const issue = (number: number, login: string) => ({
     number,
-    url: `https://github.com/fixture/rea/issues/${number}`,
+    url: `https://github.com/fixture/magnt/issues/${number}`,
     author: actor(login),
-    repository: { nameWithOwner: "fixture/rea" },
+    repository: { nameWithOwner: "fixture/magnt" },
   });
   const metadata = {
     commits: {
@@ -216,7 +216,7 @@ beforeAll(async () => {
       101: {
         number: 101,
         title: "feat: useful capability",
-        url: "https://github.com/fixture/rea/pull/101",
+        url: "https://github.com/fixture/magnt/pull/101",
         author: actor("alice"),
         mergeCommit: { oid: target },
         closingIssuesReferences: page([issue(51, "reporter")], "issues-2"),
@@ -290,7 +290,7 @@ async function prepareReleaseNotes(
   await invoke([
     "inventory",
     "--repository",
-    "fixture/rea",
+    "fixture/magnt",
     "--base",
     base,
     "--target",
@@ -377,7 +377,7 @@ it("inventories side branches and paginated credits, then checks and renders syn
   ]);
   expect(summary).toContain("3 commits and 1 merged PR]");
   expect(summary).toContain(
-    "/blob/rea-agents-6.4.0/docs/releases/6.4.0.contributions.json",
+    "/blob/magnt-6.4.0/docs/releases/6.4.0.contributions.json",
   );
   expect(summary).not.toContain("Thanks");
   const conciseNotes = f.notes
@@ -402,7 +402,7 @@ it("inventories side branches and paginated credits, then checks and renders syn
     f.invoke([
       "inventory",
       "--repository",
-      "fixture/rea",
+      "fixture/magnt",
       "--base",
       f.base,
       "--target",
@@ -427,7 +427,7 @@ it("checks direct contributor credit for mixed-case commit references", async ()
     manifest,
     JSON.stringify({
       schemaVersion: 1,
-      repository: "fixture/rea",
+      repository: "fixture/magnt",
       version: "6.4.0",
       base,
       target,
@@ -460,7 +460,7 @@ it("checks direct contributor credit for mixed-case commit references", async ()
       { cwd: directory },
     );
   };
-  const url = "https://github.com/fixture/rea/commit/";
+  const url = "https://github.com/fixture/magnt/commit/";
   const link = url + target.toUpperCase();
   for (const reference of [
     `[fix](${link})`,
@@ -474,7 +474,7 @@ it("checks direct contributor credit for mixed-case commit references", async ()
     });
   }
   await check(`[fix](${link}). Thanks @dana.`);
-  await check(link.replace("fixture/rea", "other/rea"));
+  await check(link.replace("fixture/magnt", "other/magnt"));
   await check(url + "ABCDEF9g");
   await expect(check(url + "ABCDEF9")).rejects.toMatchObject({
     stderr: expect.stringContaining("Unknown or ambiguous release commit"),
@@ -484,7 +484,7 @@ it("checks direct contributor credit for mixed-case commit references", async ()
 it("rejects lost grouped credits, fabricated references, bots, and stale PR bodies", async () => {
   const f = await fixture();
   const directLink =
-    /\[[a-f0-9]{7}\]\(https:\/\/github\.com\/fixture\/rea\/commit\/[a-f0-9]+\)/u.exec(
+    /\[[a-f0-9]{7}\]\(https:\/\/github\.com\/fixture\/magnt\/commit\/[a-f0-9]+\)/u.exec(
       f.record,
     )?.[0];
   if (!directLink)
@@ -668,7 +668,7 @@ it("requires release notes that Release Please can extract from the PR body", as
     readiness + releaseBody(f.notes),
     releaseBody(f.notes) + readiness,
     releaseBody(
-      `<details><summary>rea-agents: 6.4.0</summary>\n\n${f.notes}\n</details>`,
+      `<details><summary>magnt: 6.4.0</summary>\n\n${f.notes}\n</details>`,
     ),
   ]) {
     await writeFile(body, validBody);
@@ -678,7 +678,7 @@ it("requires release notes that Release Please can extract from the PR body", as
     releaseBody(readiness + f.notes),
     f.notes,
     releaseBody(
-      `<details><summary>rea-agents: 6.5.0</summary>\n\n${f.notes}\n</details>`,
+      `<details><summary>magnt: 6.5.0</summary>\n\n${f.notes}\n</details>`,
     ),
   ]) {
     await writeFile(body, invalidBody);
@@ -696,7 +696,7 @@ it("checks the live merged PR and exact Git snapshot before either publication r
     f.invoke([
       "publication",
       "--repository",
-      "fixture/rea",
+      "fixture/magnt",
       "--source",
       sourceCommit,
       ...options,
@@ -725,10 +725,10 @@ it("checks the live merged PR and exact Git snapshot before either publication r
     merge_commit_sha: source,
     base: { ref: "main" },
     head: {
-      ref: "release-please--branches--main--components--rea-agents",
-      repo: { full_name: "fixture/rea" },
+      ref: "release-please--branches--main--components--magnt",
+      repo: { full_name: "fixture/magnt" },
     },
-    labels: [{ name: "rea:release-notes-finalized" }],
+    labels: [{ name: "magnt:release-notes-finalized" }],
   };
   const prFile = join(f.directory, ".git/release-pr.json");
   await writeFile(prFile, JSON.stringify(pr));
@@ -773,7 +773,7 @@ it("checks the live merged PR and exact Git snapshot before either publication r
       base: { ref: "release/6.4.0" },
       head: {
         ...pr.head,
-        ref: "release-please--branches--release/6.4.0--components--rea-agents",
+        ref: "release-please--branches--release/6.4.0--components--magnt",
       },
     }),
   );
@@ -847,7 +847,7 @@ it("fails closed on partial GitHub errors and non-advancing pagination without s
   const args = [
     "inventory",
     "--repository",
-    "fixture/rea",
+    "fixture/magnt",
     "--base",
     f.base,
     "--target",
@@ -953,7 +953,7 @@ it("verifies complete bullets without counting inline code as credit or referenc
   const bullet = f.bullet
     .replace(
       "#101",
-      "[the implementation](https://github.com/fixture/rea/pull/101)",
+      "[the implementation](https://github.com/fixture/magnt/pull/101)",
     )
     .replace("Thanks", `Example ${example}.\n  Thanks`);
   const notes = f.notes.replace(f.bullet, bullet);

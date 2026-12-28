@@ -61,15 +61,15 @@ const batchEnvironment = {
 };
 
 it("refuses a percent span that appears only after quoted tokens are joined", () => {
-  expect(quoteWindowsBatchToken("%PATH:__REA_NO_MATCH__")).toBe(
-    '"%PATH:__REA_NO_MATCH__"',
+  expect(quoteWindowsBatchToken("%PATH:__MAGNT_NO_MATCH__")).toBe(
+    '"%PATH:__MAGNT_NO_MATCH__"',
   );
   expect(quoteWindowsBatchToken("=ignored%")).toBe('"=ignored%"');
   expect(() =>
     windowsBatchCommand({
       environment: batchEnvironment,
       batchPath: "C:\\tools\\tool.cmd",
-      arguments: ["%PATH:__REA_NO_MATCH__", "=ignored%"],
+      arguments: ["%PATH:__MAGNT_NO_MATCH__", "=ignored%"],
     }),
   ).toThrow(WindowsBatchCommandError);
 });

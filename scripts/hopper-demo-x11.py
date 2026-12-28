@@ -41,8 +41,8 @@ INVALID_DIALOG_TIMEOUT = 82
 DEFAULT_DIALOG_TIMEOUT_MS = 10_000
 DIALOG_TIMEOUT_MINIMUM_MS = 1
 DIALOG_TIMEOUT_MAXIMUM_MS = 2_147_483_647
-DIALOG_TIMEOUT_ENV = "REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS"
-DIAGNOSTIC_PREFIX = "REA_X11_DIAGNOSTIC="
+DIALOG_TIMEOUT_ENV = "MAGNT_HOPPER_DEMO_DIALOG_TIMEOUT_MS"
+DIAGNOSTIC_PREFIX = "MAGNT_X11_DIAGNOSTIC="
 X11_SOCKET_DIRECTORY = Path("/tmp/.X11-unix")
 class AdapterFailure(Exception):
     def __init__(
@@ -146,9 +146,9 @@ def dialog_timeout_message(value: str | None) -> str:
         f"(source setting; default {DEFAULT_DIALOG_TIMEOUT_MS} ms, "
         f"floor {DIALOG_TIMEOUT_MINIMUM_MS} ms, "
         f"maximum {DIALOG_TIMEOUT_MAXIMUM_MS} ms). "
-        f"Set {DIALOG_TIMEOUT_ENV} in the environment that starts REA to a "
+        f"Set {DIALOG_TIMEOUT_ENV} in the environment that starts magnt to a "
         f"positive decimal integer from {DIALOG_TIMEOUT_MINIMUM_MS} to "
-        f"{DIALOG_TIMEOUT_MAXIMUM_MS}, then restart REA."
+        f"{DIALOG_TIMEOUT_MAXIMUM_MS}, then restart magnt."
     )
 
 

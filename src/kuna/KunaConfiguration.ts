@@ -63,7 +63,7 @@ export interface KunaConfiguration {
 }
 
 export interface KunaDeadline {
-  readonly setting: "REA_KUNA_TIMEOUT_MS" | "REA_KUNA_PROJECT_TIMEOUT_MS";
+  readonly setting: "MAGNT_KUNA_TIMEOUT_MS" | "MAGNT_KUNA_PROJECT_TIMEOUT_MS";
   readonly ms: number;
   readonly source: "default" | "setting" | "runtime";
 }
@@ -98,7 +98,7 @@ export const kunaDeadlineTimeout = (
 ): AnalysisTimeoutError => {
   const { setting, ms, source } = deadline;
   const analysisSetting =
-    setting === "REA_KUNA_TIMEOUT_MS"
+    setting === "MAGNT_KUNA_TIMEOUT_MS"
       ? "kuna.function_timeout_ms"
       : "kuna.project_timeout_ms";
   return new AnalysisTimeoutError(operation, ms, {
@@ -114,7 +114,7 @@ export const kunaFunctionDeadline = (
 ): KunaDeadline =>
   kunaDeadline(
     configuration,
-    "REA_KUNA_TIMEOUT_MS",
+    "MAGNT_KUNA_TIMEOUT_MS",
     "kuna.function_timeout_ms",
     configuration.functionTimeoutMs,
     configuration.functionTimeoutSource,
@@ -126,7 +126,7 @@ export const kunaProjectDeadline = (
 ): KunaDeadline =>
   kunaDeadline(
     configuration,
-    "REA_KUNA_PROJECT_TIMEOUT_MS",
+    "MAGNT_KUNA_PROJECT_TIMEOUT_MS",
     "kuna.project_timeout_ms",
     configuration.projectTimeoutMs,
     configuration.projectTimeoutSource,
@@ -137,7 +137,7 @@ export const kunaCacheLocationSettings = (
   environment: Readonly<NodeJS.ProcessEnv>,
   platform: NodeJS.Platform,
 ): readonly string[] =>
-  environment.REA_KUNA_CACHE_DIR === undefined
+  environment.MAGNT_KUNA_CACHE_DIR === undefined
     ? reaCacheLocationSettings(environment, platform)
     : [];
 
@@ -162,9 +162,9 @@ const failure = (
         ? KUNA_UNSUPPORTED_HOST_REMEDIATION
         : code === "not_configured"
           ? KUNA_NOT_CONFIGURED_REMEDIATION
-          : setting === null || setting === "REA_KUNA_COMMAND"
+          : setting === null || setting === "MAGNT_KUNA_COMMAND"
             ? KUNA_COMMAND_REMEDIATION
-            : `Correct ${setting} to meet the reported constraint, or unset it to use its default. Restart REA after changing the environment.`,
+            : `Correct ${setting} to meet the reported constraint, or unset it to use its default. Restart magnt after changing the environment.`,
   });
 
 const qualifiedExternalSpecs = (
@@ -252,27 +252,27 @@ export const readKunaConfiguration = (
   if (platform !== "darwin" && platform !== "linux")
     return failure(
       "unsupported_host",
-      `The Kuna provider runs only on Linux and macOS hosts; this host is ${platform}. REA has not verified that it can own and stop Kuna's process tree on this host.`,
+      `The Kuna provider runs only on Linux and macOS hosts; this host is ${platform}. magnt has not verified that it can own and stop Kuna's process tree on this host.`,
     );
-  const command = environment.REA_KUNA_COMMAND;
+  const command = environment.MAGNT_KUNA_COMMAND;
   if (!isConfiguredKunaCommand(command))
-    return failure("not_configured", "REA_KUNA_COMMAND is not set.");
+    return failure("not_configured", "MAGNT_KUNA_COMMAND is not set.");
   if (!isAbsolute(command))
     return failure(
       "open_options_invalid",
-      `REA_KUNA_COMMAND must be an absolute path; received ${command}. ${KUNA_COMMAND_REMEDIATION}`,
-      "REA_KUNA_COMMAND",
+      `MAGNT_KUNA_COMMAND must be an absolute path; received ${command}. ${KUNA_COMMAND_REMEDIATION}`,
+      "MAGNT_KUNA_COMMAND",
     );
 
-  const cacheRoot = environment.REA_KUNA_CACHE_DIR;
+  const cacheRoot = environment.MAGNT_KUNA_CACHE_DIR;
   if (cacheRoot !== undefined && !isAbsolute(cacheRoot))
     return failure(
       "open_options_invalid",
-      `REA_KUNA_CACHE_DIR must be an absolute directory; received ${cacheRoot}.`,
-      "REA_KUNA_CACHE_DIR",
+      `MAGNT_KUNA_CACHE_DIR must be an absolute directory; received ${cacheRoot}.`,
+      "MAGNT_KUNA_CACHE_DIR",
     );
 
-  const rawMaxBytes = environment.REA_KUNA_CACHE_MAX_BYTES;
+  const rawMaxBytes = environment.MAGNT_KUNA_CACHE_MAX_BYTES;
   const cacheMaxBytes =
     rawMaxBytes === undefined
       ? DEFAULT_KUNA_CACHE_MAX_BYTES
@@ -284,48 +284,48 @@ export const readKunaConfiguration = (
   )
     return failure(
       "open_options_invalid",
-      `REA_KUNA_CACHE_MAX_BYTES must be a decimal byte count of at least ${String(MINIMUM_KUNA_CACHE_MAX_BYTES)}; received ${String(rawMaxBytes)}.`,
-      "REA_KUNA_CACHE_MAX_BYTES",
+      `MAGNT_KUNA_CACHE_MAX_BYTES must be a decimal byte count of at least ${String(MINIMUM_KUNA_CACHE_MAX_BYTES)}; received ${String(rawMaxBytes)}.`,
+      "MAGNT_KUNA_CACHE_MAX_BYTES",
     );
 
   const overrides = currentAnalysisOperationSnapshot()?.overrides;
   const projectTimeout = configuredTimeout(
-    environment.REA_KUNA_PROJECT_TIMEOUT_MS,
-    "REA_KUNA_PROJECT_TIMEOUT_MS",
+    environment.MAGNT_KUNA_PROJECT_TIMEOUT_MS,
+    "MAGNT_KUNA_PROJECT_TIMEOUT_MS",
     DEFAULT_KUNA_PROJECT_TIMEOUT_MS,
   );
   if (!projectTimeout.ok) return projectTimeout;
   if (overrides?.["kuna.project_timeout_ms"] === undefined) {
     const refused = refuseInvalidLaunch(
-      environment.REA_KUNA_PROJECT_TIMEOUT_MS,
-      "REA_KUNA_PROJECT_TIMEOUT_MS",
+      environment.MAGNT_KUNA_PROJECT_TIMEOUT_MS,
+      "MAGNT_KUNA_PROJECT_TIMEOUT_MS",
       projectTimeout.value,
     );
     if (!refused.ok) return refused;
   }
   const functionTimeout = configuredTimeout(
-    environment.REA_KUNA_TIMEOUT_MS,
-    "REA_KUNA_TIMEOUT_MS",
+    environment.MAGNT_KUNA_TIMEOUT_MS,
+    "MAGNT_KUNA_TIMEOUT_MS",
     DEFAULT_KUNA_FUNCTION_TIMEOUT_MS,
   );
   if (!functionTimeout.ok) return functionTimeout;
   if (overrides?.["kuna.function_timeout_ms"] === undefined) {
     const refused = refuseInvalidLaunch(
-      environment.REA_KUNA_TIMEOUT_MS,
-      "REA_KUNA_TIMEOUT_MS",
+      environment.MAGNT_KUNA_TIMEOUT_MS,
+      "MAGNT_KUNA_TIMEOUT_MS",
       functionTimeout.value,
     );
     if (!refused.ok) return refused;
   }
 
-  const rawJobs = environment.REA_KUNA_JOBS;
+  const rawJobs = environment.MAGNT_KUNA_JOBS;
   const jobs =
     rawJobs === undefined ? SERIAL_KUNA_JOBS : positiveInteger(rawJobs);
   if (jobs === undefined || jobs < SERIAL_KUNA_JOBS || jobs > MAXIMUM_KUNA_JOBS)
     return failure(
       "open_options_invalid",
-      `REA_KUNA_JOBS must be an integer from ${String(SERIAL_KUNA_JOBS)} to ${String(MAXIMUM_KUNA_JOBS)}; received ${String(rawJobs)}.`,
-      "REA_KUNA_JOBS",
+      `MAGNT_KUNA_JOBS must be an integer from ${String(SERIAL_KUNA_JOBS)} to ${String(MAXIMUM_KUNA_JOBS)}; received ${String(rawJobs)}.`,
+      "MAGNT_KUNA_JOBS",
     );
 
   const externalSpecs = qualifiedExternalSpecs(environment, platform);

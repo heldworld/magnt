@@ -149,7 +149,7 @@ const inspectedRanges = async (path) => {
     const { stdout: output } = await run(
       process.execPath,
       [
-        resolve("scripts/rea.mjs"),
+        resolve("scripts/magnt.mjs"),
         "inspect-elf-unwind-ranges",
         path,
         "--json",

@@ -477,7 +477,7 @@ export class BinarySession
               this.snapshotMismatch(target, profile),
           }),
         {
-          providerId: "rea",
+          providerId: "magnt",
           operation: "open_binary",
           signal: options.signal,
           diagnostics: () => undefined,
@@ -1123,11 +1123,11 @@ export class BinarySession
     return new AnalysisCapabilityUnavailableError(
       this.#pendingCleanup?.run.route.identity.id ??
         this.#active?.route.identity.id ??
-        "rea",
+        "magnt",
       operation,
       "this session holds Program edits whose checkpoint save was refused, and this call would release them without reporting it",
       {
-        userMessage: `Another REA session saved this target's checkpoint at ${JSON.stringify(report.checkpoint.directory)} first, so this session's Program edits cannot be saved; ${operation} would discard them.`,
+        userMessage: `Another magnt session saved this target's checkpoint at ${JSON.stringify(report.checkpoint.directory)} first, so this session's Program edits cannot be saved; ${operation} would discard them.`,
         remediationAction:
           "Call close_binary first: it discards those edits and reports it. Then repeat this call, and reapply the edits to the current checkpoint if you still need them.",
       },

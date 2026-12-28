@@ -30,8 +30,8 @@ const manifest = JSON.parse(
   await readFile(new URL("../package.json", import.meta.url), "utf8"),
 );
 const expectedEngine = `evmole@${manifest.dependencies.evmole}`;
-const solcModule = process.env.REA_VERIFY_SOLC_MODULE;
-const strace = process.env.REA_VERIFY_STRACE_COMMAND;
+const solcModule = process.env.MAGNT_VERIFY_SOLC_MODULE;
+const strace = process.env.MAGNT_VERIFY_STRACE_COMMAND;
 if (
   process.platform !== "linux" ||
   process.arch !== "x64" ||
@@ -39,11 +39,11 @@ if (
   !isAbsolute(strace ?? "")
 )
   throw new Error(
-    "verify:evm:interface requires Linux x64, caller-supplied util-linux prlimit and absolute REA_VERIFY_SOLC_MODULE pointing to unchanged solc 0.8.30 and absolute REA_VERIFY_STRACE_COMMAND. No target or chain is executed.",
+    "verify:evm:interface requires Linux x64, caller-supplied util-linux prlimit and absolute MAGNT_VERIFY_SOLC_MODULE pointing to unchanged solc 0.8.30 and absolute MAGNT_VERIFY_STRACE_COMMAND. No target or chain is executed.",
   );
 try {
   await access(
-    process.env.REA_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit",
+    process.env.MAGNT_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit",
     constants.X_OK,
   );
   await access(solcModule, constants.R_OK);
@@ -61,7 +61,7 @@ const source = await readFile(
   "utf8",
 );
 const entrypoint =
-  process.argv[2] ?? fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  process.argv[2] ?? fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 const commands = await createVerifierCommands();
 const environment = Object.fromEntries(
@@ -353,7 +353,7 @@ try {
     ["--cpu=20", "cpu_seconds=20"],
     ["--fsize=8388608", "file_size_bytes=8388608"],
   ]) {
-    const limiter = environment.REA_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit";
+    const limiter = environment.MAGNT_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit";
     const prefix = [
       option,
       "--",
@@ -415,7 +415,7 @@ try {
   ]) {
     const selectedEnvironment = {
       ...environment,
-      REA_EVM_PRLIMIT_COMMAND: limiter,
+      MAGNT_EVM_PRLIMIT_COMMAND: limiter,
     };
     const selectedClientOptions = {
       fixture: root,
@@ -521,7 +521,7 @@ try {
         assert.ok(
           [
             process.execPath,
-            environment.REA_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit",
+            environment.MAGNT_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit",
           ].includes(match[1]) || ownershipInspection,
           `Unexpected host execution: ${line}`,
         );
@@ -537,7 +537,7 @@ try {
   assert.ok(observedExecutables.has(process.execPath));
   assert.ok(
     observedExecutables.has(
-      environment.REA_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit",
+      environment.MAGNT_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit",
     ),
   );
   cases += 2;

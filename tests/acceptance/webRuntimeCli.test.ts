@@ -13,11 +13,11 @@ import { startRuntimeBrowser } from "../fixtures/webRuntime.js";
 // distinct-adapter: CLI checks matching browser execution progress arming, canonical observation duration bounds, default native CDP composition and SIGINT cleanup. MCP boundary checks SDK schema advertisement, instrumentation effects, session-owned inline runtime evidence and provider progress for observe_web_execution.
 
 const entrypoint = fileURLToPath(
-  new URL("../../scripts/rea.mjs", import.meta.url),
+  new URL("../../scripts/magnt.mjs", import.meta.url),
 );
 const environment = () => ({
   ...process.env,
-  REA_LOG_LEVEL: "silent",
+  MAGNT_LOG_LEVEL: "silent",
   HOPPER_LAUNCHER_PATH: "/rea-unconfigured-provider/hopper",
 });
 

@@ -968,7 +968,7 @@ describe.skipIf(process.platform === "win32")(
         };
         const config = parseConfig({
           GHIDRA_INSTALL_DIR: "/fixture/ghidra",
-          REA_GHIDRA_STARTUP_TIMEOUT_MS: "3000",
+          MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "3000",
         });
         if (!config.ok) throw config.error;
         const provider = new GhidraProvider(

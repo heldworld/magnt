@@ -45,7 +45,7 @@ export const gameBoyRom = (options: GameBoyRomFixtureOptions = {}): Buffer => {
     for (let index = options.breakLogoAt; index < 48; index++)
       rom.writeUInt8(rom.readUInt8(0x104 + index) ^ 0xff, 0x104 + index);
   rom.fill(0, 0x134, 0x144);
-  rom.write(options.title ?? "REA TEST", 0x134, "latin1");
+  rom.write(options.title ?? "magnt TEST", 0x134, "latin1");
   if (options.manufacturerCode !== undefined)
     rom.write(options.manufacturerCode, 0x13f, "latin1");
   if (options.cgbFlag !== undefined) rom[0x143] = options.cgbFlag;
@@ -91,7 +91,7 @@ export const gbaRom = (options: GbaRomFixtureOptions = {}): Buffer => {
   const logo = Buffer.from(GBA_TEST_LOGO);
   if (options.breakLogo) logo.writeUInt8(logo.readUInt8(0) ^ 0xff, 0);
   logo.copy(rom, 0x04);
-  rom.write(options.title ?? "REA TEST", 0xa0, "latin1");
+  rom.write(options.title ?? "magnt TEST", 0xa0, "latin1");
   rom.write(options.gameCode ?? "AREE", 0xac, "latin1");
   rom.write(options.makerCode ?? "01", 0xb0, "latin1");
   rom[0xb2] = options.fixedValue ?? 0x96;

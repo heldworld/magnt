@@ -32,7 +32,7 @@ const child = spawn(process.execPath, ["-e", ${JSON.stringify(
 fs.writeFileSync(${JSON.stringify(marker)}, JSON.stringify({
   leaderPid: process.pid,
   descendantPid: child.pid,
-  runId: process.env.REA_PROCESS_RUN_ID,
+  runId: process.env.MAGNT_PROCESS_RUN_ID,
   probeReadyAt: Date.now(),
 }));
 process.stdout.write("kuna 1.833\\n");
@@ -51,9 +51,9 @@ process.exit(0);
         USERPROFILE: home,
         HOPPER_LAUNCHER_PATH: join(root, "missing-hopper"),
         GHIDRA_INSTALL_DIR: join(root, "missing-ghidra"),
-        REA_KUNA_COMMAND: executable,
-        REA_KUNA_CACHE_DIR: join(root, "kuna-cache"),
-        REA_LOG_LEVEL: "silent",
+        MAGNT_KUNA_COMMAND: executable,
+        MAGNT_KUNA_CACHE_DIR: join(root, "kuna-cache"),
+        MAGNT_LOG_LEVEL: "silent",
       },
       timeoutMs: 20_000,
     });

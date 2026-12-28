@@ -58,7 +58,7 @@ const registerOwnedRizinCommandOutcomeTests = (options: {
       const runOwned = vi.fn(async () => snapshot);
       const service = new TestReverseEngineeringService({
         runOwned,
-        environment: { REA_RIZIN_COMMAND: "rizin-test" },
+        environment: { MAGNT_RIZIN_COMMAND: "rizin-test" },
       });
 
       const result = await service.executeRizinCommand({
@@ -71,7 +71,7 @@ const registerOwnedRizinCommandOutcomeTests = (options: {
           command: "rizin-test",
           arguments: expect.arrayContaining(["-q", "-c", "iI"]),
           expectedCommand: null,
-          env: expect.objectContaining({ REA_RIZIN_COMMAND: "rizin-test" }),
+          env: expect.objectContaining({ MAGNT_RIZIN_COMMAND: "rizin-test" }),
           hostEnvironment: {},
           ...(options.sweepTokenOwnedProcesses
             ? { sweepTokenOwnedProcesses: true }

@@ -14,7 +14,7 @@ import providerFailureClassifier from "./rules/provider-failure-classifier.mjs";
 import typedResourceRefusal from "./rules/typed-resource-refusal.mjs";
 
 export default {
-  meta: { name: "rea" },
+  meta: { name: "magnt" },
   rules: {
     "no-buffer-deep-equality": noBufferDeepEquality,
     "cancellation-cause": cancellationCause,

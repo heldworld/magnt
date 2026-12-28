@@ -664,7 +664,7 @@ describe.skipIf(process.platform !== "linux" || process.arch !== "x64")(
         mode: 0o700,
       });
       const fixture = await recoveryFixture("normal", undefined, {
-        REA_JAVASCRIPT_PRLIMIT_COMMAND: limiter,
+        MAGNT_JAVASCRIPT_PRLIMIT_COMMAND: limiter,
       });
       const result = await fixture.service.recover({
         path: fixture.path,
@@ -674,7 +674,7 @@ describe.skipIf(process.platform !== "linux" || process.arch !== "x64")(
       expect(result.error).toMatchObject({
         _tag: "AnalysisCapabilityUnavailableError",
         diagnostics: {
-          configuration_key: "REA_JAVASCRIPT_PRLIMIT_COMMAND",
+          configuration_key: "MAGNT_JAVASCRIPT_PRLIMIT_COMMAND",
           configured: limiter,
         },
       });

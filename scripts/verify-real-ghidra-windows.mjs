@@ -236,7 +236,7 @@ try {
     address: procedure.address,
   });
   await inventory("search_procedures", { pattern: procedure.value });
-  await inventory("search_strings", { pattern: "rea" });
+  await inventory("search_strings", { pattern: "magnt" });
   const byteSearch = await verifyWindowsGhidraByteSearch({
     invoke: inventory,
     sourceBytes,
@@ -343,7 +343,7 @@ if (report === undefined)
 try {
   report.file_offsets = await verifyGhidraFileOffsets(
     targetPath,
-    resolve(root, "scripts", "rea.mjs"),
+    resolve(root, "scripts", "magnt.mjs"),
     fixture.calleeAddress,
   );
 } catch (cause) {

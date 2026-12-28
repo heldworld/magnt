@@ -660,7 +660,7 @@ it.runIf(!unsupportedHost)(
     const { path } = await fixture();
     expect(
       await new EvmoleInterfaceProvider({
-        REA_EVM_PRLIMIT_COMMAND: path + ".absent",
+        MAGNT_EVM_PRLIMIT_COMMAND: path + ".absent",
       }).inspect({ path, encoding: "hex" }),
     ).toMatchObject({
       ok: false,
@@ -942,7 +942,7 @@ it.runIf(!unsupportedHost).each(["directory", "missing-interpreter"])(
       });
     let ownedRoot: string | undefined;
     const provider = new EvmoleInterfaceProvider(
-      { REA_EVM_PRLIMIT_COMMAND: limiter },
+      { MAGNT_EVM_PRLIMIT_COMMAND: limiter },
       undefined,
       async () => {
         const runtime = await PrivateRuntimeRoot.create({
@@ -970,7 +970,7 @@ it.runIf(!unsupportedHost).each(["directory", "missing-interpreter"])(
     else
       expect(result.error).toMatchObject({
         diagnostics: {
-          configuration_key: "REA_EVM_PRLIMIT_COMMAND",
+          configuration_key: "MAGNT_EVM_PRLIMIT_COMMAND",
           configured: limiter,
         },
       });
@@ -1240,7 +1240,7 @@ it.runIf(!unsupportedHost)(
     });
     const launches: string[][] = [];
     const provider = new EvmoleInterfaceProvider(
-      { REA_EVM_PRLIMIT_COMMAND: limiter },
+      { MAGNT_EVM_PRLIMIT_COMMAND: limiter },
       async (spawn) => {
         launches.push([...spawn.arguments]);
         return spawnOwnedProviderProcess(spawn);
@@ -1251,7 +1251,7 @@ it.runIf(!unsupportedHost)(
     expect(result.error).toMatchObject({
       _tag: "AnalysisCapabilityUnavailableError",
       diagnostics: {
-        configuration_key: "REA_EVM_PRLIMIT_COMMAND",
+        configuration_key: "MAGNT_EVM_PRLIMIT_COMMAND",
         configured: limiter,
       },
     });
@@ -1275,7 +1275,7 @@ it.runIf(!unsupportedHost)(
       throw new Error("Unexpected EVM worker launch");
     });
     const provider = new EvmoleInterfaceProvider(
-      { REA_EVM_PRLIMIT_COMMAND: limiter },
+      { MAGNT_EVM_PRLIMIT_COMMAND: limiter },
       async (spawn) => {
         if (spawn.arguments[0] === "--help") await rename(replacement, limiter);
         return launcher(spawn);

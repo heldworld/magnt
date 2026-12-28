@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { completeEvidenceCliArguments } from "../../lib/complete-evidence.mjs";
 
-const dtc = process.env.REA_DTC_PATH ?? "dtc";
+const dtc = process.env.MAGNT_DTC_PATH ?? "dtc";
 const fixture = await VerifierFixture.open({
   prefix: "rea-dtb-verification-",
 });
@@ -34,7 +34,7 @@ await withVerifierCleanup(async () => {
     `/dts-v1/;
 /memreserve/ 0x80000000 0x1000;
 / {
-  compatible = "rea,verification"; model = "REA DTB verification";
+  compatible = "magnt,verification"; model = "magnt DTB verification";
   #address-cells = <1>; #size-cells = <1>;
   chosen { bootargs = "console=ttyS0"; stdout-path = "serial0"; };
   aliases { serial0 = &serial; };
@@ -49,7 +49,7 @@ await withVerifierCleanup(async () => {
   const decompiled = await exec(dtc, ["-I", "dtb", "-O", "dts", blob]);
   const evidence = JSON.parse(
     await exec(process.execPath, [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       ...(await completeEvidenceCliArguments([
         "inspect-devicetree",
         blob,

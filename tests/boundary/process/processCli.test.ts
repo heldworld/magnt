@@ -147,9 +147,9 @@ describe("process CLI cleanup errors", () => {
           arguments: ["capture-process", scenario, "--json"],
           environment: {
             TMPDIR: root,
-            REA_DARWIN_SWIFTC_PATH: compiler,
+            MAGNT_DARWIN_SWIFTC_PATH: compiler,
             SDKROOT: root,
-            REA_DARWIN_MODULE_CACHE_PATH: join(root, "modules"),
+            MAGNT_DARWIN_MODULE_CACHE_PATH: join(root, "modules"),
           },
         });
         const targetPid = Number(await readFile(marker, "utf8"));
@@ -298,7 +298,7 @@ describe("process CLI errors", () => {
     await expect(
       execFileAsync(
         process.execPath,
-        ["scripts/rea.mjs", "capture-process", "/missing/scenario.json"],
+        ["scripts/magnt.mjs", "capture-process", "/missing/scenario.json"],
         { cwd: process.cwd() },
       ),
     ).rejects.toMatchObject({
@@ -345,7 +345,7 @@ describe("process CLI environment key diagnostics", () => {
       scenario,
       JSON.stringify({
         executable: process.execPath,
-        environment: { REA_PROCESS_RUN_ID: "caller-value" },
+        environment: { MAGNT_PROCESS_RUN_ID: "caller-value" },
       }),
     );
 
@@ -358,10 +358,10 @@ describe("process CLI environment key diagnostics", () => {
         operation: "capture_process_scenario",
         issues: [
           {
-            path: ["environment", "REA_PROCESS_RUN_ID"],
+            path: ["environment", "MAGNT_PROCESS_RUN_ID"],
             reason: "invalid_format",
             expected: "regex",
-            message: "REA_PROCESS_RUN_ID is reserved by the process adapter",
+            message: "MAGNT_PROCESS_RUN_ID is reserved by the process adapter",
           },
         ],
       },
@@ -506,7 +506,7 @@ it("reports the JSON depth constraint through the compiled comparison CLI", asyn
   await writeFile(left, JSON.stringify(input.left));
   await writeFile(right, JSON.stringify(input.right));
   const cli = fileURLToPath(
-    new URL("../../../scripts/rea.mjs", import.meta.url),
+    new URL("../../../scripts/magnt.mjs", import.meta.url),
   );
   const cliArguments = [cli, "compare-process-captures", left, right, "--json"];
   const baseline = await execFileAsync(process.execPath, cliArguments);

@@ -262,8 +262,8 @@ const publishPartialWithSeam = async (
       destination,
     ),
     environment: {
-      REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
-        prefix: join(await realpath(work), ".rea-write-"),
+      MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+        prefix: join(await realpath(work), ".magnt-write-"),
         marker,
         ...publication,
       }),
@@ -271,7 +271,7 @@ const publishPartialWithSeam = async (
     },
   });
   const staging = (await readdir(work)).filter((name) =>
-    name.startsWith(".rea-write-"),
+    name.startsWith(".magnt-write-"),
   );
   const bytes = await readFile(destination);
   const [record] = parseEvidenceBundle(JSON.parse(bytes.toString())).records;
@@ -402,8 +402,8 @@ cliTest(
       arguments: timeoutArguments(root),
       environment: {
         ...environment,
-        REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
-          prefix: join(expectedCacheReal, ".rea-write-"),
+        MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+          prefix: join(expectedCacheReal, ".magnt-write-"),
           marker,
           cleanup_failures: 1_000,
         }),
@@ -459,7 +459,7 @@ cliTest(
       },
     });
     const staging = (await readdir(expectedCacheReal)).filter((name) =>
-      name.startsWith(".rea-write-"),
+      name.startsWith(".magnt-write-"),
     );
     expect(staging).toHaveLength(1);
   },
@@ -498,8 +498,8 @@ cliTest(
       arguments: timeoutArguments(root),
       environment: {
         ...environment,
-        REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
-          prefix: join(expectedCacheReal, ".rea-write-"),
+        MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+          prefix: join(expectedCacheReal, ".magnt-write-"),
           marker,
           phase: "staging",
           signal: "SIGINT",
@@ -537,7 +537,7 @@ cliTest(
       "analyze_javascript_application",
     );
     const staging = (await readdir(expectedCacheReal)).filter((name) =>
-      name.startsWith(".rea-write-"),
+      name.startsWith(".magnt-write-"),
     );
     expect(staging).toHaveLength(1);
   },
@@ -568,7 +568,7 @@ cliTest(
 
     const publication = (fields: Record<string, unknown>) => ({
       ...environment,
-      REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+      MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
         prefix: `${expectedCacheReal}${sep}`,
         marker,
         mkdtemp_delay: { prefix: "rea-javascript-analysis-", ms: 20 },
@@ -596,7 +596,7 @@ cliTest(
       arguments: timeoutArguments(root),
       environment: {
         ...publication({ rm_failures: 1 }),
-        REA_CLI_RETAINED_EVIDENCE_BYTES: String(completeBytes + 32),
+        MAGNT_CLI_RETAINED_EVIDENCE_BYTES: String(completeBytes + 32),
       },
     });
     expect(JSON.parse(await readFile(marker, "utf8"))).toEqual({

@@ -198,7 +198,7 @@ export class PlaywrightElectronActiveProvider implements ElectronActiveObservati
         cwd: paths.root,
         env: {
           ...safeElectronEnvironment(this.environment, runId, this.platform),
-          REA_ELECTRON_CAPTURE_ARGV: JSON.stringify({
+          MAGNT_ELECTRON_CAPTURE_ARGV: JSON.stringify({
             length: applicationArgs.length,
             sha256: sha256Hex(JSON.stringify(applicationArgs)),
           }),
@@ -394,7 +394,7 @@ const refuseHandedOffInstance = (snapshot: ElectronHookSnapshot): void => {
       "application_already_running",
       {
         detail:
-          "The application is already running: the launched instance did not obtain the app's single-instance lock, so Electron handed this launch and its arguments to the running instance. REA stopped the launched instance at that call and failed the capture; it did not observe or drive the running instance.",
+          "The application is already running: the launched instance did not obtain the app's single-instance lock, so Electron handed this launch and its arguments to the running instance. magnt stopped the launched instance at that call and failed the capture; it did not observe or drive the running instance.",
         remediationAction:
           "Close the running application, or wait for another capture of the same application to finish, then retry.",
       },
@@ -486,7 +486,7 @@ export const safeElectronEnvironment = (
       .filter(
         (entry): entry is readonly [string, string] => entry[1] !== undefined,
       ),
-    ["REA_PROCESS_RUN_ID", runId] as const,
+    ["MAGNT_PROCESS_RUN_ID", runId] as const,
   ]);
 
 const PLAYWRIGHT_INTERNAL_FRAME = /playwright-core[\\/]lib[\\/]/;

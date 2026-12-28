@@ -1,6 +1,6 @@
 # Desktop application state
 
-`rea inspect-desktop-application-state <capture-folder>` reads a folder written
+`magnt inspect-desktop-application-state <capture-folder>` reads a folder written
 by [desktop application capture](desktop-application-capture.md) and describes
 the application's state: which observed files are the application's, what each
 retained version contains as typed JSON, and how each file changed between
@@ -8,14 +8,14 @@ checkpoints. It reads only the capture folder; the application is not run
 again.
 
 ```sh
-rea inspect-desktop-application-state ./mousepad-capture --format json
+magnt inspect-desktop-application-state ./mousepad-capture --format json
 ```
 
 Views use bounded defaults. When a view reports truncation or a byte-budget
 refusal, retry the same capture with `--view-policy` JSON overrides:
 
 ```bash
-rea inspect-desktop-application-state ./mousepad-capture \
+magnt inspect-desktop-application-state ./mousepad-capture \
   --state-path /home/ada/Documents/notes.txt \
   --view-policy '{"text_lines":10000,"file_bytes":134217728}' --format json
 ```
@@ -215,10 +215,10 @@ attributes and declares no entities. A DOCTYPE with an internal subset
 a document that refers to any entity but XML's five (`&amp;`, `&lt;`, `&gt;`,
 `&apos;`, `&quot;`); such a file is text.
 
-Exported XML views use REA's same formatting-whitespace classification, so
+Exported XML views use magnt's same formatting-whitespace classification, so
 retained XML text and the task checks that address it stay aligned.
 
-SQLite databases are read through REA's SQLite worker from a private copy,
+SQLite databases are read through magnt's SQLite worker from a private copy,
 with any retained `-wal` or `-journal` file staged beside it; the worker
 accepts an inactive rollback journal and refuses a hot one. A version is not
 read when its `-wal` or `-journal` file existed but was not retained, or when
@@ -229,7 +229,7 @@ baseline walk listed every directory, read every path, entered no other
 device, did not stop early and recorded what it left out, and wherever they change; an excluded log, and any elsewhere, is
 unknown, since an unchanged file and a missing one look alike. After an
 incomplete checkpoint, a database or sidecar without an explicit
-later change remains unconfirmed even if a later walk completes. REA does not
+later change remains unconfirmed even if a later walk completes. magnt does not
 combine that older file with a newly recorded member of the SQLite set. The
 historical versions remain listed; the affected SQLite view has a `view_error`.
 A baseline non-file at a sidecar path, or a non-directory ancestor, cannot
@@ -240,7 +240,7 @@ that cannot be read keeps its `error` in place of its rows, and changes to that
 database are marked incomplete. dconf
 databases are read with `dconf dump /` against a private file profile, so the
 live database and the dconf service are not touched; this needs `dconf-cli`, or
-`REA_DCONF_COMMAND`. A failed dconf read also sets `view_failure`: its `kind`
+`MAGNT_DCONF_COMMAND`. A failed dconf read also sets `view_failure`: its `kind`
 (`not-installed`, `launch-failed`, `exited`, `descriptor-unavailable`,
 `profile-write`, `read-failed`, `timeout`, `output-limit`, `memory-limit`,
 `protocol`, `runtime-exhausted`, or `resource-signal`), the host errno `code`
@@ -291,10 +291,10 @@ deflated, exceeds `zip_entry_bytes`, `zip_ratio`, or the archive's
 database, or an archive, inside an archive keeps its format and `sha256` and
 has a `view_error` instead of a view: it is not read. The view lists up to
 `zip_entries` entries. `entry_count` counts them all, and `truncated` marks an
-incomplete list. REA reads the central directory itself, a record at a time,
+incomplete list. magnt reads the central directory itself, a record at a time,
 and follows a Zip64 locator to the complete end-record span, including any
 extension bytes. The fixed-record fallback supports prepended archives
-whose offsets omit the prefix. REA hands the zip reader only the records it lists,
+whose offsets omit the prefix. magnt hands the zip reader only the records it lists,
 so an archive of hundreds of thousands of entries costs no more to read
 than one of a thousand. An archive whose central directory cannot be read has a
 `view_error` of its own.
@@ -351,11 +351,11 @@ each, with counts):
   written `~0` and `~1` as in a JSON pointer, so `[a/b]` `c` and `[a]` `b/c`
   stay apart.
 - `rows` for SQLite: `table:` and the row's primary key, or the whole row when
-  the table has none. When a table rebuild only reorders the columns, REA
+  the table has none. When a table rebuild only reorders the columns, magnt
   compares cells by column name and lists whole rows in the final column order.
-  If the same primary key columns change order, REA pairs rows by the named
+  If the same primary key columns change order, magnt pairs rows by the named
   key values and lists keys in the final primary key order. If a rebuild
-  adds, drops or replaces the primary key columns, REA compares whole rows
+  adds, drops or replaces the primary key columns, magnt compares whole rows
   on both sides. An old `id` of 2 cannot identify a row by its new `rank` of 2.
   Identical arrays count as changed if their values belong to different columns.
 - `content` for binary files, and `unreadable` when either version has no

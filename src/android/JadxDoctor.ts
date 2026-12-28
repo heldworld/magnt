@@ -17,12 +17,12 @@ import {
 import { JADX_JAR_CONFIGURATION_REMEDIATION } from "./JadxRelease.js";
 
 export const JADX_DOCTOR_SETTINGS = [
-  "REA_JADX_MCP_JAR",
+  "MAGNT_JADX_MCP_JAR",
   "JAVA_HOME",
   "PATH",
-  "REA_JADX_HEAP_MIB",
-  "REA_JADX_ACTIVE_PROCESSOR_COUNT",
-  "REA_JADX_OPERATION_TIMEOUT_MS",
+  "MAGNT_JADX_HEAP_MIB",
+  "MAGNT_JADX_ACTIVE_PROCESSOR_COUNT",
+  "MAGNT_JADX_OPERATION_TIMEOUT_MS",
 ] as const;
 
 export const inspectJadxProvider = async (
@@ -31,7 +31,7 @@ export const inspectJadxProvider = async (
   host: HostPlatform,
   signal?: AbortSignal,
 ): Promise<DoctorProviderInspection> => {
-  const configured = environment.REA_JADX_MCP_JAR !== undefined;
+  const configured = environment.MAGNT_JADX_MCP_JAR !== undefined;
   const availability = await inspectJadxAvailability(environment, {
     host,
     resourceOwner,
@@ -44,7 +44,7 @@ export const inspectJadxProvider = async (
       : undefined;
   const available =
     availability.status === "available" && jarPath !== undefined;
-  const configuredJar = environment.REA_JADX_MCP_JAR;
+  const configuredJar = environment.MAGNT_JADX_MCP_JAR;
   return {
     id: "jadx",
     configured,
@@ -54,19 +54,19 @@ export const inspectJadxProvider = async (
       jarPath === undefined || configuredJar === undefined
         ? {}
         : {
-            REA_JADX_MCP_JAR: configuredJar,
+            MAGNT_JADX_MCP_JAR: configuredJar,
             ...optionalEntry("JAVA_HOME", environment.JAVA_HOME),
             ...optionalEntry(
-              "REA_JADX_HEAP_MIB",
-              environment.REA_JADX_HEAP_MIB,
+              "MAGNT_JADX_HEAP_MIB",
+              environment.MAGNT_JADX_HEAP_MIB,
             ),
             ...optionalEntry(
-              "REA_JADX_ACTIVE_PROCESSOR_COUNT",
-              environment.REA_JADX_ACTIVE_PROCESSOR_COUNT,
+              "MAGNT_JADX_ACTIVE_PROCESSOR_COUNT",
+              environment.MAGNT_JADX_ACTIVE_PROCESSOR_COUNT,
             ),
             ...optionalEntry(
-              "REA_JADX_OPERATION_TIMEOUT_MS",
-              environment.REA_JADX_OPERATION_TIMEOUT_MS,
+              "MAGNT_JADX_OPERATION_TIMEOUT_MS",
+              environment.MAGNT_JADX_OPERATION_TIMEOUT_MS,
             ),
           },
     checks: [configurationCheck(configured, availability, jarPath)],
