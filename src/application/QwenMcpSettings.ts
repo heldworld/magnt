@@ -277,7 +277,7 @@ export const qwenMcpRegistrationBlock = (
   view: QwenMcpView,
 ): string | undefined => {
   if (view.exclusion?.rule === "allowed")
-    return `Qwen Code will not load ${key} because mcp.allowed does not include it. Add "${key}" to mcp.allowed in ${view.exclusion.path}, or ask the configuration owner to add it, then run npx rea-agents@latest setup --client qwen_code.`;
+    return `Qwen Code will not load ${key} because mcp.allowed does not include it. Add "${key}" to mcp.allowed in ${view.exclusion.path}, or ask the configuration owner to add it, then run rea setup --client qwen_code.`;
   if (view.exclusion !== undefined)
     return `Qwen Code mcp.excluded blocks ${key} in ${view.exclusion.path}. Ask the configuration owner to review the matching rule.`;
   const selected = view.selected;

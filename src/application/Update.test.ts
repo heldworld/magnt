@@ -7,11 +7,12 @@ import { createTestTempDirectory } from "../../tests/fixtures/temporaryDirectory
 import { err, ok, type Result } from "../domain/result.js";
 import {
   runUpdate,
-  type ReleaseLookupFailure,
   type UpdateHost,
   type UpdateInstallation,
   type UpdateOutput,
 } from "./Update.js";
+import type { ReleaseLookupFailure } from "./LatestRelease.js";
+import { PRODUCT_IDENTITY, releasePackageUrl } from "../identity.js";
 import {
   bunGlobalDirectory,
   detectBunInstallation,
@@ -186,7 +187,7 @@ describe("REA update outcomes", () => {
         "--ignore-scripts",
         "--prefix",
         "/fixture",
-        "rea-agents@3.3.0",
+        releasePackageUrl("3.3.0"),
       ],
     });
     expect(host.installedVersions).toEqual(["3.3.0"]);
@@ -210,7 +211,7 @@ describe("REA update outcomes", () => {
         "add",
         "--global",
         "--ignore-scripts",
-        "rea-agents@3.3.0",
+        releasePackageUrl("3.3.0"),
       ],
     });
     expect(host.verifiedInstallation).toEqual(host.installationResult);
@@ -318,53 +319,29 @@ describe("update failures and version boundaries", () => {
     expect(host.installedVersions).toEqual(["3.3.0"]);
   });
 
-  it("preserves registry errors without installation", async () => {
-    const host = new FakeUpdateHost();
-    host.release = err({
-      kind: "unavailable",
-      detail: "npm registry returned HTTP 503",
-    });
-    const result = await runUpdate("3.2.1", host);
-    expect(result).toMatchObject({
-      status: "failed",
-      reason: "version-check",
-      latestVersion: null,
-    });
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.stringContaining("HTTP 503"),
-    );
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.stringContaining("registry access"),
-    );
-    expect(host.installedVersions).toEqual([]);
-  });
-
-  it("distinguishes local package-manager startup from registry failure", async () => {
-    const host = new FakeUpdateHost();
-    host.release = err({
-      kind: "package-manager-unavailable",
-      manager: "bun",
-      detail: "spawn bun ENOENT",
-    });
-    const result = await runUpdate("3.2.1", host);
-    expect(result).toMatchObject({
-      status: "failed",
-      reason: "version-check",
-      latestVersion: null,
-      remediation: expect.stringContaining("spawn bun ENOENT"),
-    });
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.stringContaining("repair its launcher"),
-    );
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.not.stringContaining("registry access"),
-    );
-    expect(host.installedVersions).toEqual([]);
-  });
+  it.each([
+    ["unavailable", "HTTP 503", "network connection"],
+    ["unpublished", "no published release", "no REA release to update to yet"],
+    ["invalid-metadata", 'the tag "nightly"', "could not read"],
+  ] as const)(
+    "explains an %s release lookup without installing",
+    async (kind, detail, explanation) => {
+      const host = new FakeUpdateHost();
+      host.release = err({ kind, detail });
+      const result = await runUpdate("3.2.1", host);
+      expect(result).toMatchObject({
+        status: "failed",
+        reason: "version-check",
+        latestVersion: null,
+      });
+      for (const text of [detail, explanation, PRODUCT_IDENTITY.releasesUrl])
+        expect(result).toHaveProperty(
+          "remediation",
+          expect.stringContaining(text),
+        );
+      expect(host.installedVersions).toEqual([]);
+    },
+  );
 
   it.each(["latest", "", "3.3", "$(echo bad)"])(
     "rejects invalid release metadata %s before installation",
@@ -378,29 +355,6 @@ describe("update failures and version boundaries", () => {
       expect(host.installedVersions).toEqual([]);
     },
   );
-
-  it("describes invalid release metadata without blaming registry access", async () => {
-    const host = new FakeUpdateHost();
-    host.release = err({
-      kind: "invalid-metadata",
-      detail: "expected one version string",
-    });
-    const result = await runUpdate("3.2.1", host);
-    expect(result).toMatchObject({
-      status: "failed",
-      reason: "version-check",
-      latestVersion: null,
-    });
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.stringContaining("expected one version string"),
-    );
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.not.stringContaining("registry access"),
-    );
-    expect(host.installedVersions).toEqual([]);
-  });
 
   it.each([
     ["3.4.0", "3.3.0"],
@@ -432,12 +386,8 @@ describe("update failures and version boundaries", () => {
     });
     expect(result).toHaveProperty(
       "remediation",
-      expect.not.stringContaining("npm install --global"),
-    );
-    expect(result).toHaveProperty(
-      "remediation",
       expect.stringContaining(
-        "If you set up REA with npx, run npx rea-agents@latest setup",
+        `If you set up REA with npx, run npm install --global ${PRODUCT_IDENTITY.packageSpecifier} to get the latest version, then run rea setup`,
       ),
     );
     expect(result).toHaveProperty(

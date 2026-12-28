@@ -11,8 +11,8 @@ workspaceCliTest.skipIf(process.platform === "win32")(
     await workspace.write(
       `cache/incur/updates/${PRODUCT_IDENTITY.packageName}.json`,
       JSON.stringify({
-        registryKey: createHash("sha256")
-          .update("http://127.0.0.1:9/")
+        releasesKey: createHash("sha256")
+          .update("http://127.0.0.1:9")
           .digest("hex"),
         checkedAt: Date.now(),
         latest: "999.0.0",
@@ -21,7 +21,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
     const environment = {
       ...workspace.environment,
       XDG_CACHE_HOME: workspace.path("cache"),
-      NPM_CONFIG_REGISTRY: "http://127.0.0.1:9/",
+      REA_RELEASES_URL: "http://127.0.0.1:9/",
       NODE_USE_ENV_PROXY: "1",
       HTTPS_PROXY: "http://127.0.0.1:9/",
     };
@@ -73,8 +73,8 @@ workspaceCliTest.skipIf(process.platform === "win32")(
     await workspace.write(
       `cache/incur/updates/${PRODUCT_IDENTITY.packageName}.json`,
       JSON.stringify({
-        registryKey: createHash("sha256")
-          .update("http://127.0.0.1:9/")
+        releasesKey: createHash("sha256")
+          .update("http://127.0.0.1:9")
           .digest("hex"),
         checkedAt: Date.now(),
         latest: "999.0.0",
@@ -87,7 +87,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
         environment: {
           ...workspace.environment,
           XDG_CACHE_HOME: workspace.path("cache"),
-          npm_config_registry: "http://127.0.0.1:9/",
+          REA_RELEASES_URL: "http://127.0.0.1:9/",
           ...launch,
         },
         terminal: true,
@@ -95,22 +95,22 @@ workspaceCliTest.skipIf(process.platform === "win32")(
       expect(result.exitCode, result.stderr).toBe(0);
       return result.stdout;
     };
-    const upgrade = (runner: string) =>
-      `${runner} ${PRODUCT_IDENTITY.packageName}@latest setup`;
+    const upgrade = (command: string) =>
+      `${command} ${PRODUCT_IDENTITY.packageSpecifier}`;
     const npx = await run({
       npm_command: "exec",
       npm_config_user_agent: "npm/11.16.0 node/v24.22.1 darwin arm64",
     });
-    expect(npx).toContain(upgrade("npx"));
+    expect(npx).toContain(upgrade("npm install --global"));
     expect(npx).not.toContain("rea --update");
     expect(
       await run({
         npm_command: "exec",
         npm_config_user_agent: "bun/1.3.0 npm/? node/v24.3.0 darwin arm64",
       }),
-    ).toContain(upgrade("bunx"));
+    ).toContain(upgrade("bun add --global"));
     const installed = await run({});
     expect(installed).toContain("rea --update");
-    expect(installed).not.toContain("@latest setup");
+    expect(installed).not.toContain(PRODUCT_IDENTITY.packageSpecifier);
   },
 );

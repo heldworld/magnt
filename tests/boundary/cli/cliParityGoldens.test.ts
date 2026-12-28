@@ -88,7 +88,7 @@ const TERMINAL_CASES: readonly ParityCase[] = [
   terminal("setup-dry-run", fixed("setup", "--dry-run")),
   terminal("update-notice", fixed("no-such-command"), (w) => ({
     XDG_CACHE_HOME: w.path(UPDATE_CACHE),
-    npm_config_registry: "http://127.0.0.1:9/",
+    REA_RELEASES_URL: "http://127.0.0.1:9/",
   })),
 ];
 
@@ -494,7 +494,7 @@ describe("CLI parity goldens", () => {
     await workspace.write("sample.bin", SAMPLE);
     await workspace.write(
       `${UPDATE_CACHE}/incur/updates/${PRODUCT_IDENTITY.packageName}.json`,
-      `${JSON.stringify({ registryKey: createHash("sha256").update("http://127.0.0.1:9/").digest("hex"), checkedAt: Date.now(), latest: NEWER_VERSION })}\n`,
+      `${JSON.stringify({ releasesKey: createHash("sha256").update("http://127.0.0.1:9").digest("hex"), checkedAt: Date.now(), latest: NEWER_VERSION })}\n`,
     );
   });
   afterAll(async () => {

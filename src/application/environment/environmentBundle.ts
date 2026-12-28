@@ -122,7 +122,7 @@ const validateBundleName = (
 };
 
 const installLine = (source: EnvironmentPackageSource): string =>
-  source.kind === "registry"
+  source.kind === "release"
     ? `RUN npm install -g --ignore-scripts --no-fund --no-audit ${source.specifier}`
     : `COPY ${BUNDLE_TARBALL_NAME} /tmp/\nRUN npm install -g --ignore-scripts --no-fund --no-audit /tmp/${BUNDLE_TARBALL_NAME} && rm /tmp/${BUNDLE_TARBALL_NAME}`;
 
@@ -224,8 +224,8 @@ const bundleSmokeTask = (name: string): string =>
   )}\n`;
 
 const packageSourceText = (source: EnvironmentPackageSource): string =>
-  source.kind === "registry"
-    ? `\`${source.specifier}\` from the npm registry`
+  source.kind === "release"
+    ? `the release package \`${source.specifier}\``
     : `the packed tarball \`${BUNDLE_TARBALL_NAME}\` copied beside the Dockerfile`;
 
 type ReadmePlan = Pick<
@@ -342,7 +342,7 @@ export const planEnvironmentBundle = async (
   const packageSource: EnvironmentPackageSource =
     options.packageTarball === undefined
       ? {
-          kind: "registry",
+          kind: "release",
           specifier: PRODUCT_IDENTITY.registrationPackageSpecifier,
         }
       : { kind: "tarball", path: options.packageTarball };

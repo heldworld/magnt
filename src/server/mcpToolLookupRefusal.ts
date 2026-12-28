@@ -55,7 +55,7 @@ export const excludedFamilyRecovery = (
   const pack = selected.has("views")
     ? undefined
     : toolPackForFamilies(required);
-  const setup = "npx rea-agents@latest setup --client <id>";
+  const setup = "rea setup --client <id>";
   const add = `Add ${addIds} to their existing --tool-families list`;
   const action =
     pack !== undefined

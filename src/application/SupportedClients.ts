@@ -1,3 +1,4 @@
+import { PRODUCT_IDENTITY } from "../identity.js";
 import type { ArtifactResourceScope } from "../resources/index.js";
 import { openCodeLayeredLocation } from "./OpenCodeSystemLocation.js";
 import type { ClaudeCodeManagedPaths } from "./ClaudeCodeMcpPolicy.js";
@@ -461,8 +462,7 @@ const grokBotDirectory = ({ home, env }: ClientPathContext): string => {
     : join(home, ".grokbot");
 };
 
-export const GROK_BOT_MANUAL_REGISTRATION_REMEDIATION =
-  "Grok Bot keeps connectors in the signed-in account and runs them on its hosted computer. Setup does not write that account store, and a data-directory mcp.json is not a registration. In the Grok Bot chat, add a custom MCP server named rea that runs on the Bot's computer with `npx -y rea-agents@<version> mcp`. Do not put credentials in the command or arguments. A stdio server on this machine is not attached.";
+export const GROK_BOT_MANUAL_REGISTRATION_REMEDIATION = `Grok Bot keeps connectors in the signed-in account and runs them on its hosted computer. Setup does not write that account store, and a data-directory mcp.json is not a registration. In the Grok Bot chat, add a custom MCP server named rea that runs on the Bot's computer with \`${PRODUCT_IDENTITY.mcpCommand}\`. Do not put credentials in the command or arguments. A stdio server on this machine is not attached.`;
 
 export const manualRegistrationRemediation = (
   clientName: string,

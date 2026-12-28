@@ -47,7 +47,7 @@ export const exportEnvironmentBundleInputSchema = z.strictObject({
   package_tarball: absoluteLocalPathStringSchema
     .optional()
     .describe(
-      "Absolute path of a packed rea-agents tarball the bundle installs instead of the registry package of this version.",
+      "Absolute path of a packed rea-agents tarball the bundle installs instead of the published release of this version.",
     ),
   max_projection_bytes: webNetworkProjectionBytesSchema,
   dry_run: z
@@ -98,7 +98,7 @@ export const environmentBuildReportSchema = z.strictObject({
     ),
   tool_count: z.int().nonnegative(),
   package_source: z.union([
-    z.strictObject({ kind: z.literal("registry"), specifier: z.string() }),
+    z.strictObject({ kind: z.literal("release"), specifier: z.string() }),
     z.strictObject({ kind: z.literal("tarball"), path: z.string() }),
   ]),
   files: z.array(

@@ -36,7 +36,7 @@ it.each([
         source === "relative roots"
           ? "relative-home"
           : join(root, "selected-home"),
-      npm_config_registry: "http://127.0.0.1:9/selected/",
+      REA_RELEASES_URL: "http://127.0.0.1:9/selected",
       CI: "false",
       NO_UPDATE_NOTIFIER: "",
       SELECTED_SETTING: "original",
@@ -59,7 +59,7 @@ it.each([
     vi.stubEnv("XDG_CACHE_HOME", join(root, "ambient"));
     vi.stubEnv("HOME", join(root, "ambient-home"));
     vi.stubEnv("USERPROFILE", join(root, "ambient-home"));
-    vi.stubEnv("npm_config_registry", "http://127.0.0.1:9/ambient/");
+    vi.stubEnv("REA_RELEASES_URL", "http://127.0.0.1:9/ambient");
     vi.stubEnv("AMBIENT_ONLY", "must not be inherited");
     try {
       const now = Date.now();
@@ -78,8 +78,8 @@ it.each([
         "updates",
         `${encodeURIComponent(PRODUCT_IDENTITY.packageName)}.json`,
       );
-      const registryKey = createHash("sha256")
-        .update(selected.npm_config_registry)
+      const releasesKey = createHash("sha256")
+        .update(selected.REA_RELEASES_URL)
         .digest("hex");
       if (source === "future timestamp") {
         await mkdir(join(root, "selected", "incur", "updates"), {
@@ -88,7 +88,7 @@ it.each([
         await writeFile(
           cache,
           JSON.stringify({
-            registryKey,
+            releasesKey,
             checkedAt: Date.now() + 86_400_000,
             latest: "999.0.0",
           }),
@@ -113,7 +113,7 @@ it.each([
         });
         expect(spawn.mock.calls[0]?.[2]?.env).toEqual(expected);
         expect(JSON.parse(await readFile(cache, "utf8"))).toEqual({
-          registryKey,
+          releasesKey,
           checkedAt: now,
           ...(source === "future timestamp" ? { latest: "999.0.0" } : {}),
         });

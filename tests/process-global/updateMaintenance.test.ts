@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { err, ok } from "../../src/domain/result.js";
 import { runUpdate, type UpdateResult } from "../../src/application/Update.js";
-import { PRODUCT_IDENTITY } from "../../src/identity.js";
+import { PRODUCT_IDENTITY, releasePackageUrl } from "../../src/identity.js";
 import { supportedClients } from "../../src/application/SupportedClients.js";
 import { readClientRegistrationInspections } from "../../src/application/ClientRegistrationStatus.js";
 import {
@@ -14,6 +14,10 @@ import {
   planIntegrationMaintenance,
 } from "../../src/application/UpdateMaintenance.js";
 import { systemUpdateHost } from "../../src/application/UpdateRuntime.js";
+import {
+  releaseLocation,
+  startReleaseServer,
+} from "../support/releaseServer.js";
 import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
 import { cliTest } from "../support/cli/cliFixture.js";
 
@@ -796,7 +800,6 @@ describe("update subprocess boundaries", () => {
 
 const createBunUpdateFixture = async (
   root: string,
-  bunVersion: string,
   installOutputBytes: number,
   installExitCode: number,
 ) => {
@@ -827,9 +830,7 @@ const createBunUpdateFixture = async (
       'import { appendFileSync, writeFileSync } from "node:fs";',
       "const args = process.argv.slice(2);",
       `appendFileSync(${JSON.stringify(logPath)}, JSON.stringify({ args, cwd: process.cwd(), globalDirectory: process.env.BUN_INSTALL_GLOBAL_DIR }) + "\\n");`,
-      `if (JSON.stringify(args) === '["--version"]') console.log(${JSON.stringify(bunVersion)});`,
-      `else if (JSON.stringify(args) === ${JSON.stringify(JSON.stringify(["info", PRODUCT_IDENTITY.packageName, "dist-tags.latest", "--json"]))}) process.stdout.write('"3.3.0"\\n');`,
-      `else if (JSON.stringify(args) === ${JSON.stringify(JSON.stringify(["add", "--global", "--ignore-scripts", `${PRODUCT_IDENTITY.packageName}@3.3.0`]))}) process.stderr.write('x'.repeat(${installOutputBytes}), () => { ${installExitCode === 0 ? `writeFileSync(${JSON.stringify(versionPath)}, "3.3.0");` : "process.exitCode = 2;"} });`,
+      `if (JSON.stringify(args) === ${JSON.stringify(JSON.stringify(["add", "--global", "--ignore-scripts", releasePackageUrl("3.3.0")]))}) process.stderr.write('x'.repeat(${installOutputBytes}), () => { ${installExitCode === 0 ? `writeFileSync(${JSON.stringify(versionPath)}, "3.3.0");` : "process.exitCode = 2;"} });`,
       "else process.exitCode = 2;",
       "",
     ].join("\n"),
@@ -849,144 +850,18 @@ const createBunUpdateFixture = async (
   return { globalDirectory, packageRoot, versionPath, logPath, binDirectory };
 };
 
-it.skipIf(process.platform === "win32")(
-  "distinguishes a missing npm metadata launcher from a started registry probe",
-  async () => {
-    const root = await createTestTempDirectory("rea-npm-probe-failure-");
-    const bin = join(root, "bin");
-    await mkdir(bin);
-    const host = systemUpdateHost(root, home, { ...process.env, PATH: bin });
-    const installation = {
-      manager: "npm" as const,
-      prefix: root,
-      packageRoot: root,
-    };
-    try {
-      expect(await host.latestVersion(installation)).toMatchObject({
-        ok: false,
-        error: {
-          kind: "package-manager-unavailable",
-          manager: "npm",
-          detail: expect.stringContaining("ENOENT"),
-        },
-      });
-      await writeFile(
-        join(bin, "npm"),
-        "#!/bin/sh\nprintf 'registry fixture failed\\n' >&2\nexit 7\n",
-        { mode: 0o755 },
-      );
-      expect(await host.latestVersion(installation)).toEqual(
-        err({ kind: "unavailable", detail: "registry fixture failed" }),
-      );
-    } finally {
-      await host.close?.();
-    }
-  },
-);
-
-it.skipIf(process.platform === "win32")(
-  "reports a Bun metadata launcher lost after a successful version probe",
-  async () => {
-    const root = await createTestTempDirectory("rea-bun-metadata-launch-");
-    const fixture = await createBunUpdateFixture(root, "1.4.2", 0, 0);
-    await writeFile(
-      join(fixture.binDirectory, "bun"),
-      "#!/bin/sh\n/bin/rm \"$0\"\nprintf '1.4.2\\n'\n",
-      { mode: 0o755 },
-    );
-    const host = systemUpdateHost(fixture.packageRoot, home, {
-      ...process.env,
-      PATH: fixture.binDirectory,
-      BUN_INSTALL_GLOBAL_DIR: fixture.globalDirectory,
-    });
-    try {
-      expect(
-        await host.latestVersion({
-          manager: "bun",
-          globalDirectory: fixture.globalDirectory,
-          packageRoot: fixture.packageRoot,
-        }),
-      ).toMatchObject({
-        ok: false,
-        error: {
-          kind: "package-manager-unavailable",
-          manager: "bun",
-          detail: expect.stringContaining("ENOENT"),
-        },
-      });
-    } finally {
-      await host.close?.();
-    }
-  },
-);
-
-it.skipIf(process.platform === "win32").each(["failed", "missing"] as const)(
-  "reports a %s local Bun probe without attempting release lookup",
-  async (mode) => {
-    const root = await createTestTempDirectory("rea-bun-probe-failure-");
-    const fixture = await createBunUpdateFixture(root, "1.4.2", 0, 0);
-    const executable = join(fixture.binDirectory, "bun");
-    if (mode === "missing") await rm(executable);
-    else
-      await writeFile(
-        executable,
-        `#!/bin/sh\nprintf 'probe\\n' > ${JSON.stringify(fixture.logPath)}\nprintf 'fixture: bun cannot start\\n' >&2\nexit 7\n`,
-        { mode: 0o755 },
-      );
-    const result = await runUpdate(
-      "3.2.1",
-      systemUpdateHost(fixture.packageRoot, home, {
-        ...process.env,
-        PATH: fixture.binDirectory,
-        BUN_INSTALL_GLOBAL_DIR: fixture.globalDirectory,
-      }),
-      "structured",
-    );
-    expect(result).toMatchObject({
-      status: "failed",
-      reason: "version-check",
-      latestVersion: null,
-      remediation: expect.stringContaining(
-        mode === "failed" ? "fixture: bun cannot start" : "ENOENT",
-      ),
-    });
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.stringContaining("repair its launcher"),
-    );
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.not.stringContaining("registry access"),
-    );
-    if (mode === "failed")
-      expect(await readFile(fixture.logPath, "utf8")).toBe("probe\n");
-    else
-      await expect(access(fixture.logPath)).rejects.toMatchObject({
-        code: "ENOENT",
-      });
-    expect(await readFile(fixture.versionPath, "utf8")).toBe("3.2.1");
-  },
-);
-
 describe("Bun global installation update", () => {
   it.each([
-    ["1.4.2", "updated", "absolute", UPDATE_COMMAND_OUTPUT_BYTES + 1, 0],
-    ["1.4.2", "install-failed", "absolute", UPDATE_COMMAND_OUTPUT_BYTES + 1, 2],
-    ["1.2.17", "updated", "absolute", 0, 0],
-    ["1.2.17", "updated", "relative", 0, 0],
-    ["1.2.14", "failed", "absolute", 0, 0],
-    ["1.2.17-canary.1", "failed", "absolute", 0, 0],
-    ["unknown", "failed", "absolute", 0, 0],
+    ["updated", "absolute", UPDATE_COMMAND_OUTPUT_BYTES + 1, 0],
+    ["install-failed", "absolute", UPDATE_COMMAND_OUTPUT_BYTES + 1, 2],
+    ["updated", "relative", 0, 0],
   ] as const)(
-    "handles Bun %s with outcome %s using %s global-directory configuration",
-    async (
-      bunVersion,
-      status,
-      directoryMode,
-      installOutputBytes,
-      installExitCode,
-    ) => {
+    "handles Bun with outcome %s using %s global-directory configuration",
+    async (status, directoryMode, installOutputBytes, installExitCode) => {
       const root = await createTestTempDirectory("rea-update-bun-");
+      const releases = await startReleaseServer(() => ({
+        location: releaseLocation("3.3.0"),
+      }));
       const {
         globalDirectory,
         packageRoot,
@@ -995,7 +870,6 @@ describe("Bun global installation update", () => {
         binDirectory,
       } = await createBunUpdateFixture(
         root,
-        bunVersion,
         installOutputBytes,
         installExitCode,
       );
@@ -1006,6 +880,7 @@ describe("Bun global installation update", () => {
         ...process.env,
         [pathKey]: `${binDirectory}${delimiter}${process.env[pathKey] ?? ""}`,
         BUN_INSTALL: join(root, "bun"),
+        REA_RELEASES_URL: releases.url,
       };
       delete environment.BUN_INSTALL_GLOBAL_DIR;
       if (directoryMode === "relative")
@@ -1028,24 +903,6 @@ describe("Bun global installation update", () => {
         .trim()
         .split("\n")
         .map((line): unknown => JSON.parse(line));
-      const versionInvocation = {
-        args: ["--version"],
-        cwd: globalDirectory,
-        globalDirectory,
-      };
-      if (status === "failed") {
-        expect(result).toEqual({
-          status: "failed",
-          currentVersion: "3.2.1",
-          latestVersion: null,
-          reason: "version-check",
-          remediation: `REA updates for Bun global installations require Bun 1.2.17 or later; bun --version returned ${JSON.stringify(bunVersion)}. Upgrade Bun manually, then rerun rea update.`,
-        });
-        expect(invocations).toEqual([versionInvocation]);
-        expect(await readFile(versionPath, "utf8")).toBe("3.2.1");
-        return;
-      }
-
       if (status === "install-failed") {
         expect(result).toMatchObject({
           status: "failed",
@@ -1063,27 +920,16 @@ describe("Bun global installation update", () => {
             "add",
             "--global",
             "--ignore-scripts",
-            `${PRODUCT_IDENTITY.packageName}@3.3.0`,
+            releasePackageUrl("3.3.0"),
           ],
         });
       expect(invocations).toEqual([
-        versionInvocation,
-        {
-          args: [
-            "info",
-            PRODUCT_IDENTITY.packageName,
-            "dist-tags.latest",
-            "--json",
-          ],
-          cwd: globalDirectory,
-          globalDirectory,
-        },
         {
           args: [
             "add",
             "--global",
             "--ignore-scripts",
-            `${PRODUCT_IDENTITY.packageName}@3.3.0`,
+            releasePackageUrl("3.3.0"),
           ],
           cwd: globalDirectory,
           globalDirectory,

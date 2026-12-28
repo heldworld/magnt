@@ -1,6 +1,7 @@
 import { gt, valid } from "semver";
 
-import { PRODUCT_IDENTITY } from "../identity.js";
+import { PRODUCT_IDENTITY, releasePackageUrl } from "../identity.js";
+import type { ReleaseLookupFailure } from "./LatestRelease.js";
 import type { Result } from "../domain/result.js";
 import type { OptionalProviderReadiness } from "../domain/OptionalProviderReadiness.js";
 import {
@@ -26,23 +27,11 @@ export type UpdateInstallation = NpmInstallation | BunInstallation;
 
 export type UpdateOutput = "human" | "structured";
 
-export type ReleaseLookupFailure =
-  | { readonly kind: "unavailable"; readonly detail: string }
-  | {
-      readonly kind: "package-manager-unavailable";
-      readonly manager: "npm" | "bun";
-      readonly detail: string;
-    }
-  | { readonly kind: "unsupported-package-manager"; readonly detail: string }
-  | { readonly kind: "invalid-metadata"; readonly detail: string };
-
 export interface UpdateHost {
   installation(): Promise<
     UpdateInstallation | { readonly manager: "nix" } | undefined
   >;
-  latestVersion(
-    installation: UpdateInstallation | undefined,
-  ): Promise<Result<string, ReleaseLookupFailure>>;
+  latestVersion(): Promise<Result<string, ReleaseLookupFailure>>;
   installVersion(
     installation: UpdateInstallation,
     version: string,
@@ -100,7 +89,7 @@ export const updateInstallCommand = (
   installation: UpdateInstallation,
   version: string,
 ): readonly string[] => {
-  const release = `${PRODUCT_IDENTITY.packageName}@${version}`;
+  const release = releasePackageUrl(version);
   const manager = installation.manager;
   switch (manager) {
     case "npm":
@@ -127,21 +116,16 @@ export const updateInstallCommand = (
 const versionCheckRemediation = (
   release: Result<string, ReleaseLookupFailure>,
 ): string => {
-  if (release.ok) {
-    return "REA received invalid version metadata. Check the installed version and npm registry, then rerun rea update.";
-  }
-  const failure = release.error;
-  const kind = failure.kind;
-  const detail = `${failure.detail}${failure.detail.endsWith(".") ? "" : "."}`;
+  if (release.ok)
+    return `REA received invalid version metadata. Check the installed version and ${PRODUCT_IDENTITY.releasesUrl}, then rerun rea update.`;
+  const { kind, detail } = release.error;
   switch (kind) {
-    case "unsupported-package-manager":
-      return failure.detail;
-    case "package-manager-unavailable":
-      return `REA's local ${failure.manager} command failed: ${detail} Make ${failure.manager} available on PATH or repair its launcher, then rerun rea update.`;
+    case "unpublished":
+      return `There is no REA release to update to yet: ${detail}. Releases appear at ${PRODUCT_IDENTITY.releasesUrl}.`;
     case "unavailable":
-      return `REA could not resolve the latest release: ${detail} Check the package-manager diagnostic and registry access, then rerun rea update.`;
+      return `REA could not look up the latest release: ${detail}. Check your network connection and access to ${PRODUCT_IDENTITY.releasesUrl}, then rerun rea update.`;
     case "invalid-metadata":
-      return `REA could not resolve the latest release: ${detail} Check the npm release metadata, then rerun rea update.`;
+      return `REA could not read the latest release: ${detail}. Check ${PRODUCT_IDENTITY.releasesUrl}, then rerun rea update.`;
     default: {
       const exhaustive: never = kind;
       throw new TypeError(
@@ -199,7 +183,7 @@ const runUpdateWorkflow = async (
       remediation:
         "Nix manages this copy of REA. Update the Nix profile or configuration that installed it, then run rea setup to refresh your agents.",
     };
-  const release = await host.latestVersion(installation);
+  const release = await host.latestVersion();
   const latestVersion = release.ok ? release.value : null;
   const targetVersion = release.ok ? valid(release.value) : null;
   if (!release.ok || valid(currentVersion) === null || targetVersion === null)
@@ -231,7 +215,7 @@ const runUpdateWorkflow = async (
       reason: "unknown-install-method",
       remediation: [
         "REA could not confirm how this copy was installed. The update stopped before installation.",
-        `If you set up REA with npx, run npx ${PRODUCT_IDENTITY.packageSpecifier} setup to get the latest version and refresh your agents.`,
+        `If you set up REA with npx, run npm install --global ${PRODUCT_IDENTITY.packageSpecifier} to get the latest version, then run rea setup to refresh your agents.`,
         'If you used the Linux curl installer, run npm_config_prefix="$HOME/.local" rea update. Use the prefix you installed REA into if it differs from $HOME/.local.',
         "You can ask your agent to run the command. For other installations, update with the tool you originally used.",
       ].join(" "),

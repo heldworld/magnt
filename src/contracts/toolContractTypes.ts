@@ -33,7 +33,7 @@ export const TOOL_KINDS = [
 
 export type ToolKind = (typeof TOOL_KINDS)[number];
 
-export const REA_MCP_META_KEY = "io.github.morluto/rea";
+export const REA_MCP_META_KEY = "io.github.heldworld/rea";
 
 export type ToolFamilyMeta = {
   readonly [REA_MCP_META_KEY]: { readonly family: ToolFamilyId };

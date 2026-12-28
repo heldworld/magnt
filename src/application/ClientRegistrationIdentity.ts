@@ -32,7 +32,7 @@ import {
   isExecutableFileSync,
   isRegularFileSync,
 } from "../filesystem/regularFileProbe.js";
-import { PRODUCT_IDENTITY } from "../identity.js";
+import { PRODUCT_IDENTITY, releasePackageUrl } from "../identity.js";
 import {
   aubeShimLauncher,
   aubeShimRegistration,
@@ -730,6 +730,22 @@ export interface ClientRegistrationCommandLookup {
   readonly unresolvedPath?: boolean;
 }
 
+const registryPackageVersion = (reference: string): string | undefined => {
+  const prefix = `${PRODUCT_IDENTITY.packageName}@`;
+  if (!reference.startsWith(prefix)) return undefined;
+  const version = reference.slice(prefix.length);
+  return valid(version) === null ? undefined : version;
+};
+
+const publishedPackageVersion = (reference: string): string | undefined => {
+  const version = /-(\d+\.\d+\.\d+[^/]*)\.tgz$/u.exec(reference)?.[1];
+  return version !== undefined &&
+    valid(version) !== null &&
+    reference === releasePackageUrl(version)
+    ? version
+    : undefined;
+};
+
 export const inspectClientRegistrationCommand = (
   command: readonly string[],
   currentCommandPath: string | undefined,
@@ -737,23 +753,21 @@ export const inspectClientRegistrationCommand = (
 ): ClientRegistrationCommandFacts => {
   const reference = clientRegistrationPackageReference(command);
   if (reference !== undefined) {
-    const prefix = `${PRODUCT_IDENTITY.packageName}@`;
-    const version = reference.startsWith(prefix)
-      ? reference.slice(prefix.length)
-      : undefined;
-    const normalized = version === undefined ? null : valid(version);
-    const owned =
-      reference === PRODUCT_IDENTITY.packageName ||
-      reference === PRODUCT_IDENTITY.packageSpecifier ||
-      reference === PRODUCT_IDENTITY.registrationPackageSpecifier ||
-      normalized !== null;
+    const published = publishedPackageVersion(reference);
+    const requested = published ?? registryPackageVersion(reference);
     return {
-      identity: owned ? "owned" : "foreign",
+      identity:
+        requested !== undefined ||
+        reference === PRODUCT_IDENTITY.packageName ||
+        reference === PRODUCT_IDENTITY.packageSpecifier ||
+        reference === `${PRODUCT_IDENTITY.packageName}@latest`
+          ? "owned"
+          : "foreign",
       launch: "package_runner",
       entrypoint: undefined,
       package: {
         reference,
-        exactVersion: normalized === version ? version : undefined,
+        exactVersion: valid(requested) === requested ? requested : undefined,
       },
     };
   }

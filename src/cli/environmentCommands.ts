@@ -493,7 +493,7 @@ const registerBuildCommand = (
         packageTarball: localPathStringSchema
           .optional()
           .describe(
-            "Packed rea-agents tarball (npm pack) copied into the env folder and installed by the Dockerfile instead of the registry package pinned to this version",
+            "Packed rea-agents tarball (npm pack) copied into the env folder and installed by the Dockerfile instead of the release package pinned to this version",
           ),
         dryRun: z
           .boolean()
@@ -649,7 +649,7 @@ const registerExportCommand = (cli: CliInstance, logger: Logger): void => {
       packageTarball: localPathStringSchema
         .optional()
         .describe(
-          "Packed rea-agents tarball (npm pack) copied into the env folder and installed by the Dockerfile instead of the registry package pinned to this version",
+          "Packed rea-agents tarball (npm pack) copied into the env folder and installed by the Dockerfile instead of the release package pinned to this version",
         ),
       name: z
         .string()

@@ -4,24 +4,22 @@ import { homeDirectoryFromEnvironment } from "../config/homeDirectory.js";
 import { absoluteCallerPath } from "../filesystem/callerPath.js";
 import { join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { lt, valid } from "semver";
 
 import { PRODUCT_IDENTITY } from "../identity.js";
 import { ArtifactResourceScope } from "../resources/index.js";
-import { err, ok, type Result } from "../domain/result.js";
-import { safeParseJson } from "../domain/safeJson.js";
+import { err, ok } from "../domain/result.js";
 import {
   GLOBAL_NPM_OPTIONS,
   updateInstallCommand,
   type BunInstallation,
   type NpmInstallation,
-  type ReleaseLookupFailure,
   type UpdateHost,
   type UpdateInstallation,
 } from "./Update.js";
 import { planIntegrationMaintenance } from "./UpdateMaintenance.js";
 import { withoutPackageRunnerIdentity } from "./ClientRegistrationIdentity.js";
 import { fridaBindingReadiness } from "../frida/FridaBindingReadiness.js";
+import { latestReleaseVersion, releasesUrl } from "./LatestRelease.js";
 import { UpdateCommandRunner } from "./UpdateCommandRunner.js";
 import { errorMessage } from "../kernel/errorMessage.js";
 
@@ -107,51 +105,6 @@ export const detectBunInstallation = async (
   }
 };
 
-const INVALID_NPM_RELEASE_METADATA =
-  "Invalid npm release metadata: expected a version string or a single-element version array.";
-
-const BUN_LATEST_VERSION_COMMAND: readonly string[] = [
-  "bun",
-  "info",
-  PRODUCT_IDENTITY.packageName,
-  "dist-tags.latest",
-  "--json",
-];
-
-const npmLatestVersionCommand = (
-  installation: NpmInstallation | undefined,
-): readonly string[] => [
-  "npm",
-  "view",
-  ...GLOBAL_NPM_OPTIONS,
-  ...(installation === undefined ? [] : ["--prefix", installation.prefix]),
-  PRODUCT_IDENTITY.packageSpecifier,
-  "dist-tags.latest",
-  "--json",
-  "--fetch-retries=0",
-  "--fetch-timeout=10000",
-];
-
-const parseNpmLatestVersion = (metadata: string): Result<string, string> => {
-  const decoded = safeParseJson(metadata);
-  if (!decoded.ok) return decoded;
-  const { value } = decoded;
-  const version = Array.isArray(value) && value.length === 1 ? value[0] : value;
-  return typeof version === "string" && version.length > 0
-    ? ok(version)
-    : err(INVALID_NPM_RELEASE_METADATA);
-};
-
-const npmReleaseLookup = (
-  response: Result<string, string>,
-): Result<string, ReleaseLookupFailure> => {
-  if (!response.ok) return err({ kind: "unavailable", detail: response.error });
-  const parsed = parseNpmLatestVersion(response.value);
-  return parsed.ok
-    ? ok(parsed.value)
-    : err({ kind: "invalid-metadata", detail: parsed.error });
-};
-
 const isFile = async (path: string): Promise<boolean> => {
   try {
     return (await stat(path)).isFile();
@@ -213,44 +166,7 @@ export const systemUpdateHost = (
         })
       );
     },
-    latestVersion: async (installation) => {
-      const context = packageManagerContext(installation, environment);
-      if (installation?.manager === "bun") {
-        const version = await commands.runProbe(
-          ["bun", "--version"],
-          context.environment,
-          "structured",
-          context.workingDirectory,
-        );
-        if (!version.ok)
-          return err({
-            kind: "package-manager-unavailable",
-            manager: "bun",
-            detail: version.error.detail,
-          });
-        const bunVersion = valid(version.value);
-        if (bunVersion === null || lt(bunVersion, "1.2.17"))
-          return err({
-            kind: "unsupported-package-manager",
-            detail: `REA updates for Bun global installations require Bun 1.2.17 or later; bun --version returned ${JSON.stringify(version.value)}. Upgrade Bun manually, then rerun rea update.`,
-          });
-      }
-      const result = await commands.runProbe(
-        installation?.manager === "bun"
-          ? BUN_LATEST_VERSION_COMMAND
-          : npmLatestVersionCommand(installation),
-        context.environment,
-        "structured",
-        context.workingDirectory,
-      );
-      if (!result.ok && result.error.kind === "launch")
-        return err({
-          kind: "package-manager-unavailable",
-          manager: installation?.manager ?? "npm",
-          detail: result.error.detail,
-        });
-      return npmReleaseLookup(result.ok ? result : err(result.error.detail));
-    },
+    latestVersion: () => latestReleaseVersion(releasesUrl(environment)),
     installVersion: async (installation, version, output) => {
       const context = packageManagerContext(installation, environment);
       const result = await commands.runInstall(
