@@ -62,7 +62,7 @@ const fixture = async (
     stdout,
     stderr: "",
   });
-  const provider = new AdbProvider({ environment: { REA_ADB_PATH: binary } });
+  const provider = new AdbProvider({ environment: { MAGNT_ADB_PATH: binary } });
   onTestFinished(() => provider.close());
   const png = Buffer.from(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC",
@@ -156,7 +156,7 @@ test.each([1, 2])(
     vi.mocked(open).mockImplementation(async (...args) => {
       const path = String(args[0]);
       const handle = await actualFs.open(...args);
-      if (basename(path) === "screen.png" && path.includes(".rea-screen-")) {
+      if (basename(path) === "screen.png" && path.includes(".magnt-screen-")) {
         stagedPath = path;
         stagedRoot = dirname(path);
         rawHandle = handle;
@@ -228,7 +228,7 @@ test("retains the committed receipt and cleanup observation when cancellation ra
   const abortReason = new Error("caller stopped after screen commit");
   let closeAttempts = 0;
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: join(f.root, "adb") },
+    environment: { MAGNT_ADB_PATH: join(f.root, "adb") },
     createRuntimeRoot: async () => ({
       path: runtime.path,
       close: async () => {
@@ -556,7 +556,7 @@ test("retains incomplete cleanup on a cancelled capture while keeping cancellati
   const controller = new AbortController();
   let closeAttempts = 0;
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: join(f.root, "adb") },
+    environment: { MAGNT_ADB_PATH: join(f.root, "adb") },
     createRuntimeRoot: async () => {
       controller.abort();
       return {

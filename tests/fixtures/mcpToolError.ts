@@ -35,7 +35,7 @@ export function expectAdapterErrorParity(
   expect(cliRecovery.action).not.toContain(operation);
   if (mcpRecovery.action.includes(operation))
     expect(cliRecovery.action).toContain(
-      `rea ${operation.replaceAll("_", "-")}`,
+      `magnt ${operation.replaceAll("_", "-")}`,
     );
 }
 

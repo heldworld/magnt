@@ -184,7 +184,9 @@ it.skipIf(process.platform === "win32").each([false, true])(
       "suffix device product:foo transport_id:7 model:Pixel transport_id:9",
     ];
     const { binary, commands } = await writeFakeAdb(workspace, lines);
-    const provider = new AdbProvider({ environment: { REA_ADB_PATH: binary } });
+    const provider = new AdbProvider({
+      environment: { MAGNT_ADB_PATH: binary },
+    });
     onTestFinished(() => provider.close());
     const controller = new AbortController();
     const port: RequestAnalysisPort<AdbRequest> = {
@@ -299,7 +301,9 @@ it.skipIf(process.platform === "win32")(
       "192.0.2.42:5555        device product:kara model:AFTKA device:kara transport_id:17",
       `${serial} device product:gts9uwifixx model:SM_X910 device:gts9uwifi transport_id:8`,
     ]);
-    const provider = new AdbProvider({ environment: { REA_ADB_PATH: binary } });
+    const provider = new AdbProvider({
+      environment: { MAGNT_ADB_PATH: binary },
+    });
     onTestFinished(() => provider.close());
     const service = new AdbDeviceAnalysisService(provider);
     const listed = await service.execute("list_adb_devices", {});

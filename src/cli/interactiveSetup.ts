@@ -1,3 +1,4 @@
+import { PRODUCT_IDENTITY } from "../identity.js";
 import { HOST_PLATFORM } from "../platform/HostPlatform.js";
 import {
   cancel,
@@ -91,9 +92,9 @@ export const confirmInteractiveSetup = async (
 ): Promise<SetupConfirmationDecision> => {
   if (!journey.introduced) {
     journey.introduced = true;
-    intro("REA setup", promptStreams);
+    intro("magnt setup", promptStreams);
     writeLine(
-      "│  REA can inspect files on its own. For deeper analysis of compiled programs, it uses a separate tool such as Ghidra.",
+      "│  magnt can inspect files on its own. For deeper analysis of compiled programs, it uses a separate tool such as Ghidra.",
     );
     renderDetectedSummary(context?.clientStates ?? []);
     renderKeyboardHelp(accessible);
@@ -149,7 +150,7 @@ export const renderSetupPlan = (
   remediation: string | undefined,
   closing: string,
 ): void => {
-  intro("REA setup plan", promptStreams);
+  intro("magnt setup plan", promptStreams);
   renderPreflight(actions);
   if (remediation !== undefined) {
     writeLine("│");
@@ -166,7 +167,7 @@ export const renderInteractiveSetupResult = (
   if (result.status === "planned" || result.status === "cancelled") return;
   if (journey !== undefined && !journey.introduced) {
     journey.introduced = true;
-    intro("REA setup", promptStreams);
+    intro("magnt setup", promptStreams);
   }
   if (result.status === "ready") {
     const { nextStep } = result;
@@ -205,7 +206,7 @@ const selectSetupActions = async (
       ...promptStreams,
       ...(signal === undefined ? {} : { signal }),
       message:
-        "No agent selected, so your AI agent won't be able to use REA. Continue anyway?",
+        "No agent selected, so your AI agent won't be able to use magnt. Continue anyway?",
       initialValue: false,
       active: "Yes, continue",
       inactive: "No, choose an agent",
@@ -225,7 +226,7 @@ const selectSetupActions = async (
         ...promptStreams,
         ...(signal === undefined ? {} : { signal }),
         message:
-          "Add REA's guide for AI agents that run REA from the terminal?",
+          "Add magnt's guide for AI agents that run magnt from the terminal?",
         initialValue: false,
         vertical: accessible,
       });
@@ -250,13 +251,13 @@ const selectSetupActions = async (
 
 const clientHint = (state: SetupClientState): string =>
   state.configured
-    ? "REA already configured · selected from existing configuration"
+    ? "magnt already configured · selected from existing configuration"
     : state.client.configPathError !== undefined
       ? state.client.configPathError
       : state.status === "invalid"
         ? "Existing configuration needs repair before setup"
         : state.status === "foreign"
-          ? "Another program uses the name rea here · rename or remove it first"
+          ? "Another program uses the name magnt here · rename or remove it first"
           : state.detected
             ? "Detected on this computer"
             : "Not detected · configuration is still available";
@@ -270,7 +271,7 @@ const selectClients = async (
   const selection = await multiselect({
     ...promptStreams,
     ...(signal === undefined ? {} : { signal }),
-    message: "Which agents should use REA?",
+    message: "Which agents should use magnt?",
     options: states.map((state) => ({
       value: state.client.name,
       label: clientDisplayName(state.client.name),
@@ -330,7 +331,9 @@ const renderKeyboardHelp = (accessible: boolean): void => {
 
 const cliInvocation = (environment: Readonly<NodeJS.ProcessEnv>): string => {
   const runner = invokingPackageRunner(environment, HOST_PLATFORM.platform);
-  return runner === undefined ? "rea" : `${runner} rea-agents`;
+  return runner === undefined
+    ? "magnt"
+    : `${runner} ${PRODUCT_IDENTITY.registrationPackageSpecifier}`;
 };
 
 const renderReadyCapabilities = (
@@ -341,8 +344,8 @@ const renderReadyCapabilities = (
   const readyClients = readySetupClients(result.clients, result.doctor);
   writeLine(
     readyClients.length > 0
-      ? `│  Agents that can use REA: ${humanList(readyClients.map(clientDisplayName))}`
-      : "│  No AI agent is connected to REA yet.",
+      ? `│  Agents that can use magnt: ${humanList(readyClients.map(clientDisplayName))}`
+      : "│  No AI agent is connected to magnt yet.",
   );
   const providers = readyProviders(result);
   if (providers.length > 0)
@@ -363,7 +366,7 @@ const readyNextStep = (
   environment: Readonly<NodeJS.ProcessEnv>,
 ): string =>
   nextStep.action === "connect_client"
-    ? `Next: to use REA from your AI agent, run \`${cliInvocation(environment)} setup\` again, make sure your agent is selected, then press Enter.`
+    ? `Next: to use magnt from your AI agent, run \`${cliInvocation(environment)} setup\` again, make sure your agent is selected, then press Enter.`
     : `Next: ${nextStep.message}`;
 
 const readyProviders = (result: SetupResult): readonly string[] =>
@@ -408,17 +411,17 @@ const renderPreflight = (actions: readonly SetupAction[]): void => {
 const reviewTitle = (action: SetupAction): string => {
   switch (action.kind) {
     case "configure_client":
-      return `Connect REA to ${action.label}`;
+      return `Connect magnt to ${action.label}`;
     case "install_skill":
       return action.id === "install_skill:claude_code"
-        ? "Add REA's guide for Claude Code"
-        : "Add REA's guide for your AI agents";
+        ? "Add magnt's guide for Claude Code"
+        : "Add magnt's guide for your AI agents";
     case "install_hopper":
       return "Install Hopper, a tool for analyzing compiled programs";
     case "install_agentenv":
       return `Install ${action.label}`;
     case "pack_build_runtime":
-      return "Create REA's build-computer archive";
+      return "Create magnt's build-computer archive";
   }
 };
 

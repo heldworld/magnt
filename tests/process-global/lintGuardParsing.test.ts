@@ -2,7 +2,7 @@ import ts from "typescript6";
 import { expect, it, vi } from "vitest";
 import { fixedCeilingFacts } from "../../scripts/verify/fixed-ceiling-guard.mjs";
 import { namedCompletenessEnumLines } from "../../scripts/verify/named-completeness-enum-guard.mjs";
-import { discoverNumericLimitUses } from "../../scripts/verify/rea-numeric-limits.mjs";
+import { discoverNumericLimitUses } from "../../scripts/verify/magnt-numeric-limits.mjs";
 
 const PATH = "src/probe/Probe.ts";
 
@@ -56,14 +56,14 @@ it("checks each numeric limit source before requesting the next one", () => {
   const parse = vi.mocked(ts.createSourceFile);
   parse.mockClear();
   function* files() {
-    const source = "Number(process.env.REA_SAMPLE_MAX_BYTES)";
+    const source = "Number(process.env.MAGNT_SAMPLE_MAX_BYTES)";
     yield { path: PATH, source };
     expect(parse).toHaveBeenCalledTimes(1);
     yield { path: "src/other.ts", source };
   }
   const found = discoverNumericLimitUses(files());
   expect(
-    found.get("REA_SAMPLE_MAX_BYTES")?.sites.map((site) => site.path),
+    found.get("MAGNT_SAMPLE_MAX_BYTES")?.sites.map((site) => site.path),
   ).toEqual([PATH, "src/other.ts"]);
 });
 

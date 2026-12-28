@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -295,7 +295,7 @@ public class ReaNoReturnProbe extends GhidraScript {
             }
             String after = pseudocode(caller);
             if (!after.equals(saved.pseudocode()))
-                println("REA_NO_RETURN_PSEUDOCODE " + name + "\n--- before\n" + saved.pseudocode() + "\n--- after\n" + after);
+                println("MAGNT_NO_RETURN_PSEUDOCODE " + name + "\n--- before\n" + saved.pseudocode() + "\n--- after\n" + after);
             require("computed_call_pseudocode_unchanged_" + name, after.equals(saved.pseudocode()));
             require("computed_call_pseudocode_tail_" + name, after.contains("rea_after_call") != saved.constant());
         }
@@ -326,7 +326,7 @@ public class ReaNoReturnProbe extends GhidraScript {
         external("_Unwind_Resume").setNoReturn(true);
         Function localStop = function("rea_local_stop");
         localStop.setParentNamespace(currentProgram.getSymbolTable().createNameSpace(
-            currentProgram.getGlobalNamespace(), "REA_LOCAL_CONTROL", SourceType.USER_DEFINED));
+            currentProgram.getGlobalNamespace(), "MAGNT_LOCAL_CONTROL", SourceType.USER_DEFINED));
         localStop.setName("malloc", SourceType.USER_DEFINED);
         localStop.setNoReturn(true);
         Function localReturn = function("rea_local_return");
@@ -404,6 +404,6 @@ public class ReaNoReturnProbe extends GhidraScript {
             report.addProperty(name, HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)));
         }
         report.add("checks", checks);
-        println("REA_NO_RETURN_PROBE_JSON " + report);
+        println("MAGNT_NO_RETURN_PROBE_JSON " + report);
     }
 }

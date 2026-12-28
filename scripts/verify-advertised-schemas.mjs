@@ -24,7 +24,7 @@ const directory = join(
   dirname(fileURLToPath(import.meta.url)),
   "verify/advertised-schemas",
 );
-const required = process.env.REA_REQUIRE_SCHEMA_ENGINES === "1";
+const required = process.env.MAGNT_REQUIRE_SCHEMA_ENGINES === "1";
 const options = new Set();
 let packageRoot;
 for (const option of process.argv.slice(2))
@@ -179,7 +179,7 @@ const results = await withVerifierFixture(fixture, async () => {
           ],
           {
             command:
-              process.env.REA_SCHEMA_ENGINES_PYTHON ??
+              process.env.MAGNT_SCHEMA_ENGINES_PYTHON ??
               (process.platform === "win32" ? "python" : "python3"),
             args: ["-I", join(directory, "engines.py")],
           },

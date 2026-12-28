@@ -79,10 +79,10 @@ describe("browser scenario cursor redaction", () => {
       browserScenarioSchema.parse({
         ...scenario,
         secrets: [
-          { secret_id: "session", environment_variable: "REA_TEST_SESSION" },
+          { secret_id: "session", environment_variable: "MAGNT_TEST_SESSION" },
         ],
       }),
-      { REA_TEST_SESSION: secret },
+      { MAGNT_TEST_SESSION: secret },
     );
     if (!resolved.ok) throw resolved.error;
     return resolved.value;
@@ -165,10 +165,13 @@ describe("browser scenario cursor redaction", () => {
         browserScenarioSchema.parse({
           ...scenario,
           secrets: [
-            { secret_id: "session", environment_variable: "REA_TEST_SESSION" },
+            {
+              secret_id: "session",
+              environment_variable: "MAGNT_TEST_SESSION",
+            },
           ],
         }),
-        { REA_TEST_SESSION: secret },
+        { MAGNT_TEST_SESSION: secret },
       );
       if (!resolved.ok) throw resolved.error;
       const secrets = resolved.value;
@@ -191,10 +194,10 @@ describe("browser scenario cursor redaction", () => {
       browserScenarioSchema.parse({
         ...scenario,
         secrets: [
-          { secret_id: "session", environment_variable: "REA_TEST_SESSION" },
+          { secret_id: "session", environment_variable: "MAGNT_TEST_SESSION" },
         ],
       }),
-      { REA_TEST_SESSION: secret },
+      { MAGNT_TEST_SESSION: secret },
     );
     if (!resolved.ok) throw resolved.error;
     const secrets = resolved.value;

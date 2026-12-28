@@ -96,7 +96,7 @@ it("reports the distinct recovery for each unread dconf seed", () => {
           stderr: null,
         },
       },
-      "Export again where dconf-cli is installed, or with REA_DCONF_COMMAND naming dconf.",
+      "Export again where dconf-cli is installed, or with MAGNT_DCONF_COMMAND naming dconf.",
     ],
     [
       {

@@ -20,9 +20,9 @@ export async function openGhidraVerifierWorkspace(prefix, installation, runId) {
   const env = {
     PATH: process.env.PATH ?? "/usr/bin:/bin",
     TMPDIR: runtime,
-    REA_LOG_LEVEL: "silent",
-    REA_ANALYSIS_PROVIDER: "ghidra",
-    REA_PROCESS_RUN_ID: runId,
+    MAGNT_LOG_LEVEL: "silent",
+    MAGNT_ANALYSIS_PROVIDER: "ghidra",
+    MAGNT_PROCESS_RUN_ID: runId,
     GHIDRA_INSTALL_DIR: installation.installDir,
     JAVA_HOME: installation.javaHome,
     HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",

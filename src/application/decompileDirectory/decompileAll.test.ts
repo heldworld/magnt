@@ -365,7 +365,7 @@ describe("decompile_all manifest", () => {
     );
     expect(
       text.startsWith(
-        "// rea decompile_all\n// name: Foo::main\n// address: 0x1000\n",
+        "// magnt decompile_all\n// name: Foo::main\n// address: 0x1000\n",
       ),
     ).toBe(true);
     expect(text).toContain("// range: 0x1000-0x1000 inclusive");

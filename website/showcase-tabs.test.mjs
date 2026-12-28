@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
-const origin = "https://rea.tools";
+const origin = "https://example.org";
 
 async function openShowcase(
   browser,
@@ -65,7 +65,7 @@ const progressAnimations = (page) =>
 
 await test("canceled comparison clicks preserve the selected step, code and note", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser, "/showcase/aegis/");
@@ -97,7 +97,7 @@ await test("canceled comparison clicks preserve the selected step, code and note
 
 await test("the language offer leaves the last link of each open menu reachable in landscape", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser, "/", { locale: "de-DE" });
@@ -144,7 +144,7 @@ const waitForRotation = (page, state) =>
 
 await test("showcase arrow keys move visually left and right in each edition", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   for (const [route, right, left] of [
@@ -230,7 +230,7 @@ await test("showcase arrow keys move visually left and right in each edition", a
 
 await test("showcase follows reduced motion changes after loading", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -308,7 +308,7 @@ await test("showcase follows reduced motion changes after loading", async (t) =>
 
 await test("showcase rotation pauses while the page is hidden", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -360,7 +360,7 @@ await test("showcase rotation pauses while the page is hidden", async (t) => {
 
 await test("showcase keeps the same rotation paused outside the viewport", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -431,7 +431,7 @@ await test("showcase keeps the same rotation paused outside the viewport", async
 
 await test("hero video follows reduced motion changes after loading", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -471,7 +471,7 @@ await test("hero video follows reduced motion changes after loading", async (t) 
 
 await test("showcase progress grows from the reading edge in right-to-left editions", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   for (const [route, direction] of [
@@ -513,27 +513,22 @@ const thoughtTail = (page, pseudo) =>
       return { left: style.left, right: style.right };
     }, pseudo);
 
-await test("long translated headlines keep the announcement inside the narrow home grid", async (t) => {
+await test("long translated headlines stay inside the narrow home grid", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser, "/el/");
   await page.setViewportSize({ width: 320, height: 800 });
   const grid = await page.locator(".home-start-grid").boundingBox();
-  for (const selector of [".home-announcement a", ".home-intro h1"]) {
-    const box = await page.locator(selector).boundingBox();
-    assert.ok(
-      box.x >= grid.x,
-      `${selector} starts at ${box.x}, before ${grid.x}`,
-    );
-    assert.ok(box.x + box.width <= grid.x + grid.width);
-  }
+  const box = await page.locator(".home-intro h1").boundingBox();
+  assert.ok(box.x >= grid.x, `h1 starts at ${box.x}, before ${grid.x}`);
+  assert.ok(box.x + box.width <= grid.x + grid.width);
 });
 
 await test("reasoning tails point toward the illustration in narrow home pages", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
 
@@ -573,7 +568,7 @@ await test("reasoning tails point toward the illustration in narrow home pages",
 
 await test("the mobile header keeps the keyboard focus outline inside its scroll area", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -596,7 +591,7 @@ await test("the mobile header keeps the keyboard focus outline inside its scroll
 
 await test("reasoning captions align with the reading edge in narrow home pages", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
 
@@ -631,7 +626,7 @@ await test("reasoning captions align with the reading edge in narrow home pages"
 
 await test("showcase and percent controls work when translation loading fails", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser, "/", { translations: false });
@@ -651,7 +646,7 @@ await test("showcase and percent controls work when translation loading fails", 
 
 await test("late translations preserve the current percent calculation", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const { promise, resolve } = Promise.withResolvers();
@@ -733,7 +728,7 @@ async function openAegis(
 
 await test("aegis demo keeps working without translations and applies them when they load", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openAegis(browser, {}, false);
@@ -795,7 +790,7 @@ await test("aegis demo keeps working without translations and applies them when 
 
 await test("RTL percent results keep the equation in reading order and restore localized prompts", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   for (const route of ["/ar/", "/fa/"]) {
@@ -855,7 +850,7 @@ await test("RTL percent results keep the equation in reading order and restore l
 
 await test("canceled percentage controls leave the pending calculation intact", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -882,7 +877,7 @@ await test("canceled percentage controls leave the pending calculation intact", 
 
 await test("finishing a keyboard calculation moves focus from disabled equals to reset", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -920,7 +915,7 @@ await test("finishing a keyboard calculation moves focus from disabled equals to
 
 await test("a queued showcase rotation cannot override the user's selected tab", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -941,7 +936,7 @@ await test("a queued showcase rotation cannot override the user's selected tab",
 
 await test("home controls work with legacy media query listeners", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -978,7 +973,7 @@ await test("home controls work with legacy media query listeners", async (t) => 
 
 await test("showcase tabs stay manual without the Web Animations API", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -998,7 +993,7 @@ await test("showcase tabs stay manual without the Web Animations API", async (t)
 
 await test("Aegis reference checks keep keyboard focus and ignore repeated activation", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openAegis(browser);
@@ -1033,7 +1028,7 @@ await test("Aegis reference checks keep keyboard focus and ignore repeated activ
 
 await test("Aegis recalculates a restored clock on history navigation", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openAegis(browser);
@@ -1058,7 +1053,7 @@ await test("Aegis recalculates a restored clock on history navigation", async (t
 
 await test("Aegis reconciles restoration before the first calculation finishes", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openAegis(
@@ -1105,7 +1100,7 @@ await test("Aegis reconciles restoration before the first calculation finishes",
 
 await test("direct links reveal showcase panels and stop rotation", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -1124,7 +1119,7 @@ await test("direct links reveal showcase panels and stop rotation", async (t) =>
 
 await test("arrow navigation starts at the linked showcase tab", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openShowcase(browser);
@@ -1138,7 +1133,7 @@ await test("arrow navigation starts at the linked showcase tab", async (t) => {
 
 await test("a restored Aegis clock supersedes a pending slider update even when the displayed time matches", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openAegis(
@@ -1177,7 +1172,7 @@ await test("a restored Aegis clock supersedes a pending slider update even when 
 
 await test("a failed Aegis recalculation restores the slider and its spoken time", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openAegis(
@@ -1208,7 +1203,7 @@ await test("a failed Aegis recalculation restores the slider and its spoken time
 
 await test("canceled Aegis controls keep the clock and reference result unchanged", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await openAegis(browser);

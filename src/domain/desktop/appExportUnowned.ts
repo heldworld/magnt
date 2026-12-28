@@ -222,7 +222,7 @@ export const unreadDconfLimitation = (
         case "descriptor-unavailable":
           return "Export on Linux with readable /proc file descriptors to recover these settings.";
         case "not-installed":
-          return "Export again where dconf-cli is installed, or with REA_DCONF_COMMAND naming dconf.";
+          return "Export again where dconf-cli is installed, or with MAGNT_DCONF_COMMAND naming dconf.";
         default:
           return "Review the reported dconf read failure before exporting again.";
       }

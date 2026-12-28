@@ -27,7 +27,7 @@ await test("Guide search preserves locale casing, folds width, and reconciles re
   const view = makeElement();
   globalThis.document = {
     defaultView: view,
-    baseURI: "https://rea.example/tr/get-started/",
+    baseURI: "https://magnt.example/tr/get-started/",
     documentElement: { lang: "tr" },
     getElementById: () => null,
     querySelector: (selector) => nodes.get(selector) ?? null,
@@ -58,7 +58,7 @@ await test("Guide search preserves locale casing, folds width, and reconciles re
           sections: [
             ["Расчёт стереопанорамы звука", "example"],
             ["Ρύθμιση και ενημερώσεις", "greek-setup"],
-            ["Χρησιμοποιήστε το REA από τερματικό", "terminal"],
+            ["Χρησιμοποιήστε το magnt από τερματικό", "terminal"],
             ["IDA kurulumu", "ida"],
             ["২. একটি কোডিং এজেন্ট বেছে নিন", "choose-agent"],
             ["2. CSV কোথায় লেখা হয় জিজ্ঞাসা করুন", "ask"],
@@ -67,7 +67,7 @@ await test("Guide search preserves locale casing, folds width, and reconciles re
             ["Où va « Exporter les notes » ?", "french"],
             ["「Export notes」（匯出筆記）最終做了什麼？", "chinese"],
             ["检查 CSV 写入函数", "zh-writer"],
-            ["在終端機中使用 REA", "zh-cli"],
+            ["在終端機中使用 magnt", "zh-cli"],
             ["弄清楚 导出的笔记写到哪里。", "zh-notes"],
             ["點選之後， 會發生什麼？", "zh-click"],
             ["Ｇｈｉｄｒａのセットアップ", "ja-ghidra"],
@@ -78,12 +78,12 @@ await test("Guide search preserves locale casing, folds width, and reconciles re
               "browser-fr",
             ],
             ...numberedSteps.map(({ heading, id }) => [heading, id]),
-            ["3. REA را متصل کنید", "agent"],
+            ["3. magnt را متصل کنید", "agent"],
             ["2. اسأل أين يُكتب ملف CSV", "csv-ar"],
             ["پیکربندی", "setup"],
             ["كتاب", "book"],
             ["الإعداد والتحديثات", "arabic-setup"],
-            ["الأسئلة الشائعة عن REA.", "arabic-faq"],
+            ["الأسئلة الشائعة عن magnt.", "arabic-faq"],
             ["Bilgisayarınızı hazırlayın", "computer"],
             ["Configuración y actualizaciones", "es-config"],
             ["Año de publicación", "es-year"],
@@ -189,7 +189,7 @@ await test("Guide search preserves locale casing, folds width, and reconciles re
   assert.deepEqual(await lookup("Exportnotes"), []);
   assert.deepEqual(await lookup("弄清楚导出的笔记"), ["#zh-notes"]);
   document.documentElement.lang = "zh-TW";
-  assert.deepEqual(await lookup("在終端機中使用REA"), ["#zh-cli"]);
+  assert.deepEqual(await lookup("在終端機中使用magnt"), ["#zh-cli"]);
   assert.deepEqual(await lookup("點選之後，會發生什麼？"), ["#zh-click"]);
   document.documentElement.lang = "tr";
   assert.deepEqual(await lookup("BİLGİSAYARINIZI"), ["#computer"]);
@@ -198,8 +198,8 @@ await test("Guide search preserves locale casing, folds width, and reconciles re
   assert.deepEqual(await lookup("پيكربندي"), []);
   document.documentElement.lang = "fa-IR";
   assert.deepEqual(await lookup("پيكربندي"), ["#setup"]);
-  assert.deepEqual(await lookup("۳. REA"), ["#agent"]);
-  assert.deepEqual(await lookup("۲. REA"), []);
+  assert.deepEqual(await lookup("۳. magnt"), ["#agent"]);
+  assert.deepEqual(await lookup("۲. magnt"), []);
   assert.deepEqual(await lookup("کتاب"), ["#book"]);
   document.documentElement.lang = "es-MX";
   assert.deepEqual(await lookup("CONFIGURACION"), ["#es-config"]);

@@ -13,7 +13,7 @@ import java.util.Iterator;
 import java.util.List;
 
 public final class ReaGhidraXtensaCall0 extends GhidraScript {
-  static final String REPORT_KEY = "REA Xtensa calling convention";
+  static final String REPORT_KEY = "magnt Xtensa calling convention";
   static final String POLICY = "call0-prototype-v1";
   static final String PROTOTYPE = "__call0";
 
@@ -31,7 +31,7 @@ public final class ReaGhidraXtensaCall0 extends GhidraScript {
       throw new IllegalStateException("The active Xtensa policy requires " + PROTOTYPE);
     definition.setCallingConvention(PROTOTYPE);
     if (!PROTOTYPE.equals(definition.getCallingConventionName()))
-      throw new IllegalStateException("REA call0 prototype did not apply to " + definition.getPathName());
+      throw new IllegalStateException("magnt call0 prototype did not apply to " + definition.getPathName());
   }
 
   @Override
@@ -39,7 +39,7 @@ public final class ReaGhidraXtensaCall0 extends GhidraScript {
     String processor = currentProgram.getLanguage().getProcessor().toString();
     if (!processor.equals("Xtensa"))
       throw new IllegalStateException(
-          "REA call0 prototype requires an Xtensa program, not " + processor);
+          "magnt call0 prototype requires an Xtensa program, not " + processor);
     if (currentProgram.getCompilerSpec().getCallingConvention(PROTOTYPE) == null)
       throw new IllegalStateException(
           "The compiler specification of this program defines no " + PROTOTYPE + " prototype");
@@ -52,7 +52,7 @@ public final class ReaGhidraXtensaCall0 extends GhidraScript {
       function.setCallingConvention(PROTOTYPE);
       if (!PROTOTYPE.equals(function.getCallingConventionName()))
         throw new IllegalStateException(
-            "REA call0 prototype did not apply to " + function.getName(true));
+            "magnt call0 prototype did not apply to " + function.getName(true));
       functions += 1;
     }
     int definitions = 0;
@@ -62,13 +62,13 @@ public final class ReaGhidraXtensaCall0 extends GhidraScript {
       definition.setCallingConvention(PROTOTYPE);
       if (!PROTOTYPE.equals(definition.getCallingConventionName()))
         throw new IllegalStateException(
-            "REA call0 prototype did not apply to " + definition.getPathName());
+            "magnt call0 prototype did not apply to " + definition.getPathName());
       definitions += 1;
     }
     currentProgram.getOptions(Program.PROGRAM_INFO).setString(
         REPORT_KEY,
         "{\"policy\":\"" + POLICY + "\",\"functions\":" + functions +
             ",\"definitions\":" + definitions + "}");
-    println("REA Xtensa call0 prototype: functions=" + functions + " definitions=" + definitions);
+    println("magnt Xtensa call0 prototype: functions=" + functions + " definitions=" + definitions);
   }
 }

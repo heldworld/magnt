@@ -160,8 +160,8 @@ def main():
             "diagnostic_type": bridge["_diagnostic_type"](error),
         }
 
-    bridge["REA_TARGET_PATH"] = "/tmp/rea-hopper-facade-fixture"
-    bridge["REA_OWNS_PROCESS_LIFETIME"] = False
+    bridge["MAGNT_TARGET_PATH"] = "/tmp/rea-hopper-facade-fixture"
+    bridge["MAGNT_OWNS_PROCESS_LIFETIME"] = False
     bridge["Document"] = FakeDocumentProvider
     bridge["_bind_session_document"]()
     current = bridge["_dispatch"]("current_document", {})
@@ -179,7 +179,7 @@ def main():
             "message": str(error),
         }
 
-    bridge["REA_TOKEN"] = "probe-token"
+    bridge["MAGNT_TOKEN"] = "probe-token"
     FakeDocumentProvider.document.analysis_active = False
     FakeDocumentProvider.current.analysis_active = False
     reference_segment = FakeReferenceSegment()

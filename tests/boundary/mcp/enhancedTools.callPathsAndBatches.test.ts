@@ -137,7 +137,7 @@ describe("enhanced MCP graph caveats", () => {
     });
     expect(graph.structuredContent).toMatchObject({
       limitations: [
-        "Derived by an REA composed workflow.",
+        "Derived by a magnt composed workflow.",
         `Fixture analysis provider (fixture 1) procedure_callees: ${caveat}`,
         `Fixture analysis provider (fixture 1) procedure_callees: ${leafCaveat}`,
       ],
@@ -479,7 +479,7 @@ it("enforces the batch input budget before provider calls", async () => {
       },
     },
     {
-      REA_MCP_MAX_INPUT_ELEMENTS: String(MAX_ENHANCED_RECORDS + 2),
+      MAGNT_MCP_MAX_INPUT_ELEMENTS: String(MAX_ENHANCED_RECORDS + 2),
     },
   );
   const { tools } = await client.listTools();
@@ -631,7 +631,7 @@ describe("enhanced MCP batches", () => {
             category: "execution_failure",
             details: { operation: "decompile", reason: "failed" },
             message: expect.stringMatching(
-              /result REA could not read.*repeating the unchanged request.*not expected to succeed/i,
+              /result magnt could not read.*repeating the unchanged request.*not expected to succeed/i,
             ),
             retryable: false,
             retry_class: "never",

@@ -8,7 +8,7 @@ tar image layout, decompress layer contents, execute the image, or contact a
 registry.
 
 ```bash
-rea inspect-oci-image-layout /absolute/path/to/busybox.oci --json
+magnt inspect-oci-image-layout /absolute/path/to/busybox.oci --json
 ```
 
 The summary includes layout identity, coverage, and counts of indexes,
@@ -26,7 +26,7 @@ If you saved the original JSON reply as `reply.json`, check whether a
 complete rerun produced the same Evidence before combining the results.
 
 ```sh
-rea inspect-oci-image-layout ./busybox.oci --detail complete --json > rerun.json &&
+magnt inspect-oci-image-layout ./busybox.oci --detail complete --json > rerun.json &&
   jq -e --slurpfile original reply.json '.evidence_id == $original[0].delivery.evidence_id' rerun.json
 ```
 
@@ -45,7 +45,7 @@ Use `--detail complete` on CLI or
 exceeds the agent result budget. The MCP transport limit still applies.
 
 ```sh
-rea inspect-oci-image-layout /absolute/path/to/busybox.oci --detail complete --json
+magnt inspect-oci-image-layout /absolute/path/to/busybox.oci --detail complete --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -67,8 +67,8 @@ not search subdirectories. For example, if the archive contains
 an existing parent and inspect its `image` subdirectory.
 
 ```sh
-rea extract-artifact ./image.tar --output-root /absolute/unpacked --json &&
-  rea inspect-oci-image-layout /absolute/unpacked/image --json
+magnt extract-artifact ./image.tar --output-root /absolute/unpacked --json &&
+  magnt inspect-oci-image-layout /absolute/unpacked/image --json
 ```
 
 If both files are at the archive root, inspect `/absolute/unpacked` directly.
@@ -95,7 +95,7 @@ descriptor declares one.
 An entry can omit its platform. When it declares a platform, the
 [OCI image index specification](https://github.com/opencontainers/image-spec/blob/main/image-index.md#image-index-property-descriptions)
 requires both `os` and `architecture`. If either is absent, null or blank,
-REA reports the incomplete platform, keeps the readable fields and marks
+magnt reports the incomplete platform, keeps the readable fields and marks
 coverage partial. The image remains in the inventory.
 
 `images` lists each image manifest with its `digest`, `media_type` and
@@ -110,7 +110,7 @@ can name a different author for each build step. A step without an author
 omits `history[].author`, even when the image has an `author`.
 
 The image config must declare its own `os` and `architecture`. If either
-is absent, null or blank, REA reports `malformed_blob_json` for the
+is absent, null or blank, magnt reports `malformed_blob_json` for the
 config digest and marks coverage partial. Readable config and layer facts
 remain available. An index entry's platform does not fill in missing config
 fields.
@@ -118,15 +118,15 @@ fields.
 Signatures, SBOMs and other files attached to an image are stored as
 manifests too, so they also appear in `images`, usually with an empty config
 and no `architecture`. Such a manifest or index can declare two more fields.
-REA reports each one only when the document declares a usable value:
+magnt reports each one only when the document declares a usable value:
 
 - `artifact_type`: what the content is, such as `application/spdx+json`.
 - `subject`: the manifest or index it is attached to, with `media_type`,
   `digest`, `size` and `present`.
 
 For example, an SBOM row with `subject.digest` equal to another row's `digest`
-describes that image. `present: false` means REA found no regular file for the
-subject at its blob path. If REA could not examine the path because it was
+describes that image. `present: false` means magnt found no regular file for the
+subject at its blob path. If magnt could not examine the path because it was
 under a symlinked directory, `present` is `null`. A layout may leave the subject
 out, so a plain absence adds no finding; a directory or symlink at the subject
 blob path does.
@@ -137,7 +137,7 @@ an ordinary image.
 
 Check the config descriptor's media type when `architecture` and `os`
 are both `null`. A complete inventory can include a config blob that
-REA hashed without interpreting its contents.
+magnt hashed without interpreting its contents.
 
 For example, take two manifests that reference the same JSON bytes
 declaring `architecture: "arm64"` and `os: "linux"`. With config media
@@ -151,7 +151,7 @@ omits platform information.
 The following command omits environment values from the CLI report.
 
 ```sh
-rea inspect-oci-image-layout ./busybox.oci --no-include-env-values --detail complete --json
+magnt inspect-oci-image-layout ./busybox.oci --no-include-env-values --detail complete --json
 ```
 
 This option applies only to `images[].env`. For example, an image with
@@ -161,7 +161,7 @@ If the image also records `ENV BUILD_CHANNEL=staging` in
 Review the full report before sharing it.
 
 Check `blobs[].referenced` before treating a file as unused. A value of
-`true` means REA found a reference. When the reference graph is incomplete,
+`true` means magnt found a reference. When the reference graph is incomplete,
 unreached files have `referenced: null` even if `present: true`. Only a
 complete walk can mark them `false` and report `unreferenced_blob`. If
 `nested_index_depth_exceeded` interrupted the walk, retry with a larger
@@ -180,7 +180,7 @@ blobs, nested-index depth exceeded, malformed nested JSON, and blob oversize.
 Those conditions do not crash the inventory.
 
 For a referenced blob with `present: false`, check `kind` before concluding
-the file is missing. REA skips symbolic links even when they point inside
+the file is missing. magnt skips symbolic links even when they point inside
 the layout. If the blob itself or a parent such as `blobs/sha256` is a
 symlink, the row shows `kind: "symlink"` and `hashed: false`. Look for
 `symlink_blob` in `findings` to identify the skipped path. A missing image

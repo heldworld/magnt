@@ -84,7 +84,7 @@ describe("LLDB retained observations", () => {
     const partial = await observation("cancelled", journal);
     expect(partial.events).toEqual([event, attributed]);
     expect(partial.limitations).toContain(
-      "Source paths and lines are LLDB line-table attribution; REA did not read or verify the referenced source bytes.",
+      "Source paths and lines are LLDB line-table attribution; magnt did not read or verify the referenced source bytes.",
     );
   });
 

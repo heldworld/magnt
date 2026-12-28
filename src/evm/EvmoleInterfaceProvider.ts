@@ -132,7 +132,7 @@ const abortedFailure = (
 const HOST_REQUIREMENT =
   "Initial real-verified offline EVM interface profile supports Linux x64 only.";
 const HOST_REMEDIATION =
-  "Run inspect_evm_interface on a Linux x64 host with caller-supplied util-linux prlimit (/usr/bin/prlimit or REA_EVM_PRLIMIT_COMMAND); no setting enables it on this host.";
+  "Run inspect_evm_interface on a Linux x64 host with caller-supplied util-linux prlimit (/usr/bin/prlimit or MAGNT_EVM_PRLIMIT_COMMAND); no setting enables it on this host.";
 
 export const evmHostSupported = (
   platform: NodeJS.Platform,
@@ -181,12 +181,12 @@ const selectEvmLimiter = async (
   if (!evmHostSupported(platform, arch)) return undefined;
 
   const path =
-    environment.REA_EVM_PRLIMIT_COMMAND ?? EVM_PRLIMIT_COMMAND_DEFAULT;
+    environment.MAGNT_EVM_PRLIMIT_COMMAND ?? EVM_PRLIMIT_COMMAND_DEFAULT;
   const diagnostics = { limiter_path: path, platform, arch };
   try {
     if (!isAbsolute(path))
       throw new EvmAdmissionError("prlimit_not_absolute", {
-        setting: "REA_EVM_PRLIMIT_COMMAND",
+        setting: "MAGNT_EVM_PRLIMIT_COMMAND",
       });
     const fs = probes.fs ?? { access, stat };
     await fs.access(path, constants.X_OK);
@@ -199,7 +199,7 @@ const selectEvmLimiter = async (
     throwIfAborted();
     if (cause instanceof EvmAdmissionError) {
       const reason = `Selected util-linux prlimit path ${path} ${cause.code === "prlimit_not_absolute" ? "is not an absolute executable regular file" : "is not an absolute executable regular file (not a regular file)"}.`;
-      const remediation = `Set REA_EVM_PRLIMIT_COMMAND to an absolute executable regular file for caller-supplied util-linux prlimit (currently selected: ${path}).`;
+      const remediation = `Set MAGNT_EVM_PRLIMIT_COMMAND to an absolute executable regular file for caller-supplied util-linux prlimit (currently selected: ${path}).`;
       return err({
         path,
         code: "not_configured",
@@ -217,10 +217,10 @@ const selectEvmLimiter = async (
     const permissionDenied = systemCode === "EACCES" || systemCode === "EPERM";
     const missing = systemCode === "ENOENT" || systemCode === "ENOTDIR";
     const recovery = permissionDenied
-      ? `Grant execute permission and filesystem access to ${path}, or set REA_EVM_PRLIMIT_COMMAND to an accessible absolute executable regular file for caller-supplied util-linux prlimit.`
+      ? `Grant execute permission and filesystem access to ${path}, or set MAGNT_EVM_PRLIMIT_COMMAND to an accessible absolute executable regular file for caller-supplied util-linux prlimit.`
       : missing
-        ? `Set REA_EVM_PRLIMIT_COMMAND to an existing absolute executable regular file for caller-supplied util-linux prlimit (${path} was not found).`
-        : `Check ${path} and filesystem access, or set REA_EVM_PRLIMIT_COMMAND to an accessible absolute executable regular file for caller-supplied util-linux prlimit.`;
+        ? `Set MAGNT_EVM_PRLIMIT_COMMAND to an existing absolute executable regular file for caller-supplied util-linux prlimit (${path} was not found).`
+        : `Check ${path} and filesystem access, or set MAGNT_EVM_PRLIMIT_COMMAND to an accessible absolute executable regular file for caller-supplied util-linux prlimit.`;
     const reason = `Offline EVM interface inspection requires caller-supplied util-linux prlimit: ${path}; ${errorMessage(cause)}.`;
     return err({
       path,
@@ -476,7 +476,7 @@ export class EvmoleInterfaceProvider implements EvmInterfacePort {
             phase: "artifact-read",
             path: input.path,
             limiter:
-              environment.REA_EVM_PRLIMIT_COMMAND ??
+              environment.MAGNT_EVM_PRLIMIT_COMMAND ??
               EVM_PRLIMIT_COMMAND_DEFAULT,
             timeoutMs: input.timeout_ms ?? DEFAULT_EVM_TIMEOUT_MS,
             producerLimits: selectedEvmProducerLimits(input.producer_limits),
@@ -553,7 +553,7 @@ export class EvmoleInterfaceProvider implements EvmInterfacePort {
     let phase: "configuration" | "artifact-read" | "worker" = "configuration";
     let workerLimits: LinuxResourceLimits | undefined;
     let limiter =
-      environment.REA_EVM_PRLIMIT_COMMAND ?? EVM_PRLIMIT_COMMAND_DEFAULT;
+      environment.MAGNT_EVM_PRLIMIT_COMMAND ?? EVM_PRLIMIT_COMMAND_DEFAULT;
     const carrierBudget =
       compilerSelection === undefined
         ? producerLimits.input_bytes
@@ -690,7 +690,7 @@ export class EvmoleInterfaceProvider implements EvmInterfacePort {
       const probeRoot = root.path;
       const { command: admittedLimiter } = await admitLinuxLimiter({
         environment,
-        configurationKey: "REA_EVM_PRLIMIT_COMMAND",
+        configurationKey: "MAGNT_EVM_PRLIMIT_COMMAND",
         subject: "inspecting EVM bytecode",
         ...(options?.signal === undefined ? {} : { signal: options.signal }),
         operation: OPERATION,

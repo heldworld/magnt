@@ -9,7 +9,7 @@ import type { ProviderIdentity } from "../../ports/AnalysisProvider.js";
 
 const UNKNOWN_REGISTRY_PROVIDER: ProviderIdentity = {
   id: "rea-unknown-registry",
-  name: "REA residual unknown registry",
+  name: "magnt residual unknown registry",
   version: "1",
 };
 

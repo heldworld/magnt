@@ -43,7 +43,7 @@ it.each([false, true])(
       platform: "pe-authenticode",
       unsigned_sha256: digest(unsigned),
       certificate_table_bytes: signed.length - unsigned.length,
-      signer_subjects: [expect.stringContaining("commonName=REA Fixture")],
+      signer_subjects: [expect.stringContaining("commonName=magnt Fixture")],
       signer_subjects_complete: true,
     });
   },
@@ -53,18 +53,18 @@ it.each([
   [
     "different issuer",
     "Other Issuer",
-    [expect.stringContaining("commonName=REA Fixture")],
+    [expect.stringContaining("commonName=magnt Fixture")],
     true,
   ],
-  ["ambiguous duplicate", "REA Fixture", [], false],
+  ["ambiguous duplicate", "magnt Fixture", [], false],
 ] as const)(
   "does not select a wrong signer for a shared serial: %s",
   (_case, extra, expected, complete) => {
     const signed = peCertificateFixture(
       false,
       pkcs7SignedDataFixture(
-        "REA Fixture",
-        "REA Tests",
+        "magnt Fixture",
+        "magnt Tests",
         undefined,
         undefined,
         {},

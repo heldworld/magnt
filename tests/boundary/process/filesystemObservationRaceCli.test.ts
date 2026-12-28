@@ -18,11 +18,11 @@ import fs from "node:fs";
 import { resolve } from "node:path";
 import { syncBuiltinESMExports } from "node:module";
 
-const cliEntry = process.env.REA_TEST_CLI_ENTRY;
+const cliEntry = process.env.MAGNT_TEST_CLI_ENTRY;
 if (cliEntry !== undefined && resolve(process.argv[1] ?? "") === cliEntry) {
-  const stable = process.env.REA_TEST_STABLE_SYMLINK;
-  const vanishing = process.env.REA_TEST_VANISHING_SYMLINK;
-  const readLog = process.env.REA_TEST_READLINK_LOG;
+  const stable = process.env.MAGNT_TEST_STABLE_SYMLINK;
+  const vanishing = process.env.MAGNT_TEST_VANISHING_SYMLINK;
+  const readLog = process.env.MAGNT_TEST_READLINK_LOG;
   let vanishingReads = 0;
   const originalReadlink = fs.promises.readlink;
   fs.promises.readlink = async function (path, ...options) {
@@ -68,10 +68,10 @@ captureCliTest(
       cwd: root,
       environment: {
         NODE_OPTIONS: `--import=${pathToFileURL(preload).href}`,
-        REA_TEST_CLI_ENTRY: resolve("scripts/rea.mjs"),
-        REA_TEST_STABLE_SYMLINK: stable,
-        REA_TEST_VANISHING_SYMLINK: vanishing,
-        REA_TEST_READLINK_LOG: readLog,
+        MAGNT_TEST_CLI_ENTRY: resolve("scripts/magnt.mjs"),
+        MAGNT_TEST_STABLE_SYMLINK: stable,
+        MAGNT_TEST_VANISHING_SYMLINK: vanishing,
+        MAGNT_TEST_READLINK_LOG: readLog,
       },
     });
 

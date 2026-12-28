@@ -114,7 +114,7 @@ const cliOf = (commands, entrypoint) => async (args, maxBuffer) =>
     await commands.exec(process.execPath, [entrypoint, ...args, "--json"], {
       env: {
         ...process.env,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
         HOPPER_LAUNCHER_PATH: "/rea-unconfigured-provider/hopper",
       },
       timeout: 120_000,
@@ -312,7 +312,7 @@ const assertQueuedWritesStopped = async (executable, site) => {
 
 export async function verifyBrowserRequestSteps(
   executable,
-  entrypoint = fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+  entrypoint = fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
 ) {
   const site = await startBrowserRequestSite();
   let root;

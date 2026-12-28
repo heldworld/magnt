@@ -427,7 +427,7 @@ const installationSpecDeadline = (
   return deadline.ok
     ? deadline.value
     : {
-        setting: "REA_KUNA_TIMEOUT_MS",
+        setting: "MAGNT_KUNA_TIMEOUT_MS",
         ms: probeDeadlineMs,
         source: "default",
       };
@@ -456,7 +456,7 @@ export const inspectKunaInstallation = async (
   } catch (cause: unknown) {
     return failure(
       "executable_missing",
-      `Cannot execute REA_KUNA_COMMAND ${command}: ${errorMessage(cause)}. ${KUNA_COMMAND_REMEDIATION}`,
+      `Cannot execute MAGNT_KUNA_COMMAND ${command}: ${errorMessage(cause)}. ${KUNA_COMMAND_REMEDIATION}`,
       { command },
     );
   }

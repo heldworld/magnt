@@ -73,7 +73,7 @@ it("delivers a complete oversized GraphQL type and its successor through MCP", a
   const { session, client } = await connectRetainedFacts();
   const parent = createEvidence(
     { ...report.artifact, format: "file" },
-    { id: "rea-workflow", name: "REA workflow", version: "1" },
+    { id: "rea-workflow", name: "magnt workflow", version: "1" },
     {
       operation: "inspect_api_contract",
       parameters: {},

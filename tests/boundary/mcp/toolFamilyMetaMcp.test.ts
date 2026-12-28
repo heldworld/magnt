@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 
 import { createApplicationMcpHarness } from "../../fixtures/applicationMcpHarness.js";
 import { createTestBinarySession } from "../../fixtures/binarySession.js";
-import { REA_MCP_META_KEY } from "../../../src/contracts/toolContractTypes.js";
+import { MAGNT_MCP_META_KEY } from "../../../src/contracts/toolContractTypes.js";
 import { TOOL_FAMILY_DEFINITIONS } from "../../../src/contracts/toolFamilies.js";
 import { TOOL_CONTRACTS } from "../../../src/contracts/toolContracts.js";
 import { silentLogger } from "../../../src/logger.js";
@@ -18,10 +18,10 @@ it.each(["off", "compact"] as const)(
         logger: silentLogger,
         environment: {
           ...process.env,
-          REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-          REA_MCP_OUTPUT_SCHEMA_PROFILE: outputProfile,
-          REA_MCP_TOOL_FAMILIES: undefined,
-          REA_MCP_TOOL_CATALOG_PROFILE: "full",
+          MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+          MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: outputProfile,
+          MAGNT_MCP_TOOL_FAMILIES: undefined,
+          MAGNT_MCP_TOOL_CATALOG_PROFILE: "full",
         },
       },
       clientIdentity: { name: "tool-family-meta", version: "1" },
@@ -29,7 +29,7 @@ it.each(["off", "compact"] as const)(
     const tools = (await harness.client.listTools()).tools;
     expect(tools).toHaveLength(TOOL_CONTRACTS.length);
     const advertised = Object.fromEntries(
-      tools.map((tool) => [tool.name, tool._meta?.[REA_MCP_META_KEY]]),
+      tools.map((tool) => [tool.name, tool._meta?.[MAGNT_MCP_META_KEY]]),
     );
     expect(advertised).toEqual(
       Object.fromEntries(

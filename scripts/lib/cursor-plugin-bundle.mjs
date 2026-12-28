@@ -2,14 +2,15 @@ import { mkdir, readFile, readdir, rm, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 import { ensureGeneratedFile, readNormalizedText } from "./generated-file.mjs";
+import { pinPackagedSkill } from "./packaged-skill.mjs";
+import { releasePackageUrls } from "./release-package-url.mjs";
 
 const CURSOR_PLUGIN_MANIFEST = ".cursor-plugin/plugin.json";
 const CURSOR_PLUGIN_MCP = "mcp.json";
 const AUTHORED_SKILL_DIRECTORY = ".agents/skills/reverse-engineer-anything";
 const CURSOR_PLUGIN_SKILLS = ".cursor-plugin/skills";
 const CURSOR_PLUGIN_SKILL = "reverse-engineer-anything";
-const CURSOR_PLUGIN_LOGO = "assets/rea-plugin.png";
-const CURSOR_PLUGIN_REPOSITORY = "https://github.com/morluto/rea";
+const CURSOR_PLUGIN_LOGO = "assets/magnt-plugin.png";
 const GENERATE_COMMAND = "node scripts/generate-cursor-plugin-skill.mjs";
 const INSTALL_LINK_MARKERS = ["install-mcp", "deeplink/mcp", "mcp-install"];
 
@@ -18,8 +19,6 @@ const failure = (code, detail) => {
   error.code = code;
   return error;
 };
-
-const cursorServerArgs = (version) => ["-y", `rea-agents@${version}`, "mcp"];
 
 const cursorPluginSkillPaths = async (directory, prefix = "") => {
   const paths = [];
@@ -71,19 +70,24 @@ const isNonemptyString = (value) => typeof value === "string" && value !== "";
 export const cursorPluginBundleIssues = ({
   manifest,
   mcp,
-  packageVersion,
+  packageJson,
   logoExists,
   skillNames,
   skillFrontmatter: frontmatter,
   skillContent,
 }) => {
+  const { latest, pinned } = releasePackageUrls(packageJson);
   const issues = [];
   const add = (field) => issues.push({ field });
-  if (manifest?.name !== "rea") add("name");
-  if (manifest?.version !== packageVersion) add("version");
+  if (manifest?.name !== "magnt") add("name");
+  if (manifest?.version !== packageJson.version) add("version");
   if (!isNonemptyString(manifest?.description)) add("description");
   if (!isNonemptyString(manifest?.author?.name)) add("author.name");
-  if (manifest?.repository !== CURSOR_PLUGIN_REPOSITORY) add("repository");
+  if (
+    manifest?.repository === undefined ||
+    packageJson.repository.url !== `git+${manifest.repository}.git`
+  )
+    add("repository");
   if (!isNonemptyString(manifest?.license)) add("license");
   if (
     !Array.isArray(manifest?.keywords) ||
@@ -95,11 +99,10 @@ export const cursorPluginBundleIssues = ({
   if (manifest?.logo !== CURSOR_PLUGIN_LOGO) add("logo");
   if (Object.hasOwn(manifest ?? {}, "mcpServers")) add("mcpServers");
   if (logoExists !== true) add("logo.file");
-  const server = mcp?.mcpServers?.rea;
+  const server = mcp?.mcpServers?.magnt;
   if (
     server?.command !== "npx" ||
-    JSON.stringify(server?.args) !==
-      JSON.stringify(cursorServerArgs(packageVersion))
+    JSON.stringify(server?.args) !== JSON.stringify(["-y", pinned, "mcp"])
   )
     add("mcp.args");
   if (
@@ -112,25 +115,10 @@ export const cursorPluginBundleIssues = ({
   if (!isNonemptyString(frontmatter?.description)) add("skill.description");
   if (
     typeof skillContent === "string" &&
-    pinnedSkillText(skillContent, "rea-agents", packageVersion) !== skillContent
+    pinPackagedSkill(skillContent, latest, pinned) !== skillContent
   )
     add("skill.specifier");
   return issues;
-};
-
-const SETUP_ARGUMENT = /^[ \t]+setup(?=[ \t\r\n`"';&|()]|$)/u;
-const PACKAGE_NAME_CHARACTER = /[A-Za-z0-9_@./-]/u;
-const pinnedSkillText = (content, packageName, packageVersion) => {
-  const latest = packageName + "@latest";
-  const pinned = packageName + "@" + packageVersion;
-  return content.replaceAll(latest, (specifier, offset, source) => {
-    if (
-      (offset > 0 && PACKAGE_NAME_CHARACTER.test(source[offset - 1])) ||
-      SETUP_ARGUMENT.test(source.slice(offset + specifier.length))
-    )
-      return specifier;
-    return pinned;
-  });
 };
 
 export const syncCursorPluginSkill = async ({ root, check }) => {
@@ -139,6 +127,7 @@ export const syncCursorPluginSkill = async ({ root, check }) => {
   const packageJson = JSON.parse(
     await readFile(join(root, "package.json"), "utf8"),
   );
+  const { latest, pinned } = releasePackageUrls(packageJson);
   const sourcePaths = await cursorPluginSkillPaths(sourceRoot);
   if (sourcePaths === null)
     throw failure(
@@ -150,7 +139,7 @@ export const syncCursorPluginSkill = async ({ root, check }) => {
     const authored = await readNormalizedText(join(sourceRoot, relativePath));
     const source =
       relativePath === "SKILL.md"
-        ? pinnedSkillText(authored, packageJson.name, packageJson.version)
+        ? pinPackagedSkill(authored, latest, pinned)
         : authored;
     if (!check)
       await mkdir(dirname(join(outputRoot, relativePath)), { recursive: true });
@@ -203,7 +192,7 @@ export const inspectCursorPluginBundle = async (root) => {
     issues: cursorPluginBundleIssues({
       manifest,
       mcp,
-      packageVersion: packageJson.version,
+      packageJson,
       logoExists,
       skillNames,
       skillFrontmatter: skillFrontmatter(skillContent),

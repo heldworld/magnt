@@ -101,7 +101,7 @@ it("keeps a regex deadline's continuing-session guidance when attributing it to 
   ).toMatchObject({
     setting: "regex.matching_deadline_ms",
     scope: "rea-invocation",
-    environment: "REA_REGEX_MATCHING_DEADLINE_MS",
+    environment: "MAGNT_REGEX_MATCHING_DEADLINE_MS",
   });
 });
 

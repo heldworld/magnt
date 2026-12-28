@@ -151,7 +151,7 @@ export const runSetup = async (
     if (settled)
       emitProgress(options, {
         actionId: "install_skill",
-        label: "REA reverse-engineering skill",
+        label: "magnt reverse-engineering skill",
         state: "completed",
       });
     else
@@ -219,8 +219,8 @@ const selectToolPack = async (
     return "keep";
   if (toolPack === "choose") return chooseToolPack(options.signal);
   if (
-    environment.REA_MCP_TOOL_FAMILIES !== undefined ||
-    environment.REA_MCP_TOOL_CATALOG_PROFILE !== undefined
+    environment.MAGNT_MCP_TOOL_FAMILIES !== undefined ||
+    environment.MAGNT_MCP_TOOL_CATALOG_PROFILE !== undefined
   )
     return "keep";
   const clineOnly = selectedClientIds.every((id) =>
@@ -274,7 +274,7 @@ const runSetupWorkflow = async (
   if (options.toolCatalogProfile !== undefined)
     providerEnvironment = {
       ...providerEnvironment,
-      REA_MCP_TOOL_CATALOG_PROFILE: options.toolCatalogProfile,
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: options.toolCatalogProfile,
     };
   clientStates = discovery.clientStates;
   progress.clientStates = clientStates;
@@ -380,7 +380,7 @@ const runSetupWorkflow = async (
   if (families !== undefined)
     providerEnvironment = {
       ...providerEnvironment,
-      REA_MCP_TOOL_FAMILIES: families,
+      MAGNT_MCP_TOOL_FAMILIES: families,
     };
   const desktop = await planDesktopBuild(
     host.desktopBuild,
@@ -682,7 +682,7 @@ const installSkillAction = async (
   appliedActions: string[],
   skillClientIds: readonly string[],
 ): Promise<SkillInstallResult> => {
-  const label = "REA reverse-engineering skill";
+  const label = "magnt reverse-engineering skill";
   emitProgress(options, {
     actionId: "install_skill",
     label,
@@ -757,11 +757,11 @@ const finalSetupRemediation = (
   offerHopperInstall: boolean,
 ): string | undefined => {
   if (platform === "darwin" && installedHopper)
-    return "Open Hopper, choose its demo mode or activate a license, then rerun rea doctor --json.";
+    return "Open Hopper, choose its demo mode or activate a license, then rerun magnt doctor --json.";
   if (healthy) return undefined;
   return offerHopperInstall
     ? "Hopper is optional for non-Hopper providers. Rerun with --yes --install-hopper for deep native analysis."
-    : "Run rea doctor and apply each reported remediation.";
+    : "Run magnt doctor and apply each reported remediation.";
 };
 
 const isSetupDecisionCancelled = (

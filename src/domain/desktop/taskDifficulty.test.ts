@@ -48,7 +48,7 @@ describe("the adaptive band", () => {
       budgetUsd: 10,
       stopped: "budget",
       taskSha256: "ab".repeat(32),
-      versions: { rea: "fixture", agentenv: null },
+      versions: { magnt: "fixture", agentenv: null },
       measuredAt: "2026-11-07T01:00:00.000Z",
     });
     expect(record.band).toBe(band);
@@ -119,7 +119,7 @@ describe("the difficulty record", () => {
       budgetUsd: 8,
       stopped: "decided",
       taskSha256: "ab".repeat(32),
-      versions: { rea: "6.8.0", agentenv: "0.9.1431" },
+      versions: { magnt: "6.8.0", agentenv: "0.9.1431" },
       measuredAt: "2026-11-07T01:00:00.000Z",
     });
 
@@ -133,7 +133,7 @@ describe("the difficulty record", () => {
       failures_per_check: { year: 3, kept: 1 },
       stopped: "decided",
       task_sha256: "ab".repeat(32),
-      versions: { rea: "6.8.0", agentenv: "0.9.1431" },
+      versions: { magnt: "6.8.0", agentenv: "0.9.1431" },
     });
     expect(record.solves).toHaveLength(6);
   });
@@ -146,7 +146,7 @@ describe("the difficulty record", () => {
       budgetUsd: 8,
       stopped: "cost_unknown",
       taskSha256: "ab".repeat(32),
-      versions: { rea: "6.8.0", agentenv: null },
+      versions: { magnt: "6.8.0", agentenv: null },
       measuredAt: "2026-11-07T01:00:00.000Z",
     });
     expect(record.usd).toBeNull();
@@ -168,7 +168,7 @@ describe("the difficulty record", () => {
       budgetUsd: 8,
       stopped: "budget",
       taskSha256: "ef".repeat(32),
-      versions: { rea: "6.8.0", agentenv: null },
+      versions: { magnt: "6.8.0", agentenv: null },
       measuredAt: "2026-11-07T01:00:00.000Z",
     });
 
@@ -187,7 +187,7 @@ describe("the difficulty record", () => {
       budgetUsd: 8,
       stopped: "decided" as const,
       taskSha256: "cd".repeat(32),
-      versions: { rea: "6.8.0", agentenv: "0.9.1431" },
+      versions: { magnt: "6.8.0", agentenv: "0.9.1431" },
       measuredAt: "2026-11-07T01:00:00.000Z",
     };
     const section = difficultySection({

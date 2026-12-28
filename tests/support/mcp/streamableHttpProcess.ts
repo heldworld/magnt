@@ -40,7 +40,7 @@ export const startListeningProcess = async (
 ): Promise<McpHttpProcess> => {
   const child = processes.spawn(
     process.execPath,
-    [resolvePath("scripts/rea.mjs"), ...arguments_],
+    [resolvePath("scripts/magnt.mjs"), ...arguments_],
     {
       env: {
         PATH: process.env.PATH ?? "",

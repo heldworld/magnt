@@ -30,7 +30,7 @@ workspaceCliTest(
       processes.run(
         process.execPath,
         [
-          resolve("scripts/rea.mjs"),
+          resolve("scripts/magnt.mjs"),
           "inspect-artifact",
           plist,
           ...format,
@@ -40,7 +40,7 @@ workspaceCliTest(
         ],
         {
           cwd: workspace.root,
-          env: { PATH: process.env.PATH ?? "", REA_LOG_LEVEL: "silent" },
+          env: { PATH: process.env.PATH ?? "", MAGNT_LOG_LEVEL: "silent" },
         },
       );
 

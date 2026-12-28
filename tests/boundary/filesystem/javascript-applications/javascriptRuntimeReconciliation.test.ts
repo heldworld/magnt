@@ -472,7 +472,7 @@ it("preserves unknown Electron frame provenance without linking it to an authori
 
 const activeElectronProvider = {
   id: "rea-playwright-electron-active",
-  name: "REA Playwright active Electron observation provider",
+  name: "magnt Playwright active Electron observation provider",
   version: "1",
 };
 

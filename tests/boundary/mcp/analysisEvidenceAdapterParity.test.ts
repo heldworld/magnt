@@ -336,7 +336,7 @@ const registrations = await Promise.all(
 
 const createCli = (runWith = dependencies) =>
   createCliShell({
-    selectedEnvironment: { REA_LOG_LEVEL: "silent" },
+    selectedEnvironment: { MAGNT_LOG_LEVEL: "silent" },
     createAnalysis: () => bindDirectAnalysis(runWith),
     registrations,
   });

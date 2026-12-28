@@ -398,8 +398,8 @@ it("passes the selected environment and ownership token to Electron launch", asy
       DISPLAY: ":selected-display",
       XAUTHORITY: "/selected/display-authorization",
       WAYLAND_DISPLAY: "selected-wayland",
-      REA_PRIVATE_VALUE: "not-a-launch-setting",
-      REA_ELECTRON_CAPTURE_ARGV: "forged ambient launch plan",
+      MAGNT_PRIVATE_VALUE: "not-a-launch-setting",
+      MAGNT_ELECTRON_CAPTURE_ARGV: "forged ambient launch plan",
     },
     async (options) => {
       launchedEnvironment = options?.env;
@@ -418,8 +418,8 @@ it("passes the selected environment and ownership token to Electron launch", asy
     DISPLAY: ":selected-display",
     XAUTHORITY: "/selected/display-authorization",
     WAYLAND_DISPLAY: "selected-wayland",
-    REA_PROCESS_RUN_ID: expect.any(String),
-    REA_ELECTRON_CAPTURE_ARGV: handoff,
+    MAGNT_PROCESS_RUN_ID: expect.any(String),
+    MAGNT_ELECTRON_CAPTURE_ARGV: handoff,
   });
   expect(handoff.length).toBeLessThan(128);
 });
@@ -440,7 +440,7 @@ it("passes required Windows runtime variables without inheriting unrelated value
     SYSTEMROOT: "C:\\Windows",
     LOCALAPPDATA: "C:\\Users\\analyst\\AppData\\Local",
     USERPROFILE: "C:\\Users\\analyst",
-    REA_PROCESS_RUN_ID: "run-id",
+    MAGNT_PROCESS_RUN_ID: "run-id",
   });
 });
 

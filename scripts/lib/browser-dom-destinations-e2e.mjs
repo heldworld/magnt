@@ -14,10 +14,10 @@ import { completeEvidenceCliArguments } from "./complete-evidence.mjs";
 
 export async function verifyBrowserDomDestinations(
   attachment,
-  entrypoint = fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+  entrypoint = fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
   documentUrl,
 ) {
-  const env = { ...process.env, REA_LOG_LEVEL: "silent" };
+  const env = { ...process.env, MAGNT_LOG_LEVEL: "silent" };
   const { stdout } = await promisify(execFile)(
     process.execPath,
     [

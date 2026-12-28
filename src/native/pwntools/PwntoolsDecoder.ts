@@ -326,7 +326,7 @@ export class PwntoolsDecoder<
     let result: Result<Report, AnalysisError>;
     let replyFinalization: AnalysisError | undefined;
     let phase: "configuration" | "artifact-read" | "decoder" = "configuration";
-    const executablePath = environment.REA_PWNTOOLS_PYTHON ?? "";
+    const executablePath = environment.MAGNT_PWNTOOLS_PYTHON ?? "";
     const failure = (cause: unknown) =>
       classifyProviderFailure(
         cause,
@@ -355,7 +355,7 @@ export class PwntoolsDecoder<
       }
       if (!isAbsolute(executablePath))
         throw pwntoolsUnavailable(
-          "Set REA_PWNTOOLS_PYTHON to an absolute caller-supplied Python executable with pwntools 4.15.0, pyelftools 0.33 and Unicorn 2.1.2; REA never installs Python or packages.",
+          "Set MAGNT_PWNTOOLS_PYTHON to an absolute caller-supplied Python executable with pwntools 4.15.0, pyelftools 0.33 and Unicorn 2.1.2; magnt never installs Python or packages.",
           executablePath,
           undefined,
           undefined,
@@ -387,7 +387,7 @@ export class PwntoolsDecoder<
           undefined,
           {
             ...context,
-            configurationKey: "REA_PWNTOOLS_MAX_INPUT_BYTES",
+            configurationKey: "MAGNT_PWNTOOLS_MAX_INPUT_BYTES",
           },
         );
       inputBytesSource = inputLimit.source;
@@ -447,7 +447,7 @@ export class PwntoolsDecoder<
       const execution = await this.#runCommand(
         producerLimits,
         {
-          command: environment.REA_PWNTOOLS_PYTHON ?? "",
+          command: environment.MAGNT_PWNTOOLS_PYTHON ?? "",
           arguments: [
             "-I",
             fileURLToPath(this.profile.bridge),
@@ -589,7 +589,7 @@ export class PwntoolsDecoder<
         if (reply.reason === "unavailable")
           throw pwntoolsUnavailable(
             reply.message,
-            environment.REA_PWNTOOLS_PYTHON ?? "",
+            environment.MAGNT_PWNTOOLS_PYTHON ?? "",
             undefined,
             capturedOutput,
             context,

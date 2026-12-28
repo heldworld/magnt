@@ -24,7 +24,7 @@ exit 1
   const path = join(root, "selected.apk");
   await writeFile(path, "authored target");
   const provider = new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: command },
+    environment: { MAGNT_APKTOOL_COMMAND: command },
   });
   onTestFinished(() => provider.close());
   const result = await provider.execute({

@@ -42,13 +42,13 @@ const environment = (
       if (output instanceof Error) throw output;
       mkdirSync(
         join(
-          options.env.REA_NATIVE_PROJECTION_ROOT ?? "",
-          options.env.REA_NATIVE_PROJECTION_DIGEST ?? "",
+          options.env.MAGNT_NATIVE_PROJECTION_ROOT ?? "",
+          options.env.MAGNT_NATIVE_PROJECTION_DIGEST ?? "",
         ),
         { recursive: true },
       );
       return typeof output === "function"
-        ? output(options.env.REA_NATIVE_PROJECTION_FILE)
+        ? output(options.env.MAGNT_NATIVE_PROJECTION_FILE)
         : output;
     },
     homedir: () => home,
@@ -62,7 +62,7 @@ const report =
   (folder = exact, digest = exact, file = image, owner = user) =>
   (name: string | undefined): string =>
     [`O:${owner}`, folder, digest, ...(name ? [file] : []), ""].join("\r\n");
-const root = () => join(home, ".rea", "cache", "native", "windows");
+const root = () => join(home, ".magnt", "cache", "native", "windows");
 const targetOf = (bytes: Buffer) =>
   join(root(), sha256Hex(bytes), "rea-windows-x64.node");
 
@@ -262,7 +262,7 @@ describe("private projection root verification", () => {
     ],
     [
       "junctioned profile",
-      failure({ status: 4, stderr: "reparse point: C:\\Users\\u\\.rea" }),
+      failure({ status: 4, stderr: "reparse point: C:\\Users\\u\\.magnt" }),
       "filesystem",
       "reparse point",
     ],
@@ -339,11 +339,11 @@ describe("private projection root verification", () => {
     );
     expect(script).not.toContain(home);
     expect(script).not.toContain(sha256Hex(artifact));
-    expect(script).toContain("$env:REA_NATIVE_PROJECTION_ROOT");
-    expect(script).toContain("$env:REA_NATIVE_PROJECTION_DIGEST");
+    expect(script).toContain("$env:MAGNT_NATIVE_PROJECTION_ROOT");
+    expect(script).toContain("$env:MAGNT_NATIVE_PROJECTION_DIGEST");
     expect(call?.env).toMatchObject({
-      REA_NATIVE_PROJECTION_ROOT: root(),
-      REA_NATIVE_PROJECTION_DIGEST: sha256Hex(artifact),
+      MAGNT_NATIVE_PROJECTION_ROOT: root(),
+      MAGNT_NATIVE_PROJECTION_DIGEST: sha256Hex(artifact),
     });
   });
 });
@@ -382,10 +382,10 @@ describe("projection file ownership", () => {
     expect(seen[0]).toEqual([]);
     expect(seen[1]).toEqual([expect.stringMatching(/\.tmp$/u)]);
     expect(base.calls[0]?.env).toMatchObject({
-      REA_NATIVE_PROJECTION_FILE: "",
+      MAGNT_NATIVE_PROJECTION_FILE: "",
     });
     expect(base.calls[1]?.env).toMatchObject({
-      REA_NATIVE_PROJECTION_FILE: seen[1]?.[0],
+      MAGNT_NATIVE_PROJECTION_FILE: seen[1]?.[0],
     });
   });
 

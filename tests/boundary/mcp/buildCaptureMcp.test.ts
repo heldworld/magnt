@@ -48,7 +48,7 @@ const files = async (root: string, prefix = ""): Promise<string[]> =>
     .sort();
 
 it("captures the app inside the computer, acknowledges checkpoints, drafts the task and brings the exported bundle back", async () => {
-  const { rea, outputs, computer, client } = await fakes();
+  const { magnt, outputs, computer, client } = await fakes();
   const id = await startBuildComputer(client, REQUEST);
 
   const started = await callOk(client, "start_build_capture", {
@@ -146,9 +146,9 @@ it("captures the app inside the computer, acknowledges checkpoints, drafts the t
     seed_files: [".config/notes/settings.ini", "Documents/today.txt"],
     tasks: [{ name: "add-eggs", failing_on_seed: [expect.any(String)] }],
   });
-  expect(await rea.notes("tasks.jsonl")).toEqual([TASK]);
+  expect(await magnt.notes("tasks.jsonl")).toEqual([TASK]);
 
-  const calls = (await rea.notes("calls.jsonl")) as {
+  const calls = (await magnt.notes("calls.jsonl")) as {
     argv: string[];
     cwd: string;
     apt_config: string;
@@ -163,14 +163,14 @@ it("captures the app inside the computer, acknowledges checkpoints, drafts the t
   for (const call of calls)
     expect(call).toMatchObject({
       agentenv: [],
-      apt_config: join(rea.home, ".rea-build/apt/apt.conf"),
+      apt_config: join(magnt.home, ".magnt-build/apt/apt.conf"),
     });
   expect(calls[1]?.argv).toEqual(
     expect.arrayContaining([
       "--desktop-entry",
       "org.example.notes",
       "--exclude",
-      join(rea.home, ".rea-build"),
+      join(magnt.home, ".magnt-build"),
     ]),
   );
   expect(calls.slice(2).map(({ argv }) => argv)).toEqual([
@@ -204,7 +204,7 @@ it("keeps valid checkpoint screenshots byte for byte for export and skips invali
     ...INVALID_BUILD_SCREENSHOTS,
     { name: "end", data: VALID_BUILD_SCREENSHOT.data },
   ];
-  const { rea, client } = await fakes({
+  const { magnt, client } = await fakes({
     jpegScreenshotData: screenshots.map(({ data }) => data),
   });
   const id = await startBuildComputer(client, REQUEST);
@@ -227,7 +227,7 @@ it("keeps valid checkpoint screenshots byte for byte for export and skips invali
     directory: join(await createTestTempDirectory("build-screens-"), "out"),
   });
 
-  const shots = (await files(join(rea.home, ".rea-build"))).filter((path) =>
+  const shots = (await files(join(magnt.home, ".magnt-build"))).filter((path) =>
     path.endsWith(".jpg"),
   );
   expect(shots.map((path) => path.split("/").slice(-2).join("/"))).toEqual([
@@ -235,26 +235,26 @@ it("keeps valid checkpoint screenshots byte for byte for export and skips invali
     "screens/seed.jpg",
   ]);
   for (const path of shots) {
-    const bytes = await readFile(join(rea.home, ".rea-build", path));
+    const bytes = await readFile(join(magnt.home, ".magnt-build", path));
     expect(bytes.equals(VALID_BUILD_SCREENSHOT.bytes), path).toBe(true);
   }
   const exported = (
-    (await rea.notes("calls.jsonl")) as { argv: string[] }[]
+    (await magnt.notes("calls.jsonl")) as { argv: string[] }[]
   ).findLast(({ argv }) => argv[0] === "export-desktop-application");
   const at = exported?.argv.indexOf("--screens") ?? -1;
   expect(at).toBeGreaterThan(0);
-  expect(join(rea.home, exported?.argv[at + 1] ?? "")).toBe(
+  expect(join(magnt.home, exported?.argv[at + 1] ?? "")).toBe(
     join(
-      rea.home,
-      ".rea-build",
+      magnt.home,
+      ".magnt-build",
       shots[0]?.split("/").slice(0, -1).join("/") ?? "",
     ),
   );
 });
 
-it("takes checkpoints from a REA in the computer that predates their changed files, saying which changed is unknown, also from its log", async () => {
+it("takes checkpoints from a magnt in the computer that predates their changed files, saying which changed is unknown, also from its log", async () => {
   const { client } = await fakes({
-    env: { FAKE_REA_UNLISTED_CHANGES: "1" },
+    env: { FAKE_MAGNT_UNLISTED_CHANGES: "1" },
     dropReplies: ["mark"],
   });
   const id = await startBuildComputer(client, REQUEST);
@@ -302,7 +302,7 @@ it("takes checkpoints from a REA in the computer that predates their changed fil
   });
 });
 
-it("returns a draft note's read error when only a dconf database REA cannot read changed between seed and end", async () => {
+it("returns a draft note's read error when only a dconf database magnt cannot read changed between seed and end", async () => {
   const database = `${HOME}/.config/dconf/user`;
   const [before, after] = ["GVariant wrap=false", "GVariant wrap=true"];
   const base = seedEndCapture();
@@ -348,14 +348,16 @@ it("returns a draft note's read error when only a dconf database REA cannot read
       message: expect.any(String),
       files: [{ file: ".config/dconf/user", role: "shared_desktop" }],
       error: (await hasReadableProcDescriptor())
-        ? "dconf is not installed (dconf-cli); set REA_DCONF_COMMAND"
+        ? "dconf is not installed (dconf-cli); set MAGNT_DCONF_COMMAND"
         : expect.stringContaining("/proc/"),
     },
   ]);
 });
 
 it("refuses an older build runtime before capturing the app", async () => {
-  const { rea, client } = await fakes({ env: { FAKE_REA_OLD_EXPORT: "1" } });
+  const { magnt, client } = await fakes({
+    env: { FAKE_MAGNT_OLD_EXPORT: "1" },
+  });
   const id = await startBuildComputer(client, REQUEST);
   const { error } = parseMcpToolError(
     await client.callTool({
@@ -365,16 +367,16 @@ it("refuses an older build runtime before capturing the app", async () => {
   );
   expect(error.message).toContain("does not support synthetic seeds");
   expect(JSON.stringify(error)).toContain("pack:build-computer-runtime");
-  expect(JSON.stringify(error)).toContain("restart the REA MCP server");
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  expect(JSON.stringify(error)).toContain("restart the magnt MCP server");
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(calls.map(({ argv }) => argv[0])).not.toContain(
     "capture-desktop-application",
   );
 });
 
 it("refuses a build runtime whose export takes no task ends before capturing the app", async () => {
-  const { rea, client } = await fakes({
-    env: { FAKE_REA_EXPORT_WITHOUT: "taskEnd" },
+  const { magnt, client } = await fakes({
+    env: { FAKE_MAGNT_EXPORT_WITHOUT: "taskEnd" },
   });
   const id = await startBuildComputer(client, REQUEST);
   const { error } = parseMcpToolError(
@@ -386,15 +388,15 @@ it("refuses a build runtime whose export takes no task ends before capturing the
   expect(error.message).toContain("does not support task ends");
   expect(error.message).not.toContain("synthetic seeds");
   expect(JSON.stringify(error)).toContain("pack:build-computer-runtime");
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(calls.map(({ argv }) => argv[0])).not.toContain(
     "capture-desktop-application",
   );
 });
 
 it("reports an unsuccessful runtime schema command without diagnosing its cause", async () => {
-  const { rea, client } = await fakes({
-    env: { FAKE_REA_SCHEMA_FAILURE: "1" },
+  const { magnt, client } = await fakes({
+    env: { FAKE_MAGNT_SCHEMA_FAILURE: "1" },
   });
   const id = await startBuildComputer(client, REQUEST);
   const { error } = parseMcpToolError(
@@ -406,8 +408,8 @@ it("reports an unsuccessful runtime schema command without diagnosing its cause"
   expect(error.message).toContain("exited 23");
   expect(error.message).toContain("runtime cannot load its export command");
   expect(error.message).not.toContain("does not support synthetic seeds");
-  expect(JSON.stringify(error)).toContain("restart the REA MCP server");
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  expect(JSON.stringify(error)).toContain("restart the magnt MCP server");
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(calls.map(({ argv }) => argv[0])).not.toContain(
     "capture-desktop-application",
   );
@@ -417,7 +419,7 @@ it.each(["failure", "invalid"])(
   "redacts control tokens in %s schema output",
   async (mode) => {
     const { computer, client } = await fakes({
-      env: { FAKE_REA_SCHEMA_TOKEN: mode },
+      env: { FAKE_MAGNT_SCHEMA_TOKEN: mode },
     });
     const id = await startBuildComputer(client, REQUEST);
     const result = await client.callTool({
@@ -434,7 +436,7 @@ it.each(["failure", "invalid"])(
 );
 
 it("exports a task larger than the old 96 KiB refusal and keeps its prompt", async () => {
-  const { rea, client } = await fakes();
+  const { magnt, client } = await fakes();
   const id = await startBuildComputer(client, REQUEST);
   await callOk(client, "start_build_capture", { computer_id: id });
   for (const name of ["seed", "end"])
@@ -456,8 +458,8 @@ it("exports a task larger than the old 96 KiB refusal and keeps its prompt", asy
   expect(exported.tasks).toEqual([
     expect.objectContaining({ name: task.name }),
   ]);
-  expect(await rea.notes("tasks.jsonl")).toEqual([task]);
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  expect(await magnt.notes("tasks.jsonl")).toEqual([task]);
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(calls.map(({ argv }) => argv[0])).toContain(
     "export-desktop-application",
   );

@@ -117,7 +117,7 @@ export const resolveGhidraAnalysisSeeds = async (
           classifyProviderFailure(
             cause,
             ghidraFileDialect("resolve_analysis_profile", {
-              setting: "REA_GHIDRA_SEED_FILE",
+              setting: "MAGNT_GHIDRA_SEED_FILE",
               path: configured,
             }),
           ),
@@ -139,7 +139,7 @@ export const resolveGhidraAnalysisSeeds = async (
         classifyProviderFailure(
           cause,
           ghidraFileDialect("resolve_analysis_profile", {
-            setting: "REA_GHIDRA_SEED_FILE",
+            setting: "MAGNT_GHIDRA_SEED_FILE",
           }),
         ),
       ),
@@ -174,7 +174,7 @@ export const snapshotGhidraAnalysisSeeds = async (
       throw classifyProviderFailure(
         cause,
         ghidraFileDialect("open_binary", {
-          setting: "REA_GHIDRA_SEED_FILE",
+          setting: "MAGNT_GHIDRA_SEED_FILE",
           path: commitment.path,
         }),
       );

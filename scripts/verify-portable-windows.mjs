@@ -39,7 +39,7 @@ reportStage("inventory and SHA-256");
 const manifest = await readPortableManifest(join(directory, "portable.json"));
 await verifyPortableContents(directory, manifest.files);
 for (const [packaged, template] of [
-  ["rea.ps1", "portable-launcher.ps1"],
+  ["magnt.ps1", "portable-launcher.ps1"],
   ["runtime/launch.mjs", "portable-node-bootstrap.mjs"],
 ]) {
   assert.deepEqual(
@@ -77,9 +77,9 @@ async function verifyPortablePackage() {
     windowsNativeExecutable: node,
   });
   fixture.releaseAfter(() => commands.close());
-  const entry = join(directory, "app/scripts/rea.mjs");
+  const entry = join(directory, "app/scripts/magnt.mjs");
   const registeredEntry = fileURLToPath(pathToFileURL(entry));
-  const sample = join(workspace, "sample %REA_PORTABLE_PROBE% & !NAME! 中文");
+  const sample = join(workspace, "sample %MAGNT_PORTABLE_PROBE% & !NAME! 中文");
   await mkdir(sample);
   const source = 'export function greet(name) { return "Hello " + name; }\n';
   await writeFile(join(sample, "app.js"), source, "utf8");
@@ -102,8 +102,8 @@ async function verifyPortablePackage() {
     TMP: workspace,
     NODE_OPTIONS: `--require "${guard.replaceAll("\\", "/")}"`,
     npm_command: "exec",
-    REA_PORTABLE_PROBE: "expanded-probe",
-    REA_AGENT_RESULT_BUDGET_BYTES: String(pinnedDeliveryBudgetBytes),
+    MAGNT_PORTABLE_PROBE: "expanded-probe",
+    MAGNT_AGENT_RESULT_BUDGET_BYTES: String(pinnedDeliveryBudgetBytes),
     NO_COLOR: "1",
   };
   reportStage("Node network guard negative control");
@@ -141,7 +141,7 @@ async function verifyPortablePackage() {
         "-ExecutionPolicy",
         "Bypass",
         "-File",
-        join(root, "rea.ps1"),
+        join(root, "magnt.ps1"),
         ...args,
       ],
       {
@@ -172,7 +172,7 @@ async function verifyPortablePackage() {
       execute(
         commands,
         join(alias, "runtime/node.exe"),
-        [join(alias, "app/scripts/rea.mjs"), "--help"],
+        [join(alias, "app/scripts/magnt.mjs"), "--help"],
         {
           cwd: workspace,
           env: environment,
@@ -238,14 +238,14 @@ async function verifyPortablePackage() {
       join(directory, "runtime/launch.mjs"),
       join(probe, "runtime/launch.mjs"),
     );
-    await copyFile(join(directory, "rea.ps1"), join(probe, "rea.ps1"));
-    await writeFile(join(probe, "app/scripts/rea.mjs"), source, "utf8");
+    await copyFile(join(directory, "magnt.ps1"), join(probe, "magnt.ps1"));
+    await writeFile(join(probe, "app/scripts/magnt.mjs"), source, "utf8");
     return probe;
   };
 
   reportStage("PowerShell SDK pipe probe");
   const sdkProbe = await createLauncherProbe(
-    "sdk %REA_PORTABLE_PROBE% & !NAME! 中文",
+    "sdk %MAGNT_PORTABLE_PROBE% & !NAME! 中文",
     `
       import { createInterface } from "node:readline";
       const diagnostic = (event, facts = {}) => {
@@ -296,12 +296,12 @@ async function verifyPortablePackage() {
         "-ExecutionPolicy",
         "Bypass",
         "-File",
-        join(sdkProbe, "rea.ps1"),
+        join(sdkProbe, "magnt.ps1"),
         "mcp",
       ],
     },
     "pipe",
-    { REA_PORTABLE_LAUNCHER_TRACE: "1" },
+    { MAGNT_PORTABLE_LAUNCHER_TRACE: "1" },
   );
   assert.deepEqual(pipeFacts, {
     argv: ["mcp"],
@@ -312,15 +312,15 @@ async function verifyPortablePackage() {
   });
 
   const capture = await createLauncherProbe(
-    "argv %REA_PORTABLE_PROBE% & !NAME! 中文",
+    "argv %MAGNT_PORTABLE_PROBE% & !NAME! 中文",
     "process.stdout.write(JSON.stringify({args:process.argv.slice(2),npm:process.env.npm_command??null}));process.exitCode=17;\n",
   );
   const capturedArgs = [
-    'text with "quotes" & ^ %REA_PORTABLE_PROBE% !',
+    'text with "quotes" & ^ %MAGNT_PORTABLE_PROBE% !',
     "C:\\has spaces\\",
     "",
     "中文",
-    "literal !REA_PORTABLE_PROBE! and %REA_PORTABLE_PROBE%",
+    "literal !MAGNT_PORTABLE_PROBE! and %MAGNT_PORTABLE_PROBE%",
     'slash\\"quote',
     "line\nbreak",
     "tab\tvalue",
@@ -337,7 +337,7 @@ async function verifyPortablePackage() {
   });
   reportStage("PowerShell pipeline input");
   const pipelineCapture = await createLauncherProbe(
-    "stdin %REA_PORTABLE_PROBE% & !NAME! 中文",
+    "stdin %MAGNT_PORTABLE_PROBE% & !NAME! 中文",
     "import { readFileSync } from 'node:fs';const args=process.argv.slice(2);const stdin=readFileSync(0,'utf8').trim();process.stdout.write(JSON.stringify({args,npm:process.env.npm_command??null,stdin}));process.exitCode=17;\n",
   );
   const windowsPowerShellImports = (...modules) => {
@@ -404,7 +404,7 @@ async function verifyPortablePackage() {
     async ({ name, expression, expected }) => {
       const observed = await runPipelineProbe(
         name,
-        `${expression} | & '${quotedProbe}\\rea.ps1' inspect -`,
+        `${expression} | & '${quotedProbe}\\magnt.ps1' inspect -`,
       );
       assert.deepEqual(observed, {
         args: ["inspect", "-"],
@@ -423,7 +423,7 @@ async function verifyPortablePackage() {
       ],
       [
         "atomic-wrapper",
-        `${atomicInput} | & '${quotedProbe}\\rea.ps1' inspect -`,
+        `${atomicInput} | & '${quotedProbe}\\magnt.ps1' inspect -`,
       ],
     ],
     2,
@@ -462,7 +462,7 @@ async function verifyPortablePackage() {
   assert.equal(setup.status, "ready");
   const registration = parseToml(
     await readFile(join(workspace, ".codex/config.toml"), "utf8"),
-  ).mcp_servers.rea;
+  ).mcp_servers.magnt;
   assert.equal(registration.command, node);
   assert.deepEqual(registration.args, [registeredEntry, "mcp"]);
   const doctor = JSON.parse(
@@ -487,10 +487,13 @@ async function verifyPortablePackage() {
   const configPath = join(workspace, ".codex/config.toml");
   const registeredConfig = await readFile(configPath, "utf8");
   const previousNode = join(workspace, "previous-bundle/runtime/node.exe");
-  const previousEntry = join(workspace, "previous-bundle/app/scripts/rea.mjs");
+  const previousEntry = join(
+    workspace,
+    "previous-bundle/app/scripts/magnt.mjs",
+  );
   await writeFile(
     configPath,
-    `[mcp_servers.rea]\ncommand = ${JSON.stringify(previousNode)}\nargs = [${JSON.stringify(previousEntry)}, "mcp"]\n`,
+    `[mcp_servers.magnt]\ncommand = ${JSON.stringify(previousNode)}\nargs = [${JSON.stringify(previousEntry)}, "mcp"]\n`,
     "utf8",
   );
   let afterMove;
@@ -505,7 +508,7 @@ async function verifyPortablePackage() {
     afterMove = JSON.parse(captured);
   }
   const movedRegistration = parseToml(await readFile(configPath, "utf8"))
-    .mcp_servers.rea;
+    .mcp_servers.magnt;
   if (afterMove.status === "ready")
     assert.equal(
       movedRegistration.command,
@@ -594,7 +597,7 @@ if ($LASTEXITCODE -ne 0 -or -not $piped.healthy) { throw 'Piped doctor failed' }
         "Bypass",
         "-File",
         sessionHarness,
-        join(root, "rea.ps1"),
+        join(root, "magnt.ps1"),
         input,
         mode,
         passing,
@@ -639,7 +642,7 @@ if ($LASTEXITCODE -ne 0 -or -not $piped.healthy) { throw 'Piped doctor failed' }
         "-ExecutionPolicy",
         "Bypass",
         "-File",
-        join(directory, "rea.ps1"),
+        join(directory, "magnt.ps1"),
         mode,
       ],
     })),
@@ -681,7 +684,7 @@ if ($LASTEXITCODE -ne 0 -or -not $piped.healthy) { throw 'Piped doctor failed' }
   const config = parseToml(
     await readFile(join(workspace, ".codex/config.toml"), "utf8"),
   );
-  assert.equal(config.mcp_servers?.rea, undefined);
+  assert.equal(config.mcp_servers?.magnt, undefined);
   await assert.rejects(
     readFile(
       join(workspace, ".agents/skills/reverse-engineer-anything/SKILL.md"),

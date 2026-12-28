@@ -115,7 +115,7 @@ it("looks up a baseline only when main selection can use it", async () => {
         github: { event_name: event, event: { schedule } },
         inputs: { source_sha: sourceSha },
         steps: { qualification: { outputs: { run_full: runFull } } },
-        vars: { REA_CI_FULL_ON_PUSH: fullOnPush },
+        vars: { MAGNT_CI_FULL_ON_PUSH: fullOnPush },
       }),
     ).toBe(expected);
   }

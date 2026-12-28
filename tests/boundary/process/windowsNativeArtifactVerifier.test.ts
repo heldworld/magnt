@@ -214,7 +214,7 @@ for (const mode of ["preinstall source", "packed source-free"] as const) {
       await writeReference("1.1.0");
       const stale = await compare();
       expect(stale.exitCode).not.toBe(0);
-      expect(stale.stderr).toContain("another REA version");
+      expect(stale.stderr).toContain("another magnt version");
       await writeReference("1.0.0");
       const publishedDigest = manifest.artifactSha256;
       bytes.writeUInt32LE(200, section + 8);

@@ -134,7 +134,7 @@ describe("Hopper analysis profiles", () => {
     },
   );
 
-  it("commits the REA release and packaged bridge script it runs", async () => {
+  it("commits the magnt release and packaged bridge script it runs", async () => {
     directory = await createTestTempDirectory("rea-hopper-profile-producer-");
     const launcherPath = join(directory, "hopper");
     await writeFile(launcherPath, "Hopper build");

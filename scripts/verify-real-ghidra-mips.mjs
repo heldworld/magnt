@@ -71,7 +71,7 @@ if (!["linux", "darwin"].includes(process.platform))
     "MIPS verification requires a supported Linux/macOS Ghidra host",
   );
 const installation = await requireVerifierGhidraInstallation(process.env);
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 await requireLaneToolchain(psp ? "psp" : "mips");
 const { workspaceFixture, workspace, env } = await openGhidraVerifierWorkspace(
@@ -128,8 +128,8 @@ async function verifyExistingMipsProject(fixture, byteOrder) {
     args: [entrypoint, "mcp"],
     env: {
       ...env,
-      REA_GHIDRA_PROJECT_PATH: projectPath,
-      REA_GHIDRA_PROGRAM_NAME: basename(fixture.path),
+      MAGNT_GHIDRA_PROJECT_PATH: projectPath,
+      MAGNT_GHIDRA_PROGRAM_NAME: basename(fixture.path),
     },
     stderr: "pipe",
   });
@@ -176,7 +176,7 @@ async function verifyExistingMipsProject(fixture, byteOrder) {
   assert.deepEqual(
     await digestTree(),
     before,
-    "REA changed the source project",
+    "magnt changed the source project",
   );
   assert.equal(await sha256File(fixture.path), fixture.sha256);
   return {
@@ -273,7 +273,7 @@ try {
       assert.deepEqual(
         resolved.value.mips.limitations ?? [],
         legacy.limitations,
-        "REA legacy ABI-record absence interpretation disagrees with GNU readelf",
+        "magnt legacy ABI-record absence interpretation disagrees with GNU readelf",
       );
       assert.equal(resolved.value.sha256, fixture.sha256);
       const snapshotPath = join(
@@ -454,13 +454,13 @@ try {
       assert.deepEqual(
         resolved.value.mips,
         independent.mips,
-        "REA PSP ELF/ABI interpretation disagrees with GNU readelf and raw ABI bytes",
+        "magnt PSP ELF/ABI interpretation disagrees with GNU readelf and raw ABI bytes",
       );
     } else {
       assert.deepEqual(
         resolved.value.mips,
         independent.mips,
-        "REA ELF/ABI interpretation disagrees with GNU readelf",
+        "magnt ELF/ABI interpretation disagrees with GNU readelf",
       );
     }
     assert.equal(resolved.value.sha256, fixture.sha256);

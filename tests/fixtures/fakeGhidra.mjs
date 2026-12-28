@@ -11,7 +11,7 @@ import {
 } from "./fakeGhidraReplies.mjs";
 
 const configuration = JSON.parse(
-  process.env.REA_GHIDRA_FIXTURE_CONFIG ?? "null",
+  process.env.MAGNT_GHIDRA_FIXTURE_CONFIG ?? "null",
 );
 const {
   endpointPath,
@@ -386,7 +386,7 @@ const handleRequest = (socket, server, request, state) => {
         error: {
           code: "decompile_timed_out",
           message:
-            "Ghidra decompilation of 0x1000 exceeded the 1-second configured decompilation limit (ghidra.decompile_timeout_seconds; launch seed REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)",
+            "Ghidra decompilation of 0x1000 exceeded the 1-second configured decompilation limit (ghidra.decompile_timeout_seconds; launch seed MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)",
         },
       })}\n`,
     );

@@ -7,7 +7,7 @@ points, a contents inventory, and how each member compares with the wheel's
 resolve dependencies, or contact a package index.
 
 ```bash
-rea inspect-python-wheel /absolute/path/to/demo_pkg-1.2.3-py3-none-any.whl --json
+magnt inspect-python-wheel /absolute/path/to/demo_pkg-1.2.3-py3-none-any.whl --json
 ```
 
 With `--detail summary --evidence_output /absolute/path/wheel.json`, the CLI
@@ -52,13 +52,13 @@ without regard to case. Reading stops at the first blank line, where the
 description body begins. A field the format allows once that appears more than
 once is `null` and named in a limitation. Missing fields are `null`.
 
-When REA reads `METADATA`, it lists any missing or blank
+When magnt reads `METADATA`, it lists any missing or blank
 [required fields](https://packaging.python.org/en/latest/specifications/core-metadata/)
 in one limitation. These are `Metadata-Version`, `Name` and `Version`.
 Repeated fields get a separate diagnostic. A matching digest in `RECORD`
 can still describe an incomplete metadata file.
 
-When the wheel file name and a single `Name` field are available, REA
+When the wheel file name and a single `Name` field are available, magnt
 compares their distribution names. Case and runs of hyphens, underscores
 or periods do not distinguish projects. For example, `Demo.Pkg` matches
 `demo_pkg`, but `demopkg` does not. A mismatch adds a limitation and keeps
@@ -67,10 +67,10 @@ intact, so the comparison is independent of `RECORD` verification.
 
 For metadata version 2.4 and later, the [wheel format](https://packaging.python.org/en/latest/specifications/binary-distribution-format/#the-dist-info-licenses-directory)
 places each `License-File` under `.dist-info/licenses/`, preserving its relative
-path. REA unfolds continued lines before removing the spaces and tabs
+path. magnt unfolds continued lines before removing the spaces and tabs
 between the colon and the path. It preserves whitespace within the path
 and at its end.
-REA lists missing files in one limitation, even if every file in `RECORD`
+magnt lists missing files in one limitation, even if every file in `RECORD`
 is accounted for. The check uses the ZIP inventory alone and does not
 interpret license text.
 
@@ -84,19 +84,19 @@ Version: 1
 ```
 
 Insert a line containing `missing colon` just before the indented line.
-The summary now ends at `first`. REA reports two omitted lines in
+The summary now ends at `first`. magnt reports two omitted lines in
 `limitations` and resumes at `Version`. Insert a blank line instead and
 `version` becomes `null` because the description body has already begun.
 
 `wheel` reports `Wheel-Version`, `Generator`, `Root-Is-Purelib` (`true` or
 `false` without regard to case, otherwise `null`), `Build`, and every `Tag`
 from `WHEEL`. If the decoded file has a missing or blank `Wheel-Version`,
-REA returns `wheel.wheel_version: null` and names the field in `limitations`.
+magnt returns `wheel.wheel_version: null` and names the field in `limitations`.
 The compatibility tags cannot supply the wheel format version.
 
-REA preserves the spelling on both sides and ignores case when
+magnt preserves the spelling on both sides and ignores case when
 comparing the file name's expanded tag set with the declared `Tag` fields.
-A limitation reports differences between the two sets. If REA decodes
+A limitation reports differences between the two sets. If magnt decodes
 `WHEEL` but finds no nonempty `Tag` field, it returns `wheel.tags: []` and
 reports that it could not check the file name's tags.
 
@@ -117,7 +117,7 @@ disagreement. Check which combinations the publisher intended before
 using the file name to select a wheel.
 
 When the file name and a single nonempty `Build` field both give a build
-tag, REA reports a limitation if they disagree. It compares the initial
+tag, magnt reports a limitation if they disagree. It compares the initial
 digits as a number and the suffix as case-sensitive text, following the
 [wheel build tag rules](https://packaging.python.org/en/latest/specifications/binary-distribution-format/#file-name-convention).
 For example, `007a` matches `7a` but differs from `7A`. The original values
@@ -150,7 +150,7 @@ Each member's `record` state compares it with its `RECORD` row:
 | `record-signature`      | A `RECORD.jws` or `RECORD.p7s` member, which `RECORD` does not list by design  |
 | `not-verified`          | No digest check due to missing record data, encryption, unknown size or budget |
 
-Check the hash field before interpreting `size-mismatch` counts. REA
+Check the hash field before interpreting `size-mismatch` counts. magnt
 reports `no-hash` or `unsupported-algorithm` before comparing a row's size
 with the ZIP member's size. For example, take three unencrypted three-byte
 files whose `RECORD` rows each declare four bytes. With an empty hash, an
@@ -159,7 +159,7 @@ gets `size-mismatch`. The inventory can report `coverage.status: "complete"`
 and `coverage.verified_bytes: 0` in this case. Compare the first two rows
 with `contents[].uncompressed_size` directly to find all three discrepancies.
 
-REA looks up the stored ZIP name first and falls back to the logical path
+magnt looks up the stored ZIP name first and falls back to the logical path
 only if no well-formed row names the stored member. For a member stored as
 `./demo/a.py`, a row for `./demo/a.py` takes precedence over `demo/a.py`
 even if the latter appears first. A digest mismatch on the stored name
@@ -193,14 +193,14 @@ default (16 MiB maximum). Exceeding one of these budgets fails without a
 partial result and names the control to raise.
 
 `max_verified_bytes` bounds the total expanded member bytes hashed against
-`RECORD` (512 MiB by default, at most 4 GiB minus 1 byte). REA hashes members
+`RECORD` (512 MiB by default, at most 4 GiB minus 1 byte). magnt hashes members
 as a stream. If a member exceeds the
-remaining budget, REA marks it `not-verified` and continues without spending
-those bytes. With three bytes left, REA can skip a nine-byte member and
+remaining budget, magnt marks it `not-verified` and continues without spending
+those bytes. With three bytes left, magnt can skip a nine-byte member and
 still verify a later three-byte member. Coverage is `partial` and a limitation
 counts the skipped members. Raise `--max-verified-bytes` to retry.
 
-A zero budget skips digest checks. REA still compares usable `RECORD` sizes
+A zero budget skips digest checks. magnt still compares usable `RECORD` sizes
 with the ZIP sizes for unencrypted members with supported hashes, so
 `size-mismatch` can appear even when `coverage.verified_bytes` is zero.
 

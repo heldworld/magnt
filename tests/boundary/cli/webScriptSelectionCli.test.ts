@@ -148,7 +148,7 @@ cliTest.skipIf(process.platform === "win32")(
 
     const response = await cli.run({
       arguments: ["export-web-scripts", capturePath, outputDirectory, "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(response.exitCode).toBe(1);
     expect(response.signal).toBeNull();
@@ -217,7 +217,7 @@ cliTest(
           outputDirectory,
           "--json",
         ],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(response.exitCode).toBe(1);
       expect(response.json).toMatchObject(refusal("outputDirectory"));

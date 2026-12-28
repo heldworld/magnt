@@ -456,7 +456,7 @@ it("retains the complete member index when automatic delivery selects a summary"
   await copyFile(first, second);
   const budget = MINIMUM_AGENT_RESULT_BUDGET_BYTES * 2;
   const { call } = await connectLocalToolsMcp(
-    { REA_AGENT_RESULT_BUDGET_BYTES: String(budget) },
+    { MAGNT_AGENT_RESULT_BUDGET_BYTES: String(budget) },
     undefined,
     {},
     undefined,

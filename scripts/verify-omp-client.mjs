@@ -30,13 +30,13 @@ assert(
   "Native OMP verifier requires POSIX; Windows is unverified",
 );
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const runtimeRoot = process.env.REA_VERIFY_RUNTIME_ROOT ?? repo;
+const runtimeRoot = process.env.MAGNT_VERIFY_RUNTIME_ROOT ?? repo;
 const { TOOL_CONTRACTS, toolContract } = await importSelectedRuntime(
   runtimeRoot,
   "contracts/toolContracts.js",
   ["TOOL_CONTRACTS", "toolContract"],
 );
-const command = process.env.REA_VERIFY_OMP_COMMAND ?? "omp";
+const command = process.env.MAGNT_VERIFY_OMP_COMMAND ?? "omp";
 const mode = process.argv[2] ?? "call";
 assert(
   ["chat", "call"].includes(mode),
@@ -94,7 +94,7 @@ await withVerifierCleanup(async () => {
       XDG_DATA_HOME: join(lab, "data"),
       XDG_STATE_HOME: join(lab, "state"),
       XDG_CACHE_HOME: join(lab, "cache"),
-      REA_PROCESS_RUN_ID: verifier.run_id,
+      MAGNT_PROCESS_RUN_ID: verifier.run_id,
     };
     const target = await createClientJavaScriptFixture(lab);
     const analysisDevice = "xd://mcp__rea_analyze_javascript_application";
@@ -116,14 +116,17 @@ await withVerifierCleanup(async () => {
           );
         if (mode === "chat") {
           finalSeen = true;
-          return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+          return {
+            role: "assistant",
+            content: "MAGNT_CLIENT_COMPATIBILITY_OK",
+          };
         }
         const replies = body.messages.filter(
           (message) => message.role === "tool",
         );
         if (requestIndex === 1)
           return call(requestIndex, "read", {
-            i: "Load REA skill",
+            i: "Load magnt skill",
             path: "skill://reverse-engineer-anything:raw",
           });
         assert(
@@ -134,7 +137,7 @@ await withVerifierCleanup(async () => {
         skillLoaded = true;
         if (requestIndex === 2)
           return call(requestIndex, "read", {
-            i: "Inspect REA native tool contract",
+            i: "Inspect magnt native tool contract",
             path: analysisDevice,
           });
         assert(
@@ -172,13 +175,13 @@ await withVerifierCleanup(async () => {
         await writeFile(join(lab, "omp-evidence.json"), bytes);
         evidenceSeen = true;
         finalSeen = true;
-        return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+        return { role: "assistant", content: "MAGNT_CLIENT_COMPATIBILITY_OK" };
       },
     });
     const original = JSON.stringify(
       {
         mcpServers: { other: { command: "unrelated-server", enabled: false } },
-        disabledServers: ["rea", "other"],
+        disabledServers: ["magnt", "other"],
       },
       null,
       2,
@@ -202,7 +205,7 @@ await withVerifierCleanup(async () => {
             models: [
               {
                 id: "rea-client-fixture",
-                name: "REA local fixture",
+                name: "magnt local fixture",
                 reasoning: false,
                 input: ["text"],
                 cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
@@ -244,7 +247,7 @@ await withVerifierCleanup(async () => {
       .exec(
         process.execPath,
         [
-          join(runtimeRoot, "scripts/rea.mjs"),
+          join(runtimeRoot, "scripts/magnt.mjs"),
           "setup",
           "--client",
           "omp",
@@ -315,7 +318,7 @@ await withVerifierCleanup(async () => {
             "rea-fixture/rea-client-fixture",
             mode === "chat"
               ? "Say hello briefly."
-              : `Use the REA skill to analyze ${target}.`,
+              : `Use the magnt skill to analyze ${target}.`,
           ],
           {
             env: environment,
@@ -349,7 +352,7 @@ await withVerifierCleanup(async () => {
     assert.deepEqual(
       mounted.sort(),
       expectedDevices,
-      "Native OMP must mount the complete REA catalog",
+      "Native OMP must mount the complete magnt catalog",
     );
     catalogMounted = true;
     assert(
@@ -363,7 +366,7 @@ await withVerifierCleanup(async () => {
           event.type === "message_end" &&
           event.message?.role === "assistant" &&
           event.message.stopReason === "stop" &&
-          containsText(event.message.content, "REA_CLIENT_COMPATIBILITY_OK"),
+          containsText(event.message.content, "MAGNT_CLIENT_COMPATIBILITY_OK"),
       ),
       "OMP must finish with the expected native assistant message",
     );

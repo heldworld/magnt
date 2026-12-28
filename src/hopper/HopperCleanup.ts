@@ -124,7 +124,7 @@ export const cleanupHopperSession = async (
     0,
     input.retainDocument &&
       input.resources.launch?.preparedImagePath === undefined
-      ? "detaching REA from the Hopper document"
+      ? "detaching magnt from the Hopper document"
       : "requesting Hopper document shutdown",
   );
   await requestShutdown(input, state);
@@ -545,14 +545,14 @@ const cleanupOutcome = (
 };
 
 const RETAINED_DOCUMENT_CONTINUING_REMEDIATION =
-  "Export the Evidence bundle before close_binary clears session records. Let Hopper finish initial analysis or complete its pending dialog, then retry close_binary on this connection so REA can authenticate and close the retained document. If no matching bridge becomes available, manually close the reported document in Hopper, then restart the MCP connection. A helper exit or open:false does not establish that retained cleanup is complete.";
+  "Export the Evidence bundle before close_binary clears session records. Let Hopper finish initial analysis or complete its pending dialog, then retry close_binary on this connection so magnt can authenticate and close the retained document. If no matching bridge becomes available, manually close the reported document in Hopper, then restart the MCP connection. A helper exit or open:false does not establish that retained cleanup is complete.";
 
 const retainedDocumentRemediation = (
   activeRequest: BridgeRequestActivity | null,
 ): string =>
   activeRequest === null
-    ? "Hopper may still hold the document REA opened, running initial analysis or waiting on a dialog. Let it finish or complete the dialog, then close that document in Hopper, or quit Hopper if it has no other work. This command has ended, so no REA connection remains to close the document."
-    : `Hopper is still running ${activeRequest.operation} on the document REA opened (see active_request in details), and REA cannot interrupt it. Let Hopper finish and then close that document in Hopper, or quit Hopper to stop the work now if it has no other work. This command has ended, so no REA connection remains to close the document.`;
+    ? "Hopper may still hold the document magnt opened, running initial analysis or waiting on a dialog. Let it finish or complete the dialog, then close that document in Hopper, or quit Hopper if it has no other work. This command has ended, so no magnt connection remains to close the document."
+    : `Hopper is still running ${activeRequest.operation} on the document magnt opened (see active_request in details), and magnt cannot interrupt it. Let Hopper finish and then close that document in Hopper, or quit Hopper to stop the work now if it has no other work. This command has ended, so no magnt connection remains to close the document.`;
 
 const cleanupIssueDetails = (issues: readonly CleanupIssue[]): JsonValue =>
   issues.map((issue) => ({

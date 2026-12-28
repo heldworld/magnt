@@ -19,7 +19,7 @@ from urllib.parse import quote, unquote, urlunsplit
 import html5lib
 import polib
 
-from website import ElementContext, HeadTitleParser, HTML_RAW_TEXT, HTML_TEXT_WITH_ENTITIES, PageMetadata, SITE_ORIGIN, first_attributes, is_css_style, remove_publication_staging
+from website import ElementContext, HeadTitleParser, HTML_RAW_TEXT, HTML_TEXT_WITH_ENTITIES, PageMetadata, SITE_ORIGIN, first_attributes, is_css_style, remove_publication_staging, site_url_path
 from website_references import (
     css_references, rewrite_stylesheet_urls, SVG_URL_PRESENTATION_ATTRIBUTES, svg_presentation_urls,
     declaration_urls, local_reference, reference_attributes, refresh_target, rewrite_declaration_urls,
@@ -61,7 +61,7 @@ ATTRIBUTES = {
     "aria-braillelabel", "aria-brailleroledescription", "aria-placeholder", "title", "placeholder",
 }
 PLACEHOLDER = re.compile(r"\{([a-zA-Z][a-zA-Z0-9_]*)\}")
-LITERALS = {"REA", "Reverse Engineer Anything", "REA · Reverse Engineer Anything", "GitHub", "Discord", "FAQ", "MCP", "CLI", "CSV", "JSON", "HTML", "CSS", "JavaScript", "Electron", "Hopper", "Ghidra", "IDA", "Windows", "Linux", "macOS", "Notion", "DX-Ball", "TH04", "TH08", "TH095", "Aegis", "SHA-1", "HMAC", "Node.js", "Windows PowerShell", "macOS · Homebrew", "npm", "npx", "DOS", "PC-98"}
+LITERALS = {"magnt", "Reverse Engineer Anything", "magnt · Reverse Engineer Anything", "GitHub", "FAQ", "MCP", "CLI", "CSV", "JSON", "HTML", "CSS", "JavaScript", "Electron", "Hopper", "Ghidra", "IDA", "Windows", "Linux", "macOS", "Notion", "DX-Ball", "TH04", "TH08", "TH095", "Aegis", "SHA-1", "HMAC", "Node.js", "Windows PowerShell", "macOS · Homebrew", "npm", "npx", "DOS", "PC-98"}
 FALLBACK_NOTICE = "Translation is being updated. Read this page in English for now."
 SUGGESTION_OFFER = "View this page in English"
 SUGGESTION_DISMISS = "Dismiss"
@@ -769,9 +769,10 @@ def document_runtime(root, page, document, units):
             except ValueError:
                 continue
             if reference.scheme or reference.netloc:
-                if (reference.scheme in ("", "https") and reference.hostname == split_reference(SITE_ORIGIN).hostname
+                route = site_url_path(reference)
+                if (reference.scheme in ("", "https") and route is not None
                         and reference.port in (None, 443) and reference.username is None):
-                    paths[site / unquote(reference.path).lstrip("/")] = None
+                    paths[site / unquote(route).lstrip("/")] = None
             elif reference.path:
                 paths[page.parent / unquote(reference.path)] = None
     if not paths:
@@ -817,7 +818,7 @@ def source_catalog(root):
     """Build a deterministic POT with source references and protected-placeholder notes."""
     site = root / "website/public"
     catalog = polib.POFile(wrapwidth=88)
-    catalog.metadata = {"Project-Id-Version": "REA website", "MIME-Version": "1.0", "Content-Type": "text/plain; charset=UTF-8", "Content-Transfer-Encoding": "8bit"}
+    catalog.metadata = {"Project-Id-Version": "magnt website", "MIME-Version": "1.0", "Content-Type": "text/plain; charset=UTF-8", "Content-Transfer-Encoding": "8bit"}
     entries = {}
     seen_locations = set()
 

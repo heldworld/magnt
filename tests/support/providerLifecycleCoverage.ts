@@ -46,7 +46,7 @@ const ONE_SHOT = notApplicable(
   "One-shot command per request: there is no handshake after launch.",
 );
 const ATTACH_ONLY = notApplicable(
-  "Attaches to a caller-started engine endpoint; REA launches no process.",
+  "Attaches to a caller-started engine endpoint; magnt launches no process.",
 );
 const IN_PROCESS = notApplicable(
   "In-process provider: no owned process or connection to launch, hand shake with, clean up or retry.",
@@ -1158,7 +1158,7 @@ export const PROVIDER_LIFECYCLE_COVERAGE: Readonly<
       ),
     },
   },
-  "rea-analysis-view": inProcess(
+  "magnt-analysis-view": inProcess(
     covered(
       test(
         "tests/acceptance/applications/progressiveAnalysisViews.test.ts",

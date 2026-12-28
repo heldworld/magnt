@@ -16,7 +16,7 @@ it("requires the default Flutter AOT result to belong to the identified ABI set"
         "--apk",
         "/tmp/fixture.apk",
       ],
-      { env: { ...process.env, REA_FLUTTER_PROBE: kind }, timeout: 10_000 },
+      { env: { ...process.env, MAGNT_FLUTTER_PROBE: kind }, timeout: 10_000 },
     );
   await expect(invoke("wrong")).rejects.toMatchObject({
     stderr: expect.stringContaining(

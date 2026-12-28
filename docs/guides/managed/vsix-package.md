@@ -7,7 +7,7 @@ contents inventory. It does not install the extension, execute anything in it,
 or contact a marketplace.
 
 ```bash
-rea inspect-vsix-package /absolute/path/to/demo.hello-1.2.3.vsix --json
+magnt inspect-vsix-package /absolute/path/to/demo.hello-1.2.3.vsix --json
 ```
 
 ## Delivery budget
@@ -37,7 +37,7 @@ summary directly. For explicit CLI summary delivery, combine `--detail summary`
 with `--evidence_output` to save the complete report as a bundle.
 
 ```sh
-rea inspect-vsix-package /absolute/path/to/demo.hello-1.2.3.vsix --detail summary --evidence_output /absolute/path/vsix.json --json
+magnt inspect-vsix-package /absolute/path/to/demo.hello-1.2.3.vsix --detail summary --evidence_output /absolute/path/vsix.json --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -67,7 +67,7 @@ manifests.
 `engine` reports the `Microsoft.VisualStudio.Code.Engine` property and
 `engines.vscode` range, with `disagreement` when both are present and differ.
 For the engine, extension dependencies, extension pack and extension kind,
-REA uses the first nonempty value of each XML property. If a later nonempty
+magnt uses the first nonempty value of each XML property. If a later nonempty
 value differs, `limitations` names the conflicting property even when the
 first value agrees with `package.json`.
 
@@ -84,15 +84,15 @@ and `uncompressed_size` and check `limitations` before attributing code to
 a single member.
 
 The same collision on `extension/package.json` has a different effect.
-REA requires a unique package manifest, so `package_identity` and
+magnt requires a unique package manifest, so `package_identity` and
 `entry_points.main` are both null even when one copy declares a main file.
 
 For example, suppose `extension/package.json` declares `"main": "./out"`
 and the archive contains both `extension/out/start.js` and
 `extension/out/index.js`. If `extension/out/package.json` declares
-`"main": "./start.js"`, REA selects `extension/out/start.js`. Change only
+`"main": "./start.js"`, magnt selects `extension/out/start.js`. Change only
 the nested declaration to `"main": "./missing.js"` with no such file and
-REA falls back to `extension/out/index.js`. Both results have
+magnt falls back to `extension/out/index.js`. Both results have
 `present: true`. Compare the returned path with the nested declaration
 before concluding that the packaged entry matches the intended file.
 
@@ -128,7 +128,7 @@ raises it to 2 without adding any menu items. To count placements, read
 the arrays under `contributes.menus` in `extension/package.json`.
 `commands_total` counts command declarations independently.
 
-If `default_title` is missing, check `limitations`. REA applies
+If `default_title` is missing, check `limitations`. magnt applies
 `max_manifest_bytes` separately to reading the default catalog and to the
 combined JSON string sizes of the titles it returns. Each use of a translation
 counts again. For example, suppose two commands share the only catalog
@@ -143,7 +143,7 @@ manifest was missing or could not be read, and `disagreement` is only true
 when both sides were read.
 
 Before treating `disagreement: false` as agreement, check both arrays.
-When both are present, REA compares sets of case-sensitive IDs. For
+When both are present, magnt compares sets of case-sensitive IDs. For
 example, suppose the vsixmanifest declares `one.a,two.b` in
 `Microsoft.VisualStudio.Code.ExtensionDependencies`.
 
@@ -188,8 +188,8 @@ same 128 bytes beginning with the WebAssembly magic. Compare the two
 reports for this package.
 
 ```sh
-rea inspect-vsix-package demo.vsix --max-member-bytes 127 --detail complete --json
-rea inspect-vsix-package demo.vsix --max-member-bytes 128 --detail complete --json
+magnt inspect-vsix-package demo.vsix --max-member-bytes 127 --detail complete --json
+magnt inspect-vsix-package demo.vsix --max-member-bytes 128 --detail complete --json
 ```
 
 At 127 bytes, `interesting_members` lists `module.wasm` as `inferred`
@@ -230,10 +230,10 @@ If a primary manifest exceeds its count, increase the control named in
 Increasing the byte budget alone does not change this limit. If the count
 already exceeds the maximum, select a smaller package. A title catalog or
 directory entry point over budget leaves the inventory available with a
-limitation. REA preserves untranslated titles and leaves a directory entry
+limitation. magnt preserves untranslated titles and leaves a directory entry
 point unresolved without guessing an index file.
 
-When the same key appears twice in one JSON object, REA uses its last
+When the same key appears twice in one JSON object, magnt uses its last
 value. For each inspected `package.json`, `limitations` identifies the
 first repeated key by the zero-based UTF-16 offset of its opening quote in
 the decoded text. This includes nested objects and directory entry points.

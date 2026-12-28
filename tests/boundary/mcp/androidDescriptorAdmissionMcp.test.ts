@@ -17,8 +17,8 @@ it.each(["compact"])(
           inspectAvailability: vi.fn(),
         },
         environment: {
-          REA_MCP_TOOL_FAMILIES: "android,application,session",
-          REA_MCP_INPUT_SCHEMA_PROFILE: profile,
+          MAGNT_MCP_TOOL_FAMILIES: "android,application,session",
+          MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
         },
       },
     });

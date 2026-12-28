@@ -38,7 +38,7 @@ if (!["linux", "darwin"].includes(process.platform))
     "MIPS verification requires a supported Linux/macOS Ghidra host",
   );
 const installation = await requireVerifierGhidraInstallation(process.env);
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 await requireLaneToolchain("mips");
 const { workspaceFixture, workspace, env } = await openGhidraVerifierWorkspace(
@@ -98,7 +98,7 @@ async function verifyFixture(byteOrder, softFloat) {
   assert.deepEqual(
     declared,
     independent.mips,
-    "REA ELF/ABI interpretation disagrees with GNU readelf",
+    "magnt ELF/ABI interpretation disagrees with GNU readelf",
   );
   const { loadAddresses, ...relocationFacts } = sharedLoad;
   assert.deepEqual(relocationFacts, {
@@ -115,7 +115,7 @@ async function verifyFixture(byteOrder, softFloat) {
   assert.deepEqual(
     loadAddresses.map((load) => load.virtualAddress),
     independent.loads.map((load) => load.address),
-    "REA PT_LOAD facts disagree with GNU readelf",
+    "magnt PT_LOAD facts disagree with GNU readelf",
   );
   assert.ok(loadAddresses.every((load) => load.headerIndex < 20));
   assert.equal(resolved.value.sha256, fixture.sha256);

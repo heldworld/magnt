@@ -14,7 +14,7 @@ import {
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 import { cliTest } from "../../support/cli/cliFixture.js";
 
-describe("rea environment-compare difference coverage", () => {
+describe("magnt environment-compare difference coverage", () => {
   cliTest(
     "discloses the bounded differences in ordinary and full output",
     async ({ cli }) => {
@@ -173,7 +173,7 @@ const writeCompareFiles = async (root: string) => {
   return paths;
 };
 
-describe("rea environment-compare probes", () => {
+describe("magnt environment-compare probes", () => {
   cliTest(
     "compares the served environment with each probe of the re-seeded application and prints the report",
     async ({ cli }) => {

@@ -41,10 +41,10 @@ setTimeout(() => {
   writeFileSync(${JSON.stringify(stopped)}, "expired");
   process.exit(0);
 }, 2000);
-process.stderr.write("REA_STARTUP_READY\\n");
+process.stderr.write("MAGNT_STARTUP_READY\\n");
 `)}], options);
   child.stderr.on("data", (chunk) => {
-    if (chunk.toString().includes("REA_STARTUP_READY")) acknowledgeReady();
+    if (chunk.toString().includes("MAGNT_STARTUP_READY")) acknowledgeReady();
   });
   children.push(child);
   writeFileSync(${JSON.stringify(marker)}, String(child.pid));

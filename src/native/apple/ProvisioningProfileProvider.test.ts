@@ -108,7 +108,7 @@ describe("profile files", () => {
         developer_certificates: [{ status: "undecodable", bytes: 3 }],
         der_profile: { status: "absent" },
         undocumented_keys: {
-          Name: "REA Fixture Profile",
+          Name: "magnt Fixture Profile",
           TeamIdentifier: ["ABCDE12345"],
         },
       },

@@ -71,7 +71,7 @@ const rawProfile = async (target: BinaryTarget, disabled?: string) => {
     GHIDRA_INSTALL_DIR: "/ghidra",
     ...(disabled === undefined
       ? {}
-      : { REA_GHIDRA_DISABLED_ANALYZERS: disabled }),
+      : { MAGNT_GHIDRA_DISABLED_ANALYZERS: disabled }),
   });
   if (!config.ok) throw config.error;
   const provider = new GhidraProvider(config.value, silentLogger, {}, host);

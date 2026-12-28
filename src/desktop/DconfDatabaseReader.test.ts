@@ -102,7 +102,7 @@ it.skipIf(process.platform !== "linux").each([false, true])(
       .mockRejectedValueOnce(cause);
     closeFault.path = database;
     const failure: unknown = await dumpDconfDatabase(database, {
-      REA_DCONF_COMMAND: "/must-not-launch-after-inspection-failure",
+      MAGNT_DCONF_COMMAND: "/must-not-launch-after-inspection-failure",
     }).catch((caught: unknown) => caught);
     expect(failure).toBeInstanceOf(ArtifactFileCleanupFailure);
     if (!(failure instanceof ArtifactFileCleanupFailure)) throw failure;
@@ -168,7 +168,7 @@ describe.skipIf(process.platform !== "linux")("dumpDconfDatabase", () => {
       );
       const dump = await dumpDconfDatabase(database, {
         PATH: process.env.PATH,
-        REA_DCONF_COMMAND: command,
+        MAGNT_DCONF_COMMAND: command,
       });
       if (!dump.ok) throw new Error(dump.error);
       expect(JSON.parse(dump.text)).toEqual({
@@ -204,7 +204,7 @@ describe.skipIf(process.platform !== "linux")("dumpDconfDatabase", () => {
         selection === "relative-command"
           ? {
               PATH: process.env.PATH,
-              REA_DCONF_COMMAND: relative(process.cwd(), command),
+              MAGNT_DCONF_COMMAND: relative(process.cwd(), command),
             }
           : {
               PATH:
@@ -218,7 +218,7 @@ describe.skipIf(process.platform !== "linux")("dumpDconfDatabase", () => {
           ? {
               ok: false,
               error:
-                "dconf is not installed (dconf-cli); set REA_DCONF_COMMAND",
+                "dconf is not installed (dconf-cli); set MAGNT_DCONF_COMMAND",
               kind: "not-installed",
               code: "ENOENT",
               exitCode: null,
@@ -254,7 +254,7 @@ describe.skipIf(process.platform !== "linux")("dumpDconfDatabase", () => {
       if (beforeAcquisition) controller.abort(reason);
       const pending = dumpDconfDatabase(
         database,
-        { PATH: process.env.PATH, REA_DCONF_COMMAND: command },
+        { PATH: process.env.PATH, MAGNT_DCONF_COMMAND: command },
         controller.signal,
       ).catch((cause: unknown) => cause);
       let failure: unknown;
@@ -328,7 +328,7 @@ describe.skipIf(process.platform !== "linux")(
 
         await writeFile(join(root, "user"), "GVariant");
         const dump = await dumpDconfDatabase(join(root, "user"), {
-          REA_DCONF_COMMAND: command,
+          MAGNT_DCONF_COMMAND: command,
         });
 
         expect(dump).toMatchObject({
@@ -348,11 +348,11 @@ describe.skipIf(process.platform !== "linux")(
       await writeFile(join(root, "user"), "GVariant");
       expect(
         await dumpDconfDatabase(join(root, "user"), {
-          REA_DCONF_COMMAND: join(root, "absent"),
+          MAGNT_DCONF_COMMAND: join(root, "absent"),
         }),
       ).toEqual({
         ok: false,
-        error: "dconf is not installed (dconf-cli); set REA_DCONF_COMMAND",
+        error: "dconf is not installed (dconf-cli); set MAGNT_DCONF_COMMAND",
         kind: "not-installed",
         code: "ENOENT",
         exitCode: null,
@@ -386,7 +386,7 @@ it
     const reason = { code: "test cancellation" };
     const pending = dumpDconfDatabase(
       database,
-      { REA_DCONF_COMMAND: command },
+      { MAGNT_DCONF_COMMAND: command },
       controller.signal,
     ).catch((cause: unknown) => cause);
     let failure: unknown;
@@ -459,7 +459,7 @@ it.skipIf(process.platform !== "linux")(
     const reason = { kind: "wrapper cancellation" };
     const pending = dumpDconfDatabase(
       database,
-      { REA_DCONF_COMMAND: command },
+      { MAGNT_DCONF_COMMAND: command },
       controller.signal,
     ).catch((cause: unknown) => cause);
     const identities: { pid: number; start: string }[] = [];
@@ -563,7 +563,7 @@ it.skipIf(process.platform !== "linux")(
     const reason = { kind: "cleanup retry cancellation" };
     const pending = dumpDconfDatabase(
       database,
-      { REA_DCONF_COMMAND: command },
+      { MAGNT_DCONF_COMMAND: command },
       controller.signal,
     ).catch((cause: unknown) => cause);
     let failure: unknown;
@@ -611,7 +611,7 @@ it("refuses unavailable descriptor paths instead of reporting an empty database"
   const launch = vi.spyOn(providerProcess, "spawnOwnedProviderProcess");
   expect(
     await dumpDconfDatabase(database, {
-      REA_DCONF_COMMAND: "/must-not-start-with-unavailable-descriptor-paths",
+      MAGNT_DCONF_COMMAND: "/must-not-start-with-unavailable-descriptor-paths",
     }),
   ).toMatchObject({
     ok: false,
@@ -639,7 +639,7 @@ it.skipIf(process.platform !== "linux")(
     await writeFile(profile, "existing staged profile");
 
     const dump = await dumpDconfDatabase(join(staged, "user"), {
-      REA_DCONF_COMMAND: "/must-not-start-after-profile-write-failure",
+      MAGNT_DCONF_COMMAND: "/must-not-start-after-profile-write-failure",
     });
 
     expect(dump).toMatchObject({

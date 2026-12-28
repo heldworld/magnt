@@ -25,7 +25,7 @@ cliTest(
     const environment = {
       HOME: home,
       USERPROFILE: home,
-      REA_VERSION_REPORT_PRIVATE_MARKER: marker,
+      MAGNT_VERSION_REPORT_PRIVATE_MARKER: marker,
     };
 
     const json = await cli.run({
@@ -105,6 +105,6 @@ cliTest(
       cwd,
     });
     expect(help.exitCode, help.stderr).toBe(0);
-    expect(help.stdout).toContain("Usage: rea");
+    expect(help.stdout).toContain("Usage: magnt");
   },
 );

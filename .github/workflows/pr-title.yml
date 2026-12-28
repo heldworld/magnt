@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 2
     steps:
-      - name: Validate title for Release Please
+      - name: Validate title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: >-

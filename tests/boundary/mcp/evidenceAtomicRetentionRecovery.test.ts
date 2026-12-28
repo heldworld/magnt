@@ -49,7 +49,7 @@ it.each([
         serverOptions: {
           environment: {
             ...process.env,
-            REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+            MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
           },
         },
       }),

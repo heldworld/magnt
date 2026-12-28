@@ -27,7 +27,7 @@ describe.skipIf(process.platform !== "darwin")(
               ...flags,
               "--json",
             ],
-            environment: { REA_LOG_LEVEL: "silent" },
+            environment: { MAGNT_LOG_LEVEL: "silent" },
           });
         const admission = (output: Awaited<ReturnType<typeof run>>) => {
           expect(output.exitCode, `${output.stdout}\n${output.stderr}`).toBe(0);

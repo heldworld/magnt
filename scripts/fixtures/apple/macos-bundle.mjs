@@ -114,7 +114,7 @@ const char *core_chain(void) { return sibling_value() == 7 ? chain_variant() : "
   });
   await write(
     join(version, "Resources", "Info.plist"),
-    bundlePlist("com.example.rea.core", "Core", "FMWK"),
+    bundlePlist("com.example.magnt.core", "Core", "FMWK"),
   );
   const service = join(version, "XPCServices", "FwSvc.xpc", "Contents");
   await clang(root, {
@@ -124,7 +124,7 @@ const char *core_chain(void) { return sibling_value() == 7 ? chain_variant() : "
   });
   await write(
     join(service, "Info.plist"),
-    bundlePlist("com.example.rea.core.service", "FwSvc", "XPC!"),
+    bundlePlist("com.example.magnt.core.service", "FwSvc", "XPC!"),
   );
   await symlink("A", join(core, "Versions", "Current"));
   await symlink("Versions/Current/Core", join(core, "Core"));
@@ -173,7 +173,7 @@ int main(void) {
   await rm(gone);
   await write(
     join(contents, "Info.plist"),
-    bundlePlist("com.example.rea.fixture", "MacFixture"),
+    bundlePlist("com.example.magnt.fixture", "MacFixture"),
   );
   return executable;
 };
@@ -203,17 +203,17 @@ int main(void) { return core_chain()[0] == 'b'; }
   });
   await write(
     join(service, "Info.plist"),
-    bundlePlist("com.example.rea.fixture.service", "Svc", "XPC!"),
+    bundlePlist("com.example.magnt.fixture.service", "Svc", "XPC!"),
   );
   await buildNestedBundle(root, {
     bundle: join(contents, "PlugIns", "Ext.appex"),
     executable: "Ext",
-    plist: bundlePlist("com.example.rea.fixture.extension", "Ext", "XPC!"),
+    plist: bundlePlist("com.example.magnt.fixture.extension", "Ext", "XPC!"),
   });
   await buildNestedBundle(root, {
     bundle: join(contents, "Library", "LoginItems", "Login.app"),
     executable: "Login",
-    plist: bundlePlist("com.example.rea.fixture.login", "Login"),
+    plist: bundlePlist("com.example.magnt.fixture.login", "Login"),
   });
 };
 
@@ -225,20 +225,25 @@ const buildLaunchItems = async (root, contents) => {
       contents,
       "Library",
       "LaunchServices",
-      "com.example.rea.helper",
+      "com.example.magnt.helper",
     ),
   });
   await write(
-    join(contents, "Library", "LaunchDaemons", "com.example.rea.helper.plist"),
+    join(
+      contents,
+      "Library",
+      "LaunchDaemons",
+      "com.example.magnt.helper.plist",
+    ),
     plist({
-      Label: "com.example.rea.helper",
-      BundleProgram: "Contents/Library/LaunchServices/com.example.rea.helper",
+      Label: "com.example.magnt.helper",
+      BundleProgram: "Contents/Library/LaunchServices/com.example.magnt.helper",
     }),
   );
   await write(
-    join(contents, "Library", "LaunchAgents", "com.example.rea.agent.plist"),
+    join(contents, "Library", "LaunchAgents", "com.example.magnt.agent.plist"),
     plist({
-      Label: "com.example.rea.agent",
+      Label: "com.example.magnt.agent",
       BundleProgram: "Contents/Helpers/rea-tool",
     }),
   );

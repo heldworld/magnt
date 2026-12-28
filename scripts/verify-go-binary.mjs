@@ -19,16 +19,16 @@ import { VerifierFixture } from "./lib/verifier-fixture.mjs";
 import { completeEvidenceClient } from "./lib/complete-evidence.mjs";
 
 const commands = await createVerifierCommands();
-const compiler = process.env.REA_VERIFY_GO_COMMAND ?? "go";
-if (process.env.REA_VERIFY_GO_COMMAND !== undefined && !isAbsolute(compiler))
+const compiler = process.env.MAGNT_VERIFY_GO_COMMAND ?? "go";
+if (process.env.MAGNT_VERIFY_GO_COMMAND !== undefined && !isAbsolute(compiler))
   throw new Error(
-    "REA_VERIFY_GO_COMMAND must be an absolute Go compiler path.",
+    "MAGNT_VERIFY_GO_COMMAND must be an absolute Go compiler path.",
   );
 let compilerVersion = null;
 const run = createVerifierRun();
 const root = await VerifierFixture.open({ prefix: "rea-go-verifier-" });
 const sourceRoot = join(root.path, "source");
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const environment = Object.fromEntries(
   Object.entries(process.env).filter(([, value]) => typeof value === "string"),
 );
@@ -98,7 +98,7 @@ try {
     ).stdout.trim();
   } catch (cause) {
     throw new Error(
-      "verify:go:binary requires Go on PATH or absolute REA_VERIFY_GO_COMMAND; Go is only a fixture producer, not a REA runtime dependency.",
+      "verify:go:binary requires Go on PATH or absolute MAGNT_VERIFY_GO_COMMAND; Go is only a fixture producer, not a magnt runtime dependency.",
       { cause },
     );
   }
@@ -294,7 +294,7 @@ async function prepareFixture() {
   );
   await writeFile(
     join(sourceRoot, "dependency", "dependency.go"),
-    'package dependency\nvar Endpoints = []string{"ListResourceProviders", "genai", "https://example.invalid/v1"}\nfunc Value() string { return "REA fixture:" + Endpoints[0] + Endpoints[1] + Endpoints[2] }\n',
+    'package dependency\nvar Endpoints = []string{"ListResourceProviders", "genai", "https://example.invalid/v1"}\nfunc Value() string { return "magnt fixture:" + Endpoints[0] + Endpoints[1] + Endpoints[2] }\n',
   );
   await writeFile(
     join(sourceRoot, "main.go"),

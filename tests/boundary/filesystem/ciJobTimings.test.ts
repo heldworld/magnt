@@ -163,7 +163,7 @@ it("merges paginated jobs, reports elapsed metrics, and preserves raw responses"
     "api",
     "--paginate",
     "--slurp",
-    "repos/example/rea/actions/runs/42/attempts/2/jobs?per_page=100",
+    "repos/example/magnt/actions/runs/42/attempts/2/jobs?per_page=100",
   ]);
 });
 
@@ -574,7 +574,7 @@ function runReporter(fixture: Awaited<ReturnType<typeof createFixture>>) {
     env: {
       ...process.env,
       PATH: `${fixture.fakeBin}${delimiter}${process.env.PATH ?? ""}`,
-      CI_REPOSITORY: "example/rea",
+      CI_REPOSITORY: "example/magnt",
       CI_JOB_TIMINGS_DIRECTORY: fixture.outputDirectory,
       CI_GH_ARGS: fixture.args,
       CI_GH_RESPONSE: fixture.rawPath,

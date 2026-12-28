@@ -162,8 +162,8 @@ const makeProvider = (
   const made = new TsharkCaptureProvider(
     {
       ...process.env,
-      REA_TSHARK_COMMAND: fakes.fakeTshark,
-      REA_TSHARK_PRLIMIT_COMMAND: fakes.fakePrlimit,
+      MAGNT_TSHARK_COMMAND: fakes.fakeTshark,
+      MAGNT_TSHARK_PRLIMIT_COMMAND: fakes.fakePrlimit,
     },
     launcher,
     () => PrivateRuntimeRoot.create({ prefix: "rea-tshark-test-" }),

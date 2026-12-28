@@ -14,7 +14,7 @@ export const registerGuidedWorkflowCommands = (
     logger,
     GUIDED_WORKFLOWS_TOOL_CONTRACT,
     {
-      description: "List or render REA's existing guided workflows",
+      description: "List or render magnt's existing guided workflows",
       runtimeJson: {
         arguments:
           "--arguments-json must contain a valid JSON object of string values.",
@@ -39,7 +39,7 @@ export const registerGuidedWorkflowCommands = (
         await import("../application/GuidedWorkflowAccess.js");
       const result = accessGuidedWorkflows(input, {
         listRemediation:
-          "Run `rea guided-workflows` to list workflow identifiers and their argument requirements.",
+          "Run `magnt guided-workflows` to list workflow identifiers and their argument requirements.",
       });
       return cliOutcomeFromResult(result);
     },

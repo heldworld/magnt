@@ -178,7 +178,7 @@ it("delivers an over-budget partial observation as its summary with a cursor on 
   }[];
   expect(link).toMatchObject({
     type: "resource_link",
-    uri: `rea://evidence/${partial.evidence_id}`,
+    uri: `magnt://evidence/${partial.evidence_id}`,
     size: Buffer.byteLength(completeText),
   });
   const read = await client.readResource({ uri: link!.uri });

@@ -6,16 +6,16 @@ it.each(["off", "compact"] as const)(
   "admits compact input and %s output in process configuration",
   (output) => {
     const parsed = parseConfig({
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: output,
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: output,
     });
     if (!parsed.ok) throw parsed.error;
     expect(parsed.value.mcpOutputSchemaProfile).toBe(output);
   },
 );
 
-const input = "REA_MCP_INPUT_SCHEMA_PROFILE";
-const output = "REA_MCP_OUTPUT_SCHEMA_PROFILE";
+const input = "MAGNT_MCP_INPUT_SCHEMA_PROFILE";
+const output = "MAGNT_MCP_OUTPUT_SCHEMA_PROFILE";
 const unsupported = ["full", "", "COMPACT", "compact "];
 
 it.each([

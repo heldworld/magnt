@@ -45,11 +45,11 @@ import { createMcpSchemaValidation } from "../../fixtures/mcpSchemaValidation.js
 let cliSession: CliCommandSession | undefined;
 const mcpTransport = new StdioClientTransport({
   command: process.execPath,
-  args: [resolve("scripts/rea.mjs"), "mcp"],
+  args: [resolve("scripts/magnt.mjs"), "mcp"],
   cwd: process.cwd(),
   env: {
     PATH: process.env.PATH ?? "",
-    REA_LOG_LEVEL: "silent",
+    MAGNT_LOG_LEVEL: "silent",
     ...INLINE_EVIDENCE_MCP_ENVIRONMENT,
   },
   stderr: "pipe",

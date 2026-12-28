@@ -13,7 +13,7 @@ export const NETTRACE_MAX_NAME_CHARACTERS = 4 * 1024 * 1024;
 export const NETTRACE_OPERATION = "inspect_nettrace" as const;
 export const NETTRACE_PROVIDER = {
   id: "rea-nettrace",
-  name: "REA offline .NET EventPipe trace inventory",
+  name: "magnt offline .NET EventPipe trace inventory",
   version: "1",
 } as const;
 

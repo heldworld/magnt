@@ -32,7 +32,7 @@ cliTest(
           ...(selected ? ["--source-path", "main.js"] : []),
           "--json",
         ],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(response.exitCode, response.stderr).toBe(0);
       return parseEvidence(response.json);
@@ -148,7 +148,7 @@ cliTest(
         );
       const response = await cli.run({
         arguments: ["analyze-javascript-application", application, "--json"],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(response.exitCode, response.stderr).toBe(0);
       versions.push(parseEvidence(response.json));
@@ -270,7 +270,7 @@ cliTest(
         await writeFile(join(application, "chunk.js"), bundle);
         const response = await cli.run({
           arguments: ["analyze-javascript-application", application, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(response.exitCode, response.stderr).toBe(0);
         return parseEvidence(response.json);
@@ -358,7 +358,7 @@ cliTest(
         );
         const response = await cli.run({
           arguments: ["analyze-javascript-application", application, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(response.exitCode, response.stderr).toBe(0);
         return parseEvidence(response.json);
@@ -463,7 +463,7 @@ cliTest(
       await writeFile(join(application, "src/util.js"), utilSource);
       const response = await cli.run({
         arguments: ["analyze-javascript-application", application, "--json"],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(response.exitCode, response.stderr).toBe(0);
       return parseEvidence(response.json);
@@ -537,7 +537,7 @@ cliTest(
         });
         const response = await cli.run({
           arguments: ["analyze-javascript-application", application, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(response.exitCode, response.stderr).toBe(0);
         versions.push(parseEvidence(response.json));

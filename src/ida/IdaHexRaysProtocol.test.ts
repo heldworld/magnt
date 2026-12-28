@@ -452,7 +452,7 @@ describe("Hex-Rays IDA MCP session", () => {
         true,
       );
       expect(
-        String(reads[0]?.args.code).startsWith('"""Read-only REA queries'),
+        String(reads[0]?.args.code).startsWith('"""Read-only magnt queries'),
       ).toBe(true);
       expect(
         reads

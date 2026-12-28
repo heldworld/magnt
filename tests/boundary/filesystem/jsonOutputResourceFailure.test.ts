@@ -107,7 +107,7 @@ it.each([false, true])(
         },
       });
       const staging = (await readdir(root)).filter((name) =>
-        name.startsWith(".rea-write-"),
+        name.startsWith(".magnt-write-"),
       );
       expect(staging).toHaveLength(cleanupFails ? 1 : 0);
       expect((await readdir(root)).includes("out.json")).toBe(false);

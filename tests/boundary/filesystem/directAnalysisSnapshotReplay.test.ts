@@ -42,7 +42,7 @@ import {
   parseEvidence,
   type Evidence,
 } from "../../../src/domain/evidence.js";
-import { REA_WORKFLOW_PROVIDER } from "../../../src/domain/investigationProviders.js";
+import { MAGNT_WORKFLOW_PROVIDER } from "../../../src/domain/investigationProviders.js";
 import { workflowAnalysisProfile } from "../../../src/application/WorkflowAnalysisProfile.js";
 import {
   analysisQueryId,
@@ -734,7 +734,7 @@ const withAlternateWorkflowProfile = (
   snapshot: AnalysisSnapshot,
   path: string,
   current: Evidence,
-  alternateProfile = createAnalysisProfile(REA_WORKFLOW_PROVIDER, {
+  alternateProfile = createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, {
     workflow: "binary_overview",
     fixture: "alternate-profile",
   }),
@@ -754,7 +754,7 @@ const withAlternateWorkflowProfile = (
       ? {}
       : { architecture: snapshot.target.identity.architecture }),
   };
-  const alternateEvidence = createEvidence(subject, REA_WORKFLOW_PROVIDER, {
+  const alternateEvidence = createEvidence(subject, MAGNT_WORKFLOW_PROVIDER, {
     operation: current.operation,
     parameters: current.parameters,
     result,
@@ -772,7 +772,7 @@ const withAlternateWorkflowProfile = (
     execution: {
       result,
       rawResult: current.raw_result,
-      provider: REA_WORKFLOW_PROVIDER,
+      provider: MAGNT_WORKFLOW_PROVIDER,
       analysisProfile: alternateProfile,
       limitations: current.limitations,
       locations: current.locations,
@@ -801,7 +801,7 @@ const withEarlierHistoricalEvidence = (
         sha256: snapshot.target.identity.sha256,
         format: "analysis-database",
       },
-      REA_WORKFLOW_PROVIDER,
+      MAGNT_WORKFLOW_PROVIDER,
       {
         operation: "binary_overview",
         parameters: {},
@@ -811,7 +811,7 @@ const withEarlierHistoricalEvidence = (
           "binary_overview",
         ),
         confidence: "derived",
-        limitations: ["Derived by an REA composed workflow."],
+        limitations: ["Derived by a magnt composed workflow."],
       },
     ),
   ).find((record) => record.evidence_id < current.evidence_id);
@@ -1070,7 +1070,7 @@ it.each([
     );
     const saved = await readAnalysisSnapshot(fixture.snapshotPath);
     if (!saved.ok) throw saved.error;
-    const priorProfile = createAnalysisProfile(REA_WORKFLOW_PROVIDER, {
+    const priorProfile = createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, {
       upstream_analysis_profile: saved.value.binding.analysis_profile,
       ...(scenario.priorRevision === undefined
         ? {}
@@ -1079,7 +1079,7 @@ it.each([
     const prior = withAlternateWorkflowProfile(
       saved.value,
       fixture.path,
-      { ...first, limitations: ["Derived by an REA composed workflow."] },
+      { ...first, limitations: ["Derived by a magnt composed workflow."] },
       priorProfile,
     );
     const written = await withArtifactResourceScope((resources) =>
@@ -1309,7 +1309,7 @@ describe("Ghidra composed workflow runtime-budget admission", () => {
         expect(parseEvidence(replay).limitations).toEqual(
           expect.arrayContaining([
             expect.stringContaining(
-              "Loaded from a local REA analysis snapshot",
+              "Loaded from a local magnt analysis snapshot",
             ),
           ]),
         );

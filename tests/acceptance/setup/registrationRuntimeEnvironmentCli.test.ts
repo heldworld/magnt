@@ -46,7 +46,7 @@ const clearExcept = async (
 };
 
 beforeEach(async () => {
-  await clearExcept(home, [".rea", "cache", "native"]);
+  await clearExcept(home, [".magnt", "cache", "native"]);
 });
 
 cliTest.afterAll(async ({ cliCommandSession }) => {
@@ -69,57 +69,57 @@ const selectedProviderEnvironment = (home: string) => ({
   GHIDRA_HEADLESS_MAXMEM: "512M",
   GHIDRA_MAXMEM: "3G",
   JAVA_HOME: join(home, "offline-jdk"),
-  REA_IDA_MCP_CONFIG: join(home, "offline-ida.json"),
-  REA_JADX_MCP_JAR: join(home, "offline-jadx.jar"),
-  REA_KUNA_COMMAND: join(home, "offline-kuna"),
-  REA_ADB_PATH: join(home, "offline-adb"),
-  REA_APKTOOL_COMMAND: join(home, "offline-apktool"),
-  REA_VINEFLOWER_COMMAND: join(home, "offline vineflower"),
-  REA_TSHARK_COMMAND: join(home, "offline-tshark"),
-  REA_CAPINFOS_COMMAND: join(home, "offline-capinfos"),
-  REA_TSHARK_PRLIMIT_COMMAND: join(home, "offline-prlimit"),
-  REA_OBJDUMP_COMMAND: join(home, "offline-objdump"),
-  REA_GDB_COMMAND: join(home, "offline-gdb"),
-  REA_RIZIN_COMMAND: join(home, "offline-rizin"),
-  REA_CUTTER_BRIDGE_DIR: join(home, "cutter-bridge"),
-  REA_WABT_BIN_DIRECTORY: join(home, "wabt"),
-  REA_WAKARU_COMMAND: join(home, "offline-wakaru"),
-  REA_JAVASCRIPT_PRLIMIT_COMMAND: join(home, "javascript-prlimit"),
-  REA_BINWALK_COMMAND: join(home, "offline-binwalk"),
-  REA_UNBLOB_COMMAND: join(home, "offline-unblob"),
-  REA_FIRMWARE_PRLIMIT_COMMAND: join(home, "firmware-prlimit"),
-  REA_EVM_PRLIMIT_COMMAND: join(home, "evm-prlimit"),
-  REA_SIGROK_COMMAND: join(home, "offline-sigrok"),
-  REA_SIGROK_PRLIMIT_COMMAND: join(home, "sigrok-prlimit"),
-  REA_MITMDUMP_COMMAND: join(home, "offline-mitmdump"),
-  REA_BROWSER_EXECUTABLE: join(home, "offline-chromium"),
-  REA_BROWSER_NO_SANDBOX: "false",
-  REA_PWNTOOLS_PYTHON: join(home, "offline-python"),
-  REA_PWNTOOLS_MAX_INPUT_BYTES: "67108864",
-  REA_PRODUCER_OUTPUT_BYTES: "8388608",
-  REA_PWNDBG_GDB: join(home, "pwndbg-gdb"),
-  REA_PWNDBG_GDBINIT: join(home, "pwndbg-gdbinit"),
-  REA_PWNDBG_VENV_PATH: join(home, "pwndbg-venv"),
+  MAGNT_IDA_MCP_CONFIG: join(home, "offline-ida.json"),
+  MAGNT_JADX_MCP_JAR: join(home, "offline-jadx.jar"),
+  MAGNT_KUNA_COMMAND: join(home, "offline-kuna"),
+  MAGNT_ADB_PATH: join(home, "offline-adb"),
+  MAGNT_APKTOOL_COMMAND: join(home, "offline-apktool"),
+  MAGNT_VINEFLOWER_COMMAND: join(home, "offline vineflower"),
+  MAGNT_TSHARK_COMMAND: join(home, "offline-tshark"),
+  MAGNT_CAPINFOS_COMMAND: join(home, "offline-capinfos"),
+  MAGNT_TSHARK_PRLIMIT_COMMAND: join(home, "offline-prlimit"),
+  MAGNT_OBJDUMP_COMMAND: join(home, "offline-objdump"),
+  MAGNT_GDB_COMMAND: join(home, "offline-gdb"),
+  MAGNT_RIZIN_COMMAND: join(home, "offline-rizin"),
+  MAGNT_CUTTER_BRIDGE_DIR: join(home, "cutter-bridge"),
+  MAGNT_WABT_BIN_DIRECTORY: join(home, "wabt"),
+  MAGNT_WAKARU_COMMAND: join(home, "offline-wakaru"),
+  MAGNT_JAVASCRIPT_PRLIMIT_COMMAND: join(home, "javascript-prlimit"),
+  MAGNT_BINWALK_COMMAND: join(home, "offline-binwalk"),
+  MAGNT_UNBLOB_COMMAND: join(home, "offline-unblob"),
+  MAGNT_FIRMWARE_PRLIMIT_COMMAND: join(home, "firmware-prlimit"),
+  MAGNT_EVM_PRLIMIT_COMMAND: join(home, "evm-prlimit"),
+  MAGNT_SIGROK_COMMAND: join(home, "offline-sigrok"),
+  MAGNT_SIGROK_PRLIMIT_COMMAND: join(home, "sigrok-prlimit"),
+  MAGNT_MITMDUMP_COMMAND: join(home, "offline-mitmdump"),
+  MAGNT_BROWSER_EXECUTABLE: join(home, "offline-chromium"),
+  MAGNT_BROWSER_NO_SANDBOX: "false",
+  MAGNT_PWNTOOLS_PYTHON: join(home, "offline-python"),
+  MAGNT_PWNTOOLS_MAX_INPUT_BYTES: "67108864",
+  MAGNT_PRODUCER_OUTPUT_BYTES: "8388608",
+  MAGNT_PWNDBG_GDB: join(home, "pwndbg-gdb"),
+  MAGNT_PWNDBG_GDBINIT: join(home, "pwndbg-gdbinit"),
+  MAGNT_PWNDBG_VENV_PATH: join(home, "pwndbg-venv"),
   ...(process.platform === "darwin"
     ? {}
     : {
-        REA_DARWIN_SWIFTC_PATH: join(home, "offline-swiftc"),
-        REA_DARWIN_MODULE_CACHE_PATH: join(home, "swift-module-cache"),
+        MAGNT_DARWIN_SWIFTC_PATH: join(home, "offline-swiftc"),
+        MAGNT_DARWIN_MODULE_CACHE_PATH: join(home, "swift-module-cache"),
         SDKROOT: join(home, "macos-sdk"),
       }),
-  REA_SWIFTC_COMPILE_TIMEOUT_MS: "180000",
-  REA_LOG_LEVEL: "warn",
-  REA_ASAR_MAX_LISTING_BYTES: "134217728",
-  REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS: "6000",
-  REA_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION: "128",
-  REA_GHIDRA_VALUE_FLOW_MAX_EDGES: "24000",
-  REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB: "128",
-  REA_REFERENCE_SECRET_PATTERNS_JSON: '["explicit-private-value"]',
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-  REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
-  REA_MCP_MAX_RESPONSE_BYTES: "20971520",
-  REA_MCP_TOOL_FAMILIES: "session",
+  MAGNT_SWIFTC_COMPILE_TIMEOUT_MS: "180000",
+  MAGNT_LOG_LEVEL: "warn",
+  MAGNT_ASAR_MAX_LISTING_BYTES: "134217728",
+  MAGNT_GHIDRA_VALUE_FLOW_MAX_OPERATIONS: "6000",
+  MAGNT_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION: "128",
+  MAGNT_GHIDRA_VALUE_FLOW_MAX_EDGES: "24000",
+  MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB: "128",
+  MAGNT_REFERENCE_SECRET_PATTERNS_JSON: '["explicit-private-value"]',
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+  MAGNT_MCP_MAX_RESPONSE_BYTES: "20971520",
+  MAGNT_MCP_TOOL_FAMILIES: "session",
 });
 
 cliTest(
@@ -145,9 +145,9 @@ cliTest(
           QWEN_HOME: dirname(config),
           ...values,
           CALLER_UNRELATED_SETTING: "do not copy",
-          REA_UNKNOWN_SETTING: "do not copy",
-          REA_PROCESS_RUN_ID: "do not copy",
-          REA_TOKEN: "do not copy",
+          MAGNT_UNKNOWN_SETTING: "do not copy",
+          MAGNT_PROCESS_RUN_ID: "do not copy",
+          MAGNT_TOKEN: "do not copy",
           HOPPER_TARGET_PATH: "do not copy",
         },
       });
@@ -158,7 +158,7 @@ cliTest(
     expect(
       effectiveClientServer(
         expectResultValue(parseClientConfiguration(configured, "json")),
-        "rea",
+        "magnt",
       ),
     ).toHaveProperty("env", selected);
 
@@ -172,12 +172,12 @@ cliTest(
 
     const changed = {
       ...selected,
-      REA_OBJDUMP_COMMAND: join(home, "replacement-objdump"),
-      REA_VINEFLOWER_COMMAND: join(home, "replacement vineflower"),
+      MAGNT_OBJDUMP_COMMAND: join(home, "replacement-objdump"),
+      MAGNT_VINEFLOWER_COMMAND: join(home, "replacement vineflower"),
       HOPPER_LOADER_ARGS_JSON: "[]",
       GHIDRA_HEADLESS_MAXMEM: "",
       GHIDRA_MAXMEM: "768M",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
     };
     const scope = "native,application,session";
     const updated = await run(changed, scope);
@@ -186,11 +186,11 @@ cliTest(
     expect(saved).not.toContain("do not copy");
     const parsed = expectResultValue(parseClientConfiguration(saved, "json"));
     expect(effectiveClientServer(parsed, "foreign")).toEqual(foreign);
-    expect(effectiveClientServer(parsed, "rea")).toHaveProperty("env", {
+    expect(effectiveClientServer(parsed, "magnt")).toHaveProperty("env", {
       ...changed,
-      REA_MCP_TOOL_FAMILIES: scope,
+      MAGNT_MCP_TOOL_FAMILIES: scope,
     });
-    const backup = `${config}.rea.backup`;
+    const backup = `${config}.magnt.backup`;
     expect(await readFile(backup, "utf8")).toBe(original);
 
     const repeated = await run(changed, scope);
@@ -204,7 +204,7 @@ cliTest(
     const rejected = await run(changed, "session,typo");
     expect(rejected.exitCode).not.toBe(0);
     expect(rejected.stdout + rejected.stderr).toContain(
-      "REA_MCP_TOOL_FAMILIES",
+      "MAGNT_MCP_TOOL_FAMILIES",
     );
     expect(await readFile(config, "utf8")).toBe(saved);
     expect(await readFile(backup, "utf8")).toBe(original);
@@ -218,10 +218,10 @@ cliTest.skipIf(process.platform !== "win32")(
     await mkdir(dirname(config), { recursive: true });
     const original = JSON.stringify({
       mcpServers: {
-        rea: clientRegistrationEntry(
+        magnt: clientRegistrationEntry(
           "json",
-          [process.execPath, resolve("scripts/rea.mjs"), "mcp"],
-          { rea_analysis_provider: "invalid provider" },
+          [process.execPath, resolve("scripts/magnt.mjs"), "mcp"],
+          { magnt_analysis_provider: "invalid provider" },
         ),
       },
     });
@@ -244,7 +244,7 @@ cliTest.skipIf(process.platform !== "win32")(
           name: "registration:cursor",
           ok: false,
           classification: "config_drift",
-          remediation: expect.stringContaining("REA_ANALYSIS_PROVIDER"),
+          remediation: expect.stringContaining("MAGNT_ANALYSIS_PROVIDER"),
         }),
       ]),
     });
@@ -265,10 +265,10 @@ cliTest.skipIf(process.platform !== "win32")(
       status: "needs_human",
       plannedActions: [],
       appliedActions: [],
-      remediation: expect.stringContaining("REA_ANALYSIS_PROVIDER"),
+      remediation: expect.stringContaining("MAGNT_ANALYSIS_PROVIDER"),
     });
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(access(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -288,12 +288,12 @@ const scenarios = [
     client: "dsh",
     format: "dsh",
     path: ".dsh/cordis.patch.yml",
-    setting: "REA_GHIDRA_COMPILER_SPEC_ID",
-    invalid: { REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp" },
+    setting: "MAGNT_GHIDRA_COMPILER_SPEC_ID",
+    invalid: { MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp" },
     startupExitCode: 0,
     repaired: {
-      REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
     },
   },
 ] as const;
@@ -327,7 +327,7 @@ cliTest.for([
     const registration = (env: Readonly<Record<string, string>>) => {
       const entry = clientRegistrationEntry(
         scenario.format,
-        [process.execPath, resolve("scripts/rea.mjs"), "mcp"],
+        [process.execPath, resolve("scripts/magnt.mjs"), "mcp"],
         env,
       );
       if (scenario.format === "dsh") entry.toolCallTimeoutMs = 3_600_000;
@@ -345,14 +345,14 @@ cliTest.for([
             {
               insert: [
                 {
-                  id: "rea-mcp",
+                  id: "magnt-mcp",
                   name: "@deepseek-ai/dsh-mcp-client",
                   config: entry,
                 },
               ],
             },
           ])
-        : JSON.stringify({ mcpServers: { rea: entry } });
+        : JSON.stringify({ mcpServers: { magnt: entry } });
     };
     const original = registration(
       scenario.position === "value"
@@ -406,7 +406,7 @@ cliTest.for([
       setup.stdout + setup.stderr + doctor.stdout + doctor.stderr,
     ).not.toContain(valueMarker);
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(access(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
 
@@ -449,7 +449,7 @@ for (const scenario of scenarios)
       const registration = (env: Readonly<Record<string, string>>) => {
         const server = {
           command: "npx",
-          args: ["-y", "rea-agents@6.6.0", "mcp"],
+          args: ["-y", "magnt@6.6.0", "mcp"],
           env: {
             CALLER_SETTING: "keep exactly",
             ["__proto__"]: "retain caller key",
@@ -461,10 +461,10 @@ for (const scenario of scenarios)
               {
                 insert: [
                   {
-                    id: "rea-mcp",
+                    id: "magnt-mcp",
                     name: "@deepseek-ai/dsh-mcp-client",
                     config: {
-                      serverName: "rea",
+                      serverName: "magnt",
                       transport: "stdio",
                       ...server,
                     },
@@ -472,7 +472,7 @@ for (const scenario of scenarios)
                 ],
               },
             ])
-          : JSON.stringify({ mcpServers: { rea: server } });
+          : JSON.stringify({ mcpServers: { magnt: server } });
       };
       const original = registration(scenario.invalid);
       await writeFile(config, original);
@@ -514,7 +514,7 @@ for (const scenario of scenarios)
         },
       });
       expect(await readFile(config, "utf8")).toBe(original);
-      await expect(access(`${config}.rea.backup`)).rejects.toMatchObject({
+      await expect(access(`${config}.magnt.backup`)).rejects.toMatchObject({
         code: "ENOENT",
       });
 
@@ -532,14 +532,14 @@ for (const scenario of scenarios)
       const parsed = expectResultValue(
         parseClientConfiguration(text, scenario.format),
       );
-      expect(effectiveClientServer(parsed, "rea")).toMatchObject({
+      expect(effectiveClientServer(parsed, "magnt")).toMatchObject({
         env: {
           CALLER_SETTING: "keep exactly",
           ["__proto__"]: "retain caller key",
           ...scenario.repaired,
         },
       });
-      expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(repaired);
+      expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(repaired);
       const repeated = await run([
         "setup",
         "--client",
@@ -568,28 +568,28 @@ cliTest(
     const content = (env: Record<string, string>) =>
       JSON.stringify({
         mcp: {
-          rea: clientRegistrationEntry(
+          magnt: clientRegistrationEntry(
             "opencode",
-            [process.execPath, resolve("scripts/rea.mjs"), "mcp"],
+            [process.execPath, resolve("scripts/magnt.mjs"), "mcp"],
             env,
           ),
         },
       });
     const lowerContent = content({
-      REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+      MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
       XDG_CONFIG_HOME: clientRoot,
     });
     const upperContent = content({
       ...missingHopperAndGhidraEnvironment(home),
-      REA_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "borlandcpp",
     });
     await writeFile(lower, lowerContent);
     await writeFile(upper, upperContent);
-    const saved = join(terminalRoot, "rea", "rea.json");
+    const saved = join(terminalRoot, "magnt", "magnt.json");
     await mkdir(dirname(saved), { recursive: true });
     await writeFile(
       saved,
-      JSON.stringify({ REA_IDA_MCP_CONFIG: join(home, "unused-ida.json") }),
+      JSON.stringify({ MAGNT_IDA_MCP_CONFIG: join(home, "unused-ida.json") }),
     );
     const environment = {
       HOME: home,
@@ -642,7 +642,7 @@ cliTest(
       status: "needs_human",
       plannedActions: [],
       appliedActions: [],
-      remediation: expect.stringContaining("REA_GHIDRA_COMPILER_SPEC_ID"),
+      remediation: expect.stringContaining("MAGNT_GHIDRA_COMPILER_SPEC_ID"),
     });
     const invalidDoctor = await run(["doctor", "--client", "opencode"]);
     expect(invalidDoctor.exitCode).toBe(1);
@@ -656,7 +656,7 @@ cliTest(
     expect(await readFile(lower, "utf8")).toBe(withoutLanguage);
     expect(await readFile(upper, "utf8")).toBe(upperContent);
     for (const path of [lower, upper])
-      await expect(access(`${path}.rea.backup`)).rejects.toMatchObject({
+      await expect(access(`${path}.magnt.backup`)).rejects.toMatchObject({
         code: "ENOENT",
       });
   },
@@ -672,19 +672,19 @@ cliTest(
     );
     const selected = {
       ...missingHopperAndGhidraEnvironment(home),
-      REA_ANALYSIS_PROVIDER: "auto",
-      REA_BRIDGE_MAX_REQUEST_BYTES: "33554432",
-      REA_GHIDRA_STARTUP_TIMEOUT_MS: "2700001",
-      REA_HOPPER_STARTUP_TIMEOUT_MS: "2800002",
-      REA_JEB_MCP_TIMEOUT_MS: "2900003",
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-      REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "256",
-      REA_REGEX_MATCHING_DEADLINE_MS: "10000",
-      REA_REGEX_WORKER_HEAP_REQUEST_MIB: "256",
-      REA_MCP_INITIALIZE_BUDGET_MS: "16000",
-      REA_MCP_TOOLS_LIST_BUDGET_MS: "6000",
-      REA_MCP_FIRST_CATALOG_BUDGET_MS: "21000",
-      REA_MCP_DOCTOR_DEADLINE_MS: "31000",
+      MAGNT_ANALYSIS_PROVIDER: "auto",
+      MAGNT_BRIDGE_MAX_REQUEST_BYTES: "33554432",
+      MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "2700001",
+      MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "2800002",
+      MAGNT_JEB_MCP_TIMEOUT_MS: "2900003",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "256",
+      MAGNT_REGEX_MATCHING_DEADLINE_MS: "10000",
+      MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: "256",
+      MAGNT_MCP_INITIALIZE_BUDGET_MS: "16000",
+      MAGNT_MCP_TOOLS_LIST_BUDGET_MS: "6000",
+      MAGNT_MCP_FIRST_CATALOG_BUDGET_MS: "21000",
+      MAGNT_MCP_DOCTOR_DEADLINE_MS: "31000",
     };
     const environment = {
       HOME: home,
@@ -693,7 +693,7 @@ cliTest(
       CODEX_HOME: codexHome,
       KIMI_CODE_HOME: kimiHome,
       ...selected,
-      REA_UNRELATED_MARKER: "do-not-persist",
+      MAGNT_UNRELATED_MARKER: "do-not-persist",
     };
     const run = (arguments_: readonly string[]) =>
       cli.run({
@@ -726,10 +726,10 @@ cliTest(
       expect(setup.exitCode, setup.stderr).toBe(0);
       expect(setup.json).toMatchObject({ status: "ready" });
       const text = await readFile(config, "utf8");
-      expect(text).not.toContain("REA_UNRELATED_MARKER");
+      expect(text).not.toContain("MAGNT_UNRELATED_MARKER");
       const registration = effectiveClientServer(
         expectResultValue(parseClientConfiguration(text, format)),
-        "rea",
+        "magnt",
       );
       expect(registration).toMatchObject(timeout);
       expect(registration).toHaveProperty("env", selected);
@@ -764,15 +764,15 @@ cliTest(
     const homeSetting = process.platform === "win32" ? "USERPROFILE" : "HOME";
     const expression = `${homeSetting}: !!js process.env.${homeSetting}`;
     const registration = (lookup: string = "") => `- insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: "@deepseek-ai/dsh-mcp-client"
       config:
-        serverName: rea
+        serverName: magnt
         transport: stdio
-        command: rea
+        command: magnt
         args: [mcp]
         env:
-          REA_ANALYSIS_PROVIDER: ida
+          MAGNT_ANALYSIS_PROVIDER: ida
           ${expression}
 ${lookup}`;
     const run = (arguments_: string[], terminalConfigHome?: string) =>
@@ -795,11 +795,14 @@ ${lookup}`;
         freshProcess: true,
       });
     const configRoot = join(home, "rea-settings");
-    const config = join(configRoot, "rea", "rea.json");
+    const config = join(configRoot, "magnt", "magnt.json");
     await mkdir(dirname(config), { recursive: true });
-    await writeFile(config, JSON.stringify({ REA_IDA_MCP_CONFIG: idaConfig }));
+    await writeFile(
+      config,
+      JSON.stringify({ MAGNT_IDA_MCP_CONFIG: idaConfig }),
+    );
     for (const setting of [
-      `REA_IDA_MCP_CONFIG: ${JSON.stringify(idaConfig)}`,
+      `MAGNT_IDA_MCP_CONFIG: ${JSON.stringify(idaConfig)}`,
       `XDG_CONFIG_HOME: ${JSON.stringify(configRoot)}`,
     ]) {
       await writeFile(cordis, registration(`          ${setting}\n`));
@@ -818,7 +821,7 @@ ${lookup}`;
     const recoveryFiles = async () =>
       Promise.all(
         (await readdir(dirname(cordis)))
-          .filter((name) => name.startsWith("cordis.patch.yml.rea"))
+          .filter((name) => name.startsWith("cordis.patch.yml.magnt"))
           .sort()
           .map(async (name) => [
             name,
@@ -874,7 +877,7 @@ cliTest(
       [terminalRoot, 900_000],
       [clientRoot, 1_800_000],
     ] as const) {
-      const config = join(root, "rea", "rea.json");
+      const config = join(root, "magnt", "magnt.json");
       const ida = join(root, "ida.json");
       await mkdir(dirname(config), { recursive: true });
       await writeFile(
@@ -885,17 +888,17 @@ cliTest(
           timeoutMs,
         }),
       );
-      await writeFile(config, JSON.stringify({ REA_IDA_MCP_CONFIG: ida }));
+      await writeFile(config, JSON.stringify({ MAGNT_IDA_MCP_CONFIG: ida }));
     }
     await mkdir(dirname(codex), { recursive: true });
     await writeFile(
       codex,
-      `[mcp_servers.rea]
+      `[mcp_servers.magnt]
 command = "npx"
-args = ["-y", "rea-agents@1.0.0", "mcp"]
+args = ["-y", "magnt@1.0.0", "mcp"]
 
-[mcp_servers.rea.env]
-REA_ANALYSIS_PROVIDER = "ida"
+[mcp_servers.magnt.env]
+MAGNT_ANALYSIS_PROVIDER = "ida"
 XDG_CONFIG_HOME = ${JSON.stringify(clientRoot)}
 `,
     );
@@ -928,7 +931,7 @@ XDG_CONFIG_HOME = ${JSON.stringify(clientRoot)}
       expectResultValue(
         parseClientConfiguration(await readFile(codex, "utf8"), "toml"),
       ),
-      "rea",
+      "magnt",
     );
     expect(registration).toMatchObject({
       tool_timeout_sec: 1920n,
@@ -946,7 +949,7 @@ cliTest(
     const configHome = join(home, "selected-config");
     const codexHome = join(home, ".codex");
     const idaConfig = join(home, "ida.json");
-    const savedConfig = join(configHome, "rea", "rea.json");
+    const savedConfig = join(configHome, "magnt", "magnt.json");
     await mkdir(dirname(savedConfig), { recursive: true });
     await mkdir(codexHome, { recursive: true });
     const writeIdaRegistration = (file: string, timeoutMs: number) =>
@@ -962,7 +965,7 @@ cliTest(
       await writeIdaRegistration(file, timeoutMs);
       await writeFile(
         savedConfig,
-        JSON.stringify({ REA_IDA_MCP_CONFIG: file }),
+        JSON.stringify({ MAGNT_IDA_MCP_CONFIG: file }),
       );
     };
     await saveIdaSetting(idaConfig, 900_000);
@@ -986,7 +989,7 @@ cliTest(
           CODEX_HOME: codexHome,
           XDG_CONFIG_HOME: configRoot,
           ...missingHopperAndGhidraEnvironment(home),
-          REA_IDA_MCP_CONFIG: idaOverride,
+          MAGNT_IDA_MCP_CONFIG: idaOverride,
         },
         freshProcess: true,
       });
@@ -999,7 +1002,7 @@ cliTest(
           "toml",
         ),
       ),
-      "rea",
+      "magnt",
     );
     expect.soft(registration).toMatchObject({
       tool_timeout_sec: 1020n,
@@ -1012,7 +1015,7 @@ cliTest(
         env: z.record(z.string(), z.string()),
       })
       .parse(registration);
-    expect(launcher.env).not.toHaveProperty("REA_IDA_MCP_CONFIG");
+    expect(launcher.env).not.toHaveProperty("MAGNT_IDA_MCP_CONFIG");
 
     const replacement = join(home, "replacement-ida.json");
     await saveIdaSetting(replacement, 1_200_000);
@@ -1112,8 +1115,8 @@ cliTest(
         cwd: home,
         environment: {
           ...environment,
-          REA_ANALYSIS_PROVIDER: "binary-ninja",
-          REA_BINARY_NINJA_MCP_CONFIG: registration,
+          MAGNT_ANALYSIS_PROVIDER: "binary-ninja",
+          MAGNT_BINARY_NINJA_MCP_CONFIG: registration,
         },
       });
     const readRegistration = async () =>
@@ -1124,20 +1127,20 @@ cliTest(
             "toml",
           ),
         ),
-        "rea",
+        "magnt",
       );
     const original = await setup(previous);
     expect(original.exitCode, original.stdout).toBe(0);
     expect(await readRegistration()).toMatchObject({
       tool_timeout_sec: 1921n,
-      env: { REA_BINARY_NINJA_MCP_CONFIG: previous },
+      env: { MAGNT_BINARY_NINJA_MCP_CONFIG: previous },
     });
 
     const updated = await setup(replacement);
     expect(updated.exitCode, updated.stdout).toBe(0);
     expect(await readRegistration()).toMatchObject({
       tool_timeout_sec: 2521n,
-      env: { REA_BINARY_NINJA_MCP_CONFIG: replacement },
+      env: { MAGNT_BINARY_NINJA_MCP_CONFIG: replacement },
     });
     const doctor = await cli.run({
       arguments: ["doctor", "--client", "codex", "--json"],
@@ -1174,7 +1177,9 @@ for (const [client, provider, engine] of [
       await mkdir(clientHome, { recursive: true });
       const registrationConfig = join(home, `${engine}.json`);
       const setting =
-        engine === "ida" ? "REA_IDA_MCP_CONFIG" : "REA_BINARY_NINJA_MCP_CONFIG";
+        engine === "ida"
+          ? "MAGNT_IDA_MCP_CONFIG"
+          : "MAGNT_BINARY_NINJA_MCP_CONFIG";
       const writeRegistration = (timeoutMs: number) =>
         writeFile(
           registrationConfig,
@@ -1207,7 +1212,7 @@ for (const [client, provider, engine] of [
         cwd: home,
         environment: {
           ...environment,
-          REA_ANALYSIS_PROVIDER: provider,
+          MAGNT_ANALYSIS_PROVIDER: provider,
           [setting]: registrationConfig,
         },
       });
@@ -1225,13 +1230,16 @@ for (const [client, provider, engine] of [
               client === "codex" ? "toml" : "kimi",
             ),
           ),
-          "rea",
+          "magnt",
         ),
       ).toMatchObject({
         ...(client === "codex"
           ? { tool_timeout_sec: 1921n }
           : { toolTimeoutMs: 1_920_001 }),
-        env: { REA_ANALYSIS_PROVIDER: provider, [setting]: registrationConfig },
+        env: {
+          MAGNT_ANALYSIS_PROVIDER: provider,
+          [setting]: registrationConfig,
+        },
       });
       expect(text).not.toContain("fixture-credential");
       const run = (arguments_: readonly string[]) =>
@@ -1273,14 +1281,14 @@ for (const [client, provider, engine] of [
               client === "codex" ? "toml" : "kimi",
             ),
           ),
-          "rea",
+          "magnt",
         ),
       ).toMatchObject(
         client === "codex"
           ? { tool_timeout_sec: 2521n }
           : { toolTimeoutMs: 2_520_001 },
       );
-      expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(text);
+      expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(text);
       const realigned = await run(["doctor", "--client", client, "--json"]);
       expect(realigned.exitCode, realigned.stdout).toBe(0);
       if (provider !== "auto") {
@@ -1307,15 +1315,15 @@ for (const [client, provider, engine] of [
         expect(invalidSetup.exitCode).toBe(1);
         expect(invalidSetup.stdout).toContain(setting);
         expect(await readFile(config, "utf8")).toBe(raised);
-        expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(text);
+        expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(text);
       }
     },
   );
 
 for (const invalidSetting of [
-  { setting: "REA_MCP_INPUT_SCHEMA_PROFILE", value: "unknown" },
-  { setting: "REA_GHIDRA_STARTUP_TIMEOUT_MS", value: "0" },
-  { setting: "REA_JEB_MCP_TIMEOUT_MS", value: "1.5" },
+  { setting: "MAGNT_MCP_INPUT_SCHEMA_PROFILE", value: "unknown" },
+  { setting: "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS", value: "0" },
+  { setting: "MAGNT_JEB_MCP_TIMEOUT_MS", value: "1.5" },
 ] as const)
   cliTest(
     `setup rejects malformed selected ${invalidSetting.setting} before writing`,
@@ -1354,7 +1362,7 @@ for (const invalidSetting of [
         invalidSetting.setting,
       );
       await expect(access(config)).rejects.toMatchObject({ code: "ENOENT" });
-      await expect(access(`${config}.rea.backup`)).rejects.toMatchObject({
+      await expect(access(`${config}.magnt.backup`)).rejects.toMatchObject({
         code: "ENOENT",
       });
     },
@@ -1407,16 +1415,18 @@ cliTest(
     expect(JSON.parse(await readFile(config, "utf8"))).toMatchObject({
       servers: {
         foreign: { command: "keep" },
-        rea: {
+        magnt: {
           command: process.execPath,
-          args: [resolve("scripts/rea.mjs"), "mcp"],
+          args: [resolve("scripts/magnt.mjs"), "mcp"],
         },
       },
     });
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     expect(await readFile(defaultConfig, "utf8")).toBe(defaultOriginal);
-    await expect(access(`${defaultConfig}.rea.backup`)).rejects.toMatchObject({
-      code: "ENOENT",
-    });
+    await expect(access(`${defaultConfig}.magnt.backup`)).rejects.toMatchObject(
+      {
+        code: "ENOENT",
+      },
+    );
   },
 );

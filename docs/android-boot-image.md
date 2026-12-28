@@ -97,7 +97,7 @@ In a version 3 or 4 `ANDROID!` image, a zero-length kernel occupies no
 pages. The ramdisk can start at offset 4096, immediately after the header
 page. Even a one-byte kernel moves the ramdisk to offset 8192.
 
-Run `rea inspect-artifact boot.img --detail complete --json` and find the
+Run `magnt inspect-artifact boot.img --detail complete --json` and find the
 `ramdisk` occurrence in the inventory. Use its `source_location.offset`
 and `source_location.length` to locate the stored bytes. A four-byte
 ramdisk at offset 4096 can be the only child in a complete inventory.
@@ -132,9 +132,9 @@ entries return `unsupported_target`.
 
 A version 4 vendor ramdisk table can fit in the image even when an entry
 extends beyond the ramdisk section. For example, if the only entry declares
-1 MiB in an eight-byte section, REA retains the header, `dtb` and `bootconfig`
+1 MiB in an eight-byte section, magnt retains the header, `dtb` and `bootconfig`
 when present. Check the limitations for a table parsing failure. Coverage is
-`unknown` and the inventory omits the ramdisk. If two entries overlap, REA
+`unknown` and the inventory omits the ramdisk. If two entries overlap, magnt
 refuses the image even when one entry also exceeds the section.
 
 Truncated and malformed refusals carry
@@ -160,9 +160,9 @@ section, or bytes between the sequential layout and a recovery DTBO, are named
 in limitations instead of being invented as entries.
 
 ```sh
-rea inspect-artifact boot.img --detail summary \
+magnt inspect-artifact boot.img --detail summary \
   --evidence_output boot.evidence.json --json
-rea extract-artifact vendor_boot.img --json
+magnt extract-artifact vendor_boot.img --json
 ```
 
 With MCP, `inspect_artifact` with `detail: "summary"` retains the complete

@@ -38,14 +38,14 @@ const runtime = join(workspace, "runtime");
 const target = join(workspace, filename);
 const calls = join(workspace, "calls.json");
 const snapshot = join(workspace, "analysis.json");
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const environment = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   HOME: workspace,
   TMPDIR: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_PROCESS_RUN_ID: run.run_id,
-  REA_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
   GHIDRA_INSTALL_DIR: installation.installDir,
   JAVA_HOME: installation.javaHome,
   JDK_JAVA_OPTIONS: `-Duser.home=${workspace}`,

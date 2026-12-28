@@ -95,7 +95,7 @@ const createCallerMatrix = async (processes: TestProcesses, root: string) => {
       source,
       `__attribute__((noinline,used)) int ${name}(int x) { return x * ${multiplier} + 1; }\nint main(void) { return ${name}(2); }\n`,
     );
-    const compiled = await processes.run(process.env.REA_CC ?? "cc", [
+    const compiled = await processes.run(process.env.MAGNT_CC ?? "cc", [
       "-O1",
       "-o",
       binary,
@@ -104,7 +104,7 @@ const createCallerMatrix = async (processes: TestProcesses, root: string) => {
     expect(compiled.exitCode, compiled.stderr).toBe(0);
     const stripped = `${binary}.stripped`;
     await copyFile(binary, stripped);
-    const strip = await processes.run(process.env.REA_STRIP ?? "strip", [
+    const strip = await processes.run(process.env.MAGNT_STRIP ?? "strip", [
       stripped,
     ]);
     expect(strip.exitCode, strip.stderr).toBe(0);
@@ -158,8 +158,8 @@ it("accepts requested functions distributed across caller targets", async ({
       ...compileCacheEnv(),
       PATH: process.env.PATH,
       HOME: root,
-      REA_KUNA_COMMAND: kuna,
-      REA_CC: join(root, "compiler-must-not-run"),
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_CC: join(root, "compiler-must-not-run"),
     },
   );
   expect(result.exitCode, result.stderr).toBe(1);
@@ -172,7 +172,7 @@ it("accepts requested functions distributed across caller targets", async ({
 });
 
 test.skipIf(
-  process.platform === "win32" || process.env.REA_KUNA_COMMAND === undefined,
+  process.platform === "win32" || process.env.MAGNT_KUNA_COMMAND === undefined,
 )(
   "reports the complete selection of a passing real-provider matrix",
   async ({ processes }) => {
@@ -322,9 +322,9 @@ it.for([
         ...compileCacheEnv(),
         PATH: process.env.PATH,
         HOME: root,
-        REA_KUNA_COMMAND: kuna,
-        REA_NM: nm,
-        REA_CC: join(root, "compiler-must-not-run"),
+        MAGNT_KUNA_COMMAND: kuna,
+        MAGNT_NM: nm,
+        MAGNT_CC: join(root, "compiler-must-not-run"),
         GHIDRA_INSTALL_DIR: join(root, "ghidra-must-not-run"),
       },
     );
@@ -378,9 +378,9 @@ it("retains examined caller targets when a later symbol inspection fails", async
       ...compileCacheEnv(),
       PATH: process.env.PATH,
       HOME: root,
-      REA_KUNA_COMMAND: kuna,
-      REA_NM: nm,
-      REA_CC: join(root, "compiler-must-not-run"),
+      MAGNT_KUNA_COMMAND: kuna,
+      MAGNT_NM: nm,
+      MAGNT_CC: join(root, "compiler-must-not-run"),
     },
   );
   expect(result.exitCode, result.stderr).toBe(1);
@@ -461,13 +461,13 @@ it.for([
       version: { stdout: `kuna ${version}\n` },
       extraXrefSources: [4104],
       stringRows: [
-        { address: 12288, text: "REA fixture prompt" },
+        { address: 12288, text: "magnt fixture prompt" },
         {
           address: 12320,
-          text: "＿φ( °-°)/ REA unicode marker",
+          text: "＿φ( °-°)/ magnt unicode marker",
           encoding: "utf8",
         },
-        { address: 12400, text: "REA wide marker", encoding: "utf16" },
+        { address: 12400, text: "magnt wide marker", encoding: "utf16" },
       ],
       functions: [
         { name: "main", addr: "0x1000" },
@@ -490,7 +490,7 @@ import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-const backend = spawn(process.execPath, [${JSON.stringify(resolve("scripts/rea.mjs"))}, "--mcp"], { stdio: ["pipe", "pipe", "ignore"] });
+const backend = spawn(process.execPath, [${JSON.stringify(resolve("scripts/magnt.mjs"))}, "--mcp"], { stdio: ["pipe", "pipe", "ignore"] });
 const exited = new Promise((resolve, reject) => { backend.once("error", reject); backend.once("exit", resolve); });
 const methods = new Map();
 const output = createInterface({ input: backend.stdout });
@@ -515,10 +515,10 @@ for await (const line of input) {
   const name = message.params?.name;
   if (name !== undefined) methods.set(message.id, name);
   if (name === "close_binary" && ${rejectClose}) {
-    const marker = join(process.env.REA_KUNA_CACHE_DIR, "staging", "retained-marker");
+    const marker = join(process.env.MAGNT_KUNA_CACHE_DIR, "staging", "retained-marker");
     await mkdir(marker, { recursive: true });
     await writeFile(join(marker, "evidence"), "retained cleanup owner");
-    await writeFile(${JSON.stringify(cacheRecord)}, process.env.REA_KUNA_CACHE_DIR);
+    await writeFile(${JSON.stringify(cacheRecord)}, process.env.MAGNT_KUNA_CACHE_DIR);
     process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: message.id, result: { isError: true, content: [{ type: "text", text: "injected cleanup rejection" }] } }) + "\\n");
   } else if (name === "list_procedures" && ${rejectRead}) {
     // A verification failure with successful provider cleanup must still
@@ -544,8 +544,8 @@ await exited;
         ...compileCacheEnv(),
         PATH: process.env.PATH,
         HOME: root,
-        REA_KUNA_COMMAND: kuna,
-        REA_NM: nm,
+        MAGNT_KUNA_COMMAND: kuna,
+        MAGNT_NM: nm,
       },
     );
     expect(result.exitCode, result.stderr).toBe(1);

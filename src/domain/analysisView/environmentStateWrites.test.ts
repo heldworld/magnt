@@ -2097,12 +2097,12 @@ const ENVELOPED_ROWS: readonly TimedCaptureRow[] = [
 
 const cardEdit = (milliseconds: number) => ({
   at: new Date(Date.parse(bookClock(3)) + milliseconds).toISOString(),
-  by: "rea",
+  by: "magnt",
 });
 const FIRST_CARD = {
   id: 1,
   name: "First Card",
-  edit: { at: "2026-10-01T09:00:00.000Z", by: "rea" },
+  edit: { at: "2026-10-01T09:00:00.000Z", by: "magnt" },
 };
 const SECOND_CARD = { ...FIRST_CARD, id: 2, name: "Second Card" };
 
@@ -2150,7 +2150,7 @@ describe("values an application stamps", () => {
     const card = (id: number, seconds: number, at: string) => ({
       id,
       name: `Card ${String(id)}`,
-      edit: { at, by: "rea" },
+      edit: { at, by: "magnt" },
     });
     const answered = (seconds: number) =>
       new Date(Date.parse(bookClock(seconds)) + 30).toISOString();
@@ -2189,7 +2189,7 @@ describe("nested clocks another recorded call kept", () => {
         ? FIRST_CARD.edit
         : {
             at: new Date(Date.parse(bookClock(stampedAt)) + 64).toISOString(),
-            by: "rea",
+            by: "magnt",
           },
   });
   const put = (written: ReturnType<typeof card>): TimedCaptureRow[] => [

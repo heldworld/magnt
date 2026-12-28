@@ -41,7 +41,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, windows-latest]
+        os: >-
+          ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full')) &&
+          '["macos-15","windows-latest"]' || '["windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -77,7 +79,7 @@ jobs:
           import { spawnSync } from 'node:child_process';
           assert.ok(['darwin', 'win32'].includes(process.platform));
           const result = spawnSync(process.execPath,
-          ['scripts/rea.mjs', 'inspect-evm-interface', 'selected.json', 'solc-json',
+          ['scripts/magnt.mjs', 'inspect-evm-interface', 'selected.json', 'solc-json',
           '--source-unit', 'source.sol', '--contract-name', 'C', '--bytecode-kind', 'creation', '--json'],
           { encoding: 'utf8' });
           assert.equal(result.error, undefined);
@@ -120,8 +122,8 @@ jobs:
           npm ci --prefix "${evm_fixture_root}" --ignore-scripts --no-audit --no-fund
           command -v prlimit
           command -v strace
-          echo "REA_VERIFY_STRACE_COMMAND=$(command -v strace)" >> "${GITHUB_ENV}"
-          echo "REA_VERIFY_SOLC_MODULE=${evm_fixture_root}/node_modules/solc/index.js" >> "${GITHUB_ENV}"
+          echo "MAGNT_VERIFY_STRACE_COMMAND=$(command -v strace)" >> "${GITHUB_ENV}"
+          echo "MAGNT_VERIFY_SOLC_MODULE=${evm_fixture_root}/node_modules/solc/index.js" >> "${GITHUB_ENV}"
       - name: Verify source-owned compiled bytecode through public CLI and MCP
         run: npm run verify:evm:interface
       - name: Verify content-hash-free and CBOR-free owned compiler artifacts

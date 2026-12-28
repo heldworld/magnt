@@ -90,7 +90,7 @@ const verifyPackagedElectronApplication = async ({
   );
   await writeFile(
     join(applicationRoot, "preload.js"),
-    'const { contextBridge, ipcRenderer } = require("electron");\ncontextBridge.exposeInMainWorld("rea", { ping: () => ipcRenderer.invoke("rea:ping") });\n',
+    'const { contextBridge, ipcRenderer } = require("electron");\ncontextBridge.exposeInMainWorld("magnt", { ping: () => ipcRenderer.invoke("rea:ping") });\n',
   );
   const applicationAnalysis = JSON.parse(
     await commands.run(

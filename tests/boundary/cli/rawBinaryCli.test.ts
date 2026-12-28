@@ -281,7 +281,7 @@ cliTest(
         constraint: "wasm_requires_static_inspection",
         related_operations: ["inspect_wasm_artifact"],
         related_cli_commands: {
-          inspect_wasm_artifact: "rea inspect-wasm-artifact",
+          inspect_wasm_artifact: "magnt inspect-wasm-artifact",
         },
       },
     });
@@ -303,9 +303,10 @@ cliTest(
           "analyze_javascript_application",
         ],
         related_cli_commands: {
-          inspect_desktop_application: "rea inspect-desktop-application",
-          audit_release_exposure: "rea audit-release-exposure",
-          analyze_javascript_application: "rea analyze-javascript-application",
+          inspect_desktop_application: "magnt inspect-desktop-application",
+          audit_release_exposure: "magnt audit-release-exposure",
+          analyze_javascript_application:
+            "magnt analyze-javascript-application",
         },
       },
     });
@@ -327,7 +328,7 @@ cliTest(
         constraint: "bundle_executable_undeclared",
         related_operations: ["inspect_plist"],
         related_cli_commands: {
-          inspect_plist: "rea inspect-plist",
+          inspect_plist: "magnt inspect-plist",
         },
       },
     });

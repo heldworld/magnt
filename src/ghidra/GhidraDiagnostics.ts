@@ -170,11 +170,11 @@ const GHIDRA_PROJECT_NOT_OWNED = "NotOwnerException: Project is owned by ";
 
 const GHIDRA_LOG_SOURCE_SUFFIX = /\s+\([A-Za-z_$][\w$]*\)\s*$/u;
 
-const GHIDRA_SETTING_REJECTED = "REA setting rejected: ";
+const GHIDRA_SETTING_REJECTED = "magnt setting rejected: ";
 
 export const GHIDRA_PRE_SCRIPT_SETTINGS = [
-  "REA_GHIDRA_DISABLED_ANALYZERS",
-  "REA_GHIDRA_ANALYZER_OPTIONS",
+  "MAGNT_GHIDRA_DISABLED_ANALYZERS",
+  "MAGNT_GHIDRA_ANALYZER_OPTIONS",
 ] as const;
 
 const ghidraRejectedSettingSchema = z.strictObject({

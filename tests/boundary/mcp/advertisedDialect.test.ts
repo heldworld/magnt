@@ -140,8 +140,8 @@ it("advertises every profile within the portable dialect", async () => {
     for (const catalog of mcpToolCatalogProfileSchema.options) {
       const tools = await listServedTools({
         ...process.env,
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: output,
-        REA_MCP_TOOL_CATALOG_PROFILE: catalog,
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: output,
+        MAGNT_MCP_TOOL_CATALOG_PROFILE: catalog,
       });
       const combination = `${output}/${catalog}`;
       expect(

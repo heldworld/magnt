@@ -1,9 +1,10 @@
+const INSTALL = "npm install --global ";
+
 export function pinPackagedSkill(content, latest, pinned) {
-  const update = "`npx " + latest + " setup`";
   return content
-    .split(update)
+    .split(INSTALL + latest)
     .map((part) => part.replaceAll(latest, pinned))
-    .join(update);
+    .join(INSTALL + latest);
 }
 
 export function assertPackagedSkillRecoveryPinned(content, latest, pinned) {

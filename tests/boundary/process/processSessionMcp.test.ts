@@ -296,7 +296,7 @@ itWithCaptureCapability(
       executable,
       [
         "#!/bin/sh",
-        'printf "%s|%s\\n" "$REA_CAPTURE_INJECTED_MARKER" "$REA_CAPTURE_SCENARIO_OVERRIDE"',
+        'printf "%s|%s\\n" "$MAGNT_CAPTURE_INJECTED_MARKER" "$MAGNT_CAPTURE_SCENARIO_OVERRIDE"',
       ].join("\n"),
     );
     await chmod(executable, 0o755);
@@ -307,8 +307,8 @@ itWithCaptureCapability(
         logger: silentLogger,
         environment: {
           PATH: bin,
-          REA_CAPTURE_INJECTED_MARKER: "injected-value",
-          REA_CAPTURE_SCENARIO_OVERRIDE: "host-value",
+          MAGNT_CAPTURE_INJECTED_MARKER: "injected-value",
+          MAGNT_CAPTURE_SCENARIO_OVERRIDE: "host-value",
         },
       },
     );
@@ -324,7 +324,7 @@ itWithCaptureCapability(
       arguments: {
         executable: "rea-injected-process-probe",
         working_directory: root,
-        environment: { REA_CAPTURE_SCENARIO_OVERRIDE: "scenario-value" },
+        environment: { MAGNT_CAPTURE_SCENARIO_OVERRIDE: "scenario-value" },
       },
     });
     expect(result.isError, JSON.stringify(result.content)).not.toBe(true);

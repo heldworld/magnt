@@ -24,7 +24,7 @@ cliTest(
     await writeFile(request, JSON.stringify(input));
     const result = await cli.run({
       arguments: ["capture-electron-scenario", request, "--format", "json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     const error = {
       code: "invalid_request",
@@ -64,7 +64,7 @@ cliTest(
     await writeFile(requestPath, JSON.stringify(missing));
     const response = await cli.run({
       arguments: ["capture-electron-scenario", requestPath, "--format", "json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(response.exitCode).toBe(1);
     const expectedIssues = Object.entries(missing).map(([field, path]) => ({
@@ -150,7 +150,7 @@ cliTest.skipIf(isWindows)(
 
     const response = await cli.run({
       arguments: ["capture-electron-scenario", requestPath, "--format", "json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(response.exitCode).toBe(1);
     expect(response.json).toMatchObject({
@@ -195,7 +195,7 @@ cliTest.skipIf(isWindows)(
 
     const response = await cli.run({
       arguments: ["capture-electron-scenario", requestPath, "--format", "json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(response.exitCode).toBe(1);
     expect(response.json).toMatchObject({
@@ -250,7 +250,7 @@ cliTest(
         "--format",
         "json",
       ],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(response.exitCode).toBe(1);
     expect(response.json).toMatchObject({

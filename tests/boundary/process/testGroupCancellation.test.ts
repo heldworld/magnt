@@ -136,7 +136,7 @@ it("records module transitions before the next progress interval", async () => {
       {
         cwd: root,
         timeout: 10000,
-        env: { ...process.env, REA_SHARD_JOURNAL: journal },
+        env: { ...process.env, MAGNT_SHARD_JOURNAL: journal },
       },
     );
   await run(path);
@@ -204,10 +204,10 @@ function release() { clearInterval(timer); clearTimeout(deadline); socket.end();
           stdio: ["ignore", "pipe", "ignore"],
           env: {
             ...process.env,
-            REA_SHARD_JOURNAL: join(root, "progress.jsonl"),
+            MAGNT_SHARD_JOURNAL: join(root, "progress.jsonl"),
             ...(signal === "deadline"
               ? {
-                  REA_SHARD_DEADLINE_SECONDS: String(
+                  MAGNT_SHARD_DEADLINE_SECONDS: String(
                     Math.ceil(Date.now() / 1000) + 5,
                   ),
                 }
@@ -262,7 +262,7 @@ it("does not pass the built shard deadline to selected test children", async () 
   const root = await fixture();
   await writeFile(
     join(root, "scripts/run-exact-tests.mjs"),
-    "console.log(JSON.stringify({ deadline: process.env.REA_SHARD_DEADLINE_SECONDS ?? null }));\n",
+    "console.log(JSON.stringify({ deadline: process.env.MAGNT_SHARD_DEADLINE_SECONDS ?? null }));\n",
   );
   const { stdout } = await execFileOutput(
     process.execPath,
@@ -280,7 +280,7 @@ it("does not pass the built shard deadline to selected test children", async () 
           files: ["src/a.test.ts"],
           shards: 1,
         }),
-        REA_SHARD_DEADLINE_SECONDS: "1234567890",
+        MAGNT_SHARD_DEADLINE_SECONDS: "1234567890",
       },
     },
   );

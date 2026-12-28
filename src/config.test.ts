@@ -22,14 +22,14 @@ import { projectAnalysisError } from "./domain/analysisErrorProjection.js";
 
 it("still rejects a NUL in an unresolved expression", () => {
   const result = parseEnvironmentValues(
-    { REA_GHIDRA_STARTUP_TIMEOUT_MS: "${TIMEOUT}\0private" },
-    new Set(["REA_GHIDRA_STARTUP_TIMEOUT_MS"]),
+    { MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "${TIMEOUT}\0private" },
+    new Set(["MAGNT_GHIDRA_STARTUP_TIMEOUT_MS"]),
   );
   expect(JSON.stringify(expectResultError(result))).not.toContain("private");
 });
 
 it("refuses an unsafe ASAR listing launch value at registration", () => {
-  const setting = "REA_ASAR_MAX_LISTING_BYTES";
+  const setting = "MAGNT_ASAR_MAX_LISTING_BYTES";
   const environment = { [setting]: "9007199254740992" };
   expect(
     launchAnalysisSetting("asar.max_listing_bytes", environment),
@@ -45,25 +45,25 @@ it("refuses an unsafe ASAR listing launch value at registration", () => {
 it.each([
   [
     "ghidra.value_flow_max_operations",
-    "REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS",
+    "MAGNT_GHIDRA_VALUE_FLOW_MAX_OPERATIONS",
     "0",
     "ghidraValueFlowMaxOperations",
   ],
   [
     "ghidra.value_flow_max_inputs_per_operation",
-    "REA_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION",
+    "MAGNT_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION",
     "2147483648",
     "ghidraValueFlowMaxInputsPerOperation",
   ],
   [
     "ghidra.value_flow_max_edges",
-    "REA_GHIDRA_VALUE_FLOW_MAX_EDGES",
+    "MAGNT_GHIDRA_VALUE_FLOW_MAX_EDGES",
     "1.5",
     "ghidraValueFlowMaxEdges",
   ],
   [
     "ghidra.decompile_max_payload_mib",
-    "REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB",
+    "MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB",
     "2048",
     "ghidraDecompileMaxPayloadMiB",
   ],
@@ -83,28 +83,31 @@ it.each([
 
 it("keeps an absolute Ghidra checkpoint directory and rejects a relative one", () => {
   const selected = parseConfig({
-    REA_GHIDRA_CHECKPOINT_DIR: "/tmp/checkpoints with spaces",
+    MAGNT_GHIDRA_CHECKPOINT_DIR: "/tmp/checkpoints with spaces",
   });
   expect(selected.ok && selected.value.ghidraCheckpointDirectory).toBe(
     "/tmp/checkpoints with spaces",
   );
-  expect(parseEnvironment({ REA_GHIDRA_CHECKPOINT_DIR: "relative" }).ok).toBe(
+  expect(parseEnvironment({ MAGNT_GHIDRA_CHECKPOINT_DIR: "relative" }).ok).toBe(
     false,
   );
 });
 
 it.each([
-  ["REA_GHIDRA_PROJECT_PATH", "/tmp/selected.gpr"],
-  ["REA_GHIDRA_SEED_FILE", "/tmp/seeds.json"],
-  ["REA_GHIDRA_LANGUAGE_ID", "x86:LE:64:default"],
-  ["REA_GHIDRA_NATIVEAOT_JAR", "/tmp/extension.jar"],
-  ["REA_GHIDRA_DISABLED_ANALYZERS", "Stack"],
-  ["REA_GHIDRA_ANALYZER_OPTIONS", '{"Stack":{"Create Local Variables":false}}'],
+  ["MAGNT_GHIDRA_PROJECT_PATH", "/tmp/selected.gpr"],
+  ["MAGNT_GHIDRA_SEED_FILE", "/tmp/seeds.json"],
+  ["MAGNT_GHIDRA_LANGUAGE_ID", "x86:LE:64:default"],
+  ["MAGNT_GHIDRA_NATIVEAOT_JAR", "/tmp/extension.jar"],
+  ["MAGNT_GHIDRA_DISABLED_ANALYZERS", "Stack"],
+  [
+    "MAGNT_GHIDRA_ANALYZER_OPTIONS",
+    '{"Stack":{"Create Local Variables":false}}',
+  ],
 ])(
   "refuses %s with checkpoints rather than silently dropping the selected input",
   (setting, value) => {
     const result = parseEnvironment({
-      REA_GHIDRA_CHECKPOINT_DIR: "/tmp/checkpoints",
+      MAGNT_GHIDRA_CHECKPOINT_DIR: "/tmp/checkpoints",
       [setting]: value,
     });
     if (result.ok) throw new Error("conflicting inputs accepted");
@@ -160,23 +163,25 @@ it("accepts ordinary custom environment strings and omitted values", () => {
 
 describe("runtime configuration", () => {
   it("preserves a selected MCP input allowance for deferred startup and refuses disabling values", () => {
-    expect(parseConfig({ REA_MCP_MAX_INPUT_ELEMENTS: "8192" })).toMatchObject({
-      ok: true,
-      value: { mcpMaxInputElements: 8192 },
-    });
-    const invalid = parseConfig({ REA_MCP_MAX_INPUT_ELEMENTS: "Infinity" });
+    expect(parseConfig({ MAGNT_MCP_MAX_INPUT_ELEMENTS: "8192" })).toMatchObject(
+      {
+        ok: true,
+        value: { mcpMaxInputElements: 8192 },
+      },
+    );
+    const invalid = parseConfig({ MAGNT_MCP_MAX_INPUT_ELEMENTS: "Infinity" });
     expect(expectResultError(invalid).settings).toEqual([
       {
-        setting: "REA_MCP_MAX_INPUT_ELEMENTS",
+        setting: "MAGNT_MCP_MAX_INPUT_ELEMENTS",
         constraint: expect.stringContaining("positive decimal safe integer"),
       },
     ]);
   });
   it("preserves a selected tools/list page budget for deferred startup", () => {
-    const selected = parseConfig({ REA_MCP_TOOLS_LIST_PAGE_BYTES: "524288" });
+    const selected = parseConfig({ MAGNT_MCP_TOOLS_LIST_PAGE_BYTES: "524288" });
     if (!selected.ok) throw selected.error;
     expect(selected.value.mcpToolsListPageBudget).toMatchObject({
-      setting: "REA_MCP_TOOLS_LIST_PAGE_BYTES",
+      setting: "MAGNT_MCP_TOOLS_LIST_PAGE_BYTES",
       bytes: 524288,
       source: "setting",
     });
@@ -205,23 +210,23 @@ describe("runtime configuration", () => {
   it("parses one shared provider selector and rejects unstable IDs", () => {
     expect(
       parseConfig({
-        REA_ANALYSIS_PROVIDER: "ida",
-        REA_IDA_MCP_CONFIG: "/tmp/ida-mcp.json",
+        MAGNT_ANALYSIS_PROVIDER: "ida",
+        MAGNT_IDA_MCP_CONFIG: "/tmp/ida-mcp.json",
       }),
     ).toMatchObject({
       ok: true,
       value: { analysisProvider: "ida", idaMcpConfigPath: "/tmp/ida-mcp.json" },
     });
-    expect(parseConfig({ REA_ANALYSIS_PROVIDER: "ghidra" })).toMatchObject({
+    expect(parseConfig({ MAGNT_ANALYSIS_PROVIDER: "ghidra" })).toMatchObject({
       ok: true,
       value: { analysisProvider: "ghidra" },
     });
-    expect(parseConfig({ REA_ANALYSIS_PROVIDER: "auto" })).toMatchObject({
+    expect(parseConfig({ MAGNT_ANALYSIS_PROVIDER: "auto" })).toMatchObject({
       ok: true,
       value: { analysisProvider: "auto" },
     });
     for (const invalid of ["", "Auto", "ghidra_1", "ghidra "])
-      expect(parseConfig({ REA_ANALYSIS_PROVIDER: invalid }).ok).toBe(false);
+      expect(parseConfig({ MAGNT_ANALYSIS_PROVIDER: invalid }).ok).toBe(false);
   });
 
   it("parses absolute BYO Ghidra and optional Java paths", () => {
@@ -241,14 +246,16 @@ describe("runtime configuration", () => {
 
   it("parses an optional absolute BYO ilspycmd path", () => {
     expect(
-      parseConfig({ REA_ILSPY_CMD_PATH: "/home/user/.dotnet/tools/ilspycmd" }),
+      parseConfig({
+        MAGNT_ILSPY_CMD_PATH: "/home/user/.dotnet/tools/ilspycmd",
+      }),
     ).toMatchObject({
       ok: true,
       value: {
         ilspyCmdPath: "/home/user/.dotnet/tools/ilspycmd",
       },
     });
-    expect(parseConfig({ REA_ILSPY_CMD_PATH: "relative/ilspycmd" }).ok).toBe(
+    expect(parseConfig({ MAGNT_ILSPY_CMD_PATH: "relative/ilspycmd" }).ok).toBe(
       false,
     );
   });
@@ -258,21 +265,21 @@ describe("native configuration diagnostics", () => {
   it("reports invalid native launch seeds while ignoring the JEB-only timeout", () => {
     expect(inspectNativeAnalysisConfiguration({})).toEqual({ issues: [] });
     expect(
-      inspectNativeAnalysisConfiguration({ REA_JEB_MCP_TIMEOUT_MS: "abc" }),
+      inspectNativeAnalysisConfiguration({ MAGNT_JEB_MCP_TIMEOUT_MS: "abc" }),
     ).toEqual({ issues: [] });
-    expect(parseConfig({ REA_JEB_MCP_TIMEOUT_MS: "abc" }).ok).toBe(true);
+    expect(parseConfig({ MAGNT_JEB_MCP_TIMEOUT_MS: "abc" }).ok).toBe(true);
     const rejected = inspectNativeAnalysisConfiguration({
-      REA_ANALYSIS_PROVIDER: "Hopper",
-      REA_GHIDRA_STARTUP_TIMEOUT_MS: "abc",
+      MAGNT_ANALYSIS_PROVIDER: "Hopper",
+      MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "abc",
     });
     expect(rejected.issues.map(({ setting }) => setting)).toEqual([
-      "REA_ANALYSIS_PROVIDER",
-      "REA_GHIDRA_STARTUP_TIMEOUT_MS",
+      "MAGNT_ANALYSIS_PROVIDER",
+      "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
     ]);
     expect(
       parseConfig({
-        REA_ANALYSIS_PROVIDER: "Hopper",
-        REA_GHIDRA_STARTUP_TIMEOUT_MS: "abc",
+        MAGNT_ANALYSIS_PROVIDER: "Hopper",
+        MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "abc",
       }).ok,
     ).toBe(false);
   });
@@ -280,7 +287,7 @@ describe("native configuration diagnostics", () => {
   it("preserves the timeout's schema cause when aggregate admission stops at NUL", () => {
     const inspected = inspectNativeAnalysisConfiguration({
       CALLER_SETTING: "private\0value",
-      REA_HOPPER_STARTUP_TIMEOUT_MS: "0",
+      MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "0",
     });
     expect(inspected.issues).toEqual([
       {
@@ -289,7 +296,7 @@ describe("native configuration diagnostics", () => {
           "Environment variable names and values must not contain NUL bytes",
       },
       {
-        setting: "REA_HOPPER_STARTUP_TIMEOUT_MS",
+        setting: "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
         constraint: "Expected an integer from 1 to 2147483647 ms",
       },
     ]);
@@ -302,7 +309,7 @@ describe("native configuration diagnostics", () => {
     });
     expect(timeout.error.settings).toEqual([
       {
-        setting: "REA_HOPPER_STARTUP_TIMEOUT_MS",
+        setting: "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
         constraint: "must be a positive decimal integer",
       },
     ]);
@@ -313,14 +320,14 @@ describe("runtime target configuration", () => {
   it("rejects invalid target kinds with actionable environment diagnostics", () => {
     const result = parseConfig({ HOPPER_TARGET_KIND: "archive" });
     if (result.ok) throw new Error("Expected invalid target kind");
-    expect(result.error.message).toContain("Invalid REA environment");
+    expect(result.error.message).toContain("Invalid magnt environment");
   });
 
   it("parses database kind and loader arguments", () => {
     expect(
       parseConfig({
         HOPPER_LAUNCHER_PATH: "/custom/hopper",
-        REA_ANALYSIS_PROVIDER: "hopper",
+        MAGNT_ANALYSIS_PROVIDER: "hopper",
         HOPPER_TARGET_PATH: "/fixture/sample.hop",
         HOPPER_TARGET_KIND: "database",
         HOPPER_LOADER_ARGS_JSON: '["-l","FAT","--aarch64","-l","Mach-O"]',
@@ -350,9 +357,9 @@ describe("runtime collection configuration", () => {
       ok: true,
       value: { hopperLoaderArgs: ["", " ", "--option"] },
     });
-    expect(parseConfig({ REA_REFERENCE_SECRET_PATTERNS_JSON: '[""]' }).ok).toBe(
-      false,
-    );
+    expect(
+      parseConfig({ MAGNT_REFERENCE_SECRET_PATTERNS_JSON: '[""]' }).ok,
+    ).toBe(false);
   });
 
   it.each(["not-json", "{}", '"just a string"', '["ok",1]'])(
@@ -375,14 +382,14 @@ describe("runtime collection configuration", () => {
   );
 
   it("parses supported log levels and rejects unknown levels", () => {
-    const configured = parseConfig({ REA_LOG_LEVEL: "debug" });
+    const configured = parseConfig({ MAGNT_LOG_LEVEL: "debug" });
     expect(configured.ok && configured.value.logLevel).toBe("debug");
-    expect(parseConfig({ REA_LOG_LEVEL: "verbose" }).ok).toBe(false);
+    expect(parseConfig({ MAGNT_LOG_LEVEL: "verbose" }).ok).toBe(false);
   });
 
   it("parses reference source secret patterns", () => {
     const result = parseConfig({
-      REA_REFERENCE_SECRET_PATTERNS_JSON: '["*.env", "*.pem", "secrets/"]',
+      MAGNT_REFERENCE_SECRET_PATTERNS_JSON: '["*.env", "*.pem", "secrets/"]',
     });
     expect(result.ok).toBe(true);
     if (result.ok) {
@@ -396,7 +403,7 @@ describe("runtime collection configuration", () => {
     "rejects invalid reference source secret patterns: %s",
     (encoded) => {
       expect(
-        parseConfig({ REA_REFERENCE_SECRET_PATTERNS_JSON: encoded }).ok,
+        parseConfig({ MAGNT_REFERENCE_SECRET_PATTERNS_JSON: encoded }).ok,
       ).toBe(false);
     },
   );
@@ -417,7 +424,7 @@ describe("configuration failure diagnostics", () => {
     "accepts Hopper startup deadline %s without changing Ghidra's deadline",
     (value) => {
       expect(
-        parseConfig({ REA_HOPPER_STARTUP_TIMEOUT_MS: value }),
+        parseConfig({ MAGNT_HOPPER_STARTUP_TIMEOUT_MS: value }),
       ).toMatchObject({
         ok: true,
         value: {
@@ -431,13 +438,13 @@ describe("configuration failure diagnostics", () => {
 
   for (const [setting, id, property, invalid] of [
     [
-      "REA_HOPPER_STARTUP_TIMEOUT_MS",
+      "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
       "hopper.startup_timeout_ms",
       "hopperStartupTimeoutMs",
       invalidMilliseconds,
     ],
     [
-      "REA_GHIDRA_STARTUP_TIMEOUT_MS",
+      "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
       "ghidra.startup_timeout_ms",
       "ghidraStartupTimeoutMs",
       [
@@ -480,13 +487,13 @@ describe("configuration failure diagnostics", () => {
     "accepts Swift compile deadline %s without changing Hopper's deadline",
     (value) => {
       expect(
-        parseEnvironmentValues({ REA_SWIFTC_COMPILE_TIMEOUT_MS: value }),
+        parseEnvironmentValues({ MAGNT_SWIFTC_COMPILE_TIMEOUT_MS: value }),
       ).toMatchObject({
         ok: true,
-        value: { REA_SWIFTC_COMPILE_TIMEOUT_MS: Number(value) },
+        value: { MAGNT_SWIFTC_COMPILE_TIMEOUT_MS: Number(value) },
       });
       expect(
-        parseConfig({ REA_SWIFTC_COMPILE_TIMEOUT_MS: value }),
+        parseConfig({ MAGNT_SWIFTC_COMPILE_TIMEOUT_MS: value }),
       ).toMatchObject({
         ok: true,
         value: {
@@ -499,7 +506,7 @@ describe("configuration failure diagnostics", () => {
   it.each(invalidMilliseconds)(
     "rejects malformed Swift compile deadline %j with its setting",
     (value) => {
-      const result = parseConfig({ REA_SWIFTC_COMPILE_TIMEOUT_MS: value });
+      const result = parseConfig({ MAGNT_SWIFTC_COMPILE_TIMEOUT_MS: value });
       if (result.ok) throw new Error("Expected invalid Swift compile deadline");
       expect(projectAnalysisError(result.error)).toMatchObject({
         code: "configuration_invalid",
@@ -507,7 +514,7 @@ describe("configuration failure diagnostics", () => {
         details: {
           settings: [
             {
-              setting: "REA_SWIFTC_COMPILE_TIMEOUT_MS",
+              setting: "MAGNT_SWIFTC_COMPILE_TIMEOUT_MS",
               constraint: expect.any(String),
             },
           ],
@@ -519,8 +526,8 @@ describe("configuration failure diagnostics", () => {
   it.each([
     ["GHIDRA_INSTALL_DIR", "./fixture"],
     ["JAVA_HOME", "./jdk"],
-    ["REA_GHIDRA_NATIVEAOT_JAR", "./missing.jar"],
-    ["REA_IDA_MCP_CONFIG", "./ida-mcp.json"],
+    ["MAGNT_GHIDRA_NATIVEAOT_JAR", "./missing.jar"],
+    ["MAGNT_IDA_MCP_CONFIG", "./ida-mcp.json"],
   ])(
     "names the rejected %s and its absolute-path constraint",
     (setting, value) => {
@@ -555,7 +562,7 @@ describe("JEB MCP timeout configuration", () => {
       value: 900_000,
     });
     expect(
-      parseEnvironmentValues({ REA_JEB_MCP_TIMEOUT_MS: "900000" }).ok,
+      parseEnvironmentValues({ MAGNT_JEB_MCP_TIMEOUT_MS: "900000" }).ok,
     ).toBe(true);
   });
 
@@ -568,7 +575,7 @@ describe("JEB MCP timeout configuration", () => {
         details: {
           settings: [
             {
-              setting: "REA_JEB_MCP_TIMEOUT_MS",
+              setting: "MAGNT_JEB_MCP_TIMEOUT_MS",
               constraint: expect.any(String),
             },
           ],
@@ -603,7 +610,7 @@ describe("Ghidra decompile limit configuration", () => {
       const result = parseConfig(
         value === undefined
           ? {}
-          : { REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: value },
+          : { MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: value },
       );
       if (!result.ok) throw result.error;
       expect(result.value.ghidraDecompileTimeoutSeconds).toBe(expected);
@@ -614,7 +621,7 @@ describe("Ghidra decompile limit configuration", () => {
     "rejects malformed Ghidra decompile limit %j with its setting",
     (value) => {
       const result = parseConfig({
-        REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: value,
+        MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: value,
       });
       if (!result.ok) throw new Error("runtime seed rejected startup");
       const live = runtimeAnalysisConfig(result.value);
@@ -632,7 +639,7 @@ describe("Ghidra decompile limit configuration", () => {
       ).toBeUndefined();
       const boundary = launchAnalysisSetting(
         "ghidra.decompile_timeout_seconds",
-        { REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: value },
+        { MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: value },
       );
       if (boundary.ok) throw new Error("invalid decompile limit was admitted");
     },

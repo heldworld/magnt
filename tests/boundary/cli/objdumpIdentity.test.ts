@@ -17,7 +17,7 @@ cliTest(
         "--format",
         "json",
       ],
-      environment: { REA_OBJDUMP_COMMAND: process.execPath },
+      environment: { MAGNT_OBJDUMP_COMMAND: process.execPath },
     });
 
     expect(result.exitCode).toBe(0);
@@ -36,7 +36,7 @@ cliTest(
 
     const architectures = await cli.run({
       arguments: ["list-objdump-architectures", "--format", "json"],
-      environment: { REA_OBJDUMP_COMMAND: process.execPath },
+      environment: { MAGNT_OBJDUMP_COMMAND: process.execPath },
       input: "",
     });
     expect(architectures.exitCode).toBe(0);
@@ -62,7 +62,7 @@ cliTest(
         "--format",
         "json",
       ],
-      environment: { REA_OBJDUMP_COMMAND: missing },
+      environment: { MAGNT_OBJDUMP_COMMAND: missing },
     });
     expect(failed.exitCode).toBe(1);
     expect(failed.json).toMatchObject({

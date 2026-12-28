@@ -30,7 +30,7 @@ export const encodeFunctionFile = (input: {
   readonly pseudocode: string;
 }) => {
   const commonHeader = [
-    "// rea decompile_all",
+    "// magnt decompile_all",
     `// name: ${headerValue(input.procedure.name ?? "")}`,
     `// address: ${headerValue(input.procedure.address)}`,
     ...bodyLines(input.body),

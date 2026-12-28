@@ -61,7 +61,7 @@ it.for([
     registrations: [{ registration, module: await registration.load() }],
   });
   const complete = async (...words: string[]) =>
-    (await serveInProcessCli(cli, ["--", "rea", ...args, ...words])).stdout;
+    (await serveInProcessCli(cli, ["--", "magnt", ...args, ...words])).stdout;
   const values = formats.split("|");
   expect(await complete("--format", "")).toBe(values.join("\v"));
   expect(await complete("--format=")).toBe(
@@ -87,7 +87,7 @@ cliTest.for([
     expect(help.stdout.includes("--columns")).toBe(tables);
     const complete = async (...words: string[]) => {
       const reply = await cli.run({
-        arguments: ["--", "rea", command, ...words],
+        arguments: ["--", "magnt", command, ...words],
         environment: { COMPLETE: "bash" },
       });
       expect(reply.exitCode, reply.stderr).toBe(0);
@@ -106,7 +106,7 @@ cliTest(
       const reply = await cli.run({
         arguments: [
           "--",
-          "rea",
+          "magnt",
           "--update",
           ...(inline ? ["--format="] : ["--format", ""]),
         ],
@@ -147,15 +147,15 @@ const shell = () =>
 it.for([
   {
     prefix: [],
-    command: "rea",
+    command: "magnt",
     missing: "command",
-    example: "rea <command> --schema",
+    example: "magnt <command> --schema",
   },
   {
     prefix: ["mcp"],
-    command: "rea mcp",
+    command: "magnt mcp",
     missing: "subcommand",
-    example: "rea mcp add --schema",
+    example: "magnt mcp add --schema",
   },
 ])(
   "reports a missing $missing for $command --schema",
@@ -201,8 +201,8 @@ it.for([
   expect(reply.exitCode).toBe(1);
   expect(JSON.parse(reply.stdout)).toMatchObject({
     code: "MCP_MODE_REMOVED",
-    message: expect.stringContaining("rea mcp"),
-    cta: { commands: [{ command: "rea mcp" }] },
+    message: expect.stringContaining("magnt mcp"),
+    cta: { commands: [{ command: "magnt mcp" }] },
   });
 });
 
@@ -240,7 +240,7 @@ cliTest("refuses per-command MCP through the public CLI", async ({ cli }) => {
     expect(reply.exitCode, JSON.stringify(arguments_)).toBe(1);
     expect(reply.json).toMatchObject({
       code: "MCP_MODE_REMOVED",
-      cta: { commands: [{ command: "rea mcp" }] },
+      cta: { commands: [{ command: "magnt mcp" }] },
     });
   }
 });
@@ -254,7 +254,7 @@ cliTest.skipIf(process.platform === "win32")(
     });
     expect(reply.exitCode).toBe(1);
     expect(reply.stdout).toContain("Error (MCP_MODE_REMOVED)");
-    expect(reply.stdout).toContain("rea mcp");
+    expect(reply.stdout).toContain("magnt mcp");
   },
 );
 
@@ -263,11 +263,11 @@ it.for([false, true])(
   (fullOutput) => {
     const render = (tokenCount: boolean) =>
       renderFailure(
-        { code: "MCP_MODE_REMOVED", message: "Use rea mcp" },
+        { code: "MCP_MODE_REMOVED", message: "Use magnt mcp" },
         { command: "doctor", duration: "0ms" },
         {
           description: "Suggested command:",
-          commands: [{ command: "rea mcp" }],
+          commands: [{ command: "magnt mcp" }],
         },
         {
           format: "json",

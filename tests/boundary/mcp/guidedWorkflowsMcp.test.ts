@@ -9,12 +9,12 @@ import { cliTest, type TestCli } from "../../support/cli/cliFixture.js";
 
 const coreFamilies = "session,electron,direct,application,enhanced";
 const compactProfiles = {
-  REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-  REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
 };
 const baseMcp = lazyLocalToolsMcp({
   ...compactProfiles,
-  REA_MCP_TOOL_FAMILIES: coreFamilies,
+  MAGNT_MCP_TOOL_FAMILIES: coreFamilies,
 });
 const artifactRoutes = [
   "inspect_artifact",
@@ -55,7 +55,7 @@ it.each([
       ? baseMcp()
       : connectLocalToolsMcp({
           ...compactProfiles,
-          REA_MCP_TOOL_FAMILIES: coreFamilies + scope,
+          MAGNT_MCP_TOOL_FAMILIES: coreFamilies + scope,
         }));
     if (scope !== ",native" && scope !== ",android") {
       const { prompts } = await client.listPrompts();
@@ -198,7 +198,7 @@ it("reports invalid workflow selections and identifies invalid argument paths", 
 
 it("uses the native prompt scope for tool discovery and rendering", async () => {
   const { client, call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "application",
+    MAGNT_MCP_TOOL_FAMILIES: "application",
   });
   const native = await client.listPrompts();
   expect(native.prompts).toEqual([]);
@@ -224,7 +224,7 @@ it("uses the native prompt scope for tool discovery and rendering", async () => 
 const runCliGuided = (cli: TestCli, arguments_: readonly string[]) =>
   cli.run({
     arguments: ["guided-workflows", ...arguments_, "--json"],
-    environment: { REA_LOG_LEVEL: "silent" },
+    environment: { MAGNT_LOG_LEVEL: "silent" },
   });
 
 const renderCliGuided = (cli: TestCli, workflowId: string, json?: string) =>
@@ -332,7 +332,7 @@ cliTest.for([
       expect(result.json).toMatchObject({
         message: expect.stringMatching(message),
         remediation: {
-          action: expect.stringContaining("rea guided-workflows"),
+          action: expect.stringContaining("magnt guided-workflows"),
         },
       });
       expect(result.json).not.toHaveProperty("recovery");

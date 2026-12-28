@@ -1,7 +1,7 @@
 # .NET single-file bundles
 
-Use `rea inspect-artifact /absolute/path/host --json` to inventory an ordinary
-.NET single-file host and `rea extract-artifact /absolute/path/host --json` to
+Use `magnt inspect-artifact /absolute/path/host --json` to inventory an ordinary
+.NET single-file host and `magnt extract-artifact /absolute/path/host --json` to
 materialize its members into a fresh output directory. For MCP inspection,
 call `inspect_artifact` with the host's absolute `path`, or use a host
 selected through `open_binary`. Open the host before calling
@@ -15,7 +15,7 @@ to retrieve expanded-byte digests. Include `format_metadata` and
 `source_location` when member declarations and stored extents matter. Identity
 fields survive projection, and the complete inspection Evidence stays retained.
 
-REA detects the apphost marker and its preceding header offset from PE, ELF,
+magnt detects the apphost marker and its preceding header offset from PE, ELF,
 and thin Mach-O bytes, regardless of filename. An unbundled apphost's zero
 offset remains an ordinary native artifact. Universal Mach-O slice inventory
 keeps its existing behavior; bundled contents inside slices are not expanded.
@@ -60,7 +60,7 @@ explicitly with the managed tools to establish PE/CLI facts.
 ### Compare a member across compressed and uncompressed hosts
 
 Suppose two version 6 hosts contain the same `sample.dat`, consisting of
-128 ASCII `A` bytes. Run `rea inspect-artifact host.exe --detail complete --json`
+128 ASCII `A` bytes. Run `magnt inspect-artifact host.exe --detail complete --json`
 for each host. In the `inventory_artifact` substep, find the member by
 `logical_path` and match its `artifact_id` to a node.
 
@@ -79,7 +79,7 @@ at the compressed member's source location checks the encoded stream.
 If `inspect-artifact --json` reports that a configuration location
 disagrees with the file table, check the manifest record before looking
 at the JSON contents. In versions 2 and 6, a configuration offset and
-size of zero together leave that location unspecified. Otherwise REA
+size of zero together leave that location unspecified. Otherwise magnt
 requires an uncompressed member with the same offset, size and file
 type (3 for dependencies, 4 for runtime configuration).
 
@@ -105,7 +105,7 @@ selected metadata allowance. Default policy budgets are 16 MiB of
 manifest metadata, 100,000 files, 64 KiB per UTF-8 string, 512 MiB of stored or
 expanded bytes per file, 256 path parts per member, 250,000 distinct in-memory
 path-tree nodes, and 2 GiB of aggregate expanded bytes. The node budget counts
-shared directory prefixes only once. These are REA
+shared directory prefixes only once. These are magnt
 resource policies, not limits imposed by Microsoft's format. Marker scanning
 streams 64 KiB chunks and reuses completed probe facts during extraction;
 ordinary native files without a marker incur one extra
@@ -119,7 +119,7 @@ For example, retry a complete bundle whose manifest exceeds the default with
 `{"artifact_limits":{"dotnet_bundle":{"metadata_bytes":33554432}}}`.
 The CLI accepts the same selection through `--artifact-limits` JSON. Omitted
 fields preserve defaults; errors name the exact selected control, effective
-value and required minimum when known. No REA restart is needed. Summary
+value and required minimum when known. No magnt restart is needed. Summary
 delivery and paging do not change producer admission, and larger reader
 budgets do not raise MCP response or Node representation limits.
 
@@ -132,7 +132,7 @@ therefore fails even though five bytes suffice for the aggregate
 `expanded_bytes` allowance. For this example, use:
 
 ```sh
-rea inspect-artifact ./host --artifact-limits '{"dotnet_bundle":{"member_bytes":7,"expanded_bytes":5}}' --json
+magnt inspect-artifact ./host --artifact-limits '{"dotnet_bundle":{"member_bytes":7,"expanded_bytes":5}}' --json
 ```
 
 If a host ends immediately after a valid entry count, the reader cannot
@@ -173,8 +173,8 @@ as the optional third generator argument to match that template.
 ```bash
 dotnet build scripts/fixtures/dotnet-bundle/BundleFixture.csproj -c Release --configfile scripts/fixtures/dotnet-bundle/NuGet.Config -o /absolute/path/producer -p:BaseIntermediateOutputPath=/absolute/path/producer-obj/
 dotnet /absolute/path/producer/BundleFixture.dll /absolute/path/apphost.exe /absolute/path/absent-bundles-directory
-rea inspect-artifact /absolute/path/absent-bundles-directory/net8-compressed/Probe.exe --json
-rea extract-artifact /absolute/path/absent-bundles-directory/net8-compressed/Probe.exe --json
+magnt inspect-artifact /absolute/path/absent-bundles-directory/net8-compressed/Probe.exe --json
+magnt extract-artifact /absolute/path/absent-bundles-directory/net8-compressed/Probe.exe --json
 ```
 
 The generator writes `oracle.json` beside each host. An independent C#

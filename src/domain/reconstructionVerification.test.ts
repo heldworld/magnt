@@ -114,7 +114,7 @@ const processComparison = (
     unknownTarget("derived-from-linked-evidence"),
     {
       id: "rea-process",
-      name: "REA deterministic process harness",
+      name: "magnt deterministic process harness",
       version: "3",
     },
     {
@@ -139,7 +139,7 @@ const multiSourceProcessComparison = (
     unknownTarget("derived-from-linked-evidence"),
     {
       id: "rea-process",
-      name: "REA deterministic process harness",
+      name: "magnt deterministic process harness",
       version: "3",
     },
     {
@@ -210,7 +210,7 @@ const artifactComparison = (
     unknownTarget("derived-from-linked-evidence"),
     {
       id: "rea-artifact-comparison",
-      name: "REA artifact comparison",
+      name: "magnt artifact comparison",
       version: "1",
     },
     {

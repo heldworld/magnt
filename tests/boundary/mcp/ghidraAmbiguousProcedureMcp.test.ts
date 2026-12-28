@@ -35,7 +35,7 @@ it.each(["compact"] as const)(
                   ),
                 ),
           ),
-        { environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
+        { environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
       ),
     );
     const response = await harness.mcp.callTool({
@@ -99,7 +99,7 @@ it.each(["compact"] as const)(
                   ),
                 ),
           ),
-        { environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
+        { environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
       ),
     );
     const response = await harness.mcp.callTool({

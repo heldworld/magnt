@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Set;
 
 public final class ReaGhidraXtensaLoops extends GhidraScript {
-  static final String REPORT_KEY = "REA Xtensa hardware loops";
+  static final String REPORT_KEY = "magnt Xtensa hardware loops";
   static final String POLICY = "loop-back-v1";
   private static final Set<String> LOOPS = Set.of("loop", "loopgtz", "loopnez");
   private static final int PADDING_BYTES = 3;
@@ -69,7 +69,7 @@ public final class ReaGhidraXtensaLoops extends GhidraScript {
     report.addProperty("loops", loops.size());
     report.addProperty("repeating", repeating);
     currentProgram.getOptions(Program.PROGRAM_INFO).setString(REPORT_KEY, report.toString());
-    println("REA Xtensa hardware loops: loops=" + loops.size() + " repeating=" + repeating);
+    println("magnt Xtensa hardware loops: loops=" + loops.size() + " repeating=" + repeating);
   }
 
   static boolean lacksRepeat(Instruction instruction) {

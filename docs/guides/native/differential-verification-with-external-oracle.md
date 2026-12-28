@@ -6,12 +6,12 @@ models of the same code agree — one practical check is an
 **external, pre-sealed differential oracle**: a corpus that was produced against
 the real binary _before_ the claim was made, compared at byte level with zero
 tolerance. This guide shows how to apply that pattern to a native binary after
-using REA's analysis workflow, using a public, MIT-licensed worked example.
+using magnt's analysis workflow, using a public, MIT-licensed worked example.
 
 It does **not** certify any analysis, prove correctness of any tool, or replace
-REA's own verification discipline. The example targets GNU coreutils 9.10 on
+magnt's own verification discipline. The example targets GNU coreutils 9.10 on
 Linux x64. The standalone harness requires `gcc`, `sha256sum` and the pinned
-oracle files; the REA steps also require [REA](../../getting-started/installation.md)
+oracle files; the magnt steps also require [magnt](../../getting-started/installation.md)
 and a configured [Ghidra provider](../../providers/ghidra-provider.md).
 
 The measurements below are the author's historical reports, not independent
@@ -45,7 +45,7 @@ as runtime oracles:
 The corpus and matrices are synthetic; no GNU code is redistributed. The
 native binary is used read-only at oracle time.
 
-## Step 1 — Seal the target and open it with REA
+## Step 1 — Seal the target and open it with magnt
 
 Hash the target before any analysis and pin the observation:
 
@@ -56,14 +56,14 @@ sha256sum /usr/bin/wc /usr/bin/ls
 Compare those hashes with the archived targets below. A different binary is
 a different target; the reported results do not transfer to it.
 
-Then obtain REA's composed overview on the hashes above. The author observed
-the following on Linux x64 with Ghidra 12.1.4 on 2026-11-13. Current REA admits
+Then obtain magnt's composed overview on the hashes above. The author observed
+the following on Linux x64 with Ghidra 12.1.4 on 2026-11-13. Current magnt admits
 Ghidra 12.x (>=12.2) and rejects 12.1.4, so use a supported installation for a
 fresh run; the results below remain the historical report:
 
 ```sh
-rea analyze /usr/bin/wc --provider ghidra --detail complete --json
-rea analyze /usr/bin/ls --provider ghidra --detail complete --json
+magnt analyze /usr/bin/wc --provider ghidra --detail complete --json
+magnt analyze /usr/bin/ls --provider ghidra --detail complete --json
 ```
 
 Author-reported output (your counts may differ by Ghidra version; they are evidence,
@@ -83,7 +83,7 @@ of undefined strings, not identification of the interesting function, not
 semantic equivalence of anything.
 
 Neither run identifies which procedure is `filenvercmp` — the binary is
-stripped, and REA does not invent symbol names. REA's Evidence tells you what
+stripped, and magnt does not invent symbol names. magnt's Evidence tells you what
 Ghidra's default analyzer recovered; it is a starting inventory, not a verdict.
 
 ## Step 2 — Reproduce the external oracle
@@ -125,23 +125,23 @@ The reusable pattern, whatever the claim:
 
 ## What is established, and what is not
 
-- Established by direct observation on the author's host: the REA runs above.
+- Established by direct observation on the author's host: the magnt runs above.
 - Reported by the author for this public package (MIT): differential agreement between the
   reconstructed C code and the native binaries over the sealed corpora, in the
   stated locales — with the limits stated there (no CJK wide-char modeling;
   `-m` ≡ `-c` observed only in `LC_ALL=C`; no third-party verification yet).
-- Not established: that REA produced these numbers inside the Evidence as
+- Not established: that magnt produced these numbers inside the Evidence as
   ground truth; that either reconstruction is production-fit; that the method
   generalizes to arbitrary binaries; that anything in this package validates
-  or is endorsed by the REA project.
-- Not claimed: "REA verified", "PASS", or any warranty of correctness for
+  or is endorsed by the magnt project.
+- Not claimed: "magnt verified", "PASS", or any warranty of correctness for
   downstream use of either binary or reconstruction.
 
 ## References
 
 - Package: [rxre-cleanroom at the pinned revision](https://github.com/LexLuthorPrimero/rxre-cleanroom/tree/fe3c6f70af5381edd640278ce45670da87721de9) (MIT)
 - Blind verification call: https://github.com/LexLuthorPrimero/rxre-cleanroom/issues/1
-- Local REA profile observed for this guide: Linux x64, Ghidra 12.1.4 via
-  `rea analyze` (2026-11-13), shipped Evidence `ev_31489fcb…` and `ev_549e4736…`
+- Local magnt profile observed for this guide: Linux x64, Ghidra 12.1.4 via
+  `magnt analyze` (2026-11-13), shipped Evidence `ev_31489fcb…` and `ev_549e4736…`
 - This guide's companion proposal: LexLuthorPrimero's RXRE work
   (differential method, seal-before-reveal)

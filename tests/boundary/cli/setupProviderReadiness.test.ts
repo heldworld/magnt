@@ -25,8 +25,8 @@ cliTest.skipIf(process.platform === "win32").for(["blocked", "ready"] as const)(
         USERPROFILE: home,
         HOPPER_LAUNCHER_PATH: join(root, "missing-hopper"),
         GHIDRA_INSTALL_DIR: join(root, "missing-ghidra"),
-        REA_KUNA_COMMAND: command,
-        REA_KUNA_CACHE_DIR: cachePath,
+        MAGNT_KUNA_COMMAND: command,
+        MAGNT_KUNA_CACHE_DIR: cachePath,
       },
     });
     expect(result.exitCode, result.stderr).toBe(0);

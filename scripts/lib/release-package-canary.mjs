@@ -36,7 +36,7 @@ export async function installCanaryPackage(
       maxBuffer: 16 * 1024 * 1024,
     },
   );
-  return join(prefix, "node_modules", "rea-agents");
+  return join(prefix, "node_modules", "magnt");
 }
 
 export async function verifyInstalledCanaryPackage(
@@ -48,11 +48,11 @@ export async function verifyInstalledCanaryPackage(
   const installed = JSON.parse(
     await readFile(join(packageRoot, "package.json"), "utf8"),
   );
-  if (installed.name !== "rea-agents" || installed.version !== version)
+  if (installed.name !== "magnt" || installed.version !== version)
     throw new Error(
-      `Installed package identity is ${installed.name}@${installed.version}, expected rea-agents@${version}`,
+      `Installed package identity is ${installed.name}@${installed.version}, expected magnt@${version}`,
     );
-  const launcher = join(packageRoot, "scripts", "rea.mjs");
+  const launcher = join(packageRoot, "scripts", "magnt.mjs");
   for (const option of ["--help", "--llms"])
     await commands.exec(process.execPath, [launcher, option], {
       cwd: workspace,

@@ -65,7 +65,7 @@ export const assertArtifactCommandPath = async (
         systemCode,
         failureOptions,
       );
-    throw new ProviderAdapterError("rea", operation, {
+    throw new ProviderAdapterError("magnt", operation, {
       ...failureOptions,
       diagnostics: {
         path: selected.invocationPath,

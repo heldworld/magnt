@@ -992,7 +992,7 @@ export class GhidraClient {
         ...(cause instanceof GhidraCheckpointSupersededError
           ? {
               remediationAction:
-                "Another REA session saved this target's Ghidra checkpoint first, so this session's Program edits were not saved and the current checkpoint is unchanged. Closing the target again discards those edits and releases the session; then reopen the target and reapply them.",
+                "Another magnt session saved this target's Ghidra checkpoint first, so this session's Program edits were not saved and the current checkpoint is unchanged. Closing the target again discards those edits and releases the session; then reopen the target and reapply them.",
             }
           : cause instanceof GhidraCheckpointBusyError
             ? {
@@ -1548,7 +1548,7 @@ export class GhidraClient {
                 cause instanceof GhidraCheckpointSupersededError ||
                   cause instanceof GhidraCheckpointBusyError
                   ? cause.message
-                  : "Initial Ghidra checkpoint could not be saved; check REA_GHIDRA_CHECKPOINT_DIR and reopen the target",
+                  : "Initial Ghidra checkpoint could not be saved; check MAGNT_GHIDRA_CHECKPOINT_DIR and reopen the target",
                 cause,
               ),
           deadline,

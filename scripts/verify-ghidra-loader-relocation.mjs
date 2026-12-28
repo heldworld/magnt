@@ -99,7 +99,7 @@ const fixtureDirectory = fileURLToPath(
   new URL("../tests/conformance/ghidra", import.meta.url),
 );
 const bridge = join(bridgeDirectory, "ReaGhidraBridge.java");
-const compiler = process.env.REA_CC ?? "cc";
+const compiler = process.env.MAGNT_CC ?? "cc";
 let supervisor;
 let report;
 workspaceFixture.releaseAfter(async () => {
@@ -152,7 +152,7 @@ await withVerifierFixture(workspaceFixture, async () => {
   const output = `${snapshot.stdout.text}\n${snapshot.stderr.text}`;
   assert.equal(snapshot.exitCode, 0, output);
   const matches = [
-    ...output.matchAll(/REA_LOADER_RELOCATION_PROBE_JSON (\{[^\r\n]*\})/gu),
+    ...output.matchAll(/MAGNT_LOADER_RELOCATION_PROBE_JSON (\{[^\r\n]*\})/gu),
   ];
   assert.equal(matches.length, 1, output);
   report = JSON.parse(matches[0][1]);

@@ -1,6 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { realpath } from "node:fs/promises";
+import {
+  appendFile,
+  mkdir,
+  readFile,
+  rm,
+  writeFile,
+  realpath,
+} from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 import { z } from "zod";
@@ -228,9 +234,7 @@ const summary = [
   ...shadowNotes,
   `Skipped test modules: ${skippedFiles.length}. Their skip reasons and required coverage are not established by this report.`,
   ...(macosOnlySelection
-    ? [
-        "Every selected module is gated to macOS; the selected macOS lane runs them.",
-      ]
+    ? ["Every selected module is gated to macOS; full qualification runs them."]
     : []),
   ...(windowsTestFiles.length
     ? [

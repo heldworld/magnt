@@ -20,8 +20,8 @@ export default class TestProgressReporter {
   /** @param {import("vitest/node").Vitest} context */
   onInit(context) {
     // Nested Vitest runs must not write to the parent shard's journal.
-    this.#journal = process.env.REA_SHARD_JOURNAL;
-    delete process.env.REA_SHARD_JOURNAL;
+    this.#journal = process.env.MAGNT_SHARD_JOURNAL;
+    delete process.env.MAGNT_SHARD_JOURNAL;
     context.onClose(() => this.#stop());
   }
 

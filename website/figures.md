@@ -1,4 +1,4 @@
-# REA website figures
+# magnt website figures
 
 > A good website is like a good paper: easy to follow, clear and concise, with a clean, refined presentation.
 >
@@ -10,7 +10,7 @@ the current SVG source for published labels.
 
 The published diagrams are SVG source assets:
 
-- `public/assets/figures/rea-investigation-flow.svg` — 1774 × 887 viewBox.
+- `public/assets/figures/magnt-investigation-flow.svg` — 1774 × 887 viewBox.
 - `public/assets/figures/dx-ball-sound-pan-investigation.svg` — 1774 × 887 viewBox.
 - `public/assets/figures/th04-bullet-ring.svg` — 1000 × 520 viewBox.
 - `public/assets/figures/analyst-thinking.svg` — 160 × 120 viewBox.
@@ -18,21 +18,21 @@ The published diagrams are SVG source assets:
 Two original layout references were generated with the built-in image generation
 tool and reviewed visually. Their prompts are retained below. The final SVGs
 preserve the white background, charcoal/slate/blue palette and layout while
-using REA as the reader-facing subject. Provider details remain in configuration
+using magnt as the reader-facing subject. Provider details remain in configuration
 guides and the evidence provenance document. The SVGs keep text sharp when
 zoomed and can be maintained without committing raster binaries.
 
-The REA figure shows the agent's question, inspection through REA, evidence and
+The magnt figure shows the agent's question, inspection through magnt, evidence and
 follow-up work. The DX-Ball figure shows the ordered input/arithmetic evidence,
 the maintained C and separate execution/compiler checks. Recorded tool requests,
 instruction excerpts and decoded byte reads appear as HTML text in the case
-study; source reconstruction is the agent's work informed by REA results.
+study; source reconstruction is the agent's work informed by magnt results.
 
 ## TH04 figure
 
 The TH04 figure is drawn directly as SVG from the byte-angle formula. It uses
 16 bullets, zero template rotation and illustrative player direction 40, with
-clockwise screen coordinates. The HTML overview separates REA's original-code
+clockwise screen coordinates. The HTML overview separates magnt's original-code
 inspection from the reconstruction project's C++ and compiler replay. No
 image generation or game screenshot is used for this mathematical figure.
 
@@ -46,7 +46,7 @@ rendering at desktop and mobile widths.
 ## Sharing preview
 
 The default preview uses the pixel wordmark, disassembly, decompiled function,
-hex dump and agent workflow panels from `artwork/rea-social-preview.png`, a
+hex dump and agent workflow panels from `artwork/magnt-social-preview.png`, a
 1200 × 630 source. Sharing sites cache previews by URL, so publish a replaced
 default preview under a new file name in `assets/`.
 The Aegis card uses the demo’s 59-second input, block 1 and code 287082.
@@ -57,14 +57,14 @@ generated PNGs at feed width before publishing.
 ## RL environment workflow
 
 The RL environment guide uses the shared semantic HTML flow: record a test app,
-build tools and local data with REA, then run the exported environment with
+build tools and local data with magnt, then run the exported environment with
 AgentEnv. Labels distinguish environment building from task grading and training.
-The homepage links to the same guide and the announcement video. Source and
+The homepage links to the same guide. Source and
 verification scope are in [evidence/rl-environments.md](evidence/rl-environments.md).
 
 ## README showcases
 
-`docs/assets/rea-showcases.svg` and `docs/assets/rea-showcases-dark.svg` redraw
+`docs/assets/magnt-showcases.svg` and `docs/assets/magnt-showcases-dark.svg` redraw
 the three showcase illustrations as flat SVG, one file per colour scheme. Every
 README edition picks one with a `<picture>` element and a
 `prefers-color-scheme: dark` source, as the star-history chart does. Keep the
@@ -82,14 +82,14 @@ analyst thoughts: decode operator branches, trace arithmetic calls, then name
 the percentage rule. The small analyst illustration is authored SVG; the
 thought bubbles, findings and labels are selectable HTML. The thoughts
 illustrate the analysis rather than reproduce a recorded conversation. The
-agent side asks the same question and separates REA's evidence from the
+agent side asks the same question and separates magnt's evidence from the
 agent's explanation. Keep those roles and the instruction highlights aligned
 when changing a step.
 
 The homepage explains reverse engineering before the worked examples. Each
 example opens with its goal and reason for inspecting the program. A selected
-highlight marks the intended result; the “REA returned” block identifies the
-evidence. The flows label REA's inspection and the agent's interpretation or
+highlight marks the intended result; the “magnt returned” block identifies the
+evidence. The flows label magnt's inspection and the agent's interpretation or
 reconstruction explicitly. Preserve this context when moving a demo.
 
 The dinosaur sequence uses an HTML flow: inspect the loaded script, rebuild the
@@ -142,7 +142,7 @@ disclosure. Their provenance is documented in
 DownUnderCTF 2023's masked-squares flag checker. The original encoded mask is
 `-21, +1, -14, 0`: expand it to 36 cells, highlight zero-based cell 21 and
 compare its code with the recorded target 55 (`7`). Labels and selected cells
-come from the fresh REA byte reads documented in
+come from the fresh magnt byte reads documented in
 [evidence/ctf-masked-squares.md](evidence/ctf-masked-squares.md).
 
 The diagram is maintained as SVG source using the shared blue/gray palette.

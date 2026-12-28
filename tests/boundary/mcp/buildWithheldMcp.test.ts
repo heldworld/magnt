@@ -32,8 +32,8 @@ import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
 const HOME = "/home/ada";
 const SETTINGS = ".config/notes/settings.ini";
-const VARIABLE = "REA_NOTES_CONFIG_NOTES_SETTINGS_INI";
-const HANDLE = "rea-notes-config-notes-settings-ini";
+const VARIABLE = "MAGNT_NOTES_CONFIG_NOTES_SETTINGS_INI";
+const HANDLE = "magnt-notes-config-notes-settings-ini";
 const FAKE_KEY_BODY =
   "Zm9yLXRlc3RzLW9ubHktbm90LWEta2V5LXRoaXMtaXMtbWFkZS11cC1ieS1yZWEtdGVzdHMtMDAwMDAwMDAwMDAwMDAwMDAw";
 const KEY_INI = `[KeeShare]\nOwn="<?xml version=\\"1.0\\"?><KeeShare><PrivateKey>MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQ${FAKE_KEY_BODY}</PrivateKey></KeeShare>"\n`;
@@ -120,7 +120,7 @@ const sha256 = (text: string) =>
 
 it("withholds a file the agent names, keeps its bytes in a secret file only the person reads, and supplies it to a witness", async () => {
   const config = await createTestTempDirectory("xdg-config-");
-  const { client, rea } = await buildCaptureFakes({
+  const { client, magnt } = await buildCaptureFakes({
     serverEnv: { XDG_CONFIG_HOME: config },
     exportArgs: ["--withhold-path", SETTINGS],
   });
@@ -135,13 +135,13 @@ it("withholds a file the agent names, keeps its bytes in a secret file only the 
     { file: SETTINGS, variable: VARIABLE, handle: HANDLE },
   ]);
   const argv =
-    ((await rea.notes("calls.jsonl")) as { argv: string[] }[]).at(-1)?.argv ??
+    ((await magnt.notes("calls.jsonl")) as { argv: string[] }[]).at(-1)?.argv ??
     [];
   expect(argv).toEqual(
     expect.arrayContaining(["--withhold-path", SETTINGS, "--withheld-copy"]),
   );
   const value = Buffer.from("[ui]\nwrap=false\n").toString("base64");
-  const file = join(config, "rea", "build-secrets", HANDLE);
+  const file = join(config, "magnt", "build-secrets", HANDLE);
   expect(await readFile(file, "utf8")).toBe(value);
   expect((await stat(file)).mode & 0o777).toBe(0o600);
   expect(JSON.stringify(result)).not.toContain(value);
@@ -203,10 +203,10 @@ it("reports the published bundle and completed handle if a later withheld file c
     },
   };
   const config = await createTestTempDirectory("xdg-config-");
-  const secrets = join(config, "rea", "build-secrets");
+  const secrets = join(config, "magnt", "build-secrets");
   await mkdir(secrets, { recursive: true, mode: 0o700 });
   await writeFile(
-    join(secrets, "rea-notes-config-notes-second-ini"),
+    join(secrets, "magnt-notes-config-notes-second-ini"),
     "YW5vdGhlci12YWx1ZQ==",
     { mode: 0o600 },
   );
@@ -249,7 +249,7 @@ it("reports the published bundle and completed handle if a later withheld file c
       },
     });
     const facts = JSON.stringify(error);
-    expect(facts).toContain("rea-notes-config-notes-second-ini-2");
+    expect(facts).toContain("magnt-notes-config-notes-second-ini-2");
     expect(facts).not.toContain(secondContent);
     expect(await readdir(directory)).not.toEqual([]);
   } finally {
@@ -259,7 +259,7 @@ it("reports the published bundle and completed handle if a later withheld file c
 
 it("keeps a later build's withheld bytes under a handle of their own, leaving an earlier build's secret as it was", async () => {
   const config = await createTestTempDirectory("xdg-config-");
-  const folder = join(config, "rea", "build-secrets");
+  const folder = join(config, "magnt", "build-secrets");
   await mkdir(folder, { recursive: true, mode: 0o700 });
   const earlier = Buffer.from("[ui]\nwrap=true\n").toString("base64");
   await writeFile(join(folder, HANDLE), earlier, { mode: 0o600 });
@@ -293,7 +293,7 @@ it("records the person's consent, seeds withheld state only with it, and passes 
     checkpoint("pre-sign-in", "request", [], []),
     checkpoint("post-sign-in", "request", [], []),
   ];
-  const { client, rea } = await buildCaptureFakes({
+  const { client, magnt } = await buildCaptureFakes({
     recorded: recordedWith("[ui]\nwrap=false\n", signIn),
   });
   const id = await startBuildComputer(client, REQUEST);
@@ -310,7 +310,7 @@ it("records the person's consent, seeds withheld state only with it, and passes 
     "post-sign-in",
   ];
   const calls = async () =>
-    (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+    (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect((await calls()).at(-1)?.argv).toEqual(expect.arrayContaining(window));
 
   const refused = await exportTo(client, id, { seed_sign_in: true });
@@ -340,7 +340,7 @@ it("records the person's consent, seeds withheld state only with it, and passes 
   const written = argv[argv.indexOf("--consent") + 1] ?? "";
   const consent = JSON.parse(
     await readFile(
-      isAbsolute(written) ? written : join(rea.home, written),
+      isAbsolute(written) ? written : join(magnt.home, written),
       "utf8",
     ),
   ) as { consents: unknown[] };

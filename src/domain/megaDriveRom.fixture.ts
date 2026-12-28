@@ -51,7 +51,7 @@ export const megaDriveRom = (build: MegaDriveRomBuild = {}): Buffer => {
   for (let index = 2; index < 64; index += 1)
     image.writeUInt32BE(0x1000 + index * 4, index * 4);
   writeAscii(image, 0x100, 16, build.system ?? "SEGA MEGA DRIVE");
-  writeAscii(image, 0x110, 16, build.copyright ?? "(C)REA 2026.11");
+  writeAscii(image, 0x110, 16, build.copyright ?? "(C)magnt 2026.11");
   writeAscii(image, 0x120, 48, build.domesticTitle ?? "SYNTHETIC DOMESTIC");
   writeAscii(image, 0x150, 48, build.overseasTitle ?? "SYNTHETIC OVERSEAS");
   writeAscii(image, 0x180, 12, build.serial ?? "GM 00000000");

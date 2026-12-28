@@ -28,8 +28,12 @@ const connect = (server: EvidenceMcpServer) =>
 it("keeps independent server budgets for successful results and oversized errors after environment mutation", async () => {
   const smallBudget = STDIO_DEFAULT_MAX_BUFFER_SIZE;
   const largeBudget = 2 * smallBudget;
-  const smallEnvironment = { REA_MCP_MAX_RESPONSE_BYTES: String(smallBudget) };
-  const largeEnvironment = { REA_MCP_MAX_RESPONSE_BYTES: String(largeBudget) };
+  const smallEnvironment = {
+    MAGNT_MCP_MAX_RESPONSE_BYTES: String(smallBudget),
+  };
+  const largeEnvironment = {
+    MAGNT_MCP_MAX_RESPONSE_BYTES: String(largeBudget),
+  };
   const payload = "x".repeat(3 * 1024 * 1024);
   const analysis = {
     execute: () =>
@@ -48,23 +52,23 @@ it("keeps independent server budgets for successful results and oversized errors
       ),
   };
 
-  vi.stubEnv("REA_MCP_MAX_RESPONSE_BYTES", String(largeBudget));
+  vi.stubEnv("MAGNT_MCP_MAX_RESPONSE_BYTES", String(largeBudget));
   const small = createServer(
     { kind: "fixed", analysis },
     {
       environment: smallEnvironment,
     },
   );
-  vi.stubEnv("REA_MCP_MAX_RESPONSE_BYTES", String(smallBudget));
+  vi.stubEnv("MAGNT_MCP_MAX_RESPONSE_BYTES", String(smallBudget));
   const large = createServer(
     { kind: "fixed", analysis },
     {
       environment: largeEnvironment,
     },
   );
-  smallEnvironment.REA_MCP_MAX_RESPONSE_BYTES = "invalid-after-selection";
-  largeEnvironment.REA_MCP_MAX_RESPONSE_BYTES = String(smallBudget);
-  vi.stubEnv("REA_MCP_MAX_RESPONSE_BYTES", "invalid-ambient-after-selection");
+  smallEnvironment.MAGNT_MCP_MAX_RESPONSE_BYTES = "invalid-after-selection";
+  largeEnvironment.MAGNT_MCP_MAX_RESPONSE_BYTES = String(smallBudget);
+  vi.stubEnv("MAGNT_MCP_MAX_RESPONSE_BYTES", "invalid-ambient-after-selection");
 
   const diagnostic = "observed failure ".repeat(
     Math.ceil((smallBudget + 65536) / 17),
@@ -147,10 +151,10 @@ it("keeps independent server budgets for successful results and oversized errors
 
 it("keeps the selected input and response budgets on replacement servers after optional loading", async () => {
   const selected = {
-    REA_MCP_MAX_INPUT_ELEMENTS: "6",
-    REA_MCP_MAX_RESPONSE_BYTES: String(2 * STDIO_DEFAULT_MAX_BUFFER_SIZE),
-    REA_BROWSER_EXECUTABLE: "/selected/browser",
-    REA_LOG_LEVEL: "silent",
+    MAGNT_MCP_MAX_INPUT_ELEMENTS: "6",
+    MAGNT_MCP_MAX_RESPONSE_BYTES: String(2 * STDIO_DEFAULT_MAX_BUFFER_SIZE),
+    MAGNT_BROWSER_EXECUTABLE: "/selected/browser",
+    MAGNT_LOG_LEVEL: "silent",
   };
   const observed: EvidenceMcpServer[] = [];
   const selectedDeliveries = new Set<EvidenceMcpServer["delivery"]>();
@@ -160,20 +164,20 @@ it("keeps the selected input and response budgets on replacement servers after o
     finishClose = resolve;
   });
   vi.stubEnv(
-    "REA_MCP_MAX_RESPONSE_BYTES",
+    "MAGNT_MCP_MAX_RESPONSE_BYTES",
     String(STDIO_DEFAULT_MAX_BUFFER_SIZE),
   );
-  vi.stubEnv("REA_MCP_MAX_INPUT_ELEMENTS", "7");
+  vi.stubEnv("MAGNT_MCP_MAX_INPUT_ELEMENTS", "7");
   const code = await run({
     env: selected,
     loadOptionalProviders: async () => {
-      selected.REA_MCP_MAX_INPUT_ELEMENTS = "7";
-      selected.REA_MCP_MAX_RESPONSE_BYTES = "invalid-after-start";
-      selected.REA_BROWSER_EXECUTABLE = "/mutated/browser";
+      selected.MAGNT_MCP_MAX_INPUT_ELEMENTS = "7";
+      selected.MAGNT_MCP_MAX_RESPONSE_BYTES = "invalid-after-start";
+      selected.MAGNT_BROWSER_EXECUTABLE = "/mutated/browser";
       return {};
     },
     createServer: (source, options) => {
-      expect(options?.environment?.REA_BROWSER_EXECUTABLE).toBe(
+      expect(options?.environment?.MAGNT_BROWSER_EXECUTABLE).toBe(
         "/selected/browser",
       );
       expect(Object.isFrozen(options?.environment)).toBe(true);

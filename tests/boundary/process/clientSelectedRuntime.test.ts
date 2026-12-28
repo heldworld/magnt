@@ -101,7 +101,7 @@ it("expects the catalog the selected runtime declares", async () => {
     fixture.assertNames(["analyze_javascript_application", "binary_session"]),
   ).not.toThrow();
   expect(() => fixture.assertNames(["analyze_javascript_application"])).toThrow(
-    "exactly the configured REA catalog",
+    "exactly the configured magnt catalog",
   );
 });
 
@@ -112,7 +112,7 @@ it("names the runtime and module when a selected runtime lacks a contract export
       "TOOL_CONTRACTS",
     ]),
   ).rejects.toThrow(
-    `Selected REA runtime ${root} has no TOOL_CONTRACTS export in dist/contracts/toolContracts.js`,
+    `Selected magnt runtime ${root} has no TOOL_CONTRACTS export in dist/contracts/toolContracts.js`,
   );
 });
 

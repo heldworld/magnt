@@ -150,13 +150,13 @@ describe("project-scoped Amp registration launcher", () => {
     ]) {
       const result = spawnSync(
         process.execPath,
-        [resolve("scripts/rea.mjs"), ...args],
+        [resolve("scripts/magnt.mjs"), ...args],
         {
           cwd: workingDirectory,
           env: {
             PATH: process.env.PATH ?? "",
             HOME: home,
-            REA_LOG_LEVEL: "silent",
+            MAGNT_LOG_LEVEL: "silent",
           },
           encoding: "utf8",
           timeout: 60_000,
@@ -179,7 +179,7 @@ describe("project-scoped Amp registration launcher", () => {
   });
 });
 
-describe("command option values spelled like REA's own flags", () => {
+describe("command option values spelled like magnt's own flags", () => {
   const valueFlags = (command: string) =>
     command === "capture"
       ? new Set(["--argument", "--output", "-a"])
@@ -229,7 +229,7 @@ describe("command option values spelled like REA's own flags", () => {
     });
   });
 
-  it("still reads REA's flags after boolean options, without a value flag table, and for other commands", () => {
+  it("still reads magnt's flags after boolean options, without a value flag table, and for other commands", () => {
     expect(parse(["capture", "--verbose", "--help"]).flags).toEqual(
       new Set(["--help"]),
     );
@@ -251,14 +251,14 @@ describe("command option values spelled like REA's own flags", () => {
   });
 });
 
-describe("one-shot command option values spelled like REA's own flags", () => {
-  it("passes them to the command instead of answering with REA's version or help", async () => {
+describe("one-shot command option values spelled like magnt's own flags", () => {
+  it("passes them to the command instead of answering with magnt's version or help", async () => {
     const home = await createTestTempDirectory("rea-option-value-home-");
     for (const value of ["--version", "--help", "-h", "--schema", "--json"]) {
       const result = spawnSync(
         process.execPath,
         [
-          resolve("scripts/rea.mjs"),
+          resolve("scripts/magnt.mjs"),
           "instrument-with-frida",
           "attach",
           "71",
@@ -272,7 +272,7 @@ describe("one-shot command option values spelled like REA's own flags", () => {
           env: {
             PATH: process.env.PATH ?? "",
             HOME: home,
-            REA_LOG_LEVEL: "silent",
+            MAGNT_LOG_LEVEL: "silent",
           },
           encoding: "utf8",
           timeout: 60_000,

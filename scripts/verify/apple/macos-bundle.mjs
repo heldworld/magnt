@@ -165,11 +165,11 @@ await withVerifierCleanup(async () => {
       `${format} bundle roles drifted`,
     );
     assert.deepEqual(observed.privileged_helpers, [
-      "Contents/Library/LaunchServices/com.example.rea.helper",
+      "Contents/Library/LaunchServices/com.example.magnt.helper",
     ]);
     assert.deepEqual(observed.launchd_plists, [
-      "agent:Contents/Library/LaunchAgents/com.example.rea.agent.plist",
-      "daemon:Contents/Library/LaunchDaemons/com.example.rea.helper.plist",
+      "agent:Contents/Library/LaunchAgents/com.example.magnt.agent.plist",
+      "daemon:Contents/Library/LaunchDaemons/com.example.magnt.helper.plist",
     ]);
     assert.deepEqual(observed.helpers, ["Contents/Helpers/rea-tool"]);
     assert.ok(

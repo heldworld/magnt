@@ -34,7 +34,7 @@ it("forwards specification paths from the selected environment", () => {
   process.env.SLEIGHHOME = "/ambient/sleigh";
   const configured = readKunaConfiguration(
     {
-      REA_KUNA_COMMAND: "/opt/kuna/kuna",
+      MAGNT_KUNA_COMMAND: "/opt/kuna/kuna",
       HOME: "/home/analyst",
       KUNA_SPECS: "/caller/specs",
       SLEIGHHOME: "/caller/sleigh",
@@ -50,7 +50,7 @@ it("forwards specification paths from the selected environment", () => {
   expect(env).toMatchObject({
     KUNA_SPECS: "/caller/specs",
     SLEIGHHOME: "/caller/sleigh",
-    HOME: "/home/analyst/.cache/rea/kuna/home",
+    HOME: "/home/analyst/.cache/magnt/kuna/home",
     NO_COLOR: "1",
   });
 });
@@ -58,7 +58,7 @@ it("forwards specification paths from the selected environment", () => {
 it("resolves a relative specification path from the working directory", () => {
   const configured = readKunaConfiguration(
     {
-      REA_KUNA_COMMAND: "/opt/kuna/kuna",
+      MAGNT_KUNA_COMMAND: "/opt/kuna/kuna",
       HOME: "/home/analyst",
       KUNA_SPECS: "relative/specs",
     },
@@ -77,7 +77,7 @@ it("omits specification variables the selected environment did not set", () => {
   process.env.SLEIGHHOME = "/ambient/sleigh";
   const configured = readKunaConfiguration(
     {
-      REA_KUNA_COMMAND: "/opt/kuna/kuna",
+      MAGNT_KUNA_COMMAND: "/opt/kuna/kuna",
       HOME: "/home/analyst",
       KUNA_SPECS: "",
     },

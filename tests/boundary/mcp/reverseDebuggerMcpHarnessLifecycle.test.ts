@@ -23,7 +23,7 @@ const selectedProviderFiles = async () => {
 };
 
 const providerOptions = (provider: string, close: () => Promise<void>) => ({
-  environment: { REA_RIZIN_COMMAND: provider },
+  environment: { MAGNT_RIZIN_COMMAND: provider },
   adbDeviceAnalysis: {
     inspectAvailability: async () => ({
       status: "available" as const,

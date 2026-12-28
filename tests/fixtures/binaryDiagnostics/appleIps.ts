@@ -35,7 +35,7 @@ export const appleIpsMetadataLine = (
     bug_type: options.bugType ?? "309",
     os_version: "macOS 15.0 (24A335)",
     roots_installed: 0,
-    bundleID: "test.rea.fixture",
+    bundleID: "test.magnt.fixture",
     incident_id: "AAAA-BBBB",
     name: options.procName ?? "rea-crash-fixture",
   });

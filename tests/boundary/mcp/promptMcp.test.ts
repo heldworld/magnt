@@ -390,7 +390,7 @@ describe("guided prompt family scope", () => {
     const client = await connect(
       createServer(
         { kind: "session", session },
-        { environment: { ...process.env, REA_MCP_TOOL_FAMILIES: "session" } },
+        { environment: { ...process.env, MAGNT_MCP_TOOL_FAMILIES: "session" } },
       ),
     );
     retainPromptResources(session);

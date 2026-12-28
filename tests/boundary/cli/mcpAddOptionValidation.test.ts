@@ -14,7 +14,7 @@ import { cliTest, type TestCli } from "../../support/cli/cliFixture.js";
 import { registrationEnvironment } from "../../support/cli/registrationEnvironment.js";
 
 const isolatedRegistration = async (cli: TestCli) => {
-  const home = await createTestTempDirectory("rea-mcp-add-validation-");
+  const home = await createTestTempDirectory("magnt-mcp-add-validation-");
   const environment = await registrationEnvironment(home);
   return {
     home,
@@ -85,7 +85,7 @@ cliTest(
     const { run, settingsPath } = await isolatedRegistration(cli);
     const directory = dirname(settingsPath);
     const original =
-      '{"amp.mcpServers":{"rea":{"command":"old","env":{"KEEP":"1"}}},"theme":"dark"}\n';
+      '{"amp.mcpServers":{"magnt":{"command":"old","env":{"KEEP":"1"}}},"theme":"dark"}\n';
     await mkdir(directory, { recursive: true });
     await writeFile(settingsPath, original);
     const before = await stat(settingsPath);
@@ -114,21 +114,23 @@ cliTest(
     });
     expect(JSON.parse(await readFile(settingsPath, "utf8"))).toEqual({
       "amp.mcpServers": {
-        rea: { command: "node", args: ["--version"], env: { KEEP: "1" } },
+        magnt: { command: "node", args: ["--version"], env: { KEEP: "1" } },
       },
       theme: "dark",
     });
-    expect(await readFile(`${settingsPath}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${settingsPath}.magnt.backup`, "utf8")).toBe(
+      original,
+    );
   },
 );
 
 cliTest(
   "mcp add never takes a launcher or client from beyond a global output option",
   async ({ cli }) => {
-    const home = await createTestTempDirectory("rea-mcp-flag-gap-");
+    const home = await createTestTempDirectory("magnt-mcp-flag-gap-");
     const environment = await registrationEnvironment(home);
     const path = join(home, ".cursor", "mcp.json");
-    const original = '{"mcpServers":{"rea":{"command":"keep"}}}';
+    const original = '{"mcpServers":{"magnt":{"command":"keep"}}}';
     await mkdir(dirname(path));
     await writeFile(path, original);
     const run = (args: string[]) =>
@@ -163,7 +165,7 @@ cliTest(
         clients: [{ client: "cursor", status: "configured" }],
       },
     });
-    expect(await readFile(path + ".rea.backup", "utf8")).toBe(original);
+    expect(await readFile(path + ".magnt.backup", "utf8")).toBe(original);
   },
 );
 

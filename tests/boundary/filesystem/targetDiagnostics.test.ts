@@ -235,7 +235,9 @@ describe("target route diagnostics", () => {
           related_operations: ["inspect_wasm_artifact"],
         },
       });
-      expect(projected.remediation.action).toContain("REA_WABT_BIN_DIRECTORY");
+      expect(projected.remediation.action).toContain(
+        "MAGNT_WABT_BIN_DIRECTORY",
+      );
       expect(projected.remediation.action).toContain(WABT_RELEASE_LINE);
       expect(await systemDoctorHost().inspectTarget(path)).toMatchObject({
         ok: false,

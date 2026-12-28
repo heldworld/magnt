@@ -31,7 +31,7 @@ cliTest.for(["csv", "tsv"])(
     expect(reply.exitCode).toBe(1);
     expect(JSON.parse(reply.stdout)).toMatchObject({
       code: "UPDATE_FAILED",
-      message: expect.stringContaining("rea update"),
+      message: expect.stringContaining("magnt update"),
     });
   },
 );

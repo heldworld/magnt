@@ -30,7 +30,7 @@ let providerPid: number | undefined;
 let providerWatchdogPid: number | undefined;
 const rizinBinary = findRizinBinary();
 assertRequiredRizin("RizinInferiorTty", rizinBinary);
-if (process.env.REA_REQUIRE_RIZIN === "0.7.4" && process.platform !== "linux")
+if (process.env.MAGNT_REQUIRE_RIZIN === "0.7.4" && process.platform !== "linux")
   throw new Error(
     `RizinInferiorTty's Rizin 0.7.4 gate runs only on Linux, not ${process.platform}`,
   );
@@ -240,7 +240,7 @@ it.skipIf(process.platform === "win32")(
   async () => {
     const injected = createInjectedProcess({ stdin: "null" });
     manager = new RizinDebugSessionManager(
-      { REA_RIZIN_COMMAND: "injected-rizin" },
+      { MAGNT_RIZIN_COMMAND: "injected-rizin" },
       { platform: "linux", spawnProcess: injected.spawnProcess },
     );
     const started = await manager.start({
@@ -365,14 +365,14 @@ it.skipIf(
     const target = join(testDirectory, "target.py");
     await writeFile(
       target,
-      `import os, sys, time\nopen(${JSON.stringify(pidPath)}, "w").write(str(os.getpid()))\nwhile not os.path.exists(${JSON.stringify(releasePath)}): time.sleep(0.02)\nprint("REA_RIZIN_STDOUT_MARKER", flush=True)\nprint("REA_RIZIN_STDERR_MARKER", file=sys.stderr, flush=True)\ntime.sleep(60)\n`,
+      `import os, sys, time\nopen(${JSON.stringify(pidPath)}, "w").write(str(os.getpid()))\nwhile not os.path.exists(${JSON.stringify(releasePath)}): time.sleep(0.02)\nprint("MAGNT_RIZIN_STDOUT_MARKER", flush=True)\nprint("MAGNT_RIZIN_STDERR_MARKER", file=sys.stderr, flush=True)\ntime.sleep(60)\n`,
     );
     await writeFile(
       wrapper,
       `#!/bin/sh\nexec ${shellQuote(rizinBinary!)} -R arg1=${target} "$@"\n`,
     );
     await chmod(wrapper, 0o700);
-    manager = new RizinDebugSessionManager({ REA_RIZIN_COMMAND: wrapper });
+    manager = new RizinDebugSessionManager({ MAGNT_RIZIN_COMMAND: wrapper });
     const started = await manager.start({
       path: "/usr/bin/python3",
       inferior_tty: tty,
@@ -391,12 +391,12 @@ it.skipIf(
     const outputDeadline = Date.now() + 3_000;
     while (
       Date.now() < outputDeadline &&
-      (!terminalOutput.includes("REA_RIZIN_STDOUT_MARKER") ||
-        !terminalOutput.includes("REA_RIZIN_STDERR_MARKER"))
+      (!terminalOutput.includes("MAGNT_RIZIN_STDOUT_MARKER") ||
+        !terminalOutput.includes("MAGNT_RIZIN_STDERR_MARKER"))
     )
       await new Promise((resolveDelay) => setTimeout(resolveDelay, 25));
-    expect(terminalOutput).toContain("REA_RIZIN_STDOUT_MARKER");
-    expect(terminalOutput).toContain("REA_RIZIN_STDERR_MARKER");
+    expect(terminalOutput).toContain("MAGNT_RIZIN_STDOUT_MARKER");
+    expect(terminalOutput).toContain("MAGNT_RIZIN_STDERR_MARKER");
     await expectProcessRunning(inferiorPid);
   },
 );
@@ -476,7 +476,7 @@ process.stdin.on("data", (chunk) => {
     else if (line.startsWith("o- ")) detachCommand = line;
     else if (overflowPxCommand && line === "px") process.stdout.write("x".repeat(2_048) + "\\0");
     else if (line === "e dbg.exitkills") process.stdout.write(exitKills + "\\0");
-    else if (withholdCleanupSynchronization && line.startsWith("!echo __REA_CLEANUP_SYNC_")) {}
+    else if (withholdCleanupSynchronization && line.startsWith("!echo __MAGNT_CLEANUP_SYNC_")) {}
     else if (line.startsWith("!echo ")) process.stdout.write((truncateCleanupFrame ? "x".repeat(2_048) : "") + line.slice(6) + "\\0");
   }
 });
@@ -490,11 +490,11 @@ process.stdin.on("data", (chunk) => {
       ...(options.maxCommandOutputBytes === undefined
         ? {}
         : {
-            REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: String(
+            MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: String(
               options.maxCommandOutputBytes,
             ),
           }),
-      REA_RIZIN_COMMAND: provider,
+      MAGNT_RIZIN_COMMAND: provider,
     },
     {
       platform: "linux",

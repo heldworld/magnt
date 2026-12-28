@@ -126,7 +126,7 @@ it.each([
   expect((await inspect("files.zip", await zip(members))).probes).toEqual([]);
 });
 
-it("suggests extracting only a member whose bytes REA can read", async () => {
+it("suggests extracting only a member whose bytes magnt can read", async () => {
   const both = await inspect(
     "update.zip",
     withUnreadableMember(

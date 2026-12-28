@@ -50,7 +50,7 @@ const saveSelectedSnapshot = async (
 
 it("stops authenticating selected snapshot Evidence when the MCP caller cancels", async () => {
   const root = await createTestTempDirectory(
-    "rea-mcp-snapshot-admission-cancel-",
+    "magnt-mcp-snapshot-admission-cancel-",
   );
   const resources: Array<{ close(): Promise<unknown> }> = [];
   let starts = 0;
@@ -161,7 +161,9 @@ it("stops authenticating selected snapshot Evidence when the MCP caller cancels"
 });
 
 it("retains a selected snapshot descriptor through MCP cleanup discovery and same-connection recovery", async () => {
-  const root = await createTestTempDirectory("rea-mcp-snapshot-read-cleanup-");
+  const root = await createTestTempDirectory(
+    "magnt-mcp-snapshot-read-cleanup-",
+  );
   const resources: Array<{ close(): Promise<unknown> }> = [];
   const calls: string[] = [];
   let starts = 0;

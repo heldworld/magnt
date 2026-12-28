@@ -38,7 +38,7 @@ it.each([
     const jar = join(root, "jadx-headless-mcp.jar");
     await writeJadxJarInventory(jar);
     const environment = {
-      REA_JADX_MCP_JAR: jar,
+      MAGNT_JADX_MCP_JAR: jar,
       JAVA_HOME: await createFakeJdk(root),
       ...markers,
     };

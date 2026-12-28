@@ -81,7 +81,7 @@ export const writeClientRegistrationBackup = (
   settingsText: string,
 ): Promise<Result<string, RecoveryBackupPreservationFailure>> =>
   preservePrivateRecoveryBackup(
-    `${settingsPath}.rea.backup`,
+    `${settingsPath}.magnt.backup`,
     settingsPath,
     settingsText,
   );

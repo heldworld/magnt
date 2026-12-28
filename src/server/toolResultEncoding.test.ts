@@ -180,7 +180,7 @@ describe("reserved single-string reply allowance", () => {
     const error = new AnalysisResourceConstraintError(
       "inspect_fixture",
       "transport",
-      "The complete response exceeds REA's reserved single-string limit.",
+      "The complete response exceeds magnt's reserved single-string limit.",
       { constraint: "string-length" },
       mcpResultStringAllowance("Page the retained Evidence instead."),
     );

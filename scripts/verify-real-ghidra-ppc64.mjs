@@ -44,7 +44,7 @@ if (!["linux", "darwin"].includes(process.platform))
     "PPC64 verification requires a supported Linux/macOS Ghidra host",
   );
 const installation = await requireVerifierGhidraInstallation(process.env);
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 await requireLaneToolchain("ppc64");
 const { workspaceFixture, workspace, env } = await openGhidraVerifierWorkspace(
@@ -126,7 +126,7 @@ try {
       assert.deepEqual(
         resolved.value.powerpc,
         independent.powerpc,
-        "REA ELF interpretation disagrees with GNU readelf",
+        "magnt ELF interpretation disagrees with GNU readelf",
       );
       assert.equal(resolved.value.sha256, fixture.sha256);
       const { symbols, localEntries } = independent;

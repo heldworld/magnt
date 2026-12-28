@@ -52,7 +52,7 @@ process.stdin.on("data", (chunk) => {
     const manager = new GdbSessionManager({
       spawnProcess: fixtureOwner.spawnProcess,
       platform: "linux",
-      environment: { REA_GDB_COMMAND: provider },
+      environment: { MAGNT_GDB_COMMAND: provider },
       stopProcess: async (session, name, options) => {
         stopCalls += 1;
         return stopCalls === 1

@@ -104,7 +104,7 @@ it.skipIf(process.platform !== "win32")(
 it("names an EPERM execute refusal separately from missing permission", async () => {
   await expect(inspectAdbClient(refusedWith("EPERM"))).rejects.toMatchObject({
     code: "binary_not_executable",
-    remediation: expect.stringContaining("REA_ADB_PATH") as unknown,
+    remediation: expect.stringContaining("MAGNT_ADB_PATH") as unknown,
     diagnostics: {
       selected_binary: "/host/adb",
       path_source: "environment",
@@ -119,7 +119,7 @@ it("names any other not-started spawn errno without an exit code", async () => {
   );
   expect(failure).toMatchObject({
     code: "binary_not_executable",
-    remediation: expect.stringContaining("REA_ADB_PATH") as unknown,
+    remediation: expect.stringContaining("MAGNT_ADB_PATH") as unknown,
     diagnostics: {
       selected_binary: "/host/adb",
       path_source: "environment",

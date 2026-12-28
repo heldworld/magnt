@@ -440,7 +440,7 @@ const noteFaultTolerantWriteQueues = (
     if (image[queueStart] === 0xff) continue;
     reported += 1;
     note(
-      `EDK2 fault-tolerant-write working block at 0x${hit.toString(16)} holds write records. REA does not replay them or reconstruct a store from the FTW spare area, so a store interrupted mid-reclaim may be reported from its stale copy.`,
+      `EDK2 fault-tolerant-write working block at 0x${hit.toString(16)} holds write records. magnt does not replay them or reconstruct a store from the FTW spare area, so a store interrupted mid-reclaim may be reported from its stale copy.`,
     );
   }
 };

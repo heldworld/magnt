@@ -14,7 +14,7 @@ const body = articlePage(
 
 await test("copying a section link updates the current contents entry", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({
@@ -74,7 +74,7 @@ await test("copying a section link updates the current contents entry", async (t
 
 await test("a late clipboard result does not replace the latest section link status", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -99,8 +99,8 @@ await test("a late clipboard result does not replace the latest section link sta
     reader: "saved",
   });
   assert.deepEqual(writes, [
-    "https://rea.tools/?preview=1#first",
-    "https://rea.tools/?preview=1#second",
+    "https://example.org/?preview=1#first",
+    "https://example.org/?preview=1#second",
   ]);
 
   await page.evaluate(() => window.pendingWrites[1].resolve());
@@ -138,7 +138,7 @@ await test("a late clipboard result does not replace the latest section link sta
 
 await test("contents and copy labels use visible heading text and image alternatives", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -219,7 +219,7 @@ await test("contents and copy labels use visible heading text and image alternat
 
 await test("copy controls keep heading accessible names unchanged", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -248,7 +248,7 @@ await test("copy controls keep heading accessible names unchanged", async (t) =>
 
 await test("contents omit headings without a visible label", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -280,7 +280,7 @@ await test("contents omit headings without a visible label", async (t) => {
 
 await test("contents omit headings in hidden sections", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -318,7 +318,7 @@ await test("contents omit headings in hidden sections", async (t) => {
 
 await test("reading progress adjusts when a disclosure adds content below the reader", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({
@@ -354,7 +354,7 @@ await test("reading progress adjusts when a disclosure adds content below the re
 
 await test("contents use each section's own visible heading", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -408,7 +408,7 @@ await test("contents use each section's own visible heading", async (t) => {
 
 await test("contents skip closed disclosure headings and keep summary headings", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -442,7 +442,7 @@ await test("contents skip closed disclosure headings and keep summary headings",
 
 await test("contents track sections displaced by a disclosure without scrolling", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();

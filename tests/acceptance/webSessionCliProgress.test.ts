@@ -15,7 +15,7 @@ import {
 } from "../support/process/processFixture.js";
 
 const entrypoint = fileURLToPath(
-  new URL("../../scripts/rea.mjs", import.meta.url),
+  new URL("../../scripts/magnt.mjs", import.meta.url),
 );
 const progressSchema = z.object({
   rea_progress: z.object({
@@ -46,7 +46,7 @@ const observe = async (
       "1000",
       "--json",
     ],
-    { env: { ...process.env, REA_LOG_LEVEL: "silent" } },
+    { env: { ...process.env, MAGNT_LOG_LEVEL: "silent" } },
   );
   child.stdin.end();
   let stdout = "";

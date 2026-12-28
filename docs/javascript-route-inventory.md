@@ -25,7 +25,7 @@ Keep the original analysis inputs in that call. On the CLI, pass only the
 inner `view` object to `--view` and set `--detail` separately. For example:
 
 ```sh
-rea analyze-javascript-application ./app --detail summary --evidence_output routes.json \
+magnt analyze-javascript-application ./app --detail summary --evidence_output routes.json \
   --view '{"kind":"javascript-routes","collection":"routes","where":{"path_prefix":"/reports"},"fields":["path","classification","confidence"],"limit":20}' --json
 ```
 
@@ -43,7 +43,7 @@ Evidence. This command requires an absolute path even when the export used
 absolute path in the receipt.
 
 ```sh
-rea inspect-evidence-bundle "$(jq -c '{path: .evidence_bundle.path}' reply.json)" --json
+magnt inspect-evidence-bundle "$(jq -c '{path: .evidence_bundle.path}' reply.json)" --json
 ```
 
 For a selected page, the CLI's `inspect-analysis-view` accepts the relative
@@ -63,7 +63,7 @@ For example, replace `PARENT_ID` with the parent Evidence ID from the
 summary to list just the descendants.
 
 ```sh
-rea inspect-analysis-view '{
+magnt inspect-analysis-view '{
   "source": {"kind":"evidence-file","path":"routes.json","evidence_id":"PARENT_ID"},
   "view": {"kind":"javascript-routes","collection":"routes",
            "where":{"path_prefix":"/reports/"},"fields":["path"]}
@@ -208,7 +208,7 @@ ordinary percent sequences are not decoded: `%61` and `a` remain separate
 candidates and a literal `%` is retained. Its [App pathname normalizer](https://github.com/vercel/next.js/blob/v16.4.2/packages/next/src/server/normalizers/built/app/app-pathname-normalizer.ts#L5-L18)
 specifically applies the [underscore normalizer](https://github.com/vercel/next.js/blob/v16.4.2/packages/next/src/server/normalizers/underscore-normalizer.ts#L2-L9),
 which maps `%5F` to `_`; private-folder checks apply to the source spelling
-before that escape is mapped. When classifying a chunk URL, REA reads its
+before that escape is mapped. When classifying a chunk URL, magnt reads its
 pathname, then applies these same Next-specific rules. This is static source-path
 interpretation, not browser request-path decoding or reachability.
 

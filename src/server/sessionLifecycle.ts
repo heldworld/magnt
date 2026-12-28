@@ -112,7 +112,7 @@ export const sessionResourceCleanupRetry =
             "MCP artifact resources",
           );
           const error = new ProviderCleanupError(
-            "rea",
+            "magnt",
             observation.resources,
             { reason: observation.reason },
             { cause, operation },

@@ -49,7 +49,7 @@ const specRead = (
   options: Omit<KunaSpecIdentityOptions, "operation" | "deadline" | "budget">,
 ): KunaSpecIdentityOptions => {
   const deadline = {
-    setting: "REA_KUNA_TIMEOUT_MS" as const,
+    setting: "MAGNT_KUNA_TIMEOUT_MS" as const,
     ms: DEFAULT_KUNA_FUNCTION_TIMEOUT_MS,
     source: "default" as const,
   };
@@ -94,8 +94,8 @@ const installed = async (
 ) => {
   const kuna = await writeFakeKuna(root);
   const result = await inspectKunaInstallationOwned({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
     ...environment,
   });
   if (!result.ok) throw new Error(result.error.reason);
@@ -611,8 +611,8 @@ it("bounds an installation spec read with the function timeout", async () => {
     { revision: 1, overrides: { "kuna.function_timeout_ms": 200 } },
     () =>
       inspectKunaInstallationOwned({
-        REA_KUNA_COMMAND: kuna,
-        REA_KUNA_CACHE_DIR: join(root, "cache"),
+        MAGNT_KUNA_COMMAND: kuna,
+        MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
         KUNA_SPECS: specs,
       }),
   );
@@ -825,7 +825,7 @@ const identifyFailure = async (
   const { signal, deadlineMs } = options;
   const retained: AnalysisCleanupLease[] = [];
   const deadline = {
-    setting: "REA_KUNA_TIMEOUT_MS" as const,
+    setting: "MAGNT_KUNA_TIMEOUT_MS" as const,
     ms: deadlineMs ?? DEFAULT_KUNA_FUNCTION_TIMEOUT_MS,
     source: "runtime" as const,
   };

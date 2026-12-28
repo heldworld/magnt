@@ -110,7 +110,7 @@ export const descriptorCleanupError = (
 };
 
 export const FAILED_PROJECT_RECORDS_GUIDANCE =
-  "REA does not expose per-function records from a failed project export.";
+  "magnt does not expose per-function records from a failed project export.";
 
 const KUNA_PROJECT_DEPENDENT_OPERATIONS = Object.freeze([
   "procedure_assembly",
@@ -133,10 +133,10 @@ export const exportUnavailable = (
   const reason = failure.userMessage ?? failure.message;
   const exported = projectAnalysisError(failure);
   const restart =
-    "REA reads Kuna settings when it starts, so restart REA, then reopen the target.";
+    "magnt reads Kuna settings when it starts, so restart magnt, then reopen the target.";
   const next =
     failure instanceof AnalysisTimeoutError
-      ? `To retry, set kuna.project_timeout_ms above ${String(failure.timeoutMs)} ms with update_analysis_settings. It can be changed at runtime. The launch seed is REA_KUNA_PROJECT_TIMEOUT_MS. Then reopen the target so the export runs again.`
+      ? `To retry, set kuna.project_timeout_ms above ${String(failure.timeoutMs)} ms with update_analysis_settings. It can be changed at runtime. The launch seed is MAGNT_KUNA_PROJECT_TIMEOUT_MS. Then reopen the target so the export runs again.`
       : failure instanceof AnalysisResourceConstraintError &&
           failure.fixedAllowance !== undefined
         ? exported.remediation.action
@@ -181,7 +181,7 @@ export const kunaVerificationLimitations = (
   installation.verified
     ? []
     : [
-        `Kuna ${installation.version} is not REA's verified ${KUNA_VERIFIED_VERSION} release; its project layout is unverified. Version matching does not authenticate the executable.`,
+        `Kuna ${installation.version} is not magnt's verified ${KUNA_VERIFIED_VERSION} release; its project layout is unverified. Version matching does not authenticate the executable.`,
       ];
 
 export const buildKunaExecution = (

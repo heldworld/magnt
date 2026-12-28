@@ -1,4 +1,4 @@
-$ COMPLETE=bash rea -- rea mc
+$ COMPLETE=bash magnt -- magnt mc
 exit: 0
 --- stdout
 mcp<0x01><end>

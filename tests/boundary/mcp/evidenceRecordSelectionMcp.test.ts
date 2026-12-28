@@ -89,7 +89,7 @@ const connect = async (
     serverOptions: {
       environment: {
         ...process.env,
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: options.profile ?? "compact",
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: options.profile ?? "compact",
       },
       ...(options.maximumResponseBytes === undefined
         ? {}

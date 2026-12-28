@@ -1,15 +1,15 @@
 # Firmware CPU architecture and load-base candidates
 
 `inspect_firmware_architecture_candidates` /
-`rea inspect-firmware-architecture-candidates` inspects one local firmware blob,
+`magnt inspect-firmware-architecture-candidates` inspects one local firmware blob,
 flash dump, or container image and returns ranked CPU family, word-size,
 byte-order, and ARM M-profile load-base candidates without opening a
 disassembler session or changing [`open_binary`](../../providers/raw-binary.md)'s
 explicit-choice contract.
 
 ```sh
-rea inspect-firmware-architecture-candidates /artifacts/firmware.bin --json
-rea inspect-firmware-architecture-candidates /artifacts/flash.bin --max-scan-bytes 8388608 --json
+magnt inspect-firmware-architecture-candidates /artifacts/firmware.bin --json
+magnt inspect-firmware-architecture-candidates /artifacts/flash.bin --max-scan-bytes 8388608 --json
 ```
 
 ```json
@@ -51,8 +51,8 @@ Every call runs six static byte detectors over the examined prefix
   keep `elf_class: 32` in `tallies` while deriving a 64-bit instruction decoder.
 - **Cortex-M load-base candidates**: `load_base_candidates` lists each M-profile
   vector table with its candidate `base_address`, `vector_table_address`,
-  `initial_sp`, and `reset_code_address`. `basis` says how REA chose the base:
-  - `function-pointers`: a program names its own functions by address. REA counts,
+  `initial_sp`, and `reset_code_address`. `basis` says how magnt chose the base:
+  - `function-pointers`: a program names its own functions by address. magnt counts,
     for every 32-byte step, how many possible code pointers in the examined bytes
     land on a function start (`push` with `lr`). The bases that stand out have at
     least 8 matches and at least twice as many as the bases below them. A file with
@@ -63,21 +63,21 @@ Every call runs six static byte detectors over the examined prefix
     program. Another table between it and its Reset can mean that the code is
     another revision's. Any table there whose Reset is in the same memory region
     counts, and so does a damaged one that keeps its stack pointer, the same Reset
-    and its HardFault entry. REA then accepts the base only when the bytes before
+    and its HardFault entry. magnt then accepts the base only when the bytes before
     that second table support it on their own: at least 8 pointers stored there land
     on function starts there, and at least twice as many as at any of the 32 nearest
     bases.
     `function_pointers` gives the matches, and the most that any other base has. This finds firmware that starts after a bootloader or
     a SoftDevice, such as `0x8004000` or `0x26000`, or behind an update header.
   - `standard-flash-window` or `page-aligned-minimum-handler`: the pointers and
-    the handlers do not agree on one base, so REA reports the first common address
+    the handlers do not agree on one base, so magnt reports the first common address
     that fits. `function_pointers` is `null` and the note calls the address a
     guess. Confirm it from device or build information before relying on absolute
     references. Only tables in the first 64 KiB, at an offset that is a multiple
     of 128, get a guess, and never one that puts Reset on blank bytes.
 
   Tables with counts come first. All counts come from the examined bytes, so raise
-  `max_scan_bytes` when the file is longer. REA cannot place small programs with
+  `max_scan_bytes` when the file is longer. magnt cannot place small programs with
   few function pointers, programs whose handlers come before their table, or
   tables whose offset is not a multiple of 32. When a file holds the start of one
   revision and then another whose first words are erased, the base fits the code
@@ -94,7 +94,7 @@ Every call runs six static byte detectors over the examined prefix
   leaves `architecture_variant` unresolved (`architecture_variant_required: true`)
   for the caller to select. `entry_point_required` is `true` when the table is not
   128-byte aligned, which `open_binary` needs to read Reset itself. The note then
-  gives the Reset address to pass as `entry_point`. When REA lists several
+  gives the Reset address to pass as `entry_point`. When magnt lists several
   vector tables, such as a bootloader and an application, `open_binary_arguments`
   is `null`: choose a row of `load_base_candidates` and use its addresses.
 - **Instruction census margin**: `instruction_census` reports per-signature hit
@@ -193,8 +193,8 @@ For example, consider a 128-byte input containing two little-endian
 ELF64 headers, one for x86-64 at offset 0 and one for AArch64 at offset 64.
 
 ```sh
-rea inspect-firmware-architecture-candidates mixed.bin --max-scan-bytes 64 --json
-rea inspect-firmware-architecture-candidates mixed.bin --max-scan-bytes 128 --json
+magnt inspect-firmware-architecture-candidates mixed.bin --max-scan-bytes 64 --json
+magnt inspect-firmware-architecture-candidates mixed.bin --max-scan-bytes 128 --json
 ```
 
 The first scan reports `candidates_found` and `unanimous` with partial

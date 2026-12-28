@@ -61,12 +61,14 @@ it.each([false, true])(
         {
           evidenceId: `ev_${digest}`,
           operation: "inspect_esp_nvs",
-          predicateType: "https://morluto.com/rea/analysis/v1",
+          predicateType: "https://example.com/magnt/analysis/v1",
           normalizedResult: report,
           limitations: [],
         },
         analysisViewRequestSchema.parse({
-          ...{ kind: "esp-nvs", collection: "entries", namespace: "cfg" },
+          kind: "esp-nvs",
+          collection: "entries",
+          namespace: "cfg",
           offset,
           limit: count,
         }),

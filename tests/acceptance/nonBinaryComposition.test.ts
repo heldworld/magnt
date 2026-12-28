@@ -68,7 +68,7 @@ cliTest(
 );
 
 for (const { jarConfigured, setting } of [
-  { jarConfigured: false, setting: "REA_JADX_MCP_JAR" },
+  { jarConfigured: false, setting: "MAGNT_JADX_MCP_JAR" },
   { jarConfigured: true, setting: "JAVA_HOME" },
 ])
   cliTest.skipIf(process.platform === "win32")(
@@ -83,9 +83,9 @@ for (const { jarConfigured, setting } of [
         "fixture jar; validation must fail before execution",
       );
       const environment = {
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
         JAVA_HOME: "relative-fixture-jdk",
-        ...(jarConfigured ? { REA_JADX_MCP_JAR: jar } : {}),
+        ...(jarConfigured ? { MAGNT_JADX_MCP_JAR: jar } : {}),
       };
       const cliResult = await cli.run({
         arguments: ["inspect-android-package", apk, "--json"],
@@ -105,7 +105,7 @@ for (const { jarConfigured, setting } of [
   );
 
 cliTest.skipIf(process.platform === "win32")(
-  "distinguishes a rejected relative REA_JADX_MCP_JAR from an unset one through CLI and MCP",
+  "distinguishes a rejected relative MAGNT_JADX_MCP_JAR from an unset one through CLI and MCP",
   async ({ cli }) => {
     const root = await createTestTempDirectory("rea-android-relative-jar-");
     const apk = join(root, "fixture.apk");
@@ -113,10 +113,13 @@ cliTest.skipIf(process.platform === "win32")(
     const run = async (environment: Record<string, string>) => {
       const cliResult = await cli.run({
         arguments: ["inspect-android-package", apk, "--json"],
-        environment: { REA_LOG_LEVEL: "silent", ...environment },
+        environment: { MAGNT_LOG_LEVEL: "silent", ...environment },
       });
       expect(cliResult.exitCode).toBe(1);
-      const client = await connect({ REA_LOG_LEVEL: "silent", ...environment });
+      const client = await connect({
+        MAGNT_LOG_LEVEL: "silent",
+        ...environment,
+      });
       const response = await client.callTool({
         name: "inspect_android_package",
         arguments: { path: apk },
@@ -131,7 +134,7 @@ cliTest.skipIf(process.platform === "win32")(
     };
 
     const relative = "./tools/jadx-headless-mcp.jar";
-    const rejected = await run({ REA_JADX_MCP_JAR: relative });
+    const rejected = await run({ MAGNT_JADX_MCP_JAR: relative });
     expect(rejected.code).toBe("capability_unavailable");
     expect(rejected.details.diagnostics).toEqual({
       jar_configured: true,
@@ -142,7 +145,7 @@ cliTest.skipIf(process.platform === "win32")(
     });
     expect(rejected.message).toContain(`received "${relative}"`);
 
-    const empty = await run({ REA_JADX_MCP_JAR: "" });
+    const empty = await run({ MAGNT_JADX_MCP_JAR: "" });
     expect(empty.details.diagnostics).toMatchObject({
       jar_configured: true,
       jar_path: "",
@@ -164,7 +167,7 @@ cliTest.skipIf(process.platform !== "linux")(
     const root = await createTestTempDirectory("rea-firmware-composition-");
     const path = join(root, "input.bin");
     await writeFile(path, "firmware fixture");
-    const environment = { REA_LOG_LEVEL: "silent" };
+    const environment = { MAGNT_LOG_LEVEL: "silent" };
     const cliResult = await cli.run({
       arguments: ["inspect-firmware-regions", path, "--json"],
       environment,
@@ -179,7 +182,7 @@ cliTest.skipIf(process.platform !== "linux")(
     expect(response.isError).toBe(true);
     expect(parseMcpToolError(response)).toEqual({ error: cliResult.json });
     expect(JSON.stringify(parseMcpToolError(response))).toContain(
-      "REA_BINWALK_COMMAND",
+      "MAGNT_BINWALK_COMMAND",
     );
   },
 );
@@ -192,7 +195,7 @@ cliTest.skipIf(process.platform !== "linux")(
     const cliResult = await cli.run({
       arguments: ["inspect-firmware-regions", "input.bin", "--json"],
       cwd: root,
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(cliResult.exitCode).toBe(1);
     expect(cliResult.json).toMatchObject({ code: "capability_unavailable" });
@@ -206,8 +209,8 @@ cliTest(
     const path = join(root, "bundle.js");
     await writeFile(path, "globalThis.fixture = 1;");
     const environment = {
-      REA_LOG_LEVEL: "silent",
-      REA_WAKARU_COMMAND: "relative-unavailable-tool",
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_WAKARU_COMMAND: "relative-unavailable-tool",
     };
     const cliResult = await cli.run({
       arguments: [
@@ -228,7 +231,7 @@ cliTest(
     expect(response.isError).toBe(true);
     expect(parseMcpToolError(response)).toEqual({ error: cliResult.json });
     expect(JSON.stringify(parseMcpToolError(response))).toContain(
-      "REA_WAKARU_COMMAND",
+      "MAGNT_WAKARU_COMMAND",
     );
   },
 );
@@ -238,8 +241,8 @@ cliTest(
   async ({ cli }) => {
     const root = await createTestTempDirectory("rea-recovery-path-parity-");
     const environment = {
-      REA_LOG_LEVEL: "silent",
-      REA_WAKARU_COMMAND: "relative-unavailable-tool",
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_WAKARU_COMMAND: "relative-unavailable-tool",
     };
     const client = await connect(environment);
     for (const field of ["path", "output_directory"] as const) {
@@ -287,9 +290,9 @@ cliTest(
           },
         },
       });
-      expect(JSON.stringify(result.json)).not.toContain("REA_WAKARU_COMMAND");
+      expect(JSON.stringify(result.json)).not.toContain("MAGNT_WAKARU_COMMAND");
       expect(JSON.stringify(parseMcpToolError(response))).not.toContain(
-        "REA_WAKARU_COMMAND",
+        "MAGNT_WAKARU_COMMAND",
       );
     }
   },
@@ -302,8 +305,8 @@ cliTest.skipIf(process.platform === "win32")(
     const apk = join(root, "fixture.apk");
     await writeOrderedZip(apk, ["AndroidManifest.xml", "classes.dex"]);
     const client = await connect({
-      REA_LOG_LEVEL: "silent",
-      REA_JADX_OPERATION_TIMEOUT_MS: "0",
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_JADX_OPERATION_TIMEOUT_MS: "0",
     });
     const request = {
       name: "inspect_android_package",
@@ -317,7 +320,7 @@ cliTest.skipIf(process.platform === "win32")(
         diagnostics: {
           failure_kind: "operation_timeout",
           failure_code: "open_options_invalid",
-          setting: "REA_JADX_OPERATION_TIMEOUT_MS",
+          setting: "MAGNT_JADX_OPERATION_TIMEOUT_MS",
           value: "0",
         },
       },

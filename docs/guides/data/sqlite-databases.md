@@ -5,20 +5,20 @@ selected local SQLite database snapshot without an active native analysis
 target. Use it to understand application storage, configuration or retained
 database evidence. No separate SQLite installation is required.
 
-This operation needs the native `DatabaseSync.limits` API, which REA's
+This operation needs the native `DatabaseSync.limits` API, which magnt's
 supported Node.js 24.x (>=24.22.1) and 26.x (>=26.12.1) releases provide; it is
 unavailable on the supported 22.x line. The worker verifies that capability
 before querying the copied database.
 
-`rea capabilities` reports `inspect_sqlite_database` availability and the
+`magnt capabilities` reports `inspect_sqlite_database` availability and the
 runtime requirement without opening a database. Unsupported runtimes show
 `available: false`, `availability_code: "unsupported_version"`, and an upgrade
 note while the inventory command still succeeds.
 
 ```sh
-rea capabilities --json
-rea inspect-sqlite-database ./application.sqlite --json
-rea inspect-sqlite-database ./application.sqlite --table settings --column key --column value --row-limit 20 --json
+magnt capabilities --json
+magnt inspect-sqlite-database ./application.sqlite --json
+magnt inspect-sqlite-database ./application.sqlite --table settings --column key --column value --row-limit 20 --json
 ```
 
 ```json
@@ -46,7 +46,7 @@ can cover several files. Directory inspection lists each suggested operation
 once. To find the recognized databases, read the inventory occurrences.
 
 ```sh
-rea inspect-artifact ./snapshots --detail complete --json |
+magnt inspect-artifact ./snapshots --detail complete --json |
   jq -r '.normalized_result.substeps[].evidence.normalized_result.occurrences[]?
     | select(.artifact_format == "sqlite") | .logical_path'
 ```
@@ -61,8 +61,8 @@ Directory inspection has not queried either schema. Select each snapshot
 separately to see which tables it contains.
 
 ```sh
-rea inspect-sqlite-database ./snapshots/a.db --json
-rea inspect-sqlite-database ./snapshots/b.db --json
+magnt inspect-sqlite-database ./snapshots/a.db --json
+magnt inspect-sqlite-database ./snapshots/b.db --json
 ```
 
 ## Returned evidence
@@ -88,14 +88,14 @@ resolve to it; the alias is the only alternative SQLite recognizes in every
 schema, so the TEMP-only `sqlite_temp_schema` and `sqlite_temp_master`
 spellings are not accepted for a non-TEMP database. The
 [schema catalog](https://www.sqlite.org/schematab.html) has no self-entry for
-`sqlite_schema`, so REA does not invent a declaration, SQL statement or root
+`sqlite_schema`, so magnt does not invent a declaration, SQL statement or root
 page for it in `schema.tables`.
 
 Rows are optional. `table` selects one exact ordinary-table name. `columns`
 (CLI repeated `--column`) selects exact visible column names in the requested
 order; omission selects all visible columns, including generated columns.
 Unselected cells are not evaluated or projected. A selected virtual generated
-column whose expression needs a function REA's connection lacks (extensions and
+column whose expression needs a function magnt's connection lacks (extensions and
 application functions are not loaded), or raises an SQL error for a sampled
 row, is refused as `capability_unavailable`. The error names the table and
 each failing selected column with SQLite's message, and recommends only columns
@@ -135,7 +135,7 @@ even a different count. For example, given `scores(key TEXT PRIMARY KEY,
 value INT)`, try this projection.
 
 ```sh
-rea inspect-sqlite-database ./app.sqlite --schema-scope inventory \
+magnt inspect-sqlite-database ./app.sqlite --schema-scope inventory \
   --table scores --column value --column key --column value --json
 ```
 
@@ -154,7 +154,7 @@ offset. Check `rows.truncated` before concluding that the sample reached
 the end of the table.
 
 If columns shadow all three
-built-in names (`rowid`, `_rowid_`, and `oid`), REA can use a declared
+built-in names (`rowid`, `_rowid_`, and `oid`), magnt can use a declared
 [`INTEGER PRIMARY KEY` rowid alias](https://www.sqlite.org/lang_createtable.html#rowids_and_the_integer_primary_key),
 even when that column is outside the requested projection. A separately
 indexed key, including inline `INTEGER PRIMARY KEY DESC`, does not name the
@@ -175,7 +175,7 @@ and `--row-limit 1`, offsets 0 and 1 both return `ready`. Keep both rows.
 To check the keys, read the same window with both columns selected.
 
 ```sh
-rea inspect-sqlite-database ./app.sqlite --table events --column id --column value --row-limit 2 --json
+magnt inspect-sqlite-database ./app.sqlite --table events --column id --column value --row-limit 2 --json
 ```
 
 The first two IDs are 10 and 90, but `next_row_offset` is 2. Use
@@ -194,7 +194,7 @@ following call returns both rows with `truncated: false`. Use the new
 sample on its own because the order across calls is unspecified.
 
 ```sh
-rea inspect-sqlite-database ./application.sqlite --table sample --column v --row-limit 2 --json
+magnt inspect-sqlite-database ./application.sqlite --table sample --column v --row-limit 2 --json
 ```
 
 ### Recover stored values when a virtual column needs an application function
@@ -211,7 +211,7 @@ the last row, gives the same error. Keep the desired window and select
 the readable columns listed in `remediation.action`.
 
 ```sh
-rea inspect-sqlite-database ./app.sqlite --table sample --column id --column raw --row-limit 1 --row-offset 0 --json
+magnt inspect-sqlite-database ./app.sqlite --table sample --column id --column raw --row-limit 1 --row-offset 0 --json
 ```
 
 The stored values remain readable. This projection leaves the computed
@@ -254,8 +254,8 @@ same `subject.identity.sha256` while only `paired.sqlite` has its matching
 `paired.sqlite-wal` sibling.
 
 ```sh
-rea inspect-sqlite-database main.sqlite --table settings --detail complete --json
-rea inspect-sqlite-database paired.sqlite --table settings --detail complete --json
+magnt inspect-sqlite-database main.sqlite --table settings --detail complete --json
+magnt inspect-sqlite-database paired.sqlite --table settings --detail complete --json
 ```
 
 In the first result, `normalized_result.wal` is `null` and
@@ -266,7 +266,7 @@ the acquisition included the matching sibling under the database's name.
 
 ## Source files and failures
 
-REA copies the selected database and existing sibling WAL to an owned private
+magnt copies the selected database and existing sibling WAL to an owned private
 temporary directory before SQLite opens them. Source files are not opened by
 SQLite, so its locks or shared-memory sidecars cannot modify the original
 snapshot. Temporary copies and the owned worker are cleaned up on success,
@@ -309,11 +309,11 @@ Timeout errors name the selected milliseconds, exact CLI/MCP controls, and
 cleanup-before-retry requirements. Incomplete cleanup remains a blocker even
 when a larger budget is available.
 
-For example, `rea inspect-sqlite-database ./application.sqlite
+For example, `magnt inspect-sqlite-database ./application.sqlite
 --worker-timeout-ms 60000 --json` selects 60 seconds; equivalent MCP input is
 `{"path":"/artifacts/application.sqlite","worker_timeout_ms":60000}`.
 
-SQLite allocates memory separately from the worker's JavaScript heap. REA
+SQLite allocates memory separately from the worker's JavaScript heap. magnt
 does not cap the native heap or total resident memory. When SQLite returns
 `SQLITE_NOMEM`, the error includes `diagnostics.sqlite_primary_code` 7 and
 `reported_limits` is null. Check available memory before retrying. Raising
@@ -330,11 +330,11 @@ observed combined size as a decimal string. `details.limit` names
 at least the observed size on the next call. Alternatively, create a smaller
 consistent offline snapshot containing only relevant data through the
 application's supported export workflow. A generic backup or copy does not
-guarantee a smaller result; REA does not truncate or modify the selected
+guarantee a smaller result; magnt does not truncate or modify the selected
 source.
 
 On hosts that cannot address the derived WAL or rollback-journal path for a
-long selected database name, REA reports that the SQLite capability is
+long selected database name, magnt reports that the SQLite capability is
 unavailable. It does not assume an inaccessible sidecar is absent. Use the
 application's supported consistent offline export or copy workflow to place
 the complete known file set at a shorter path.

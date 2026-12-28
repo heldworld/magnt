@@ -52,7 +52,7 @@ it("keeps a failed start whose teardown is unconfirmed, so close and shutdown ca
   await chmod(docker, 0o755);
   const { computers, runner, start } = await setUp(
     { readinessFails: true },
-    { FAKE_TEARDOWN_FAILS: "1", REA_DOCKER_COMMAND: docker },
+    { FAKE_TEARDOWN_FAILS: "1", MAGNT_DOCKER_COMMAND: docker },
   );
   const started = await start();
   if (started.ok) throw new Error("readiness failed, so the start must fail");

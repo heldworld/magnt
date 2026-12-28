@@ -23,9 +23,9 @@ describe("decompile-all CLI", () => {
       const target = join(root, "target.elf");
       await writeFile(target, elf(2, 1, 62));
       const environment = {
-        REA_LOG_LEVEL: "silent",
-        REA_KUNA_COMMAND: kuna,
-        REA_KUNA_CACHE_DIR: join(root, "cache"),
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_KUNA_COMMAND: kuna,
+        MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
       };
       const result = await cli.run({
         arguments: [

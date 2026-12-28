@@ -26,7 +26,7 @@ import { linkFixtureClient } from "../../support/mcp/mcpFixture.js";
 
 // Real Rizin is not exercised here. These launchers apply `-R` keys the way the
 // #8642 report observed on Rizin 0.9.1, and the target is a real process, so the
-// tests prove what REA asks for and what a real child then inherits and reads.
+// tests prove what magnt asks for and what a real child then inherits and reads.
 
 interface LauncherOptions {
   readonly prelude?: string;
@@ -228,7 +228,7 @@ const createManager = (
   environment: Readonly<NodeJS.ProcessEnv> = {},
 ): RizinDebugSessionManager => {
   const manager = new RizinDebugSessionManager(
-    { PATH: process.env.PATH, ...environment, REA_RIZIN_COMMAND: launcher },
+    { PATH: process.env.PATH, ...environment, MAGNT_RIZIN_COMMAND: launcher },
     options,
   );
   onTestFinished(() => manager.closeAll().catch(() => undefined));
@@ -275,7 +275,7 @@ const rizinCommand = (launcher: string) => {
   const cli = createCommandCli();
   registerReverseEngineeringCommands(cli, pino({ enabled: false }), {
     ...process.env,
-    REA_RIZIN_COMMAND: launcher,
+    MAGNT_RIZIN_COMMAND: launcher,
   });
   return cliCommand(cli, CLI_COMMANDS.debugWithRizin)!.definition;
 };
@@ -292,7 +292,7 @@ it.skipIf(process.platform === "win32")(
       {
         platform: "linux",
       },
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "3000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "3000" },
     );
     const sessionId = await startSession(manager, current);
 
@@ -303,7 +303,7 @@ it.skipIf(process.platform === "win32")(
       output: "rax=0x1",
       completion_status: "complete",
     });
-    expect(current.terminal.output()).not.toContain("__REA_");
+    expect(current.terminal.output()).not.toContain("__MAGNT_");
 
     current.terminal.write("rea-input-probe\n");
     await expect
@@ -353,7 +353,7 @@ linuxIt.each([
     });
     expect(manager.status(sessionId)).toBeUndefined();
     expect(await current.commands()).toEqual(DETACH_COMMANDS);
-    expect(current.terminal.output()).not.toContain("__REA_");
+    expect(current.terminal.output()).not.toContain("__MAGNT_");
     if (staysRunning)
       await expectRunningOnTerminal(
         await current.targetPid(),
@@ -406,7 +406,7 @@ linuxIt("completes the one-shot CLI on a target that reads stdin", async () => {
     });
     expect(process.exitCode).toBe(0);
     expect(await current.commands()).toEqual(["dr", ...DETACH_COMMANDS]);
-    expect(current.terminal.output()).not.toContain("__REA_");
+    expect(current.terminal.output()).not.toContain("__MAGNT_");
     await expectRunningOnTerminal(await current.targetPid(), current.terminal);
   } finally {
     process.exitCode = previousExitCode;
@@ -437,7 +437,7 @@ linuxIt(
       ...REFUSED_CLOSE_COMMANDS,
       ...REFUSED_CLOSE_COMMANDS,
     ]);
-    expect(current.terminal.output()).not.toContain("__REA_");
+    expect(current.terminal.output()).not.toContain("__MAGNT_");
     await expect(manager.closeAll()).rejects.toThrow("did not stop cleanly");
     expect(manager.status(sessionId)).toBeDefined();
 

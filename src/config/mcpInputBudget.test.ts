@@ -27,7 +27,7 @@ it.each([
   expect(error).toBeInstanceOf(ConfigurationError);
   expect(error.settings).toEqual([
     {
-      setting: "REA_MCP_MAX_INPUT_ELEMENTS",
+      setting: "MAGNT_MCP_MAX_INPUT_ELEMENTS",
       constraint: expect.stringContaining("positive decimal safe integer"),
     },
   ]);

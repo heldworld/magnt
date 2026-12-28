@@ -74,7 +74,7 @@ const fixture = async () => {
   await writeFile(path, nativeAotPeFixture());
   const config = parseConfig({
     GHIDRA_INSTALL_DIR: root,
-    REA_GHIDRA_LANGUAGE_ID: "x86:LE:64:default",
+    MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:64:default",
   });
   if (!config.ok) throw config.error;
   const provider = new GhidraProvider(

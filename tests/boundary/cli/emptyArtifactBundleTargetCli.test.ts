@@ -39,7 +39,7 @@ const createWorkingBundleFixture = async (prefix: string) => {
     TMPDIR: temp,
     TMP: temp,
     TEMP: temp,
-    REA_LOG_LEVEL: "silent",
+    MAGNT_LOG_LEVEL: "silent",
   };
   return { bundle, temp, environment };
 };

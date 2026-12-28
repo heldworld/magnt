@@ -89,7 +89,7 @@ describe("skill recovery backup selection", () => {
     const current = "currently installed instructions\n";
     await mkdir(dirname(manifest), { recursive: true });
     await writeFile(manifest, current);
-    await writeFile(`${manifest}.rea.backup`, current);
+    await writeFile(`${manifest}.magnt.backup`, current);
     const result = await installCanonicalSkill(home, [], {}, process.platform, {
       mkdir: async (path) =>
         mkdir(path, { recursive: true }).then(() => undefined),
@@ -100,7 +100,7 @@ describe("skill recovery backup selection", () => {
     });
 
     expect(result).toEqual({ ok: true, value: "installed" });
-    expect(await readFile(`${manifest}.rea.backup`, "utf8")).toBe(current);
+    expect(await readFile(`${manifest}.magnt.backup`, "utf8")).toBe(current);
     expect(await skillNeedsInstall(home, [])).toBe(false);
   });
 });
@@ -112,7 +112,7 @@ describe("skill recovery byte preservation", () => {
     if (destination === undefined) throw new Error("Missing shared skill root");
     const manifest = join(destination.path, "SKILL.md");
     const original = Buffer.from([0x63, 0x61, 0x66, 0xe9, 0xff, 0x0a]);
-    const firstBackup = `${manifest}.rea.backup`;
+    const firstBackup = `${manifest}.magnt.backup`;
     const recovery = `${firstBackup}.${createHash("sha256").update(original).digest("hex")}.recovery`;
     await mkdir(dirname(manifest), { recursive: true });
     await writeFile(manifest, original);
@@ -314,9 +314,9 @@ describe("canonical skill transaction", () => {
     expect(writes).toEqual([]);
     expect(await readFile(manifest, "utf8")).toBe(original);
     expect(await readFile(connection, "utf8")).toBe(secondOriginal);
-    expect(await readFile(`${manifest}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${manifest}.magnt.backup`, "utf8")).toBe(original);
     await expect(
-      readFile(`${connection}.rea.backup`, "utf8"),
+      readFile(`${connection}.magnt.backup`, "utf8"),
     ).rejects.toMatchObject({
       code: "ENOENT",
     });
@@ -334,7 +334,7 @@ describe("canonical skill transaction", () => {
     const native = join(root, "references/native-and-artifacts.md");
     const originalNative = "old native\n";
     const historical = "previous native instructions\n";
-    const firstBackup = `${native}.rea.backup`;
+    const firstBackup = `${native}.magnt.backup`;
     const recovery = `${firstBackup}.${createHash("sha256").update(originalNative).digest("hex")}.recovery`;
     await mkdir(dirname(native), { recursive: true });
     await writeFile(manifest, "old manifest\n", { mode: 0o640 });
@@ -378,8 +378,8 @@ describe("canonical skill transaction", () => {
       { path: native, reason: "injected rollback failure" },
     ]);
     expect(result.error.recoveryBackupPaths).toEqual([
-      `${manifest}.rea.backup`,
-      `${connection}.rea.backup`,
+      `${manifest}.magnt.backup`,
+      `${connection}.magnt.backup`,
       recovery,
     ]);
     expect(result.error.message).toContain(
@@ -393,7 +393,7 @@ describe("canonical skill transaction", () => {
     expect(await readFile(recovery, "utf8")).toBe(originalNative);
     expect(await readFile(firstBackup, "utf8")).toBe(historical);
     expect(result.error.message).toContain(
-      `Existing-file backups remain at ${manifest}.rea.backup`,
+      `Existing-file backups remain at ${manifest}.magnt.backup`,
     );
   });
 });
@@ -420,7 +420,7 @@ describe("canonical skill discovery", () => {
       }
       expect(await readFile(destination, "utf8")).toBe(original);
       await expect(
-        readFile(`${destination}.rea.backup`, "utf8"),
+        readFile(`${destination}.magnt.backup`, "utf8"),
       ).rejects.toMatchObject({
         code: "ENOENT",
       });
@@ -440,7 +440,7 @@ describe("canonical skill discovery", () => {
       join(configDirectory, ".claude.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: "npx",
             args: ["-y", PRODUCT_IDENTITY.registrationPackageSpecifier, "mcp"],
           },
@@ -567,7 +567,7 @@ describe("canonical skill transaction", () => {
       ok: true,
       value: "installed",
     });
-    expect(await readFile(`${destination}.rea.backup`, "utf8")).toBe(
+    expect(await readFile(`${destination}.magnt.backup`, "utf8")).toBe(
       "stale managed skill\n",
     );
     const installedSkill = await readFile(destination, "utf8");
@@ -584,7 +584,7 @@ describe("canonical skill transaction", () => {
       `version: "${PRODUCT_IDENTITY.skillVersion}"`,
     );
     await expectPermissionMode(destination, 0o640);
-    expect(await readFile(`${nativeGuide}.rea.backup`, "utf8")).toBe(
+    expect(await readFile(`${nativeGuide}.magnt.backup`, "utf8")).toBe(
       "stale filesystem-write permission grant\n",
     );
     for (const reference of [

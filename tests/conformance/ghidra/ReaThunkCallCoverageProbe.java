@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -92,7 +92,7 @@ public class ReaThunkCallCoverageProbe extends GhidraScript {
         report.addProperty("ReaGhidraBridge.java",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)));
         report.add("checks", checks);
-        println("REA_THUNK_CALL_COVERAGE_PROBE_JSON " + report);
+        println("MAGNT_THUNK_CALL_COVERAGE_PROBE_JSON " + report);
     }
 
     private void probe(GhidraScript bridge, Function leaf, Function thunk, Function entry, Address interior)

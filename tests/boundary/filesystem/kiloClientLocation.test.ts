@@ -40,8 +40,8 @@ const createKiloHome = async (prefix: string) => {
 const platform = process.platform;
 const command = currentClientRegistrationCommand({ platform });
 
-const kiloConfig = (rea: Readonly<Record<string, unknown>>) =>
-  JSON.stringify({ mcp: { rea } });
+const kiloConfig = (magnt: Readonly<Record<string, unknown>>) =>
+  JSON.stringify({ mcp: { magnt } });
 const currentKiloConfig = kiloConfig({ type: "local", command, enabled: true });
 
 beforeEach(clearClientLocationEnvironment);
@@ -123,17 +123,17 @@ it("keeps comments, settings and other servers through setup and uninstall of ki
     expect(parsed.mcp.other).toEqual({ type: "local", command: ["x"] });
     return parsed;
   };
-  expect((await preserved()).mcp.rea).toMatchObject({
+  expect((await preserved()).mcp.magnt).toMatchObject({
     type: "local",
     command,
     enabled: true,
   });
   const { kilo } = await uninstallKilo(home, {});
   expect(kilo?.status).toBe("removed");
-  expect((await preserved()).mcp).not.toHaveProperty("rea");
+  expect((await preserved()).mcp).not.toHaveProperty("magnt");
 });
 
-it("selects the last present Kilo layer, as rea mcp add does", async () => {
+it("selects the last present Kilo layer, as magnt mcp add does", async () => {
   const { home, root } = await createKiloHome("rea-kilo-layers-");
   await writeFile(join(root, "config.json"), "{}");
   const legacy = join(home, ".kilocode");
@@ -214,7 +214,7 @@ it("loads ~/.kilo after the legacy ~/.kilocode folder", async () => {
   expect(await mcpAddTarget(home, {})).toBe(row?.configPath);
 });
 
-it("lets doctor and setup accept REA's entry that only KILO_CONFIG_CONTENT defines", async () => {
+it("lets doctor and setup accept magnt's entry that only KILO_CONFIG_CONTENT defines", async () => {
   const home = await createTestTempDirectory("rea-kilo-inline-only-");
   await mkdir(join(home, ".config", "kilo"), { recursive: true });
   const environment = {
@@ -282,7 +282,7 @@ it("keeps incomplete Windows paths unresolved for Kilo's file and roots", () => 
   }
 });
 
-it("lets doctor and uninstall act on the Kilo layer rea mcp add wrote", async () => {
+it("lets doctor and uninstall act on the Kilo layer magnt mcp add wrote", async () => {
   const home = await createTestTempDirectory("rea-kilo-lifecycle-");
   const legacy = join(home, ".kilocode");
   await mkdir(legacy);
@@ -323,7 +323,7 @@ it("lets doctor and uninstall act on the Kilo layer rea mcp add wrote", async ()
   expect(uninstall.items).toContainEqual(
     expect.objectContaining({ name: "kilo", status: "removed" }),
   );
-  expect(await readFile(target, "utf8")).not.toContain('"rea"');
+  expect(await readFile(target, "utf8")).not.toContain('"magnt"');
 });
 
 it("reads KILO_CONFIG_CONTENT as Kilo's top read-only layer", async () => {
@@ -360,7 +360,7 @@ it("reads KILO_CONFIG_CONTENT as Kilo's top read-only layer", async () => {
     return inspection.remediation;
   };
   const launcher = {
-    KILO_CONFIG_CONTENT: kiloConfig({ command: ["/opt/other/rea", "mcp"] }),
+    KILO_CONFIG_CONTENT: kiloConfig({ command: ["/opt/other/magnt", "mcp"] }),
   };
   const doctor = await status(launcher);
   expect(doctor?.state).not.toBe("aligned");
@@ -375,11 +375,11 @@ it("reads KILO_CONFIG_CONTENT as Kilo's top read-only layer", async () => {
   expect(await status(disabled)).toMatchObject({
     state: "stale",
     remediation: expect.stringContaining(
-      "KILO_CONFIG_CONTENT also sets the rea entry",
+      "KILO_CONFIG_CONTENT also sets the magnt entry",
     ),
   });
   expect(await remediation(disabled)).toContain(
-    "KILO_CONFIG_CONTENT overrides REA's rea registration",
+    "KILO_CONFIG_CONTENT overrides magnt's magnt registration",
   );
   expect(await readFile(target, "utf8")).toBe(currentKiloConfig);
 });
@@ -437,7 +437,7 @@ it("reports an unreadable Kilo config root without stopping other clients", asyn
   ).toBeUndefined();
 });
 
-it("registers Kilo through its table row in rea mcp add", async () => {
+it("registers Kilo through its table row in magnt mcp add", async () => {
   const home = await createTestTempDirectory("rea-kilo-mcp-add-row-");
   const resources = new ArtifactResourceScope();
   const select = (environment: NodeJS.ProcessEnv) =>
@@ -456,7 +456,7 @@ it("registers Kilo through its table row in rea mcp add", async () => {
   expect(relative.ok).toBe(false);
   if (!relative.ok) expect(relative.error.message).toContain("is relative");
   const selected = await select({
-    KILO_CONFIG_CONTENT: kiloConfig({ command: ["/opt/other/rea", "mcp"] }),
+    KILO_CONFIG_CONTENT: kiloConfig({ command: ["/opt/other/magnt", "mcp"] }),
   });
   if (!selected.ok) throw selected.error;
   expect(selected.value[0]?.inlineConfiguration?.origin).toBe(
@@ -494,7 +494,7 @@ it("refuses to uninstall when removal would expose a lower Kilo layer's unowned 
   const lower = join(root, "kilo.json");
   const unowned = kiloConfig({
     type: "local",
-    command: ["/opt/other/rea", "mcp"],
+    command: ["/opt/other/magnt", "mcp"],
   });
   await writeFile(lower, unowned);
   await mkdir(join(home, ".kilo"));
@@ -507,7 +507,7 @@ it("refuses to uninstall when removal would expose a lower Kilo layer's unowned 
   expect(await readFile(upper, "utf8")).toBe(currentKiloConfig);
 });
 
-it("refuses to uninstall while KILO_CONFIG_CONTENT keeps REA's entry in effect", async () => {
+it("refuses to uninstall while KILO_CONFIG_CONTENT keeps magnt's entry in effect", async () => {
   const { home, root } = await createKiloHome("rea-kilo-uninstall-inline-");
   const target = join(root, "kilo.json");
   await writeFile(target, currentKiloConfig);
@@ -515,11 +515,11 @@ it("refuses to uninstall while KILO_CONFIG_CONTENT keeps REA's entry in effect",
     KILO_CONFIG_CONTENT: kiloConfig({ type: "local", command }),
   });
   expect(kilo?.status).toBe("failed");
-  expect(details).toContain("KILO_CONFIG_CONTENT, which REA does not edit");
+  expect(details).toContain("KILO_CONFIG_CONTENT, which magnt does not edit");
   expect(await readFile(target, "utf8")).toBe(currentKiloConfig);
 });
 
-it("reports REA's Kilo entry that only KILO_CONFIG_CONTENT sets instead of calling uninstall complete", async () => {
+it("reports magnt's Kilo entry that only KILO_CONFIG_CONTENT sets instead of calling uninstall complete", async () => {
   const home = await createTestTempDirectory("rea-kilo-uninstall-inline-only-");
   const root = join(home, ".config", "kilo");
   await mkdir(root, { recursive: true });
@@ -531,7 +531,7 @@ it("reports REA's Kilo entry that only KILO_CONFIG_CONTENT sets instead of calli
     KILO_CONFIG_CONTENT: currentKiloConfig,
   });
   expect(kilo?.status).toBe("failed");
-  expect(details).toContain("Remove the rea entry from KILO_CONFIG_CONTENT");
+  expect(details).toContain("Remove the magnt entry from KILO_CONFIG_CONTENT");
   expect(details.match(/KILO_CONFIG_CONTENT sets/g)).toHaveLength(1);
   expect(await readFile(join(root, "kilo.json"), "utf8")).toBe(other);
 });
@@ -562,7 +562,7 @@ it.each(["lower", "upper"])(
     );
     expect(before).toMatchObject({
       ok: true,
-      value: { document: { servers: { rea: { enabled: false } } } },
+      value: { document: { servers: { magnt: { enabled: false } } } },
     });
     const { kilo } = await uninstallKilo(home, environment);
     expect(kilo).toBeDefined();
@@ -603,7 +603,7 @@ it("leaves a stale Kilo registration KILO_CONFIG_CONTENT pins out of update main
       client: "kilo",
       state: "stale",
       remediation: expect.stringContaining(
-        "KILO_CONFIG_CONTENT overrides REA's rea registration",
+        "KILO_CONFIG_CONTENT overrides magnt's magnt registration",
       ),
     }),
   ]);
@@ -644,7 +644,7 @@ it("leaves an aligned Kilo registration out of update maintenance when KILO_CONF
       client: "kilo",
       state: "aligned",
       remediation: expect.stringContaining(
-        "KILO_CONFIG_CONTENT overrides REA's rea registration",
+        "KILO_CONFIG_CONTENT overrides magnt's magnt registration",
       ),
     }),
   ]);
@@ -665,7 +665,7 @@ it("reports a Kilo registration whose KILO_CONFIG_CONTENT differs only in a disc
       client: "kilo",
       state: "unknown",
       remediation: expect.stringMatching(
-        /KILO_CONFIG_CONTENT sets HOPPER_LAUNCHER_PATH .*Run rea setup to check and refresh it\.$/,
+        /KILO_CONFIG_CONTENT sets HOPPER_LAUNCHER_PATH .*Run magnt setup to check and refresh it\.$/,
       ),
     }),
   ]);
@@ -685,7 +685,7 @@ it("reports a Kilo registration whose KILO_CONFIG_CONTENT differs only in a disc
         client: "kilo",
         state: "aligned",
         remediation: expect.stringContaining(
-          "KILO_CONFIG_CONTENT overrides REA's rea registration",
+          "KILO_CONFIG_CONTENT overrides magnt's magnt registration",
         ),
       }),
     ]);
@@ -723,7 +723,7 @@ it("reports a Kilo registration whose matching KILO_CONFIG_CONTENT sets a discov
   ]);
 });
 
-it("leaves a Kilo file whose own launcher REA does not own out of update maintenance", async () => {
+it("leaves a Kilo file whose own launcher magnt does not own out of update maintenance", async () => {
   const { home, root } = await createKiloHome("rea-kilo-update-foreign-file-");
   await writeFile(
     join(root, "kilo.json"),
@@ -773,7 +773,7 @@ it("matches a discovered setting by Windows environment identity in KILO_CONFIG_
   });
 });
 
-it("inspects REA's Kilo entry that only KILO_CONFIG_CONTENT sets when no Kilo folder exists", async () => {
+it("inspects magnt's Kilo entry that only KILO_CONFIG_CONTENT sets when no Kilo folder exists", async () => {
   const home = await createTestTempDirectory("rea-kilo-inline-evidence-");
   const statuses = await readClientRegistrationStatuses(
     home,

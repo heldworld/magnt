@@ -60,7 +60,7 @@ const replay = (stage: Stage, failure: unknown) => {
         new Error("recorded optional environment read failure"),
         { code: "EIO" },
       );
-    return { REA_PROCESS_RUN_ID: ownership.runId };
+    return { MAGNT_PROCESS_RUN_ID: ownership.runId };
   };
   const signalGroup = vi.fn<ProcessOwnershipHost["signalGroup"]>();
   const host: ProcessOwnershipHost = {

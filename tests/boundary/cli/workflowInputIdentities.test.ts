@@ -54,7 +54,7 @@ const runJson = async (
     ],
     cwd: root,
     environment: {
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
     },
   });
 };
@@ -68,14 +68,14 @@ const connectMcp = async (root: string) => {
   );
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [resolve("scripts/rea.mjs"), "mcp"],
+    args: [resolve("scripts/magnt.mjs"), "mcp"],
     cwd: root,
     env: {
       PATH: process.env.PATH ?? "",
       HOME: root,
       XDG_CONFIG_HOME: join(root, "config"),
       XDG_CACHE_HOME: join(root, "cache"),
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
       ...INLINE_EVIDENCE_MCP_ENVIRONMENT,
     },
   });

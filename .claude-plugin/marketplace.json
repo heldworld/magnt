@@ -1,19 +1,18 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "rea",
+  "name": "magnt",
   "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
   "owner": {
-    "name": "morluto",
-    "url": "https://github.com/morluto"
+    "name": "heldworld",
+    "url": "https://github.com/heldworld"
   },
   "plugins": [
     {
-      "name": "rea",
+      "name": "magnt",
       "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
       "source": {
-        "source": "npm",
-        "package": "rea-agents",
-        "version": "7.1.0"
+        "source": "url",
+        "url": "https://github.com/heldworld/rea.git"
       },
       "category": "development"
     }

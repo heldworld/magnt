@@ -1,4 +1,5 @@
 import { assertPackagedSkillRecoveryPinned } from "./lib/packaged-skill.mjs";
+import { releasePackageUrls } from "./lib/release-package-url.mjs";
 import { importVerifierSource } from "./lib/verifier-source-loader.mjs";
 
 import { access, copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
@@ -166,7 +167,7 @@ export async function verifyPackagePack({
   const packedManifest = await readPackedJson("package/package.json");
   if (packedManifest.name !== PRODUCT_IDENTITY.packageName)
     throw new Error("Packed package name differs from the product identity");
-  if (packedManifest.mcpName !== "io.github.morluto/rea")
+  if (packedManifest.mcpName !== "io.github.heldworld/magnt")
     throw new Error("package did not retain its MCP Registry ownership marker");
   const packedLock = await readPackedJson("package/npm-shrinkwrap.json");
   if (
@@ -197,11 +198,8 @@ export async function verifyPackagePack({
     packedManifest.dependencies?.["@lydell/node-pty"] !== "1.1.0"
   )
     throw new Error("package retained a lifecycle-dependent PTY installation");
-  if (
-    packedManifest.bin?.rea !== "scripts/rea.mjs" ||
-    packedManifest.bin?.["rea-agents"] !== "scripts/rea.mjs"
-  )
-    throw new Error("package did not expose both rea command entry points");
+  if (packedManifest.bin?.magnt !== "scripts/magnt.mjs")
+    throw new Error("package did not expose the magnt command");
   if (!packedFileSet.has("package/scripts/lib/cli-compiled-runtime.mjs"))
     throw new Error("package omitted the compiled CLI runtime check");
   if (!packedFileSet.has("package/scripts/lib/cli-process-environment.mjs"))
@@ -234,6 +232,8 @@ export async function verifyPackagePack({
     throw new Error(
       "packaged skill metadata did not match the catalog shipped in the package",
     );
+  const { latest, pinned } = releasePackageUrls(packedManifest);
+  const expectedArgs = JSON.stringify(["-y", pinned, "mcp"]);
   for (const path of [
     ".claude-plugin/plugin.json",
     ".codex-plugin/plugin.json",
@@ -242,21 +242,15 @@ export async function verifyPackagePack({
     const serverConfig = path.startsWith(".codex")
       ? await readPackedJson("package/.codex-plugin/mcp.json")
       : manifest;
-    const expectedArgs = [
-      `${path.startsWith(".claude") ? "${CLAUDE_PLUGIN_ROOT}/" : "./"}scripts/plugin-mcp-launcher.mjs`,
-      packedManifest.version,
-    ];
     if (
       manifest.version !== packedManifest.version ||
-      manifest.skills !== "./skills" ||
+      manifest.skills !== "./.cursor-plugin/skills" ||
       (path.startsWith(".codex")
         ? manifest.mcpServers !== "./.codex-plugin/mcp.json" ||
-          serverConfig.mcpServers?.rea?.cwd !== "." ||
-          serverConfig.mcpServers?.rea?.startup_timeout_sec !== 30
+          serverConfig.mcpServers?.magnt?.startup_timeout_sec !== 120
         : false) ||
-      serverConfig.mcpServers?.rea?.command !== "node" ||
-      JSON.stringify(serverConfig.mcpServers?.rea?.args) !==
-        JSON.stringify(expectedArgs)
+      serverConfig.mcpServers?.magnt?.command !== "npx" ||
+      JSON.stringify(serverConfig.mcpServers?.magnt?.args) !== expectedArgs
     )
       throw new Error(
         `Packaged plugin ${path} does not match the exact runtime and canonical skill release`,
@@ -266,7 +260,7 @@ export async function verifyPackagePack({
       : [manifest.icon];
     for (const icon of icons)
       if (
-        icon !== "./assets/rea-plugin.png" ||
+        icon !== "./assets/magnt-plugin.png" ||
         !packedFileSet.has(`package/${icon.slice(2)}`)
       )
         throw new Error(`Packaged plugin ${path} is missing its shared icon`);
@@ -281,15 +275,10 @@ export async function verifyPackagePack({
   if (
     cursorManifest.version !== packedManifest.version ||
     cursorManifest.skills !== ".cursor-plugin/skills" ||
-    cursorLogo !== "assets/rea-plugin.png" ||
+    cursorLogo !== "assets/magnt-plugin.png" ||
     cursorManifest.mcpServers !== undefined ||
-    cursorServer.mcpServers?.rea?.command !== "npx" ||
-    JSON.stringify(cursorServer.mcpServers?.rea?.args) !==
-      JSON.stringify([
-        "-y",
-        `${packedManifest.name}@${packedManifest.version}`,
-        "mcp",
-      ]) ||
+    cursorServer.mcpServers?.magnt?.command !== "npx" ||
+    JSON.stringify(cursorServer.mcpServers?.magnt?.args) !== expectedArgs ||
     !packedFileSet.has(`package/${cursorLogo}`) ||
     !packedFileSet.has(cursorSkill)
   )
@@ -298,19 +287,15 @@ export async function verifyPackagePack({
     );
   if (packedFileSet.has("package/.mcp.json"))
     throw new Error("Plugin metadata must not register a project MCP server");
-  if (!packedFileSet.has("package/scripts/plugin-mcp-launcher.mjs"))
-    throw new Error("Packaged plugin launcher is missing");
-  assertPackagedSkillRecoveryPinned(
-    skill,
-    `${packedManifest.name}@latest`,
-    `${packedManifest.name}@${packedManifest.version}`,
-  );
+  assertPackagedSkillRecoveryPinned(skill, latest, pinned);
   await verifyPackedBridge({ tarball, packedFiles, commands });
   return {
     tarball,
     installSpec: `${packedManifest.name}@${tarball}`,
     ...(extractPlugin
-      ? { extractedCli: join(extractionRoot, "package", "scripts", "rea.mjs") }
+      ? {
+          extractedCli: join(extractionRoot, "package", "scripts", "magnt.mjs"),
+        }
       : {}),
   };
 }

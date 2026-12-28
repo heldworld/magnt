@@ -22,8 +22,8 @@ const credential = "SYNTHETIC_PCAP_AUTH_83A4";
 const uri = `http://user:${credential}@example.test/a/../b?value=keep%2Fthis`;
 const safeUri = "http://example.test/a/../b?value=keep%2Fthis";
 const environmentFor = (root: string) => ({
-  REA_TSHARK_COMMAND: "/usr/bin/tshark",
-  REA_CAPINFOS_COMMAND: "/usr/bin/capinfos",
+  MAGNT_TSHARK_COMMAND: "/usr/bin/tshark",
+  MAGNT_CAPINFOS_COMMAND: "/usr/bin/capinfos",
   HOME: root,
   USERPROFILE: root,
   XDG_CONFIG_HOME: join(root, "config"),
@@ -104,7 +104,7 @@ it.skipIf(missingNative)(
       const environment = {
         ...environmentFor(root),
         ...(direct
-          ? { REA_MCP_MAX_RESPONSE_BYTES: String(20 * 1024 * 1024) }
+          ? { MAGNT_MCP_MAX_RESPONSE_BYTES: String(20 * 1024 * 1024) }
           : {}),
       };
       const { client, call } = await connectLocalToolsMcp(

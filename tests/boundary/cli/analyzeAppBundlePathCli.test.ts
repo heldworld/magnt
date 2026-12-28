@@ -8,8 +8,8 @@ import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 import { cliTest } from "../../support/cli/cliFixture.js";
 
 const environment = {
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "missing-provider",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "missing-provider",
 } as const;
 
 const fixtureApp = async () => {

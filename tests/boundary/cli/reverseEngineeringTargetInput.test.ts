@@ -83,7 +83,7 @@ cliTest(
         "json",
       ],
       cwd: root,
-      environment: { REA_RIZIN_COMMAND: provider },
+      environment: { MAGNT_RIZIN_COMMAND: provider },
     });
     expect(result.exitCode, result.stderr).toBe(0);
     const rizinContract = REVERSE_ENGINEERING_TOOL_CONTRACTS.find(
@@ -164,7 +164,7 @@ cliTest(
         "json",
       ],
       cwd: root,
-      environment: { REA_RIZIN_COMMAND: join(root, "no-rizin") },
+      environment: { MAGNT_RIZIN_COMMAND: join(root, "no-rizin") },
     });
     expect(result.exitCode).toBe(1);
     expect(result.json).toMatchObject({

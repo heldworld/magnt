@@ -1,6 +1,6 @@
 # Unix ar archives
 
-Use `rea inspect-artifact libexample.a --json` or MCP `inspect_artifact` to
+Use `magnt inspect-artifact libexample.a --json` or MCP `inspect_artifact` to
 inventory a local Unix ar archive. Recognition uses the archive signature.
 Debian packages keep their dedicated inspection route.
 
@@ -11,7 +11,7 @@ name-table references and BSD inline names are supported. Microsoft `.lib`
 archives, including import libraries, keep long names in the same `//` table
 as NUL-terminated strings. The table can end in `00` or in `00 0a` when
 `llvm-lib` includes a newline pad in the table size.
-When `lib.exe` records an absolute object path, REA lists the member under
+When `lib.exe` records an absolute object path, magnt lists the member under
 its last component, as `llvm-ar x` writes it, and `format_metadata.source_path`
 keeps the recorded name. For example, `C:/Debug/decode.obj` and
 `D:/Release/decode.obj` both become `decode.obj`. Extract them separately.
@@ -19,7 +19,7 @@ keeps the recorded name. For example, `C:/Debug/decode.obj` and
 For relative names, compare the full `logical_path` before selecting members.
 `Debug/decode.obj` and `Release/decode.obj` extract together into separate
 directories. In contrast, `./Debug/decode.obj` and `Debug/decode.obj`
-collide because REA removes empty and `.` folder segments.
+collide because magnt removes empty and `.` folder segments.
 
 Symbol tables are counted
 separately, including both Microsoft linker members and the optional Arm64EC
@@ -37,11 +37,11 @@ and `format_metadata.member_bytes` for the recorded path and size. The
 occurrence's `declared_size` and `source_location` are both `null` because the
 archive holds no payload for that member.
 
-REA does not open referenced files. Flattened GNU thin archives also retain
+magnt does not open referenced files. Flattened GNU thin archives also retain
 the nested member offset in `nested_member_offset`, without opening the nested
 archive.
 
-Use `rea extract-artifact libexample.a --output-root /absolute/output --json`
+Use `magnt extract-artifact libexample.a --output-root /absolute/output --json`
 or MCP `extract_artifact` to materialize stored members from a regular archive.
 Use the occurrence IDs from inventory to select individual files. Symbol and
 name tables remain archive metadata. A thin archive can be inventoried, and
@@ -77,7 +77,7 @@ The object starts at offset 80 and extraction writes three bytes. The
 alignment byte at offset 83 lies outside the object. The next header starts
 at offset 84.
 
-REA accepts newline and zero alignment bytes. For any other value, it
+magnt accepts newline and zero alignment bytes. For any other value, it
 reports the first unexpected byte offset and marks coverage `unknown`.
 The member and the next header keep their original boundaries.
 
@@ -89,15 +89,15 @@ extraction. For example, if two `decode.o` members each store two bytes,
 their `format_metadata.header_offset` values can be 8 and 70. The payloads
 start at `source_location.offset` 68 and 130, respectively.
 
-Run `rea inspect-artifact libexample.a --detail complete --json` and find
+Run `magnt inspect-artifact libexample.a --detail complete --json` and find
 the two occurrences in the inventory substep. Set `first_id` and `second_id`
 to their respective `occurrence_id` values. Extract each into a fresh
 directory. Passing both IDs to one call still selects the same output path
 twice.
 
 ```sh
-rea extract-artifact libexample.a --occurrence-id "$first_id" --output-root "$PWD/first" --json
-rea extract-artifact libexample.a --occurrence-id "$second_id" --output-root "$PWD/second" --json
+magnt extract-artifact libexample.a --occurrence-id "$first_id" --output-root "$PWD/first" --json
+magnt extract-artifact libexample.a --occurrence-id "$second_id" --output-root "$PWD/second" --json
 ```
 
 ## Delivery
@@ -106,7 +106,7 @@ rea extract-artifact libexample.a --occurrence-id "$second_id" --output-root "$P
 [agent result budget](../../reference/limits-and-recovery.md#agent-result-budget)
 for automatic delivery and recovery. The summary leaves out occurrence IDs and
 the list of written files; check `delivery.retained` and follow
-`delivery.next` to page a saved result with `rea inspect-analysis-view`.
+`delivery.next` to page a saved result with `magnt inspect-analysis-view`.
 On the CLI, `--detail summary` requires `--evidence_output PATH`; extraction
 writes the selected files before returning. If the CLI cannot save enough
 Evidence to recover an over-budget extraction result, it returns the complete
@@ -147,7 +147,7 @@ and required increase. Retry the same complete archive with the named
 `artifact_limits.ar` field raised; paging does not raise reader admission.
 
 ```sh
-rea inspect-artifact libexample.a --artifact-limits '{"ar":{"header_count":200000}}' --json
+magnt inspect-artifact libexample.a --artifact-limits '{"ar":{"header_count":200000}}' --json
 ```
 
 Microsoft long names follow the [PE/COFF archive format](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#longnames-member).

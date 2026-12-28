@@ -34,9 +34,9 @@ describe("one-shot --snapshot replay disclosure", () => {
           ],
           cwd: root,
           environment: {
-            REA_LOG_LEVEL: "silent",
-            REA_KUNA_COMMAND: kuna,
-            REA_KUNA_CACHE_DIR: join(root, "cache"),
+            MAGNT_LOG_LEVEL: "silent",
+            MAGNT_KUNA_COMMAND: kuna,
+            MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
           },
         });
 

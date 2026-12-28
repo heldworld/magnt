@@ -222,7 +222,7 @@ it("pages matched aliases through compact MCP schemas and imported Evidence", as
   const harness = await connectGhidraMcp(
     "native-alias-pages",
     () => Promise.resolve(ok(original)),
-    { environment: { REA_MCP_INPUT_SCHEMA_PROFILE: "compact" } },
+    { environment: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" } },
   );
   const producer = (await harness.mcp.listTools()).tools.find(
     (tool) => tool.name === "search_procedures",
@@ -309,7 +309,9 @@ it("pages matched aliases through compact MCP schemas and imported Evidence", as
     session: createTestBinarySession(() => {
       throw new Error("Imported alias paging must not start a provider");
     }),
-    serverOptions: { environment: { REA_MCP_INPUT_SCHEMA_PROFILE: "compact" } },
+    serverOptions: {
+      environment: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" },
+    },
   });
   const imported = await restored.client.callTool({
     name: "import_evidence_bundle",
@@ -354,7 +356,7 @@ it.each(["off", "compact"] as const)(
       "native-alias-budget",
       async () => ok([{ ...row, matched_aliases: names }]),
       {
-        environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+        environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile },
         schemaValidator: createMcpSchemaValidation(),
       },
     );
@@ -619,7 +621,7 @@ it("inlines a small inventory, summarizes a large one, and keeps it complete whe
     "native-inventory-size-aware-unpaged",
     () => Promise.resolve(ok(rows(600))),
     {
-      environment: { REA_MCP_TOOL_FAMILIES: "session,direct,enhanced" },
+      environment: { MAGNT_MCP_TOOL_FAMILIES: "session,direct,enhanced" },
       testDelivery: "budgeted",
     },
   );

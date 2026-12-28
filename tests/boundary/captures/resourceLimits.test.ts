@@ -37,7 +37,7 @@ else:
     const service = new PacketCaptureService(
       new TsharkCaptureProvider({
         ...process.env,
-        REA_TSHARK_COMMAND: command,
+        MAGNT_TSHARK_COMMAND: command,
       }),
     );
     onTestFinished(() => service.close());
@@ -85,7 +85,7 @@ else:
       runner,
       `import { PacketCaptureService } from ${JSON.stringify(serviceModule)};
 import { TsharkCaptureProvider } from ${JSON.stringify(providerModule)};
-const service = new PacketCaptureService(new TsharkCaptureProvider({ ...process.env, REA_TSHARK_COMMAND: ${JSON.stringify(command)} }));
+const service = new PacketCaptureService(new TsharkCaptureProvider({ ...process.env, MAGNT_TSHARK_COMMAND: ${JSON.stringify(command)} }));
 try {
   const result = await service.inspect({ path: ${JSON.stringify(path)}, fields: ['frame.number'] });
   if (!result.ok) throw result.error;
@@ -138,7 +138,7 @@ else:
     );
     const service = new PacketCaptureService(
       new TsharkCaptureProvider(
-        { ...process.env, REA_TSHARK_COMMAND: command },
+        { ...process.env, MAGNT_TSHARK_COMMAND: command },
         undefined,
         undefined,
         process.platform,

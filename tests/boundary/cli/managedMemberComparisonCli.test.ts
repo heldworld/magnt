@@ -108,7 +108,7 @@ cliTest(
     expect(refused.json).toMatchObject({
       remediation: {
         action: expect.stringContaining(
-          "--max-snapshot-bytes on the next rea compare-managed-members run",
+          "--max-snapshot-bytes on the next magnt compare-managed-members run",
         ),
       },
     });

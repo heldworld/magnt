@@ -10,7 +10,7 @@ import { analysisSettingLimit } from "../analysisSettingDefinitions.js";
 import type { AnalysisSettingLimit } from "../analysisSettings.js";
 
 export const JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES_ENVIRONMENT =
-  "REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES";
+  "MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES";
 
 export const JAVASCRIPT_MEMBER_MUTATION_WORK_LIMIT =
   "javascript_member_mutation_alias_state_limit";

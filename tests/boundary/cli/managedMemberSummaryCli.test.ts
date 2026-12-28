@@ -556,7 +556,7 @@ cliTest.for(managedCancellation)(
     const destination = join(root, "parent.json");
     const marker = join(root, "signal.json");
     const preload = resolve("tests/fixtures/evidencePublicationPreload.mjs");
-    const prefix = join(await realpath(root), ".rea-write-");
+    const prefix = join(await realpath(root), ".magnt-write-");
     await writeFile(target, memberFixture());
     const reply = await cli.run({
       cwd: root,
@@ -573,8 +573,8 @@ cliTest.for(managedCancellation)(
       ],
       environment: {
         HOME: root,
-        REA_LOG_LEVEL: "silent",
-        REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
           prefix,
           marker,
           signal,
@@ -605,7 +605,7 @@ cliTest.for(managedCancellation)(
     expect(proof).toMatchObject({ phase: "cleanup", signal, delivery });
     expect(proof.listeners).toBeGreaterThan(0);
     expect(
-      (await readdir(root)).some((name) => name.startsWith(".rea-write-")),
+      (await readdir(root)).some((name) => name.startsWith(".magnt-write-")),
     ).toBe(false);
   },
 );
@@ -630,8 +630,8 @@ cliTest.for(managedCancellation)(
       ],
       environment: {
         HOME: root,
-        REA_LOG_LEVEL: "silent",
-        REA_TEST_EVIDENCE_COMPLETION: JSON.stringify({
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_TEST_EVIDENCE_COMPLETION: JSON.stringify({
           operation: "inspect_managed_members",
           target_path: target,
           marker,

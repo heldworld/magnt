@@ -1,5 +1,5 @@
 {
-  description = "REA CLI and MCP server";
+  description = "magnt CLI and MCP server";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -33,22 +33,22 @@
 
       packages = withToolchain (
         pkgs: nodejs: rec {
-          rea = pkgs.callPackage ./nix/package.nix { inherit nodejs; };
-          default = rea;
+          magnt = pkgs.callPackage ./nix/package.nix { inherit nodejs; };
+          default = magnt;
           nixos-test = import ./nix/test-vm.nix {
             inherit pkgs nodejs;
-            rea = self;
+            magnt = self;
           };
         }
       );
 
       apps = forLinux (system: rec {
-        rea = {
+        magnt = {
           type = "app";
-          program = "${self.packages.${system}.rea}/bin/rea";
-          meta.description = self.packages.${system}.rea.meta.description;
+          program = "${self.packages.${system}.magnt}/bin/magnt";
+          meta.description = self.packages.${system}.magnt.meta.description;
         };
-        default = rea;
+        default = magnt;
       });
 
       formatter = forLinux (system: nixpkgs.legacyPackages.${system}.nixfmt);
@@ -74,7 +74,7 @@
         pkgs: nodejs: {
           development = pkgs.callPackage ./nix/check-development.nix {
             shell = self.devShells.${pkgs.stdenv.hostPlatform.system}.default;
-            inherit (self.packages.${pkgs.stdenv.hostPlatform.system}.rea) npmDeps;
+            inherit (self.packages.${pkgs.stdenv.hostPlatform.system}.magnt) npmDeps;
           };
           formatting =
             pkgs.runCommand "rea-nix-format-check"
@@ -91,7 +91,7 @@
           };
           installed = pkgs.callPackage ./nix/installed.nix {
             inherit nodejs;
-            rea = self.packages.${pkgs.stdenv.hostPlatform.system}.rea;
+            magnt = self.packages.${pkgs.stdenv.hostPlatform.system}.magnt;
           };
           toolchain =
             pkgs.runCommand "rea-toolchain-check"
@@ -104,7 +104,7 @@
               ''
                 for tool in node npm; do
                   if [ "$(command -v "$tool")" != "${nodejs}/bin/$tool" ]; then
-                    echo "Expected the pinned $tool in the REA development shell" >&2
+                    echo "Expected the pinned $tool in the magnt development shell" >&2
                     exit 1
                   fi
                 done
@@ -113,17 +113,17 @@
                 for tool in git python3 ps pkg-config patchelf; do
                   "$tool" --version
                 done
-                echo 'const values: Array<string> = ["rea"];' > sample.ts
+                echo 'const values: Array<string> = ["magnt"];' > sample.ts
                 "$TSRS_BINARY" --noEmit sample.ts
                 touch "$out"
               '';
           profile = pkgs.callPackage ./nix/check-profile.nix {
             inherit nodejs;
-            rea = self.packages.${pkgs.stdenv.hostPlatform.system}.rea;
+            magnt = self.packages.${pkgs.stdenv.hostPlatform.system}.magnt;
           };
           nixos = import ./nix/check-module.nix {
             inherit nixpkgs pkgs;
-            rea = self;
+            magnt = self;
           };
         }
       );

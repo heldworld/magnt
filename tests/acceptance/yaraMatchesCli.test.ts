@@ -44,7 +44,7 @@ posixCliTest(
         "json",
       ],
       cwd: root,
-      environment: { REA_YARA_COMMAND: command, YARA_STUB_MODE: "match" },
+      environment: { MAGNT_YARA_COMMAND: command, YARA_STUB_MODE: "match" },
     });
     expect(output.exitCode, output.stderr).toBe(0);
     const evidence = completeYaraEvidenceSchema.parse(output.json);
@@ -76,7 +76,7 @@ posixCliTest(
         "json",
       ],
       cwd: root,
-      environment: { REA_YARA_COMMAND: command, YARA_STUB_MODE: "compile" },
+      environment: { MAGNT_YARA_COMMAND: command, YARA_STUB_MODE: "compile" },
     });
     expect(output.exitCode).toBe(1);
     const error = analysisErrorProjectionSchema.parse(output.json);
@@ -103,7 +103,7 @@ posixCliTest(
         "json",
       ],
       cwd: root,
-      environment: { REA_YARA_COMMAND: command, YARA_STUB_MODE: "match" },
+      environment: { MAGNT_YARA_COMMAND: command, YARA_STUB_MODE: "match" },
     });
     expect(output.exitCode).toBe(1);
     const error = analysisErrorProjectionSchema.parse(output.json);
@@ -131,7 +131,10 @@ posixCliTest(
         "json",
       ],
       cwd: root,
-      environment: { REA_YARA_COMMAND: command, YARA_STUB_MODE: "mutate-rule" },
+      environment: {
+        MAGNT_YARA_COMMAND: command,
+        YARA_STUB_MODE: "mutate-rule",
+      },
     });
     expect(output.exitCode, output.stderr).toBe(1);
     expect(analysisErrorProjectionSchema.parse(output.json)).toMatchObject({
@@ -150,7 +153,7 @@ posixCliTest(
 );
 
 posixCliTest(
-  "resolves a relative REA_YARA_COMMAND against the caller's working directory",
+  "resolves a relative MAGNT_YARA_COMMAND against the caller's working directory",
   async ({ cli }) => {
     const { root } = await workspace();
     const output = await cli.run({
@@ -164,7 +167,7 @@ posixCliTest(
       ],
       cwd: root,
       environment: {
-        REA_YARA_COMMAND: "./yara-stub.cjs",
+        MAGNT_YARA_COMMAND: "./yara-stub.cjs",
         YARA_STUB_MODE: "match",
       },
     });
@@ -189,10 +192,10 @@ cliTest("reports a missing yara command as unavailable", async ({ cli }) => {
       "json",
     ],
     cwd: root,
-    environment: { REA_YARA_COMMAND: join(root, "missing-yara") },
+    environment: { MAGNT_YARA_COMMAND: join(root, "missing-yara") },
   });
   expect(output.exitCode).not.toBe(0);
   const error = analysisErrorProjectionSchema.parse(output.json);
   expect(error.code).toBe("capability_unavailable");
-  expect(error.remediation.action).toContain("REA_YARA_COMMAND");
+  expect(error.remediation.action).toContain("MAGNT_YARA_COMMAND");
 });

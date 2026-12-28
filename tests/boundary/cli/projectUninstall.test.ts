@@ -30,12 +30,12 @@ const uninstallProject = (
 
 const projectRegistration = {
   command: "npx",
-  args: ["-y", "rea-agents", "mcp"],
+  args: ["-y", "magnt", "mcp"],
 };
 const piRegistration = { ...projectRegistration, enabled: false };
 const openCodeRegistration = {
   type: "local",
-  command: ["npx", "-y", "rea-agents", "mcp"],
+  command: ["npx", "-y", "magnt", "mcp"],
 };
 const openCodePeer = { type: "local", command: ["unrelated", "mcp"] };
 
@@ -52,7 +52,7 @@ for (const distinctAlias of [false, true]) {
       const path = join(project, "opencode.json");
       const alias = join(project, "opencode.jsonc");
       const original = await put(path, {
-        mcp: { servers: { rea: openCodeRegistration, peer: openCodePeer } },
+        mcp: { servers: { magnt: openCodeRegistration, peer: openCodePeer } },
       });
       if (distinctAlias) await symlink(path, alias);
       const environment = await registrationEnvironment(join(root, "home"));
@@ -71,7 +71,7 @@ for (const distinctAlias of [false, true]) {
           ]),
         });
         expect(await readFile(path, "utf8")).toBe(original);
-        await expect(readFile(`${path}.rea.backup`)).rejects.toMatchObject({
+        await expect(readFile(`${path}.magnt.backup`)).rejects.toMatchObject({
           code: "ENOENT",
         });
         return;
@@ -90,7 +90,7 @@ for (const distinctAlias of [false, true]) {
       expect(JSON.parse(await readFile(path, "utf8"))).toEqual({
         mcp: { servers: { peer: openCodePeer } },
       });
-      expect(await readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+      expect(await readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     },
   );
 }
@@ -117,17 +117,17 @@ cliTest(
       mcp: { servers: { ancestor: openCodePeer } },
     });
     const piOriginal = await put(piPath, {
-      mcpServers: { rea: piRegistration, peer: { command: "unrelated" } },
+      mcpServers: { magnt: piRegistration, peer: { command: "unrelated" } },
     });
     const openCodeOriginal = await put(openCodePath, {
-      mcp: { servers: { rea: openCodeRegistration, peer: openCodePeer } },
+      mcp: { servers: { magnt: openCodeRegistration, peer: openCodePeer } },
     });
     const sharedPeer = { command: "unrelated" };
     const sharedOriginal = await put(sharedPath, {
-      mcpServers: { rea: projectRegistration, peer: sharedPeer },
+      mcpServers: { magnt: projectRegistration, peer: sharedPeer },
     });
     const mastraOriginal = await put(mastraPath, {
-      mcpServers: { rea: projectRegistration },
+      mcpServers: { magnt: projectRegistration },
     });
     const run = (cwd: string, ...arguments_: string[]) =>
       cli.run({
@@ -177,17 +177,17 @@ cliTest(
     expect(JSON.parse(await readFile(sharedPath, "utf8"))).toEqual({
       mcpServers: { peer: sharedPeer },
     });
-    expect(await readFile(`${piPath}.rea.backup`, "utf8")).toBe(piOriginal);
-    expect(await readFile(`${openCodePath}.rea.backup`, "utf8")).toBe(
+    expect(await readFile(`${piPath}.magnt.backup`, "utf8")).toBe(piOriginal);
+    expect(await readFile(`${openCodePath}.magnt.backup`, "utf8")).toBe(
       openCodeOriginal,
     );
-    expect(await readFile(`${sharedPath}.rea.backup`, "utf8")).toBe(
+    expect(await readFile(`${sharedPath}.magnt.backup`, "utf8")).toBe(
       sharedOriginal,
     );
     expect(await readFile(ancestor, "utf8")).toBe(ancestorOriginal);
     expect(await readFile(piUser, "utf8")).toBe(userOriginal);
     expect(await readFile(mastraPath, "utf8")).toBe(mastraOriginal);
-    await expect(readFile(`${mastraPath}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${mastraPath}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },

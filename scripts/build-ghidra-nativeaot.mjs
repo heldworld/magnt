@@ -20,7 +20,7 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = resolve(
-  process.env.REA_NATIVEAOT_SOURCE ??
+  process.env.MAGNT_NATIVEAOT_SOURCE ??
     join(root, "third_party/ghidra-nativeaot"),
 );
 const install = process.env.GHIDRA_INSTALL_DIR;
@@ -38,7 +38,7 @@ if (!ghidraReleaseAccepted(ghidraVersion))
     `NativeAOT build lane accepts Ghidra ${ghidraReleaseLine()} (verified with ${SUPPORTED_GHIDRA_VERSION}). Observed application.version=${ghidraVersion ?? "missing"}.`,
   );
 const output = resolve(
-  process.env.REA_NATIVEAOT_BUILD_ROOT ??
+  process.env.MAGNT_NATIVEAOT_BUILD_ROOT ??
     join(root, "_reference/nativeaot-integration/extension"),
 );
 const java = process.env.JAVA_HOME ? join(process.env.JAVA_HOME, "bin") : null;
@@ -60,7 +60,7 @@ const javacBanner = capture(javac, ["-version"]);
 const javacMajor = Number(/^javac (\d+)/mu.exec(javacBanner)?.[1]);
 if (!Number.isInteger(javacMajor) || javacMajor < SUPPORTED_GHIDRA_JAVA_MAJOR)
   throw new Error(
-    `NativeAOT build lane requires javac ${String(SUPPORTED_GHIDRA_JAVA_MAJOR)} or newer and compiles with --release ${String(SUPPORTED_GHIDRA_JAVA_MAJOR)}. Observed: ${javacBanner || "no version"}. REA does not install or upgrade Java.`,
+    `NativeAOT build lane requires javac ${String(SUPPORTED_GHIDRA_JAVA_MAJOR)} or newer and compiles with --release ${String(SUPPORTED_GHIDRA_JAVA_MAJOR)}. Observed: ${javacBanner || "no version"}. magnt does not install or upgrade Java.`,
   );
 const revision = run("git", ["-C", source, "rev-parse", "HEAD"]);
 if (

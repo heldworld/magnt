@@ -18,7 +18,7 @@ import {
   removeTestWorkspace,
 } from "../../support/workspace/workspaceFixture.js";
 
-const MARKER = "REA_TEST_RESOLVED ";
+const MARKER = "MAGNT_TEST_RESOLVED ";
 const BROWSER_COMPOSITION = {
   name: "browser-composition",
   path: "/dist/composition/browserObservation.js",
@@ -331,7 +331,7 @@ describe("CLI startup imports", () => {
       ),
     ).resolves.toContain("isomorphic-git");
     await expect(
-      resolvedPackages(["scripts/rea.mjs", "mcp", "add", "--help"]),
+      resolvedPackages(["scripts/magnt.mjs", "mcp", "add", "--help"]),
     ).resolves.toContain("mcp-registration");
   });
 
@@ -346,12 +346,12 @@ describe("CLI startup imports", () => {
     ];
     for (const flag of ["--help", "-h"]) {
       await expect(
-        resolvedPackages(["scripts/rea.mjs", flag], rootImports),
+        resolvedPackages(["scripts/magnt.mjs", flag], rootImports),
       ).resolves.toEqual(new Set());
     }
     await expect(
       resolvedPackages(
-        ["scripts/rea.mjs", "inspect-artifact", "--help"],
+        ["scripts/magnt.mjs", "inspect-artifact", "--help"],
         rootImports,
       ),
     ).resolves.toContain("artifact-commands");
@@ -363,7 +363,7 @@ describe("CLI startup imports", () => {
   it("renders guidance without loading the tool catalog or provider composition", async () => {
     await expect(
       resolvedPackages([
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "guided-workflows",
         "--action",
         "render",
@@ -394,7 +394,7 @@ describe("CLI startup imports", () => {
 
     await expect(
       resolvedPackages([
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "analyze-javascript-application",
         source,
         "--json",
@@ -438,7 +438,7 @@ describe("CLI startup imports", () => {
     await writeFile(archive, await zip.close());
 
     const imports = await resolvedPackages(
-      ["scripts/rea.mjs", "inspect-artifact", archive, "--json"],
+      ["scripts/magnt.mjs", "inspect-artifact", archive, "--json"],
       [
         {
           name: "artifact-session",
@@ -537,8 +537,8 @@ describe("CLI one-shot command imports", () => {
   it("loads the TOON encoder only for a completed TOON output", async () => {
     const directory = await createTestTempDirectory("rea-cli-toon-imports-");
     const file = join(directory, "capture.bin");
-    await writeFile(file, "REA output format control");
-    const command = ["scripts/rea.mjs", "inspect-byte-entropy", file];
+    await writeFile(file, "magnt output format control");
+    const command = ["scripts/magnt.mjs", "inspect-byte-entropy", file];
     const imports = [
       { name: "toon-encoder", path: "/node_modules/@toon-format/toon/" },
     ];
@@ -555,7 +555,7 @@ describe("CLI one-shot command imports", () => {
     for (const name of ["compare-web-screenshots", "inspect-web-page"])
       await expect(
         resolvedPackages(
-          ["scripts/rea.mjs", name, "--schema", "--json"],
+          ["scripts/magnt.mjs", name, "--schema", "--json"],
           imports,
         ),
       ).resolves.toEqual(new Set());
@@ -571,13 +571,13 @@ describe("CLI one-shot command imports", () => {
     ];
     await expect(
       resolvedPackages(
-        ["scripts/rea.mjs", "inspect-artifact", "--schema", "--json"],
+        ["scripts/magnt.mjs", "inspect-artifact", "--schema", "--json"],
         imports,
       ),
     ).resolves.toEqual(new Set());
     await expect(
       resolvedPackages(
-        ["scripts/rea.mjs", "compare-artifacts", "--schema", "--json"],
+        ["scripts/magnt.mjs", "compare-artifacts", "--schema", "--json"],
         imports,
       ),
     ).resolves.toEqual(new Set(["artifact-comparison"]));
@@ -605,7 +605,7 @@ describe("CLI one-shot command imports", () => {
     await expect(
       resolvedPackages(
         [
-          "scripts/rea.mjs",
+          "scripts/magnt.mjs",
           "analyze-javascript-application",
           "--schema",
           "--json",
@@ -614,7 +614,7 @@ describe("CLI one-shot command imports", () => {
       ),
     ).resolves.toEqual(new Set(["javascript-application-contract"]));
     const electron = await resolvedPackages(
-      ["scripts/rea.mjs", "inspect-electron-fuses", "--schema", "--json"],
+      ["scripts/magnt.mjs", "inspect-electron-fuses", "--schema", "--json"],
       entries,
     );
     expect(electron).toContain("electron-commands");
@@ -629,7 +629,7 @@ describe("CLI one-shot command imports", () => {
     await writeFile(input, "Some bytes to inspect.");
     await expect(
       resolvedPackages(
-        ["scripts/rea.mjs", "inspect-byte-entropy", input, "--json"],
+        ["scripts/magnt.mjs", "inspect-byte-entropy", input, "--json"],
         HEAVY_SHARED_MODULES,
       ),
     ).resolves.toEqual(new Set(["inspect-byte-entropy"]));
@@ -662,7 +662,7 @@ describe("CLI one-shot command imports", () => {
     await expect(
       resolvedPackages(
         [
-          "scripts/rea.mjs",
+          "scripts/magnt.mjs",
           "inspect-managed-artifact",
           target,
           "--json",
@@ -677,7 +677,7 @@ describe("CLI one-shot command imports", () => {
     const source = await createTestTempDirectory("rea-cli-js-summary-imports-");
     await writeFile(join(source, "index.js"), "export const answer = 42;\n");
     const command = [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       "analyze-javascript-application",
       source,
       "--json",
@@ -782,13 +782,13 @@ describe("Bundled heavy startup controls", () => {
   it("detects bundled heavy modules through native command and AnalysisView runs", async () => {
     await expect(
       resolvedPackages(
-        ["scripts/rea.mjs", "match-native-functions", "--help"],
+        ["scripts/magnt.mjs", "match-native-functions", "--help"],
         HEAVY_SHARED_MODULES,
       ),
     ).resolves.toContain("session-tool-contracts");
     await expect(
       resolvedPackages(
-        ["scripts/rea.mjs", "inspect-analysis-view", "--help"],
+        ["scripts/magnt.mjs", "inspect-analysis-view", "--help"],
         HEAVY_SHARED_MODULES,
       ),
     ).resolves.toContain("analysis-view-result");
@@ -802,7 +802,7 @@ describe("Bundled heavy startup controls", () => {
       () =>
         entropyCommands.exec(
           process.execPath,
-          ["scripts/rea.mjs", "inspect-byte-entropy", samplePath, "--json"],
+          ["scripts/magnt.mjs", "inspect-byte-entropy", samplePath, "--json"],
           startupCommandOptions(),
         ),
       [() => entropyCommands.close()],
@@ -815,13 +815,13 @@ describe("Bundled heavy startup controls", () => {
       }),
     );
     const viewResolved = await resolvedPackages(
-      ["scripts/rea.mjs", "inspect-analysis-view", viewInputPath, "--json"],
+      ["scripts/magnt.mjs", "inspect-analysis-view", viewInputPath, "--json"],
       HEAVY_SHARED_MODULES,
     );
     expect(viewResolved).toContain("analysis-view-service");
     expect(viewResolved).toContain("analysis-view-result");
     const appContractResolved = await resolvedPackages(
-      ["scripts/rea.mjs", "trace-application-feature", "--help"],
+      ["scripts/magnt.mjs", "trace-application-feature", "--help"],
       HEAVY_SHARED_MODULES,
     );
     expect(appContractResolved).toContain("application-tool-contracts");
@@ -851,7 +851,7 @@ describe("Bundled heavy startup controls", () => {
       },
     ];
     const resolveSchema = (name: string) =>
-      resolvedPackages(["scripts/rea.mjs", name, "--schema"], entries);
+      resolvedPackages(["scripts/magnt.mjs", name, "--schema"], entries);
     const comparison = await resolveSchema("compare-managed-members");
     expect(comparison).toContain("workflow");
     expect(comparison).not.toContain("shared");
@@ -875,7 +875,7 @@ describe("Bundled heavy startup controls", () => {
     ]) {
       await expect(
         resolvedPackages(
-          ["scripts/rea.mjs", command, "--help"],
+          ["scripts/magnt.mjs", command, "--help"],
           HEAVY_SHARED_MODULES,
         ),
       ).resolves.toEqual(new Set());
@@ -890,7 +890,7 @@ describe("Bundled heavy startup controls", () => {
     ]) {
       await expect(
         resolvedPackages(
-          ["scripts/rea.mjs", command, "--help"],
+          ["scripts/magnt.mjs", command, "--help"],
           HEAVY_SHARED_MODULES,
         ),
       ).resolves.not.toContain("analysis-view-service");
@@ -926,7 +926,7 @@ describe("Bundled heavy startup controls", () => {
             process.execPath,
             [
               `--import=${createResolutionHook(HEAVY_SHARED_MODULES)}`,
-              "scripts/rea.mjs",
+              "scripts/magnt.mjs",
               "inspect-artifact",
               leftDir,
               "--json",
@@ -935,7 +935,7 @@ describe("Bundled heavy startup controls", () => {
           ),
           inspectCommands.exec(
             process.execPath,
-            ["scripts/rea.mjs", "inspect-artifact", rightDir, "--json"],
+            ["scripts/magnt.mjs", "inspect-artifact", rightDir, "--json"],
             startupCommandOptions(),
           ),
         ]),
@@ -956,7 +956,7 @@ describe("Bundled heavy startup controls", () => {
       }),
     );
     const compareResolved = await resolvedPackages(
-      ["scripts/rea.mjs", "compare-artifacts", compareInput, "--json"],
+      ["scripts/magnt.mjs", "compare-artifacts", compareInput, "--json"],
       HEAVY_SHARED_MODULES,
     );
     expect(compareResolved).not.toContain("analysis-view-service");
@@ -969,7 +969,7 @@ describe("MCP startup imports", () => {
       command: process.execPath,
       args: [
         `--import=${createResolutionHook(DEFERRED_IMPORTS)}`,
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "mcp",
       ],
       cwd: process.cwd(),

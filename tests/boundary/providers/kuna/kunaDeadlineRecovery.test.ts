@@ -20,7 +20,7 @@ it.each([
       session(
         "rea-kuna-deadline-inventory-",
         {},
-        { REA_KUNA_TIMEOUT_MS: "invalid" },
+        { MAGNT_KUNA_TIMEOUT_MS: "invalid" },
       ),
     );
     const client = closedAfterTest(
@@ -35,7 +35,9 @@ it.each([
       ok: false,
       error: {
         _tag: "ConfigurationError",
-        settings: [{ setting: "REA_KUNA_TIMEOUT_MS", update_mode: "runtime" }],
+        settings: [
+          { setting: "MAGNT_KUNA_TIMEOUT_MS", update_mode: "runtime" },
+        ],
         remediationAction: expect.stringContaining("kuna.function_timeout_ms"),
       },
     });
@@ -65,7 +67,7 @@ it.each([
       session(
         "rea-kuna-deadline-query-",
         {},
-        { REA_KUNA_PROJECT_TIMEOUT_MS: "invalid" },
+        { MAGNT_KUNA_PROJECT_TIMEOUT_MS: "invalid" },
       ),
     );
     const client = closedAfterTest(
@@ -81,7 +83,7 @@ it.each([
       error: {
         _tag: "ConfigurationError",
         settings: [
-          { setting: "REA_KUNA_PROJECT_TIMEOUT_MS", update_mode: "runtime" },
+          { setting: "MAGNT_KUNA_PROJECT_TIMEOUT_MS", update_mode: "runtime" },
         ],
         remediationAction: expect.stringContaining("kuna.project_timeout_ms"),
       },
@@ -104,7 +106,7 @@ it("refuses analyze_function on a reused export when its call-graph deadline is 
     session(
       "rea-kuna-deadline-dossier-",
       {},
-      { REA_KUNA_PROJECT_TIMEOUT_MS: "invalid" },
+      { MAGNT_KUNA_PROJECT_TIMEOUT_MS: "invalid" },
     ),
   );
   const client = closedAfterTest(
@@ -125,7 +127,7 @@ it("refuses analyze_function on a reused export when its call-graph deadline is 
     ok: false,
     error: {
       _tag: "ConfigurationError",
-      settings: [{ setting: "REA_KUNA_PROJECT_TIMEOUT_MS" }],
+      settings: [{ setting: "MAGNT_KUNA_PROJECT_TIMEOUT_MS" }],
     },
   });
 });

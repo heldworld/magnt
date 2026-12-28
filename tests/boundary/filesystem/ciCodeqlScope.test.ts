@@ -116,19 +116,19 @@ it.each([
   "src/application/ClientConfigurationPublication.ts",
   "bridge/pwndbg/launch.py",
   "bridge/pwntools/layout_impl.py",
-  "bridge/native/rea_lldb_tracer.py",
+  "bridge/native/magnt_lldb_tracer.py",
   "bridge/ghidra/ReaGhidraBridge.java",
   "install.sh",
-  "scripts/rea.mjs",
+  "scripts/magnt.mjs",
   "scripts/prepack.mjs",
   "scripts/hopper-demo-x11.py",
-  "scripts/ci/release-recovery.mjs",
+  "scripts/release-changelog.mjs",
   "scripts/verify-package-install.mjs",
   "scripts/verify-package-update.mjs",
   "scripts/verify-windows-native-artifact.mjs",
   "docs/.vitepress/config.ts",
   ".github/workflows/release.yml",
-  ".github/actions/publish-mcp/action.yml",
+  ".github/actions/prepare-release-package/action.yml",
 ])("retains production or release input %s", (path) => {
   expect(excluded(path)).toBe(false);
   expect(triggerIgnored(path)).toBe(false);
@@ -210,20 +210,14 @@ it("allocates a language selector only for active pull requests", () => {
     event: string,
     result: string,
     languages: readonly string[],
-    {
-      enabled = "true",
-      cancelled = false,
-      repository = "morluto/rea",
-      fork = false,
-    } = {},
+    { enabled = "true", cancelled = false, repository = "heldworld/rea" } = {},
   ) => {
     const context = {
       github: {
         event_name: event,
         repository,
-        event: { pull_request: { head: { repo: { fork } } } },
       },
-      vars: { REA_CODEQL_ADVANCED: enabled },
+      vars: { MAGNT_CODEQL_ADVANCED: enabled },
       cancelled: () => cancelled,
       needs: {
         scope: {
@@ -255,17 +249,21 @@ it("allocates a language selector only for active pull requests", () => {
   expect(evaluate(pr, "skipped", [], disabled)).toEqual([false, []]);
   expect(evaluate(pr, "success", ["python"], cancelled)).toEqual([true, []]);
 
-  const fromFork = { enabled: "", fork: true };
-  expect(evaluate(pr, "success", ["javascript-typescript"], fromFork)).toEqual([
+  const unset = { enabled: "" };
+  const elsewhere = { ...unset, repository: "other/magnt" };
+  for (const event of ["push", "schedule", "workflow_dispatch"]) {
+    expect(evaluate(event, "skipped", [], unset)).toEqual([
+      false,
+      CODEQL_LANGUAGES,
+    ]);
+    expect(evaluate(event, "skipped", [], elsewhere)).toEqual([false, []]);
+  }
+  expect(evaluate(pr, "success", ["javascript-typescript"], unset)).toEqual([
     true,
     ["javascript-typescript"],
   ]);
-  expect(evaluate(pr, "failure", [], fromFork)).toEqual([true, []]);
-  for (const inactive of [
-    { enabled: "" },
-    { ...fromFork, repository: "other/rea" },
-    { ...disabled, fork: true },
-  ]) {
+  expect(evaluate(pr, "failure", [], unset)).toEqual([true, []]);
+  for (const inactive of [elsewhere, disabled]) {
     expect(evaluate(pr, "skipped", [], inactive)).toEqual([false, []]);
   }
 });
@@ -324,7 +322,7 @@ it("selects affected CodeQL languages on pull requests and fails closed on share
   expect(
     selectPr([
       ".github/workflows/release.yml",
-      ".github/actions/publish-mcp/action.yml",
+      ".github/actions/prepare-release-package/action.yml",
     ]),
   ).toMatchObject({
     languages: ["actions"],

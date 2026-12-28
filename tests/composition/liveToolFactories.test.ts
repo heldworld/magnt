@@ -38,7 +38,7 @@ it("keeps Frida binding acquisition lazy and one owner's shutdown local", async 
 
 it("gives Cutter compositions independent descriptor ownership without startup writes", async () => {
   const directory = await createTestTempDirectory("rea-cutter-factory-");
-  const environment = { REA_CUTTER_BRIDGE_DIR: directory };
+  const environment = { MAGNT_CUTTER_BRIDGE_DIR: directory };
   const first = createCutterBridgeService(environment, { platform: "linux" });
   const second = createCutterBridgeService(environment, { platform: "linux" });
   try {

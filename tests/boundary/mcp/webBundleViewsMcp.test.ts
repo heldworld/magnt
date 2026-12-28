@@ -22,7 +22,7 @@ afterAll(() => schemaValidation.clear());
 const makeParent = (result = sampleWebBundleAnalysis()) =>
   createEvidence(
     browserUrlTargetIdentity("https://example.test/app"),
-    { id: "rea-browser", name: "REA Browser", version: "6.8.0" },
+    { id: "rea-browser", name: "magnt Browser", version: "6.8.0" },
     {
       operation: "analyze_web_bundle",
       parameters: { target_url: "https://example.test/app" },

@@ -20,7 +20,7 @@ import {
 
 const repository = fileURLToPath(new URL("../../../", import.meta.url));
 const verifierSourceRoot = resolve(
-  process.env.REA_NATIVE_VERIFIER_SOURCE_ROOT ?? repository,
+  process.env.MAGNT_NATIVE_VERIFIER_SOURCE_ROOT ?? repository,
 );
 const retainedBytes = Buffer.from("native preflight retained evidence α\0\n");
 const versionStdout = "authored native version output\n";
@@ -74,7 +74,7 @@ const finish = (reason) => {
 };
 // The ready message is an acquisition barrier, independent of process-table
 // scheduling. Ignored stdio lets the version leader and verifier finish first.
-process.send({ pid: process.pid, runId: process.env.REA_PROCESS_RUN_ID });
+process.send({ pid: process.pid, runId: process.env.MAGNT_PROCESS_RUN_ID });
 process.disconnect();
 setInterval(() => {
   if (existsSync(release)) finish("external-release");
@@ -112,7 +112,7 @@ const stdout = ${JSON.stringify(versionStdout)};
 const stderr = ${JSON.stringify(versionStderr)};
 writeFileSync(fileURLToPath(new URL("./ready.json", import.meta.url)), JSON.stringify({
   pids: [process.pid, acknowledged.pid],
-  runId: process.env.REA_PROCESS_RUN_ID, descendantRunId: acknowledged.runId,
+  runId: process.env.MAGNT_PROCESS_RUN_ID, descendantRunId: acknowledged.runId,
   argv: process.argv.slice(2), cwd: process.cwd(), lab, artifact, stdin, stdout, stderr,
 }));
 await Promise.all([
@@ -193,8 +193,8 @@ it.skipIf(process.platform === "win32").each(clients)(
           TMPDIR: temporaryRoot,
           TMP: temporaryRoot,
           TEMP: temporaryRoot,
-          REA_VERIFY_RUNTIME_ROOT: repository,
-          [`REA_VERIFY_${client.toUpperCase()}_COMMAND`]: command,
+          MAGNT_VERIFY_RUNTIME_ROOT: repository,
+          [`MAGNT_VERIFY_${client.toUpperCase()}_COMMAND`]: command,
         },
       });
       const owned = acquired;

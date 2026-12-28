@@ -28,9 +28,9 @@ it.skipIf(process.platform === "win32")(
         `#!${process.execPath}
 const fs = require("node:fs");
 fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({
-  marker: process.env.REA_TEST_MARKER,
-  empty: process.env.REA_TEST_EMPTY,
-  absent: Object.hasOwn(process.env, "REA_TEST_ABSENT")
+  marker: process.env.MAGNT_TEST_MARKER,
+  empty: process.env.MAGNT_TEST_EMPTY,
+  absent: Object.hasOwn(process.env, "MAGNT_TEST_ABSENT")
 }) + "\\n");
 process.stdout.write(process.argv[2] === "--version" ? "1.0.42\\n" : ${JSON.stringify(output)});
 `,
@@ -38,18 +38,18 @@ process.stdout.write(process.argv[2] === "--version" ? "1.0.42\\n" : ${JSON.stri
       );
     }
     const environment: NodeJS.ProcessEnv = {
-      REA_WABT_BIN_DIRECTORY: directory,
-      REA_TEST_MARKER: "selected-environment",
-      REA_TEST_EMPTY: "",
+      MAGNT_WABT_BIN_DIRECTORY: directory,
+      MAGNT_TEST_MARKER: "selected-environment",
+      MAGNT_TEST_EMPTY: "",
     };
     let runtimeCreations = 0;
     const provider = new WabtArtifactProvider(environment, undefined, () => {
       runtimeCreations += 1;
       if (runtimeCreations === 2) {
-        environment.REA_WABT_BIN_DIRECTORY = join(directory, "unselected");
-        environment.REA_TEST_MARKER = "changed-environment";
-        environment.REA_TEST_EMPTY = "changed";
-        environment.REA_TEST_ABSENT = "added";
+        environment.MAGNT_WABT_BIN_DIRECTORY = join(directory, "unselected");
+        environment.MAGNT_TEST_MARKER = "changed-environment";
+        environment.MAGNT_TEST_EMPTY = "changed";
+        environment.MAGNT_TEST_ABSENT = "added";
       }
       return PrivateRuntimeRoot.create({ prefix: "rea-wabt-environment-" });
     });

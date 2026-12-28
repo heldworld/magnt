@@ -18,8 +18,8 @@ Python executable whose environment already contains unchanged pwntools 4.15.0,
 pyelftools 0.33 and Unicorn 2.1.2:
 
 ```sh
-REA_PWNTOOLS_PYTHON=/absolute/isolated-env/bin/python \
-  rea inspect-binary-layout ./selected.elf --json
+MAGNT_PWNTOOLS_PYTHON=/absolute/isolated-env/bin/python \
+  magnt inspect-binary-layout ./selected.elf --json
 ```
 
 ```json
@@ -29,10 +29,10 @@ REA_PWNTOOLS_PYTHON=/absolute/isolated-env/bin/python \
 }
 ```
 
-REA never installs Python, packages or GDB, changes a user init file, launches
+magnt never installs Python, packages or GDB, changes a user init file, launches
 the selected object as a host process, or requests runtime library resolution. The Python process
 uses isolated mode and an owned cache. Exact upstream profiles are recorded in
-[upstream provenance](https://github.com/morluto/rea/blob/main/third_party/pwntools/README.md).
+[upstream provenance](https://github.com/heldworld/rea/blob/main/third_party/pwntools/README.md).
 
 The adapter skips pwntools kernel configuration and version discovery: those
 memory-content scans supply none of this report's fields. Ordinary `IKCFG_ST`
@@ -98,7 +98,7 @@ compressed file bytes. Other compressed payload sections remain opaque.
   maps are derived convenience views and may collapse aliases. PLT inference
   can emulate selected instructions in Unicorn; its outputs are static candidates.
   Each PLT section (`.plt`, `.plt.got`, `.plt.sec`, `.MIPS.stubs`) uses its
-  own Unicorn instance with a 1 GiB virtual map. REA releases each instance
+  own Unicorn instance with a 1 GiB virtual map. magnt releases each instance
   before the next section. The tested CET x86-64 images used about 1.1 GiB of
   address space during PLT emulation and fit within the default limit. Under
   a tighter `address_space_bytes`, upstream skips the remaining PLT sections
@@ -136,7 +136,7 @@ delivery requires a retaining session with `inspect_analysis_view`.
 The one-shot CLI command returns complete Evidence inline.
 
 Complete results have a 32 MiB input, 64 MiB reply, 1 MiB combined diagnostics
-and 30-second owned command deadline. `REA_PWNTOOLS_MAX_INPUT_BYTES` is the
+and 30-second owned command deadline. `MAGNT_PWNTOOLS_MAX_INPUT_BYTES` is the
 runtime setting `pwntools.max_input_bytes`. Change the active value with
 `update_analysis_settings`. It raises the input default alone, up to 1 GiB.
 Per-call `producer_limits` selects
@@ -150,10 +150,10 @@ reply budget applies to the decoder record; the CLI/MCP Evidence envelope adds
 copies and encoding overhead. The
 pinned MCP SDK defaults to a 10 MiB receive buffer. Large complete results need
 a caller-configured `StdioClientTransport({ maxBufferSize: ... })` and a matching
-server `REA_MCP_MAX_RESPONSE_BYTES`. See [MCP delivery budgets](../../reference/mcp-contracts.md#tool-results).
+server `MAGNT_MCP_MAX_RESPONSE_BYTES`. See [MCP delivery budgets](../../reference/mcp-contracts.md#tool-results).
 These settings affect delivery, not decoder coverage or limits. The large
 extended-index verification uses 256 MiB and an explicit five-minute request
-timeout in its separate opt-in MCP lane. REA does not silently truncate the result. Python lowers resource soft limits to the selected policy: defaults are 3 GiB
+timeout in its separate opt-in MCP lane. magnt does not silently truncate the result. Python lowers resource soft limits to the selected policy: defaults are 3 GiB
 virtual address space, 30 CPU seconds and 64 MiB file output. Inherited tighter soft/hard limits are
 retained, and the effective values are returned in the result limitations. Virtual address space is not RSS;
 Unicorn needs a large virtual map. Limits fail with no partial success, except
@@ -175,7 +175,7 @@ Memory allocation failures use `resource_constraint`, with effective resource
 limits (or an explicit unknown) and memory-specific recovery guidance. A
 MemoryError alone does not establish the exact failed allocation or that a
 particular budget was exhausted. Invalid undersized symbol entries are rejected
-before REA reports source ranges for them.
+before magnt reports source ranges for them.
 The bridge reserves 1 MiB to report allocation failures. If even error reporting
 or serialization fails with MemoryError, its reserved exit status preserves the
 resource classification with unknown effective limits.
@@ -199,14 +199,14 @@ first NUL, with any padding still represented by the original segment range.
 ## Ghidra process failures
 
 When output from the failing Ghidra startup or operation reports
-`java.lang.OutOfMemoryError`, REA returns `resource_constraint`. Java heap or GC
+`java.lang.OutOfMemoryError`, magnt returns `resource_constraint`. Java heap or GC
 overhead exhaustion includes heap-specific recovery advice. Metaspace and array
 size failures do not recommend increasing the heap; native-thread exhaustion is
 reported as a capacity constraint with unknown limits.
 
-`configured_jvm_max_heap` records the explicit `-Xmx` value selected by REA's
+`configured_jvm_max_heap` records the explicit `-Xmx` value selected by magnt's
 launch builder, and `configured_jvm_max_heap_source` names the setting that
-selected it: `GHIDRA_HEADLESS_MAXMEM`, `GHIDRA_MAXMEM`, or `default` for REA's
+selected it: `GHIDRA_HEADLESS_MAXMEM`, `GHIDRA_MAXMEM`, or `default` for magnt's
 `2G`. It is a configuration fact, not measured memory use or proof of
 the effective JVM limit; JVM environment options may affect that limit.
 When a Windows script wrapper selects the JVM, both values remain unknown.
@@ -225,18 +225,18 @@ the session until release succeeds.
 
 A kernel or container OOM killer ends Ghidra with `SIGKILL` and prints no
 `OutOfMemoryError`. When a process or protocol failure records
-`exit_signal: "SIGKILL"` and no `stop_requested`, REA reports the signal
-instead of generic `rea doctor` advice. The process supervisor records
-`stop_requested: true` once REA begins stopping Ghidra, before it sends any
-signal, so REA's own SIGKILL is never reported as an outside kill.
+`exit_signal: "SIGKILL"` and no `stop_requested`, magnt reports the signal
+instead of generic `magnt doctor` advice. The process supervisor records
+`stop_requested: true` once magnt begins stopping Ghidra, before it sends any
+signal, so magnt's own SIGKILL is never reported as an outside kill.
 
-On Linux with cgroup v2, REA also reads its own cgroup's `memory.events` before
+On Linux with cgroup v2, magnt also reads its own cgroup's `memory.events` before
 launch and again after the kill, locating the group through the cgroup2 mount
 in `/proc/self/mountinfo`. `memory_cgroup` records the group path,
-`oom_kill_before`, `oom_kill_after` and `memory_max`. If the count rose, REA
+`oom_kill_before`, `oom_kill_after` and `memory_max`. If the count rose, magnt
 returns `resource_constraint` with `resource: "memory"` and `cgroup_memory_max`
-in `reported_limits`. The count covers every process in REA's cgroup and its
-child groups, which can include processes outside REA's process tree when the
+in `reported_limits`. The count covers every process in magnt's cgroup and its
+child groups, which can include processes outside magnt's process tree when the
 group is shared, so a rise shows that the kernel OOM killer ended a process in
 that cgroup or a child group, not which process it chose. `memory_max` is the
 limit in bytes, `"max"` when the group sets none, or `null` when it could not be
@@ -295,7 +295,7 @@ in the file. Import rows carry `iat_va` beside `iat_rva`. Export rows keep
 PE32+ file without an active target, native engine, Python, or Windows SDK:
 
 ```sh
-rea inspect-pe-resources ./selected.exe --json
+magnt inspect-pe-resources ./selected.exe --json
 ```
 
 ```json
@@ -323,7 +323,7 @@ numeric IDs are distinct from UTF-16 names, whose original bytes are also
 reported. Directory headers, entries, data entries and payloads retain original
 file offsets and lengths. Each opaque payload has its own SHA-256; code page and
 reserved data-entry fields are preserved. The complete inventory requires
-numeric IDs to appear in ascending order within each directory. REA inventories
+numeric IDs to appear in ascending order within each directory. magnt inventories
 named siblings in their stored order and identifies names by their exact UTF-16
 bytes. Named-entry ordering varies across producers.
 
@@ -336,7 +336,7 @@ rows are included in the metadata budget. A present empty root remains distinct
 from an absent resource data directory (`directory: null`, `directories: []`).
 
 Some files hold two leaves with the same type, name and language, such as the
-two version resources in Microsoft's `System.ValueTuple.dll`. REA lists each leaf
+two version resources in Microsoft's `System.ValueTuple.dll`. magnt lists each leaf
 in stored order with its own `index` and does not choose the one Windows would
 load.
 
@@ -384,8 +384,8 @@ normalization remains lexical and does not probe source-discovered paths.
 without an analysis engine, execution, extraction or network access.
 
 ```sh
-rea inspect-byte-entropy ./firmware.bin --block-size 4096 --json
-rea inspect-byte-entropy ./firmware.bin --offset 4096 --length 65536 --json
+magnt inspect-byte-entropy ./firmware.bin --block-size 4096 --json
+magnt inspect-byte-entropy ./firmware.bin --offset 4096 --length 65536 --json
 ```
 
 ```json
@@ -501,9 +501,9 @@ local regular file, including one no format route recognizes, without a
 provider session, an analysis engine, execution or network access.
 
 ```sh
-rea inspect-file-strings ./unknown.dat --json
-rea inspect-file-strings ./unknown.dat --encodings utf-16be --min-length 8 --json
-rea inspect-file-strings ./firmware.bin --offset 4096 --length 65536 --json
+magnt inspect-file-strings ./unknown.dat --json
+magnt inspect-file-strings ./unknown.dat --encodings utf-16be --min-length 8 --json
+magnt inspect-file-strings ./firmware.bin --offset 4096 --length 65536 --json
 ```
 
 ```json
@@ -599,7 +599,7 @@ explicit PE or ELF image on any supported host, without an active target,
 native engine, `objdump` or Windows SDK:
 
 ```sh
-rea inspect-native-exports ./runtimes/linux-x64/native/libexample.so --json
+magnt inspect-native-exports ./runtimes/linux-x64/native/libexample.so --json
 ```
 
 ```json
@@ -662,7 +662,7 @@ does not make a partial source complete. Retained views never reopen the file.
 The CLI uses the same projector and requires a durable bundle for an explicit summary:
 
 ```sh
-rea inspect-native-exports ./libexample.so --detail summary --evidence_output ./exports.bundle.json --json
+magnt inspect-native-exports ./libexample.so --detail summary --evidence_output ./exports.bundle.json --json
 # Pass the summary's parent ID and the same view as JSON to inspect-analysis-view,
 # together with --evidence-bundle ./exports.bundle.json.
 ```
@@ -764,7 +764,7 @@ image on any supported host, without executing it, invoking the dynamic
 loader, or opening a disassembler:
 
 ```sh
-rea inspect-elf-dependencies ./program --json
+magnt inspect-elf-dependencies ./program --json
 ```
 
 It reports needed libraries, search paths, symbol versions and versioned

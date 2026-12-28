@@ -5,16 +5,16 @@ Executable Format (PEF) container under any filename when the leading 8 bytes
 match the ASCII signature `Joy!peff` (`0x4a 0x6f 0x79 0x21 0x70 0x65 0x66
 0x66`).
 
-REA reads the container offline per Mac OS Runtime Architectures Chapter 8. All
-multi-byte header, section, and loader fields are big-endian. REA reports the
+magnt reads the container offline per Mac OS Runtime Architectures Chapter 8. All
+multi-byte header, section, and loader fields are big-endian. magnt reports the
 40-byte container header, 28-byte section headers, section names, and Code
 Fragment Manager (CFM) loader tables, and serves stored sections as positional
 byte ranges. Pattern-initialized data (`pidata`) is not expanded, relocations
 are not applied, and code is not executed.
 
 ```sh
-rea inspect-artifact ./ClassicApp.pef --json
-rea extract-artifact ./ClassicApp.pef --json
+magnt inspect-artifact ./ClassicApp.pef --json
+magnt extract-artifact ./ClassicApp.pef --json
 ```
 
 ## Recognize a cut signature
@@ -74,17 +74,17 @@ For example, these sections all have `packed_size: 4` at file offset 80.
 Each has `in_bounds: true` in an 84-byte container and supplies a four-byte
 member. The other sizes explain why the limitations differ.
 
-| Section kind               | `unpacked_size` | `total_size` | Interpretation                                                                         |
-| -------------------------- | --------------- | ------------ | -------------------------------------------------------------------------------------- |
-| `code`                     | 4               | 8            | The extra virtual space alone causes no limitation.                                    |
-| `code`                     | 8               | 8            | The stored and initialized lengths disagree.                                           |
-| `pattern-initialized-data` | 8               | 8            | A shorter stored length is allowed. REA reports that it leaves the opcodes unexpanded. |
-| `pattern-initialized-data` | 8               | 4            | REA also reports that the initialized data exceeds the declared virtual size.          |
+| Section kind               | `unpacked_size` | `total_size` | Interpretation                                                                           |
+| -------------------------- | --------------- | ------------ | ---------------------------------------------------------------------------------------- |
+| `code`                     | 4               | 8            | The extra virtual space alone causes no limitation.                                      |
+| `code`                     | 8               | 8            | The stored and initialized lengths disagree.                                             |
+| `pattern-initialized-data` | 8               | 8            | A shorter stored length is allowed. magnt reports that it leaves the opcodes unexpanded. |
+| `pattern-initialized-data` | 8               | 4            | magnt also reports that the initialized data exceeds the declared virtual size.          |
 
 ## CFM loader tables
 
 Find the first section with `section_kind: "loader"` or
-`section_kind_code: 4`. REA reads only this loader section, even if
+`section_kind_code: 4`. magnt reads only this loader section, even if
 another one has a complete header.
 
 Check both `in_bounds` and `packed_size`. For example, a 55-byte loader

@@ -36,5 +36,5 @@ jobs:
       - uses: ./.github/actions/prepare-google-chrome
       - run: dbus-run-session -- npm run verify:browser:runtime
         env:
-          REA_BROWSER_EXECUTABLE: /usr/bin/google-chrome
-          REA_BROWSER_NO_SANDBOX: "true"
+          MAGNT_BROWSER_EXECUTABLE: /usr/bin/google-chrome
+          MAGNT_BROWSER_NO_SANDBOX: "true"

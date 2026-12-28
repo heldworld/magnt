@@ -50,7 +50,10 @@ const aliasSession = async (
     new AnalysisProviderRegistry(
       [
         new KunaProvider(
-          { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: join(root, "cache") },
+          {
+            MAGNT_KUNA_COMMAND: kuna,
+            MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+          },
           { platform: process.platform },
         ),
       ],

@@ -260,7 +260,7 @@ const incompleteReason = (
   const [first] = closure.unreadable;
   const reasons = [
     ...(closure.truncated
-      ? [desktopLibraryLimit(policy, "libraries", "REA dependency closure")]
+      ? [desktopLibraryLimit(policy, "libraries", "magnt dependency closure")]
       : []),
     ...(first === undefined
       ? []

@@ -86,7 +86,7 @@ def main():
     namespace = {"__file__": bridge_path, "__name__": "rea_hopper_bridge"}
     source = Path(bridge_path).read_text(encoding="utf-8")
     exec(compile(source, bridge_path, "exec"), namespace)
-    namespace["REA_TARGET_PATH"] = FakeDocumentProvider.document.getExecutableFilePath()
+    namespace["MAGNT_TARGET_PATH"] = FakeDocumentProvider.document.getExecutableFilePath()
     namespace["Document"] = FakeDocumentProvider
     namespace["_bind_session_document"]()
     dispatch = namespace["_dispatch"]

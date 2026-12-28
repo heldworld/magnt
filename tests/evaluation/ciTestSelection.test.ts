@@ -266,7 +266,7 @@ it("selects tests that start the built runtime beside a changed presentation own
     "src/server/Core.ts": "",
     "src/server/recovery.ts": "",
     "src/domain/Value.ts": "",
-    "tests/support/launch.ts": 'spawn("scripts/rea.mjs", ["mcp"]);',
+    "tests/support/launch.ts": 'spawn("scripts/magnt.mjs", ["mcp"]);',
     "tests/fixtures/wrapper.ts": 'read("tests/fixtures/router.ts");',
     "tests/fixtures/router.ts": 'read("tests/fixtures/client.ts");',
     "tests/fixtures/client.ts": 'import "../support/launch.js";',
@@ -275,7 +275,7 @@ it("selects tests that start the built runtime beside a changed presentation own
     "tests/boundary/mcp/helper.test.ts":
       'import "../../fixtures/client.js"; import "../../../src/server/recovery.js";',
     "tests/boundary/mcp/joined.test.ts":
-      'import "../../../src/server/recovery.js"; join("scripts", "rea.mjs");',
+      'import "../../../src/server/recovery.js"; join("scripts", "magnt.mjs");',
     "tests/boundary/mcp/named.test.ts":
       'import "../../fixtures/wrapper.js"; import "../../../src/server/recovery.js";',
     "tests/boundary/mcp/unrelated.test.ts":
@@ -485,7 +485,7 @@ it("selects adapter and packaging tests for every owned bridge group and fails c
       ],
     ],
     [
-      "bridge/cutter/rea_bridge.py",
+      "bridge/cutter/magnt_bridge.py",
       [
         ...packagedTests,
         "src/cutter/CutterBridge.test.ts",
@@ -523,7 +523,7 @@ it("selects adapter and packaging tests for every owned bridge group and fails c
       ],
     ],
     [
-      "bridge/native/rea_lldb_tracer.py",
+      "bridge/native/magnt_lldb_tracer.py",
       [
         ...packagedTests,
         "src/native/NativeUi.test.ts",
@@ -609,10 +609,10 @@ it("selects adapter and packaging tests for every owned bridge group and fails c
   );
   expectFullPlan(
     plan(
-      ["bridge/cutter/rea_bridge.py"],
+      ["bridge/cutter/magnt_bridge.py"],
       omit("tests/boundary/providers/CutterBridgeClient.test.ts"),
     ),
-    "Missing test owner tests/boundary/providers/CutterBridgeClient.test.ts for bridge/cutter/rea_bridge.py",
+    "Missing test owner tests/boundary/providers/CutterBridgeClient.test.ts for bridge/cutter/magnt_bridge.py",
   );
   expectFullPlan(
     plan(["bridge/ghidra/notes.txt"], sources),

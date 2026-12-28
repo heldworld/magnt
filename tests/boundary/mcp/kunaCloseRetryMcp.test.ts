@@ -33,7 +33,9 @@ const retainedCommand = async (
   const fixture = await kunaSession(
     "rea-kuna-close-retry-mcp-",
     command === "decompile-graph" ? { graph: "hang" } : { project },
-    command === "decompile-graph" ? { REA_KUNA_PROJECT_TIMEOUT_MS: "500" } : {},
+    command === "decompile-graph"
+      ? { MAGNT_KUNA_PROJECT_TIMEOUT_MS: "500" }
+      : {},
     (options) =>
       command === "--version" && !holdVersionStop
         ? spawnOwnedProviderProcess(options)
@@ -47,7 +49,9 @@ const retainedCommand = async (
   );
   const { client } = await createApplicationMcpHarness({
     session: createTestBinarySession(fixture.provider),
-    serverOptions: { environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
+    serverOptions: {
+      environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+    },
     schemaValidator: createMcpSchemaValidation(),
   });
   const call = (name: string, args: Record<string, unknown> = {}) =>

@@ -41,8 +41,8 @@ const builder = fileURLToPath(
 );
 
 it.skipIf(process.platform !== "darwin" && process.platform !== "linux").each([
-  ["empty setting", "REA_CONFORMANCE_BUILD must name"],
-  ["unrelated directory", "Cannot identify an existing REA fixture build"],
+  ["empty setting", "MAGNT_CONFORMANCE_BUILD must name"],
+  ["unrelated directory", "Cannot identify an existing magnt fixture build"],
   ["directory symlink", "must not be a symbolic link"],
 ] as const)(
   "preserves caller files for a fixture build with %s",
@@ -63,7 +63,7 @@ it.skipIf(process.platform !== "darwin" && process.platform !== "linux").each([
     await expect(
       commands.exec(process.execPath, [builder], {
         cwd,
-        env: { ...process.env, REA_CONFORMANCE_BUILD: configured },
+        env: { ...process.env, MAGNT_CONFORMANCE_BUILD: configured },
         timeout: runningTestDeadline(),
       }),
     ).rejects.toMatchObject({
@@ -97,7 +97,7 @@ it.skipIf(process.platform !== "darwin" && process.platform !== "linux")(
       await expect(
         commands.exec(process.execPath, [builder], {
           cwd: root,
-          env: { ...process.env, REA_CONFORMANCE_BUILD: output },
+          env: { ...process.env, MAGNT_CONFORMANCE_BUILD: output },
           timeout: runningTestDeadline(),
         }),
       ).rejects.toMatchObject({
@@ -141,7 +141,7 @@ it.skipIf(process.platform !== "darwin" && process.platform !== "linux")(
         "  exit 0",
         "fi",
         'while [ "$#" -gt 1 ]; do shift; done',
-        'printf "%s\\n" "$REA_FIXTURE_PAYLOAD" > "$1"',
+        'printf "%s\\n" "$MAGNT_FIXTURE_PAYLOAD" > "$1"',
         "",
       ].join("\n"),
       { mode: 0o700 },
@@ -151,7 +151,7 @@ it.skipIf(process.platform !== "darwin" && process.platform !== "linux")(
       [
         "#!/bin/sh",
         'if [ "$1" = "--find" ]; then',
-        '  printf "%s\\n" "$REA_FIXTURE_COMPILER"',
+        '  printf "%s\\n" "$MAGNT_FIXTURE_COMPILER"',
         "else",
         "  printf '/fixture-sdk\\n'",
         "fi",
@@ -168,9 +168,9 @@ it.skipIf(process.platform !== "darwin" && process.platform !== "linux")(
           ...process.env,
           PATH: [root, process.env.PATH].filter(Boolean).join(delimiter),
           CC: compiler,
-          REA_FIXTURE_COMPILER: compiler,
-          REA_FIXTURE_PAYLOAD: payload,
-          REA_CONFORMANCE_BUILD: output,
+          MAGNT_FIXTURE_COMPILER: compiler,
+          MAGNT_FIXTURE_PAYLOAD: payload,
+          MAGNT_CONFORMANCE_BUILD: output,
         },
         timeout: runningTestDeadline(),
       });
@@ -270,13 +270,13 @@ for (const [prefix, count] of [
 }
 
 it.skipIf(process.platform !== "darwin" && process.platform !== "linux").each([
-  { mode: "complete", marker: "REA_C_ENTRY" },
-  { mode: "cancelled", marker: "REA_C_ENTRY" },
-  { mode: "renamed", marker: "REA_C_ENTRY" },
-  { mode: "wrong-prefix", marker: "REA_C_ENTRY" },
-  { mode: "prefix-complete", marker: "REA_C_ENTRY" },
-  { mode: "half-count", marker: "REA_C_ENTRY" },
-  { mode: "marker", marker: "REA_C_ENTRY" },
+  { mode: "complete", marker: "MAGNT_C_ENTRY" },
+  { mode: "cancelled", marker: "MAGNT_C_ENTRY" },
+  { mode: "renamed", marker: "MAGNT_C_ENTRY" },
+  { mode: "wrong-prefix", marker: "MAGNT_C_ENTRY" },
+  { mode: "prefix-complete", marker: "MAGNT_C_ENTRY" },
+  { mode: "half-count", marker: "MAGNT_C_ENTRY" },
+  { mode: "marker", marker: "MAGNT_C_ENTRY" },
   { mode: "fragment", marker: "performAction:error:" },
 ])(
   "verifies compiler-produced fixture records: $mode / $marker",

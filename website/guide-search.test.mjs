@@ -5,10 +5,10 @@ import { chromium } from "playwright-core";
 
 await test("guide search retries, reuses its index and opens the matching heading", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const page = await browser.newPage();
   const files = new Map([
     ["/get-started/", "get-started/index.html"],
@@ -102,10 +102,10 @@ await test("guide search retries, reuses its index and opens the matching headin
 
 await test("Turkish guide search finds lowercase tool names and keeps Turkish casing", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const page = await browser.newPage({ locale: "tr" });
   const translations = Promise.withResolvers();
   t.after(translations.resolve);
@@ -195,11 +195,11 @@ await test("Turkish guide search finds lowercase tool names and keeps Turkish ca
 
 await test("Spanish guide search matches unaccented vowels", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ locale: "es-ES" });
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const files = new Map([
     ["/es/faq/", "_site/es/faq/index.html"],
     ["/es/guide-search.json", "_site/es/guide-search.json"],
@@ -232,11 +232,11 @@ await test("Spanish guide search matches unaccented vowels", async (t) => {
 
 await test("French guide search matches unaccented queries", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ locale: "fr-FR" });
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const files = new Map([
     ["/fr/get-started/", "_site/fr/get-started/index.html"],
     ["/fr/guide-search.json", "_site/fr/guide-search.json"],
@@ -264,11 +264,11 @@ await test("French guide search matches unaccented queries", async (t) => {
 
 await test("guide search displays results for a restored query", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ locale: "ar-EG" });
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/")
@@ -334,11 +334,11 @@ await test("guide search displays results for a restored query", async (t) => {
 
 await test("guide labels are normalized once per locale across searches", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/")
@@ -390,11 +390,11 @@ await test("guide labels are normalized once per locale across searches", async 
 
 await test("typed straight quotes match an opening single quotation mark", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/")
@@ -433,11 +433,11 @@ await test("typed straight quotes match an opening single quotation mark", async
 
 await test("Arabic guide search matches headings with optional vowel marks", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   await page.route(origin + "/", (route) =>
     route.fulfill({
       contentType: "text/html",
@@ -484,11 +484,11 @@ await test("Arabic guide search matches headings with optional vowel marks", asy
 
 await test("Persian guide search finds headings without typing a half-space", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   await page.route("**/*", (route) => {
     const { pathname } = new URL(route.request().url());
     if (
@@ -533,7 +533,7 @@ await test("Persian guide search finds headings without typing a half-space", as
 
 await test("the beginner guide keeps the last contents link reachable on short screens", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage({
@@ -541,11 +541,11 @@ await test("the beginner guide keeps the last contents link reachable on short s
     reducedMotion: "reduce",
   });
   const guide = "guides/new-to-ai-agents/";
-  const url = "https://rea.tools/" + guide;
+  const url = "https://example.org/" + guide;
   await page.route("**/*", (route) => {
     const request = route.request().url();
     const file = request === url ? guide + "index.html" : "assets/styles.css";
-    if (request !== url && request !== "https://rea.tools/assets/styles.css")
+    if (request !== url && request !== "https://example.org/assets/styles.css")
       return route.abort();
     return route.fulfill({
       path: fileURLToPath(new URL(`_site/${file}`, import.meta.url)),
@@ -569,13 +569,13 @@ await test("the beginner guide keeps the last contents link reachable on short s
 
 await test("guide search opens matching setup and FAQ disclosures", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   for (const [locale, prefix, edition, setupQuery, privacyQuery] of [
     ["en", "", "", "working folder", "upload my app"],
-    ["tr", "/rea", "/tr", "çalışma klasörü", "uygulamamı bir yere"],
+    ["tr", "/magnt", "/tr", "çalışma klasörü", "uygulamamı bir yere"],
   ]) {
     await t.test(locale, async () => {
       const page = await browser.newPage({ locale });

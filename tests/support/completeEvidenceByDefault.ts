@@ -9,7 +9,7 @@ export const testDeliveryEnvironment = (
   delivery: TestDelivery | undefined,
 ): NodeJS.ProcessEnv => {
   if (delivery !== "budgeted") return environment;
-  const { REA_AGENT_RESULT_BUDGET_BYTES: _seed, ...shipped } = environment;
+  const { MAGNT_AGENT_RESULT_BUDGET_BYTES: _seed, ...shipped } = environment;
   return shipped;
 };
 

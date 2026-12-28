@@ -22,15 +22,15 @@ cliTest.skipIf(process.platform !== "darwin")(
     const transport = closedAfterTest(
       new StdioClientTransport({
         command: process.execPath,
-        args: [resolve("scripts/rea.mjs"), "mcp"],
+        args: [resolve("scripts/magnt.mjs"), "mcp"],
         cwd: process.cwd(),
         env: {
           PATH: process.env.PATH ?? "",
           HOME: root,
           TMPDIR: tmp,
           DEVELOPER_DIR: join(root, "missing-developer"),
-          REA_LOG_LEVEL: "silent",
-          REA_APKTOOL_COMMAND: apktool,
+          MAGNT_LOG_LEVEL: "silent",
+          MAGNT_APKTOOL_COMMAND: apktool,
         },
         stderr: "pipe",
       }),

@@ -5,7 +5,7 @@ import { TOOL_FAMILY_IDS } from "../../../src/contracts/toolFamilyIds.js";
 
 it("normalizes a selected family scope in caller order", () => {
   const parsed = parseConfig({
-    REA_MCP_TOOL_FAMILIES: " session , application ,session ",
+    MAGNT_MCP_TOOL_FAMILIES: " session , application ,session ",
   });
   if (!parsed.ok) throw parsed.error;
   expect(parsed.value.mcpToolFamilies).toEqual(["session", "application"]);
@@ -13,7 +13,7 @@ it("normalizes a selected family scope in caller order", () => {
 
 it("admits all declared families together", () => {
   const parsed = parseConfig({
-    REA_MCP_TOOL_FAMILIES: TOOL_FAMILY_IDS.join(","),
+    MAGNT_MCP_TOOL_FAMILIES: TOOL_FAMILY_IDS.join(","),
   });
   if (!parsed.ok) throw parsed.error;
   expect(parsed.value.mcpToolFamilies).toEqual(TOOL_FAMILY_IDS);
@@ -22,10 +22,10 @@ it("admits all declared families together", () => {
 it.each(["", " , ", "session,typo", "SESSION", "all"])(
   "rejects unknown or empty scopes in process configuration: %j",
   (value) => {
-    expect(parseConfig({ REA_MCP_TOOL_FAMILIES: value })).toMatchObject({
+    expect(parseConfig({ MAGNT_MCP_TOOL_FAMILIES: value })).toMatchObject({
       ok: false,
       error: {
-        settings: [{ setting: "REA_MCP_TOOL_FAMILIES" }],
+        settings: [{ setting: "MAGNT_MCP_TOOL_FAMILIES" }],
       },
     });
   },

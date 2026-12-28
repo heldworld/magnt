@@ -50,7 +50,7 @@ it.skipIf(process.platform === "win32")(
 
     const failed = await makeProvider("process.exit(9);");
     const manager = createManager({
-      REA_RIZIN_COMMAND: failed,
+      MAGNT_RIZIN_COMMAND: failed,
     });
 
     const result = await manager.start({
@@ -60,7 +60,7 @@ it.skipIf(process.platform === "win32")(
     expect(result.ok).toBe(false);
 
     const missing = createManager({
-      REA_RIZIN_COMMAND: missingProviderPath(),
+      MAGNT_RIZIN_COMMAND: missingProviderPath(),
     });
 
     const spawnFailure = await missing.start({
@@ -78,7 +78,7 @@ it.skipIf(process.platform === "win32")(
       'process.stderr.write("early startup diagnostic\\n", () => process.exit(0));',
     );
     const manager = createManager({
-      REA_RIZIN_COMMAND: provider,
+      MAGNT_RIZIN_COMMAND: provider,
     });
 
     const result = await manager.start({
@@ -110,7 +110,7 @@ it.skipIf(process.platform === "win32")(
       beforeSpawnReturns: resolveSpawned,
     });
     const manager = createManager(
-      { REA_RIZIN_COMMAND: "injected-rizin" },
+      { MAGNT_RIZIN_COMMAND: "injected-rizin" },
       {
         spawnProcess: injected.spawnProcess,
         stopProcess: async () => ({
@@ -152,7 +152,7 @@ it.skipIf(process.platform === "win32")(
     });
     const injected = createInjectedProcess();
     const manager = createManager(
-      { REA_RIZIN_COMMAND: "injected-rizin" },
+      { MAGNT_RIZIN_COMMAND: "injected-rizin" },
       {
         spawnProcess: async (options) => {
           spawnCount += 1;
@@ -205,7 +205,7 @@ it.skipIf(process.platform === "win32")(
       'process.stdout.write("x".repeat(16 * 1024 * 1024 + 1) + "\\0"); process.stdin.resume();',
     );
     const manager = createManager({
-      REA_RIZIN_COMMAND: provider,
+      MAGNT_RIZIN_COMMAND: provider,
     });
 
     const result = await manager.start({
@@ -229,7 +229,7 @@ it.skipIf(process.platform === "win32")(
     );
     const manager = createManager(
       {
-        REA_RIZIN_COMMAND: provider,
+        MAGNT_RIZIN_COMMAND: provider,
       },
       {
         spawnProcess: async (options) => {
@@ -286,7 +286,7 @@ it
               inferior: { state: "none_observed" },
             });
       const manager = createManager(
-        { REA_RIZIN_COMMAND: provider },
+        { MAGNT_RIZIN_COMMAND: provider },
         { stopProcess },
       );
       const abort = new AbortController();

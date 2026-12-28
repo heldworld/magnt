@@ -52,10 +52,10 @@ export class WindowsNativeControlUnavailableError extends RuntimeControlUnavaila
 
   constructor(readonly control: WindowsNativeControl) {
     super(
-      `The bundled Windows native artifact does not support ${NATIVE_CONTROL_NAMES[control]}; use a matching current Windows x64 REA package.`,
+      `The bundled Windows native artifact does not support ${NATIVE_CONTROL_NAMES[control]}; use a matching current Windows x64 magnt package.`,
       {
         remediationAction:
-          "Install the matching current Windows x64 REA package; its native inspection must prove this control. REA does not launch without it, so retrying the unchanged installation will not succeed.",
+          "Install the matching current Windows x64 magnt package; its native inspection must prove this control. magnt does not launch without it, so retrying the unchanged installation will not succeed.",
       },
     );
     this.name = "WindowsNativeControlUnavailableError";
@@ -146,7 +146,7 @@ export const windowsNativeSpawnControlError = (
       ? undefined
       : new WindowsNativeSpawnControlError(cause);
   }
-  if (Reflect.get(cause, "code") === "ERR_REA_WINDOWS_NATIVE") {
+  if (Reflect.get(cause, "code") === "ERR_MAGNT_WINDOWS_NATIVE") {
     return new WindowsNativeSpawnControlError(cause);
   }
   return undefined;

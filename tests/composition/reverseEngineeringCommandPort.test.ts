@@ -28,7 +28,7 @@ it("uses provider profiles supplied through the application port", async () => {
     ownedOutput("injected"),
   );
   const service = new ReverseEngineeringService({
-    environment: { REA_OBJDUMP_COMMAND: "ambient-objdump" },
+    environment: { MAGNT_OBJDUMP_COMMAND: "ambient-objdump" },
     commands: {
       objdump: () =>
         ok({
@@ -68,7 +68,7 @@ it("uses provider profiles supplied through the application port", async () => {
 it("does not reintroduce ambient variables absent from the captured provider environment", async () => {
   const directory = await createTestTempDirectory("rea-reverse-env-");
   const path = join(directory, "fixture.bin");
-  const variable = "REA_TEST_LATE_PROVIDER_ENV";
+  const variable = "MAGNT_TEST_LATE_PROVIDER_ENV";
   const previous = process.env[variable];
   await writeFile(path, Buffer.from([0x7f, 0x45, 0x4c, 0x46]));
   process.env[variable] = "late-ambient-value";
@@ -76,7 +76,7 @@ it("does not reintroduce ambient variables absent from the captured provider env
     ownedOutput("captured"),
   );
   const service = new ReverseEngineeringService({
-    environment: { REA_OBJDUMP_COMMAND: "captured-objdump" },
+    environment: { MAGNT_OBJDUMP_COMMAND: "captured-objdump" },
     commands: {
       objdump: () =>
         ok({
@@ -104,7 +104,7 @@ it("does not reintroduce ambient variables absent from the captured provider env
   try {
     await service.inspectWithObjdump({ path, operation: "file_headers" });
     expect(run.mock.calls[0]?.[0].env).toEqual({
-      REA_OBJDUMP_COMMAND: "captured-objdump",
+      MAGNT_OBJDUMP_COMMAND: "captured-objdump",
       PROFILE_VALUE: "explicit",
     });
   } finally {
@@ -299,7 +299,7 @@ it.each([
 it.each([
   {
     operation: "inspect_with_objdump",
-    environment: { PATH: "", REA_OBJDUMP_COMMAND: "rea-missing-objdump" },
+    environment: { PATH: "", MAGNT_OBJDUMP_COMMAND: "rea-missing-objdump" },
     run: (service: ReverseEngineeringService, signal?: AbortSignal) =>
       service.inspectWithObjdump(
         { path: "artifact", operation: "file_headers" },

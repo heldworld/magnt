@@ -99,9 +99,7 @@ it.each(["replaced", "missing"] as const)(
       }
       expect(
         Buffer.compare(
-          await readFile(
-            join(directory, "envs/grafana-example/rea-agents.tgz"),
-          ),
+          await readFile(join(directory, "envs/grafana-example/magnt.tgz")),
           originalBytes,
         ),
       ).toBe(0);
@@ -153,7 +151,7 @@ it.skipIf(process.platform === "win32")(
       });
       expect(
         await readFile(
-          join(directory, "envs/grafana-example/rea-agents.tgz"),
+          join(directory, "envs/grafana-example/magnt.tgz"),
           "utf8",
         ),
       ).toBe("package bytes");
@@ -182,7 +180,7 @@ it.each(["new", "existing"] as const)(
         ...args: Parameters<SafeOutputTree["write"]>
       ) {
         const [relative] = args;
-        if (!grown && relative === "envs/grafana-example/rea-agents.tgz") {
+        if (!grown && relative === "envs/grafana-example/magnt.tgz") {
           grown = true;
           await appendFile(tarball, "B");
         }
@@ -202,7 +200,7 @@ it.each(["new", "existing"] as const)(
           _tag: "AnalysisOutputError",
           operation: "environment-export",
           reason:
-            "Extracted content exceeds the inventoried size: envs/grafana-example/rea-agents.tgz",
+            "Extracted content exceeds the inventoried size: envs/grafana-example/magnt.tgz",
         },
       });
       if (result.ok)
@@ -226,7 +224,7 @@ it.each(["new", "existing"] as const)(
       expect(retry).toMatchObject({ ok: true, value: { status: "exported" } });
       expect(
         (
-          await readFile(join(directory, "envs/grafana-example/rea-agents.tgz"))
+          await readFile(join(directory, "envs/grafana-example/magnt.tgz"))
         ).equals(await readFile(tarball)),
       ).toBe(true);
     } finally {

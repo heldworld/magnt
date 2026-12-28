@@ -85,7 +85,7 @@ it("refuses a report whose path or limits differ from the request", async () => 
   const result = await moved.inspect(INPUT);
   expect(!result.ok && result.error._tag).toBe("AnalysisOutputError");
   const seeded = new YaraMatchesService(provider(report(INPUT.path)).port, {
-    REA_YARA_MAX_MATCHES: "5",
+    MAGNT_YARA_MAX_MATCHES: "5",
   });
   const limited = await seeded.inspect(INPUT);
   expect(!limited.ok && limited.error._tag).toBe("AnalysisOutputError");
@@ -94,7 +94,7 @@ it("refuses a report whose path or limits differ from the request", async () => 
 it("refuses an invalid launch seed before calling the provider", async () => {
   const { port, inspect } = provider(report(INPUT.path));
   const service = new YaraMatchesService(port, {
-    REA_YARA_COMMAND_TIMEOUT_MS: "soon",
+    MAGNT_YARA_COMMAND_TIMEOUT_MS: "soon",
   });
   const result = await service.inspect(INPUT);
   expect(!result.ok && result.error._tag).toBe("ConfigurationError");

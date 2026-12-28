@@ -29,8 +29,8 @@ it.runIf(process.platform === "linux").each(DESCRIPTOR_CLEANUP_MEMBERS)(
       recordingFileName: "recording.vcd",
       commandFileName: "sigrok.mjs",
       commandSource: `if(!process.argv.includes('--'))console.log(process.argv.includes('--help')?' --as --fsize --cpu --core':'limiter from util-linux 2.39.3');else if(process.argv.includes('--version'))console.log('sigrok-cli 0.7.2\\nlibsigrokdecode 0.5.3');else console.log('10-20 uart-1: 42');`,
-      commandEnvKey: "REA_SIGROK_COMMAND",
-      limiterEnvKey: "REA_SIGROK_PRLIMIT_COMMAND",
+      commandEnvKey: "MAGNT_SIGROK_COMMAND",
+      limiterEnvKey: "MAGNT_SIGROK_PRLIMIT_COMMAND",
       primaryOperation: "decode_signal_recording",
       discoveryOperation: "inspect_signal_decoders",
       createFixture: ({ env, spawn, createRuntimeRoot, recordingPath }) => {

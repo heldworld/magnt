@@ -20,7 +20,7 @@ it("renders type placeholders, shown defaults and aliases", () => {
     raw: z.unknown().optional().describe("Raw"),
   });
   expect(
-    formatCommandHelp("rea sample", {
+    formatCommandHelp("magnt sample", {
       description: "Sample",
       options,
       alias: { yes: "y" },
@@ -29,9 +29,9 @@ it("renders type placeholders, shown defaults and aliases", () => {
     }),
   ).toBe(
     [
-      "rea sample — Sample",
+      "magnt sample — Sample",
       "",
-      "Usage: rea sample [options]",
+      "Usage: magnt sample [options]",
       "",
       "Options:",
       "  --limit <number>    Rows (default: 10)",
@@ -62,7 +62,7 @@ it("renders type placeholders, shown defaults and aliases", () => {
 });
 
 it("shows the array repeat hint when only the default mentions repeat", () => {
-  const help = formatCommandHelp("rea sample", {
+  const help = formatCommandHelp("magnt sample", {
     options: z.object({
       names: z.array(z.string()).default(["repeat"]).describe("Names"),
       tags: z.array(z.string()).default([]).describe("Repeat for each tag"),
@@ -75,7 +75,7 @@ it("shows the array repeat hint when only the default mentions repeat", () => {
 });
 
 it("preserves blank description spacing by row type", () => {
-  const list = formatCommandListHelp("rea", {
+  const list = formatCommandListHelp("magnt", {
     commands: [
       { name: "one" },
       { name: "longer", description: "Longer" },
@@ -87,7 +87,7 @@ it("preserves blank description spacing by row type", () => {
     "  longer  Longer",
     "  two",
   ]);
-  const details = formatCommandHelp("rea sample", {
+  const details = formatCommandHelp("magnt sample", {
     args: z.object({ x: z.string(), long: z.string().describe("Long") }),
     options: z.object({ x: z.boolean(), long: z.boolean().describe("Long") }),
   });

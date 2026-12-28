@@ -18,28 +18,28 @@ it.each<{
   {
     name: "case-folded Windows override for a missing file",
     platform: "win32",
-    overrides: { rea_asar_max_header_bytes: "invalid-proposed-bytes" },
-    reported: "launch overrides (REA_ASAR_MAX_HEADER_BYTES)",
+    overrides: { magnt_asar_max_header_bytes: "invalid-proposed-bytes" },
+    reported: "launch overrides (MAGNT_ASAR_MAX_HEADER_BYTES)",
     suppressed: "invalid-proposed-bytes",
   },
   {
     name: "malformed stored environment",
     stored: { HOPPER_LOADER_ARGS_JSON: "invalid-stored-bytes" },
-    reported: "has an invalid REA server environment",
+    reported: "has an invalid magnt server environment",
     suppressed: "invalid-stored-bytes",
   },
   {
     name: "invalid combination of otherwise valid settings",
-    stored: { REA_GHIDRA_LANGUAGE_ID: "x86:LE:64:default" },
-    overrides: { REA_GHIDRA_PROJECT_PATH: "/tmp/selected-project.gpr" },
-    setting: "REA_GHIDRA_LANGUAGE_ID",
+    stored: { MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:64:default" },
+    overrides: { MAGNT_GHIDRA_PROJECT_PATH: "/tmp/selected-project.gpr" },
+    setting: "MAGNT_GHIDRA_LANGUAGE_ID",
     reported: "check the client configuration and proposed launch overrides",
     suppressed: "/tmp/selected-project.gpr",
   },
   {
     name: "malformed stored environment beside valid overrides",
     stored: { HOPPER_LOADER_ARGS_JSON: "invalid-combined-bytes" },
-    overrides: { REA_ASAR_MAX_HEADER_BYTES: "1024" },
+    overrides: { MAGNT_ASAR_MAX_HEADER_BYTES: "1024" },
     setting: "HOPPER_LOADER_ARGS_JSON",
     reported: "check the client configuration and proposed launch overrides",
     suppressed: "invalid-combined-bytes",
@@ -60,7 +60,9 @@ it.each<{
       await writeFile(
         configPath,
         JSON.stringify({
-          mcpServers: { rea: { command: "rea", args: ["mcp"], env: stored } },
+          mcpServers: {
+            magnt: { command: "magnt", args: ["mcp"], env: stored },
+          },
         }),
       );
     const result = await readClientConfigurationFiles(

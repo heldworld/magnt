@@ -11,7 +11,7 @@ import os
 import shutil
 import sys
 
-NOTES = os.environ["FAKE_REA_NOTES"]
+NOTES = os.environ["FAKE_MAGNT_NOTES"]
 
 
 def note(name, value):
@@ -39,16 +39,16 @@ SELECTED = ".fake-selected"
 
 
 def output(capture, name):
-    """The real CLI's output for the capture folder REA names: of the selected capture, or the prepared one."""
+    """The real CLI's output for the capture folder magnt names: of the selected capture, or the prepared one."""
     selected = os.path.exists(os.path.join(capture, SELECTED))
-    return os.environ[f"FAKE_REA_SELECTED_{name}" if selected else f"FAKE_REA_{name}"]
+    return os.environ[f"FAKE_MAGNT_SELECTED_{name}" if selected else f"FAKE_MAGNT_{name}"]
 
 
 command, args = sys.argv[1], sys.argv[2:]
 note("calls.jsonl", {"argv": sys.argv[1:], "cwd": os.getcwd(), "apt_config": os.environ.get("APT_CONFIG"),
                      "agentenv": sorted(name for name in os.environ if name.startswith("AGENTENV_"))})
 if command == "capture-desktop-application":
-    failure = os.environ.get("FAKE_REA_CAPTURE_FAILURE")
+    failure = os.environ.get("FAKE_MAGNT_CAPTURE_FAILURE")
     if failure is not None:
         with open(failure) as handle:
             sys.stdout.write(handle.read())
@@ -56,7 +56,7 @@ if command == "capture-desktop-application":
     progress("Recorded checkpoint baseline.", {"kind": "checkpoint", "name": "baseline", "trigger": "baseline",
                                                 "at_ms": 0, "entries": 4, "changes": 0, "retained_files": 1,
                                                 "retained_bytes": 17, "changed_files": [], "more_changed_files": 0})
-    exited = os.environ.get("FAKE_REA_APP_EXITS")
+    exited = os.environ.get("FAKE_MAGNT_APP_EXITS")
     if exited is not None:
         # The app exits before its window opens, so the capture ends on its own and publishes what it saw.
         progress("Launching notes.")
@@ -75,7 +75,7 @@ if command == "capture-desktop-application":
         if text == "stop":
             break
         name = text[len("checkpoint "):].strip()
-        failure = os.environ.get("FAKE_REA_MARK_FAILURE")
+        failure = os.environ.get("FAKE_MAGNT_MARK_FAILURE")
         if failure is not None:
             with open(failure) as handle:
                 sys.stdout.write(handle.read())
@@ -87,14 +87,14 @@ if command == "capture-desktop-application":
         taken.add(name)
         event = {"kind": "checkpoint", "name": name, "trigger": "request", "at_ms": 1000 * len(taken),
                  "entries": 5, "changes": 1, "retained_files": 1, "retained_bytes": 5}
-        if os.environ.get("FAKE_REA_UNLISTED_CHANGES") is None:
+        if os.environ.get("FAKE_MAGNT_UNLISTED_CHANGES") is None:
             event.update({"changed_files": ["Documents/today.txt"], "more_changed_files": 0})
         progress(f"Recorded checkpoint {name}.", event)
     note("stopped.jsonl", {"pid": os.getpid()})
     out = option(args, "--output")
-    named = os.environ.get("FAKE_REA_STATE_PATH")
+    named = os.environ.get("FAKE_MAGNT_STATE_PATH")
     selected = named is not None and options(args, "--state-path") == [named]
-    shutil.copytree(os.environ["FAKE_REA_SELECTED_CAPTURE" if selected else "FAKE_REA_CAPTURE"], out)
+    shutil.copytree(os.environ["FAKE_MAGNT_SELECTED_CAPTURE" if selected else "FAKE_MAGNT_CAPTURE"], out)
     if selected:
         open(os.path.join(out, SELECTED), "w").close()
     with open(os.path.join(out, "capture.json")) as handle:
@@ -104,20 +104,20 @@ elif command == "describe-desktop-application-task":
         sys.stdout.write(handle.read())
 elif command == "export-desktop-application":
     if "--schema" in args:
-        if os.environ.get("FAKE_REA_SCHEMA_TOKEN"):
-            if os.environ["FAKE_REA_SCHEMA_TOKEN"] == "invalid":
+        if os.environ.get("FAKE_MAGNT_SCHEMA_TOKEN"):
+            if os.environ["FAKE_MAGNT_SCHEMA_TOKEN"] == "invalid":
                 print("fake-control-token-0123456789abcdef")
                 sys.exit(0)
             print("runtime output fake-control-token-0123456789abcdef", file=sys.stderr)
             sys.exit(23)
-        if os.environ.get("FAKE_REA_SCHEMA_FAILURE"):
+        if os.environ.get("FAKE_MAGNT_SCHEMA_FAILURE"):
             print("runtime cannot load its export command", file=sys.stderr)
             sys.exit(23)
-        with open(os.environ["FAKE_REA_SCHEMA"]) as handle:
+        with open(os.environ["FAKE_MAGNT_SCHEMA"]) as handle:
             schema = json.load(handle)
-        if os.environ.get("FAKE_REA_OLD_EXPORT"):
+        if os.environ.get("FAKE_MAGNT_OLD_EXPORT"):
             schema["options"]["properties"].pop("syntheticSeed", None)
-        for name in os.environ.get("FAKE_REA_EXPORT_WITHOUT", "").split(","):
+        for name in os.environ.get("FAKE_MAGNT_EXPORT_WITHOUT", "").split(","):
             schema["options"]["properties"].pop(name, None)
         print(json.dumps(schema))
         sys.exit(0)
@@ -129,8 +129,8 @@ elif command == "export-desktop-application":
     if "code" not in json.loads(printed):
         shutil.copytree(output(args[0], "BUNDLE"), args[1])
         copy = option(args, "--withheld-copy") if "--withheld-copy" in args else None
-        if copy is not None and os.path.isdir(os.environ.get("FAKE_REA_WITHHELD", "")):
-            shutil.copytree(os.environ["FAKE_REA_WITHHELD"], copy)
+        if copy is not None and os.path.isdir(os.environ.get("FAKE_MAGNT_WITHHELD", "")):
+            shutil.copytree(os.environ["FAKE_MAGNT_WITHHELD"], copy)
     sys.stdout.write(printed)
     sys.exit(0 if "code" not in json.loads(printed) else 1)
 else:
@@ -143,7 +143,7 @@ import re
 import sys
 import json
 
-with open(os.path.join(os.environ["FAKE_REA_NOTES"], "apt.jsonl"), "a") as handle:
+with open(os.path.join(os.environ["FAKE_MAGNT_NOTES"], "apt.jsonl"), "a") as handle:
     handle.write(json.dumps({"argv": sys.argv[1:]}) + "\n")
 with open(os.environ["APT_CONFIG"]) as handle:
     conf = handle.read()
@@ -193,7 +193,7 @@ export const fakeBuildComputerRea = async (
   await Promise.all([home, bin, notes].map((path) => mkdir(path)));
   const python = resolvePython3Executable();
   for (const [name, source] of [
-    ["rea", FAKE_REA],
+    ["magnt", FAKE_REA],
     ["apt-get", FAKE_APT_GET],
   ] as const) {
     await writeFile(join(bin, name), `#!${python}\n${source}`);
@@ -203,15 +203,15 @@ export const fakeBuildComputerRea = async (
     home,
     bin,
     env: {
-      FAKE_REA_NOTES: notes,
-      FAKE_REA_CAPTURE: outputs.capture,
-      FAKE_REA_DRAFT: outputs.draft,
-      FAKE_REA_EXPORT: outputs.export,
-      FAKE_REA_BUNDLE: outputs.bundle,
-      FAKE_REA_SCHEMA: outputs.schema,
+      FAKE_MAGNT_NOTES: notes,
+      FAKE_MAGNT_CAPTURE: outputs.capture,
+      FAKE_MAGNT_DRAFT: outputs.draft,
+      FAKE_MAGNT_EXPORT: outputs.export,
+      FAKE_MAGNT_BUNDLE: outputs.bundle,
+      FAKE_MAGNT_SCHEMA: outputs.schema,
       ...(outputs.withheld === undefined
         ? {}
-        : { FAKE_REA_WITHHELD: outputs.withheld }),
+        : { FAKE_MAGNT_WITHHELD: outputs.withheld }),
     },
     notes: (name) => readFakeCommandNotes(notes, name),
   };

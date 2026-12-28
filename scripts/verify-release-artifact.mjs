@@ -33,7 +33,7 @@ const result = await withPackageVerifierCommands(
   { path: workspace, close: () => fixture.release() },
   async (commands) => {
     const packageRoot = await installCanaryPackage(
-      `rea-agents@${source}`,
+      `magnt@${source}`,
       workspace,
       environment,
       commands,
@@ -45,5 +45,5 @@ const result = await withPackageVerifierCommands(
   },
 );
 process.stdout.write(
-  `${JSON.stringify({ verifier_run: await completeVerifierRun(verifierRun), package: "rea-agents", version, source, ...result })}\n`,
+  `${JSON.stringify({ verifier_run: await completeVerifierRun(verifierRun), package: "magnt", version, source, ...result })}\n`,
 );

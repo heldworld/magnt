@@ -143,7 +143,7 @@ export class WebRuntimeService {
         browserUrlTargetIdentity(result.target.initial_url),
         this.provider.identity(),
         {
-          predicateType: `rea.${operation.replaceAll("_", "-")}`,
+          predicateType: `magnt.${operation.replaceAll("_", "-")}`,
           operation,
           parameters: { ...input, cdp_endpoint: input.cdp_endpoint.recorded },
           result,

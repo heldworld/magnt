@@ -39,7 +39,7 @@ it("publishes the validated JAR and Java home with a healthy configuration check
   const { jar, javaHome } = await createDoctorInstallation("rea-jadx-doctor-");
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
   });
 
@@ -48,7 +48,7 @@ it("publishes the validated JAR and Java home with a healthy configuration check
     configured: true,
     available: true,
     providerVersion: null,
-    registrationEnvironment: { REA_JADX_MCP_JAR: await realpath(jar) },
+    registrationEnvironment: { MAGNT_JADX_MCP_JAR: await realpath(jar) },
     checks: [
       {
         name: "configuration",
@@ -60,7 +60,7 @@ it("publishes the validated JAR and Java home with a healthy configuration check
     ],
   });
   expect(inspection.registrationEnvironment).toEqual({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
   });
 });
@@ -74,12 +74,12 @@ it("preserves the caller-selected JAR path when it is a symlink", async () => {
   await symlink(jar, link);
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: link,
+    MAGNT_JADX_MCP_JAR: link,
     JAVA_HOME: javaHome,
   });
 
   expect(inspection.available).toBe(true);
-  expect(inspection.registrationEnvironment["REA_JADX_MCP_JAR"]).toBe(link);
+  expect(inspection.registrationEnvironment["MAGNT_JADX_MCP_JAR"]).toBe(link);
 });
 
 it("classifies a missing Java runtime and directs recovery to JAVA_HOME", async () => {
@@ -88,7 +88,7 @@ it("classifies a missing Java runtime and directs recovery to JAVA_HOME", async 
   await writeJadxJarInventory(jar);
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: join(root, "missing-jdk"),
   });
 
@@ -106,7 +106,7 @@ it("classifies a missing Java runtime and directs recovery to JAVA_HOME", async 
     ],
   });
   expect(inspection.checks[0]?.remediation).toContain("JAVA_HOME");
-  expect(inspection.checks[0]?.remediation).not.toContain("REA_JADX_MCP_JAR");
+  expect(inspection.checks[0]?.remediation).not.toContain("MAGNT_JADX_MCP_JAR");
 });
 
 it("classifies a relative JAVA_HOME as configuration drift and directs recovery", async () => {
@@ -115,17 +115,17 @@ it("classifies a relative JAVA_HOME as configuration drift and directs recovery"
   await writeJadxJarInventory(jar);
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: "relative/path",
   });
 
   expect(inspection.checks[0]?.classification).toBe("config_drift");
   expect(inspection.checks[0]?.code).toBe("open_options_invalid");
   expect(inspection.checks[0]?.remediation).toContain("JAVA_HOME");
-  expect(inspection.checks[0]?.remediation).not.toContain("REA_JADX_MCP_JAR");
+  expect(inspection.checks[0]?.remediation).not.toContain("MAGNT_JADX_MCP_JAR");
 });
 
-it("publishes no registration environment when REA_JADX_MCP_JAR is unset", async () => {
+it("publishes no registration environment when MAGNT_JADX_MCP_JAR is unset", async () => {
   const inspection = await inspectJadxProvider({});
 
   expect(inspection).toMatchObject({
@@ -147,9 +147,9 @@ it("publishes no registration environment when REA_JADX_MCP_JAR is unset", async
   expect(inspection.checks[0]?.remediation).toContain(JADX_RELEASE.sha256);
 });
 
-it("reports a relative REA_JADX_MCP_JAR as a rejected selection, not an unset one", async () => {
+it("reports a relative MAGNT_JADX_MCP_JAR as a rejected selection, not an unset one", async () => {
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: "tools/jadx-headless-mcp.jar",
+    MAGNT_JADX_MCP_JAR: "tools/jadx-headless-mcp.jar",
   });
 
   expect(inspection).toMatchObject({
@@ -167,9 +167,9 @@ it("reports a relative REA_JADX_MCP_JAR as a rejected selection, not an unset on
     ],
   });
   expect(inspection.checks[0]?.detail).toContain(
-    'REA_JADX_MCP_JAR must be an absolute path; received "tools/jadx-headless-mcp.jar".',
+    'MAGNT_JADX_MCP_JAR must be an absolute path; received "tools/jadx-headless-mcp.jar".',
   );
-  expect(inspection.checks[0]?.remediation).toContain("REA_JADX_MCP_JAR");
+  expect(inspection.checks[0]?.remediation).toContain("MAGNT_JADX_MCP_JAR");
 });
 
 it("publishes no registration environment when the configured JAR fails validation", async () => {
@@ -179,7 +179,7 @@ it("publishes no registration environment when the configured JAR fails validati
   await writeFile(jar, "not a Java archive");
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
   });
 
@@ -197,22 +197,22 @@ it("publishes no registration environment when the configured JAR fails validati
       },
     ],
   });
-  expect(inspection.checks[0]?.detail).toContain("REA_JADX_MCP_JAR");
+  expect(inspection.checks[0]?.detail).toContain("MAGNT_JADX_MCP_JAR");
 });
 
-it("guides JVM option correction when REA_JADX_HEAP_MIB is invalid", async () => {
+it("guides JVM option correction when MAGNT_JADX_HEAP_MIB is invalid", async () => {
   const { jar, javaHome } = await createDoctorInstallation(
     "rea-jadx-doctor-heap-",
   );
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
-    REA_JADX_HEAP_MIB: "not-a-number",
+    MAGNT_JADX_HEAP_MIB: "not-a-number",
   });
 
   expect(inspection.checks[0]?.code).toBe("open_options_invalid");
-  expect(inspection.checks[0]?.remediation).toContain("REA_JADX_HEAP_MIB");
+  expect(inspection.checks[0]?.remediation).toContain("MAGNT_JADX_HEAP_MIB");
   expect(inspection.checks[0]?.remediation).not.toContain("JAVA_HOME");
 });
 
@@ -222,18 +222,18 @@ it("publishes validated JVM resource overrides in the registration environment",
   );
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
-    REA_JADX_HEAP_MIB: "4096",
-    REA_JADX_ACTIVE_PROCESSOR_COUNT: "8",
+    MAGNT_JADX_HEAP_MIB: "4096",
+    MAGNT_JADX_ACTIVE_PROCESSOR_COUNT: "8",
   });
 
   expect(inspection.available).toBe(true);
   expect(inspection.registrationEnvironment).toEqual({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
-    REA_JADX_HEAP_MIB: "4096",
-    REA_JADX_ACTIVE_PROCESSOR_COUNT: "8",
+    MAGNT_JADX_HEAP_MIB: "4096",
+    MAGNT_JADX_ACTIVE_PROCESSOR_COUNT: "8",
   });
 });
 
@@ -243,15 +243,15 @@ it("publishes and reports a validated operation deadline", async () => {
   );
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
-    REA_JADX_OPERATION_TIMEOUT_MS: "900000",
+    MAGNT_JADX_OPERATION_TIMEOUT_MS: "900000",
   });
 
   expect(inspection.registrationEnvironment).toEqual({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
-    REA_JADX_OPERATION_TIMEOUT_MS: "900000",
+    MAGNT_JADX_OPERATION_TIMEOUT_MS: "900000",
   });
   expect(inspection.checks[0]).toMatchObject({
     ok: true,
@@ -259,15 +259,15 @@ it("publishes and reports a validated operation deadline", async () => {
   });
 });
 
-it("guides deadline correction when REA_JADX_OPERATION_TIMEOUT_MS is invalid", async () => {
+it("guides deadline correction when MAGNT_JADX_OPERATION_TIMEOUT_MS is invalid", async () => {
   const { jar, javaHome } = await createDoctorInstallation(
     "rea-jadx-doctor-bad-deadline-",
   );
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
-    REA_JADX_OPERATION_TIMEOUT_MS: "2147483648",
+    MAGNT_JADX_OPERATION_TIMEOUT_MS: "2147483648",
   });
 
   expect(inspection.available).toBe(false);
@@ -278,9 +278,9 @@ it("guides deadline correction when REA_JADX_OPERATION_TIMEOUT_MS is invalid", a
     classification: "config_drift",
   });
   expect(inspection.checks[0]?.remediation).toContain(
-    "REA_JADX_OPERATION_TIMEOUT_MS",
+    "MAGNT_JADX_OPERATION_TIMEOUT_MS",
   );
-  expect(inspection.checks[0]?.remediation).not.toContain("REA_JADX_MCP_JAR");
+  expect(inspection.checks[0]?.remediation).not.toContain("MAGNT_JADX_MCP_JAR");
 });
 
 it("guides JDK selection when the Java runtime is older than 17", async () => {
@@ -290,13 +290,13 @@ it("guides JDK selection when the Java runtime is older than 17", async () => {
   await writeJadxJarInventory(jar);
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
   });
 
   expect(inspection.checks[0]?.code).toBe("unsupported_version");
   expect(inspection.checks[0]?.remediation).toContain("JDK");
-  expect(inspection.checks[0]?.remediation).not.toContain("REA_JADX_MCP_JAR");
+  expect(inspection.checks[0]?.remediation).not.toContain("MAGNT_JADX_MCP_JAR");
 });
 
 it("guides JAR replacement when the JAR misses bridge classes", async () => {
@@ -306,17 +306,17 @@ it("guides JAR replacement when the JAR misses bridge classes", async () => {
   await writeOrderedZip(jar, ["com/atxx/jhmcp/JadxSession.class"]);
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
   });
 
   expect(inspection.checks[0]?.code).toBe("unsupported_version");
-  expect(inspection.checks[0]?.remediation).toContain("REA_JADX_MCP_JAR");
+  expect(inspection.checks[0]?.remediation).toContain("MAGNT_JADX_MCP_JAR");
 });
 
 it("remediates an unsupported host with platform guidance", async () => {
   const inspection = await inspectJadxProvider(
-    { REA_JADX_MCP_JAR: "/opt/jadx-headless-mcp.jar" },
+    { MAGNT_JADX_MCP_JAR: "/opt/jadx-headless-mcp.jar" },
     { platform: "sunos", architecture: "x64" },
   );
 
@@ -326,14 +326,14 @@ it("remediates an unsupported host with platform guidance", async () => {
 
 it("classifies missing Windows native controls and directs package recovery", async () => {
   const inspection = await inspectJadxProvider(
-    { REA_JADX_MCP_JAR: "/opt/jadx-headless-mcp.jar" },
+    { MAGNT_JADX_MCP_JAR: "/opt/jadx-headless-mcp.jar" },
     { platform: "win32", architecture: "x64" },
   );
 
   expect(inspection.checks[0]?.classification).toBe("missing_dependency");
   expect(inspection.checks[0]?.code).toBe("runtime_missing");
   expect(inspection.checks[0]?.remediation).toContain(
-    "Windows x64 REA package",
+    "Windows x64 magnt package",
   );
   expect(inspection.checks[0]?.remediation).not.toContain("JAVA_HOME");
 });
@@ -350,13 +350,13 @@ it("retains Java probe diagnostics and directs recovery for unparseable modules"
   await chmod(java, 0o700);
 
   const inspection = await inspectJadxProvider({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
   });
 
   expect(inspection.checks[0]?.code).toBe("version_unresolved");
   expect(inspection.checks[0]?.remediation).toContain("java --list-modules");
-  expect(inspection.checks[0]?.remediation).not.toContain("REA_JADX_MCP_JAR");
+  expect(inspection.checks[0]?.remediation).not.toContain("MAGNT_JADX_MCP_JAR");
   expect(inspection.checks[0]?.details).toMatchObject({
     java_executable: expect.any(String),
   });

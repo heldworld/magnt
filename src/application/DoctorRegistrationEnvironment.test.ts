@@ -33,7 +33,7 @@ const recordingHost = (overrides: Partial<DoctorHost>) => {
             client: "cursor",
             config_path: "/home/user/.cursor/mcp.json",
             command_identity: "owned",
-            command: ["/current/rea", "mcp"],
+            command: ["/current/magnt", "mcp"],
             state: "aligned",
             remediation: null,
             provider_settings: {
@@ -52,8 +52,8 @@ const selectedProviders = {
   providerInspections: () =>
     Promise.resolve([
       inspection("ghidra", { GHIDRA_INSTALL_DIR: "/opt/ghidra" }),
-      inspection("jadx", { REA_JADX_MCP_JAR: "/opt/jadx.jar" }),
-      inspection("kuna", { REA_KUNA_COMMAND: "/opt/kuna" }, false),
+      inspection("jadx", { MAGNT_JADX_MCP_JAR: "/opt/jadx.jar" }),
+      inspection("kuna", { MAGNT_KUNA_COMMAND: "/opt/kuna" }, false),
     ]),
 };
 const CHECK = "registration_environment:cursor";
@@ -64,7 +64,7 @@ it("compares only settings an available provider relied on", async () => {
   expect(requested).toEqual([
     {
       GHIDRA_INSTALL_DIR: "/opt/ghidra",
-      REA_JADX_MCP_JAR: "/opt/jadx.jar",
+      MAGNT_JADX_MCP_JAR: "/opt/jadx.jar",
     },
   ]);
 });
@@ -134,8 +134,8 @@ it("compares a caller selection as setup spells it", async () => {
     join(home, ".claude.json"),
     JSON.stringify({
       mcpServers: {
-        rea: {
-          command: "/current/rea",
+        magnt: {
+          command: "/current/magnt",
           args: ["mcp"],
           env: {
             GHIDRA_INSTALL_DIR: "/opt/ghidra",
@@ -167,7 +167,7 @@ it("states each comparison result without a claim it did not establish", async (
             client: "cursor",
             config_path: "/cursor.json",
             command_identity: "owned",
-            command: ["/current/rea", "mcp"],
+            command: ["/current/magnt", "mcp"],
             state: "aligned",
             remediation: null,
             provider_settings: {
@@ -189,7 +189,7 @@ it("states each comparison result without a claim it did not establish", async (
   );
   expect(check?.detail).toContain("It records other values for JAVA_HOME.");
   expect(check?.detail).toContain(
-    "REA could not resolve its GHIDRA_INSTALL_DIR.",
+    "magnt could not resolve its GHIDRA_INSTALL_DIR.",
   );
   expect(check?.detail).not.toContain("does not record");
 });
@@ -209,8 +209,8 @@ it.each([
       join(directory, "claude_desktop_config.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
-            command: "/current/rea",
+          magnt: {
+            command: "/current/magnt",
             args: ["mcp"],
             ...(env === undefined ? {} : { env }),
           },
@@ -236,8 +236,8 @@ it("does not read Hopper records for clients that keep TCC responsibility", asyn
     join(home, ".claude.json"),
     JSON.stringify({
       mcpServers: {
-        rea: {
-          command: "/current/rea",
+        magnt: {
+          command: "/current/magnt",
           args: ["mcp"],
           env: { HOPPER_LAUNCHER_PATH: "/private/custom/hopper" },
         },

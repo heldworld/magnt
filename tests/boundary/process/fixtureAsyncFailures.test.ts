@@ -58,7 +58,7 @@ processTest(
     const result = await processes.run(process.execPath, [ghidra], {
       env: {
         ...process.env,
-        REA_GHIDRA_FIXTURE_CONFIG: JSON.stringify({
+        MAGNT_GHIDRA_FIXTURE_CONFIG: JSON.stringify({
           endpointPath,
           transport: "authenticated-loopback-tcp",
           token: "fixture-token",

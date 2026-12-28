@@ -133,7 +133,7 @@ try {
         ],
         { timeout: 120_000, maxBuffer: 8 * 1024 * 1024 },
       );
-      packageRoot = join(prefix, "node_modules", "rea-agents");
+      packageRoot = join(prefix, "node_modules", "magnt");
     } catch (cause) {
       throw new Error("Packaged Windows verifier installation failed.", {
         cause,
@@ -212,7 +212,7 @@ try {
       process.env.ComSpec ??
       join(process.env.SystemRoot ?? "C:\\Windows", "System32", "cmd.exe")
     ).replaceAll("\\", "/"),
-    REA_LOG_LEVEL: "error",
+    MAGNT_LOG_LEVEL: "error",
     GHIDRA_HEADLESS_MAXMEM: "512m",
     NODE_OPTIONS: "--max-old-space-size=512",
     TEMP: runtimeParent.replaceAll("\\", "/"),
@@ -222,7 +222,7 @@ try {
     APPDATA: join(workspace, "appdata"),
     LOCALAPPDATA: join(workspace, "localappdata"),
   };
-  const entry = join(packageRoot, "scripts/rea.mjs");
+  const entry = join(packageRoot, "scripts/magnt.mjs");
   const report = {
     ok: false,
     platform: "win32",
@@ -440,7 +440,7 @@ try {
         detail: "complete",
         pattern: procedure.value,
       });
-      await call("search_strings", { detail: "complete", pattern: "rea" });
+      await call("search_strings", { detail: "complete", pattern: "magnt" });
       report.byteSearch = await verifyWindowsGhidraByteSearch({
         invoke: call,
         sourceBytes,

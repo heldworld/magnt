@@ -109,7 +109,7 @@ export class GhidraFixtureLauncher implements GhidraLauncher {
       stdio: ["ignore", "pipe", "pipe", "ipc"],
       env: {
         ...process.env,
-        REA_GHIDRA_FIXTURE_CONFIG: JSON.stringify({
+        MAGNT_GHIDRA_FIXTURE_CONFIG: JSON.stringify({
           endpointPath: session.endpointPath,
           token: session.token,
           runId: session.runId,

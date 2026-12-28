@@ -34,15 +34,15 @@ describe("build secret files", () => {
   it("keeps secrets under the XDG config folder, or ~/.config without one", () => {
     expect(
       buildSecretsDirectory({ XDG_CONFIG_HOME: "/cfg", HOME: "/h" }, "linux"),
-    ).toBe("/cfg/rea/build-secrets");
+    ).toBe("/cfg/magnt/build-secrets");
     expect(
       buildSecretsDirectory({ XDG_CONFIG_HOME: "cfg", HOME: "/h" }, "linux"),
-    ).toBe("/h/.config/rea/build-secrets");
+    ).toBe("/h/.config/magnt/build-secrets");
     expect(buildSecretsDirectory({ HOME: "/h" }, "linux")).toBe(
-      "/h/.config/rea/build-secrets",
+      "/h/.config/magnt/build-secrets",
     );
     expect(buildSecretsDirectory({ XDG_CONFIG_HOME: "/cfg" }, "linux")).toBe(
-      "/cfg/rea/build-secrets",
+      "/cfg/magnt/build-secrets",
     );
   });
 

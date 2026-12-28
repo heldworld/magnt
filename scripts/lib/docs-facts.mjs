@@ -29,24 +29,12 @@ const readmeDestinations = (content) => [
   ...content.matchAll(/\b(?:src|href)="([^"]+)"/gu),
 ];
 
-const readmeLinkTargets = (root, from, content, language = "en") =>
+const readmeLinkTargets = (root, from, content) =>
   readmeDestinations(content)
     .map((match) => repoRelative(root, from, match[1] ?? ""))
     .filter(
       (target) => !target.startsWith("#") && !isLanguageNavigation(target),
     )
-    .map((target) => {
-      if (language === "en" || !URL.canParse(target)) return target;
-      const url = new URL(target);
-      const prefix = `/${language}/`;
-      if (
-        url.origin !== "https://rea.tools" ||
-        !url.pathname.startsWith(prefix)
-      )
-        return target;
-      url.pathname = url.pathname.slice(prefix.length - 1);
-      return url.href;
-    })
     .sort();
 
 const requireText = (issues, path, content, expected) => {
@@ -124,7 +112,7 @@ export const LIVING_PROSE_ROOTS = [
 const SKIPPED_PROSE = /^docs\/(?:releases|verification|\.vitepress\/dist)\//u;
 const PROSE_FILE = /\.(?:md|html)$/u;
 const LITERAL_TOOL_COUNT =
-  /\b[1-9]\d*(?:,\d{3})*\s+(?:(?:REA|public|MCP|canonical|registered|advertised|available)\s+)*tools\b/giu;
+  /\b[1-9]\d*(?:,\d{3})*\s+(?:(?:magnt|public|MCP|canonical|registered|advertised|available)\s+)*tools\b/giu;
 
 export const isLivingProsePath = (path) =>
   PROSE_FILE.test(path) &&
@@ -201,19 +189,8 @@ export const readmeFactIssues = async (root) => {
     });
   }
   const canonicalLinks = readmeLinkTargets(root, canonicalPath, canonical);
-  const languageInventory = JSON.parse(
-    await readFile(join(root, "website/locales/languages.json"), "utf8"),
-  );
-  const readmeLanguages = new Map(
-    languageInventory.map(({ readme, code }) => [readme, code]),
-  );
   for (const { path, content } of translations) {
-    const links = readmeLinkTargets(
-      root,
-      path,
-      content,
-      readmeLanguages.get(path),
-    );
+    const links = readmeLinkTargets(root, path, content);
     if (
       links.length !== canonicalLinks.length ||
       links.some((link, index) => link !== canonicalLinks[index])

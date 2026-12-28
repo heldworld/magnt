@@ -33,17 +33,17 @@ describe("a checkpoint being saved by another session", () => {
     if (!(projected instanceof AnalysisCapabilityUnavailableError))
       throw new Error(`unexpected projection: ${projected.name}`);
     expect(projected.retryable).toBe(true);
-    expect(projected.message).toContain("another REA session");
+    expect(projected.message).toContain("another magnt session");
     expect(projected.message).toContain("run-a");
     expect(projected.remediationAction).toContain(
       "Wait for that session's save to finish",
     );
     expect(projected.remediationAction).not.toContain(
-      "Correct REA_GHIDRA_CHECKPOINT_DIR",
+      "Correct MAGNT_GHIDRA_CHECKPOINT_DIR",
     );
     expect(projected.limit).toEqual({
       control_kind: "environment",
-      environment: "REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
+      environment: "MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
       effective_value: 1_200,
       unit: "ms",
       minimum: 50,
@@ -53,16 +53,16 @@ describe("a checkpoint being saved by another session", () => {
     });
     for (const text of [projected.message, projected.remediationAction])
       expect(text).toContain(
-        "REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS is 1200 ms (source launch environment; default 30000, floor 50, maximum 600000)",
+        "MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS is 1200 ms (source launch environment; default 30000, floor 50, maximum 600000)",
       );
     expect(projected.remediationAction).toContain(
-      "environment that starts REA and restart REA",
+      "environment that starts magnt and restart magnt",
     );
     expect(projectAnalysisError(projected, "continuing").details).toMatchObject(
       {
         limit: {
           control_kind: "environment",
-          environment: "REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
+          environment: "MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS",
           effective_value: 1_200,
         },
       },

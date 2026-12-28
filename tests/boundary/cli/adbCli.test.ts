@@ -58,7 +58,7 @@ exit 1
     const result = await execFileOutput(
       process.execPath,
       [
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "capture-adb-screen",
         "device",
         "--output-directory",
@@ -66,7 +66,7 @@ exit 1
         "--json",
       ],
       {
-        env: { ...process.env, REA_ADB_PATH: adb },
+        env: { ...process.env, MAGNT_ADB_PATH: adb },
         timeout: 20_000,
         stopSignal: "SIGTERM",
         maxBuffer: 1024 * 1024,
@@ -126,7 +126,7 @@ exit 1
     const result = await execFileOutput(
       process.execPath,
       [
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "push-adb-file",
         "device",
         source,
@@ -135,7 +135,7 @@ exit 1
         "--json",
       ],
       {
-        env: { ...process.env, REA_ADB_PATH: adb },
+        env: { ...process.env, MAGNT_ADB_PATH: adb },
         timeout: 20_000,
         stopSignal: "SIGTERM",
         maxBuffer: 1024 * 1024,
@@ -186,7 +186,7 @@ exit 1
     await chmod(adb, 0o755);
     const output = await serve(
       ["push-adb-file", "device", source, "/data/local/tmp/drop/", "--json"],
-      { REA_ADB_PATH: adb },
+      { MAGNT_ADB_PATH: adb },
     );
     expect(output.exitCode).toBe(0);
     const evidence = JSON.parse(output.stdout) as {
@@ -209,7 +209,7 @@ exit 1
 const MISSING_ADB =
   process.platform === "win32" ? "C:\\nonexistent\\adb" : "/nonexistent/adb";
 
-const adbMissingRepair = toolSetupRemediation("adb", "Set REA_ADB_PATH");
+const adbMissingRepair = toolSetupRemediation("adb", "Set MAGNT_ADB_PATH");
 
 it.each([
   [
@@ -227,19 +227,19 @@ it.each([
   [
     ["list-adb-devices", "--json"],
     "relative/adb",
-    "REA_ADB_PATH must be an absolute path to the adb binary",
-    "Set REA_ADB_PATH to an absolute adb executable path",
+    "MAGNT_ADB_PATH must be an absolute path to the adb binary",
+    "Set MAGNT_ADB_PATH to an absolute adb executable path",
   ],
 ])(
-  "%j with REA_ADB_PATH=%s names the host requirement",
+  "%j with MAGNT_ADB_PATH=%s names the host requirement",
   async (argv, binary, reason, repair) => {
-    const result = await serve(argv, { REA_ADB_PATH: binary });
+    const result = await serve(argv, { MAGNT_ADB_PATH: binary });
     expectConfigurationRefusal(result, reason, repair);
   },
 );
 
 it.skipIf(process.platform === "win32")(
-  "names an existing REA_ADB_PATH the host cannot execute",
+  "names an existing MAGNT_ADB_PATH the host cannot execute",
   async () => {
     const workspace = await createTestWorkspace("rea-adb-unusable-cli-");
     onTestFinished(() => removeTestWorkspace(workspace.root));
@@ -257,11 +257,11 @@ printf 'Android Debug Bridge version 1.0.41\\nVersion 34.0.5-cli\\n'
       [["inspect-adb-client", "--json"], file],
       [["list-adb-devices", "--json"], directory],
     ] as const) {
-      const result = await serve(argv, { REA_ADB_PATH: binary });
+      const result = await serve(argv, { MAGNT_ADB_PATH: binary });
       expectConfigurationRefusal(
         result,
         `Execution of the selected adb binary was denied (EACCES): ${binary}`,
-        "Set REA_ADB_PATH to an absolute path to the adb executable file, not a directory",
+        "Set MAGNT_ADB_PATH to an absolute path to the adb executable file, not a directory",
       );
       const { details } = JSON.parse(result.stdout) as {
         details: { diagnostics: Record<string, unknown> };
@@ -280,7 +280,7 @@ printf 'Android Debug Bridge version 1.0.41\\nVersion 34.0.5-cli\\n'
       [workspace.path("missing-adb"), "ENOENT"],
     ] as const) {
       const refused = await serve(["inspect-adb-client", "--json"], {
-        REA_ADB_PATH: binary,
+        MAGNT_ADB_PATH: binary,
       });
       expectConfigurationRefusal(
         refused,
@@ -299,7 +299,7 @@ printf 'Android Debug Bridge version 1.0.41\\nVersion 34.0.5-cli\\n'
     }
     await chmod(file, 0o755);
     const result = await serve(["inspect-adb-client", "--json"], {
-      REA_ADB_PATH: file,
+      MAGNT_ADB_PATH: file,
     });
     expect(JSON.parse(result.stdout)).toMatchObject({
       normalized_result: {
@@ -320,10 +320,10 @@ it.skipIf(process.platform === "win32")(
       ...process.env,
       PATH: dirname(adb),
     };
-    delete environment.REA_ADB_PATH;
+    delete environment.MAGNT_ADB_PATH;
     const stdout = await execFileOutput(
       process.execPath,
-      ["scripts/rea.mjs", "inspect-adb-client", "--json"],
+      ["scripts/magnt.mjs", "inspect-adb-client", "--json"],
       {
         env: environment,
         timeout: 20_000,
@@ -419,7 +419,7 @@ it("retains safe structured constraints for ADB selectors", async () => {
   ];
   for (const { argv, path, expected, maximum } of cases) {
     const result = await serve([...argv, "--json"], {
-      REA_ADB_PATH: "/path/that/does/not/exist",
+      MAGNT_ADB_PATH: "/path/that/does/not/exist",
     });
     expect(result.exitCode, path).toBe(1);
     expect(JSON.parse(result.stdout), path).toMatchObject({
@@ -435,7 +435,7 @@ it("retains safe structured constraints for ADB selectors", async () => {
   }
   const both = await serve(
     ["start-adb-activity", "bad'serial", "bad action", "--json"],
-    { REA_ADB_PATH: "/path/that/does/not/exist" },
+    { MAGNT_ADB_PATH: "/path/that/does/not/exist" },
   );
   expect(both.exitCode).toBe(1);
   expect(JSON.parse(both.stdout)).toMatchObject({
@@ -461,7 +461,7 @@ it.each([16, 17])(
     const result = await execFileOutput(
       process.execPath,
       [
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "start-adb-activity",
         "emulator-5554",
         "android.intent.action.VIEW",
@@ -469,7 +469,7 @@ it.each([16, 17])(
         "--json",
       ],
       {
-        env: { ...process.env, REA_ADB_PATH: missingAdb },
+        env: { ...process.env, MAGNT_ADB_PATH: missingAdb },
         timeout: 20_000,
         stopSignal: "SIGTERM",
         maxBuffer: 1024 * 1024,
@@ -532,7 +532,7 @@ exit 1
         "json",
         "--full-output",
       ],
-      { REA_ADB_PATH: adb },
+      { MAGNT_ADB_PATH: adb },
     );
     expect(result.exitCode).toBe(0);
     const output = JSON.parse(result.stdout);
@@ -602,7 +602,7 @@ exit 1
           "json",
           "--full-output",
         ],
-        { REA_ADB_PATH: adb },
+        { MAGNT_ADB_PATH: adb },
       );
       expect(result.exitCode).toBe(0);
       return installEnvelope.parse(JSON.parse(result.stdout));
@@ -714,7 +714,7 @@ exit 0
         output,
         "--json",
       ],
-      { REA_ADB_PATH: adb },
+      { MAGNT_ADB_PATH: adb },
     );
     expect(JSON.parse(result.stdout)).toMatchObject({
       code: "invalid_request",
@@ -739,7 +739,7 @@ it.skipIf(process.platform === "win32")(
     );
     await chmod(binary, 0o755);
     const result = await serve(["list-adb-devices", "--json"], {
-      REA_ADB_PATH: binary,
+      MAGNT_ADB_PATH: binary,
     });
     expect(result.exitCode).toBe(0);
     const evidence = JSON.parse(result.stdout);

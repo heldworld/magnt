@@ -1,4 +1,4 @@
-$ rea no-such-command --token-limit 6
+$ magnt no-such-command --token-limit 6
 exit: 1
 --- stdout
 code: COMMAND_NOT_

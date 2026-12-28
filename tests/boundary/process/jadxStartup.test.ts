@@ -34,7 +34,7 @@ import { createMcpSchemaValidation } from "../../fixtures/mcpSchemaValidation.js
 const it = test.skipIf(process.platform === "win32");
 
 const jdk = process.env.JAVA_HOME_21_X64 ?? process.env.JAVA_HOME_21_ARM64;
-if (process.env.REA_CI_WINDOWS_CURATED === "1" && !jdk)
+if (process.env.MAGNT_CI_WINDOWS_CURATED === "1" && !jdk)
   throw new Error("The Windows capability runner needs JDK 21");
 
 test.skipIf(!jdk)(

@@ -32,7 +32,7 @@ export const GHIDRA_DOCTOR_SETTINGS = [
   "GHIDRA_INSTALL_DIR",
   "JAVA_HOME",
   "PATH",
-  "REA_GHIDRA_PROJECT_PATH",
+  "MAGNT_GHIDRA_PROJECT_PATH",
 ] as const;
 
 export const projectGhidraDoctorInspection = (
@@ -118,7 +118,7 @@ const temporaryDirectoryCheck = (
         name: "temp_directory",
         ok: true,
         code: null,
-        detail: `REA created and deleted a file under the Ghidra session root ${probe.directory}, where session runtimes are created. This does not test writes by Ghidra's child JVM.`,
+        detail: `magnt created and deleted a file under the Ghidra session root ${probe.directory}, where session runtimes are created. This does not test writes by Ghidra's child JVM.`,
         remediation: null,
         classification: "healthy",
       }
@@ -126,7 +126,7 @@ const temporaryDirectoryCheck = (
         name: "temp_directory",
         ok: false,
         code: "temp_directory_unwritable",
-        detail: `REA could not ${probe.stage === "write" ? "write" : "clean up"} a probe file under the Ghidra session root ${probe.directory}, where session runtimes are created${probe.code === undefined ? "" : ` (${probe.code})`}: ${probe.message}${probe.retainedPath === undefined ? "" : `. The probe file ${probe.retainedPath} remains; REA retains its cleanup and retries removal when doctor finishes.`}`,
+        detail: `magnt could not ${probe.stage === "write" ? "write" : "clean up"} a probe file under the Ghidra session root ${probe.directory}, where session runtimes are created${probe.code === undefined ? "" : ` (${probe.code})`}: ${probe.message}${probe.retainedPath === undefined ? "" : `. The probe file ${probe.retainedPath} remains; magnt retains its cleanup and retries removal when doctor finishes.`}`,
         remediation: GHIDRA_RESTRICTED_TEMP_REMEDIATION,
         classification: "runtime_failure",
         details: {
@@ -173,7 +173,7 @@ export const inspectSystemGhidraProvider = async (
       installation,
       temporaryDirectory,
       {
-        existingProject: environment.REA_GHIDRA_PROJECT_PATH !== undefined,
+        existingProject: environment.MAGNT_GHIDRA_PROJECT_PATH !== undefined,
       },
       javaCandidates,
     );
@@ -232,7 +232,7 @@ const formatJavaRemediation = (
 ): string =>
   candidates.length === 0
     ? base
-    : `Set JAVA_HOME to a compatible installed JDK before starting REA: ${candidates
+    : `Set JAVA_HOME to a compatible installed JDK before starting magnt: ${candidates
         .map((candidate) => `${candidate.home} (JDK ${candidate.version})`)
         .join(", ")}.`;
 

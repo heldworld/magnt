@@ -50,8 +50,8 @@ its PTX declares `.target sm_80` with one entry named `add_one`. Compare
 the same file with each inventory filter.
 
 ```sh
-rea inspect-gpu-code-objects demo.fatbin --analysis kernels --targets '["sm_80"]' --detail complete --json
-rea inspect-gpu-code-objects demo.fatbin --analysis kernels --targets '["sm_90"]' --detail complete --json
+magnt inspect-gpu-code-objects demo.fatbin --analysis kernels --targets '["sm_80"]' --detail complete --json
+magnt inspect-gpu-code-objects demo.fatbin --analysis kernels --targets '["sm_90"]' --detail complete --json
 ```
 
 Both results retain `normalized_result.objects[0].target: "sm_90"`.
@@ -279,7 +279,7 @@ To select a page with `--view`, supply `--detail summary` and a new
 `--evidence_output` path:
 
 ```sh
-rea inspect-gpu-code-objects /artifacts/library.so --analysis kernels \
+magnt inspect-gpu-code-objects /artifacts/library.so --analysis kernels \
   --targets '["sm_100"]' --detail summary \
   --view '{"collection":"kernels","names":["kernel_name"]}' \
   --evidence_output /analysis/library-gpu.evidence.json --json

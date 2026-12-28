@@ -211,9 +211,9 @@ cliTest(
     ]);
     await writeFile(path, image);
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "session,artifact,application",
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_TOOL_FAMILIES: "session,artifact,application",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
     });
     let outputRoot: string | undefined;
     try {
@@ -355,7 +355,7 @@ cliTest(
       }),
     );
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "session,artifact,application",
+      MAGNT_MCP_TOOL_FAMILIES: "session,artifact,application",
     });
     await callOk(call, "open_binary", { path });
     try {

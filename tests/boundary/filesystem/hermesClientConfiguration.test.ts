@@ -93,8 +93,8 @@ describe("Hermes registration source retention", () => {
     });
   });
 
-  it("keeps other servers inherited when setup updates REA", async () => {
-    const original = `shared: &shared\n  mcp_servers:\n    rea: ${ownedYamlInline}\n    other: {command: other-server}\n<<: *shared\n`;
+  it("keeps other servers inherited when setup updates magnt", async () => {
+    const original = `shared: &shared\n  mcp_servers:\n    magnt: ${ownedYamlInline}\n    other: {command: other-server}\n<<: *shared\n`;
     const { read, readBackup, setup } = await writeHermesConfiguration(
       "inherited-setup",
       original,
@@ -105,7 +105,7 @@ describe("Hermes registration source retention", () => {
     const written = await read();
     expect(parseYaml(written, { version: "1.1" })).toMatchObject({
       mcp_servers: {
-        rea: { env: { CUSTOM: "value" } },
+        magnt: { env: { CUSTOM: "value" } },
         other: { command: "other-server" },
       },
     });
@@ -120,7 +120,7 @@ describe("Hermes registration source retention", () => {
 
 describe("Hermes inherited registration removal", () => {
   it("does not remove an override if that would reactivate an inherited registration", async () => {
-    const original = `shared: &shared\n  mcp_servers:\n    rea: ${ownedYamlInline}\n    other: {command: other-server}\n<<: *shared\n`;
+    const original = `shared: &shared\n  mcp_servers:\n    magnt: ${ownedYamlInline}\n    other: {command: other-server}\n<<: *shared\n`;
     const { read, setup, uninstall } = await writeHermesConfiguration(
       "inherited-override",
       original,
@@ -139,8 +139,8 @@ describe("Hermes inherited registration removal", () => {
   });
 
   it.each([
-    `shared: &shared\n  rea: ${ownedYamlInline}\nmcp_servers:\n  <<: *shared\n`,
-    `shared: &shared\n  mcp_servers:\n    rea: ${ownedYamlInline}\n<<: *shared\n`,
+    `shared: &shared\n  magnt: ${ownedYamlInline}\nmcp_servers:\n  <<: *shared\n`,
+    `shared: &shared\n  mcp_servers:\n    magnt: ${ownedYamlInline}\n<<: *shared\n`,
   ])(
     "reports an inherited registration without writing its shared source",
     async (original) => {
@@ -156,7 +156,7 @@ describe("Hermes inherited registration removal", () => {
   );
 
   it("updates a registration selected through an aliased YAML key", async () => {
-    const original = `server_name: &server_name rea\nmcp_servers:\n  ? *server_name\n  :\n    ${ownedYamlBlock}\n    marker: retained\n`;
+    const original = `server_name: &server_name magnt\nmcp_servers:\n  ? *server_name\n  :\n    ${ownedYamlBlock}\n    marker: retained\n`;
     const { read, setup } = await writeHermesConfiguration(
       "key-alias",
       original,
@@ -172,12 +172,12 @@ describe("Hermes inherited registration removal", () => {
     );
     expect(isMap(servers) && servers.items).toHaveLength(1);
     expect(parseYaml(written, { version: "1.1" })).toMatchObject({
-      mcp_servers: { rea: { marker: "retained", env: { CUSTOM: "value" } } },
+      mcp_servers: { magnt: { marker: "retained", env: { CUSTOM: "value" } } },
     });
   });
 
   it("retains inherited registration settings through setup", async () => {
-    const original = `defaults: &defaults\n  metadata: {marker: old}\nmcp_servers:\n  rea:\n    <<: *defaults\n    ${ownedYamlBlock}\n`;
+    const original = `defaults: &defaults\n  metadata: {marker: old}\nmcp_servers:\n  magnt:\n    <<: *defaults\n    ${ownedYamlBlock}\n`;
     const { read, readBackup, setup } = await writeHermesConfiguration(
       "merged-fields",
       original,
@@ -189,13 +189,13 @@ describe("Hermes inherited registration removal", () => {
     expect(written).toContain("<<: *defaults");
     const changed = written.replace("marker: old", "marker: new");
     expect(parseYaml(changed, { version: "1.1" })).toMatchObject({
-      mcp_servers: { rea: { metadata: { marker: "new" } } },
+      mcp_servers: { magnt: { metadata: { marker: "new" } } },
     });
     expect(await readBackup()).toBe(original);
   });
 
   it("preserves distinct keys beside a changed launcher field", async () => {
-    const original = `mcp_servers:\n  rea:\n    ${ownedYamlBlock}\n    1: numeric\n    "1": string\n`;
+    const original = `mcp_servers:\n  magnt:\n    ${ownedYamlBlock}\n    1: numeric\n    "1": string\n`;
     const { read, setup } = await writeHermesConfiguration(
       "mixed-fields",
       original,
@@ -213,7 +213,7 @@ describe("Hermes inherited registration removal", () => {
   ])(
     "retains distinct YAML keys in an existing registration: %s",
     async (keys) => {
-      const original = `mcp_servers:\n  rea:\n    ${ownedYamlBlock}\n    metadata:\n${keys}\n`;
+      const original = `mcp_servers:\n  magnt:\n    ${ownedYamlBlock}\n    metadata:\n${keys}\n`;
       const { read, readBackup, setup } = await writeHermesConfiguration(
         "mixed-keys",
         original,
@@ -276,7 +276,7 @@ describe("Hermes configuration paths", () => {
       ).toContain("mcp_servers:");
       expect(
         await readFile(
-          join(home, "physical", "config.yaml.rea.backup"),
+          join(home, "physical", "config.yaml.magnt.backup"),
           "utf8",
         ),
       ).toBe(original);
@@ -607,10 +607,10 @@ const hermesClient = async () => {
 describe("Hermes YAML shape diagnostics", () => {
   it.each(
     [
-      "!!set {rea: null}",
-      `!!omap [{rea: ${ownedYamlInline}}]`,
+      "!!set {magnt: null}",
+      `!!omap [{magnt: ${ownedYamlInline}}]`,
       "!!timestamp 2001-12-15",
-      "!!binary cmVh",
+      "!!binary bWFnbnQ=",
     ]
       .flatMap((value) => [
         {
@@ -643,7 +643,7 @@ describe("Hermes YAML shape diagnostics", () => {
         await hermesClient();
       const cursor = join(home, ".cursor", "mcp.json");
       const cursorOriginal =
-        '{"mcpServers":{"rea":{"command":"rea","args":["mcp"]}}}';
+        '{"mcpServers":{"magnt":{"command":"magnt","args":["mcp"]}}}';
       await mkdir(join(home, ".cursor"));
       await writeFile(cursor, cursorOriginal);
       await write(original);
@@ -670,7 +670,7 @@ describe("Hermes YAML shape diagnostics", () => {
       expect(await readFile(cursor, "utf8")).toBe(cursorOriginal);
       await expectNoBackup();
       await expect(
-        readFile(`${cursor}.rea.backup`, "utf8"),
+        readFile(`${cursor}.magnt.backup`, "utf8"),
       ).rejects.toMatchObject({ code: "ENOENT" });
     },
   );
@@ -698,7 +698,7 @@ mcp_servers:
       display: { language: "en" },
       mcp_servers: {
         other: { command: "other-server" },
-        rea: {
+        magnt: {
           command: command[0],
           args: command.slice(1),
           enabled: true,
@@ -758,7 +758,7 @@ mcp_servers:
     expect(text.startsWith(original)).toBe(true);
     expect(parseYaml(text, { intAsBigInt: true })).toMatchObject({
       mcp_servers: {
-        rea: { command: command[0], args: command.slice(1), enabled: true },
+        magnt: { command: command[0], args: command.slice(1), enabled: true },
       },
     });
     expect((await uninstall()).status).toBe("removed");
@@ -767,11 +767,11 @@ mcp_servers:
 
   it("creates config.yaml when Hermes has no configuration yet", async () => {
     const { read, setup } = await hermesClient();
-    const environment = { REA_MCP_OUTPUT_SCHEMA_PROFILE: "off" };
+    const environment = { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off" };
     expect((await setup(environment)).status).toBe("configured");
     expect(parseYaml(await read(), { version: "1.1" })).toEqual({
       mcp_servers: {
-        rea: {
+        magnt: {
           command: command[0],
           args: command.slice(1),
           env: environment,
@@ -787,7 +787,7 @@ mcp_servers:
     async (value) => {
       const { write, read, expectNoBackup, inspect, setup, status } =
         await hermesClient();
-      const original = `mcp_servers:\n  rea:\n    ${ownedYamlBlock}\n    env:\n      CUSTOM_SETTING: ${value}\n`;
+      const original = `mcp_servers:\n  magnt:\n    ${ownedYamlBlock}\n    env:\n      CUSTOM_SETTING: ${value}\n`;
       await write(original);
       expect(await inspect()).toMatchObject({
         status: "invalid",
@@ -805,7 +805,7 @@ describe("Hermes YAML empty configurations", () => {
   it("rejects multiple YAML documents before treating an empty first root as absent", async () => {
     const { write, read, expectNoBackup, inspect, setup } =
       await hermesClient();
-    const original = `---\n---\nmcp_servers:\n  rea:\n    ${ownedYamlBlock}\n`;
+    const original = `---\n---\nmcp_servers:\n  magnt:\n    ${ownedYamlBlock}\n`;
     await write(original);
     expect(await inspect()).toMatchObject({ status: "invalid" });
     expect(await setup()).toEqual({
@@ -833,7 +833,7 @@ describe("Hermes YAML empty configurations", () => {
       expect(text.slice(0, kept.length)).toBe(kept);
       expect(parseYaml(text)).toEqual({
         mcp_servers: {
-          rea: {
+          magnt: {
             command: command[0],
             args: command.slice(1),
             enabled: true,

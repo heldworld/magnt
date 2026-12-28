@@ -98,7 +98,7 @@ it.each([
     const serve = vi.fn(() => ({ close: async () => {} }));
     const output: string[] = [];
     const pending = run({
-      env: { HOPPER_TARGET_PATH: target.path, REA_LOG_LEVEL: "silent" },
+      env: { HOPPER_TARGET_PATH: target.path, MAGNT_LOG_LEVEL: "silent" },
       stdin: input,
       serve,
       loadOptionalProviders: async () => ({}),
@@ -162,7 +162,7 @@ it.each(["optional", "abrupt-close", "late-handle"] as const)(
       return { close: closeHandle };
     });
     const pending = run({
-      env: { HOPPER_TARGET_PATH: target.path, REA_LOG_LEVEL: "silent" },
+      env: { HOPPER_TARGET_PATH: target.path, MAGNT_LOG_LEVEL: "silent" },
       stdin: input,
       serve,
       loadOptionalProviders: async () => {
@@ -232,9 +232,9 @@ it("answers buffered startup requests after stdin ends during optional loading",
   });
   const pending = run({
     env: {
-      REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
-      REA_MCP_TOOL_FAMILIES: "session",
-      REA_LOG_LEVEL: "silent",
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+      MAGNT_MCP_TOOL_FAMILIES: "session",
+      MAGNT_LOG_LEVEL: "silent",
     },
     stdin: input,
     serve,

@@ -23,7 +23,7 @@ public final class ReaGhidraPrepareCom extends GhidraScript {
                 "DOS COM preparation requires the ComLoader or raw BinaryLoader import"
             );
         }
-        currentProgram.getOptions(Program.PROGRAM_INFO).setBoolean("REA DOS COM prepared", true);
+        currentProgram.getOptions(Program.PROGRAM_INFO).setBoolean("magnt DOS COM prepared", true);
     }
 
     private void prepareComLoader(AddressSpace space) throws Exception {

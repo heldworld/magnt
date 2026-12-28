@@ -369,7 +369,7 @@ it("leaves the heap unknown when a preload title overwrites the command line", a
   const reported = spawnCommandLineReport(
     directory,
     ["--max-old-space-size=64"],
-    'process.title = "rea";\n',
+    'process.title = "magnt";\n',
   );
   const pinned = probeWorkerHeap(["--max-old-space-size=64"], undefined);
   expect(reported.resourceOld).toBe(128);
@@ -391,7 +391,7 @@ it("leaves the heap unknown when --title overwrites the command line", async () 
   const directory = await createTestTempDirectory("rea-regex-title-flag-");
   const reported = spawnCommandLineReport(
     directory,
-    ["--title=rea", "--max-old-space-size=64"],
+    ["--title=magnt", "--max-old-space-size=64"],
     undefined,
   );
   const pinned = probeWorkerHeap(["--max-old-space-size=64"], undefined);

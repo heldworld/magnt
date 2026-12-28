@@ -18,16 +18,16 @@ __attribute__((naked, noinline, used)) void rea_ghidra_flow_trap(void) {
 }
 #endif
 
-#define REA_REPEAT_4(value) value value value value
-#define REA_REPEAT_16(value) REA_REPEAT_4(REA_REPEAT_4(value))
-#define REA_REGEX_RUN REA_REPEAT_16(REA_REPEAT_16(REA_REPEAT_16("a")))
+#define MAGNT_REPEAT_4(value) value value value value
+#define MAGNT_REPEAT_16(value) MAGNT_REPEAT_4(MAGNT_REPEAT_4(value))
+#define MAGNT_REGEX_RUN MAGNT_REPEAT_16(MAGNT_REPEAT_16(MAGNT_REPEAT_16("a")))
 __attribute__((used)) const char *volatile rea_ghidra_regex_subject =
-    REA_REGEX_RUN REA_REGEX_RUN REA_REGEX_RUN "!";
-#undef REA_REGEX_RUN
-#undef REA_REPEAT_16
-#undef REA_REPEAT_4
+    MAGNT_REGEX_RUN MAGNT_REGEX_RUN MAGNT_REGEX_RUN "!";
+#undef MAGNT_REGEX_RUN
+#undef MAGNT_REPEAT_16
+#undef MAGNT_REPEAT_4
 
-enum ReaFixtureState { REA_FIXTURE_IDLE = 0, REA_FIXTURE_READY = 3 };
+enum ReaFixtureState { MAGNT_FIXTURE_IDLE = 0, MAGNT_FIXTURE_READY = 3 };
 union ReaFixturePayload { unsigned int word; unsigned char bytes[4]; };
 struct ReaFixtureLayout {
   enum ReaFixtureState state;
@@ -35,7 +35,7 @@ struct ReaFixtureLayout {
   struct ReaFixtureLayout *next;
 };
 volatile struct ReaFixtureLayout rea_ghidra_inventory_layout = {
-    REA_FIXTURE_READY, {.word = 5}, 0};
+    MAGNT_FIXTURE_READY, {.word = 5}, 0};
 
 struct ReaFixtureBits {
   unsigned int low : 3;
@@ -44,14 +44,14 @@ struct ReaFixtureBits {
 volatile struct ReaFixtureBits rea_ghidra_inventory_bits = {1, 2};
 
 __attribute__((noinline, used)) int rea_ghidra_inventory_leaf(int value) {
-  puts("REA_GHIDRA_LEAF_VALUE");
+  puts("MAGNT_GHIDRA_LEAF_VALUE");
   return value + rea_ghidra_inventory_global;
 }
 
 __attribute__((noinline, used)) int rea_ghidra_inventory_terminal_call(
     int should_abort) {
   if (should_abort) abort();
-  puts("REA_GHIDRA_TERMINAL_CALL_RETURNED");
+  puts("MAGNT_GHIDRA_TERMINAL_CALL_RETURNED");
   return should_abort;
 }
 
@@ -142,7 +142,7 @@ __attribute__((noinline, used)) int rea_ghidra_inventory_dense_switch(
 }
 
 __attribute__((noinline, used)) int rea_ghidra_inventory_entry(void) {
-  puts("REA_GHIDRA_INVENTORY_ENTRY");
+  puts("MAGNT_GHIDRA_INVENTORY_ENTRY");
   return rea_ghidra_inventory_branch(35) +
          rea_ghidra_inventory_indirect(rea_ghidra_inventory_leaf, 0) +
          rea_ghidra_inventory_dense_switch(100, 0) + 1;

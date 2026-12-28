@@ -114,9 +114,9 @@ export const pcapStubEnvironment = (
   USERPROFILE: root,
   XDG_CONFIG_HOME: root,
   XDG_CACHE_HOME: root,
-  REA_LOG_LEVEL: "silent",
-  REA_TSHARK_COMMAND: tools.tshark,
-  REA_CAPINFOS_COMMAND: tools.capinfos,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_TSHARK_COMMAND: tools.tshark,
+  MAGNT_CAPINFOS_COMMAND: tools.capinfos,
 });
 
 export const writeStubTools = async (

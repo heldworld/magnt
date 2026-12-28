@@ -21,9 +21,9 @@ if (
 // launch another group, which must not install a competing deadline.
 const deadline =
   group === "built" || group === "fast-built"
-    ? process.env.REA_SHARD_DEADLINE_SECONDS
+    ? process.env.MAGNT_SHARD_DEADLINE_SECONDS
     : undefined;
-delete process.env.REA_SHARD_DEADLINE_SECONDS;
+delete process.env.MAGNT_SHARD_DEADLINE_SECONDS;
 let runner;
 let environment = process.env;
 if (group === "selected" || group === "windows-selected") {

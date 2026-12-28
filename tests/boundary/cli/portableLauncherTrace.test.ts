@@ -38,13 +38,13 @@ describe.runIf(process.platform === "win32")(
             "-ExecutionPolicy",
             "Bypass",
             "-File",
-            join(root, "rea.ps1"),
+            join(root, "magnt.ps1"),
             "mcp",
           ],
           {
             env: {
               ...process.env,
-              REA_PORTABLE_LAUNCHER_TRACE: "1",
+              MAGNT_PORTABLE_LAUNCHER_TRACE: "1",
             },
             windowsHide: true,
           },
@@ -89,11 +89,11 @@ describe.runIf(process.platform === "win32")(
     );
 
     processTest(
-      "emits no launcher trace lines when REA_PORTABLE_LAUNCHER_TRACE is unset",
+      "emits no launcher trace lines when MAGNT_PORTABLE_LAUNCHER_TRACE is unset",
       async ({ processes }) => {
         const root = await createLauncherFixture();
         const env = { ...process.env };
-        delete env.REA_PORTABLE_LAUNCHER_TRACE;
+        delete env.MAGNT_PORTABLE_LAUNCHER_TRACE;
         const result = await processes.run(
           WINDOWS_POWERSHELL,
           [
@@ -102,7 +102,7 @@ describe.runIf(process.platform === "win32")(
             "-ExecutionPolicy",
             "Bypass",
             "-File",
-            join(root, "rea.ps1"),
+            join(root, "magnt.ps1"),
             "mcp",
           ],
           {

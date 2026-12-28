@@ -134,7 +134,7 @@ it("reports a missing Windows native control as an unavailable capability", asyn
       ),
       remediation: {
         action: expect.stringContaining(
-          "matching current Windows x64 REA package",
+          "matching current Windows x64 magnt package",
         ),
       },
       details: {

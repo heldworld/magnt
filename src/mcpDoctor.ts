@@ -68,10 +68,10 @@ import { errorMessage } from "./kernel/errorMessage.js";
 const OUTPUT_FORMATS = CLI_DOCUMENT_OUTPUT_FORMATS;
 type OutputFormat = (typeof OUTPUT_FORMATS)[number];
 
-const MCP_DOCTOR_COMMAND = "rea mcp doctor";
+const MCP_DOCTOR_COMMAND = "magnt mcp doctor";
 const MCP_DOCTOR_DESCRIPTION = "Validate MCP adapter startup and tool listing";
 const MCP_DOCTOR_SCOPE =
-  "Checks this REA adapter using the current runtime; does not verify a client's registered command or launch environment.";
+  "Checks this magnt adapter using the current runtime; does not verify a client's registered command or launch environment.";
 
 const HELP_FLAGS: ReadonlySet<string> = new Set(["--help", "-h"]);
 
@@ -171,7 +171,7 @@ export const runProductionMcpDoctor = async (options: McpDoctorOptions) => {
     },
     stderr.append,
   );
-  const client = new OwnedMcpClient({ name: "rea-mcp-doctor", version: "1" });
+  const client = new OwnedMcpClient({ name: "magnt-mcp-doctor", version: "1" });
   let result: ProductionMcpDoctorResult;
   let cleanupFailure: { readonly cause: unknown } | undefined;
   try {
@@ -358,7 +358,7 @@ const inspectProductionMcpSession = async (
 };
 
 /**
- * Dispatcher entry for `rea mcp doctor`, kept separate from Incur MCP setup.
+ * Dispatcher entry for `magnt mcp doctor`, kept separate from Incur MCP setup.
  * @public
  */
 export const runProductionMcpDoctorCli = async (
@@ -579,18 +579,18 @@ const doctorExpectationForEnvironment = async (
   environment: Readonly<Record<string, string | undefined>>,
 ): Promise<DoctorExpectation> => {
   const inputProfile = parseMcpInputSchemaProfile(
-    environment.REA_MCP_INPUT_SCHEMA_PROFILE,
+    environment.MAGNT_MCP_INPUT_SCHEMA_PROFILE,
   );
   const outputProfile = parseMcpOutputSchemaProfile(
-    environment.REA_MCP_OUTPUT_SCHEMA_PROFILE,
+    environment.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE,
   );
   const resolvedOutputProfile = resolveMcpOutputSchemaProfile(
     outputProfile.ok ? outputProfile.value : undefined,
   );
-  const families = parseMcpToolFamilies(environment.REA_MCP_TOOL_FAMILIES);
+  const families = parseMcpToolFamilies(environment.MAGNT_MCP_TOOL_FAMILIES);
   const selection = families.ok ? toolFamilyScope(families.value) : undefined;
   const catalogProfile = parseMcpToolCatalogProfile(
-    environment.REA_MCP_TOOL_CATALOG_PROFILE,
+    environment.MAGNT_MCP_TOOL_CATALOG_PROFILE,
   );
   const profiles: McpDoctorCatalogProfiles = {
     tool_catalog: catalogProfile.ok ? (catalogProfile.value ?? "full") : null,
@@ -715,7 +715,7 @@ const doctorTransportDetail = (
   if (timedOut) return `${message} ${mcpDoctorDeadlineRecovery(budget)}`;
   const toolList = toolListFailureDetail(cause);
   if (toolList !== undefined)
-    return `${toolList} After changing the setting, run rea mcp doctor --json again. You can ask your agent to help.`;
+    return `${toolList} After changing the setting, run magnt mcp doctor --json again. You can ask your agent to help.`;
   if (
     cause instanceof AnalysisCapabilityUnavailableError &&
     cause.remediationAction !== undefined

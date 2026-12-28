@@ -14,7 +14,7 @@ export type ProcessCaptureCapability =
     };
 
 const linuxPtyRecovery =
-  "Run REA on a glibc-based Linux distribution or on macOS.";
+  "Run magnt on a glibc-based Linux distribution or on macOS.";
 
 const reportsGlibcRuntime = (readReport: () => object): boolean => {
   try {
@@ -99,16 +99,16 @@ const processCaptureProbeFailureReason = (cause: unknown): string => {
       error.cause.code === "MODULE_NOT_FOUND") ||
     /cannot find module|cannot find package/iu.test(diagnostic)
   )
-    return `the native PTY module is missing (${diagnostic}); reinstall REA for this host with optional dependencies enabled (for a source checkout, run npm ci)`;
+    return `the native PTY module is missing (${diagnostic}); reinstall magnt for this host with optional dependencies enabled (for a source checkout, run npm ci)`;
   if (
     /NODE_MODULE_VERSION|compiled against a different Node\.js version|module version mismatch/iu.test(
       diagnostic,
     )
   )
-    return `the native PTY module is incompatible with this Node.js runtime (${diagnostic}); reinstall REA for this host and active Node.js version with optional dependencies enabled (for a source checkout, run npm ci after selecting that Node.js version)`;
+    return `the native PTY module is incompatible with this Node.js runtime (${diagnostic}); reinstall magnt for this host and active Node.js version with optional dependencies enabled (for a source checkout, run npm ci after selecting that Node.js version)`;
   if (code === "ERR_DLOPEN_FAILED")
-    return `the native PTY library failed to load (${diagnostic}); check the loader error, then reinstall REA for this host with optional dependencies enabled (for a source checkout, run npm ci)`;
-  return `the native PTY probe failed (${diagnostic}); check the reported operating-system or process-startup error and reinstall REA for this host with optional dependencies enabled if the native binary is missing`;
+    return `the native PTY library failed to load (${diagnostic}); check the loader error, then reinstall magnt for this host with optional dependencies enabled (for a source checkout, run npm ci)`;
+  return `the native PTY probe failed (${diagnostic}); check the reported operating-system or process-startup error and reinstall magnt for this host with optional dependencies enabled if the native binary is missing`;
 };
 
 export const loadProcessCapturePty = async (
@@ -128,7 +128,7 @@ export const loadProcessCapturePty = async (
           cause,
           userMessage: reason,
           remediationAction:
-            "Reinstall REA for this platform, architecture and Node.js version with optional dependencies enabled, then restart REA.",
+            "Reinstall magnt for this platform, architecture and Node.js version with optional dependencies enabled, then restart magnt.",
           retry: "change_first",
         },
       ),

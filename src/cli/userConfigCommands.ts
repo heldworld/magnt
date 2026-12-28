@@ -26,7 +26,7 @@ const persistedSetting = (name: string): PersistedSetting =>
   PERSISTED_SETTINGS.find((setting) => setting === name) ??
   rejectSetting(
     name,
-    `is not a persistable REA setting; supported: ${PERSISTED_SETTINGS.join(", ")}`,
+    `is not a persistable magnt setting; supported: ${PERSISTED_SETTINGS.join(", ")}`,
   );
 
 const configAssignments = (pairs: readonly string[]): UserSettings => {

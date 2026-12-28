@@ -24,7 +24,7 @@ export class ManagedRepresentationFailure extends ManagedReaderFailure {
     super({
       code: "resource-limit",
       scope: "metadata.representation",
-      detail: `Managed metadata exceeds max_metadata_representation_bytes=${String(maximumBytes)} bytes. Increase max_metadata_representation_bytes on the next inspection (the issue's limit records the control), or select fewer type_names for member inspection. No REA restart is required; snapshot, transport and host memory limits are independent.`,
+      detail: `Managed metadata exceeds max_metadata_representation_bytes=${String(maximumBytes)} bytes. Increase max_metadata_representation_bytes on the next inspection (the issue's limit records the control), or select fewer type_names for member inspection. No magnt restart is required; snapshot, transport and host memory limits are independent.`,
       offset,
       limit: managedRepresentationLimit(maximumBytes),
     });

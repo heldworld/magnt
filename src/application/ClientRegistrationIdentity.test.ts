@@ -26,13 +26,13 @@ it.each(["123_456", "123_456_0123456789"])(
     await mkdir(join(installation, "scripts"), { recursive: true });
     await mkdir(join(root, "fnm_multishells"));
     await writeFile(join(installation, "node.exe"), "");
-    await writeFile(join(installation, "scripts", "rea.mjs"), "");
+    await writeFile(join(installation, "scripts", "magnt.mjs"), "");
     await symlink(installation, session, "junction");
 
     const runtime = await realpath(join(installation, "node.exe"));
-    const script = await realpath(join(installation, "scripts", "rea.mjs"));
+    const script = await realpath(join(installation, "scripts", "magnt.mjs"));
     const sessionRuntime = join(session, "node.exe");
-    const sessionScript = join(session, "scripts", "rea.mjs");
+    const sessionScript = join(session, "scripts", "magnt.mjs");
     expect(registrationRuntimePath(sessionRuntime, "node", {}, "win32")).toBe(
       runtime,
     );
@@ -61,7 +61,7 @@ it.each(["123_456", "123_456_0123456789"])(
 
 it("leaves an unrelated Windows launcher under fnm_multishells alone", () => {
   const runtime = "C:\\fnm_multishells\\123_456_789\\node.exe";
-  const script = "C:\\fnm_multishells\\123_456_789\\scripts\\rea.mjs";
+  const script = "C:\\fnm_multishells\\123_456_789\\scripts\\magnt.mjs";
   expect(registrationRuntimePath(runtime, "node", {}, "win32")).toBe(runtime);
   expect(
     transientClientLauncherPaths([runtime, script, "mcp"], {}, "win32"),

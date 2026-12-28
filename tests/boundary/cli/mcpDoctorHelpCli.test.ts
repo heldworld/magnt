@@ -2,13 +2,16 @@ import { expect } from "vitest";
 
 import { cliTest } from "../../support/cli/cliFixture.js";
 
-const invalidDeadline = { REA_MCP_DOCTOR_DEADLINE_MS: "0" };
+const invalidDeadline = { MAGNT_MCP_DOCTOR_DEADLINE_MS: "0" };
 const deadlineReport = {
   healthy: false,
   adapter: "production-stdio",
   catalog: null,
   checks: [
-    expect.objectContaining({ name: "REA_MCP_DOCTOR_DEADLINE_MS", ok: false }),
+    expect.objectContaining({
+      name: "MAGNT_MCP_DOCTOR_DEADLINE_MS",
+      ok: false,
+    }),
   ],
 };
 const unknownOption = {
@@ -65,7 +68,7 @@ cliTest(
         exitCode: 0,
         stderr: "",
       });
-      expect(result.stdout).toContain("Usage: rea mcp doctor [options]");
+      expect(result.stdout).toContain("Usage: magnt mcp doctor [options]");
       expect(result.stdout).toContain("--format <toon|json|yaml|md|jsonl>");
       expect(result.stdout).toContain("--full-output");
       expect(result.stdout).toContain("--help, -h");
@@ -92,7 +95,7 @@ cliTest(
       [
         ["--json", "--bogus", "--format=jsonl", "--full-output"],
         {
-          $rea: "jsonl/v1",
+          $magnt: "jsonl/v1",
           type: "error",
           ok: false,
           result: { ok: false, error: unknownOption },

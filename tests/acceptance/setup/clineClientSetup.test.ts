@@ -11,7 +11,7 @@ import {
 } from "../../support/cli/cliFixture.js";
 
 const [launcherCommand, ...launcherArgs] = currentClientRegistrationCommand({
-  entrypointPath: resolve("scripts/rea.mjs"),
+  entrypointPath: resolve("scripts/magnt.mjs"),
 });
 
 cliTest(
@@ -36,7 +36,7 @@ cliTest(
     expect(JSON.parse(configured)).toEqual({
       mcpServers: {
         peer: { command: "peer" },
-        rea: {
+        magnt: {
           command: launcherCommand,
           args: launcherArgs,
           env: {
@@ -48,11 +48,11 @@ cliTest(
         },
       },
     });
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     const second = await setupCline(cli, home);
     expect(second.exitCode, second.stdout).toBe(0);
     expect(await readFile(config, "utf8")).toBe(configured);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     const skill = await cli.run({
       arguments: [
         "setup",
@@ -92,7 +92,7 @@ cliTest(
     expect(result.exitCode, result.stdout).toBe(0);
     expect(JSON.parse(await readFile(override, "utf8"))).toEqual({
       mcpServers: {
-        rea: {
+        magnt: {
           command: launcherCommand,
           args: launcherArgs,
           env: {
@@ -152,7 +152,7 @@ cliTest(
     );
     expect((await setupCline(cli, home)).exitCode).toBe(0);
     const configured = JSON.parse(await readFile(config, "utf8"));
-    const original = configured.mcpServers.rea;
+    const original = configured.mcpServers.magnt;
     const transport = {
       type: "stdio",
       command: original.command,
@@ -166,7 +166,7 @@ cliTest(
       mcpServers: {
         ...configured.mcpServers,
         peer: { command: "recorded-peer" },
-        rea: {
+        magnt: {
           transport,
           env: { SHADOWED_OUTER_VALUE: "retained but not selected" },
           metadata: { selected: "outer registration" },
@@ -181,7 +181,7 @@ cliTest(
       ...nested,
       mcpServers: {
         ...nested.mcpServers,
-        rea: { ...nested.mcpServers.rea, timeout: 450 },
+        magnt: { ...nested.mcpServers.magnt, timeout: 450 },
       },
     });
     const doctor = await cli.run({

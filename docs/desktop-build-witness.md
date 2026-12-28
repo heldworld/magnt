@@ -4,12 +4,12 @@ An agent such as Claude Code builds a desktop app environment from a request
 on a [build computer](desktop-build-computer.md): it makes the seed through
 the app, makes the change the task asks for, exports the bundle with the task
 it writes, and then witnesses the task in a fresh computer of that bundle.
-REA runs its own capture, task draft and export inside the build computer and
+magnt runs its own capture, task draft and export inside the build computer and
 grades the witness with the same checks the exported verifier runs.
 
 | Tool                       | What it does                                                                                                             |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `start_build_capture`      | Downloads the package lists as the computer's user and launches the app under REA's capture                              |
+| `start_build_capture`      | Downloads the package lists as the computer's user and launches the app under magnt's capture                            |
 | `mark_build_checkpoint`    | Takes a named checkpoint and returns the capture's counts and the files that changed                                     |
 | `stop_build_capture`       | Stops the capture and returns its checkpoints and the task drafts, from `seed` to `end` and on to each `end-<task name>` |
 | `export_build_environment` | Exports the bundle with the agent's tasks inside the computer and copies it to a folder here                             |
@@ -20,30 +20,30 @@ These tools use MCP. Pass the `computer_id` from `start_build_computer`
 for tools that act on a live computer. `measure_build_task` takes the absolute
 path to an exported bundle and runs the task in fresh computers.
 
-REA's skill walks an agent from a request such as "build me an Inkscape
+magnt's skill walks an agent from a request such as "build me an Inkscape
 environment where the agent changes a poster's headline" to a witnessed
 bundle with these tools: the questions it asks first, when it stops for the
 person, the install, the seed, the task, the witness and its final report.
-See [desktop builds](https://github.com/morluto/rea/blob/main/.agents/skills/reverse-engineer-anything/references/desktop-build.md).
+See [desktop builds](https://github.com/heldworld/rea/blob/main/.agents/skills/reverse-engineer-anything/references/desktop-build.md).
 
 ## Build
 
-1. `start_build_computer` from a request. REA is installed in the computer.
-2. `start_build_capture`. REA first checks the installed runtime's export
+1. `start_build_computer` from a request. magnt is installed in the computer.
+2. `start_build_capture`. magnt first checks the installed runtime's export
    schema for synthetic-seed support. If the archive is too old, repack a
-   current REA, update `REA_BUILD_COMPUTER_REA_ARCHIVE`, restart the REA MCP
-   server and start a new build computer. REA then writes an apt configuration under
-   `~/.rea-build/apt` and runs `apt-get update` as the computer's user, so the
+   current magnt, update `MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE`, restart the magnt MCP
+   server and start a new build computer. magnt then writes an apt configuration under
+   `~/.magnt-build/apt` and runs `apt-get update` as the computer's user, so the
    capture finds the package's sources (`package_lists` counts the lists,
    and `package_lists_error` gives apt's exit status and last lines when the
-   download failed; a later start runs the update again until one succeeds). It then starts `rea capture-desktop-application
+   download failed; a later start runs the update again until one succeeds). It then starts `magnt capture-desktop-application
    --desktop-entry <entry>`
-   in the computer, leaving `~/.rea-build` out of every checkpoint, and returns
+   in the computer, leaving `~/.magnt-build` out of every checkpoint, and returns
    once the app's window is open, with a screenshot. For an app installed
    from a `.deb` file, the build layer keeps that file at
-   `/opt/rea/package.deb` and the capture records it with `--package-file`. Do not open the app from
+   `/opt/magnt/package.deb` and the capture records it with `--package-file`. Do not open the app from
    the menu first: the capture refuses an app whose window is already open.
-   When the capture ends before the window opens, REA reads its output. An app
+   When the capture ends before the window opens, magnt reads its output. An app
    that exits at launch, such as one missing a runtime, is reported with its
    program, exit code, run time and the last lines of its stderr, at most 8
    lines and 800 characters of the last 8 KiB the capture keeps, and
@@ -58,7 +58,7 @@ See [desktop builds](https://github.com/morluto/rea/blob/main/.agents/skills/rev
    app's state, relative to the home, after `~/` or absolute under it, at
    most 16; each becomes a `--state-path` of the capture, so it is retained
    from the start and its files count as the app's even before they exist.
-   REA counts a file as a document only when an app window's title shows its
+   magnt counts a file as a document only when an app window's title shows its
    name or `~/` path, so name the file the app will save when its title shows
    something else, as MuseScore's shows a score's title: a file outside
    hidden folders, other than a lock such as LibreOffice's `.~lock.<name>#`,
@@ -67,8 +67,8 @@ See [desktop builds](https://github.com/morluto/rea/blob/main/.agents/skills/rev
    app's own state, also when that folder is a link elsewhere in the home. A
    path with `..`, or naming the home itself, is refused before the computer
    is asked; the computer refuses an absolute path outside its home, one in
-   `~/.rea-build`, and one a link leads out of the home or into
-   `~/.rea-build`, resolving a path that does not exist yet through its
+   `~/.magnt-build`, and one a link leads out of the home or into
+   `~/.magnt-build`, resolving a path that does not exist yet through its
    nearest existing folder, and starts nothing.
 
 3. Make the seed through the app with `act_on_build_computer`, saving it
@@ -113,16 +113,16 @@ holds open, those under a selected folder and those in its state
 directories; then the rest; and caches and WebKit, Chromium or QtWebEngine
 storage last, even under a selected folder such as `.config/libreoffice`
 with its icon cache, each by path. So a save's document leads the list.
-When the computer's REA is older than these lists,
-as when `REA_BUILD_COMPUTER_REA_ARCHIVE` still names an earlier build, the
+When the computer's magnt is older than these lists,
+as when `MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE` still names an earlier build, the
 checkpoint is still taken and both are `null`: which files changed is
-unknown. Pack the current REA into the archive to get them back.
+unknown. Pack the current magnt into the archive to get them back.
 
 Each step can be asked again after its answer was lost:
 
 - A start whose answer is lost, or whose window never opened, stops the
   capture it may have left running. Until the computer confirms that stop,
-  REA keeps the capture and the next `start_build_capture` retries the stop
+  magnt keeps the capture and the next `start_build_capture` retries the stop
   before starting another.
 - A checkpoint the capture took whose acknowledgement was lost comes back
   from the capture's own log when the same name is marked again.
@@ -135,16 +135,16 @@ Each step can be asked again after its answer was lost:
   cancellation during its screenshot of the opened app cancels it.
 
 The capture, the draft and the export run as the computer's user in its home,
-without any `AGENTENV_*` variable, so neither REA nor the app holds the
-computer's control token. REA sends each command through agentenv's
-`computer-exec/v1` route with that token, which stays in REA, and reads larger
+without any `AGENTENV_*` variable, so neither magnt nor the app holds the
+computer's control token. magnt sends each command through agentenv's
+`computer-exec/v1` route with that token, which stays in magnt, and reads larger
 outputs, such as the draft, the export's Evidence and the bundle's file
-list, from files under `~/.rea-build` through `data/get`, since a command's
+list, from files under `~/.magnt-build` through `data/get`, since a command's
 output is capped at 1 MiB. In a command's Evidence or failure read this way,
-as in its own output, REA replaces the token in every string, after checking
+as in its own output, magnt replaces the token in every string, after checking
 the Evidence's digest; the bundle's files arrive as they are.
 
-Calls on one computer run one at a time, in the order REA receives them:
+Calls on one computer run one at a time, in the order magnt receives them:
 an action, a capture step, a check or a close waits until the call before
 it on that computer has answered, and sends progress notifications while
 it waits. So a check reads the app with no action half done, and a witness
@@ -172,13 +172,13 @@ Then, with the task exactly as exported:
 | `after_reset` | `act_on_build_computer` with `action: "reset"` as the last change   | each come out as on the seed |
 
 `check_build_task` reads the app's `data/get`, takes the views it returns
-beside the files and evaluates each check with REA's evaluator, the one the
+beside the files and evaluates each check with magnt's evaluator, the one the
 export validates tasks with and the exported verifier mirrors, one result per
 check. Once the files settle it runs the task's
 [readers](desktop-application-tasks.md#readers) in the computer through
 `computer-exec/v1`, as the verifier does, and a check through a reader reads
 that reader's view. A task of [screen judges](desktop-application-tasks.md#screen-judges)
-reads no files: REA takes a screenshot and runs the bundle's own judge on it
+reads no files: magnt takes a screenshot and runs the bundle's own judge on it
 with the agentenv runner's Python and model endpoint. Like the verifier, it grades only once the app's files settle, since an
 app such as Gnote saves a few seconds after the last key. It reads `data/get`
 every 0.5 s and grades once every file's bytes have held for 3 s, counted
@@ -191,7 +191,7 @@ and a save that lands more than 3 s after the first read returns is still
 missed; see
 [grading once the app has saved](desktop-application-export.md#grading-once-the-app-has-saved).
 Without `stage` it only grades. The `seed` stage begins a recording
-of the display under REA's own request id, one per computer; a seed check
+of the display under magnt's own request id, one per computer; a seed check
 that fails after it, such as on a failed read of the app's state or a lost
 reply to the recording's start, can be asked again, and asks for the
 recording under the same id, which the computer answers with the recording
@@ -203,11 +203,11 @@ reset that leaves any check unlike on the seed fails the witness, its
 stage's `remediation` naming those checks. On a computer started from a
 bundle folder, the seed refuses a task whose `tasks/<name>.json` or verifier
 in the bundle differs from what the export writes for it. A reset
-relaunches the app, and REA waits until the computer is ready again before
+relaunches the app, and magnt waits until the computer is ready again before
 answering, sending progress notifications while it waits.
 
 Re-export bundles whose generated verifier uses an older evaluator before
-witnessing them with current REA. The verifier must match the current export
+witnessing them with current magnt. The verifier must match the current export
 exactly; re-exporting uses the existing capture Evidence and task inputs,
 which remain unchanged.
 
@@ -230,12 +230,12 @@ as a near miss whose one failing check could not read its file, files nothing
 and is refused; check it again once the files read whole.
 
 A stage whose checks do not show what it must ends the witness, and so does
-`after_reset`. REA then ends the recording, fetches its segments through
+`after_reset`. magnt then ends the recording, fetches its segments through
 `data/get`, each checked against the recording's manifest, and writes into
 `directory`:
 
 - `recording/NNNN.mp4`, the recording's segments;
-- `witness.json`, REA Evidence (`rea.desktop-build-witness`) holding the
+- `witness.json`, magnt Evidence (`rea.desktop-build-witness`) holding the
   verdict, the stage that failed if one did, the task's name and SHA-256,
   each stage's results with how many logged actions came before it and
   whether the app's files had settled (`settled`), the
@@ -250,7 +250,7 @@ The stages' rules read the log's count of actions and the last applied
 action of each kind, which it keeps for the whole session, so they hold
 however many entries it dropped. The result returns the same record. When writing it fails, such as for a
 folder something else wrote into, the witness keeps its stages: check the
-stage that ended it again, with the same task, and REA writes the record
+stage that ended it again, with the same task, and magnt writes the record
 without checking again. Once it is saved, the same check returns the saved
 record again, so a record saved as its call was cancelled is not lost.
 Cancellation during the published record's final handle cleanup returns the
@@ -266,19 +266,19 @@ task's name, so each task's record shows that task alone from the seed.
 
 `measure_build_task` takes a bundle folder, a task's name, a `model`, an
 `agent` (`claude-code` by default) and `budget_usd`. It runs the task through
-REA's helper, `bridge/agentenv/solve.py`, with the agentenv runner's Python on
+magnt's helper, `bridge/agentenv/solve.py`, with the agentenv runner's Python on
 this host, one solve at a time, each in a fresh computer the run tears down:
 the bundle's own steps, with the agent deployed as the solver on the model.
-The model endpoint is the one agentenv reads where REA starts,
+The model endpoint is the one agentenv reads where magnt starts,
 `LITELLM_BASE_URL` and `LITELLM_API_KEY` or `[model]` in
-`.agentenv/config.toml`; REA holds no model client and never reads the key.
+`.agentenv/config.toml`; magnt holds no model client and never reads the key.
 
 Each solve uses a private agentenv sandbox root. If the helper stops before
-reporting cleanup, REA terminates each sandbox agentenv lists under that root
+reporting cleanup, magnt terminates each sandbox agentenv lists under that root
 (`local_sandbox_ids`), including one killed while it recorded its ports, and
 keeps the root when cleanup fails. agentenv keeps a sandbox's folder until its
 teardown is confirmed, so once that root is empty the solve's cleanup is
-verified, report or not. On macOS, REA cannot verify host processes left by a
+verified, report or not. On macOS, magnt cannot verify host processes left by a
 recovered sandbox.
 
 | Solves finished | Passes    | Band       | Next          |
@@ -308,8 +308,8 @@ each check; each solve's outcome, turns, cost, seconds, failed checks,
 instance id and the error agentenv reported for it; `task_sha256`, the
 SHA-256 of the task's steps file followed by its verifier, so a record whose
 task changed since shows it is stale; and
-REA's and agentenv's versions. Measuring a task again replaces its record and
-keeps the others. A `difficulty.json` or README REA cannot read or parse is refused
+magnt's and agentenv's versions. Measuring a task again replaces its record and
+keeps the others. A `difficulty.json` or README magnt cannot read or parse is refused
 before any solve and left as it is, and measures of one bundle write one at a
 time, so neither loses the other's record. The README gets a Measured difficulty section with one
 line per task, which agentenv ignores like the file.

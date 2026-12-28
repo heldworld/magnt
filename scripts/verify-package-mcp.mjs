@@ -9,7 +9,6 @@ import { dirname, join } from "node:path";
 import { readFile, realpath, rm } from "node:fs/promises";
 
 import { Client } from "@modelcontextprotocol/client";
-import { PRODUCT_IDENTITY } from "../dist/identity.js";
 import { resolveMcpStartupBudgets } from "../dist/config/mcpStartupBudgets.js";
 import { parseEvidence } from "../dist/domain/evidence.js";
 import * as prompts from "./verify-package-prompts.mjs";
@@ -264,10 +263,7 @@ export async function verifyPackageMcp({
   const scriptsDirectory = dirname(await realpath(cli));
   const transport = await createOwnedMcpStdioTransport({
     command: process.execPath,
-    arguments: [
-      join(scriptsDirectory, "plugin-mcp-launcher.mjs"),
-      PRODUCT_IDENTITY.packageVersion,
-    ],
+    arguments: [join(scriptsDirectory, "magnt.mjs"), "mcp"],
     hostEnvironment: environment,
     expectedCommand: null,
     sweepTokenOwnedProcesses: true,

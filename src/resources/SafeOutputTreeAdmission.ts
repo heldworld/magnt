@@ -30,7 +30,7 @@ export const outputDirectoryAdmissionRefusal = (
           userMessage: refusal.message,
           conformsToInputContract: true,
           remediationAction:
-            "Choose a different destination path that resolves what the issue message reports, and rerun the call. REA never overwrites caller files.",
+            "Choose a different destination path that resolves what the issue message reports, and rerun the call. magnt never overwrites caller files.",
         },
         [{ path: [field], reason: "invalid_value", message: refusal.message }],
       );

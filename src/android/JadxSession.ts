@@ -462,7 +462,7 @@ export class JadxSession {
             ]);
         }
         throw new ProviderAdapterError("jadx", request.operation, {
-          userMessage: `jadx reported an error for ${name} that REA did not classify; its reason is in details.diagnostics.reason.`,
+          userMessage: `jadx reported an error for ${name} that magnt did not classify; its reason is in details.diagnostics.reason.`,
           remediationAction: JADX_REPORTED_FAILURE_REMEDIATION,
           diagnostics: {
             upstream_operation: name,

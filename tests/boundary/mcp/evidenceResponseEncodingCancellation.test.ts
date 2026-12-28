@@ -178,7 +178,7 @@ const errorClient = async () => {
   });
   const server = createServer(
     { kind: "session", session },
-    { environment: { REA_AGENT_RESULT_BUDGET_BYTES: "2097152" } },
+    { environment: { MAGNT_AGENT_RESULT_BUDGET_BYTES: "2097152" } },
   );
   server.enableRequestTracking();
   const client = await linkFixtureClient(server, {
@@ -339,7 +339,7 @@ const checkCancelledOmission = async (
   phase: "first candidate" | "last candidate" | "omission retry",
 ) => {
   const delivery = createToolResultDelivery(1024 * 1024, {
-    REA_AGENT_RESULT_BUDGET_BYTES: "unbudgeted",
+    MAGNT_AGENT_RESULT_BUDGET_BYTES: "unbudgeted",
   });
   const server = new EvidenceMcpServer(
     { name: "omission-retry", version: "1" },

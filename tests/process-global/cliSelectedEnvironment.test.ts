@@ -26,14 +26,14 @@ const serve = async (
 
 describe("CLI selected environment", () => {
   it("retains the selected binary provider and launcher after caller and ambient environment changes", async () => {
-    vi.stubEnv("REA_ANALYSIS_PROVIDER", "ambient-provider");
+    vi.stubEnv("MAGNT_ANALYSIS_PROVIDER", "ambient-provider");
     vi.stubEnv("HOPPER_LAUNCHER_PATH", "/ambient/hopper");
     const environment = {
-      REA_ANALYSIS_PROVIDER: "selected-provider",
+      MAGNT_ANALYSIS_PROVIDER: "selected-provider",
       HOPPER_LAUNCHER_PATH: process.execPath,
     };
     const cli = createCli(environment);
-    environment.REA_ANALYSIS_PROVIDER = "changed-provider";
+    environment.MAGNT_ANALYSIS_PROVIDER = "changed-provider";
     environment.HOPPER_LAUNCHER_PATH = "/changed/hopper";
     const target = await createStubHopperProject("rea-cli-selected-env-");
 
@@ -65,9 +65,9 @@ describe("CLI selected environment", () => {
   });
 
   it("does not borrow invalid ambient settings or capture inherited environment in artifact Evidence", async () => {
-    vi.stubEnv("REA_GHIDRA_STARTUP_TIMEOUT_MS", "ambient-invalid-setting");
+    vi.stubEnv("MAGNT_GHIDRA_STARTUP_TIMEOUT_MS", "ambient-invalid-setting");
     vi.stubEnv(
-      "REA_AMBIENT_CAPTURE_SENTINEL",
+      "MAGNT_AMBIENT_CAPTURE_SENTINEL",
       "ambient-value-must-not-be-captured",
     );
     const root = await createTestTempDirectory("rea-cli-isolated-artifact-");
@@ -77,7 +77,7 @@ describe("CLI selected environment", () => {
       Buffer.from("504b0506000000000000000000000000000000000000", "hex"),
     );
     const cli = createCli({
-      REA_SELECTED_CAPTURE_SENTINEL: "selected-value-must-not-be-captured",
+      MAGNT_SELECTED_CAPTURE_SENTINEL: "selected-value-must-not-be-captured",
     });
     const result = await serve(cli, ["inspect-artifact", target]);
     const evidence = parseEvidence(result);
@@ -94,13 +94,13 @@ it.skipIf(process.platform === "win32").each([
   { name: "missing", selected: {}, expected: "absent" },
   {
     name: "unset",
-    selected: { REA_PCAP_ENV_PROFILE: undefined },
+    selected: { MAGNT_PCAP_ENV_PROFILE: undefined },
     expected: "absent",
   },
-  { name: "empty", selected: { REA_PCAP_ENV_PROFILE: "" }, expected: "" },
+  { name: "empty", selected: { MAGNT_PCAP_ENV_PROFILE: "" }, expected: "" },
   {
     name: "selected",
-    selected: { REA_PCAP_ENV_PROFILE: "selected-profile" },
+    selected: { MAGNT_PCAP_ENV_PROFILE: "selected-profile" },
     expected: "selected-profile",
   },
 ])(
@@ -116,16 +116,16 @@ it.skipIf(process.platform === "win32").each([
       await writeFile(
         path,
         `#!/bin/sh\nprintf '${label} (Wireshark) 4.6.6-%s\\n' "` +
-          "${REA_PCAP_ENV_PROFILE-absent}" +
+          "${MAGNT_PCAP_ENV_PROFILE-absent}" +
           '"\n',
         { mode: 0o755 },
       );
     const cli = createCli({
-      REA_TSHARK_COMMAND: tshark,
-      REA_CAPINFOS_COMMAND: capinfos,
+      MAGNT_TSHARK_COMMAND: tshark,
+      MAGNT_CAPINFOS_COMMAND: capinfos,
       ...selected,
     });
-    vi.stubEnv("REA_PCAP_ENV_PROFILE", "late-ambient-profile");
+    vi.stubEnv("MAGNT_PCAP_ENV_PROFILE", "late-ambient-profile");
     const evidence = parseEvidence(await serve(cli, ["inspect-pcap-client"]));
     expect(evidence.normalized_result).toMatchObject({
       client: {

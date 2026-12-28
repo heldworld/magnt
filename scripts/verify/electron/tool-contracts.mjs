@@ -44,7 +44,7 @@ export async function verifyElectronToolContracts({
   const main = join(applicationRoot, "main.cjs");
   const preload = join(applicationRoot, "preload.cjs");
   const ready = join(root, "ready");
-  const entrypoint = join(repositoryRoot, "scripts", "rea.mjs");
+  const entrypoint = join(repositoryRoot, "scripts", "magnt.mjs");
   const runId = randomUUID();
   const prepare = async () => {
     await Promise.all(
@@ -107,7 +107,7 @@ bridge.exposeInMainWorld("fixture", {
           ),
         ),
         PATH: process.env.PATH,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
         HOPPER_LAUNCHER_PATH: "/rea-unconfigured/hopper",
       },
       hostEnvironment: getDefaultEnvironment(),
@@ -146,7 +146,7 @@ bridge.exposeInMainWorld("fixture", {
         ],
         {
           cwd: root,
-          env: { ...process.env, REA_PROCESS_RUN_ID: runId },
+          env: { ...process.env, MAGNT_PROCESS_RUN_ID: runId },
           detached: true,
           stdio: ["ignore", "ignore", "pipe"],
         },
@@ -267,7 +267,7 @@ bridge.exposeInMainWorld("fixture", {
           "--json",
         ],
         {
-          env: { ...process.env, REA_LOG_LEVEL: "silent" },
+          env: { ...process.env, MAGNT_LOG_LEVEL: "silent" },
           timeout: 60_000,
           maxBuffer: 32 * 1024 * 1024,
         },
@@ -392,7 +392,7 @@ async function verifyCancellation({
     ],
     {
       cwd: root,
-      env: { ...process.env, REA_LOG_LEVEL: "silent" },
+      env: { ...process.env, MAGNT_LOG_LEVEL: "silent" },
       stdio: ["ignore", "pipe", "pipe"],
     },
   );
@@ -497,7 +497,7 @@ async function verifyCancellation({
     const error = JSON.parse(stdout);
     assert.ok(["cancelled", "cleanup_incomplete"].includes(error.code), stdout);
     assert.equal(error.category, "cancelled", stdout);
-    assert.doesNotMatch(error.message, /rea doctor/u);
+    assert.doesNotMatch(error.message, /magnt doctor/u);
     assert.equal(
       error.details?.partial_observation?.kind,
       "electron-active-observation",

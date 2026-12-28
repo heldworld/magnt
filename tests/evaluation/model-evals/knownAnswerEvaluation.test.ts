@@ -62,7 +62,7 @@ const delivered = async (
   item: {
     id: evidence.evidence_id,
     type: "mcp_tool_call",
-    server: "rea",
+    server: "magnt",
     tool: evidence.operation,
     status: "completed",
     result: await resultFor(evidence),

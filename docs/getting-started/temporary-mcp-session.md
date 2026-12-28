@@ -1,6 +1,6 @@
 # A temporary MCP session
 
-REA can serve tools over stdio for one task without changing a client registration.
+magnt can serve tools over stdio for one task without changing a client registration.
 Ending the connection does not delete saved Evidence, caches, or files produced during
 analysis. The client owns the connection lifecycle.
 
@@ -16,12 +16,12 @@ saved bundle. See
 ## Start a session without registering anything
 
 ```bash
-rea --mcp
+magnt --mcp
 ```
 
 Point a client that supports a directly supplied server command at this command. It
 starts the MCP stdio server in the current process and does not write client
-configuration. When the client closes the connection, REA closes the session and its
+configuration. When the client closes the connection, magnt closes the session and its
 provider resources. Check any cleanup diagnostics before treating cleanup as complete.
 Saved Evidence and published output files remain separate from the connection.
 
@@ -29,15 +29,15 @@ Saved Evidence and published output files remain separate from the connection.
 
 Check the configuration file and scope for your client in
 [client configuration and troubleshooting](client-configuration.md). Reuse a working
-`rea` entry in that scope. Before adding or replacing an entry, back up the file if
+`magnt` entry in that scope. Before adding or replacing an entry, back up the file if
 it exists.
 
-`rea mcp add --agent <client>` selects the client's global scope by default,
+`magnt mcp add --agent <client>` selects the client's global scope by default,
 even when run from a project. For a project-only Claude Code registration, run
 this from the project root instead:
 
 ```bash
-rea mcp add --agent claude-code --no-global
+magnt mcp add --agent claude-code --no-global
 ```
 
 This writes the project's `.mcp.json`, not the user-level `.claude.json`.
@@ -50,7 +50,7 @@ the previous entry in that same file. Restore a whole-file backup only if no
 unrelated changes occurred meanwhile. Restart the affected client and verify its
 configuration.
 
-`rea mcp doctor` checks this installation's MCP adapter with the current runtime. It
+`magnt mcp doctor` checks this installation's MCP adapter with the current runtime. It
 does not verify a client's registered command or launch environment, prove your client
 will connect, or touch a running session.
 
@@ -58,7 +58,7 @@ will connect, or touch a running session.
 
 Treat these as separate outcomes:
 
-- End the client connection and inspect REA's process and provider cleanup diagnostics.
+- End the client connection and inspect magnt's process and provider cleanup diagnostics.
 - If you changed a registration, restore that entry and verify the selected client's
   configuration. A direct server command needs no registration cleanup.
 - List any retained Evidence, caches, exports, and other output files that the task
@@ -66,17 +66,17 @@ Treat these as separate outcomes:
   remove them. Kuna project exports, for example, can remain in a per-user cache after
   the provider closes.
 
-Plain `rea uninstall` targets REA-owned user registrations and managed skills,
+Plain `magnt uninstall` targets magnt-owned user registrations and managed skills,
 even when run from the project root. It leaves the project's `.mcp.json` in
 place. See [which data `--purge-data` removes](installation.md#diagnose-update-and-remove).
 
-If you want to remove **all** REA-owned registrations from supported project
-files in that directory, use `rea uninstall --project DIR --json` with the
+If you want to remove **all** magnt-owned registrations from supported project
+files in that directory, use `magnt uninstall --project DIR --json` with the
 project root in place of `DIR`. Check each reported `configuration_path`.
 Several clients can share `.mcp.json`, so the result can list `copilot_cli`
 even for the Claude Code example above. If other registrations need to stay,
 remove only the entry you added as described above. See
-[uninstalling REA](installation.md#diagnose-update-and-remove) for removal scopes.
+[uninstalling magnt](installation.md#diagnose-update-and-remove) for removal scopes.
 
 ## Limits worth knowing before you start
 

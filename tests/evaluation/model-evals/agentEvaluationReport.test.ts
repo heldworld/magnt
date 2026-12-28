@@ -74,7 +74,7 @@ it("reports non-zero client exits by recorded code, apart from rejected checks",
 });
 
 describe("scoped factual report", () => {
-  it("requires a validated target clarification and zero REA calls for the negative route", () => {
+  it("requires a validated target clarification and zero magnt calls for the negative route", () => {
     const clarification = {
       ...routingSuccess,
       expectedFirstTool: null,

@@ -74,11 +74,11 @@ await withVerifierFixture(fixture, async () => {
 
   await withLoggedVerifierMcpClient(
     {
-      entrypoint: fileURLToPath(new URL("./rea.mjs", import.meta.url)),
+      entrypoint: fileURLToPath(new URL("./magnt.mjs", import.meta.url)),
       cwd: fixture.path,
       env: {
         PATH: process.env.PATH ?? "",
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
         GHIDRA_INSTALL_DIR: process.env.GHIDRA_INSTALL_DIR,
         ...(process.env.JAVA_HOME === undefined
           ? {}

@@ -140,7 +140,7 @@ it("keeps both output profiles below a measured one-megabyte frame", async () =>
   const measure = async (profile: McpOutputSchemaProfile): Promise<number> => {
     const harness = await createApplicationMcpHarness({
       serverOptions: {
-        environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+        environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile },
       },
     });
     try {
@@ -286,7 +286,7 @@ it("rejects canonical-invalid output that the reduced advertisement accepts", as
   expect(JSON.stringify(invalid)).not.toContain("invalid fixture");
 });
 
-it.each(["REA_MCP_INPUT_SCHEMA_PROFILE", "REA_MCP_OUTPUT_SCHEMA_PROFILE"])(
+it.each(["MAGNT_MCP_INPUT_SCHEMA_PROFILE", "MAGNT_MCP_OUTPUT_SCHEMA_PROFILE"])(
   "rejects a retained full profile in $0 at server startup",
   async (setting) => {
     await expect(

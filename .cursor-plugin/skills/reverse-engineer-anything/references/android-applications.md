@@ -23,7 +23,7 @@ later pages. On the CLI, an explicit summary requires `--evidence_output`.
 This command writes a bundle and selects its component page.
 
 ```sh
-rea inspect-android-package APK --detail summary --evidence_output PATH --view '{"kind":"android","facet":"components"}'
+magnt inspect-android-package APK --detail summary --evidence_output PATH --view '{"kind":"android","facet":"components"}'
 ```
 
 For a package summary, the `components` facet pages the component rows omitted
@@ -43,7 +43,7 @@ The same tool links JNA and UniFFI (Rust) bindings, which have no `Java_*`
 exports: rows with a `jna` field name the library passed to JNA.
 This reads DEX/ELF bytes without loading the APK into the decompiler or executing
 target code. Runtime registration and loading remain unknown. See the
-[JNI guide](https://github.com/morluto/rea/blob/main/docs/guides/android/android-analysis.md#link-native-declarations-to-jni-candidates).
+[JNI guide](https://github.com/heldworld/rea/blob/main/docs/guides/android/android-analysis.md#link-native-declarations-to-jni-candidates).
 
 For an R8/ProGuard release build with its `mapping.txt`, pass the absolute
 `mapping_path` to `inspect_android_class` or `inspect_android_method`. Prefer
@@ -53,13 +53,13 @@ parent ID and can be exported; CLI summary delivery requires `--evidence_output`
 Request complete detail when you need the full inline response. Keep
 selecting by observed names; the separate `mapping` block reports each symbol
 as `mapped`, `ambiguous` or `unmapped` after checking DEX types and prototypes.
-REA does not verify that the mapping belongs to the APK build.
+magnt does not verify that the mapping belongs to the APK build.
 
 The provider requires a separately supplied headless JADX MCP JAR 0.8.0 and
-Java 17 or newer. `REA_JADX_MCP_JAR` selects the absolute JAR path; `JAVA_HOME`
-can select Java. Use `rea doctor --provider jadx --json` to check the JADX
+Java 17 or newer. `MAGNT_JADX_MCP_JAR` selects the absolute JAR path; `JAVA_HOME`
+can select Java. Use `magnt doctor --provider jadx --json` to check the JADX
 configuration and obtain remediation for missing prerequisites. Java and the
-headless JADX MCP JAR remain caller-supplied; REA setup does not install or
+headless JADX MCP JAR remain caller-supplied; magnt setup does not install or
 configure them. Configuration readiness does not establish successful analysis
 of a particular APK.
 
@@ -68,7 +68,7 @@ matching bundled native controls and uses an owned Job Object with bidirectional
 stdio. A full JDK, including `jdk.compiler`, is required on every host; Windows
 `JAVA_HOME` selects `bin\java.exe`. Consult the Android guide for actual host
 verification coverage. Calls use one worker and provider deadlines; optional
-`REA_JADX_HEAP_MIB` selects the JVM heap and `REA_JADX_OPERATION_TIMEOUT_MS`
+`MAGNT_JADX_HEAP_MIB` selects the JVM heap and `MAGNT_JADX_OPERATION_TIMEOUT_MS`
 the per-operation deadline (integer milliseconds from 1 to 2147483647, default
 120000). To change that deadline on a running MCP server, set
 `jadx.operation_timeout_ms` through `update_analysis_settings`, then retry after

@@ -33,10 +33,10 @@ const observe = async (
   });
   const manager = createRizinTestManager(
     {
-      REA_DEBUGGER_COMMAND_DEADLINE_MS: "2000",
+      MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "2000",
       ...(maximum === undefined
         ? {}
-        : { REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: String(maximum) }),
+        : { MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: String(maximum) }),
     },
     {
       spawnProcess: injected.spawnProcess,

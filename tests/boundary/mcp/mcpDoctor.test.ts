@@ -61,7 +61,7 @@ const cliSession = createCliCommandSession();
 let compileCacheRoot = "";
 let compileCache = "";
 beforeAll(async () => {
-  compileCacheRoot = (await createTestWorkspace("rea-mcp-doctor-compile-"))
+  compileCacheRoot = (await createTestWorkspace("magnt-mcp-doctor-compile-"))
     .root;
   compileCache = join(compileCacheRoot, "node-compile");
 });
@@ -92,12 +92,12 @@ const expectDoctorDeadline = (
   detail: string | undefined,
   milliseconds: number,
 ) => {
-  expect(detail).toContain("REA_MCP_DOCTOR_DEADLINE_MS");
+  expect(detail).toContain("MAGNT_MCP_DOCTOR_DEADLINE_MS");
   expect(detail).toContain(`${String(milliseconds)} ms`);
   expect(detail).toContain("source setting");
-  expect(detail).toMatch(/restart REA/i);
+  expect(detail).toMatch(/restart magnt/i);
   expect(detail).toMatch(/Codex.*startup_timeout_sec.*client guidance/i);
-  expect(detail).toMatch(/REA does not enforce/i);
+  expect(detail).toMatch(/magnt does not enforce/i);
 };
 
 const captureProductionCli = async (
@@ -111,7 +111,7 @@ const captureProductionCli = async (
   }>((finish, reject) => {
     const child = spawn(
       process.execPath,
-      [resolve("scripts/rea.mjs"), ...arguments_],
+      [resolve("scripts/magnt.mjs"), ...arguments_],
       {
         cwd: process.cwd(),
         env: withCompileCache(environment),
@@ -144,7 +144,7 @@ const assertCliCatalogIdentity = async (
 ) => {
   const sessionEnvironment = definedCliEnvironment(
     cliProcessEnvironment(
-      { ...environment, REA_LOG_LEVEL: "silent" },
+      { ...environment, MAGNT_LOG_LEVEL: "silent" },
       compileCache,
     ),
   );
@@ -190,9 +190,9 @@ const catalogProfiles = [
     name: "all families explicitly selected across pages",
     cliParity: true,
     environment: {
-      REA_MCP_TOOL_FAMILIES: TOOL_FAMILY_IDS.join(","),
-      REA_MCP_TOOLS_LIST_PAGE_BYTES: "32768",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: undefined,
+      MAGNT_MCP_TOOL_FAMILIES: TOOL_FAMILY_IDS.join(","),
+      MAGNT_MCP_TOOLS_LIST_PAGE_BYTES: "32768",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: undefined,
     },
     identity: DEFAULT_CATALOG_IDENTITY,
   },
@@ -200,8 +200,8 @@ const catalogProfiles = [
     name: "default",
     cliParity: true,
     environment: {
-      REA_MCP_INPUT_SCHEMA_PROFILE: undefined,
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: undefined,
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: undefined,
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: undefined,
     },
     identity: DEFAULT_CATALOG_IDENTITY,
   },
@@ -209,8 +209,8 @@ const catalogProfiles = [
     name: "spelled compact input and compact output schemas",
     cliParity: true,
     environment: {
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
     },
     identity: createCatalogIdentity({ outputSchemaProfile: "compact" }),
   },
@@ -219,18 +219,18 @@ const catalogProfiles = [
 const withoutOutputProfile = (
   environment: NodeJS.ProcessEnv,
 ): NodeJS.ProcessEnv => {
-  const { REA_MCP_OUTPUT_SCHEMA_PROFILE: _profile, ...rest } = environment;
+  const { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: _profile, ...rest } = environment;
   return rest;
 };
 
 it("recognizes a hot/cold initial catalog and its inventory identity", async () => {
   const result = await runCachedMcpDoctor({
     command: process.execPath,
-    args: [resolve("scripts/rea.mjs"), "mcp"],
+    args: [resolve("scripts/magnt.mjs"), "mcp"],
     cwd: process.cwd(),
     environment: {
       ...withoutOutputProfile(process.env),
-      REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
     },
   });
   expect(result.healthy).toBe(true);
@@ -256,7 +256,7 @@ it("recognizes a hot/cold initial catalog and its inventory identity", async () 
   );
   const environment = {
     ...withoutOutputProfile(process.env),
-    REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
   };
   const identity = progressiveCatalogIdentity(DEFAULT_CATALOG_IDENTITY);
   await assertStatusCatalogIdentity(environment, identity);
@@ -369,7 +369,7 @@ describe("production MCP doctor", () => {
         checks: [{ name: "transport", ok: false }],
       },
       meta: {
-        command: "rea mcp doctor",
+        command: "magnt mcp doctor",
         duration: expect.stringMatching(/^\d+ms$/u),
       },
     });
@@ -380,7 +380,7 @@ describe("production MCP doctor", () => {
     async ({ environment, identity, cliParity }) => {
       const result = await runCachedMcpDoctor({
         command: process.execPath,
-        args: [resolve("scripts/rea.mjs"), "mcp"],
+        args: [resolve("scripts/magnt.mjs"), "mcp"],
         cwd: process.cwd(),
         environment: { ...process.env, ...environment },
       });
@@ -393,7 +393,7 @@ describe("production MCP doctor", () => {
           profiles: {
             tool_catalog: "full",
             input_schema: "compact",
-            output_schema: environment.REA_MCP_OUTPUT_SCHEMA_PROFILE ?? "off",
+            output_schema: environment.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE ?? "off",
           },
           tools_list_json_bytes: expect.any(Number),
         },
@@ -431,12 +431,12 @@ describe("production MCP doctor catalog recovery", () => {
   it("keeps the server's recovery when one tool cannot fit on a page", async () => {
     const report = await runCachedMcpDoctor({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
       cwd: process.cwd(),
       environment: {
         ...process.env,
-        REA_MCP_TOOL_FAMILIES: "session",
-        REA_MCP_TOOLS_LIST_PAGE_BYTES: "128",
+        MAGNT_MCP_TOOL_FAMILIES: "session",
+        MAGNT_MCP_TOOLS_LIST_PAGE_BYTES: "128",
       },
     });
     expect(report.healthy).toBe(false);
@@ -445,10 +445,10 @@ describe("production MCP doctor catalog recovery", () => {
     const detail = report.checks.find(
       ({ name }) => name === "transport",
     )?.detail;
-    expect(detail).toContain("REA_MCP_TOOLS_LIST_PAGE_BYTES");
+    expect(detail).toContain("MAGNT_MCP_TOOLS_LIST_PAGE_BYTES");
     expect(detail).toContain("128 bytes");
     expect(detail).toContain("source setting");
-    expect(detail).toContain("rea mcp doctor --json");
+    expect(detail).toContain("magnt mcp doctor --json");
   });
 
   it.each(["tools/list", "prompts/list"])(
@@ -460,8 +460,8 @@ describe("production MCP doctor catalog recovery", () => {
         cwd: process.cwd(),
         environment: {
           ...process.env,
-          REA_MCP_PROBE_MODE: `page-${method}`,
-          REA_MCP_TOOLS_LIST_PAGE_BYTES: "8192",
+          MAGNT_MCP_PROBE_MODE: `page-${method}`,
+          MAGNT_MCP_TOOLS_LIST_PAGE_BYTES: "8192",
         },
       });
       expect(report.healthy).toBe(false);
@@ -473,10 +473,10 @@ describe("production MCP doctor catalog recovery", () => {
       expect(detail).toContain(method);
       if (method === "tools/list") {
         expect(detail).toContain("64 pages");
-        expect(detail).toContain("REA_MCP_TOOLS_LIST_PAGE_BYTES");
-        expect(detail).toContain("rea mcp doctor --json");
+        expect(detail).toContain("MAGNT_MCP_TOOLS_LIST_PAGE_BYTES");
+        expect(detail).toContain("magnt mcp doctor --json");
       } else {
-        expect(detail).not.toContain("REA_MCP_TOOLS_LIST_PAGE_BYTES");
+        expect(detail).not.toContain("MAGNT_MCP_TOOLS_LIST_PAGE_BYTES");
       }
     },
   );
@@ -493,12 +493,12 @@ describe("production MCP doctor family scopes", () => {
     async ({ families, output, cliParity }) => {
       const environment = {
         ...process.env,
-        REA_MCP_TOOL_FAMILIES: families,
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: output,
+        MAGNT_MCP_TOOL_FAMILIES: families,
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: output,
       };
       const result = await runCachedMcpDoctor({
         command: process.execPath,
-        args: [resolve("scripts/rea.mjs"), "mcp"],
+        args: [resolve("scripts/magnt.mjs"), "mcp"],
         cwd: process.cwd(),
         environment,
       });
@@ -538,9 +538,9 @@ describe("production MCP doctor family scopes", () => {
     async (families) => {
       const result = await runCachedMcpDoctor({
         command: process.execPath,
-        args: [resolve("scripts/rea.mjs"), "mcp"],
+        args: [resolve("scripts/magnt.mjs"), "mcp"],
         cwd: process.cwd(),
-        environment: { ...process.env, REA_MCP_TOOL_FAMILIES: families },
+        environment: { ...process.env, MAGNT_MCP_TOOL_FAMILIES: families },
       });
       expect(result).toMatchObject({
         healthy: false,
@@ -580,9 +580,9 @@ describe("production MCP doctor family scopes", () => {
   it("fails startup instead of misreporting inventory for an invalid scope", async () => {
     const result = await runCachedMcpDoctor({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
       cwd: process.cwd(),
-      environment: { ...process.env, REA_MCP_TOOL_FAMILIES: "session,typo" },
+      environment: { ...process.env, MAGNT_MCP_TOOL_FAMILIES: "session,typo" },
     });
 
     expect(result.healthy).toBe(false);
@@ -592,14 +592,14 @@ describe("production MCP doctor family scopes", () => {
       detail: expect.any(String),
     });
     expect(result.diagnostics?.stderr).toEqual(
-      expect.stringContaining("REA_MCP_TOOL_FAMILIES"),
+      expect.stringContaining("MAGNT_MCP_TOOL_FAMILIES"),
     );
   });
 });
 
 describe("production MCP doctor output", () => {
   it("keeps both structured stdout formats parseable when prompts are not advertised", async () => {
-    const root = await createTestTempDirectory("rea-mcp-doctor-output-");
+    const root = await createTestTempDirectory("magnt-mcp-doctor-output-");
     const directories = {
       home: join(root, "home"),
       config: join(root, "config"),
@@ -615,7 +615,7 @@ describe("production MCP doctor output", () => {
     );
     const environment = {
       ...process.env,
-      REA_MCP_TOOL_FAMILIES: "browser",
+      MAGNT_MCP_TOOL_FAMILIES: "browser",
       HOME: directories.home,
       XDG_CONFIG_HOME: directories.config,
       XDG_DATA_HOME: directories.data,
@@ -638,7 +638,7 @@ describe("production MCP doctor output", () => {
       },
     });
     expect(JSON.parse(jsonl.stdout)).toMatchObject({
-      $rea: "jsonl/v1",
+      $magnt: "jsonl/v1",
       type: "error",
       ok: false,
       result: {
@@ -665,13 +665,13 @@ describe("production MCP doctor output", () => {
       expect(result.exitCode).toBe(1);
       expect(result.output.trimEnd().split("\n")).toHaveLength(1);
       expect(JSON.parse(result.output)).toMatchObject({
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "error",
         result: full
           ? {
               ok: false,
               error: { healthy: false },
-              meta: { command: "rea mcp doctor" },
+              meta: { command: "magnt mcp doctor" },
             }
           : { healthy: false },
       });
@@ -689,7 +689,7 @@ describe("production MCP doctor output", () => {
     );
     expect(result.exitCode).toBe(1);
     expect(JSON.parse(result.output)).toMatchObject({
-      $rea: "jsonl/v1",
+      $magnt: "jsonl/v1",
       type: "error",
       result: { code: "VALIDATION_ERROR" },
     });
@@ -717,7 +717,7 @@ describe("production MCP doctor output", () => {
           packageRoot: process.cwd(),
           stdoutIsTerminal,
         });
-      vi.stubEnv("REA_MCP_PROBE_MODE", "refuse-list");
+      vi.stubEnv("MAGNT_MCP_PROBE_MODE", "refuse-list");
       const [redirected, terminal] = await Promise.all([
         render(false),
         render(true),
@@ -743,13 +743,13 @@ describe("production MCP doctor probe validation", () => {
   it.each([undefined, "compact"] as const)(
     "reports schema-invalid probes and mismatched inventory from the child (output profile %s)",
     async (outputProfile) => {
-      const root = await createTestTempDirectory("rea-mcp-doctor-reply-");
+      const root = await createTestTempDirectory("magnt-mcp-doctor-reply-");
       const snapshotPath = join(root, "reply.json");
       const environment = {
         PATH: process.env.PATH ?? "",
         ...(outputProfile === undefined
           ? {}
-          : { REA_MCP_OUTPUT_SCHEMA_PROFILE: outputProfile }),
+          : { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: outputProfile }),
       };
       const client = new Client(
         { name: "doctor-reply-capture", version: "1" },
@@ -757,7 +757,7 @@ describe("production MCP doctor probe validation", () => {
       );
       const transport = new StdioClientTransport({
         command: process.execPath,
-        args: [resolve("scripts/rea.mjs"), "mcp"],
+        args: [resolve("scripts/magnt.mjs"), "mcp"],
         cwd: process.cwd(),
         env: withCompileCache(environment),
         stderr: "pipe",
@@ -908,7 +908,7 @@ describe("production MCP doctor child lifecycle", () => {
       command: process.execPath,
       args: [resolve("tests/fixtures/mcpDoctorExit.mjs")],
       cwd: process.cwd(),
-      environment: { ...process.env, REA_MCP_DOCTOR_DEADLINE_MS: "2000" },
+      environment: { ...process.env, MAGNT_MCP_DOCTOR_DEADLINE_MS: "2000" },
     });
     expect(result).toMatchObject({
       healthy: false,
@@ -963,7 +963,7 @@ describe("production MCP doctor child lifecycle", () => {
   });
 
   it("applies the configured startup deadline and kills the child", async () => {
-    const root = await createTestTempDirectory("rea-mcp-doctor-");
+    const root = await createTestTempDirectory("magnt-mcp-doctor-");
     const pidPath = join(root, "pid");
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const pending = runCachedMcpDoctor({
@@ -972,8 +972,8 @@ describe("production MCP doctor child lifecycle", () => {
       cwd: process.cwd(),
       environment: {
         ...process.env,
-        REA_MCP_DOCTOR_PID_PATH: pidPath,
-        REA_MCP_DOCTOR_DEADLINE_MS: "60000",
+        MAGNT_MCP_DOCTOR_PID_PATH: pidPath,
+        MAGNT_MCP_DOCTOR_DEADLINE_MS: "60000",
       },
     });
     const pid = await waitFor(async () => {
@@ -986,7 +986,7 @@ describe("production MCP doctor child lifecycle", () => {
     vi.useRealTimers();
     expect(result.healthy).toBe(false);
     expectDoctorDeadline(result.checks[0]?.detail, 60_000);
-    expect(result.checks[0]?.detail).not.toContain("REA_MCP_STARTUP");
+    expect(result.checks[0]?.detail).not.toContain("MAGNT_MCP_STARTUP");
     await expect(waitForExit(pid)).resolves.toBeUndefined();
   });
 });
@@ -999,14 +999,14 @@ describe("production MCP doctor child ownership", () => {
         kindPresent: process.env.HOPPER_TARGET_KIND !== undefined,
         loaderArgsPresent: process.env.HOPPER_LOADER_ARGS_JSON !== undefined,
         caseAliasPresent: process.env.hopper_target_kind !== undefined,
-        callerSetting: process.env.REA_MCP_DOCTOR_FIXTURE_SENTINEL,
+        callerSetting: process.env.MAGNT_MCP_DOCTOR_FIXTURE_SENTINEL,
       }));`,
       {
         HOPPER_TARGET_PATH: "/fixture/ambient-target",
         HOPPER_TARGET_KIND: "database",
         HOPPER_LOADER_ARGS_JSON: '["fixture-loader"]',
         hopper_target_kind: "caller-case-alias",
-        REA_MCP_DOCTOR_FIXTURE_SENTINEL: "preserved",
+        MAGNT_MCP_DOCTOR_FIXTURE_SENTINEL: "preserved",
       },
     );
     expect(result.healthy).toBe(false);
@@ -1025,7 +1025,9 @@ describe("production MCP doctor child ownership", () => {
   ])(
     "stops a descendant %s that outlives the launcher",
     async (_case, detached) => {
-      const root = await createTestTempDirectory("rea-mcp-doctor-descendant-");
+      const root = await createTestTempDirectory(
+        "magnt-mcp-doctor-descendant-",
+      );
       const pidPath = join(root, "pids.json");
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
       const pending = runCachedMcpDoctor({
@@ -1034,9 +1036,9 @@ describe("production MCP doctor child ownership", () => {
         cwd: process.cwd(),
         environment: {
           ...process.env,
-          REA_MCP_DOCTOR_PID_PATH: pidPath,
-          REA_MCP_DOCTOR_DESCENDANT_DETACHED: detached,
-          REA_MCP_DOCTOR_DEADLINE_MS: "60000",
+          MAGNT_MCP_DOCTOR_PID_PATH: pidPath,
+          MAGNT_MCP_DOCTOR_DESCENDANT_DETACHED: detached,
+          MAGNT_MCP_DOCTOR_DEADLINE_MS: "60000",
         },
       });
       const pids = await waitFor(async () => {
@@ -1060,7 +1062,7 @@ describe("production MCP doctor child ownership", () => {
 
 describe("production MCP doctor request-flow deadline", () => {
   it("names the applied deadline when binary_session exceeds it after the catalog", async () => {
-    const root = await createTestTempDirectory("rea-mcp-doctor-session-");
+    const root = await createTestTempDirectory("magnt-mcp-doctor-session-");
     const readyPath = join(root, "ready");
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const pending = runCachedMcpDoctor({
@@ -1069,9 +1071,9 @@ describe("production MCP doctor request-flow deadline", () => {
       cwd: process.cwd(),
       environment: {
         ...process.env,
-        REA_MCP_PROBE_MODE: "hang-on-call",
-        REA_MCP_PROBE_READY_PATH: readyPath,
-        REA_MCP_DOCTOR_DEADLINE_MS: "60000",
+        MAGNT_MCP_PROBE_MODE: "hang-on-call",
+        MAGNT_MCP_PROBE_READY_PATH: readyPath,
+        MAGNT_MCP_DOCTOR_DEADLINE_MS: "60000",
       },
     });
     await waitFor(async () => {
@@ -1086,7 +1088,7 @@ describe("production MCP doctor request-flow deadline", () => {
     );
     expect(requestFlow?.ok).toBe(false);
     expectDoctorDeadline(requestFlow?.detail, 60_000);
-    expect(requestFlow?.detail).not.toContain("REA_MCP_STARTUP");
+    expect(requestFlow?.detail).not.toContain("MAGNT_MCP_STARTUP");
   });
 
   it.each([
@@ -1110,9 +1112,9 @@ describe("production MCP doctor request-flow deadline", () => {
         cwd: process.cwd(),
         environment: {
           ...process.env,
-          REA_MCP_PROBE_MODE: mode,
-          REA_MCP_PROBE_ERROR_MESSAGE: message,
-          REA_MCP_DOCTOR_DEADLINE_MS: "5000",
+          MAGNT_MCP_PROBE_MODE: mode,
+          MAGNT_MCP_PROBE_ERROR_MESSAGE: message,
+          MAGNT_MCP_DOCTOR_DEADLINE_MS: "5000",
         },
       });
       expect(result.server).toEqual({
@@ -1128,7 +1130,7 @@ describe("production MCP doctor request-flow deadline", () => {
       const refusal = result.checks.find(({ name }) => name === failedCheck);
       expect(refusal?.ok).toBe(false);
       expect(refusal?.detail).toContain(message);
-      expect(refusal?.detail).not.toContain("REA_MCP_DOCTOR_DEADLINE_MS");
+      expect(refusal?.detail).not.toContain("MAGNT_MCP_DOCTOR_DEADLINE_MS");
     },
   );
 
@@ -1139,20 +1141,22 @@ describe("production MCP doctor request-flow deadline", () => {
       cwd: process.cwd(),
       environment: {
         ...process.env,
-        REA_MCP_INITIALIZE_BUDGET_MS: "0",
-        REA_MCP_DOCTOR_DEADLINE_MS: "0",
+        MAGNT_MCP_INITIALIZE_BUDGET_MS: "0",
+        MAGNT_MCP_DOCTOR_DEADLINE_MS: "0",
       },
     });
     expect(result.healthy).toBe(false);
     expect(result.server).toBeNull();
     expect(result.checks.map(({ name }) => name)).toEqual([
-      "REA_MCP_INITIALIZE_BUDGET_MS",
-      "REA_MCP_DOCTOR_DEADLINE_MS",
+      "MAGNT_MCP_INITIALIZE_BUDGET_MS",
+      "MAGNT_MCP_DOCTOR_DEADLINE_MS",
     ]);
     const budgetRange = `from ${String(MCP_PHASE_BUDGET_FLOOR_MS)} to ${String(MAX_NODE_TIMER_DELAY_MS)} ms`;
-    expect(result.checks[0]?.detail).toContain("REA_MCP_INITIALIZE_BUDGET_MS");
+    expect(result.checks[0]?.detail).toContain(
+      "MAGNT_MCP_INITIALIZE_BUDGET_MS",
+    );
     expect(result.checks[0]?.detail).toContain(budgetRange);
-    expect(result.checks[1]?.detail).toContain("REA_MCP_DOCTOR_DEADLINE_MS");
+    expect(result.checks[1]?.detail).toContain("MAGNT_MCP_DOCTOR_DEADLINE_MS");
     expect(result.checks[1]?.detail).toContain(budgetRange);
   });
 });
@@ -1161,7 +1165,7 @@ const runNoisyDoctorChild = async (
   body: string,
   environment: NodeJS.ProcessEnv = {},
 ) => {
-  const root = await createTestTempDirectory("rea-mcp-doctor-stderr-");
+  const root = await createTestTempDirectory("magnt-mcp-doctor-stderr-");
   const scriptPath = join(root, "noisy.mjs");
   await writeFile(scriptPath, body);
   return runCachedMcpDoctor({
@@ -1170,7 +1174,7 @@ const runNoisyDoctorChild = async (
     cwd: root,
     environment: {
       ...process.env,
-      REA_MCP_DOCTOR_DEADLINE_MS: "5000",
+      MAGNT_MCP_DOCTOR_DEADLINE_MS: "5000",
       ...environment,
     },
   });

@@ -60,8 +60,8 @@ const fixture = async (
   const root = await createTestTempDirectory(prefix);
   const kuna = await writeFakeKuna(root, behavior);
   const installed = await inspectKunaInstallation({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
     ...options.environment,
   });
   if (!installed.ok) throw new Error(installed.error.reason);
@@ -245,7 +245,7 @@ it("publishes a verified export and serves later requests from the cache", async
         },
       ],
     },
-    { environment: { REA_KUNA_JOBS: "1" } },
+    { environment: { MAGNT_KUNA_JOBS: "1" } },
   );
   const input = await target("program");
 
@@ -772,7 +772,7 @@ it("applies one deadline to the inventory and the export together", async () => 
   const { kuna, installation, cacheRoot, cache, target } = await fixture(
     "rea-kuna-timeout-",
     { project: "hang" },
-    { environment: { REA_KUNA_PROJECT_TIMEOUT_MS: "800" } },
+    { environment: { MAGNT_KUNA_PROJECT_TIMEOUT_MS: "800" } },
   );
 
   const result = await cache.build(
@@ -965,7 +965,7 @@ it("refuses an export larger than the whole cache may hold", async () => {
       reportedLimits: { cache_max_bytes: 4096 },
       limit: {
         control_kind: "environment",
-        environment: "REA_KUNA_CACHE_MAX_BYTES",
+        environment: "MAGNT_KUNA_CACHE_MAX_BYTES",
         effective_value: 4096,
         applies_at: "next_startup",
       },
@@ -1306,7 +1306,7 @@ it.each(["missing", "corrupt"])(
       "rea-kuna-cache-input-",
       {},
       {
-        environment: { REA_KUNA_CACHE_DIR: selected },
+        environment: { MAGNT_KUNA_CACHE_DIR: selected },
       },
     );
     const input = await target("program");

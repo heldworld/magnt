@@ -77,9 +77,9 @@ exit 1
       if (adapter === "cli") {
         const output = await execFileOutput(
           process.execPath,
-          ["scripts/rea.mjs", ...scenario.argv],
+          ["scripts/magnt.mjs", ...scenario.argv],
           {
-            env: { ...process.env, REA_ADB_PATH: binary },
+            env: { ...process.env, MAGNT_ADB_PATH: binary },
             timeout: 20_000,
             stopSignal: "SIGTERM",
             maxBuffer: 1024 * 1024,
@@ -98,7 +98,7 @@ exit 1
           },
           {
             adbDeviceAnalysis: new AdbProvider({
-              environment: { REA_ADB_PATH: binary },
+              environment: { MAGNT_ADB_PATH: binary },
             }),
           },
         );

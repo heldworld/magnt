@@ -16,7 +16,7 @@ export const browserScenarioReferences = (
     },
     actions: [{ step_id: "wait", action: "wait_for_timeout", duration_ms: 1 }],
     secrets: [
-      { secret_id: "token", environment_variable: "REA_REFERENCE_FIXTURE" },
+      { secret_id: "token", environment_variable: "MAGNT_REFERENCE_FIXTURE" },
     ],
     storage: {
       cookies:

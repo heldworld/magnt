@@ -485,15 +485,15 @@ it("checks shell, hook and CSS notes without treating script or stylesheet data 
   ]);
 });
 
-it("recognizes Ghidra category headers only on REA scripts", async () => {
+it("recognizes Ghidra category headers only on magnt scripts", async () => {
   const root = await fixture();
   const bridge = "bridge/ghidra/ReaGhidraBridge.java";
   const probe = "tests/conformance/ghidra/ReaDecodeProbe.java";
   await mkdir(join(root, "bridge/ghidra"), { recursive: true });
   await mkdir(join(root, "tests/conformance/ghidra"), { recursive: true });
-  await writeFile(join(root, bridge), "// @category REA\n// note\n");
-  await writeFile(join(root, probe), "//@category REA Verification\n");
-  await writeFile(join(root, "Other.java"), "// @category REA\n");
+  await writeFile(join(root, bridge), "// @category magnt\n// note\n");
+  await writeFile(join(root, probe), "//@category magnt Verification\n");
+  await writeFile(join(root, "Other.java"), "// @category magnt\n");
   await workflowGit(root, ["add", "."]);
   await workflowGit(root, ["commit", "-qm", "record script categories"]);
   const { stdout } = await lint(root, "--audit", bridge, probe, "Other.java");

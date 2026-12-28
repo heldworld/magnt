@@ -1,5 +1,5 @@
 import {
-  REA_MCP_META_KEY,
+  MAGNT_MCP_META_KEY,
   type ToolContract,
   type ToolFamilyMeta,
 } from "../contracts/toolContractTypes.js";
@@ -54,7 +54,7 @@ const registrationOptions = <
     annotations: contract.annotations,
     ...(family === undefined
       ? {}
-      : { _meta: { [REA_MCP_META_KEY]: { family } } }),
+      : { _meta: { [MAGNT_MCP_META_KEY]: { family } } }),
   };
 };
 

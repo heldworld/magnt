@@ -690,10 +690,10 @@ describe("adjustInstalledDesktopText", () => {
       value: entry("env APP_MODE=desktop /opt/app/app --no-sandbox %U"),
     });
     expect(
-      adjustInstalledDesktopText(entry('"/opt/REA App/typora" %U'), true),
+      adjustInstalledDesktopText(entry('"/opt/magnt App/typora" %U'), true),
     ).toEqual({
       ok: true,
-      value: entry('"/opt/REA App/typora" --no-sandbox %U'),
+      value: entry('"/opt/magnt App/typora" --no-sandbox %U'),
     });
   });
 
@@ -737,7 +737,7 @@ describe("installLimitations", () => {
       ...typora([repository()]),
       missing_libraries: ["libfoo.so.1"],
       uninstallable_library_packages: ["libppa1"],
-      library_packages_reason: "REA stopped after 512 libraries",
+      library_packages_reason: "magnt stopped after 512 libraries",
     };
     const install = exportInstall(installed, "typora", "arm64");
     if (!install.ok) throw new Error(install.error.reason);
@@ -753,7 +753,7 @@ describe("installLimitations", () => {
       "only the capture host's architecture, arm64",
     );
     expect(limitations).toContain(
-      "REA stopped after 512 libraries; not found on the capture host: libfoo.so.1; in packages neither the Ubuntu 24.04 archive nor a declared repository offers: libppa1",
+      "magnt stopped after 512 libraries; not found on the capture host: libfoo.so.1; in packages neither the Ubuntu 24.04 archive nor a declared repository offers: libppa1",
     );
     expect(limitations).toContain("Chromium's sandbox is off");
   });

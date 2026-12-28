@@ -28,8 +28,10 @@ const openHttp = async (
       XDG_CACHE_HOME: join(root, "cache"),
       XDG_DATA_HOME: join(root, "data"),
       NODE_OPTIONS: "--max-old-space-size=3072",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
-      ...(maximum === undefined ? {} : { REA_MCP_MAX_INPUT_ELEMENTS: maximum }),
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+      ...(maximum === undefined
+        ? {}
+        : { MAGNT_MCP_MAX_INPUT_ELEMENTS: maximum }),
     },
   );
   const client = new Client(

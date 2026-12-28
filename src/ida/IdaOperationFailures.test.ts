@@ -527,7 +527,7 @@ describe("headless IDA procedure lookup failures", () => {
           "search_procedures or list_procedures",
         );
         expect(projected.remediation.action).not.toMatch(
-          /\bCLI\b|\brea \b|MCP/u,
+          /\bCLI\b|`magnt \b|MCP/u,
         );
         expect(projected).toMatchObject({
           code: "invalid_request",

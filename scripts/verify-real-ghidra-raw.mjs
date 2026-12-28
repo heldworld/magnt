@@ -65,24 +65,25 @@ const bytes = Buffer.from("1eff2fe1", "hex"); // ARM little-endian bx lr.
 const sha256 = createHash("sha256").update(bytes).digest("hex");
 const path = join(workspace, "image.bin");
 await writeFile(path, bytes);
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const env = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   TMPDIR: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_PROCESS_RUN_ID: run.run_id,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
   GHIDRA_INSTALL_DIR: process.env.GHIDRA_INSTALL_DIR,
-  ...(process.env.REA_MCP_INPUT_SCHEMA_PROFILE === undefined
+  ...(process.env.MAGNT_MCP_INPUT_SCHEMA_PROFILE === undefined
     ? {}
     : {
-        REA_MCP_INPUT_SCHEMA_PROFILE: process.env.REA_MCP_INPUT_SCHEMA_PROFILE,
+        MAGNT_MCP_INPUT_SCHEMA_PROFILE:
+          process.env.MAGNT_MCP_INPUT_SCHEMA_PROFILE,
       }),
-  ...(process.env.REA_MCP_OUTPUT_SCHEMA_PROFILE === undefined
+  ...(process.env.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE === undefined
     ? {}
     : {
-        REA_MCP_OUTPUT_SCHEMA_PROFILE:
-          process.env.REA_MCP_OUTPUT_SCHEMA_PROFILE,
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE:
+          process.env.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE,
       }),
   ...(process.env.JAVA_HOME === undefined
     ? {}
@@ -90,11 +91,11 @@ const env = {
   ...(process.env.GHIDRA_HEADLESS_MAXMEM === undefined
     ? {}
     : { GHIDRA_HEADLESS_MAXMEM: process.env.GHIDRA_HEADLESS_MAXMEM }),
-  ...(process.env.REA_GHIDRA_DISABLED_ANALYZERS === undefined
+  ...(process.env.MAGNT_GHIDRA_DISABLED_ANALYZERS === undefined
     ? {}
     : {
-        REA_GHIDRA_DISABLED_ANALYZERS:
-          process.env.REA_GHIDRA_DISABLED_ANALYZERS,
+        MAGNT_GHIDRA_DISABLED_ANALYZERS:
+          process.env.MAGNT_GHIDRA_DISABLED_ANALYZERS,
       }),
 };
 const commands = await createVerifierCommands();
@@ -789,7 +790,7 @@ async function verifyCrossBlockProject(target, targetSha256) {
     args: [entrypoint, "mcp"],
     env: {
       ...env,
-      REA_GHIDRA_PROJECT_PATH: join(projectDirectory, "Boundary.gpr"),
+      MAGNT_GHIDRA_PROJECT_PATH: join(projectDirectory, "Boundary.gpr"),
     },
     stderr: "pipe",
   });

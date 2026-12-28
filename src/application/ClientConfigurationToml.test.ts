@@ -45,7 +45,7 @@ describe("serializeCodexConfiguration", () => {
       "# Top user comment",
       'model = "o3"',
       "",
-      '[mcp_servers."rea.env"]',
+      '[mcp_servers."magnt.env"]',
       'command = "other"',
       "",
       `[mcp_servers.${KEY}]`,
@@ -60,15 +60,15 @@ describe("serializeCodexConfiguration", () => {
     const updated = {
       model: "o3",
       mcp_servers: {
-        "rea.env": { command: "other" },
-        [KEY]: { command: "npx", args: ["-y", "rea-agents@latest", "mcp"] },
+        "magnt.env": { command: "other" },
+        [KEY]: { command: "npx", args: ["-y", "magnt@latest", "mcp"] },
         other: { command: "keep-me" },
       },
     };
 
     const first = serializeCodexConfiguration(updated, original);
     expect(first).toContain("# Top user comment");
-    expect(first).toContain('[mcp_servers."rea.env"]');
+    expect(first).toContain('[mcp_servers."magnt.env"]');
     expect(first).toContain('command = "keep-me"');
     expect(parseClientToml(first)).toEqual(updated);
 
@@ -76,7 +76,7 @@ describe("serializeCodexConfiguration", () => {
     expect(second).toBe(first);
   });
 
-  it("removes the REA server section cleanly while preserving other settings", () => {
+  it("removes the magnt server section cleanly while preserving other settings", () => {
     const original = [
       "# Keep comment",
       "retries = 3",
@@ -94,7 +94,7 @@ describe("serializeCodexConfiguration", () => {
   it("serializes from scratch when original text is absent or blank", () => {
     const doc = {
       mcp_servers: {
-        [KEY]: { command: "npx", args: ["rea-agents", "mcp"] },
+        [KEY]: { command: "npx", args: ["magnt", "mcp"] },
       },
     };
     const fromUndefined = serializeCodexConfiguration(doc, undefined);
@@ -105,7 +105,7 @@ describe("serializeCodexConfiguration", () => {
 });
 
 describe("serializeGrokConfiguration", () => {
-  it("updates the REA server section while preserving unrelated Grok sections", () => {
+  it("updates the magnt server section while preserving unrelated Grok sections", () => {
     const original = [
       "# Grok config",
       'theme = "dark"',
@@ -119,7 +119,7 @@ describe("serializeGrokConfiguration", () => {
       theme: "dark",
       mcp_servers: {
         custom: { command: "custom-mcp" },
-        [KEY]: { command: "npx", args: ["rea-agents", "mcp"] },
+        [KEY]: { command: "npx", args: ["magnt", "mcp"] },
       },
     };
 
@@ -131,7 +131,7 @@ describe("serializeGrokConfiguration", () => {
   it("serializes a fresh document when original text is undefined", () => {
     const doc = {
       mcp_servers: {
-        [KEY]: { command: "npx", args: ["rea-agents", "mcp"] },
+        [KEY]: { command: "npx", args: ["magnt", "mcp"] },
       },
     };
     expect(parseClientToml(serializeGrokConfiguration(doc, undefined))).toEqual(

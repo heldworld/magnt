@@ -26,9 +26,9 @@ it("retains raw uImage name bytes and extracts the stored payload and both parts
   });
   await writeFile(path, bytes);
   const { call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "session,artifact",
-    REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-    REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_TOOL_FAMILIES: "session,artifact",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
   });
   const opened = await callOk(call, "open_binary", { path });
   onTestFinished(async () => {

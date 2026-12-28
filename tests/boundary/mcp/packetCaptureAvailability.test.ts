@@ -23,7 +23,7 @@ const packetCaptureAvailability = async (
   const { client } = await createApplicationMcpHarness({
     session,
     serverOptions: {
-      environment: { ...environment, REA_MCP_OUTPUT_SCHEMA_PROFILE: "off" },
+      environment: { ...environment, MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off" },
     },
     clientIdentity: { name: "packet-capture-availability", version: "1" },
   });
@@ -61,26 +61,26 @@ it.runIf(linux)(
 );
 
 it.runIf(linux)(
-  "reports packet tools available for an absolute REA_TSHARK_COMMAND",
+  "reports packet tools available for an absolute MAGNT_TSHARK_COMMAND",
   async () => {
     const bin = await executableTshark("rea-packet-absolute-");
     expect(
       await packetCaptureAvailability({
         PATH: "",
-        REA_TSHARK_COMMAND: join(bin, "tshark"),
+        MAGNT_TSHARK_COMMAND: join(bin, "tshark"),
       }),
     ).toMatchObject({ available: true, reason: "available" });
   },
 );
 
 it.runIf(linux)(
-  "reports packet tools missing for a relative REA_TSHARK_COMMAND even when PATH holds TShark",
+  "reports packet tools missing for a relative MAGNT_TSHARK_COMMAND even when PATH holds TShark",
   async () => {
     const bin = await executableTshark("rea-packet-relative-");
     expect(
       await packetCaptureAvailability({
         PATH: bin,
-        REA_TSHARK_COMMAND: "bin/tshark",
+        MAGNT_TSHARK_COMMAND: "bin/tshark",
       }),
     ).toMatchObject({ available: false, reason: "provider_missing" });
   },
@@ -148,7 +148,7 @@ it.skipIf(process.platform === "win32")(
       session,
       serverOptions: {
         host: SIMULATED_LINUX_X64,
-        environment: { PATH: bin, REA_MCP_OUTPUT_SCHEMA_PROFILE: "off" },
+        environment: { PATH: bin, MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off" },
       },
       clientIdentity: { name: "packet-capture-lazy", version: "1" },
     });
@@ -201,8 +201,8 @@ it("skips tshark PATH probing when artifact tools are not advertised or availabi
       host: SIMULATED_LINUX_X64,
       environment: {
         PATH: "/nonexistent-rea-probe-path",
-        REA_MCP_TOOL_FAMILIES: "session",
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+        MAGNT_MCP_TOOL_FAMILIES: "session",
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
       },
     },
     clientIdentity: { name: "packet-capture-unadvertised", version: "1" },
@@ -220,7 +220,7 @@ it("skips tshark PATH probing when artifact tools are not advertised or availabi
       host: SIMULATED_LINUX_X64,
       environment: {
         PATH: "/nonexistent-rea-probe-path",
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
       },
       availabilityPolicy: () => ({
         processCaptureEnabled: true,

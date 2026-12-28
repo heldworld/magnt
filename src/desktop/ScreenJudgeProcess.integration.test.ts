@@ -25,7 +25,7 @@ it.skipIf(process.platform === "win32")(
     );
     const judge = new ScreenJudgeProcess({
       ...process.env,
-      REA_AGENT_ENV_COMMAND: runner,
+      MAGNT_AGENT_ENV_COMMAND: runner,
     });
     expect(
       await judge.judge(
@@ -57,7 +57,7 @@ it.skipIf(process.platform === "win32")(
     );
     const judge = new ScreenJudgeProcess({
       ...process.env,
-      REA_AGENT_ENV_COMMAND: runner,
+      MAGNT_AGENT_ENV_COMMAND: runner,
     });
     const controller = new AbortController();
     const running = judge.judge(

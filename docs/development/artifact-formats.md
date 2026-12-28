@@ -4,7 +4,7 @@ This guide covers adding a file format that `inspect_artifact` recognizes and
 `extract_artifact` can extract, such as a firmware image, a ROM, or a compiled
 program container. Read it with the [tool design guide](tool-design.md) and the
 [testing guide](testing.md). Format inspection and ordinary extraction are in
-[contribution scope](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#contribution-scope); decrypting or
+[contribution scope](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#contribution-scope); decrypting or
 otherwise recovering protected content is not, and needs a maintainer decision
 first.
 
@@ -13,11 +13,11 @@ first.
 Most formats are a container whose root has header facts and whose entries
 are regions of the file. Pick the reader base from what the entries are:
 
-| Entries are                                                    | Use                                                                                                 |
-| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Byte ranges stored in the file                                 | `PositionalArtifactReader`; nothing is retained, and entries marked `encrypted` are refused on open |
-| Bytes REA decodes, such as decompressed or de-interleaved data | `DecodedRegionArtifactReader`; the whole file is buffered under a fixed ceiling                     |
-| Nothing to list; a dedicated tool reads the file               | A standalone format in `STANDALONE_ARTIFACT_FORMATS`, routed to that tool                           |
+| Entries are                                                      | Use                                                                                                 |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Byte ranges stored in the file                                   | `PositionalArtifactReader`; nothing is retained, and entries marked `encrypted` are refused on open |
+| Bytes magnt decodes, such as decompressed or de-interleaved data | `DecodedRegionArtifactReader`; the whole file is buffered under a fixed ceiling                     |
+| Nothing to list; a dedicated tool reads the file                 | A standalone format in `STANDALONE_ARTIFACT_FORMATS`, routed to that tool                           |
 
 Start from the nearest existing format of the same shape. Image4 and Nintendo
 DS are positional readers; bFLT, UF2 and SWF decode regions.

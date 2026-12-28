@@ -204,7 +204,7 @@ describe("captureDesktopApplication refusals", () => {
     expect(
       await captureRefusal(
         request(output),
-        host({ ...environment, REA_XPROP_COMMAND: "/missing/xprop" }),
+        host({ ...environment, MAGNT_XPROP_COMMAND: "/missing/xprop" }),
       ),
     ).toMatchObject({ details: { reason: "executable_missing" } });
     expect(
@@ -1031,7 +1031,7 @@ it.skipIf(process.platform === "win32" || process.getuid?.() === 0).for([
           ...host({
             HOME: home,
             DISPLAY: ":controlled",
-            REA_XPROP_COMMAND: process.execPath,
+            MAGNT_XPROP_COMMAND: process.execPath,
           }),
           report: async (message) => {
             if (message.startsWith("Recording the starting state")) {

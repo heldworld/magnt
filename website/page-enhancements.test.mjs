@@ -71,7 +71,7 @@ await test(
       requestAnimationFrame: (callback) => callback(),
       scrollY: 0,
       innerHeight: 800,
-      location: { hash: "", href: "https://rea.tools/guide/" },
+      location: { hash: "", href: "https://example.org/guide/" },
       history: { replaceState: t.mock.fn() },
     };
     const saved = { document: globalThis.document, window: globalThis.window };
@@ -111,7 +111,7 @@ await test(
     assert.equal(toast.textContent, "Link added to address bar");
     assert.equal(
       window.history.replaceState.mock.calls[0].arguments[2],
-      "https://rea.tools/guide/#alpha",
+      "https://example.org/guide/#alpha",
     );
   },
 );

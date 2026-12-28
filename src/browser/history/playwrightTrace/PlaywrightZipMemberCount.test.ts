@@ -59,7 +59,7 @@ it("returns an invalid member-count seed as a configuration result", async () =>
   const resources = closedAfterTest(new ArtifactResourceScope());
   const result = await new PlaywrightTraceDecoder(resources, {
     ...process.env,
-    REA_ARTIFACT_MEMBER_COUNT: "not-a-count",
+    MAGNT_ARTIFACT_MEMBER_COUNT: "not-a-count",
   }).inspect(path, playwrightTraceLimits());
   expect(result.ok).toBe(false);
   if (result.ok) return;

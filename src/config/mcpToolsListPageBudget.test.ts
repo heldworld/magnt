@@ -5,7 +5,7 @@ import {
 } from "../../tests/support/expectResultValue.js";
 import { parseMcpToolsListPageBudget } from "./mcpToolsListPageBudget.js";
 
-const setting = "REA_MCP_TOOLS_LIST_PAGE_BYTES";
+const setting = "MAGNT_MCP_TOOLS_LIST_PAGE_BYTES";
 
 it.each([
   [undefined, 917_504, "default"],

@@ -14,15 +14,15 @@ import {
 import { completeEvidenceClient } from "./lib/complete-evidence.mjs";
 
 const execute = promisify(execFile);
-const bin = process.env.REA_WABT_BIN_DIRECTORY;
+const bin = process.env.MAGNT_WABT_BIN_DIRECTORY;
 if (!isAbsolute(bin ?? ""))
-  throw new Error("Supply absolute REA_WABT_BIN_DIRECTORY with WABT 1.0.42");
+  throw new Error("Supply absolute MAGNT_WABT_BIN_DIRECTORY with WABT 1.0.42");
 const rootFixture = await VerifierFixture.open({
   prefix: "rea-wasm-interface-real-",
   private: false,
 });
 const root = rootFixture.path;
-const cli = resolve("scripts/rea.mjs");
+const cli = resolve("scripts/magnt.mjs");
 const environment = { ...process.env };
 const command = async (file, args) =>
   (

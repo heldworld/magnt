@@ -15,7 +15,7 @@ cliTest.for(["", " \t "])(
         }),
         "--json",
       ],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(response.exitCode).toBe(1);
     expect(response.json).toMatchObject({

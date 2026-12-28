@@ -11,7 +11,7 @@ assert.equal(process.platform, "android", "Run this verifier inside Termux");
 assert.equal(process.env.PLAYWRIGHT_BROWSERS_PATH, undefined);
 const { stdout: doctorOutput } = await execute(
   process.execPath,
-  ["scripts/rea.mjs", "mcp", "doctor", "--format", "json"],
+  ["scripts/magnt.mjs", "mcp", "doctor", "--format", "json"],
   { timeout: 120_000, maxBuffer: 8 * 1024 * 1024 },
 );
 assert.equal(JSON.parse(doctorOutput).healthy, true, doctorOutput);
@@ -46,7 +46,7 @@ try {
   const { stdout } = await execute(
     process.execPath,
     [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       ...(await completeEvidenceCliArguments([
         "capture-browser-scenario",
         JSON.stringify(scenario),

@@ -14,7 +14,7 @@ public final class ReaAnalyzerSubOptionAtomicityProbe extends HeadlessScript {
         } catch (Exception failure) {
             for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
                 String message = cause.getMessage();
-                if (message != null && message.contains("REA setting rejected: ")) refusal = message;
+                if (message != null && message.contains("magnt setting rejected: ")) refusal = message;
             }
             if (refusal == null) throw failure;
         }
@@ -24,6 +24,6 @@ public final class ReaAnalyzerSubOptionAtomicityProbe extends HeadlessScript {
         if (!arguments[2].equals(value)) {
             throw new IllegalStateException("Refused file changed " + arguments[1] + " to " + value);
         }
-        println("REA_ANALYZER_SUB_OPTION_UNCHANGED " + arguments[1] + "=" + value);
+        println("MAGNT_ANALYZER_SUB_OPTION_UNCHANGED " + arguments[1] + "=" + value);
     }
 }

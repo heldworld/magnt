@@ -14,7 +14,7 @@ import { join, resolve } from "node:path";
 import { VerifierFixture } from "./lib/verifier-fixture.mjs";
 import { completeEvidenceClient } from "./lib/complete-evidence.mjs";
 
-const cli = resolve("scripts/rea.mjs");
+const cli = resolve("scripts/magnt.mjs");
 const runCli = async (...arguments_) => {
   const { stdout } = await commands.exec(
     process.execPath,
@@ -65,7 +65,7 @@ await withVerifierCleanup(async () => {
   assert.equal(
     discovery.discovery_status,
     "sessions_found",
-    "Open upstream Cutter with the REA plugin before running this smoke test.",
+    "Open upstream Cutter with the magnt plugin before running this smoke test.",
   );
   assert.ok(discovery.sessions.length > 0);
   const session = discovery.sessions[0];
@@ -74,9 +74,11 @@ await withVerifierCleanup(async () => {
     session.cutter_version,
     "The upstream Cutter API did not report its version.",
   );
-  if (process.env.REA_CUTTER_EXPECTED_VERSION !== undefined)
+  if (process.env.MAGNT_CUTTER_EXPECTED_VERSION !== undefined)
     assert.ok(
-      session.cutter_version.includes(process.env.REA_CUTTER_EXPECTED_VERSION),
+      session.cutter_version.includes(
+        process.env.MAGNT_CUTTER_EXPECTED_VERSION,
+      ),
       "The live Cutter version did not match the configured version.",
     );
   assert.ok(

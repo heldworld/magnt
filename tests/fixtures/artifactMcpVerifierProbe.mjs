@@ -104,12 +104,12 @@ async function reconnect() {
     const transport = await createOwnedMcpStdioTransport({
       command: process.execPath,
       arguments: [
-        fileURLToPath(new URL("../../scripts/rea.mjs", import.meta.url)),
+        fileURLToPath(new URL("../../scripts/magnt.mjs", import.meta.url)),
         "mcp",
       ],
       hostEnvironment: {
         PATH: process.env.PATH ?? "/usr/bin:/bin",
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
       },
       expectedCommand: null,
     });

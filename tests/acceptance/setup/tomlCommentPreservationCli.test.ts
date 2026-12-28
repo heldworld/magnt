@@ -17,16 +17,16 @@ const scenarios = [
       "# root explanation",
       'model = "x" # inline model note',
       "",
-      "# about rea",
-      "[mcp_servers.rea]",
-      "# inside the rea table",
+      "# about magnt",
+      "[mcp_servers.magnt]",
+      "# inside the magnt table",
       'command = "npx"',
-      'args = ["-y", "rea-agents@6.1.0", "mcp"]',
+      'args = ["-y", "magnt@6.1.0", "mcp"]',
       "",
-      "# between rea and its environment",
-      "[mcp_servers.rea.env]",
+      "# between magnt and its environment",
+      "[mcp_servers.magnt.env]",
       'OLD = "value"',
-      "# after the rea environment",
+      "# after the magnt environment",
       "",
       "# about the other server",
       "[mcp_servers.other]",
@@ -38,10 +38,10 @@ const scenarios = [
     comments: [
       "# root explanation",
       'model = "x" # inline model note',
-      "# about rea",
-      "# inside the rea table",
-      "# between rea and its environment",
-      "# after the rea environment",
+      "# about magnt",
+      "# inside the magnt table",
+      "# between magnt and its environment",
+      "# after the magnt environment",
       "# about the other server",
       'command = "other" # other inline note',
       "# trailing note about the file",
@@ -52,13 +52,13 @@ const scenarios = [
     path: ".codex/config.toml",
     unrelated: {},
     original: [
-      "# about rea",
-      "[mcp_servers.rea]",
+      "# about magnt",
+      "[mcp_servers.magnt]",
       'command = "npx"',
-      'args = ["-y", "rea-agents@6.1.0", "mcp"]',
+      'args = ["-y", "magnt@6.1.0", "mcp"]',
       "# trailing note without a line break",
     ].join("\n"),
-    comments: ["# about rea", "# trailing note without a line break"],
+    comments: ["# about magnt", "# trailing note without a line break"],
   },
 ] as const;
 
@@ -98,10 +98,12 @@ cliTest(
       const text = await readFile(path, "utf8");
       configured.push({ path, text });
       for (const comment of comments) expect(text, path).toContain(comment);
-      expect(text, path).not.toContain("rea-agents@6.1.0");
+      expect(text, path).not.toContain("magnt@6.1.0");
       expect(unrelatedValues(text), path).toEqual(unrelated);
-      expect(parseToml(text), path).toHaveProperty("mcp_servers.rea.command");
-      expect(await readFile(`${path}.rea.backup`, "utf8"), path).toBe(original);
+      expect(parseToml(text), path).toHaveProperty("mcp_servers.magnt.command");
+      expect(await readFile(`${path}.magnt.backup`, "utf8"), path).toBe(
+        original,
+      );
     }
 
     await setup.expectNoNewActions();
@@ -112,7 +114,7 @@ cliTest(
     for (const { path, comments, unrelated } of configs) {
       const text = await readFile(path, "utf8");
       for (const comment of comments) expect(text, path).toContain(comment);
-      expect(parseToml(text), path).not.toHaveProperty("mcp_servers.rea");
+      expect(parseToml(text), path).not.toHaveProperty("mcp_servers.magnt");
       expect(unrelatedValues(text), path).toEqual(unrelated);
       expect(text.endsWith("\n"), path).toBe(true);
     }
@@ -126,12 +128,12 @@ cliTest(
     const grok = join(home, ".grok");
     await mkdir(grok);
     const path = join(grok, "config.toml");
-    const policy = 'disabled_mcp_servers = ["other", "rea"] # paused';
+    const policy = 'disabled_mcp_servers = ["other", "magnt"] # paused';
     const original = [
       policy,
-      "[mcp_servers.rea]",
+      "[mcp_servers.magnt]",
       'command = "npx"',
-      'args = ["-y", "rea-agents@6.1.0", "mcp"]',
+      'args = ["-y", "magnt@6.1.0", "mcp"]',
       "startup_timeout_sec = 30",
       "",
     ].join("\n");
@@ -148,8 +150,8 @@ cliTest(
     expect(added.json).toMatchObject({ clients: [{ status: "configured" }] });
     const refreshed = await readFile(path, "utf8");
     expect(refreshed).toContain(policy);
-    expect(refreshed).not.toContain("rea-agents@6.1.0");
-    expect(await readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(refreshed).not.toContain("magnt@6.1.0");
+    expect(await readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     expect((await add()).json).toMatchObject({
       clients: [{ status: "unchanged" }],
     });

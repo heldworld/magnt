@@ -1,8 +1,8 @@
-# REA architecture
+# magnt architecture
 
-The [repository architecture rules](https://github.com/morluto/rea/blob/main/AGENTS.md#architecture-and-cleanup)
+The [repository architecture rules](https://github.com/heldworld/rea/blob/main/AGENTS.md#architecture-and-cleanup)
 describe dependency direction and ownership. The
-[tool design guide](development/tool-design.md) explains where REA parses inputs,
+[tool design guide](development/tool-design.md) explains where magnt parses inputs,
 manages resources, and shares behavior between the CLI and MCP.
 
 <!-- Retain fragments from the former design-pattern reference. -->

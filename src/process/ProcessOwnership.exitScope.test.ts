@@ -74,7 +74,7 @@ it.each([
       platform: "linux",
       listProcesses: async () => [parent, child],
       environment: async (pid) =>
-        pid === parent.pid ? { REA_PROCESS_RUN_ID: "run" } : {},
+        pid === parent.pid ? { MAGNT_PROCESS_RUN_ID: "run" } : {},
       runTokens: async (selected) =>
         byPid(selected, ({ pid }): ProcessRunTokenObservation =>
           pid === parent.pid
@@ -154,7 +154,7 @@ it("shares native exit waiting before signaling healthy groups in one cleanup at
   const nativeClock = vi.spyOn(performance, "now").mockImplementation(Date.now);
   const host: ProcessOwnershipHost = {
     listProcesses: async () => rows,
-    environment: async () => ({ REA_PROCESS_RUN_ID: "run" }),
+    environment: async () => ({ MAGNT_PROCESS_RUN_ID: "run" }),
     processIdentities: async (selected) =>
       byPid(selected, ({ pid }): ProcessIdentityObservation => {
         const process = rows.find((entry) => entry.pid === pid);

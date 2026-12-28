@@ -72,8 +72,8 @@ the next probe.
 ## Extraction and device tree inspection
 
 ```sh
-rea inspect-artifact ./dtbo.img --json
-rea extract-artifact ./dtbo.img --json
+magnt inspect-artifact ./dtbo.img --json
+magnt extract-artifact ./dtbo.img --json
 ```
 
 When one or more uncompressed entries start with `0xd00dfeed`, inspection probes
@@ -86,8 +86,8 @@ only `d0 0d fe ed`. The entry fits entirely within the partition and has
 `fdt_magic_valid: true`. Extraction writes all four bytes.
 
 ```sh
-rea extract-artifact ./dtbo.img --output-root "$PWD/overlays" --json &&
-  rea inspect-devicetree ./overlays/dtbo-0.dtbo --json
+magnt extract-artifact ./dtbo.img --output-root "$PWD/overlays" --json &&
+  magnt inspect-devicetree ./overlays/dtbo-0.dtbo --json
 ```
 
 Use a new output directory. In this example the second command reports
@@ -113,7 +113,7 @@ values are 2 rows and 96 bytes.
 
 - `dt_table_header` version other than `0`, `1`, or `2` returns an
   unsupported-input refusal (`version`).
-- If the file contains only the three bytes `d7 b7 ab`, REA recognizes a
+- If the file contains only the three bytes `d7 b7 ab`, magnt recognizes a
   truncated DTBO image. `inspect-artifact --json` reports `unsupported_target`
   with `details.failure_kind` set to `truncated` and `details.field` set to
   `magic`. The 32 bytes in `details.required_bytes` cover the fixed header,

@@ -1,4 +1,4 @@
-// @category REA
+// @category magnt
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -263,7 +263,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
     private static final long DECOMPILE_AHEAD_STOP_MILLIS = 10_000;
     private final Object decompileAheadLock = new Object();
     private final ExecutorService decompileAheadThreads = Executors.newCachedThreadPool(task -> {
-        Thread thread = new Thread(task, "REA decompile read-ahead");
+        Thread thread = new Thread(task, "magnt decompile read-ahead");
         thread.setDaemon(true);
         return thread;
     });
@@ -287,7 +287,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
     public void run() throws Exception {
         String[] arguments = getScriptArgs();
         if (arguments.length != 1) {
-            throw new IllegalArgumentException("REA bridge requires one session descriptor");
+            throw new IllegalArgumentException("magnt bridge requires one session descriptor");
         }
         Path descriptorPath = Path.of(arguments[0]);
         checkpointDirectory = descriptorPath.toAbsolutePath().normalize().getParent();
@@ -299,24 +299,24 @@ public final class ReaGhidraBridge extends HeadlessScript {
             Files.deleteIfExists(descriptorPath);
         }
         if (currentProgram == null) {
-            throw new IllegalStateException("REA bridge requires an imported program");
+            throw new IllegalStateException("magnt bridge requires an imported program");
         }
         sessionDefaultAddressSpace =
             currentProgram.getAddressFactory().getDefaultAddressSpace();
         if (currentProgram.getExecutableFormat().equals("Old-style DOS Executable (COM)") &&
             !currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
-                .getBoolean("REA DOS COM prepared", false)) {
-            throw new IllegalStateException("REA DOS COM entry/context preparation failed");
+                .getBoolean("magnt DOS COM prepared", false)) {
+            throw new IllegalStateException("magnt DOS COM entry/context preparation failed");
         }
         if (currentProgram.getExecutableFormat().equals("Raw Binary")) {
             boolean dosCom = currentProgram.getLanguageID().getIdAsString()
                 .equals("x86:LE:16:Real Mode");
-            String preparation = dosCom ? "REA DOS COM prepared" : "REA raw binary prepared";
+            String preparation = dosCom ? "magnt DOS COM prepared" : "magnt raw binary prepared";
             if (!currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
                 .getBoolean(preparation, false)) {
                 throw new IllegalStateException(
-                    dosCom ? "REA DOS COM entry/context preparation failed" :
-                        "REA raw binary entry preparation failed"
+                    dosCom ? "magnt DOS COM entry/context preparation failed" :
+                        "magnt raw binary entry preparation failed"
                 );
             }
         }
@@ -373,7 +373,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
             serveLoopbackTcp(descriptor);
             return;
         }
-        throw new IllegalArgumentException("REA bridge transport is invalid");
+        throw new IllegalArgumentException("magnt bridge transport is invalid");
     }
 
     private void serveUnixSocket(SessionDescriptor descriptor) throws Exception {
@@ -760,7 +760,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
         target.addProperty("sha256", descriptor.targetSha256);
 
         JsonObject result = new JsonObject();
-        result.addProperty("name", "REA Ghidra bridge");
+        result.addProperty("name", "magnt Ghidra bridge");
         result.addProperty("run_id", descriptor.runId);
         result.addProperty("profile_digest", descriptor.profileDigest);
         result.add("provider", provider);
@@ -782,28 +782,28 @@ public final class ReaGhidraBridge extends HeadlessScript {
         JsonArray extensions = analysisExtensions.reports();
         if (extensions.size() > 0) result.add("analysis_extensions", extensions);
         String seeds = currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
-            .getString("REA analysis seeds", null);
+            .getString("magnt analysis seeds", null);
         if (seeds != null) result.add("analysis_seeds", JsonParser.parseString(seeds));
         String disabledAnalyzers = currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
-            .getString("REA disabled analyzers", null);
+            .getString("magnt disabled analyzers", null);
         if (disabledAnalyzers != null) result.add("disabled_analyzers", JsonParser.parseString(disabledAnalyzers));
         String analyzerOptions = currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
-            .getString("REA analyzer options", null);
+            .getString("magnt analyzer options", null);
         if (analyzerOptions != null) result.add("analyzer_options", JsonParser.parseString(analyzerOptions));
         String softFloat = currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
-            .getString("REA MIPS soft-float storage", null);
+            .getString("magnt MIPS soft-float storage", null);
         if (softFloat != null) result.add("mips_soft_float_storage", JsonParser.parseString(softFloat));
         String call0 = currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
-            .getString("REA Xtensa calling convention", null);
+            .getString("magnt Xtensa calling convention", null);
         if (call0 != null) result.add("xtensa_calling_convention", JsonParser.parseString(call0));
         String xtensaLoops = currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
             .getString(ReaGhidraXtensaLoops.REPORT_KEY, null);
         if (xtensaLoops != null) result.add("xtensa_hardware_loops", JsonParser.parseString(xtensaLoops));
         String riscvCallingConvention = currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
-            .getString("REA RISC-V calling convention", null);
+            .getString("magnt RISC-V calling convention", null);
         if (riscvCallingConvention != null) result.add("riscv_calling_convention", JsonParser.parseString(riscvCallingConvention));
         String loadPreparation = currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
-            .getString("REA ELF load preparation", null);
+            .getString("magnt ELF load preparation", null);
         if (loadPreparation != null) result.add("elf_load_preparation", JsonParser.parseString(loadPreparation));
         return result;
     }
@@ -1783,7 +1783,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
         loaderInitializedRelocations.putAll(discovered);
         if (!markVolatile) return;
 
-        int transaction = currentProgram.startTransaction("REA loader relocation semantics");
+        int transaction = currentProgram.startTransaction("magnt loader relocation semantics");
         boolean commit = false;
         try {
             Listing listing = currentProgram.getListing();
@@ -1945,7 +1945,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
         if (candidates.isEmpty()) {
             String unmapped = " has no loaded source mapping for the admitted target file; Ghidra image base: " +
                 canonicalAddress(currentProgram.getImageBase()) +
-                ". Inspect mappings with rea inspect-native-load-image <path> --provider ghidra --json or MCP inspect_native_load_image.";
+                ". Inspect mappings with magnt inspect-native-load-image <path> --provider ghidra --json or MCP inspect_native_load_image.";
             if (!explicitOffset && !isMappedAnalysisAddress(selector))
                 throw new RequestFailure("procedure_not_found", "No procedure exists at " + coordinate +
                     ", which is outside every mapped analysis address. Read as a file offset, " + coordinate + unmapped);
@@ -1961,7 +1961,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
             throw new RequestFailure("procedure_not_found", "File offset " + coordinate +
                 " maps to analysis address " + canonicalAddress(mapped) +
                 ", but no procedure starts at or contains that address in the current Ghidra analysis. " +
-                "Choose an observed procedure with CLI rea search <path> . --kind procedures --mode regex --provider ghidra --json or MCP list_procedures.");
+                "Choose an observed procedure with CLI magnt search <path> . --kind procedures --mode regex --provider ghidra --json or MCP list_procedures.");
         selection.addProperty("file_offset", offset);
         selection.addProperty("mapped_address", canonicalAddress(mapped));
         selection.addProperty("procedure_address", canonicalAddress(function.getEntryPoint()));
@@ -2476,7 +2476,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
             result.add("incoming_references", incomingReferences);
         }
         List<String> limitations = new ArrayList<>(List.of("Operand components are Ghidra Listing decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."));
-        if (result.get("status").getAsString().equals("not-in-listing")) limitations.add("No listed instruction or defined data covers this in-memory address. REA did not attempt a decode; the memory may be uninitialized or contain valid instructions.");
+        if (result.get("status").getAsString().equals("not-in-listing")) limitations.add("No listed instruction or defined data covers this in-memory address. magnt did not attempt a decode; the memory may be uninitialized or contain valid instructions.");
         if (flow.get("kind").getAsString().equals("terminal")) limitations.add("No RETURN operation was observed in the provider's instruction p-code; terminal classification remains generic.");
         result.add("limitations", GSON.toJsonTree(limitations));
         return result;
@@ -2572,7 +2572,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
             params, "signature_max_utf16", DEFAULT_FUNCTION_SIGNATURE_UTF16, MAX_FUNCTION_SIGNATURE_UTF16);
         int parenthesisBound = callerParenthesisBound(params);
         long beforeEdit = currentProgram.getModificationNumber();
-        int transaction = currentProgram.startTransaction("REA function annotations");
+        int transaction = currentProgram.startTransaction("magnt function annotations");
         boolean commit = false;
         try {
             SignatureEdit signature = params.has("signature")
@@ -3488,7 +3488,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
         int lengthBound = callerCTextBound(
             params, "declarations_max_utf16", DEFAULT_TYPE_DECLARATIONS_UTF16, MAX_TYPE_DECLARATIONS_UTF16);
         long beforeEdit = currentProgram.getModificationNumber();
-        int transaction = currentProgram.startTransaction("REA data type definitions");
+        int transaction = currentProgram.startTransaction("magnt data type definitions");
         boolean commit = false;
         try {
             Map<DataType, Integer> emptyComposites = emptyCompositeLengths();
@@ -4044,13 +4044,13 @@ public final class ReaGhidraBridge extends HeadlessScript {
 
     private static String valueFlowLimitRecovery(String field, int effective) {
         String setting = "ghidra.value_flow_" + field;
-        String environment = "REA_GHIDRA_VALUE_FLOW_" + field.toUpperCase(Locale.ROOT);
+        String environment = "MAGNT_GHIDRA_VALUE_FLOW_" + field.toUpperCase(Locale.ROOT);
         String adjustment = effective < Integer.MAX_VALUE
             ? "In MCP, use update_analysis_settings with setting " + setting +
                 ", action set and a larger integer value from 1 to " + Integer.MAX_VALUE +
-                ", then repeat the selected function analysis on this Program without restarting REA. " +
+                ", then repeat the selected function analysis on this Program without restarting magnt. " +
                 "For a one-shot CLI retry, set " + environment +
-                " to a larger count in the environment that starts the next rea invocation, then repeat the selected analysis; the previous invocation's Program is no longer active."
+                " to a larger count in the environment that starts the next magnt invocation, then repeat the selected analysis; the previous invocation's Program is no longer active."
             : "The setting is at its Java integer maximum; select a smaller function for this projection.";
         return setting + " reached its effective value of " + effective + ". " + adjustment +
             " These controls do not raise the decompile deadline, bridge transport or MCP client limits.";
@@ -4174,7 +4174,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
     private String applyAddressName(AddressNameTarget target) {
         Address address = target.address();
         long beforeEdit = currentProgram.getModificationNumber();
-        int transaction = currentProgram.startTransaction("REA address name");
+        int transaction = currentProgram.startTransaction("magnt address name");
         boolean commit = false;
         try {
             Function function = currentProgram.getFunctionManager().getFunctionAt(address);
@@ -5043,9 +5043,9 @@ public final class ReaGhidraBridge extends HeadlessScript {
                 (isCodeOutsideFunctions(address) ? ". " + CODE_OUTSIDE_FUNCTIONS +
                     "; procedure_pseudo_code can decompile it on the fly, and inspect_native_instruction reads its instructions" : "") +
                 "; Ghidra image base: " + canonicalAddress(currentProgram.getImageBase()) +
-                ". Choose an observed analysis address. CLI: rea search <path> . --kind procedures --mode regex --provider ghidra --json; " +
-                "MCP: list_procedures. Inspect the loaded base and source mappings with CLI rea analyze <path> --provider ghidra --json " +
-                "and rea inspect-native-load-image <path> --provider ghidra --json, or MCP binary_overview and inspect_native_load_image. " +
+                ". Choose an observed analysis address. CLI: magnt search <path> . --kind procedures --mode regex --provider ghidra --json; " +
+                "MCP: list_procedures. Inspect the loaded base and source mappings with CLI magnt analyze <path> --provider ghidra --json " +
+                "and magnt inspect-native-load-image <path> --provider ghidra --json, or MCP binary_overview and inspect_native_load_image. " +
                 "Repeat the original target options. For decompile, select source coordinates explicitly with --file-offset=0x... or MCP procedure file-offset:0x....");
         return function;
     }
@@ -5735,7 +5735,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
         TypedJumpTableCases typedCases = typedJumpTableCases(jumpTable, caseTokensByTarget);
         if (recoveredAArch64 != null && recoveredAArch64.priorSelectorDefinition != null) {
             typedCases.limitations.add(
-                "REA decoded the relative table, but the compared selector has an earlier register definition at " +
+                "magnt decoded the relative table, but the compared selector has an earlier register definition at " +
                 canonicalAddress(recoveredAArch64.priorSelectorDefinition) + "; its table indices are not proven to use the typed switch selector's case values. Ghidra's typed labels are retained and additional case labels remain unknown."
             );
             recoveredAArch64 = null;
@@ -5877,7 +5877,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
             );
         }
         if (recoveredAArch64 == null && loadTables.length == 0 && currentProgram.getLanguageID().getIdAsString().startsWith("AARCH64:")) {
-            limitations.add("REA did not verify a supported signed or unsigned byte/halfword relative dispatch chain with exact unsigned bounds and register definitions; unsupported encodings and ambiguous bounds remain unknown.");
+            limitations.add("magnt did not verify a supported signed or unsigned byte/halfword relative dispatch chain with exact unsigned bounds and register definitions; unsupported encodings and ambiguous bounds remain unknown.");
         }
         if (targets.length == 0) {
             limitations.add(
@@ -5929,7 +5929,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
                 if (ambiguousDispatch) {
                     result.unknownTargets.add(target);
                     result.limitations.add(
-                        "A typed case/default block has multiple indirect dispatch predecessors; REA cannot attribute its label to one switch."
+                        "A typed case/default block has multiple indirect dispatch predecessors; magnt cannot attribute its label to one switch."
                     );
                     continue;
                 }
@@ -6472,7 +6472,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
                 "decompile_timed_out",
                 "Ghidra decompilation of " + canonicalAddress(function.getEntryPoint()) +
                 " exceeded the " + decompileTimeoutSeconds +
-                "-second configured decompilation limit (ghidra.decompile_timeout_seconds; launch seed REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)"
+                "-second configured decompilation limit (ghidra.decompile_timeout_seconds; launch seed MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)"
             );
         }
         if (!results.decompileCompleted()) {
@@ -6714,7 +6714,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
             return " The effective native decompiler payload allowance is " +
                 decompiler.getOptions().getMaxPayloadMBytes() + " MiB. " + decompilePayloadRecovery();
         if (diagnostic.contains(UNSTRUCTURED_PTRSUB_DIAGNOSTIC))
-            return " This is a defect in Ghidra's decompiler, not a limit REA can raise. Ghidra 12.2 is known to fail this way when " +
+            return " This is a defect in Ghidra's decompiler, not a limit magnt can raise. Ghidra 12.2 is known to fail this way when " +
                 "one variable is used as both a structure pointer and a function pointer (NationalSecurityAgency/ghidra#10375). " +
                 "If this session allows annotations, changing this function's structure-pointer parameters to void * with the " +
                 "annotate_native_function signature field and decompiling again may avoid it.";
@@ -6727,8 +6727,8 @@ public final class ReaGhidraBridge extends HeadlessScript {
             return "The native payload allowance is already at its supported maximum; no higher value is accepted. Use analyze_function for available listing facts or explicitly select a smaller function for decompilation.";
         return "In MCP, raise ghidra.decompile_max_payload_mib with update_analysis_settings " +
             "(integer MiB from 1 to " + MAX_DECOMPILE_PAYLOAD_MIB +
-            ") and repeat the selected operation on this Program without restarting REA. " +
-            "For a one-shot CLI retry, set REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB to a larger MiB value in the environment that starts the next rea invocation, then repeat the selected operation; the previous invocation's Program is no longer active. " +
+            ") and repeat the selected operation on this Program without restarting magnt. " +
+            "For a one-shot CLI retry, set MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB to a larger MiB value in the environment that starts the next magnt invocation, then repeat the selected operation; the previous invocation's Program is no longer active. " +
             "Runtime null or an omitted launch seed restores the installed Ghidra default. This does not raise the decompile deadline, high-pcode projection budgets or MCP client limits.";
     }
 
@@ -7037,7 +7037,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
                 "excluded that call's fall-through from the analyzed body and from the pseudocode and facts " +
                 "derived from it. If the callee returns, code reachable only through that fall-through is " +
                 "missing from this result. To compare, analyze a fresh import with " +
-                "REA_GHIDRA_DISABLED_ANALYZERS='Non-Returning Functions - Discovered'.");
+                "MAGNT_GHIDRA_DISABLED_ANALYZERS='Non-Returning Functions - Discovered'.");
             result.addAll(limitations);
             return result;
         }
@@ -8507,7 +8507,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
 
     private static SessionDescriptor readDescriptor(Path path) throws IOException {
         if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {
-            throw new IllegalArgumentException("REA session descriptor is invalid");
+            throw new IllegalArgumentException("magnt session descriptor is invalid");
         }
         JsonElement parsed = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8));
         Set<String> keys = new HashSet<>(DESCRIPTOR_KEYS);
@@ -8528,14 +8528,14 @@ public final class ReaGhidraBridge extends HeadlessScript {
         if (object.has("entry_context_register")) {
             String register = requireString(object, "entry_context_register");
             if (!ENTRY_CONTEXT_REGISTERS.contains(register))
-                throw new IllegalArgumentException("REA session descriptor is invalid");
+                throw new IllegalArgumentException("magnt session descriptor is invalid");
             entryContext = List.of(register);
         }
         int decompileTimeout = 0;
         if (object.has("decompile_timeout_seconds")) {
             decompileTimeout = requireInteger(object, "decompile_timeout_seconds");
             if (decompileTimeout < 1 || decompileTimeout > MAX_DECOMPILE_TIMEOUT_SECONDS)
-                throw new IllegalArgumentException("REA session descriptor is invalid");
+                throw new IllegalArgumentException("magnt session descriptor is invalid");
         }
         long fileOffsetBase = 0;
         if (object.has("target_file_offset_base")) {
@@ -8543,10 +8543,10 @@ public final class ReaGhidraBridge extends HeadlessScript {
             try {
                 fileOffsetBase = value.getAsJsonPrimitive().getAsBigDecimal().longValueExact();
             } catch (RuntimeException failure) {
-                throw new IllegalArgumentException("REA session descriptor is invalid");
+                throw new IllegalArgumentException("magnt session descriptor is invalid");
             }
             if (fileOffsetBase < 0 || fileOffsetBase > 9007199254740991L)
-                throw new IllegalArgumentException("REA session descriptor is invalid");
+                throw new IllegalArgumentException("magnt session descriptor is invalid");
         }
         return new SessionDescriptor(
             requireString(object, "transport"),

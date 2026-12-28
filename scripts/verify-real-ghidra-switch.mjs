@@ -51,7 +51,7 @@ const { values } = parseArgs({
 const compilerOnly = values["compiler-oracle-only"];
 const entrypoint =
   values.entrypoint === undefined
-    ? fileURLToPath(new URL("./rea.mjs", import.meta.url))
+    ? fileURLToPath(new URL("./magnt.mjs", import.meta.url))
     : resolve(values.entrypoint);
 assert.ok(
   process.platform === "linux" && process.arch === "x64",
@@ -63,11 +63,11 @@ const execOwned = commandInterruption.exec;
 const { untilInterrupted, throwIfInterrupted } = commandInterruption;
 const finishCommandInterruption = () => commandInterruption.finish();
 const toolchain = {
-  gcc: process.env.REA_GCC ?? "gcc",
-  clang: process.env.REA_CLANG ?? "clang",
-  nm: process.env.REA_NM ?? "nm",
-  objdump: process.env.REA_OBJDUMP ?? "objdump",
-  strip: process.env.REA_STRIP ?? "strip",
+  gcc: process.env.MAGNT_GCC ?? "gcc",
+  clang: process.env.MAGNT_CLANG ?? "clang",
+  nm: process.env.MAGNT_NM ?? "nm",
+  objdump: process.env.MAGNT_OBJDUMP ?? "objdump",
+  strip: process.env.MAGNT_STRIP ?? "strip",
 };
 const versions = {};
 try {
@@ -201,7 +201,7 @@ await withVerifierFixture(workspaceFixture, async () => {
         assert.equal(
           digest(await readFile(path)),
           sha256,
-          "REA analysis changed original compiled fixture",
+          "magnt analysis changed original compiled fixture",
         );
         results.push({
           compiler,
@@ -249,9 +249,9 @@ async function verifyTarget(path, sha256, fixtures, variant) {
   const env = {
     PATH: process.env.PATH ?? "/usr/bin:/bin",
     TMPDIR: runtime,
-    REA_LOG_LEVEL: "silent",
-    REA_ANALYSIS_PROVIDER: "ghidra",
-    REA_PROCESS_RUN_ID: run.run_id,
+    MAGNT_LOG_LEVEL: "silent",
+    MAGNT_ANALYSIS_PROVIDER: "ghidra",
+    MAGNT_PROCESS_RUN_ID: run.run_id,
     GHIDRA_INSTALL_DIR: process.env.GHIDRA_INSTALL_DIR,
     ...(process.env.JAVA_HOME === undefined
       ? {}

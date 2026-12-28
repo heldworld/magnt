@@ -59,7 +59,7 @@ const removeHelperRootAtExit = (path: string): void => {
     try {
       writeSync(
         2,
-        `REA could not remove the Darwin ownership helper root ${path} at exit: ${errorMessage(cause)}\n`,
+        `magnt could not remove the Darwin ownership helper root ${path} at exit: ${errorMessage(cause)}\n`,
       );
     } catch {
       // Exit is not the place to report a failed report.
@@ -149,14 +149,14 @@ export const resolveSwiftcCompileTimeoutMs = (
 ): number => {
   if (options.compileTimeoutMs !== undefined) return options.compileTimeoutMs;
   const raw = (options.environment ?? process.env)
-    .REA_SWIFTC_COMPILE_TIMEOUT_MS;
+    .MAGNT_SWIFTC_COMPILE_TIMEOUT_MS;
   if (raw === undefined) return DEFAULT_SWIFTC_COMPILE_TIMEOUT_MS;
   const parsed = providerStartupTimeoutSchema.safeParse(raw);
   return parsed.success ? parsed.data : DEFAULT_SWIFTC_COMPILE_TIMEOUT_MS;
 };
 
 const swiftcCompileTimeoutRecovery = (timeoutMs: number): string =>
-  `The effective REA_SWIFTC_COMPILE_TIMEOUT_MS value is ${String(timeoutMs)} ms (integer range 1..${String(MAX_NODE_TIMER_DELAY_MS)}; omitted default ${String(DEFAULT_SWIFTC_COMPILE_TIMEOUT_MS)} ms). Set it in the environment that starts REA and restart REA; the next ownership-helper compile uses the new value.`;
+  `The effective MAGNT_SWIFTC_COMPILE_TIMEOUT_MS value is ${String(timeoutMs)} ms (integer range 1..${String(MAX_NODE_TIMER_DELAY_MS)}; omitted default ${String(DEFAULT_SWIFTC_COMPILE_TIMEOUT_MS)} ms). Set it in the environment that starts magnt and restart magnt; the next ownership-helper compile uses the new value.`;
 
 const STDERR_EXCERPT_LIMIT = 512;
 
@@ -219,11 +219,11 @@ export class DarwinProcessOwnershipInspectionError extends Error {
       return undefined;
     return {
       timeoutMs: outcome.timeoutMs,
-      userMessage: `The macOS process ownership helper compiler reached its REA_SWIFTC_COMPILE_TIMEOUT_MS deadline of ${String(outcome.timeoutMs)} ms.`,
+      userMessage: `The macOS process ownership helper compiler reached its MAGNT_SWIFTC_COMPILE_TIMEOUT_MS deadline of ${String(outcome.timeoutMs)} ms.`,
       remediationAction: swiftcCompileTimeoutRecovery(outcome.timeoutMs),
       limit: {
         control_kind: "environment",
-        environment: "REA_SWIFTC_COMPILE_TIMEOUT_MS",
+        environment: "MAGNT_SWIFTC_COMPILE_TIMEOUT_MS",
         effective_value: outcome.timeoutMs,
         unit: "ms",
         minimum: 1,
@@ -335,7 +335,7 @@ const compilerOutcomeDescription = (
     return `compiler result: exit code ${String(outcome.code)}`;
   if (outcome.outcome === "timed_out") {
     if (outcome.timeoutMs === undefined)
-      return "compiler result: timed out. The effective REA_SWIFTC_COMPILE_TIMEOUT_MS value was not reported.";
+      return "compiler result: timed out. The effective MAGNT_SWIFTC_COMPILE_TIMEOUT_MS value was not reported.";
     return `compiler result: timed out after ${String(outcome.timeoutMs)} ms. ${swiftcCompileTimeoutRecovery(outcome.timeoutMs)}`;
   }
   if (outcome.outcome === "signaled")
@@ -355,7 +355,7 @@ const compilerInspectionError = (
   const launcher =
     compiler.kind === "xcrun"
       ? "xcrun"
-      : "the selected Swift compiler (REA_DARWIN_SWIFTC_PATH)";
+      : "the selected Swift compiler (MAGNT_DARWIN_SWIFTC_PATH)";
   const prefix =
     code === "ENOENT"
       ? `macOS process ownership inspection requires the Apple Swift compiler via ${launcher}`
@@ -582,7 +582,7 @@ export const createDarwinProcessRunTokenReader = (
       (!isAbsolute(compiler.executable) || !isAbsolute(compiler.sdkRoot))
     ) {
       throw new DarwinProcessOwnershipInspectionError(
-        "Direct Darwin helper compilation requires absolute REA_DARWIN_SWIFTC_PATH and SDKROOT paths selecting a compatible installed Swift compiler and macOS SDK.",
+        "Direct Darwin helper compilation requires absolute MAGNT_DARWIN_SWIFTC_PATH and SDKROOT paths selecting a compatible installed Swift compiler and macOS SDK.",
       );
     }
   };

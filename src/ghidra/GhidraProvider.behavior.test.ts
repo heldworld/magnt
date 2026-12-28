@@ -261,7 +261,7 @@ it("refuses every entry point while its launch settings are invalid", async () =
     () => {
       throw new Error("a refused provider must not launch Ghidra");
     },
-    { REA_GHIDRA_PROJECT_PATH: "/projects/packed.gzf" },
+    { MAGNT_GHIDRA_PROJECT_PATH: "/projects/packed.gzf" },
   );
   const target = executableTarget("elf", "x86_64");
   const { availability, capabilities } =
@@ -269,7 +269,7 @@ it("refuses every entry point while its launch settings are invalid", async () =
   expect(availability).toMatchObject({
     status: "unavailable",
     code: "open_options_invalid",
-    remediation: expect.stringContaining("REA_GHIDRA_PROJECT_PATH"),
+    remediation: expect.stringContaining("MAGNT_GHIDRA_PROJECT_PATH"),
   });
   expect(capabilities).toEqual(ghidra.capabilities());
   expect(capabilities.some(({ available }) => available)).toBe(false);
@@ -281,7 +281,7 @@ it("refuses every entry point while its launch settings are invalid", async () =
     if (result.ok) throw new Error("Expected a configuration refusal");
     expect(projectAnalysisError(result.error)).toMatchObject({
       code: "configuration_invalid",
-      details: { settings: [{ setting: "REA_GHIDRA_PROJECT_PATH" }] },
+      details: { settings: [{ setting: "MAGNT_GHIDRA_PROJECT_PATH" }] },
     });
   }
 });
@@ -489,7 +489,7 @@ it.each([
     });
     const operation = "search_procedures";
     const parameters = { pattern: "wmain" };
-    const limitations = ["An earlier REA producer projected this result."];
+    const limitations = ["An earlier magnt producer projected this result."];
     const cache = new AnalysisSnapshotCache();
     cache.record({
       target,
@@ -1005,7 +1005,7 @@ describe("Ghidra Mach-O slice support", () => {
           close: async () => ok(null),
         };
       },
-      { REA_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
+      { MAGNT_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
     );
     onTestFinished(async () => {
       await ghidra.closeOwnedResources();
@@ -1053,8 +1053,8 @@ describe("Ghidra platform support", () => {
       );
       const config = parseConfig({
         GHIDRA_INSTALL_DIR: directory,
-        REA_GHIDRA_LANGUAGE_ID: languageId,
-        REA_GHIDRA_COMPILER_SPEC_ID: "windows",
+        MAGNT_GHIDRA_LANGUAGE_ID: languageId,
+        MAGNT_GHIDRA_COMPILER_SPEC_ID: "windows",
       });
       if (!config.ok) throw config.error;
       const ghidra = new GhidraProvider(
@@ -1593,7 +1593,7 @@ describe("Ghidra startup configuration", () => {
     ] as const) {
       const config = parseConfig({
         GHIDRA_INSTALL_DIR: INSTALL,
-        ...(raw === undefined ? {} : { REA_GHIDRA_STARTUP_TIMEOUT_MS: raw }),
+        ...(raw === undefined ? {} : { MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: raw }),
       });
       if (!config.ok) throw config.error;
       let timeout: number | undefined;
@@ -2205,10 +2205,10 @@ describe("Ghidra procedure lookup projection", () => {
         expect(projected.remediation.action).toContain(qualification);
         expect(projected.remediation.action).not.toContain("(CLI:");
         expect(projected.remediation.action).not.toContain(
-          "REA_GHIDRA_PROJECT_PATH",
+          "MAGNT_GHIDRA_PROJECT_PATH",
         );
         expect(projected.remediation.action).not.toContain(
-          "REA_GHIDRA_SEED_FILE",
+          "MAGNT_GHIDRA_SEED_FILE",
         );
       } finally {
         await client.close();
@@ -2247,7 +2247,7 @@ describe("Ghidra procedure lookup projection", () => {
           ),
         close: async () => ok(null),
       }),
-      { REA_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
+      { MAGNT_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
     );
     try {
       const client = await createElfClient(ghidra);
@@ -2259,7 +2259,7 @@ describe("Ghidra procedure lookup projection", () => {
         const projected = projectAnalysisError(result.error);
         expect(projected).not.toHaveProperty("recovery");
         expect(projected.remediation.action).toContain(
-          "REA_GHIDRA_PROJECT_PATH",
+          "MAGNT_GHIDRA_PROJECT_PATH",
         );
         expect(projected.remediation.action).toContain(
           "completeness is unknown",
@@ -2426,7 +2426,7 @@ const selectedProject = async () => {
         (name) => !GHIDRA_MUTATING_OPERATIONS.has(name),
       ),
     },
-    environment: { REA_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
+    environment: { MAGNT_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
   };
 };
 
@@ -2684,10 +2684,10 @@ describe("Ghidra missing main on a Mach-O with LC_MAIN", () => {
         'by setting procedure to "0x100000460"',
       );
       expect(projected.remediation.action).not.toMatch(
-        /\bCLI\b|\brea \b|MCP|--/u,
+        /\bCLI\b|`magnt \b|MCP|--/u,
       );
       expect(projected.remediation.action).not.toContain(
-        "REA_GHIDRA_SEED_FILE",
+        "MAGNT_GHIDRA_SEED_FILE",
       );
       expect(snapshot.reads).toBe(1);
     },
@@ -2754,9 +2754,9 @@ describe("Ghidra missing main on a Mach-O with LC_MAIN", () => {
           (name) => !GHIDRA_MUTATING_OPERATIONS.has(name),
         ),
       },
-      environment: { REA_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
+      environment: { MAGNT_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
     });
-    expect(projected.remediation.action).toContain("REA_GHIDRA_PROJECT_PATH");
+    expect(projected.remediation.action).toContain("MAGNT_GHIDRA_PROJECT_PATH");
     expect(projected.remediation.action).not.toContain("LC_MAIN");
     expect(snapshot.reads).toBe(0);
   });
@@ -3053,7 +3053,7 @@ describe("Ghidra instruction search", () => {
 
   it.each([
     [{}, 1_000_000],
-    [{ REA_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS: "25" }, 25],
+    [{ MAGNT_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS: "25" }, 25],
   ] as const)(
     "sends the effective instruction budget with the request (%o)",
     async (environment, expected) => {
@@ -3272,13 +3272,13 @@ describe("Ghidra decompiler failure projection", () => {
         diagnostics: { remote_code: code },
       },
     });
-    expect(projected.message).not.toContain("rea doctor");
+    expect(projected.message).not.toContain("magnt doctor");
     expect(projected.remediation.action).toContain("analyze_function");
-    expect(projected.remediation.action).not.toContain("rea function");
+    expect(projected.remediation.action).not.toContain("magnt function");
     expect(projected.remediation.action).toContain(
       "facet_availability.pseudocode",
     );
-    expect(projected.remediation.action).not.toContain("rea doctor");
+    expect(projected.remediation.action).not.toContain("magnt doctor");
     const invocation = projectAnalysisError(result.error, "invocation");
     expect(invocation).toMatchObject({
       code: "execution_failure",
@@ -3327,17 +3327,17 @@ const decompileDeadline = async (
   cancelled = false,
 ) => {
   const environment: Record<string, string> = {
-    REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: String(seconds),
+    MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: String(seconds),
   };
   if (source === "owned-checkpoint") {
     const root = await createTestTempDirectory("rea-deadline-checkpoint-");
-    environment.REA_GHIDRA_CHECKPOINT_DIR = root;
+    environment.MAGNT_GHIDRA_CHECKPOINT_DIR = root;
   }
   if (source === "existing-project") {
     const root = await createTestTempDirectory("rea-deadline-project-");
     await mkdir(join(root, "saved.rep"));
     await writeFile(join(root, "saved.gpr"), "marker");
-    environment.REA_GHIDRA_PROJECT_PATH = join(root, "saved.gpr");
+    environment.MAGNT_GHIDRA_PROJECT_PATH = join(root, "saved.gpr");
   }
   const code = "decompile_timed_out";
   const message = `Ghidra decompilation of 0x401000 exceeded the ${String(seconds)}-second configured decompilation limit`;
@@ -3417,17 +3417,17 @@ describe("Ghidra decompile deadline for a finished invocation", () => {
         });
       const invocationAction = invocation.remediation.action;
       expect(invocationAction).toContain(
-        "REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
+        "MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
       );
       expect(invocationAction).toMatch(/\b(?:unset|remove|clear)\b/iu);
       const offersIncrease =
         /\b(?:above|higher|greater|increase|raise)\b/iu.test(invocationAction);
       expect(offersIncrease).toBe(seconds < 2_147_483);
       expect(invocationAction).not.toContain("update_analysis_settings");
-      expect(invocationAction.includes("REA_GHIDRA_PROJECT_PATH")).toBe(
+      expect(invocationAction.includes("MAGNT_GHIDRA_PROJECT_PATH")).toBe(
         source === "existing-project",
       );
-      expect(invocationAction.includes("REA_GHIDRA_CHECKPOINT_DIR")).toBe(
+      expect(invocationAction.includes("MAGNT_GHIDRA_CHECKPOINT_DIR")).toBe(
         source === "owned-checkpoint",
       );
       const continuingAction = continuing.remediation.action;
@@ -3435,7 +3435,7 @@ describe("Ghidra decompile deadline for a finished invocation", () => {
         "analyze_function",
         "update_analysis_settings",
         "ghidra.decompile_timeout_seconds",
-        "REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
+        "MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
       ])
         expect(continuingAction).toContain(identifier);
       expect(invocation.message.startsWith(message)).toBe(true);
@@ -3456,7 +3456,7 @@ describe("Ghidra decompile deadline for a finished invocation", () => {
         ...enforced,
         applies_at: "next_invocation",
         scope: "rea-invocation",
-        environment: "REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
+        environment: "MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
       });
       expect(continuing.details?.limit).toEqual({
         ...enforced,
@@ -3476,7 +3476,7 @@ describe("Ghidra decompile deadline for a finished invocation", () => {
       );
       expect(invocation.message).toBe(continuing.message);
       expect(continuing.message).not.toContain(GHIDRA_SESSION_RETAINED);
-      expect(continuing.message.includes("REA_GHIDRA_PROJECT_PATH")).toBe(
+      expect(continuing.message.includes("MAGNT_GHIDRA_PROJECT_PATH")).toBe(
         existingProject,
       );
     },
@@ -3495,7 +3495,7 @@ describe("Ghidra failures during cancellation cleanup", () => {
         remoteCode: "decompile_timed_out",
         projectedCode: "provider_timeout",
         message:
-          "Ghidra decompilation of 0x401000 exceeded the 5-second configured decompilation limit (ghidra.decompile_timeout_seconds; launch seed REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)",
+          "Ghidra decompilation of 0x401000 exceeded the 5-second configured decompilation limit (ghidra.decompile_timeout_seconds; launch seed MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)",
       },
       {
         remoteCode: "regex_stack_exhausted",
@@ -3540,7 +3540,7 @@ describe("Ghidra failures during cancellation cleanup", () => {
                 ),
               ),
           }),
-        { REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "5" },
+        { MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "5" },
       );
       const client = await createElfClient(ghidra);
       const result =
@@ -3579,7 +3579,7 @@ describe("Ghidra failures during cancellation cleanup", () => {
       expect(explanation).toContain(
         cleanupFailed
           ? "retry retained cleanup"
-          : "REA closed the Ghidra session",
+          : "magnt closed the Ghidra session",
       );
       if (cleanupFailed) {
         expect(explanation).not.toContain(
@@ -3984,7 +3984,7 @@ it("returns read-only NativeAOT metadata inline and drills down by derived Metho
               status: "complete",
               analysis_mode: "read-only-derived-overlay",
               method_tables: 3,
-              frozen_strings: [{ value: "REA_NATIVEAOT_FROZEN" }],
+              frozen_strings: [{ value: "MAGNT_NATIVEAOT_FROZEN" }],
             },
           ],
         },
@@ -4789,7 +4789,7 @@ describe("Ghidra NativeAOT snapshot budget", () => {
 });
 
 const sessionInfo = () => ({
-  name: "REA Ghidra bridge" as const,
+  name: "magnt Ghidra bridge" as const,
   run_id: "11111111-1111-4111-8111-111111111111",
   profile_digest: "a".repeat(64),
   provider: { id: "ghidra" as const, version: "12.2" },
@@ -5065,7 +5065,7 @@ describe("Ghidra empty instruction reference facets", () => {
       incoming_references: [compactReference()],
     });
     expect(
-      limitations.filter((item) => item.includes("REA_GHIDRA_SEED_FILE")),
+      limitations.filter((item) => item.includes("MAGNT_GHIDRA_SEED_FILE")),
     ).toEqual([ghidraNotInListingLimitation("fresh-import")]);
   });
 
@@ -5075,7 +5075,7 @@ describe("Ghidra empty instruction reference facets", () => {
   ])("adds no seed recovery to a %s instruction answer", async (_, result) => {
     const limitations = await executeInspect(result);
     expect(
-      limitations.some((item) => item.includes("REA_GHIDRA_SEED_FILE")),
+      limitations.some((item) => item.includes("MAGNT_GHIDRA_SEED_FILE")),
     ).toBe(false);
   });
 });
@@ -5103,7 +5103,7 @@ describe("Ghidra containing-procedure absence", () => {
       reason: "not_in_procedure",
     });
     expect(
-      limitations.filter((item) => item.includes("REA_GHIDRA_SEED_FILE")),
+      limitations.filter((item) => item.includes("MAGNT_GHIDRA_SEED_FILE")),
     ).toHaveLength(1);
     expect(limitations).toContain(
       ghidraNotInProcedureLimitation("fresh-import"),
@@ -5125,7 +5125,7 @@ describe("Ghidra containing-procedure absence", () => {
   ])("adds no seed recovery to $reason$found", async (result) => {
     const limitations = await containing(result);
     expect(
-      limitations.some((item) => item.includes("REA_GHIDRA_SEED_FILE")),
+      limitations.some((item) => item.includes("MAGNT_GHIDRA_SEED_FILE")),
     ).toBe(false);
   });
 });
@@ -5301,7 +5301,7 @@ describe("Ghidra extension failures", () => {
             return ok(null);
           },
         }),
-        { REA_GHIDRA_NATIVEAOT_JAR: jar },
+        { MAGNT_GHIDRA_NATIVEAOT_JAR: jar },
       );
       onTestFinished(async () => {
         await ghidra.closeOwnedResources();
@@ -5318,7 +5318,7 @@ describe("Ghidra extension failures", () => {
           retryable: false,
           details: { reason: expect.stringContaining(reason) },
           remediation: {
-            action: expect.stringContaining("REA_GHIDRA_NATIVEAOT_JAR"),
+            action: expect.stringContaining("MAGNT_GHIDRA_NATIVEAOT_JAR"),
           },
         });
       } else {
@@ -5496,7 +5496,7 @@ describe("Ghidra deadline guidance", () => {
         configured_jvm_max_heap: "2G",
         configured_jvm_max_heap_source: "default",
       },
-      heap: "Ghidra's JVM ran with -Xmx2G (REA's default; GHIDRA_HEADLESS_MAXMEM, then GHIDRA_MAXMEM, override it).",
+      heap: "Ghidra's JVM ran with -Xmx2G (magnt's default; GHIDRA_HEADLESS_MAXMEM, then GHIDRA_MAXMEM, override it).",
     },
     {
       recorded: {
@@ -5507,7 +5507,7 @@ describe("Ghidra deadline guidance", () => {
     },
     {
       recorded: {},
-      heap: "REA did not record the JVM heap for this Ghidra launch; GHIDRA_HEADLESS_MAXMEM, then GHIDRA_MAXMEM, select it.",
+      heap: "magnt did not record the JVM heap for this Ghidra launch; GHIDRA_HEADLESS_MAXMEM, then GHIDRA_MAXMEM, select it.",
     },
   ])(
     "reports the launch's recorded heap after a startup timeout ($recorded)",
@@ -5525,7 +5525,7 @@ describe("Ghidra deadline guidance", () => {
           details: { diagnostics: recorded },
         });
         expect(projected.remediation.action).toContain(
-          `${heap} The timeout does not show whether heap pressure slowed Ghidra; if the host has free memory, a larger GHIDRA_HEADLESS_MAXMEM in the environment that starts REA is a control to review`,
+          `${heap} The timeout does not show whether heap pressure slowed Ghidra; if the host has free memory, a larger GHIDRA_HEADLESS_MAXMEM in the environment that starts magnt is a control to review`,
         );
         expect(projected.message).not.toContain("heap");
       }
@@ -5542,15 +5542,15 @@ describe("Ghidra deadline guidance", () => {
       details: { timeout_ms: 250 },
     });
     expect(projected.message).toContain(
-      "250 ms startup deadline (REA_GHIDRA_STARTUP_TIMEOUT_MS)",
+      "250 ms startup deadline (MAGNT_GHIDRA_STARTUP_TIMEOUT_MS)",
     );
     expect(projected.remediation.action).toContain(
       "ghidra.startup_timeout_ms and action set above 250",
     );
     expect(projected.remediation.action).toContain(
-      "REA_GHIDRA_DISABLED_ANALYZERS",
+      "MAGNT_GHIDRA_DISABLED_ANALYZERS",
     );
-    expect(projected.remediation.action).toContain("REA_GHIDRA_PROJECT_PATH");
+    expect(projected.remediation.action).toContain("MAGNT_GHIDRA_PROJECT_PATH");
     expect(projected.remediation.action).toContain("Export useful Evidence");
     expect(projected.details).toMatchObject({
       limit: {
@@ -5560,7 +5560,7 @@ describe("Ghidra deadline guidance", () => {
         update_mode: "runtime",
       },
     });
-    expect(projected.remediation.action).not.toContain("rea doctor");
+    expect(projected.remediation.action).not.toContain("magnt doctor");
   });
 
   it("describes an existing-project startup timeout without import or analyzer advice", async () => {
@@ -5570,7 +5570,7 @@ describe("Ghidra deadline guidance", () => {
     const projected = await ghidraTimedOut(
       "start",
       "Ghidra startup deadline elapsed",
-      { REA_GHIDRA_PROJECT_PATH: join(root, "large.gpr") },
+      { MAGNT_GHIDRA_PROJECT_PATH: join(root, "large.gpr") },
     );
     expect(projected).toMatchObject({
       code: "provider_timeout",
@@ -5580,16 +5580,16 @@ describe("Ghidra deadline guidance", () => {
       },
     });
     expect(projected.message).toContain(
-      "copying and opening the selected project within its configured 250 ms startup deadline (REA_GHIDRA_STARTUP_TIMEOUT_MS)",
+      "copying and opening the selected project within its configured 250 ms startup deadline (MAGNT_GHIDRA_STARTUP_TIMEOUT_MS)",
     );
     expect(projected.message).not.toContain("importing and analyzing");
     expect(projected.remediation.action).toContain(
       "ghidra.startup_timeout_ms and action set above 250",
     );
     expect(projected.remediation.action).not.toContain(
-      "REA_GHIDRA_DISABLED_ANALYZERS",
+      "MAGNT_GHIDRA_DISABLED_ANALYZERS",
     );
-    expect(projected.remediation.action).not.toContain("rea doctor");
+    expect(projected.remediation.action).not.toContain("magnt doctor");
   });
 
   it("keeps generic guidance for a bridge request deadline", async () => {
@@ -5598,9 +5598,9 @@ describe("Ghidra deadline guidance", () => {
       "Ghidra bridge request timed out",
     );
     expect(projected.code).toBe("provider_timeout");
-    expect(projected.message).not.toContain("REA_GHIDRA_STARTUP_TIMEOUT_MS");
+    expect(projected.message).not.toContain("MAGNT_GHIDRA_STARTUP_TIMEOUT_MS");
     expect(projected.remediation.action).not.toContain(
-      "REA_GHIDRA_STARTUP_TIMEOUT_MS",
+      "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
     );
   });
 });
@@ -5636,7 +5636,7 @@ it.each([
     expect(projected.code).toBe("execution_failure");
     expect(projected.message).toContain(message);
     expect(JSON.stringify(projected.details)).not.toContain(
-      "REA_GHIDRA_PROJECT_PATH",
+      "MAGNT_GHIDRA_PROJECT_PATH",
     );
   },
 );
@@ -5645,7 +5645,7 @@ it("keeps a refused setting's configuration error through the provider boundary"
   const refusal = new ConfigurationError("invalid bridge reply ceiling", {
     settings: [
       {
-        setting: "REA_BRIDGE_MAX_REPLY_BYTES",
+        setting: "MAGNT_BRIDGE_MAX_REPLY_BYTES",
         constraint: "a positive decimal integer",
       },
     ],
@@ -5684,7 +5684,7 @@ describe("Ghidra startup deadline for a finished invocation", () => {
     ...startupLimit,
     applies_at: "next_invocation",
     scope: "rea-invocation",
-    environment: "REA_GHIDRA_STARTUP_TIMEOUT_MS",
+    environment: "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
   };
 
   it.each([false, true])(
@@ -5695,7 +5695,7 @@ describe("Ghidra startup deadline for a finished invocation", () => {
         const root = await createTestTempDirectory("rea-timeout-project-");
         await mkdir(join(root, "large.rep"));
         await writeFile(join(root, "large.gpr"), "marker");
-        environment.REA_GHIDRA_PROJECT_PATH = join(root, "large.gpr");
+        environment.MAGNT_GHIDRA_PROJECT_PATH = join(root, "large.gpr");
       }
       const elapsed = "Ghidra startup deadline elapsed";
       const invocation = await ghidraTimedOut("start", elapsed, environment, {
@@ -5727,13 +5727,17 @@ describe("Ghidra startup deadline for a finished invocation", () => {
         },
       });
       expect(
-        invocation.remediation.action.includes("REA_GHIDRA_DISABLED_ANALYZERS"),
+        invocation.remediation.action.includes(
+          "MAGNT_GHIDRA_DISABLED_ANALYZERS",
+        ),
       ).toBe(!existingProject);
       for (const { remediation } of [invocation, continuing]) {
         if (existingProject) {
-          expect(remediation.action).not.toContain("REA_GHIDRA_CHECKPOINT_DIR");
+          expect(remediation.action).not.toContain(
+            "MAGNT_GHIDRA_CHECKPOINT_DIR",
+          );
         } else {
-          expect(remediation.action).toContain("REA_GHIDRA_CHECKPOINT_DIR");
+          expect(remediation.action).toContain("MAGNT_GHIDRA_CHECKPOINT_DIR");
           expect(remediation.action).toContain(
             "--snapshot reuses cached query results, not the analyzed Ghidra Program",
           );
@@ -5741,7 +5745,7 @@ describe("Ghidra startup deadline for a finished invocation", () => {
             "Initial analysis must still complete once",
           );
           expect(remediation.action).toContain(
-            "Changing startup mode requires a new REA invocation or an MCP server restart",
+            "Changing startup mode requires a new magnt invocation or an MCP server restart",
           );
         }
       }
@@ -5805,7 +5809,7 @@ it("identifies checkpoint recovery for a timed-out startup", async () => {
     const projected = await ghidraTimedOut(
       "start",
       "Ghidra startup deadline elapsed",
-      { REA_GHIDRA_CHECKPOINT_DIR: root },
+      { MAGNT_GHIDRA_CHECKPOINT_DIR: root },
       { callerLifetime: lifetime },
     );
     expect(projected).toMatchObject({
@@ -5814,7 +5818,7 @@ it("identifies checkpoint recovery for a timed-out startup", async () => {
     });
     expect(projected.message).toMatch(/checkpoint restore.*initial analysis/u);
     expect(projected.remediation.action).toContain(
-      "Keep REA_GHIDRA_CHECKPOINT_DIR",
+      "Keep MAGNT_GHIDRA_CHECKPOINT_DIR",
     );
     expect(projected.remediation.action).toMatch(
       /first checkpoint must complete once/u,
@@ -5861,31 +5865,31 @@ describe("the cancel grace launch control", () => {
   };
 
   it("hands each session the launch value and states it in the session limitation", async () => {
-    const selected = await open({ REA_GHIDRA_CANCEL_GRACE_MS: "750" });
+    const selected = await open({ MAGNT_GHIDRA_CANCEL_GRACE_MS: "750" });
     expect(selected.received).toEqual([{ graceMs: 750, source: "setting" }]);
     expect(cancellationNote(selected)).toContain(
-      "within 750 ms, as a decompilation does (REA_GHIDRA_CANCEL_GRACE_MS, set at launch)",
+      "within 750 ms, as a decompilation does (MAGNT_GHIDRA_CANCEL_GRACE_MS, set at launch)",
     );
     const unset = await open({});
     expect(unset.received).toEqual([{ graceMs: 2_000, source: "default" }]);
     expect(cancellationNote(unset)).toContain(
-      "within 2000 ms, as a decompilation does (REA_GHIDRA_CANCEL_GRACE_MS, default)",
+      "within 2000 ms, as a decompilation does (MAGNT_GHIDRA_CANCEL_GRACE_MS, default)",
     );
     for (const { capabilityNotes } of [selected, unset])
       expect([...capabilityNotes]).toEqual([
         expect.stringContaining(
-          "within the cancel grace, as a decompilation does (REA_GHIDRA_CANCEL_GRACE_MS, default 2000 ms; a session's limitations state the value it applies)",
+          "within the cancel grace, as a decompilation does (MAGNT_GHIDRA_CANCEL_GRACE_MS, default 2000 ms; a session's limitations state the value it applies)",
         ),
       ]);
   });
 
   it("refuses a Ghidra session on an invalid value instead of using the default", async () => {
-    const refused = await open({ REA_GHIDRA_CANCEL_GRACE_MS: "60001" });
+    const refused = await open({ MAGNT_GHIDRA_CANCEL_GRACE_MS: "60001" });
     expect(refused.received).toEqual([]);
     if (refused.result.ok) throw new Error("invalid cancel grace was applied");
     expect(projectAnalysisError(refused.result.error)).toMatchObject({
       code: "configuration_invalid",
-      details: { settings: [{ setting: "REA_GHIDRA_CANCEL_GRACE_MS" }] },
+      details: { settings: [{ setting: "MAGNT_GHIDRA_CANCEL_GRACE_MS" }] },
     });
   });
 });
@@ -5917,30 +5921,30 @@ describe("the checkpoint save wait launch control", () => {
   it("hands a checkpointed session the launch value and leaves the default implicit", async () => {
     const root = await createTestTempDirectory("rea-save-wait-");
     const selected = await open({
-      REA_GHIDRA_CHECKPOINT_DIR: root,
-      REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "1200",
+      MAGNT_GHIDRA_CHECKPOINT_DIR: root,
+      MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "1200",
     });
     expect(selected.received).toEqual([{ waitMs: 1_200, source: "setting" }]);
-    const unset = await open({ REA_GHIDRA_CHECKPOINT_DIR: root });
+    const unset = await open({ MAGNT_GHIDRA_CHECKPOINT_DIR: root });
     expect(unset.received).toEqual([{ waitMs: 30_000, source: "default" }]);
   });
 
   it("refuses a checkpointed session on an invalid value and leaves ephemeral sessions alone", async () => {
     const root = await createTestTempDirectory("rea-save-wait-invalid-");
     const refused = await open({
-      REA_GHIDRA_CHECKPOINT_DIR: root,
-      REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "600001",
+      MAGNT_GHIDRA_CHECKPOINT_DIR: root,
+      MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "600001",
     });
     expect(refused.received).toEqual([]);
     if (refused.result.ok) throw new Error("invalid save wait was applied");
     expect(projectAnalysisError(refused.result.error)).toMatchObject({
       code: "configuration_invalid",
       details: {
-        settings: [{ setting: "REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS" }],
+        settings: [{ setting: "MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS" }],
       },
     });
     const ephemeral = await open({
-      REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "600001",
+      MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS: "600001",
     });
     expect(ephemeral.received).toEqual([undefined]);
     if (!ephemeral.result.ok)
@@ -5997,7 +6001,7 @@ const startFailure = async (
     }),
     {
       ...(selectProject
-        ? { REA_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") }
+        ? { MAGNT_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") }
         : {}),
       ...environment,
     },
@@ -6025,7 +6029,7 @@ const expectMissingProgram = (
     details: {
       settings: [
         {
-          setting: "REA_GHIDRA_PROGRAM_NAME",
+          setting: "MAGNT_GHIDRA_PROGRAM_NAME",
           constraint: guidance.constraint,
         },
       ],
@@ -6036,7 +6040,7 @@ const expectMissingProgram = (
 };
 
 describe("Ghidra missing project program", () => {
-  it("reports the program name defaulted from the target as REA_GHIDRA_PROGRAM_NAME", async () => {
+  it("reports the program name defaulted from the target as MAGNT_GHIDRA_PROGRAM_NAME", async () => {
     expectMissingProgram(
       await startFailure(abort("fixture")),
       "fixture",
@@ -6046,7 +6050,7 @@ describe("Ghidra missing project program", () => {
 
   it("reports an explicitly configured program name that the project lacks", async () => {
     const projected = await startFailure(abort("program_gamma"), {
-      REA_GHIDRA_PROGRAM_NAME: "program_gamma",
+      MAGNT_GHIDRA_PROGRAM_NAME: "program_gamma",
     });
     expectMissingProgram(projected, "program_gamma", true);
   });
@@ -6084,7 +6088,7 @@ describe("Ghidra missing project program", () => {
     expect(projected.message).toContain("Win32 error 5");
     expect(projected.message).not.toMatch(/antivirus|DACL/iu);
     expect(projected.remediation.action).toMatch(
-      /TMP and TEMP.*allowed tree.*no dot-prefixed element.*restart REA/iu,
+      /TMP and TEMP.*allowed tree.*no dot-prefixed element.*restart magnt/iu,
     );
     expect(projected.remediation.action).toMatch(
       /java_home\.save.*creating that file in advance does not help/iu,
@@ -6115,9 +6119,9 @@ describe("Ghidra missing project program", () => {
 });
 
 describe("Ghidra pre-script setting refusal", () => {
-  const refusal = `ERROR REPORT SCRIPT ERROR:  (HeadlessAnalyzer) java.lang.IllegalArgumentException: REA setting rejected: ${JSON.stringify(
+  const refusal = `ERROR REPORT SCRIPT ERROR:  (HeadlessAnalyzer) java.lang.IllegalArgumentException: magnt setting rejected: ${JSON.stringify(
     {
-      setting: "REA_GHIDRA_DISABLED_ANALYZERS",
+      setting: "MAGNT_GHIDRA_DISABLED_ANALYZERS",
       constraint:
         "names No Such Analyzer, which is not an analyzer in this Ghidra installation",
     },
@@ -6126,12 +6130,12 @@ describe("Ghidra pre-script setting refusal", () => {
   it("reports the refused setting as a configuration error", async () => {
     const projected = await startFailure(
       refusal,
-      { REA_GHIDRA_DISABLED_ANALYZERS: "No Such Analyzer" },
+      { MAGNT_GHIDRA_DISABLED_ANALYZERS: "No Such Analyzer" },
       "",
       false,
     );
     const guidance = ghidraRejectedSettingGuidance(
-      "REA_GHIDRA_DISABLED_ANALYZERS",
+      "MAGNT_GHIDRA_DISABLED_ANALYZERS",
       "names No Such Analyzer, which is not an analyzer in this Ghidra installation",
     );
     expect(projected).toMatchObject({
@@ -6141,23 +6145,25 @@ describe("Ghidra pre-script setting refusal", () => {
       details: {
         settings: [
           {
-            setting: "REA_GHIDRA_DISABLED_ANALYZERS",
+            setting: "MAGNT_GHIDRA_DISABLED_ANALYZERS",
             constraint: guidance.constraint,
           },
         ],
       },
     });
-    expect(JSON.stringify(projected.details)).toContain("REA setting rejected");
+    expect(JSON.stringify(projected.details)).toContain(
+      "magnt setting rejected",
+    );
   });
 
-  it("reports a refused analyzer option against REA_GHIDRA_ANALYZER_OPTIONS", async () => {
+  it("reports a refused analyzer option against MAGNT_GHIDRA_ANALYZER_OPTIONS", async () => {
     const constraint =
       'names option "No Such Option" of Decompiler Switch Analysis, which Ghidra did not register for this program';
     const projected = await startFailure(
-      `ERROR REPORT SCRIPT ERROR:  (HeadlessAnalyzer) java.lang.IllegalArgumentException: REA setting rejected: ${JSON.stringify(
-        { setting: "REA_GHIDRA_ANALYZER_OPTIONS", constraint },
+      `ERROR REPORT SCRIPT ERROR:  (HeadlessAnalyzer) java.lang.IllegalArgumentException: magnt setting rejected: ${JSON.stringify(
+        { setting: "MAGNT_GHIDRA_ANALYZER_OPTIONS", constraint },
       )}`,
-      { REA_GHIDRA_ANALYZER_OPTIONS: ANALYZER_OPTIONS_SETTING },
+      { MAGNT_GHIDRA_ANALYZER_OPTIONS: ANALYZER_OPTIONS_SETTING },
       "",
       false,
     );
@@ -6166,9 +6172,9 @@ describe("Ghidra pre-script setting refusal", () => {
       details: {
         settings: [
           {
-            setting: "REA_GHIDRA_ANALYZER_OPTIONS",
+            setting: "MAGNT_GHIDRA_ANALYZER_OPTIONS",
             constraint: ghidraRejectedSettingGuidance(
-              "REA_GHIDRA_ANALYZER_OPTIONS",
+              "MAGNT_GHIDRA_ANALYZER_OPTIONS",
               constraint,
             ).constraint,
           },
@@ -6198,7 +6204,7 @@ describe("Ghidra project owned by another user", () => {
       details: {
         settings: [
           {
-            setting: "REA_GHIDRA_PROJECT_PATH",
+            setting: "MAGNT_GHIDRA_PROJECT_PATH",
             constraint: guidance.constraint,
           },
         ],
@@ -6208,7 +6214,7 @@ describe("Ghidra project owned by another user", () => {
     expect(projected.message).toContain(JSON.stringify(owner));
   };
 
-  it("reports the recorded owner against REA_GHIDRA_PROJECT_PATH", async () => {
+  it("reports the recorded owner against MAGNT_GHIDRA_PROJECT_PATH", async () => {
     const projected = await startFailure(notOwned("windowsuser"));
     expectNotOwned(projected, "windowsuser");
     expect(JSON.stringify(projected.details)).toContain(
@@ -6258,7 +6264,7 @@ describe("Ghidra changed project", () => {
         callTool: async () => err(failure),
         close: async () => ok(null),
       }),
-      { REA_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
+      { MAGNT_GHIDRA_PROJECT_PATH: join(root, "selected.gpr") },
     );
     onTestFinished(async () => {
       await ghidra.closeOwnedResources();
@@ -6336,7 +6342,7 @@ describe("Ghidra analysis seeds and configured language", () => {
     await writeFile(seeds, "0x401000\tfunction\tentry\n0x401010\tcode\n");
     const config = parseConfig({
       GHIDRA_INSTALL_DIR: INSTALL,
-      REA_GHIDRA_SEED_FILE: seeds,
+      MAGNT_GHIDRA_SEED_FILE: seeds,
     });
     if (!config.ok) throw config.error;
     const counts = { starts: 0, calls: 0, closes: 0 };
@@ -6437,8 +6443,8 @@ describe("Ghidra analysis seeds and configured language", () => {
     if (!resolved.ok || resolved.value.profile === null)
       throw new Error("expected profile");
     for (const environment of [
-      { REA_GHIDRA_SEED_FILE: "/seeds.tsv" },
-      { REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default" },
+      { MAGNT_GHIDRA_SEED_FILE: "/seeds.tsv" },
+      { MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default" },
     ]) {
       const configured = parseConfig({
         GHIDRA_INSTALL_DIR: INSTALL,
@@ -6496,7 +6502,7 @@ describe("Ghidra disabled analyzer options", () => {
   it("binds analyzer overrides and raw import settings in one profile", async () => {
     const launchers: GhidraHeadlessLauncher[] = [];
     const ghidra = configuredProvider(
-      { REA_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis" },
+      { MAGNT_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis" },
       (options) => {
         launchers.push(options.launcher as GhidraHeadlessLauncher);
         return {
@@ -6553,18 +6559,18 @@ describe("Ghidra disabled analyzer options", () => {
     const plainProvider = configuredProvider({});
     const plain = await boundProfile(plainProvider, target);
     const configuredProvider2 = configuredProvider({
-      REA_GHIDRA_DISABLED_ANALYZERS: "Objective-C Message Analyzer",
+      MAGNT_GHIDRA_DISABLED_ANALYZERS: "Objective-C Message Analyzer",
     });
     const configured = await boundProfile(configuredProvider2, target);
     for (const [profile, environment] of [
       [
         plain,
-        { REA_GHIDRA_DISABLED_ANALYZERS: "Objective-C Message Analyzer" },
+        { MAGNT_GHIDRA_DISABLED_ANALYZERS: "Objective-C Message Analyzer" },
       ],
       [configured, {}],
       [
         configured,
-        { REA_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis" },
+        { MAGNT_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis" },
       ],
     ] as const) {
       let starts = 0;
@@ -6624,7 +6630,7 @@ describe("Ghidra analyzer option overrides", () => {
     const counts = { starts: 0, calls: 0 };
     const launches: GhidraHeadlessLauncher[] = [];
     const ghidra = configuredProvider(
-      setting === undefined ? {} : { REA_GHIDRA_ANALYZER_OPTIONS: setting },
+      setting === undefined ? {} : { MAGNT_GHIDRA_ANALYZER_OPTIONS: setting },
       ({ launcher }) => {
         if (!(launcher instanceof GhidraHeadlessLauncher))
           throw new Error("Expected the Ghidra launcher");
@@ -6675,7 +6681,7 @@ describe("Ghidra analyzer option overrides", () => {
     ]);
     expect(health.value.limitations).not.toEqual(
       expect.arrayContaining([
-        expect.stringContaining("REA_GHIDRA_ANALYZER_OPTIONS"),
+        expect.stringContaining("MAGNT_GHIDRA_ANALYZER_OPTIONS"),
       ]),
     );
   });
@@ -6693,7 +6699,7 @@ describe("Ghidra analyzer option overrides", () => {
     const health = await client.execute("health", {});
     if (!health.ok) throw health.error;
     expect(health.value.limitations).toContain(
-      "Ghidra did not register Demangler Swift for this program, so REA_GHIDRA_ANALYZER_OPTIONS set nothing for Demangler Swift.Use Swift demangler; the analysis profile still commits every configured option.",
+      "Ghidra did not register Demangler Swift for this program, so MAGNT_GHIDRA_ANALYZER_OPTIONS set nothing for Demangler Swift.Use Swift demangler; the analysis profile still commits every configured option.",
     );
   });
 
@@ -6727,7 +6733,7 @@ describe("Ghidra analyzer option overrides", () => {
     if (!failed.ok) {
       expect(failed.error._tag).toBe("ProviderAdapterError");
       expect(failed.error.diagnostics?.reason).toEqual(
-        expect.stringContaining("REA_GHIDRA_ANALYZER_OPTIONS"),
+        expect.stringContaining("MAGNT_GHIDRA_ANALYZER_OPTIONS"),
       );
     }
     expect(counts).toEqual({ starts: 1, calls: 0 });
@@ -6737,7 +6743,7 @@ describe("Ghidra analyzer option overrides", () => {
     const target = executableTarget("elf", "x86_64");
     const plain = await configuredProvider({}).resolveAnalysisProfile(target);
     const configured = await configuredProvider({
-      REA_GHIDRA_ANALYZER_OPTIONS: ANALYZER_OPTIONS_SETTING,
+      MAGNT_GHIDRA_ANALYZER_OPTIONS: ANALYZER_OPTIONS_SETTING,
     }).resolveAnalysisProfile(target);
     if (
       !plain.ok ||
@@ -6752,13 +6758,13 @@ describe("Ghidra analyzer option overrides", () => {
     for (const [profile, environment] of [
       [
         plain.value.profile,
-        { REA_GHIDRA_ANALYZER_OPTIONS: ANALYZER_OPTIONS_SETTING },
+        { MAGNT_GHIDRA_ANALYZER_OPTIONS: ANALYZER_OPTIONS_SETTING },
       ],
       [configured.value.profile, {}],
       [
         configured.value.profile,
         {
-          REA_GHIDRA_ANALYZER_OPTIONS: JSON.stringify({
+          MAGNT_GHIDRA_ANALYZER_OPTIONS: JSON.stringify({
             [REPAIR_FLOW.analyzer]: { [REPAIR_FLOW.option]: true },
           }),
         },
@@ -6822,7 +6828,7 @@ describe("Ghidra disabled analyzer applicability per program", () => {
     const counts = { starts: 0, calls: 0, closes: 0 };
     const launches: GhidraHeadlessLauncher[] = [];
     const ghidra = configuredProvider(
-      setting === undefined ? {} : { REA_GHIDRA_DISABLED_ANALYZERS: setting },
+      setting === undefined ? {} : { MAGNT_GHIDRA_DISABLED_ANALYZERS: setting },
       ({ launcher }) => {
         if (!(launcher instanceof GhidraHeadlessLauncher))
           throw new Error("Expected the Ghidra launcher");
@@ -6948,7 +6954,7 @@ describe("Ghidra disabled analyzer applicability per program", () => {
     if (!failed.ok) {
       expect(failed.error._tag).toBe("ProviderAdapterError");
       expect(failed.error.diagnostics?.reason).toEqual(
-        expect.stringContaining("REA_GHIDRA_DISABLED_ANALYZERS"),
+        expect.stringContaining("MAGNT_GHIDRA_DISABLED_ANALYZERS"),
       );
     }
     expect(counts).toEqual({ starts: 1, calls: 0, closes: 1 });
@@ -6989,7 +6995,7 @@ const uncommittedReports: readonly (readonly [
         "not_applicable",
       ]),
     },
-    "reported REA_GHIDRA_DISABLED_ANALYZERS outcomes that the profile did not commit",
+    "reported MAGNT_GHIDRA_DISABLED_ANALYZERS outcomes that the profile did not commit",
   ],
   [
     "analyzer options",
@@ -6998,7 +7004,7 @@ const uncommittedReports: readonly (readonly [
         appliedOption(REPAIR_FLOW, "BOOLEAN_TYPE"),
       ),
     },
-    "reported REA_GHIDRA_ANALYZER_OPTIONS outcomes that the profile did not commit",
+    "reported MAGNT_GHIDRA_ANALYZER_OPTIONS outcomes that the profile did not commit",
   ],
   [
     "extension results",
@@ -7378,7 +7384,7 @@ describe("Ghidra queries after the owned provider is lost", () => {
     expect(projected.message).toContain("exited with code 137");
     expect(projected.message).toContain("Call open_binary");
     expect(projected.remediation.action).toContain("Call open_binary");
-    expect(projected.remediation.action).not.toContain("rea doctor");
+    expect(projected.remediation.action).not.toContain("magnt doctor");
   });
 
   it("tells the caller to reopen the target when the bridge became unreachable", async () => {
@@ -7398,7 +7404,7 @@ describe("Ghidra queries after the owned provider is lost", () => {
     if (result.ok) return;
     const projected = projectAnalysisError(result.error);
     expect(projected.message).not.toContain("Call open_binary");
-    expect(projected.remediation.action).toContain("rea doctor");
+    expect(projected.remediation.action).toContain("magnt doctor");
   });
 
   it("tells the caller to reopen after a completed health check", async () => {
@@ -7409,12 +7415,12 @@ describe("Ghidra queries after the owned provider is lost", () => {
     if (result.ok) return;
     const projected = projectAnalysisError(result.error);
     expect(projected.message).toContain("Call open_binary");
-    expect(projected.remediation.action).not.toContain("rea doctor");
+    expect(projected.remediation.action).not.toContain("magnt doctor");
   });
 
   it("tells the caller to reopen when a session committing startup inputs dies during its first query", async () => {
     const ghidra = configuredProvider(
-      { REA_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis" },
+      { MAGNT_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis" },
       () => ({
         start: async () =>
           ok({
@@ -7450,7 +7456,7 @@ describe("Ghidra queries after the owned provider is lost", () => {
     if (result.ok) return;
     const projected = projectAnalysisError(result.error);
     expect(projected.message).toContain("Call open_binary");
-    expect(projected.remediation.action).not.toContain("rea doctor");
+    expect(projected.remediation.action).not.toContain("magnt doctor");
   });
 
   it("keeps the generic failure when the provider is not known to be lost", async () => {
@@ -7459,7 +7465,7 @@ describe("Ghidra queries after the owned provider is lost", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(projectAnalysisError(result.error).remediation.action).toContain(
-      "rea doctor",
+      "magnt doctor",
     );
   });
 
@@ -7552,7 +7558,7 @@ describe("Ghidra exit-signal evidence", () => {
     expect(projected.remediation.action).toContain(
       "host or container termination records",
     );
-    expect(projected.remediation.action).not.toContain("rea doctor");
+    expect(projected.remediation.action).not.toContain("magnt doctor");
     expect(projected.remediation.action).not.toContain(
       "GHIDRA_HEADLESS_MAXMEM",
     );
@@ -7590,7 +7596,7 @@ describe("Ghidra OOME error projection", () => {
     expect(projected.message).toContain("Java heap space");
     expect(projected.remediation.action).toContain("GHIDRA_HEADLESS_MAXMEM");
     expect(projected.remediation.action).toContain(
-      "REA_GHIDRA_DISABLED_ANALYZERS",
+      "MAGNT_GHIDRA_DISABLED_ANALYZERS",
     );
   });
 
@@ -7798,7 +7804,7 @@ describe("Ghidra SIGKILL projection", () => {
       expect(projected.message).toContain("child groups");
       expect(projected.message).not.toContain("process tree");
       expect(projected.remediation.action).toContain("decompiler");
-      expect(projected.remediation.action).not.toContain("rea doctor");
+      expect(projected.remediation.action).not.toContain("magnt doctor");
       expect(projected.remediation.action).not.toMatch(
         /increas\w* GHIDRA_HEADLESS_MAXMEM/u,
       );
@@ -7871,7 +7877,7 @@ describe("Ghidra SIGKILL projection", () => {
     expect(projected.code).toBe("execution_failure");
     expect(projected.message).toContain("SIGKILL");
     expect(projected.message).toContain("does not establish its cause");
-    expect(projected.message).not.toContain("rea doctor");
+    expect(projected.message).not.toContain("magnt doctor");
     expect(projected.remediation.action).toContain(
       "host or container termination records",
     );
@@ -8283,7 +8289,7 @@ it("commits native coordinates independently of analyzer choices and preserves r
   };
   const defaultProvider = provider();
   const configured = configuredProvider({
-    REA_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis",
+    MAGNT_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis",
   });
   const target = executableTarget("elf", "x86_64");
   const baseline = await resolve(defaultProvider, target);
@@ -8321,7 +8327,7 @@ it("session-observation failure clears only its resolved cleanup dependency afte
   let closes = 0;
   let calls = 0;
   const ghidra = configuredProvider(
-    { REA_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis" },
+    { MAGNT_GHIDRA_DISABLED_ANALYZERS: "Decompiler Switch Analysis" },
     () => ({
       start: async () => ok(sessionInfo()),
       callTool: async () => {
@@ -8354,7 +8360,7 @@ it("session-observation failure clears only its resolved cleanup dependency afte
 
 it("reports every Windows existing-project capability unavailable before open", async () => {
   const ghidra = provider(installationHost("win32"), undefined, {
-    REA_GHIDRA_PROJECT_PATH: join(process.cwd(), "selected.gpr"),
+    MAGNT_GHIDRA_PROJECT_PATH: join(process.cwd(), "selected.gpr"),
   });
   try {
     const capabilities = ghidra.capabilities();
@@ -8387,9 +8393,9 @@ it("reports every Windows existing-project capability unavailable before open", 
   }
 });
 
-it("reports an unsupported existing-project target as an invalid REA_GHIDRA_PROJECT_PATH setting", async () => {
+it("reports an unsupported existing-project target as an invalid MAGNT_GHIDRA_PROJECT_PATH setting", async () => {
   const ghidra = provider(installationHost(), undefined, {
-    REA_GHIDRA_PROJECT_PATH: join(process.cwd(), "selected.gpr"),
+    MAGNT_GHIDRA_PROJECT_PATH: join(process.cwd(), "selected.gpr"),
   });
   try {
     const resolved = await ghidra.resolveAnalysisProfile({
@@ -8400,7 +8406,7 @@ it("reports an unsupported existing-project target as an invalid REA_GHIDRA_PROJ
     if (resolved.ok) return;
     expect(resolved.error).toMatchObject({
       _tag: "ConfigurationError",
-      settings: [{ setting: "REA_GHIDRA_PROJECT_PATH" }],
+      settings: [{ setting: "MAGNT_GHIDRA_PROJECT_PATH" }],
     });
   } finally {
     await ghidra.closeOwnedResources();
@@ -8419,7 +8425,7 @@ it("rejects dsym_path in existing-project mode and requires matching debug_compa
     );
   };
   const existingGhidra = provider(installationHost(), neverCreateClient, {
-    REA_GHIDRA_PROJECT_PATH: join(root, "selected.gpr"),
+    MAGNT_GHIDRA_PROJECT_PATH: join(root, "selected.gpr"),
   });
   const freshGhidra = provider(installationHost(), neverCreateClient);
   onTestFinished(async () => {
@@ -8454,7 +8460,7 @@ it("rejects dsym_path in existing-project mode and requires matching debug_compa
       _tag: "ConfigurationError",
       settings: [
         {
-          setting: "REA_GHIDRA_PROJECT_PATH",
+          setting: "MAGNT_GHIDRA_PROJECT_PATH",
           constraint: expect.stringContaining("-process -noanalysis"),
         },
       ],
@@ -8534,7 +8540,7 @@ it.skipIf(process.platform === "win32")(
       () => {
         throw new Error("Profile resolution must not create a client");
       },
-      { REA_GHIDRA_CHECKPOINT_DIR: checkpointDir },
+      { MAGNT_GHIDRA_CHECKPOINT_DIR: checkpointDir },
     );
     onTestFinished(async () => {
       await checkpointGhidra.closeOwnedResources();
@@ -8662,7 +8668,7 @@ it("keeps saved project reports as shared historical Evidence without applying f
         close,
       };
     },
-    { REA_GHIDRA_PROJECT_PATH: join(root, "history.gpr") },
+    { MAGNT_GHIDRA_PROJECT_PATH: join(root, "history.gpr") },
   );
   onTestFinished(async () => {
     await ghidra.closeOwnedResources();
@@ -8828,7 +8834,7 @@ describe("Windows Ghidra readiness repair", () => {
           /existing Ghidra project.*cannot be opened.*Windows/iu,
         ),
         remediation: expect.stringMatching(
-          /unset REA_GHIDRA_PROJECT_PATH.*ephemeral project.*Linux or macOS.*restart REA/iu,
+          /unset MAGNT_GHIDRA_PROJECT_PATH.*ephemeral project.*Linux or macOS.*restart magnt/iu,
         ),
       });
   });
@@ -8939,25 +8945,25 @@ it.each(namingReplyCases)(
 it.each([
   [
     "ghidra.decompile_timeout_seconds",
-    "REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
+    "MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
     null,
   ],
   [
     "ghidra.decompile_max_payload_mib",
-    "REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB",
+    "MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB",
     null,
   ],
   [
     "ghidra.value_flow_max_operations",
-    "REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS",
+    "MAGNT_GHIDRA_VALUE_FLOW_MAX_OPERATIONS",
     100,
   ],
   [
     "ghidra.value_flow_max_inputs_per_operation",
-    "REA_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION",
+    "MAGNT_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION",
     100,
   ],
-  ["ghidra.value_flow_max_edges", "REA_GHIDRA_VALUE_FLOW_MAX_EDGES", 100],
+  ["ghidra.value_flow_max_edges", "MAGNT_GHIDRA_VALUE_FLOW_MAX_EDGES", 100],
 ] as const)(
   "admits unrelated Ghidra work with invalid %s, and rejects only its owning operation",
   async (setting, environmentName, override) => {

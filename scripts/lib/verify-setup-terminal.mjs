@@ -46,7 +46,7 @@ export async function verifyInteractiveSetup(options) {
   const { commands, unchangedPaths } = options;
   const unchanged = await captureVerifierFileSnapshot(commands, unchangedPaths);
   let cancelled = false;
-  const marker = "__REA_SETUP_EXIT__";
+  const marker = "__MAGNT_SETUP_EXIT__";
   const wrapper = `
       const { spawnSync } = require("node:child_process");
       const child = spawnSync(process.argv[1], ["setup"], { stdio: "inherit", env: process.env, shell: process.platform === "win32" });
@@ -62,7 +62,7 @@ export async function verifyInteractiveSetup(options) {
     timeoutMs: 20_000,
     timeoutMessage: "packaged setup wizard timed out after output",
     onData(output, write) {
-      if (!cancelled && output.includes("Which agents should use REA?")) {
+      if (!cancelled && output.includes("Which agents should use magnt?")) {
         cancelled = true;
         write("\u0003");
       }
@@ -77,7 +77,7 @@ export async function verifyInteractiveSetup(options) {
     !output.includes("No changes were made.")
   )
     throw new Error(
-      `packaged rea-agents setup did not cancel with a restored terminal and exit 0: ${output}`,
+      `packaged magnt setup did not cancel with a restored terminal and exit 0: ${output}`,
     );
   await assertVerifierFilesUnchanged(
     commands,
@@ -89,7 +89,7 @@ export async function verifyInteractiveSetup(options) {
 export async function verifyRedirectedStdoutSetup(options) {
   const { commands, unchangedPaths } = options;
   const unchanged = await captureVerifierFileSnapshot(commands, unchangedPaths);
-  const marker = "__REA_REDIRECTED_SETUP__";
+  const marker = "__MAGNT_REDIRECTED_SETUP__";
   const wrapper = `
       const { spawnSync } = require("node:child_process");
       const child = spawnSync(process.argv[1], ["setup"], { encoding: "utf8", env: process.env, stdio: ["inherit", "pipe", "inherit"], shell: process.platform === "win32" });
@@ -110,8 +110,8 @@ export async function verifyRedirectedStdoutSetup(options) {
     childResult?.stdinTTY !== true ||
     childResult?.stderrTTY !== true ||
     childResult?.stdoutRedirected !== true ||
-    childResult?.stdout?.includes("Which agents should use REA?") ||
-    allOutput.includes("Which agents should use REA?") ||
+    childResult?.stdout?.includes("Which agents should use magnt?") ||
+    allOutput.includes("Which agents should use magnt?") ||
     /\u001b\[[0-9;?]*[ -/]*[@-~]/u.test(allOutput)
   )
     throw new Error(

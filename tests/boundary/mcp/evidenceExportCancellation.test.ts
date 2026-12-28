@@ -108,7 +108,7 @@ it.each(["export_evidence_bundle", "import_evidence_bundle"] as const)(
 it.each([false, true])(
   "stops an SDK export cancellation before publication and keeps the same session usable (overwrite: %s)",
   async (overwrite) => {
-    const root = await createTestTempDirectory("rea-mcp-export-cancel-");
+    const root = await createTestTempDirectory("magnt-mcp-export-cancel-");
     const path = join(root, "bundle.json");
     if (overwrite) await writeFile(path, "original destination");
     const session = createTestBinarySession(() => {

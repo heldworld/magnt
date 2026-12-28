@@ -1015,7 +1015,7 @@ describe("parseFirmwareVectorTable ARM A/R, AVR, and M68000", () => {
     const parent = {
       evidenceId: `ev_${"a".repeat(64)}`,
       operation: "inspect_firmware_vector_table",
-      predicateType: "https://rea.dev/attestations/evidence/v1",
+      predicateType: "https://magnt.dev/attestations/evidence/v1",
       normalizedResult: frozenLegacy,
       limitations: [],
       parameters: {},

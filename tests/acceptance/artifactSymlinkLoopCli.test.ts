@@ -16,7 +16,7 @@ cliTest.skipIf(process.platform === "win32").for([
     const path = join(root, selected);
     const result = await cli.run({
       arguments: [command, path, "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(result.exitCode).toBe(1);
     const reason = expect.stringMatching(

@@ -182,7 +182,7 @@ describe("agent recovery metadata", () => {
     ).toMatchObject({
       code: "execution_failure",
       message:
-        "REA derived a residual unknown from this workflow's result that does not satisfy the unknown record schema, so it was not recorded.",
+        "magnt derived a residual unknown from this workflow's result that does not satisfy the unknown record schema, so it was not recorded.",
       details: { reason: "invalid-transition" },
     });
     expect(
@@ -408,7 +408,7 @@ it("projects a published file receipt alongside retained cleanup failure", () =>
       published: { path: "/tmp/evidence.json", bytes: 42 },
       cleanup: {
         reason: "staging directory is still owned",
-        resources: ["/tmp/.rea-write-abc"],
+        resources: ["/tmp/.magnt-write-abc"],
       },
       cause: new Error("cleanup incomplete"),
     }),
@@ -425,7 +425,7 @@ it("projects a published file receipt alongside retained cleanup failure", () =>
       published: true,
       published_path: "/tmp/evidence.json",
       bytes: 42,
-      resources: ["/tmp/.rea-write-abc"],
+      resources: ["/tmp/.magnt-write-abc"],
     },
   });
   expect(analysisErrorProjectionSchema.safeParse(projected).success).toBe(true);
@@ -852,7 +852,7 @@ describe("analysis error projection: browser provider failures", () => {
       "inspect_web_page",
       "cleanup_failed",
       {
-        detail: "Target page-1 closed while REA released its session.",
+        detail: "Target page-1 closed while magnt released its session.",
         remediationAction: "Release session page-1, then retry.",
         cleanup: { reason: "socket close failed", resources: ["page-1"] },
         diagnostics: { endpoint: "loopback" },
@@ -878,7 +878,7 @@ describe("analysis error projection: browser provider failures", () => {
     expect(projected).toEqual(originalProjected);
     expect(projected).toMatchObject({
       code: "cleanup_incomplete",
-      message: "Target page-1 closed while REA released its session.",
+      message: "Target page-1 closed while magnt released its session.",
       remediation: { action: "Release session page-1, then retry." },
     });
     expect(details).toEqual({
@@ -965,7 +965,7 @@ describe("analysis error projection: unclassified failures", () => {
     ["native-macos", false],
     ["rizin", false],
     ["rea-cdp-browser", false],
-    ["rea", false],
+    ["magnt", false],
   ] as const)(
     "projects a %s failure (doctor support: %s)",
     (providerId, doctor) => {
@@ -984,7 +984,7 @@ describe("analysis error projection: unclassified failures", () => {
       expect(projected.message).not.toContain("doctor");
       if (doctor)
         expect(projected.remediation.action).toContain(
-          `\`rea doctor --provider ${providerId}\``,
+          `\`magnt doctor --provider ${providerId}\``,
         );
       else expect(projected.remediation.action).not.toContain("doctor");
     },
@@ -1019,7 +1019,7 @@ describe("analysis error projection: default recovery", () => {
       );
       expect(projected.remediation.action).not.toBe(projected.message);
       expect(projected.remediation.action.split(" ")[0]).toBe(lead);
-      expect(projected.remediation.action).not.toContain("rea doctor");
+      expect(projected.remediation.action).not.toContain("magnt doctor");
       expect(analysisErrorProjectionSchema.safeParse(projected).success).toBe(
         true,
       );
@@ -1322,7 +1322,9 @@ it.each([undefined, false, true])(
 );
 
 it("preserves ordinary configuration recovery and projects a producer-owned session repair", () => {
-  const settings = [{ setting: "REA_EXAMPLE", constraint: "must be positive" }];
+  const settings = [
+    { setting: "MAGNT_EXAMPLE", constraint: "must be positive" },
+  ];
   const original = projectAnalysisError(
     new ConfigurationError("Invalid setting", { settings }),
   );
@@ -1333,7 +1335,7 @@ it("preserves ordinary configuration recovery and projects a producer-owned sess
     }),
   );
   expect(original.remediation.action).toMatch(
-    /correct.*REA_EXAMPLE.*environment.*shell.*MCP.*registration.*rerun/iu,
+    /correct.*MAGNT_EXAMPLE.*environment.*shell.*MCP.*registration.*rerun/iu,
   );
   expect(repairing).toEqual({
     ...original,
@@ -1420,7 +1422,7 @@ describe("analysis error projection: caller lifetime", () => {
       pending_restart: false,
       applies_at: "next_invocation",
       scope: "rea-invocation",
-      environment: "REA_REGEX_MATCHING_DEADLINE_MS",
+      environment: "MAGNT_REGEX_MATCHING_DEADLINE_MS",
     });
     expect(error.limit).toEqual(limit);
   });

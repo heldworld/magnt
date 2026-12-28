@@ -17,7 +17,7 @@ else if (line.startsWith("!echo ")) process.stdout.write(line.slice(6) + "\\0");
     const { manager, sessionId } = await start(
       provider,
       {},
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
     );
     const result = await manager.execute(sessionId, "many");
     expect(result.ok).toBe(true);
@@ -43,7 +43,7 @@ else if (line.startsWith("!echo ")) process.stdout.write("x" + line.slice(6) + "
     const { manager, sessionId } = await start(
       provider,
       {},
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "3000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "3000" },
     );
     const result = await manager.execute(sessionId, "full");
     expect(result.ok).toBe(true);
@@ -75,7 +75,7 @@ ${rizinCommandLoop(`if (line === "aggregate") {
     const { manager, sessionId } = await start(
       provider,
       {},
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "3000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "3000" },
     );
     const result = await manager.execute(sessionId, "aggregate");
     expect(result.ok).toBe(true);
@@ -100,7 +100,7 @@ it.skipIf(process.platform === "win32")(
     const { manager, sessionId } = await start(
       provider,
       {},
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "2000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "2000" },
     );
     const result = await manager.execute(sessionId, "large");
     expect(result.ok).toBe(true);
@@ -127,7 +127,7 @@ it.skipIf(process.platform === "win32")(
     const { manager, sessionId } = await start(
       provider,
       {},
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "2000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "2000" },
     );
     const result = await manager.execute(sessionId, "large");
     expect(result.ok).toBe(true);

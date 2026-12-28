@@ -29,13 +29,13 @@ const rea_app_desc_t rea_app_desc = {
     .project_name = "rea_esp_image",
     .time = "00:00:00",
     .date = "Jan  1 2026",
-    .idf_ver = "v6.1-rea",
+    .idf_ver = "v6.1-magnt",
     .max_efuse_blk_rev_full = 199,
     .mmu_page_size = 16,
 };
 
 __attribute__((section(".flash.rodata"), used))
-const char rea_message[] = "REA ESP image verification";
+const char rea_message[] = "magnt ESP image verification";
 
 __attribute__((section(".flash.text"), used, noinline)) int
 rea_flash_function(int value) {

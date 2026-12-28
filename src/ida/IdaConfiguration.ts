@@ -36,7 +36,7 @@ const common = {
     .default(DEFAULT_IDA_REQUEST_TIMEOUT_MS),
   workspaceRoot: z
     .string()
-    .refine(isAbsolute, "workspaceRoot must be absolute on the REA host")
+    .refine(isAbsolute, "workspaceRoot must be absolute on the magnt host")
     .optional(),
 };
 export const LEGACY_PROTOCOL_REMOVED =
@@ -153,7 +153,7 @@ export const readIdaConfiguration = (
   },
 ): Promise<Result<IdaConfiguration, ConfigurationError>> =>
   readProviderRegistration(path, options, {
-    setting: "REA_IDA_MCP_CONFIG",
+    setting: "MAGNT_IDA_MCP_CONFIG",
     label: "IDA MCP",
     operation: "ida:registration",
     parse: (input) => {
@@ -175,17 +175,17 @@ export const readIdaConfiguration = (
       if (constraints.length === 0)
         return err(
           idaConfigurationError(
-            "REA_IDA_MCP_CONFIG must contain an IDA MCP command/args or local url registration; see docs/providers/ida-provider.md.",
+            "MAGNT_IDA_MCP_CONFIG must contain an IDA MCP command/args or local url registration; see docs/providers/ida-provider.md.",
             parsed.error,
           ),
         );
       return err(
         new ConfigurationError(
-          `REA_IDA_MCP_CONFIG: ${constraints.join("; ")}. See docs/providers/ida-provider.md.`,
+          `MAGNT_IDA_MCP_CONFIG: ${constraints.join("; ")}. See docs/providers/ida-provider.md.`,
           {
             cause: parsed.error,
             settings: constraints.map((constraint) => ({
-              setting: "REA_IDA_MCP_CONFIG",
+              setting: "MAGNT_IDA_MCP_CONFIG",
               constraint,
             })),
           },
@@ -205,15 +205,15 @@ export const idaRegistrationTimeoutGuidance = (
       : ceilingMs === timeoutMs
         ? `This IDA request reached the registration timeoutMs deadline of ${String(timeoutMs)} ms (deadlineExpired).`
         : `This IDA request reached its ${String(timeoutMs)} ms deadline (deadlineExpired), within the registration timeoutMs ceiling of ${String(ceilingMs)} ms.`,
-  remediationAction: `Set timeoutMs in the JSON file named by REA_IDA_MCP_CONFIG to an integer from 1 to ${String(MAX_NODE_TIMER_DELAY_MS)} (omitted means ${String(DEFAULT_IDA_REQUEST_TIMEOUT_MS)}). REA applies the edited file on the next IDA connection after it re-reads the registration; an already open session keeps the timeout it connected with. Allow execution, cleanup and delivery headroom in the outer MCP client deadline. Confirm outstanding work and cleanup before retrying.`,
+  remediationAction: `Set timeoutMs in the JSON file named by MAGNT_IDA_MCP_CONFIG to an integer from 1 to ${String(MAX_NODE_TIMER_DELAY_MS)} (omitted means ${String(DEFAULT_IDA_REQUEST_TIMEOUT_MS)}). magnt applies the edited file on the next IDA connection after it re-reads the registration; an already open session keeps the timeout it connected with. Allow execution, cleanup and delivery headroom in the outer MCP client deadline. Confirm outstanding work and cleanup before retrying.`,
 });
 
 export const idaSupervisorOpenTimeoutGuidance = (
   seconds: number,
 ): { readonly userMessage: string; readonly remediationAction: string } => ({
-  userMessage: `The IDA database supervisor stopped opening and analyzing the input after its IDA_MCP_OPEN_TIMEOUT deadline of ${String(seconds)} s. That deadline is an ida-pro-mcp setting, separate from REA's registration timeoutMs.`,
+  userMessage: `The IDA database supervisor stopped opening and analyzing the input after its IDA_MCP_OPEN_TIMEOUT deadline of ${String(seconds)} s. That deadline is an ida-pro-mcp setting, separate from magnt's registration timeoutMs.`,
   remediationAction:
-    "Raise IDA_MCP_OPEN_TIMEOUT (0 waits indefinitely) in the environment that starts the ida-pro-mcp supervisor, then restart it. Keep the registration timeoutMs in the JSON file named by REA_IDA_MCP_CONFIG above the expected analysis time as well. Confirm retained cleanup before retrying.",
+    "Raise IDA_MCP_OPEN_TIMEOUT (0 waits indefinitely) in the environment that starts the ida-pro-mcp supervisor, then restart it. Keep the registration timeoutMs in the JSON file named by MAGNT_IDA_MCP_CONFIG above the expected analysis time as well. Confirm retained cleanup before retrying.",
 });
 
 export const idaConfigurationError = (
@@ -222,10 +222,10 @@ export const idaConfigurationError = (
 ): ConfigurationError =>
   new ConfigurationError(constraint, {
     ...(cause === undefined ? {} : { cause }),
-    settings: [{ setting: "REA_IDA_MCP_CONFIG", constraint }],
+    settings: [{ setting: "MAGNT_IDA_MCP_CONFIG", constraint }],
   });
 
 export const IDA_NOT_CONFIGURED_REMEDIATION = toolSetupRemediation(
   "ida",
-  "Set REA_IDA_MCP_CONFIG to your upstream IDA MCP registration JSON; see docs/providers/ida-provider.md.",
+  "Set MAGNT_IDA_MCP_CONFIG to your upstream IDA MCP registration JSON; see docs/providers/ida-provider.md.",
 );

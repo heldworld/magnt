@@ -7,7 +7,7 @@ those notes carry. It reads the file without executing it and
 does not require a disassembler, debug package, or package catalog.
 
 ```bash
-rea inspect-elf-notes /absolute/path/to/program --json
+magnt inspect-elf-notes /absolute/path/to/program --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -40,7 +40,7 @@ filled when the descriptor matches that type. Other owners keep `gnu` null.
 
 For a GNU build ID, check `gnu.build_id_hex` even when `descriptor.hex`
 is `null`. The 64-byte preview threshold applies to the generic descriptor
-field. For example, run `rea inspect-elf-notes ./program --json` on a
+field. For example, run `magnt inspect-elf-notes ./program --json` on a
 file containing one GNU build ID note.
 
 | `descsz` | `descriptor.hex` | `gnu.build_id_hex` |
@@ -59,7 +59,7 @@ auxiliary vectors (`NT_AUXV`) across 32-bit and 64-bit images. Other owners or u
 notes keep `core` null. `NT_FILE` and `NT_AUXV` words follow the ELF class and
 byte order. Addresses and word values retain their unsigned hexadecimal form.
 
-For ELF32 `NT_PRPSINFO`, REA uses the declared Linux machine ABI to select the
+For ELF32 `NT_PRPSINFO`, magnt uses the declared Linux machine ABI to select the
 UID/GID width and requires the corresponding descriptor length. If either fact
 is insufficient to establish a layout, the note keeps its raw range and hash
 and leaves `core` null.
@@ -84,7 +84,7 @@ printable ASCII. An incomplete Android layout or invalid slot text leaves
 64-byte preview limit applies even when the decoder cannot read the
 Android fields. Other owners keep `android` null.
 
-For example, run `rea inspect-elf-notes libtarget.so --json` on a
+For example, run `magnt inspect-elf-notes libtarget.so --json` on a
 little-endian image with one Android identification note. Compare an
 API 24 legacy descriptor with a modern descriptor for the same API and
 a copy missing its final padding byte inside the second NDK slot.
@@ -126,8 +126,8 @@ and compare the results with the
 [ELF debug file inspection](guides/native/elf-debug-link.md):
 
 ```sh
-rea inspect-elf-notes ./program --max-entries 2 --json
-rea inspect-elf-debug-link ./program --json
+magnt inspect-elf-notes ./program --max-entries 2 --json
+magnt inspect-elf-debug-link ./program --json
 ```
 
 In both entries, `location` covers the full 36-byte note at offset 312.

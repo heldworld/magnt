@@ -27,12 +27,16 @@ import { userInfo } from "node:os";
 import { dirname, isAbsolute, join } from "node:path";
 
 import { sha256Hex } from "../kernel/sha256Hex.js";
+import {
+  latestReleaseVersion,
+  releasesUrl,
+} from "../application/LatestRelease.js";
+import { PRODUCT_IDENTITY } from "../identity.js";
 import { invokingPackageRunner } from "../application/ClientRegistrationIdentity.js";
 
 export const UPDATE_CHECK_FLAG = "--incur-update-check";
 
 const REFRESH_INTERVAL_MS = 24 * 60 * 60 * 1_000;
-const REGISTRY_TIMEOUT_MS = 10_000;
 
 export interface UpdateEnvironment {
   readonly variables: Readonly<Record<string, string | undefined>>;
@@ -50,34 +54,27 @@ export interface AvailableUpdate {
   readonly latest: string;
 }
 
-const DEFAULT_REGISTRY = "https://registry.npmjs.org/";
-
-const npmUpdateSettings = ({ variables }: UpdateEnvironment) => {
-  let registry = DEFAULT_REGISTRY;
+const npmNoticesEnabled = ({ variables }: UpdateEnvironment): boolean => {
   let notify = true;
   for (const [key, value] of Object.entries(variables)) {
     if (!value) continue;
     const name = key.toLowerCase();
-    if (name === "npm_config_registry") registry = value;
-    else if (
+    if (
       name === "npm_config_update_notifier" ||
       name === "npm_config_update-notifier"
     )
       notify = value.trim() !== "false";
   }
-  return { registry, notify };
+  return notify;
 };
 
-const updateRegistry = (registry: string) => {
-  const base = registry.endsWith("/") ? registry : `${registry}/`;
-  return {
-    base,
-    registryKey: sha256Hex(base),
-  };
+const releaseSource = ({ variables }: UpdateEnvironment) => {
+  const releases = releasesUrl(variables);
+  return { releases, releasesKey: sha256Hex(releases) };
 };
 
 interface UpdateCache {
-  readonly registryKey: string;
+  readonly releasesKey: string;
   readonly checkedAt: number;
   readonly latest?: string;
 }
@@ -214,14 +211,14 @@ const cacheFile = (
 
 const readCache = (
   file: string,
-  registryKey: string,
+  releasesKey: string,
 ): UpdateCache | undefined => {
   try {
     const value = JSON.parse(readFileSync(file, "utf8")) as Record<
       string,
       unknown
     >;
-    if (value.registryKey !== registryKey) return undefined;
+    if (value.releasesKey !== releasesKey) return undefined;
     if (typeof value.checkedAt !== "number") return undefined;
     if (value.latest !== undefined && typeof value.latest !== "string")
       return undefined;
@@ -274,14 +271,13 @@ export const availableUpdate = (
   const ci = variable(environment, "CI");
   if (variable(environment, "NO_UPDATE_NOTIFIER") || (ci && ci !== "false"))
     return undefined;
-  const { registry, notify } = npmUpdateSettings(environment);
-  if (!notify) return undefined;
+  if (!npmNoticesEnabled(environment)) return undefined;
   const target = updatePackage(cli, version);
   if (target === undefined) return undefined;
   const file = cacheFile(environment, target.name);
   if (file === undefined) return undefined;
-  const { registryKey } = updateRegistry(registry);
-  const cached = readCache(file, registryKey);
+  const { releasesKey } = releaseSource(environment);
+  const cached = readCache(file, releasesKey);
   const checkedAt = Date.now();
   if (
     cached === undefined ||
@@ -292,7 +288,7 @@ export const availableUpdate = (
       file,
       {
         checkedAt,
-        registryKey,
+        releasesKey,
         ...(cached?.latest ? { latest: cached.latest } : {}),
       },
       environment,
@@ -301,6 +297,11 @@ export const availableUpdate = (
     return undefined;
   return { name: target.name, current: target.current, latest: cached.latest };
 };
+
+const GLOBAL_INSTALL = {
+  npx: "npm install --global",
+  bunx: "bun add --global",
+} as const;
 
 export const updateNoticeCta = (
   cli: string,
@@ -313,17 +314,24 @@ export const updateNoticeCta = (
   );
   return {
     description: `Update available for ${update.name}:`,
-    commands: [
+    commands:
       runner === undefined
-        ? {
-            command: `${cli} --update`,
-            description: `upgrade from ${update.current} to ${update.latest}`,
-          }
-        : {
-            command: `${runner} ${update.name}@latest setup`,
-            description: `upgrade from ${update.current} to ${update.latest} and refresh your agent setup`,
-          },
-    ],
+        ? [
+            {
+              command: `${cli} --update`,
+              description: `upgrade from ${update.current} to ${update.latest}`,
+            },
+          ]
+        : [
+            {
+              command: `${GLOBAL_INSTALL[runner]} ${PRODUCT_IDENTITY.packageSpecifier}`,
+              description: `upgrade from ${update.current} to ${update.latest}`,
+            },
+            {
+              command: `${cli} setup`,
+              description: "refresh your agent setup after upgrading",
+            },
+          ],
   };
 };
 
@@ -337,30 +345,13 @@ export const refreshUpdateCache = async (
     if (target === undefined) return;
     const file = cacheFile(environment, target.name);
     if (file === undefined) return;
-    const { base, registryKey } = updateRegistry(
-      npmUpdateSettings(environment).registry,
-    );
-    const response = await fetch(
-      new URL(encodeURIComponent(target.name), base),
-      {
-        headers: {
-          accept:
-            "application/vnd.npm.install-v1+json; q=1.0, application/json; q=0.8, */*",
-        },
-        signal: AbortSignal.timeout(REGISTRY_TIMEOUT_MS),
-      },
-    );
-    if (!response.ok) return;
-    const metadata = (await response.json()) as {
-      readonly "dist-tags"?: { readonly latest?: unknown };
-    };
-    const latest = metadata["dist-tags"]?.latest;
-    if (typeof latest !== "string" || parseVersion(latest) === undefined)
-      return;
+    const { releases, releasesKey } = releaseSource(environment);
+    const latest = await latestReleaseVersion(releases);
+    if (!latest.ok) return;
     writeCache(file, {
-      registryKey,
+      releasesKey,
       checkedAt: Date.now(),
-      latest,
+      latest: latest.value,
     });
   } catch {
     // A failed refresh leaves the cache marked checked until the next day.

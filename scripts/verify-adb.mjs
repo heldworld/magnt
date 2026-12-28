@@ -17,7 +17,7 @@ const options = parseArguments(process.argv.slice(2));
 if (options.help) {
   process.stdout.write(
     "Usage: npm run verify:adb [-- --serial SERIAL --pull PACKAGE]\n" +
-      "Requires a caller-selected adb binary (REA_ADB_PATH or PATH) and a\n" +
+      "Requires a caller-selected adb binary (MAGNT_ADB_PATH or PATH) and a\n" +
       "connected device or emulator. Verifies observation and transfer operations\n" +
       "against the live device. --install-apk is unavailable until APK identity\n" +
       "and device cleanup ownership can be established safely.\n" +
@@ -314,7 +314,7 @@ try {
     const transferRoot = transferRootFixture.path;
     await withVerifierFixture(transferRootFixture, async () => {
       const payload = join(transferRoot, "rea-verify.txt");
-      const payloadBytes = "rea adb transfer verification\n";
+      const payloadBytes = "magnt adb transfer verification\n";
       await import("node:fs/promises").then((fs) =>
         fs.writeFile(payload, payloadBytes),
       );

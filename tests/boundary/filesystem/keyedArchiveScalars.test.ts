@@ -147,7 +147,8 @@ const scalars = [
   { name: "hexadecimal", element: "<integer>0x2A</integer>", expected: 42 },
   {
     name: "integer between processing instructions",
-    element: "<?integer 9007199254740993?><integer>42</integer><?rea ignored?>",
+    element:
+      "<?integer 9007199254740993?><integer>42</integer><?magnt ignored?>",
     expected: 42,
   },
   {

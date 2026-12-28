@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "rea": {
+    "magnt": {
       "command": "npx",
       "args": [
         "-y",
-        "rea-agents@7.1.0",
+        "https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz",
         "mcp"
       ]
     }

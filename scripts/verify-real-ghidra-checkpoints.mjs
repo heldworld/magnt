@@ -38,11 +38,12 @@ const workspace = await VerifierFixture.open({
   private: false,
 });
 const root = workspace.path;
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const sourcePath = join(root, "fixture.c"),
   target = join(root, "checkpoint-fixture");
 const env = ghidraCheckpointEnvironment(process.env, root);
-const { TMPDIR: runtime, REA_GHIDRA_CHECKPOINT_DIR: checkpointDirectory } = env;
+const { TMPDIR: runtime, MAGNT_GHIDRA_CHECKPOINT_DIR: checkpointDirectory } =
+  env;
 const commands = await createVerifierCommands();
 const report = {
   verifier: "ghidra-owned-checkpoints",
@@ -142,7 +143,7 @@ int main(void) { CheckpointRecord record = { 3, 11 }; return rea_checkpoint_leaf
     "a cold MCP session keeps its live Program across initial save and repeated open",
     async () => {
       const cold = await connect({
-        REA_GHIDRA_CHECKPOINT_DIR: join(root, "cold-session-checkpoints"),
+        MAGNT_GHIDRA_CHECKPOINT_DIR: join(root, "cold-session-checkpoints"),
       });
       try {
         await cold.call("open_binary", { path: target, provider_id: "ghidra" });
@@ -292,7 +293,7 @@ int main(void) { CheckpointRecord record = { 3, 11 }; return rea_checkpoint_leaf
           assert.match(JSON.stringify(shared), /value/);
           await other.call("annotate_native_function", {
             procedure: "rea_checkpoint_leaf",
-            comment: "REA checkpoint comment from the later session",
+            comment: "magnt checkpoint comment from the later session",
           });
           await active.call("open_binary", {
             path: target,
@@ -305,7 +306,7 @@ int main(void) { CheckpointRecord record = { 3, 11 }; return rea_checkpoint_leaf
           await active.call("annotate_native_function", {
             procedure: "rea_checkpoint_leaf",
             name: "rea_checkpoint_retained",
-            comment: "REA checkpoint first comment",
+            comment: "magnt checkpoint first comment",
           });
           const invalid = requireMcpToolError(
             await active.raw("annotate_native_function", {
@@ -356,10 +357,10 @@ int main(void) { CheckpointRecord record = { 3, 11 }; return rea_checkpoint_leaf
         detail: "complete",
       });
       assert.equal(analysis.procedure.name, "rea_checkpoint_retained");
-      assertEntryComment(analysis, "REA checkpoint first comment");
+      assertEntryComment(analysis, "magnt checkpoint first comment");
       await resumed.call("annotate_native_function", {
         procedure: "rea_checkpoint_retained",
-        comment: "REA checkpoint second comment",
+        comment: "magnt checkpoint second comment",
       });
       await resumed.call("close_binary");
       return { structure_field_preserved: true };
@@ -371,12 +372,12 @@ int main(void) { CheckpointRecord record = { 3, 11 }; return rea_checkpoint_leaf
     const result = await cli("rea_checkpoint_retained", [], target, "function");
     assertEntryComment(
       result.normalized_result,
-      "REA checkpoint second comment",
+      "magnt checkpoint second comment",
     );
     return {};
   });
   await phase(
-    "an older immutable REA snapshot refuses the changed checkpoint",
+    "an older immutable magnt snapshot refuses the changed checkpoint",
     async () => {
       const refusal = await requireCheckpointCliRefusal(
         () => cli("rea_checkpoint_leaf", ["--snapshot", snapshotPath]),
@@ -387,7 +388,7 @@ int main(void) { CheckpointRecord record = { 3, 11 }; return rea_checkpoint_leaf
     },
   );
   const aliasComment =
-    "REA checkpoint second comment; saved during alias switch";
+    "magnt checkpoint second comment; saved during alias switch";
   await phase(
     "an edited live Program switches to identical bytes at another path",
     async () => {

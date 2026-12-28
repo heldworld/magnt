@@ -81,7 +81,7 @@ it("uses the JDK selected through a symlink parent traversal", async () => {
   await writeJadxJarInventory(jar);
   await expect(
     resolveConfiguration(
-      { REA_JADX_MCP_JAR: jar, JAVA_HOME: selectedHome },
+      { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: selectedHome },
       "inspect_android_package",
     ),
   ).resolves.toMatchObject({ java: `${selectedHome}/bin/java` });
@@ -94,18 +94,18 @@ it("rejects malformed or unrelated engine archives with JAR-specific recovery", 
   for (const malformed of [true, false]) {
     if (malformed) await writeFile(jar, "not a Java archive");
     else await writeOrderedZip(jar, ["unrelated/Library.class"]);
-    const environment = { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome };
+    const environment = { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome };
     const availability = await inspectJadxAvailability(environment);
     expect(availability).toMatchObject({
       status: "unavailable",
-      reason: expect.stringContaining("REA_JADX_MCP_JAR"),
+      reason: expect.stringContaining("MAGNT_JADX_MCP_JAR"),
       diagnostics: { jar_path: await realpath(jar), phase: "jar-inspection" },
     });
     await expect(
       resolveConfiguration(environment, "inspect_android_package"),
     ).rejects.toMatchObject({
       _tag: "AnalysisCapabilityUnavailableError",
-      reason: expect.stringContaining("REA_JADX_MCP_JAR"),
+      reason: expect.stringContaining("MAGNT_JADX_MCP_JAR"),
     });
     expect(availability.reason).not.toContain("Select a full JDK");
   }
@@ -119,7 +119,7 @@ it("rejects an explicit JAVA_HOME without an executable java binary", async () =
 
   await expect(
     resolveConfiguration(
-      { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
+      { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
       "inspect_android_package",
     ),
   ).rejects.toMatchObject({
@@ -136,7 +136,7 @@ it("accepts a full JDK and canonicalizes the selected JAR", async () => {
 
   await expect(
     resolveConfiguration(
-      { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
+      { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
       "inspect_android_package",
     ),
   ).resolves.toEqual({
@@ -152,7 +152,7 @@ it("admits Termux, but not Android outside Termux, for JADX configuration", asyn
   const javaHome = await createFakeJdk(root);
   await writeJadxJarInventory(jar);
   const environment = {
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
     TERMUX_VERSION: "0.118.3",
     PREFIX: "/data/data/com.termux/files/usr",
@@ -173,7 +173,7 @@ it("admits Termux, but not Android outside Termux, for JADX configuration", asyn
     inspectJadxAvailability(environment, undefined, androidHost),
   ).resolves.toMatchObject({ status: "available" });
 
-  const outsideTermux = { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome };
+  const outsideTermux = { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome };
   await expect(
     resolveConfiguration(outsideTermux, "inspect_android_package", androidHost),
   ).rejects.toMatchObject({
@@ -193,7 +193,7 @@ it("still rejects an unsupported host for JADX configuration", async () => {
 
   await expect(
     resolveConfiguration(
-      { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
+      { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
       "inspect_android_package",
       { platform: "freebsd", architecture: "x64" },
     ),
@@ -231,7 +231,7 @@ it("admits engine classes past repeated ZIP resource filenames", async () => {
   await writeFile(jar, bytes);
   await expect(
     resolveConfiguration(
-      { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
+      { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
       "inspect_android_package",
     ),
   ).resolves.toMatchObject({ jar: await realpath(jar) });
@@ -244,10 +244,10 @@ it("configures heap and visible processors independently without forcing either"
   await writeJadxJarInventory(jar);
   const configuration = await resolveConfiguration(
     {
-      REA_JADX_MCP_JAR: jar,
+      MAGNT_JADX_MCP_JAR: jar,
       JAVA_HOME: javaHome,
-      REA_JADX_HEAP_MIB: "8192",
-      REA_JADX_ACTIVE_PROCESSOR_COUNT: "4",
+      MAGNT_JADX_HEAP_MIB: "8192",
+      MAGNT_JADX_ACTIVE_PROCESSOR_COUNT: "4",
     },
     "inspect_android_package",
   );
@@ -258,9 +258,9 @@ it("configures heap and visible processors independently without forcing either"
   await expect(
     resolveConfiguration(
       {
-        REA_JADX_MCP_JAR: jar,
+        MAGNT_JADX_MCP_JAR: jar,
         JAVA_HOME: javaHome,
-        REA_JADX_ACTIVE_PROCESSOR_COUNT: "2147483648",
+        MAGNT_JADX_ACTIVE_PROCESSOR_COUNT: "2147483648",
       },
       "inspect_android_package",
     ),
@@ -268,12 +268,15 @@ it("configures heap and visible processors independently without forcing either"
     _tag: "AnalysisCapabilityUnavailableError",
     reason: expect.stringContaining("32-bit"),
   });
-  for (const name of ["REA_JADX_HEAP_MIB", "REA_JADX_ACTIVE_PROCESSOR_COUNT"])
+  for (const name of [
+    "MAGNT_JADX_HEAP_MIB",
+    "MAGNT_JADX_ACTIVE_PROCESSOR_COUNT",
+  ])
     for (const value of ["", "0", "-1", "1.5", "8g", " 4", "9007199254740992"])
       await expect(
         resolveConfiguration(
           {
-            REA_JADX_MCP_JAR: jar,
+            MAGNT_JADX_MCP_JAR: jar,
             JAVA_HOME: javaHome,
             [name]: value,
           },
@@ -292,7 +295,7 @@ it("distinguishes a runnable JRE from a missing Java executable", async () => {
   const jreHome = await createFakeJdk(root, { compiler: false });
   await expect(
     resolveConfiguration(
-      { REA_JADX_MCP_JAR: jar, JAVA_HOME: jreHome },
+      { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: jreHome },
       "inspect_android_package",
     ),
   ).rejects.toMatchObject({
@@ -309,7 +312,7 @@ it("distinguishes a runnable JRE from a missing Java executable", async () => {
   const emptyPath = join(root, "empty-path");
   await mkdir(emptyPath);
   const availability = await inspectJadxAvailability({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     PATH: emptyPath,
   });
   expect(availability).toMatchObject({
@@ -338,7 +341,7 @@ it("preserves exact Java probe output and marks max-buffer capture as truncated"
   await chmod(java, 0o700);
 
   const failure = await resolveConfiguration(
-    { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
+    { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
     "inspect_android_package",
   ).then(
     () => undefined,
@@ -357,7 +360,7 @@ it("preserves exact Java probe output and marks max-buffer capture as truncated"
   expect(failure.capturedOutput?.stdout.length).toBeLessThan(2 * 1024 * 1024);
   await expect(
     inspectJadxAvailability({
-      REA_JADX_MCP_JAR: jar,
+      MAGNT_JADX_MCP_JAR: jar,
       JAVA_HOME: javaHome,
     }),
   ).resolves.toMatchObject({
@@ -384,7 +387,7 @@ it("distinguishes an unreported Java version from an unsupported old version", a
   await chmod(join(unresolvedHome, "bin", "java"), 0o700);
   await expect(
     inspectJadxAvailability({
-      REA_JADX_MCP_JAR: jar,
+      MAGNT_JADX_MCP_JAR: jar,
       JAVA_HOME: unresolvedHome,
     }),
   ).resolves.toMatchObject({
@@ -404,7 +407,7 @@ it("distinguishes an unreported Java version from an unsupported old version", a
   await chmod(join(oldHome, "bin", "java"), 0o700);
   await expect(
     resolveConfiguration(
-      { REA_JADX_MCP_JAR: jar, JAVA_HOME: oldHome },
+      { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: oldHome },
       "inspect_android_package",
     ),
   ).rejects.toMatchObject({
@@ -420,7 +423,7 @@ it("cancels an in-flight Java readiness probe", async () => {
   await writeJadxJarInventory(jar);
   const controller = new AbortController();
   const pending = inspectJadxAvailability(
-    { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
+    { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome },
     controller.signal,
   );
   try {
@@ -449,7 +452,7 @@ it("reports a killed Java probe as unresolved instead of missing runtime", async
   await writeJadxJarInventory(jar);
 
   const availability = await inspectJadxAvailability({
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
   });
   expect(availability).toMatchObject({
@@ -489,11 +492,13 @@ test("keeps the JAR repair on an unconfigured analysis error", async () => {
   ).catch((cause: unknown) => cause);
   expect(failure).toBeInstanceOf(AnalysisCapabilityUnavailableError);
   const projected = projectAnalysisError(failure as AnalysisError);
-  expect(projected.message).toContain("REA_JADX_MCP_JAR is not set.");
+  expect(projected.message).toContain("MAGNT_JADX_MCP_JAR is not set.");
   expect(projected.remediation.action).toContain(
-    "set REA_JADX_MCP_JAR to its absolute path",
+    "set MAGNT_JADX_MCP_JAR to its absolute path",
   );
-  expect(projected.remediation.action).not.toBe("REA_JADX_MCP_JAR is not set.");
+  expect(projected.remediation.action).not.toBe(
+    "MAGNT_JADX_MCP_JAR is not set.",
+  );
 });
 
 it("tags unavailable diagnostics with the boundary failure kind", async () => {
@@ -508,7 +513,7 @@ it("reports the effective operation deadline and rejects unusable values", async
   const jar = join(root, "jadx-headless-mcp.jar");
   const javaHome = await createFakeJdk(root);
   await writeJadxJarInventory(jar);
-  const environment = { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome };
+  const environment = { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome };
   for (const [value, expected] of [
     [undefined, 120_000],
     ["1", 1],
@@ -520,7 +525,7 @@ it("reports the effective operation deadline and rejects unusable values", async
         ...environment,
         ...(value === undefined
           ? {}
-          : { REA_JADX_OPERATION_TIMEOUT_MS: value }),
+          : { MAGNT_JADX_OPERATION_TIMEOUT_MS: value }),
       }),
     ).resolves.toMatchObject({
       status: "available",
@@ -530,14 +535,14 @@ it("reports the effective operation deadline and rejects unusable values", async
     await expect(
       inspectJadxAvailability({
         ...environment,
-        REA_JADX_OPERATION_TIMEOUT_MS: value,
+        MAGNT_JADX_OPERATION_TIMEOUT_MS: value,
       }),
     ).resolves.toMatchObject({
       status: "unavailable",
       code: "open_options_invalid",
-      reason: expect.stringContaining("REA_JADX_OPERATION_TIMEOUT_MS"),
+      reason: expect.stringContaining("MAGNT_JADX_OPERATION_TIMEOUT_MS"),
       diagnostics: {
-        setting: "REA_JADX_OPERATION_TIMEOUT_MS",
+        setting: "MAGNT_JADX_OPERATION_TIMEOUT_MS",
         value,
         failure_kind: "operation_timeout",
       },
@@ -581,7 +586,7 @@ fs.renameSync(ready + ".pending", ready);
   await chmod(java, 0o700);
   const caller = new AbortController();
   const pending = inspectJadxAvailability(
-    { JAVA_HOME: javaHome, REA_JADX_MCP_JAR: jar },
+    { JAVA_HOME: javaHome, MAGNT_JADX_MCP_JAR: jar },
     caller.signal,
   ).then(
     (value) => ({ value }),
@@ -641,9 +646,9 @@ it("reports the runtime JADX repair and restores invalid launch availability on 
   const javaHome = await createFakeJdk(root);
   await writeJadxJarInventory(jar);
   const environment = {
-    REA_JADX_MCP_JAR: jar,
+    MAGNT_JADX_MCP_JAR: jar,
     JAVA_HOME: javaHome,
-    REA_JADX_OPERATION_TIMEOUT_MS: "0",
+    MAGNT_JADX_OPERATION_TIMEOUT_MS: "0",
   };
   const settings = new AnalysisSettings(environment);
   const provider = new JadxProvider(environment, undefined, settings.read);
@@ -689,7 +694,7 @@ it.each(["ENOENT", "EACCES"])(
     const jar = join(root, "jadx-headless-mcp.jar");
     const javaHome = await createFakeJdk(root);
     await writeJadxJarInventory(jar);
-    const environment = { REA_JADX_MCP_JAR: jar, JAVA_HOME: javaHome };
+    const environment = { MAGNT_JADX_MCP_JAR: jar, JAVA_HOME: javaHome };
     await expect(inspectJadxAvailability(environment)).resolves.toMatchObject({
       status: "available",
     });

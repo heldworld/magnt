@@ -27,7 +27,7 @@ const capture = async (
     );
     await writeFile(path, JSON.stringify(scenario));
     const { stdout } = await exec(process.execPath, [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       "capture-process",
       path,
       "--format",

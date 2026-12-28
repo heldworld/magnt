@@ -17,7 +17,7 @@ the source before choosing a reader.
 
 For `details.format: "swf"`, use the failure kind to decide what to retrieve.
 
-- `truncated` means the reader ran out of bytes. REA checks the eight-byte
+- `truncated` means the reader ran out of bytes. magnt checks the eight-byte
   file header before reading compression fields. Even a file containing only
   `FW`, `CW`, or `ZW` is recognized as a short SWF file, with
   `details.available_bytes` of 2 and `details.required_bytes` of 8.
@@ -31,7 +31,7 @@ inventory can return a summary without those IDs. Request complete output and
 use `jq` to select the inventory step and skip the movie itself.
 
 ```sh
-rea inspect-artifact ./movie.swf --detail complete --json | jq -er '
+magnt inspect-artifact ./movie.swf --detail complete --json | jq -er '
   .normalized_result.substeps[].evidence
   | select(.operation == "inventory_artifact")
   | .normalized_result.occurrences[]
@@ -45,7 +45,7 @@ column of the row you want, for example the row for `binary-data/7.swf`.
 Choose a new output directory under an existing parent.
 
 ```sh
-rea extract-artifact ./movie.swf --occurrence-id occ_EXAMPLE --output-root /absolute/selected-swf --json
+magnt extract-artifact ./movie.swf --occurrence-id occ_EXAMPLE --output-root /absolute/selected-swf --json
 ```
 
 Through MCP, use `open_binary` on the file, then `inspect_artifact`. Pass the
@@ -71,7 +71,7 @@ query. It prints one JSON object per AVM1 action list or AVM2 method
 body. Keep the `occurrence_id` for [extraction](#extract-actionscript).
 
 ```sh
-rea inspect-artifact ./movie.swf --detail complete --json | jq '
+magnt inspect-artifact ./movie.swf --detail complete --json | jq '
   .normalized_result.substeps[].evidence
   | select(.operation == "inventory_artifact")
   | .normalized_result.occurrences[]
@@ -88,7 +88,7 @@ When `reconstruction.status` is `inferred`, read `reconstruction.source`.
 An empty string is a valid listing for a method that just returns.
 For ActionScript 1 and 2, the timeline, button or clip identifies the
 handler. For ActionScript 3, several methods can share one ABC file and
-extraction ID. If REA cannot decode the block, the query shows its
+extraction ID. If magnt cannot decode the block, the query shows its
 `abc.status` and `abc.offset` instead of method rows.
 
 For ActionScript 3, the name on a class member can survive even when the
@@ -97,7 +97,7 @@ trait and look up its method index **in the same ABC block**. Another
 block can reuse that index.
 
 ```sh
-rea inspect-artifact ./movie.swf --detail complete --json |
+magnt inspect-artifact ./movie.swf --detail complete --json |
   jq --arg class Catalog --arg member select '
     .normalized_result.substeps[].evidence
     | select(.operation == "inventory_artifact")
@@ -125,7 +125,7 @@ To find these bodies in decoded ABC blocks, keep the extraction ID and
 the byte range together.
 
 ```sh
-rea inspect-artifact ./movie.swf --detail complete --json | jq '
+magnt inspect-artifact ./movie.swf --detail complete --json | jq '
   .normalized_result.substeps[].evidence
   | select(.operation == "inventory_artifact")
   | .normalized_result.occurrences[] as $row
@@ -243,7 +243,7 @@ variables, member access, common expressions and trace calls. It can also
 recover named functions with parameters, returns, forward conditionals,
 two-way branches and loops whose back edge reaches the start of the condition.
 If two forward branches each leave a single value at the same join,
-REA can show a conditional expression such as `return (ready ? 1 : 0);`.
+magnt can show a conditional expression such as `return (ready ? 1 : 0);`.
 Only the selected arm runs. Both arms must stay free of statements and
 leave earlier operands intact. Nested choices follow the same rules.
 A call such as `ready ? yes() : no()` can stand on its own when both
@@ -268,14 +268,14 @@ the receiver itself as the constructor. For example, `new (view)();`
 constructs `view` directly. The string `"undefined"` names a property,
 so that call appears as `new (view)["undefined"]();`.
 
-For arrays, REA prints the first value popped first. For example,
+For arrays, magnt prints the first value popped first. For example,
 pushing `30`, `20`, `10` and the count `3` before `InitArray` produces
 `[10, 20, 30]`. Literal collections can be nested. Object keys must be
 distinct string literals. Movies before version 7 compare keys without
 regard to case. A `__proto__` key or an element with a deferred read stops
 reconstruction.
 
-When a function builds an array from calls, REA saves each result in
+When a function builds an array from calls, magnt saves each result in
 the order the calls run. For example, if the movie calls `right()` and
 then `left()`, the array holds the result of `left()` first.
 
@@ -285,7 +285,7 @@ var element1 = left();
 trace([element1, element2]);
 ```
 
-This requires a straight-line expression. REA stops if a temporary
+This requires a straight-line expression. magnt stops if a temporary
 would hide another name or a call would move ahead of a pending read.
 It leaves calls inside object literals and argument lists unsupported.
 
@@ -294,11 +294,11 @@ the array can read those slots directly. Repeated slots keep their
 positions. The reader stops when one array mixes register reads with
 new calls, or when a surrounding expression requires a constant.
 
-MTASC pushes object properties in source order. REA keeps that order so
+MTASC pushes object properties in source order. magnt keeps that order so
 recompiling the listing with MTASC preserves the order in which a
 `for…in` loop visits the keys.
 
-MTASC rejects quoted keys in an object initializer. REA prints keys
+MTASC rejects quoted keys in an object initializer. magnt prints keys
 that MTASC accepts as property names without quotes, as in
 `{ get: 1, set: 2 }`. A key with a space or a keyword such as `class`
 stays quoted. To compile that case, assign the property separately
@@ -322,7 +322,7 @@ The body must be a straight sequence of statements without a constant
 pool change or register store.
 
 MTASC can place a register update before the loop test and skip it on
-entry. REA prints the step in a `for` header when the back edge returns
+entry. magnt prints the step in a `for` header when the back edge returns
 to that exact update. The initializer stays before the loop. A conditional
 jump to the step becomes `continue` and a jump past the back edge becomes
 `break`. A nested counter first set in the body stays local to that part
@@ -331,9 +331,9 @@ initializes the same register, its body gets a fresh declaration. A step
 that writes back to the same register can appear as `register2++` or `register2--`.
 
 In a function, MTASC can enumerate an object with `ActionEnumerate2`.
-REA shows `for (var k in v)` when the loop saves each key in register
+magnt shows `for (var k in v)` when the loop saves each key in register
 zero, tests it against `null` and declares a local key. If the loop
-copies the key to another register, REA can show `for (var register2 in v)`
+copies the key to another register, magnt can show `for (var register2 in v)`
 or reuse an existing name. The loop might run zero times, so a new key
 register alone cannot justify a read after the loop.
 
@@ -342,7 +342,7 @@ A `break` must jump to a cleanup loop that discards the remaining keys
 through the final `null`. Nested loops keep their own key tests and
 cleanup. If a function starts a key loop immediately after a switch
 that saved its selector in register zero, the key test overwrites the
-selector, even for an empty object. REA requires a fresh store before
+selector, even for an empty object. magnt requires a fresh store before
 reading that register again. Other uses of a live temporary register
 at the start of the loop remain unsupported.
 
@@ -362,27 +362,27 @@ itself would discard the selector twice and stays unsupported.
 
 MTASC can instead save the selector in register zero. The first test
 uses the value left on the stack and subsequent tests read the saved
-register. REA keeps the assignment before the switch and prints the
+register. magnt keeps the assignment before the switch and prints the
 cases in bytecode order. The default can precede another case. When all
 cases return or throw, a shared fallback stays after the switch.
 
 SWF 5 and 6 look up parameter names without regard to case. If a function
 declares `Answer` and reads `ANSWER`, the listing uses `Answer` for both.
 Two parameters that differ only in case make the listing ambiguous, so
-REA leaves it unsupported. SWF 7 and later keep those names distinct.
+magnt leaves it unsupported. SWF 7 and later keep those names distinct.
 
 For `DefineFunction2`, the reader follows parameter registers and preloaded
 `this`, `arguments`, `_root`, `_parent` and `_global` values. An unnamed
 register parameter gets a positional label such as `arg1`. The first
 unconditional write to a free function register gives it a name such as
-`register2`. REA also follows these writes in SWF 6 movies where MTASC
+`register2`. magnt also follows these writes in SWF 6 movies where MTASC
 emits `DefineFunction2`. In a function with local registers, a store
 to slot 0 is local. A zero in the parameter table still means the argument
-has no assigned register. REA skips the listing if a generated name
+has no assigned register. magnt skips the listing if a generated name
 would hide a parameter. In SWF 6, this includes names that differ
 only by case, such as `Register2` and `register2`.
 
-If the active constant pool already contains `register2`, REA names
+If the active constant pool already contains `register2`, magnt names
 the new function register `register2_`. This keeps a loop key called
 `register2` separate from a counter in slot 2. The name stays with the
 register if the pool changes. If a parameter or variable also uses the
@@ -393,18 +393,18 @@ A following read can use that name without repeating the expression.
 For stores inside a loop test, the listing puts the writes and an explicit
 exit check inside `while (true)` so they run on every pass.
 
-SWF 5 and later have four global registers, numbered 0 through 3. REA tracks
+SWF 5 and later have four global registers, numbered 0 through 3. magnt tracks
 a value after a store in the same action list. A startup
 script can save a value in `register0` without sharing that binding with a
 nested function or another script. A generated name can also be a property
-on the timeline. REA skips the listing if a member access would collide
+on the timeline. magnt skips the listing if a member access would collide
 with the name or if a computed timeline key could refer to it.
 
 A class initializer can assign its constructor to a register and a member
 in one expression, such as `(_global)["Board"] = (register0 = function() {});`.
 The receiver and key are evaluated before the constructor. A direct
 function call such as `ASSetPropFlags(register1, null, 1);` can use a
-previously saved prototype. If a guard skips the assignment, REA does
+previously saved prototype. If a guard skips the assignment, magnt does
 not assume the new register has a value after the guard.
 
 The reader declines untracked reads, writes to preloaded values and name
@@ -608,7 +608,7 @@ before the next read of `obj` or `pos`.
 `AVM2.nextname(obj, pos)` reads the current key and `AVM2.nextvalue(obj, pos)`
 reads its value. A loop body can introduce a local for the current key or
 value, as in `var local4 = AVM2.nextname(obj, pos);`. The assignment must
-be outside any conditional arm within the loop. REA stops tracking the
+be outside any conditional arm within the loop. magnt stops tracking the
 new local at the loop test, which can run before the first iteration.
 
 An XML filter such as `rows.(@key == "yes")` can compile to a loop.
@@ -623,7 +623,7 @@ A matching row can produce
 The destination is `local5`, entry 3 supplies the namespace set,
 `local3` supplies the runtime index and `local4` holds the row.
 `AVM2.popscope()` restores the previous scope before the next loop test.
-REA requires the write to use the saved row and the filter branches to
+magnt requires the write to use the saved row and the filter branches to
 meet at the scope exit. It leaves the namespace choice to the runtime.
 
 For a call through a function value, `AVM2.call(fn, receiver, value)`
@@ -788,14 +788,14 @@ A test can start with debug records. A `continue` still targets the
 original start of the test, before those records.
 
 Apache Royale can place strict comparisons after the case bodies.
-REA follows a table that tests one register against distinct numbers
+magnt follows a table that tests one register against distinct numbers
 or strings in case order. Numeric labels can be signed bytes, signed
 shorts, integers, unsigned integers or finite doubles. Two encodings
 of the same number count as a duplicate label.
 The table can jump to a default label
 or fall through to the shared exit. Without a default, the last case
 must jump directly over the table to that exit. Strict comparisons
-keep the number 10 separate from the string `"10"`. REA reads at most
+keep the number 10 separate from the string `"10"`. magnt reads at most
 4,096 case values per table. Each case must reach the next label or
 break to the same exit. Adjacent labels such as `case 50` and `case 60`
 can share a body.
@@ -824,7 +824,7 @@ scope stack alone.
 A `return` or `throw` at the end of an arm stays inside the condition.
 Inside a loop with a trailing test, the exit must end a condition in the
 body. The other path can continue through the body or reach the next
-test. A compiler may leave one unreachable jump after the exit. REA
+test. A compiler may leave one unreachable jump after the exit. magnt
 skips that jump only if it ends the arm and targets the start of this
 loop’s test. Outside the loop, the reader can skip an unreachable
 jump ending that arm when it leads to the end of an enclosing arm, a final
@@ -902,7 +902,7 @@ If the protected range falls through, the jump over the handler identifies
 where the paths meet. Instructions between the catch register assignment
 and that destination belong to the handler. The handler can be empty,
 update an initialized local, call a function, return early or rethrow.
-REA prints the shared statements once, outside the protected range. In this
+magnt prints the shared statements once, outside the protected range. In this
 example, the return can run even if the call throws a matching error.
 
 ```actionscript
@@ -938,7 +938,7 @@ paths can refer to the remaining locals in their original order. For example, `v
 before `try` and `local4 = caught3;` inside `catch` name the same register.
 The reader accepts signed bytes and shorts, booleans, `NaN` and null
 initializers with a matching conversion. For example, Apache Royale can
-encode `-32768` as a five-byte `pushshort` operand. REA reads both that
+encode `-32768` as a five-byte `pushshort` operand. magnt reads both that
 sign-extended form and the shorter encoding in expressions, closures and
 catch initializers. A local can also start with a public property
 read followed by a coercion, or an integer calculation on a known register
@@ -952,13 +952,13 @@ entire `try` and its handler. Both paths must rejoin in the loop body
 or at its test, outside any unfinished condition.
 
 Calls and completed conditions can precede a protected block.
-For a catch-all handler with a separate body, REA keeps that setup
+For a catch-all handler with a separate body, magnt keeps that setup
 outside `try`. An exception from a preceding call still escapes the
 handler. Both paths can update existing locals, and only the handler
 can read the exception register. When an update inside either path needs
-the old value, REA can save it in a temporary such as `saved16`. The name
+the old value, magnt can save it in a temporary such as `saved16`. The name
 must be free across the setup, both paths and the following statements.
-If REA cannot check the whole scope, it leaves that method opaque.
+If magnt cannot check the whole scope, it leaves that method opaque.
 
 A condition can guard a single protected return, including inside a loop.
 The branch and the jump over the handler must lead to the same next
@@ -1001,7 +1001,7 @@ In an XML literal, `AVM2.esc_xelem(value)` escapes element content and
 `AVM2.esc_xattr(value)` escapes an attribute value. Before an XML filter,
 `AVM2.checkfilter(rows)` keeps the input if it is an `XML` or `XMLList`
 and throws a `TypeError` otherwise. These helpers describe the bytecode.
-REA does not evaluate the XML or run the filter.
+magnt does not evaluate the XML or run the filter.
 
 A coercion to a string or object maps both `null` and `undefined` to `null`.
 The listing keeps
@@ -1013,7 +1013,7 @@ type check can throw, so replacing it with `value as model.Item` would change
 the behavior.
 
 A compiler can place file, line or local debug records before the first
-case or between a return and the next case. REA checks each record up to
+case or between a return and the next case. magnt checks each record up to
 the case target. A target inside a record is malformed.
 
 A `lookupswitch` can produce a `switch` when an arm returns, throws,
@@ -1027,7 +1027,7 @@ and all branches within the arm have closed. An arm can contain
 a condition or a conditional expression when its branches rejoin inside
 that arm, before the next label or shared exit. In the last arm, a guard
 can also end at a shared exit, including the final void return, when
-an earlier `break` proves its target. REA ignores a redundant jump after
+an earlier `break` proves its target. magnt ignores a redundant jump after
 a guarded return or throw if the jump lands immediately at that exit.
 A conditional return or throw stays inside its guard. Any jump skipped after that
 exit must lead to a verified join. If a skipped jump leads to a shared
@@ -1048,7 +1048,7 @@ A switch table can appear inside an `if` branch or a comparison in a
 sparse switch. Its labels must stay inside that branch. Haxe can leave
 two jumps in the bytecode. One follows a return in an earlier case.
 The other skips the `else` branch. When the first targets the second
-and the last case ends there, REA keeps the `else` outside the switch.
+and the last case ends there, magnt keeps the `else` outside the switch.
 
 If the switch and the branch end at the same instruction, the listing
 closes the switch first and shows the shared code once. That includes a
@@ -1058,7 +1058,7 @@ after a return can confirm that boundary but cannot set it.
 A condition inside a case can also guard a second switch. Its last
 label and exit must fit inside the condition. The outer case can then
 continue with statements that run whether the condition holds or not.
-When the last case ends in another condition, REA can close both
+When the last case ends in another condition, magnt can close both
 conditions at one instruction if an earlier jump after a return points
 there too. A jump after a return alone does not establish the exit.
 
@@ -1094,7 +1094,7 @@ Reconstruction never executes a script.
 
 Early movies can share one set of JPEG tables. For
 [`DefineBits`](https://open-flash.github.io/mirrors/swf-spec-19.pdf#page=139),
-REA joins each image to the movie's single `JPEGTables` record.
+magnt joins each image to the movie's single `JPEGTables` record.
 `conversion: "jpeg"` identifies the assembled file. It has no physical
 `source_location`. The normalized offset points to the image's start
 marker in the movie. The media allowance counts the full size of every
@@ -1109,13 +1109,13 @@ Each top-level [`DefineBitsJPEG2`](https://open-flash.github.io/mirrors/swf-spec
 tag gets an occurrence such as `images/1.jpeg` in definition order.
 SWF 8 and later can also carry PNG or GIF89a data here. Select the
 occurrence by its `occurrence_id` to save the encoded bytes directly.
-REA checks the image header, dimensions and end marker without decoding
+magnt checks the image header, dimensions and end marker without decoding
 the pixels. This does not establish that every scan or frame is intact.
 
 For `conversion: "embedded"`, the payload starts at the image signature.
 A JPEG can have a stray end and start marker pair before the real start.
-REA skips that pair. The pair can also sit inside the JPEG, between its
-tables and its frame header, where most image viewers stop reading. REA
+magnt skips that pair. The pair can also sit inside the JPEG, between its
+tables and its frame header, where most image viewers stop reading. magnt
 leaves those four bytes out of the saved image, records their position in
 `normalized_removed_markers_offset` and reports no `source_location`. The
 assembled JPEG counts toward the shared media allowance before any opacity
@@ -1143,7 +1143,7 @@ and `images/1.alpha.zlib` to preserve the two parts. The alpha occurrence
 contains the original compressed bytes. Its declared dimensions come from
 the JPEG. A valid stream expands to one opacity byte per pixel, in row order.
 Use the matching `images/1.alpha.png` as a grayscale mask. Black means
-transparent and white means opaque. REA keeps the original `.alpha.zlib`
+transparent and white means opaque. magnt keeps the original `.alpha.zlib`
 even when it cannot generate a mask. The PNG has no physical
 `source_location`. Its normalized offset points to the compressed plane.
 
@@ -1157,7 +1157,7 @@ the remaining allowance. In that case, `required_at_least` is a lower
 bound because the complete PNG size is still unknown.
 
 The image's `deblock_raw` preserves the JPEG4 filter setting. Divide it by
-256 for the fixed-point value. REA does not apply this filter. A split
+256 for the fixed-point value. magnt does not apply this filter. A split
 outside the tag or an extra alpha plane on a PNG or GIF leaves the full
 tag payload available as `.bin`. The filter setting remains available on a
 rejected image if both bytes are present.
@@ -1166,16 +1166,16 @@ For [`DefineBitsLossless`](https://open-flash.github.io/mirrors/swf-spec-19.pdf#
 and [`DefineBitsLossless2`](https://open-flash.github.io/mirrors/swf-spec-19.pdf#page=144),
 `bitmap_format: 5` gives one four-byte record per pixel. With
 `bitmap_format: 3`, each pixel selects one of up to 256 palette entries.
-REA skips padding at the end of each row and keeps the original tag
+magnt skips padding at the end of each row and keeps the original tag
 if a pixel refers outside the palette. The older `DefineBitsLossless`
-also supports `bitmap_format: 4` (RGB555). REA scales each five-bit
+also supports `bitmap_format: 4` (RGB555). magnt scales each five-bit
 channel to the nearest eight-bit value and omits row padding. Flash
 Professional sets the reserved byte of each opaque 24-bit pixel to 255
-where the specification asks for zero. REA ignores the reserved bits in
+where the specification asks for zero. magnt ignores the reserved bits in
 both opaque formats.
 
 All three formats produce an RGB or RGBA PNG in the same definition
-order as embedded images. For RGBA pixels, REA reverses
+order as embedded images. For RGBA pixels, magnt reverses
 premultiplication and rounds to the nearest
 channel value. A fully transparent pixel becomes transparent black.
 
@@ -1192,7 +1192,7 @@ ID. It ignores the shape’s offset. An unreadable ID stays unknown,
 even when both shapes are missing one.
 
 Each top-level `DefineShape`, `DefineShape2`, `DefineShape3` or
-`DefineShape4` tag has an occurrence in definition order. If REA can
+`DefineShape4` tag has an occurrence in definition order. If magnt can
 convert the first shape, select `shapes/1.svg` by its `occurrence_id`.
 Its `character_id` identifies the symbol inside the movie.
 
@@ -1207,10 +1207,10 @@ Different caps at opposite ends, pixel hinting and scaling on just one
 axis require the raw shape.
 
 A new [style table](https://open-flash.github.io/mirrors/swf-spec-19.pdf#page=129)
-starts a drawing layer. REA draws each layer's fills before its strokes.
+starts a drawing layer. magnt draws each layer's fills before its strokes.
 A fill in a later layer can cover a stroke in an earlier one.
 
-For linear and radial gradients, REA maps the
+For linear and radial gradients, magnt maps the
 [gradient square](https://open-flash.github.io/mirrors/swf-spec-19.pdf#page=136)
 through the shape's matrix. `DefineShape4` can also specify a focal point,
 repeat or reflect the gradient, and interpolate in linear RGB. The SVG
@@ -1236,14 +1236,14 @@ For `DefineMorphShape` (46) and `DefineMorphShape2` (84), extract the
 two endpoints separately. For example, `morphs/1.start.svg` and
 `morphs/1.end.svg` show the first morph at ratios 0 and 65535. Both
 carry the same character ID. Check `morph_endpoint` to tell them apart.
-REA applies the shared style changes to each endpoint's geometry and
+magnt applies the shared style changes to each endpoint's geometry and
 uses its own bounds, line widths and colors. Each SVG keeps its endpoint's
 matrix, stop positions and colors for [linear and radial gradients](https://open-flash.github.io/mirrors/swf-spec-19.pdf#page=151).
 Both tags support gradient fills. Tag 84 also supports gradient strokes.
 Each endpoint keeps the spread method (pad, reflect or repeat) and the
-color interpolation (sRGB or linear RGB). REA reads up to eight paired
+color interpolation (sRGB or linear RGB). magnt reads up to eight paired
 stops. A reserved mode keeps the original payload as `malformed`.
-REA does not interpolate intermediate frames.
+magnt does not interpolate intermediate frames.
 
 If either endpoint cannot be converted, `morphs/1.bin` holds the complete
 tag payload. Morph numbering is independent of the static shapes above.
@@ -1263,7 +1263,7 @@ header. The normalized payload offset still points to the samples in the
 movie. The generated file has no physical `source_location`.
 
 For [Flash ADPCM](https://open-flash.github.io/mirrors/swf-spec-19.pdf#page=187),
-REA decodes 2- to 5-bit codes into signed 16-bit WAV samples. Stereo
+magnt decodes 2- to 5-bit codes into signed 16-bit WAV samples. Stereo
 channels have independent predictors. Each packet starts with a fresh
 sample and step index. If the packet size does not match the declared
 sample count or the sound does not declare 16-bit samples, the original
@@ -1279,13 +1279,13 @@ original sound lists each blocking parameter, its effective value and
 the minimum needed for this sound, including earlier conversions and WAV
 padding. Raise the listed values within the supported range and inspect
 again. Defined codecs without a converter and mismatched sample counts
-keep their raw data without a limit warning. REA rejects a movie with a
+keep their raw data without a limit warning. magnt rejects a movie with a
 reserved event sound format (7–10 or 12–15) and reports the format number.
 
 `sound_format`, `rate_code`, `sample_bits`, `channels` and `sample_count`
 describe the [SWF declaration](https://open-flash.github.io/mirrors/swf-spec-19.pdf#page=180).
 Artifact comparison checks these fields and `seek_samples` at matching
-logical paths. A codec may ignore some of these fields. REA does not
+logical paths. A codec may ignore some of these fields. magnt does not
 validate individual MP3 frames or apply playback effects. Only stored
 media in an uncompressed FWS movie gets a physical `source_location`.
 
@@ -1299,14 +1299,14 @@ For each block, artifact comparison checks the header code, sprite ID,
 frame, format, rate code, sample size, channels, samples per block,
 latency, sample count and seek count. Offsets can differ.
 
-For Flash ADPCM, REA starts each block with its own channel predictors
+For Flash ADPCM, magnt starts each block with its own channel predictors
 and decodes the blocks into one 16-bit WAV. The header gives an average
 sample count. Padding at the end of a block can make several counts fit.
 If a block is incomplete or its length does not identify a single count,
-REA keeps all original blocks and omits the combined WAV.
+magnt keeps all original blocks and omits the combined WAV.
 
 For 8-bit or little-endian 16-bit PCM, `audio/streams/1.wav` combines the
-blocks in order when each contains whole sample frames. REA counts the
+blocks in order when each contains whole sample frames. magnt counts the
 stored frames to set `sample_count`. The file uses the same WAV rates and
 shared media allowance as event sounds. Native-endian 16-bit PCM, partial
 sample frames and empty streams stay as blocks.
@@ -1336,7 +1336,7 @@ from one `SoundStreamBlock`. MP3 entries exclude the four bytes for
 `format_metadata`. The stream header declares an average `samples_per_block`
 and, for MP3, a signed `latency_seek`. A block may contain zero samples.
 
-If an MP3 block has fewer than four bytes, REA keeps the entire block.
+If an MP3 block has fewer than four bytes, magnt keeps the entire block.
 Missing counts are null and artifact comparison marks those fields as
 unreadable.
 
@@ -1344,7 +1344,7 @@ A header with an invalid length, nonzero reserved bits or a reserved compression
 format (7–10 or 12–15) ends the previous stream. So does a `SoundStreamHead2`
 tag that declares 5.5 kHz for MP3 data.
 The playback rate is advisory and can differ from the data rate.
-The limitation names the reason. REA skips blocks
+The limitation names the reason. magnt skips blocks
 without a readable header on their timeline and keeps only the first block
 per frame in each stream. These cases mark coverage as `unknown` and leave
 later entries available when the tag boundaries are intact.
@@ -1380,7 +1380,7 @@ keeps its `weak_keys` flag. To read dictionary pair zero, select its direct
 children with `key` 0 and 1. Each subsequent pair uses the next two
 positions. Keys can themselves be objects or references.
 
-REA only reads packet data. It never visits a target URI or interprets XML.
+magnt only reads packet data. It never visits a target URI or interprets XML.
 A packet can contain up to 4,096 values with up to 32 levels below the
 root. Packets and their combined JSON previews must fit a separate
 `symbol_bytes` allowance for the movie. If a packet is unsupported,
@@ -1442,8 +1442,8 @@ embedded movie's own payloads. Set `outer_id` to the occurrence ID for
 that path and extract it into a fresh directory.
 
 ```sh
-rea extract-artifact ./movie.swf --occurrence-id "$outer_id" --output-root "$PWD/selected-swf" --json
-rea inspect-artifact ./selected-swf/binary-data/7.swf --detail complete --json
+magnt extract-artifact ./movie.swf --occurrence-id "$outer_id" --output-root "$PWD/selected-swf" --json
+magnt inspect-artifact ./selected-swf/binary-data/7.swf --detail complete --json
 ```
 
 The second inventory can list `binary-data/7.bin`. Both movies use ID 7
@@ -1451,7 +1451,7 @@ without a duplicate in either movie. Set `inner_id` to the occurrence ID
 from the second inventory and use the extracted movie as the input.
 
 ```sh
-rea extract-artifact ./selected-swf/binary-data/7.swf --occurrence-id "$inner_id" --output-root "$PWD/inner" --json
+magnt extract-artifact ./selected-swf/binary-data/7.swf --occurrence-id "$inner_id" --output-root "$PWD/inner" --json
 ```
 
 The payload is now at `./inner/binary-data/7.bin`.
@@ -1460,7 +1460,7 @@ The payload is now at `./inner/binary-data/7.bin`.
 
 **This runs the movie's ActionScript.** Only use a local movie you trust and
 have permission to run. For an unfamiliar file, stay with the inspection
-and extraction steps above. The preview is a separate script in the REA
+and extraction steps above. The preview is a separate script in the magnt
 checkout. Neither the installed CLI nor MCP starts it.
 
 Use a trusted local Chromium executable and an unpacked copy of
@@ -1519,7 +1519,7 @@ the total and omits `required_value`. If `can_increase` is true, raise the
 named limit within its range and retry the complete file. Paging the result
 does not raise the reader limit.
 
-REA reports malformed framing and capacity refusals through the artifact
+magnt reports malformed framing and capacity refusals through the artifact
 error contract. Reading and extracting use local bytes and do not execute
 ActionScript.
 

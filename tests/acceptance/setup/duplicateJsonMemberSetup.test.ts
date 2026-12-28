@@ -15,20 +15,20 @@ const assertSelectedLauncher = async (value: unknown) => {
   expect(isAbsolute(entrypoint)).toBe(true);
   expect(await realpath(runtime)).toBe(await realpath(process.execPath));
   expect(await realpath(entrypoint)).toBe(
-    await realpath(resolve("scripts/rea.mjs")),
+    await realpath(resolve("scripts/magnt.mjs")),
   );
 };
 
 const shadowParent = '"mcpServers": {"shadow": {"command": "/usr/bin/false"}},';
-const shadowLeaf = '"rea": {"command": "/usr/bin/false"},';
+const shadowLeaf = '"magnt": {"command": "/usr/bin/false"},';
 const owned =
-  '"rea": {"command": "npx", "args": ["-y", "rea-agents@6.6.0", "mcp"]}';
+  '"magnt": {"command": "npx", "args": ["-y", "magnt@6.6.0", "mcp"]}';
 
 const setupArguments = (client: string) =>
   ["setup", "--client", client, "--skill=false", "--json", "--yes"] as const;
 
 const openCodeOwned =
-  '{"type":"local","command":["npx","-y","rea-agents@6.6.0","mcp"]}';
+  '{"type":"local","command":["npx","-y","magnt@6.6.0","mcp"]}';
 
 const writeConfiguration = async (path: string, text: string) => {
   await mkdir(dirname(path), { recursive: true });
@@ -40,7 +40,10 @@ for (const [layout, original] of [
     "a repeated server table",
     `{\n  ${shadowParent}\n  "mcpServers": {"peer": {"command": "/usr/bin/true"}}\n}\n`,
   ],
-  ["a repeated rea member", `{\n  "mcpServers": {${shadowLeaf} ${owned}}\n}\n`],
+  [
+    "a repeated magnt member",
+    `{\n  "mcpServers": {${shadowLeaf} ${owned}}\n}\n`,
+  ],
 ] as const)
   cliTest(
     `Claude Code setup edits the effective member of ${layout}`,
@@ -56,7 +59,7 @@ for (const [layout, original] of [
         status: "ready",
         clients: { claude_code: { status: "configured" } },
       });
-      expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+      expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
       const configured = await readFile(config, "utf8");
       expect(configured).toContain(
         layout === "a repeated server table" ? shadowParent : shadowLeaf,
@@ -64,10 +67,10 @@ for (const [layout, original] of [
       const registration = z
         .object({
           mcpServers: z.object({
-            rea: z.object({ command: z.string(), args: z.array(z.string()) }),
+            magnt: z.object({ command: z.string(), args: z.array(z.string()) }),
           }),
         })
-        .parse(JSON.parse(configured)).mcpServers.rea;
+        .parse(JSON.parse(configured)).mcpServers.magnt;
       await assertSelectedLauncher([
         registration.command,
         ...registration.args,
@@ -104,7 +107,7 @@ cliTest(
     const configured = await readFile(config, "utf8");
     expect(configured.startsWith(head)).toBe(true);
     expect(configured).toContain("// peer");
-    expect(configured.indexOf('"rea"')).toBeGreaterThan(head.length);
+    expect(configured.indexOf('"magnt"')).toBeGreaterThan(head.length);
   },
 );
 
@@ -154,7 +157,7 @@ cliTest(
       ]),
     });
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(readFile(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -165,7 +168,7 @@ cliTest(
   async ({ cli }) => {
     const home = await createTestTempDirectory("rea-json-opencode-migration-");
     const config = join(home, ".config", "opencode", "opencode.json");
-    const original = `{"mcp":{"servers":{"peer":{"type":"local","command":["/usr/bin/true"]}},"rea":${openCodeOwned},"rea":${openCodeOwned}}}\n`;
+    const original = `{"mcp":{"servers":{"peer":{"type":"local","command":["/usr/bin/true"]}},"magnt":${openCodeOwned},"magnt":${openCodeOwned}}}\n`;
     await writeConfiguration(config, original);
 
     const run = setupCliInHome(cli, home, "claude-and-xdg");
@@ -177,14 +180,14 @@ cliTest(
     const { mcp } = JSON.parse(await readFile(config, "utf8")) as {
       mcp: Record<string, unknown> & { servers: Record<string, unknown> };
     };
-    expect(Object.hasOwn(mcp, "rea")).toBe(false);
+    expect(Object.hasOwn(mcp, "magnt")).toBe(false);
     expect(mcp.servers).toMatchObject({
       peer: { command: ["/usr/bin/true"] },
-      rea: { type: "local" },
+      magnt: { type: "local" },
     });
     const registration = z
       .object({ command: z.unknown() })
-      .parse(mcp.servers.rea);
+      .parse(mcp.servers.magnt);
     await assertSelectedLauncher(registration.command);
   },
 );

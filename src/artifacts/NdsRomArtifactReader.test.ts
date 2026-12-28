@@ -227,7 +227,7 @@ describe("Nintendo DS ROM reader", () => {
   it("reports a payload appended past the cartridge capacity as unknown coverage", async () => {
     const base = ndsRomFixture();
     const capacity = 128 * 1024;
-    const payload = Buffer.from("REA-APPENDED-PAYLOAD", "latin1");
+    const payload = Buffer.from("magnt-APPENDED-PAYLOAD", "latin1");
     const rom = Buffer.concat([
       base,
       Buffer.alloc(capacity - base.length, 0xff),

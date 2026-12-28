@@ -9,7 +9,7 @@ import { createJadxWorkspaceRoot } from "../../../dist/android/JadxWorkspaceRoot
 import { HOST_PLATFORM } from "../../../dist/platform/HostPlatform.js";
 
 const source = fileURLToPath(import.meta.url);
-const marker = "REA synthetic guardian isolation test\n";
+const marker = "magnt synthetic guardian isolation test\n";
 const exists = (path) =>
   stat(path).then(
     () => true,

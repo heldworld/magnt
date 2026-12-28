@@ -24,7 +24,7 @@ identifying the stream as Opus.
 
 The available packet bytes matter too. Consider a version-zero page with
 one segment of length 8. If the file ends after the first two packet bytes
-`Op`, REA reports a truncated page (30 of 36 bytes). Change those bytes
+`Op`, magnt reports a truncated page (30 of 36 bytes). Change those bytes
 to `Oq` and the same-length capture gives `file_format_rejected` because
 the partial identifier no longer matches `OpusHead`.
 
@@ -78,7 +78,7 @@ header before identifying the codec.
   limitation; OpusTags is read only from the OpusHead stream's serial, as
   opusfile does. Header fields are read only inside their own packet,
   as the page's lacing table delimits it, never from a later packet on the
-  same page. REA checks the UTF-8 of each OpusTags user comment across page
+  same page. magnt checks the UTF-8 of each OpusTags user comment across page
   boundaries and reports the first invalid comment by number, starting at 1.
   Bytes after the declared comments are excluded from that check.
   A vendor that is not UTF-8, an OpusHead page without the
@@ -89,10 +89,10 @@ header before identifying the codec.
   stay listed. The opaque `audio.bin` tail is not CRC-checked.
 - **RIFF/XMA2**: the RIFF declared size, each chunk id/offset/length inside
   the form, and the `fmt ` tag 0x166 fields (channels, rate, block align,
-  bits). REA follows top-level chunk boundaries and padding to find the first
+  bits). magnt follows top-level chunk boundaries and padding to find the first
   `fmt ` chunk before audio data. Its format tag must fit in the recognition
   prefix and the declared form. Leading chunks such as `JUNK` and `LIST`
-  keep their positions in the inventory. REA reports additional `fmt ` chunks
+  keep their positions in the inventory. magnt reports additional `fmt ` chunks
   and interprets only the first. `fmt_extra_bytes` (cbSize) is
   null when the fmt chunk is too short to hold it. When the fmt holds the
   52-byte XMA2WAVEFORMATEX, the root also reports stream count,
@@ -149,7 +149,7 @@ would assume a header layout the reader could not establish.
 For an extractable chunk, its zero-based index in `chunks[]` gives the
 number in its filename. If the declared payload extends beyond the file
 or the RIFF form, its row stays in `chunks[]` and has no extracted file.
-REA strips trailing spaces from the FourCC for the filename suffix only.
+magnt strips trailing spaces from the FourCC for the filename suffix only.
 It uses the remaining one to four ASCII letters or digits as written and
 falls back to `bin` for any other result. The original ID stays in
 `chunks[].id`. For example, a first chunk with ID `fmt ` becomes
@@ -212,8 +212,8 @@ declared byte range and is never loaded during inventory.
 ## CLI
 
 ```sh
-rea inspect-artifact sample.opus --detail summary --evidence_output opus-evidence.json --json
-rea extract-artifact voice.xma --json
+magnt inspect-artifact sample.opus --detail summary --evidence_output opus-evidence.json --json
+magnt extract-artifact voice.xma --json
 ```
 
 ## Verification scope

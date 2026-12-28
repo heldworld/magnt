@@ -49,7 +49,7 @@ class RecordingLinuxHost implements LinuxHopperInstallHost {
   cacheWritable = true;
   verifiedBeforeInstall = false;
   packageFailure: LinuxPackageInstallFailure = {
-    command: "pacman -U --noconfirm /tmp/rea test/hopper.arch",
+    command: "pacman -U --noconfirm /tmp/magnt test/hopper.arch",
     exitCode: 1,
     stdout: "",
     stderr: "error: failed to prepare transaction",
@@ -73,7 +73,7 @@ class RecordingLinuxHost implements LinuxHopperInstallHost {
     );
   };
   createTemporaryDirectory = (): Promise<string> =>
-    Promise.resolve("/tmp/rea test");
+    Promise.resolve("/tmp/magnt test");
   writeArchive = (): Promise<void> => Promise.resolve();
   verifyArchive = (family: LinuxPackageFamily, release: LinuxHopperRelease) => {
     if (
@@ -233,7 +233,7 @@ describe("Linux Hopper host classification", () => {
     "ID=derivative\nID_LIKE='debian'\n",
     "ID='debian'\nVERSION_ID='13'\n",
   ])(
-    "hosts REA on a distribution Hopper has no tested package for: %s",
+    "hosts magnt on a distribution Hopper has no tested package for: %s",
     (document) => {
       const distribution = parseLinuxDistribution(document, "x64");
       expect(distribution.hopperSetupSupported).toBe(false);
@@ -398,7 +398,7 @@ describe("Linux Hopper package installation", () => {
       reason: "runtime_dependencies",
       pythonRuntimeFailure: failure,
     });
-    expect(host.cleaned).toEqual(["/tmp/rea test"]);
+    expect(host.cleaned).toEqual(["/tmp/magnt test"]);
   });
 
   it.each(["deb", "rpm", "arch"] as const)(
@@ -416,9 +416,9 @@ describe("Linux Hopper package installation", () => {
         launcherPath: "/opt/hopper/bin/Hopper",
       });
       expect(host.installed).toEqual([
-        { family, archive: `/tmp/rea test/hopper.${family}` },
+        { family, archive: `/tmp/magnt test/hopper.${family}` },
       ]);
-      expect(host.cleaned).toEqual(["/tmp/rea test"]);
+      expect(host.cleaned).toEqual(["/tmp/magnt test"]);
     },
   );
 });
@@ -438,7 +438,7 @@ describe("Linux Hopper installation failure classification", () => {
         verificationFailure: { reason, message: expect.any(String) },
       });
       expect(host.installed).toEqual([]);
-      expect(host.cleaned).toEqual(["/tmp/rea test"]);
+      expect(host.cleaned).toEqual(["/tmp/magnt test"]);
     },
   );
   it.each([
@@ -488,7 +488,7 @@ describe("Linux Hopper installation failure classification", () => {
     if (scenario === "package request failure")
       expect(host.cleaned).toEqual([]);
     if (host.installed.length > 0)
-      expect(host.cleaned).toEqual(["/tmp/rea test"]);
+      expect(host.cleaned).toEqual(["/tmp/magnt test"]);
   });
 });
 
@@ -531,7 +531,7 @@ describe("Linux Hopper cleanup and failure details", () => {
     const host = new RecordingLinuxHost();
     host.installSucceeds = false;
     host.packageFailure = {
-      command: "pkexec pacman -U --noconfirm /tmp/rea test/hopper.arch",
+      command: "pkexec pacman -U --noconfirm /tmp/magnt test/hopper.arch",
       exitCode: 1,
       stdout: "loading packages...",
       stderr:
@@ -543,7 +543,7 @@ describe("Linux Hopper cleanup and failure details", () => {
       reason: "authorization_or_package_manager",
       packageFailure: host.packageFailure,
     });
-    expect(host.cleaned).toEqual(["/tmp/rea test"]);
+    expect(host.cleaned).toEqual(["/tmp/magnt test"]);
   });
 
   it("preserves a successful install result when temporary cleanup fails", async () => {
@@ -553,7 +553,7 @@ describe("Linux Hopper cleanup and failure details", () => {
       status: "installed",
       launcherPath: "/opt/hopper/bin/Hopper",
       cleanupFailure: {
-        path: "/tmp/rea test",
+        path: "/tmp/magnt test",
         reason: "temporary path is busy",
       },
     });
@@ -568,7 +568,7 @@ describe("Linux Hopper cleanup and failure details", () => {
       reason: "authorization_or_package_manager",
       packageFailure: host.packageFailure,
       cleanupFailure: {
-        path: "/tmp/rea test",
+        path: "/tmp/magnt test",
         reason: "temporary path is busy",
       },
     });
@@ -607,7 +607,7 @@ describe("Linux Hopper cancellation", () => {
     expect(result).toMatchObject({ status: "failed", reason: "cancelled" });
     if (result.status === "failed")
       expect(result.cancellationReason).toBe(cause);
-    expect(host.cleaned).toEqual(["/tmp/rea test"]);
+    expect(host.cleaned).toEqual(["/tmp/magnt test"]);
   });
 });
 
@@ -667,14 +667,14 @@ it("retains archive staging failure after download and cleans the owned temporar
     reason: "archive_write",
     operationFailure: {
       operation: "archive_write",
-      path: "/tmp/rea test/hopper.deb",
+      path: "/tmp/magnt test/hopper.deb",
       systemCode: "EACCES",
       detail: "archive write denied",
     },
   });
   expect(host.downloads).toHaveLength(1);
   expect(host.installed).toEqual([]);
-  expect(host.cleaned).toEqual(["/tmp/rea test"]);
+  expect(host.cleaned).toEqual(["/tmp/magnt test"]);
 });
 
 it("keeps an installed launcher inspection failure distinct from confirmed absence", async () => {
@@ -757,7 +757,7 @@ it.each(["physical", "abort-name", "caller", "node-wrapper"] as const)(
       status: "failed",
       reason: cancelled ? "cancelled" : "archive_write",
       cleanupFailure: {
-        path: "/tmp/rea test",
+        path: "/tmp/magnt test",
         reason: "temporary path is busy",
       },
     });
@@ -770,7 +770,7 @@ it.each(["physical", "abort-name", "caller", "node-wrapper"] as const)(
         detail: physical.message,
       });
     expect(host.installed).toEqual([]);
-    expect(host.cleaned).toEqual(["/tmp/rea test"]);
+    expect(host.cleaned).toEqual(["/tmp/magnt test"]);
   },
 );
 
@@ -786,7 +786,7 @@ it("preserves the package producer's cancellation when a later caller reason dif
   expect(result).toMatchObject({ status: "failed", reason: "cancelled" });
   if (result.status !== "failed") throw new Error("Expected cancellation");
   expect(result.cancellationReason).toBe(producerReason);
-  expect(host.cleaned).toEqual(["/tmp/rea test"]);
+  expect(host.cleaned).toEqual(["/tmp/magnt test"]);
 });
 
 describe("Termux host identity", () => {
@@ -813,7 +813,7 @@ describe("Termux host identity", () => {
     });
   });
 
-  it("admits Termux to REA without admitting automated Hopper setup", () => {
+  it("admits Termux to magnt without admitting automated Hopper setup", () => {
     const distribution = termuxDistribution("android", {
       TERMUX_VERSION: "0.118.3",
     });

@@ -11,7 +11,7 @@ import { mcpRegistrationReportSchema } from "../../../src/contracts/mcpRegistrat
 
 const ompConfigurationSchema = z.object({
   mcpServers: z.object({
-    rea: z.object({ command: z.string(), args: z.array(z.string()) }),
+    magnt: z.object({ command: z.string(), args: z.array(z.string()) }),
   }),
 });
 
@@ -24,7 +24,7 @@ const controlledRunnerFixture = async (home: string) => {
   await writeFile(
     script,
     `const { appendFileSync } = require("node:fs");
-appendFileSync(process.env.REA_TEST_RUNNER_LOG, JSON.stringify({
+appendFileSync(process.env.MAGNT_TEST_RUNNER_LOG, JSON.stringify({
   runner: process.argv[2],
   arguments: process.argv.slice(3),
   home: process.env.HOME,
@@ -38,8 +38,8 @@ console.log("controlled runner fixture");
     await writeFile(
       join(bin, process.platform === "win32" ? `${runner}.cmd` : runner),
       process.platform === "win32"
-        ? `@echo off\r\n"%REA_TEST_NODE%" "%REA_TEST_RUNNER_SCRIPT%" ${runner} %*\r\n`
-        : `#!/bin/sh\nexec "$REA_TEST_NODE" "$REA_TEST_RUNNER_SCRIPT" ${runner} "$@"\n`,
+        ? `@echo off\r\n"%MAGNT_TEST_NODE%" "%MAGNT_TEST_RUNNER_SCRIPT%" ${runner} %*\r\n`
+        : `#!/bin/sh\nexec "$MAGNT_TEST_NODE" "$MAGNT_TEST_RUNNER_SCRIPT" ${runner} "$@"\n`,
       { mode: 0o700 },
     );
   }
@@ -47,9 +47,9 @@ console.log("controlled runner fixture");
     log,
     environment: {
       PATH: [bin, process.env.PATH ?? ""].join(delimiter),
-      REA_TEST_NODE: process.execPath,
-      REA_TEST_RUNNER_SCRIPT: script,
-      REA_TEST_RUNNER_LOG: log,
+      MAGNT_TEST_NODE: process.execPath,
+      MAGNT_TEST_RUNNER_SCRIPT: script,
+      MAGNT_TEST_RUNNER_LOG: log,
     },
   };
 };
@@ -90,10 +90,10 @@ for (const { runner, userAgent } of [
           await readFile(join(home, ".omp", "agent", "mcp.json"), "utf8"),
         ),
       );
-      const { command, args } = configuration.mcpServers.rea;
+      const { command, args } = configuration.mcpServers.magnt;
       expect([command, ...args]).toEqual(
         currentClientRegistrationCommand({
-          entrypointPath: resolve("scripts/rea.mjs"),
+          entrypointPath: resolve("scripts/magnt.mjs"),
           environment,
         }),
       );

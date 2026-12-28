@@ -52,7 +52,7 @@ export async function buildMips16SharedFixture(
       "-mips32r2",
       endian,
       ...(variant === "symbol-relative"
-        ? ["--defsym", "REA_MIPS_SYMBOL_RELATIVE=1"]
+        ? ["--defsym", "MAGNT_MIPS_SYMBOL_RELATIVE=1"]
         : []),
       source,
       "-o",

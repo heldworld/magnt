@@ -234,7 +234,7 @@ it("names the default header admission budget and its setting when source select
       admission: "asar-header",
       maximum_header_bytes: DEFAULT_ASAR_MAX_HEADER_BYTES,
       maximum_header_bytes_source: "default",
-      setting: "REA_ASAR_MAX_HEADER_BYTES",
+      setting: "MAGNT_ASAR_MAX_HEADER_BYTES",
       limit: {
         setting: "asar.max_header_bytes",
         effective_value: DEFAULT_ASAR_MAX_HEADER_BYTES,
@@ -308,12 +308,12 @@ afterEach(() => {
 it("applies the caller-selected environment, not the ambient one, to inventory and JavaScript analysis", async () => {
   const { archive, original } = await createFixture();
   const headerBytes = original.readUInt32LE(4);
-  const lowered = { REA_ASAR_MAX_HEADER_BYTES: String(headerBytes - 1) };
+  const lowered = { MAGNT_ASAR_MAX_HEADER_BYTES: String(headerBytes - 1) };
   const recovery = asarHeaderAdmissionRecovery({
     maximumBytes: headerBytes - 1,
     source: "setting",
   });
-  vi.stubEnv("REA_ASAR_MAX_HEADER_BYTES", "1");
+  vi.stubEnv("MAGNT_ASAR_MAX_HEADER_BYTES", "1");
   for (const operation of ["inventory_artifact", "inspect_artifact"] as const) {
     await expect(
       createDirectAnalysis(lowered)
@@ -325,7 +325,7 @@ it("applies the caller-selected environment, not the ambient one, to inventory a
       details: {
         maximum_header_bytes: headerBytes - 1,
         maximum_header_bytes_source: "setting",
-        setting: "REA_ASAR_MAX_HEADER_BYTES",
+        setting: "MAGNT_ASAR_MAX_HEADER_BYTES",
       },
     });
     await expect(
@@ -342,7 +342,7 @@ it("applies the caller-selected environment, not the ambient one, to inventory a
   expect(projectAnalysisError(refused.error).message).toBe(recovery);
   const admitted = await analyzeJavaScriptApplication(
     { input_path: archive },
-    { environment: { REA_ASAR_MAX_HEADER_BYTES: String(headerBytes) } },
+    { environment: { MAGNT_ASAR_MAX_HEADER_BYTES: String(headerBytes) } },
   );
   expect(admitted.ok).toBe(true);
   expect((await analyzeJavaScriptApplication({ input_path: archive })).ok).toBe(
@@ -373,17 +373,17 @@ it("refuses invalid settings at startup validation and at each owner", async () 
   ]) {
     const parsed = parseAsarHeaderAdmission(value);
     if (parsed.ok) throw new Error(`Accepted ${JSON.stringify(value)}`);
-    expect(parsed.error.message).toContain("REA_ASAR_MAX_HEADER_BYTES");
+    expect(parsed.error.message).toContain("MAGNT_ASAR_MAX_HEADER_BYTES");
     expect(parsed.error.message).toMatch(/positive decimal integer/i);
     expect(parsed.error.message).toContain("268435456 bytes");
     expect(parsed.error.message).toContain("16777216 bytes");
     expect(parsed.error.settings).toEqual([
       {
-        setting: "REA_ASAR_MAX_HEADER_BYTES",
+        setting: "MAGNT_ASAR_MAX_HEADER_BYTES",
         constraint: parsed.error.message,
       },
     ]);
-    const startup = parseEnvironment({ REA_ASAR_MAX_HEADER_BYTES: value });
+    const startup = parseEnvironment({ MAGNT_ASAR_MAX_HEADER_BYTES: value });
     if (!startup.ok)
       throw new Error(
         `Startup rejected a runtime seed ${JSON.stringify(value)}`,
@@ -391,7 +391,7 @@ it("refuses invalid settings at startup validation and at each owner", async () 
   }
 
   const { archive } = await createFixture();
-  const invalid = { REA_ASAR_MAX_HEADER_BYTES: "0" };
+  const invalid = { MAGNT_ASAR_MAX_HEADER_BYTES: "0" };
   await expect(
     createDirectAnalysis(invalid)
       .runProviderAnalysis(archive, "inventory_artifact", {})

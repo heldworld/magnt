@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import { dirname, basename, resolve } from "node:path";
-const root = process.env.REA_CLEANUP_PROBE_ROOT;
-const trace = process.env.REA_CLEANUP_PROBE_TRACE;
-const mode = process.env.REA_CLEANUP_PROBE_MODE;
-const selected = process.env.REA_CLEANUP_PROBE_INPUT;
+const root = process.env.MAGNT_CLEANUP_PROBE_ROOT;
+const trace = process.env.MAGNT_CLEANUP_PROBE_TRACE;
+const mode = process.env.MAGNT_CLEANUP_PROBE_MODE;
+const selected = process.env.MAGNT_CLEANUP_PROBE_INPUT;
 let removals = 0;
 let deniedInput = false;
 const record = (value) =>

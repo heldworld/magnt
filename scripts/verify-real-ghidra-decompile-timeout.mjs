@@ -51,12 +51,14 @@ const FIXTURE_FIXED_BYTES = Buffer.byteLength(
 const MAX_STATEMENTS = Math.floor(
   (FIXTURE_SOURCE_BYTES - FIXTURE_FIXED_BYTES) / MAX_STATEMENT_BYTES,
 );
-const STATEMENTS = Number(process.env.REA_DECOMPILE_TIMEOUT_STATEMENTS ?? 5400);
+const STATEMENTS = Number(
+  process.env.MAGNT_DECOMPILE_TIMEOUT_STATEMENTS ?? 5400,
+);
 assert.ok(
   Number.isSafeInteger(STATEMENTS) &&
     STATEMENTS > 0 &&
     STATEMENTS <= MAX_STATEMENTS,
-  `REA_DECOMPILE_TIMEOUT_STATEMENTS must be an integer from 1 to ${MAX_STATEMENTS} (generated source budget: ${FIXTURE_SOURCE_BYTES} bytes)`,
+  `MAGNT_DECOMPILE_TIMEOUT_STATEMENTS must be an integer from 1 to ${MAX_STATEMENTS} (generated source budget: ${FIXTURE_SOURCE_BYTES} bytes)`,
 );
 const fixtureSource = () => {
   const lines = [...FIXTURE_PREFIX];
@@ -100,7 +102,7 @@ const environment = {
   ...process.env,
   GHIDRA_HEADLESS_MAXMEM:
     process.env.GHIDRA_HEADLESS_MAXMEM || process.env.GHIDRA_MAXMEM || "1G",
-  REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: String(RECOVERY_SECONDS),
+  MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: String(RECOVERY_SECONDS),
 };
 const settings = new AnalysisSettings(environment);
 const config = value(parseConfig(environment));
@@ -143,7 +145,7 @@ await withVerifierFixture(workspaceFixture, async () => {
       : "slow-decompile.so",
   );
   const compiler = {
-    command: process.env.REA_CC ?? "cc",
+    command: process.env.MAGNT_CC ?? "cc",
     arguments: [
       ...(process.platform === "darwin" ? ["-dynamiclib"] : ["-shared"]),
       "-fPIC",
@@ -276,7 +278,7 @@ await withVerifierFixture(workspaceFixture, async () => {
     assert.equal(
       payloadLow.ok,
       false,
-      "Fixture did not exhaust the 1 MiB payload allowance; calibrate REA_DECOMPILE_TIMEOUT_STATEMENTS rather than reporting a provider failure.",
+      "Fixture did not exhaust the 1 MiB payload allowance; calibrate MAGNT_DECOMPILE_TIMEOUT_STATEMENTS rather than reporting a provider failure.",
     );
     const payloadError = projectAnalysisError(payloadLow.error);
     assert.ok(
@@ -322,7 +324,7 @@ await withVerifierFixture(workspaceFixture, async () => {
     assert.equal(
       dossier.facet_availability.pseudocode.available,
       false,
-      "Fixture completed within the one-second native deadline; calibrate REA_DECOMPILE_TIMEOUT_STATEMENTS rather than reporting a provider failure.",
+      "Fixture completed within the one-second native deadline; calibrate MAGNT_DECOMPILE_TIMEOUT_STATEMENTS rather than reporting a provider failure.",
     );
     assert.ok(dossier.facet_availability.pseudocode.reason.includes(limitText));
     assert.equal(dossier.native_api.available, false);

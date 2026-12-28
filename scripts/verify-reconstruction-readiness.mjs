@@ -74,7 +74,7 @@ const [nativeEvidence, javascriptCliEvidence, electronCliEvidence] =
 
 const transport = await createOwnedMcpStdioTransport({
   command: process.execPath,
-  arguments: ["scripts/rea.mjs", "mcp"],
+  arguments: ["scripts/magnt.mjs", "mcp"],
   cwd: root,
   hostEnvironment: environment,
   expectedCommand: null,
@@ -168,9 +168,9 @@ await withVerifierCleanup(async () => {
   };
 }, [() => client.close(), () => transport.close()]);
 
-if (process.env.REA_READINESS_REPORT_PATH !== undefined)
+if (process.env.MAGNT_READINESS_REPORT_PATH !== undefined)
   await writeFile(
-    resolve(root, process.env.REA_READINESS_REPORT_PATH),
+    resolve(root, process.env.MAGNT_READINESS_REPORT_PATH),
     `${JSON.stringify(verificationReport, null, 2)}\n`,
   );
 process.stdout.write(
@@ -197,7 +197,7 @@ process.stdout.write(
 async function runCli(arguments_) {
   const { stdout } = await commands.exec(
     process.execPath,
-    ["scripts/rea.mjs", ...arguments_],
+    ["scripts/magnt.mjs", ...arguments_],
     {
       cwd: root,
       env: environment,

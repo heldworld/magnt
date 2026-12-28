@@ -32,7 +32,7 @@ describe("native module resolver cleanup ownership", () => {
       };
       const handshake = phaseGate<void, typeof browser>();
       const provider = new NativeModuleResolver(
-        { REA_BROWSER_EXECUTABLE: "/browser" },
+        { MAGNT_BROWSER_EXECUTABLE: "/browser" },
         () => handshake.hold(),
       );
       const pending = provider.resolve(input, { signal: controller.signal });
@@ -76,7 +76,7 @@ describe("native module resolver cleanup retry", () => {
     const retriedClose = phaseGate<number>();
     const completed = completedModuleResolverLauncher(input, async () => {});
     const provider = new NativeModuleResolver(
-      { REA_BROWSER_EXECUTABLE: "/browser" },
+      { MAGNT_BROWSER_EXECUTABLE: "/browser" },
       async (...args) => {
         launches += 1;
         if (launches > 1) return completed(...args);
@@ -150,7 +150,7 @@ describe("native module resolver shutdown admission", () => {
       cleanup.hold(),
     );
     const provider = new NativeModuleResolver(
-      { REA_BROWSER_EXECUTABLE: "/browser" },
+      { MAGNT_BROWSER_EXECUTABLE: "/browser" },
       async (options) => {
         launches += 1;
         await acquisition.hold();
@@ -196,7 +196,7 @@ describe("optional native resolution acquisition", () => {
   it("distinguishes missing browser configuration from unusable selected paths", async () => {
     for (const executable of [undefined, "relative/chromium", ""]) {
       const provider = new NativeModuleResolver(
-        { REA_BROWSER_EXECUTABLE: executable },
+        { MAGNT_BROWSER_EXECUTABLE: executable },
         () => {
           throw new Error("Unexpected browser launch");
         },
@@ -205,7 +205,7 @@ describe("optional native resolution acquisition", () => {
       if (result.ok) throw new Error("Expected configuration refusal");
       expect(projectAnalysisError(result.error)).toMatchObject({
         code: "capability_unavailable",
-        message: expect.stringContaining("REA_BROWSER_EXECUTABLE"),
+        message: expect.stringContaining("MAGNT_BROWSER_EXECUTABLE"),
         details:
           executable === undefined
             ? { reason: "missing_browser_executable" }
@@ -221,7 +221,7 @@ describe("optional native resolution acquisition", () => {
     const reason = { request: "opaque admission cancellation" };
     controller.abort(reason);
     const provider = new NativeModuleResolver(
-      { REA_BROWSER_EXECUTABLE: "/browser" },
+      { MAGNT_BROWSER_EXECUTABLE: "/browser" },
       () => {
         throw new Error("must not launch");
       },
@@ -233,7 +233,7 @@ describe("optional native resolution acquisition", () => {
   });
   it("retains the selected executable and actual startup diagnostic", async () => {
     const provider = new NativeModuleResolver(
-      { REA_BROWSER_EXECUTABLE: "/missing/browser" },
+      { MAGNT_BROWSER_EXECUTABLE: "/missing/browser" },
       () => Promise.reject(new Error("spawn EACCES fixture")),
     );
     const result = await provider.resolve(input);
@@ -250,14 +250,14 @@ describe("optional native resolution acquisition", () => {
 describe("native resolution Chromium sandbox", () => {
   it.each([
     { environment: {}, sandbox: true },
-    { environment: { REA_BROWSER_NO_SANDBOX: "false" }, sandbox: true },
-    { environment: { REA_BROWSER_NO_SANDBOX: "true" }, sandbox: false },
+    { environment: { MAGNT_BROWSER_NO_SANDBOX: "false" }, sandbox: true },
+    { environment: { MAGNT_BROWSER_NO_SANDBOX: "true" }, sandbox: false },
   ])(
     "launches Chromium with sandbox $sandbox for $environment",
     async ({ environment, sandbox }) => {
       let launchOptions: Parameters<ModuleResolverLauncher>[0] | undefined;
       const provider = new NativeModuleResolver(
-        { REA_BROWSER_EXECUTABLE: "/browser", ...environment },
+        { MAGNT_BROWSER_EXECUTABLE: "/browser", ...environment },
         (options) => {
           launchOptions = options;
           return Promise.reject(new Error("launch boundary reached"));
@@ -270,7 +270,7 @@ describe("native resolution Chromium sandbox", () => {
       expect(launchOptions?.args).not.toContain("--no-sandbox");
       expect(result.error).toMatchObject({
         remediationAction: sandbox
-          ? expect.stringContaining("REA_BROWSER_NO_SANDBOX=true")
+          ? expect.stringContaining("MAGNT_BROWSER_NO_SANDBOX=true")
           : undefined,
       });
     },
@@ -300,7 +300,7 @@ describe("completed native resolution finalization", () => {
         if (!allowClose) throw new Error("controlled close refusal");
       });
       const provider = new NativeModuleResolver(
-        { REA_BROWSER_EXECUTABLE: "/browser" },
+        { MAGNT_BROWSER_EXECUTABLE: "/browser" },
         launcher,
       );
       const result = await provider.resolve(input, {
@@ -361,7 +361,7 @@ it.each([
       return rejected;
     };
     const provider = new NativeModuleResolver(
-      { REA_BROWSER_EXECUTABLE: "/browser" },
+      { MAGNT_BROWSER_EXECUTABLE: "/browser" },
       () =>
         stage === "launch"
           ? reject()
@@ -399,7 +399,7 @@ it.each(["caller", "deadline"] as const)(
     const active = phaseGate<undefined, never>();
     let closes = 0;
     const provider = new NativeModuleResolver(
-      { REA_BROWSER_EXECUTABLE: "/browser" },
+      { MAGNT_BROWSER_EXECUTABLE: "/browser" },
       async () => ({
         version: () => "controlled-browser",
         newContext: () => active.hold(undefined),

@@ -20,7 +20,7 @@ import { functionComparisonResultSchema } from "../../../src/domain/functionComp
 it("explains cross-file name matches in the comparison search preview", async () => {
   const { client } = await createApplicationMcpHarness({
     serverOptions: {
-      environment: { REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold" },
+      environment: { MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold" },
     },
   });
   const preview = await client.callTool({
@@ -301,7 +301,7 @@ it.each(["compact"] as const)(
       const { client } = await createApplicationMcpHarness({
         session,
         serverOptions: {
-          environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+          environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile },
         },
       });
       const left = sourceWithCoverage(
@@ -548,7 +548,7 @@ it("keeps incomplete calls unknown through public comparison and verification wh
     serverOptions: {
       environment: {
         ...process.env,
-        REA_MCP_MAX_INPUT_ELEMENTS: process.env.REA_MCP_MAX_INPUT_ELEMENTS,
+        MAGNT_MCP_MAX_INPUT_ELEMENTS: process.env.MAGNT_MCP_MAX_INPUT_ELEMENTS,
       },
     },
   });

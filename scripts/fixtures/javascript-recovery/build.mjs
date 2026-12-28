@@ -7,7 +7,7 @@ import toolchain from "./package.json" with { type: "json" };
 export async function buildRecoveryFixtures(root, prefix) {
   if (!prefix)
     throw new Error(
-      "verify:javascript:recovery requires REA_JAVASCRIPT_FIXTURE_TOOLS pointing to the isolated esbuild/webpack installation",
+      "verify:javascript:recovery requires MAGNT_JAVASCRIPT_FIXTURE_TOOLS pointing to the isolated esbuild/webpack installation",
     );
   const require = createRequire(join(prefix, "package.json"));
   const esbuild = require("esbuild");

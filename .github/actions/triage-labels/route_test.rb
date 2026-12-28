@@ -19,14 +19,14 @@ class TriageLabelsTest < Minitest::Test
     ]
     capture = ->(*args) { calls << args; replies.shift }
     stdout, stderr = capture_io do
-      result = TriageLabels.api("repos/example/rea/pulls", "--method", "GET", "--paginate",
+      result = TriageLabels.api("repos/example/magnt/pulls", "--method", "GET", "--paginate",
                                 retry_connection: true, capture: capture, wait: waits.method(:<<))
       assert_equal "current page\n", result
     end
     assert_empty stdout
     assert_includes stderr, "error connecting to api.github.com"
     assert_includes stderr, "Retrying GitHub API read"
-    assert_equal [["gh", "api", "repos/example/rea/pulls", "--method", "GET", "--paginate"]] * 2, calls
+    assert_equal [["gh", "api", "repos/example/magnt/pulls", "--method", "GET", "--paginate"]] * 2, calls
     assert_equal [1], waits
     assert_empty replies
   end
@@ -37,8 +37,8 @@ class TriageLabelsTest < Minitest::Test
     [true, false].each do |read|
       calls = []
       waits = []
-      args = read ? ["repos/example/rea/pulls", "--method", "GET"] :
-                    ["repos/example/rea/issues/12/labels", "--method", "POST", "-f", "labels[]=bug"]
+      args = read ? ["repos/example/magnt/pulls", "--method", "GET"] :
+                    ["repos/example/magnt/issues/12/labels", "--method", "POST", "-f", "labels[]=bug"]
       capture = ->(*command) { calls << command; ["", error_message, failed] }
       _, stderr = capture_io do
         error = assert_raises(RuntimeError) do
@@ -60,7 +60,7 @@ class TriageLabelsTest < Minitest::Test
       capture = ->(*) { calls += 1; ["", "#{message}\n", failed] }
       _, stderr = capture_io do
         assert_raises(RuntimeError) do
-          TriageLabels.api("repos/example/rea/pulls", "--method", "GET", retry_connection: true,
+          TriageLabels.api("repos/example/magnt/pulls", "--method", "GET", retry_connection: true,
                             capture: capture, wait: ->(*) { flunk("HTTP errors must not trigger a connection retry") })
         end
       end
@@ -86,15 +86,15 @@ class TriageLabelsTest < Minitest::Test
 
     stdout, stderr = capture_io do
       error = assert_raises(RuntimeError) do
-        TriageLabels.apply(repo: "example/rea", number: 12, is_pr: false)
+        TriageLabels.apply(repo: "example/magnt", number: 12, is_pr: false)
       end
       assert_equal "GitHub API request failed (exit 1)", error.message
     end
 
     assert_equal [
-      ["gh", "api", "repos/example/rea/issues/12"],
-      ["gh", "api", "repos/example/rea/issues/12"],
-      ["gh", "api", "repos/example/rea/issues/12/labels", "--method", "POST", "-f", "labels[]=bug"]
+      ["gh", "api", "repos/example/magnt/issues/12"],
+      ["gh", "api", "repos/example/magnt/issues/12"],
+      ["gh", "api", "repos/example/magnt/issues/12/labels", "--method", "POST", "-f", "labels[]=bug"]
     ], calls
     assert_equal [1], waits
     assert_equal 1, stderr.lines.count { |line| line.include?("Retrying GitHub API read") }
@@ -143,10 +143,10 @@ class TriageLabelsTest < Minitest::Test
   def test_closed_and_already_labeled_issues_do_not_write
     ["closed", "open"].each do |state|
       request = lambda do |*args|
-        assert_equal ["repos/example/rea/issues/12"], args
+        assert_equal ["repos/example/magnt/issues/12"], args
         JSON.generate(state: state, title: "[Bug] parser fails", body: nil, labels: [{name: "bug"}])
       end
-      TriageLabels.apply(repo: "example/rea", number: 12, is_pr: false, request: request)
+      TriageLabels.apply(repo: "example/magnt", number: 12, is_pr: false, request: request)
     end
   end
 
@@ -156,7 +156,7 @@ class TriageLabelsTest < Minitest::Test
         assert_equal "graphql", args.first
         JSON.generate(state: state)
       end
-      TriageLabels.apply(repo: "example/rea", number: 12, is_pr: true, request: request)
+      TriageLabels.apply(repo: "example/magnt", number: 12, is_pr: true, request: request)
     end
   end
 
@@ -171,9 +171,9 @@ class TriageLabelsTest < Minitest::Test
                     labels: ["bug"], linked_issues: [], changed_files: 1,
                     files: {totalCount: 1, pageInfo: {hasNextPage: false}, nodes: [{path: "src/hopper/parser.ts"}]})
     end
-    capture_io { TriageLabels.apply(repo: "example/rea", number: 12, is_pr: true, request: request) }
+    capture_io { TriageLabels.apply(repo: "example/magnt", number: 12, is_pr: true, request: request) }
     assert_equal 2, calls.length
-    assert_equal ["repos/example/rea/issues/12/labels", "--method", "POST", "-f", "labels[]=provider: hopper"], calls.last
+    assert_equal ["repos/example/magnt/issues/12/labels", "--method", "POST", "-f", "labels[]=provider: hopper"], calls.last
   end
 
   def test_pr_recovers_unavailable_or_incomplete_paths
@@ -188,8 +188,8 @@ class TriageLabelsTest < Minitest::Test
         JSON.generate(state: "OPEN", title: "fix: explain a parser error", label_count: 1,
                       labels: ["bug"], linked_issues: [], changed_files: 1, files: files)
       end
-      TriageLabels.apply(repo: "example/rea", number: 12, is_pr: true, request: request)
-      assert_equal ["graphql", "repos/example/rea/pulls/12/files?per_page=100"], calls
+      TriageLabels.apply(repo: "example/magnt", number: 12, is_pr: true, request: request)
+      assert_equal ["graphql", "repos/example/magnt/pulls/12/files?per_page=100"], calls
     end
   end
 
@@ -198,9 +198,9 @@ class TriageLabelsTest < Minitest::Test
     item = {state: "OPEN", title: "fix: correct the observations", label_count: 2, labels: ["bug", "P1: high"]}
     replies = [
       [
-        JSON.generate(item.merge(linked_issues: [{repo: "Example/rea", labels: ["area: evidence", "false completeness"]}])),
+        JSON.generate(item.merge(linked_issues: [{repo: "Example/magnt", labels: ["area: evidence", "false completeness"]}])),
         JSON.generate(item.merge(linked_issues: [{repo: "elsewhere/project", labels: ["area: native"]}])),
-        JSON.generate(item.merge(linked_issues: [{repo: "example/rea", labels: ["area: mcp"]}]))
+        JSON.generate(item.merge(linked_issues: [{repo: "example/magnt", labels: ["area: mcp"]}]))
       ].join("
 "),
       [JSON.generate(["src/hopper/queue.ts"]), JSON.generate(["src/ghidra/reader.ts"])].join("
@@ -211,13 +211,13 @@ class TriageLabelsTest < Minitest::Test
       calls << args
       replies.shift || flunk("unexpected request")
     end
-    capture_io { TriageLabels.apply(repo: "example/rea", number: 12, is_pr: true, request: request) }
+    capture_io { TriageLabels.apply(repo: "example/magnt", number: 12, is_pr: true, request: request) }
     assert_empty replies
     assert_equal "graphql", calls[0].first
     assert_includes calls[0], "--paginate"
-    assert_equal "repos/example/rea/pulls/12/files?per_page=100", calls[1].first
+    assert_equal "repos/example/magnt/pulls/12/files?per_page=100", calls[1].first
     assert_includes calls[1], "--paginate"
-    assert_equal ["repos/example/rea/issues/12/labels", "--method", "POST",
+    assert_equal ["repos/example/magnt/issues/12/labels", "--method", "POST",
                   "-f", "labels[]=provider: hopper", "-f", "labels[]=provider: ghidra",
                   "-f", "labels[]=area: evidence", "-f", "labels[]=area: mcp"], calls.last
   end
@@ -230,16 +230,16 @@ class TriageLabelsTest < Minitest::Test
       when "graphql"
         JSON.generate(state: "OPEN", title: "fix: explain a parser error", label_count: 2,
                       labels: ["area: mcp"], linked_issues: [])
-      when "repos/example/rea/issues/12"
+      when "repos/example/magnt/issues/12"
         JSON.generate(state: "open", title: "fix: explain a parser error", labels: [{name: "area: mcp"}, {name: "bug"}])
-      when "repos/example/rea/pulls/12/files?per_page=100"
+      when "repos/example/magnt/pulls/12/files?per_page=100"
         '["CHANGELOG.md"]'
       else
         flunk("unexpected request: #{path}")
       end
     end
-    TriageLabels.apply(repo: "example/rea", number: 12, is_pr: true, request: request)
-    assert_equal ["graphql", "repos/example/rea/issues/12", "repos/example/rea/pulls/12/files?per_page=100"], paths
+    TriageLabels.apply(repo: "example/magnt", number: 12, is_pr: true, request: request)
+    assert_equal ["graphql", "repos/example/magnt/issues/12", "repos/example/magnt/pulls/12/files?per_page=100"], paths
   end
 
   def test_workflow_run_resolves_fork_prs_using_current_head_identity
@@ -260,39 +260,39 @@ class TriageLabelsTest < Minitest::Test
       [31, "closed", 1, 12, "fix/labels", "current"]
     ]
     request = lambda do |*args|
-      assert_equal ["repos/example/rea/pulls", "--method", "GET"], args.first(3)
+      assert_equal ["repos/example/magnt/pulls", "--method", "GET"], args.first(3)
       assert_includes args, "head=contributor:fix/labels"
       assert_includes args, "state=open"
       assert_includes args, "--paginate"
       candidates.map { |candidate| JSON.generate(candidate) }.join("\n")
     end
 
-    assert_equal [25, 26], TriageLabels.pr_numbers("example/rea", 1, run, request)
+    assert_equal [25, 26], TriageLabels.pr_numbers("example/magnt", 1, run, request)
   end
 
   def test_workflow_run_ignores_non_pr_events_and_removed_forks
     request = ->(*) { flunk("unexpected request") }
-    assert_empty TriageLabels.pr_numbers("example/rea", 1, {"event" => "push"}, request)
-    assert_empty TriageLabels.pr_numbers("example/rea", 1, {"event" => "pull_request", "head_repository" => nil}, request)
+    assert_empty TriageLabels.pr_numbers("example/magnt", 1, {"event" => "push"}, request)
+    assert_empty TriageLabels.pr_numbers("example/magnt", 1, {"event" => "pull_request", "head_repository" => nil}, request)
   end
 
   def test_recent_pull_request_search_is_open_repository_scoped_and_paginated
     since = Time.iso8601("2026-01-02T04:05:06+01:00")
     request = lambda do |*args|
       assert_equal ["search/issues", "--method", "GET"], args.first(3)
-      assert_includes args, "q=repo:example/rea is:pr is:open updated:>=2026-01-02T03:05:06Z"
+      assert_includes args, "q=repo:example/magnt is:pr is:open updated:>=2026-01-02T03:05:06Z"
       assert_includes args, "--paginate"
       "[false, [40, 41]]\n[false, [41, 42]]\n"
     end
 
-    assert_equal [40, 41, 42], TriageLabels.recent_pr_numbers("example/rea", since, request)
-    assert_empty TriageLabels.recent_pr_numbers("example/rea", since, ->(*) { "[false, []]\n" })
+    assert_equal [40, 41, 42], TriageLabels.recent_pr_numbers("example/magnt", since, request)
+    assert_empty TriageLabels.recent_pr_numbers("example/magnt", since, ->(*) { "[false, []]\n" })
   end
 
   def test_recent_pull_request_search_reports_incomplete_results
     request = ->(*) { "[true, [40]]\n" }
     error = assert_raises(RuntimeError) do
-      TriageLabels.recent_pr_numbers("example/rea", Time.now, request)
+      TriageLabels.recent_pr_numbers("example/magnt", Time.now, request)
     end
     assert_match(/incomplete results/, error.message)
   end

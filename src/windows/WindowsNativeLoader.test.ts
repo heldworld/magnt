@@ -310,7 +310,7 @@ describe("packaged Windows native compatibility", () => {
     ).toEqual({
       available: false,
       failureStage: "artifact",
-      reason: `REA Windows native controls are unavailable: Windows native artifact belongs to another REA version: its manifest declares packageVersion "1.0.0" and this REA package is "2.0.0". ${windowsNativeFailureRemediation("artifact")}`,
+      reason: `magnt Windows native controls are unavailable: Windows native artifact belongs to another magnt version: its manifest declares packageVersion "1.0.0" and this magnt package is "2.0.0". ${windowsNativeFailureRemediation("artifact")}`,
     });
     expect(value.loads()).toBe(0);
   });
@@ -332,7 +332,7 @@ describe("packaged Windows native compatibility", () => {
         available: false,
         failureStage: "artifact",
         reason: expect.stringMatching(
-          /\. Use the matching published Windows x64 REA package\./u,
+          /\. Use the matching published Windows x64 magnt package\./u,
         ),
       });
     }
@@ -368,7 +368,7 @@ describe("packaged Windows native compatibility", () => {
       available: false,
       failureStage: "artifact",
       reason: expect.stringMatching(
-        /SHA-256.*\. Use the matching published Windows x64 REA package\./u,
+        /SHA-256.*\. Use the matching published Windows x64 magnt package\./u,
       ),
     });
     expect(value.loads()).toBe(0);
@@ -511,7 +511,7 @@ describe("packaged Windows native artifact validation", () => {
       ...value.host,
       loadArtifact: () => {
         throw new Error(
-          "An Application Control policy has blocked this file.\r\n\\\\?\\C:\\rea\\rea-windows-x64.node",
+          "An Application Control policy has blocked this file.\r\n\\\\?\\C:\\magnt\\rea-windows-x64.node",
         );
       },
     });
@@ -625,7 +625,7 @@ describe("loaded image binding", () => {
         retryable,
       );
       expect(windowsNativeFailureRemediation("projection")).toContain(
-        "~/.rea/cache/native/windows",
+        "~/.magnt/cache/native/windows",
       );
       expect(value.loads()).toBe(0);
     },

@@ -112,7 +112,7 @@ it.each([
     control.closeCalls = 0;
     control.cleanupFailure = undefined;
     let stdout = "";
-    const pending = createCli({ REA_LOG_LEVEL: "silent" }).serve(
+    const pending = createCli({ MAGNT_LOG_LEVEL: "silent" }).serve(
       [
         "environment-serve",
         files.manifestPath,
@@ -252,7 +252,7 @@ it("exits zero when a completed comparison carries an error as data", async () =
   try {
     process.exitCode = undefined;
     let output = "";
-    await createCli({ REA_LOG_LEVEL: "silent" }).serve(
+    await createCli({ MAGNT_LOG_LEVEL: "silent" }).serve(
       [
         "environment-compare",
         files.manifestPath,

@@ -51,7 +51,7 @@ const passes = (outcomes: readonly { passed: boolean }[] | undefined) =>
   outcomes?.map(({ passed }) => passed);
 
 describe("namespaced XML in the exported module", () => {
-  it("reads an Inkscape SVG as REA does: prefixed names, the default namespace and its declarations", async () => {
+  it("reads an Inkscape SVG as magnt does: prefixed names, the default namespace and its declarations", async () => {
     const files = await posters();
     await expectSameFileViews(files);
 
@@ -88,7 +88,7 @@ describe("namespaced XML in the exported module", () => {
     expect(passes(after)).toEqual([true, true]);
   });
 
-  it("reads a Writer document's content.xml as REA does, in its archive", async () => {
+  it("reads a Writer document's content.xml as magnt does, in its archive", async () => {
     const files = await flyers();
     await expectSameFileViews(files);
 
@@ -129,7 +129,7 @@ describe("namespaced XML in the exported module", () => {
     expect(passes(after)).toEqual([true]);
   });
 
-  it("splits text, CDATA and comments, spells xml: and xmlns names, and refuses documents, as REA does", () => {
+  it("splits text, CDATA and comments, spells xml: and xmlns names, and refuses documents, as magnt does", () => {
     const texts = [
       '<a b="1" xmlns="urn:u" c="2" xmlns:p="urn:v" p:d="3"><e xmlns=""/><p:f xml:lang="en"/></a>',
       "<a>x<![CDATA[y]]>z<![CDATA[]]>w<!--c-->v<?pi d?><![CDATA[q]]><![CDATA[r]]></a>",
@@ -152,7 +152,7 @@ describe("namespaced XML in the exported module", () => {
     });
   });
 
-  it("keeps whitespace between runs of mixed content, and drops only XML whitespace, as REA does", () => {
+  it("keeps whitespace between runs of mixed content, and drops only XML whitespace, as magnt does", () => {
     const texts = [
       "<p>Meet on <s>Sunday</s> <s>evening</s>.<q>\n  <s/>\n</q></p>",
       "<p><s>Sunday</s> <s>evening</s></p>",
@@ -168,7 +168,7 @@ describe("namespaced XML in the exported module", () => {
     });
   });
 
-  it("keeps REA's node and depth limits on prefixed names", () => {
+  it("keeps magnt's node and depth limits on prefixed names", () => {
     const declared = 'xmlns:p="urn:u"';
     const texts = [
       `<p:a ${declared}>${"<p:b/>".repeat(5000)}</p:a>`,

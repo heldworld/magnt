@@ -65,15 +65,15 @@ it("names the executable or the fixed locations tried before PATH", () => {
     checkedLocations: ["/fixture/sbin/ps"],
   });
   expect(fallback).toBe(
-    "ps from REA's PATH (none of /fixture/sbin/ps is executable)",
+    "ps from magnt's PATH (none of /fixture/sbin/ps is executable)",
   );
   expect(
     describeSystemPs({ command: "ps", source: "path", checkedLocations: [] }),
-  ).toBe("ps from REA's PATH");
+  ).toBe("ps from magnt's PATH");
 });
 
 it.runIf(process.platform === "darwin")(
-  "confirms owned cleanup on macOS when REA's own PATH cannot find ps",
+  "confirms owned cleanup on macOS when magnt's own PATH cannot find ps",
   async () => {
     vi.stubEnv("PATH", "/nonexistent-rea-path");
     const launch = await spawnOwnedProviderProcess({

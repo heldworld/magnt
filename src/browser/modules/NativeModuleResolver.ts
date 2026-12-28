@@ -127,7 +127,7 @@ export class NativeModuleResolver implements WebModuleResolutionPort {
       return err(cancelledBy(OPERATION, options.signal));
     const pending = await this.#retryCleanup();
     if (pending !== undefined) return err(pending);
-    const executable = this.environment.REA_BROWSER_EXECUTABLE;
+    const executable = this.environment.MAGNT_BROWSER_EXECUTABLE;
     if (executable === undefined || !isAbsolute(executable))
       return err(
         new AnalysisCapabilityUnavailableError(
@@ -138,10 +138,10 @@ export class NativeModuleResolver implements WebModuleResolutionPort {
             : "invalid_browser_executable",
           {
             userMessage:
-              "Provide an absolute REA_BROWSER_EXECUTABLE for a caller-supplied Chromium browser supporting import.meta.resolve. REA installs no browser.",
+              "Provide an absolute MAGNT_BROWSER_EXECUTABLE for a caller-supplied Chromium browser supporting import.meta.resolve. magnt installs no browser.",
             remediationAction: toolSetupRemediation(
               "chromium",
-              "Set REA_BROWSER_EXECUTABLE to the absolute path of a Chromium-based browser that supports import.meta.resolve.",
+              "Set MAGNT_BROWSER_EXECUTABLE to the absolute path of a Chromium-based browser that supports import.meta.resolve.",
             ),
             ...(executable === undefined
               ? {}
@@ -366,7 +366,7 @@ const resolveInBrowser = async (
     effect: "fulfilled" | "blocked";
   }[] = [];
   const importerUrl = new URL(input.importerUrl).href;
-  const documentUrl = new URL("/.rea-module-resolver/document", importerUrl)
+  const documentUrl = new URL("/.magnt-module-resolver/document", importerUrl)
     .href;
   const transportUrl = new URL(importerUrl);
   transportUrl.hash = "";

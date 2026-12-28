@@ -36,7 +36,7 @@ export async function verifyPackageInstall({
     const capabilityUrl = pathToFileURL(
       join(
         installedPrefix,
-        "lib/node_modules/rea-agents/dist/process/capture/ProcessCaptureCapability.js",
+        "lib/node_modules/magnt/dist/process/capture/ProcessCaptureCapability.js",
       ),
     ).href;
     const { stdout } = await commands.exec(
@@ -51,8 +51,8 @@ export async function verifyPackageInstall({
     return JSON.parse(stdout);
   };
 
-  const cli = join(prefix, "bin", "rea");
-  const packageRunnerCli = join(prefix, "bin", "rea-agents");
+  const cli = join(prefix, "bin", "magnt");
+  const packageRunnerCli = join(prefix, "bin", "magnt");
   const npmEnvironment = tarballEnvironment(environment);
   const installEnvironment = packageInstallEnvironment(npmEnvironment);
   const install = (destination, ...options) =>
@@ -74,7 +74,7 @@ export async function verifyPackageInstall({
     await install(prefix, "--omit=dev", "--install-strategy=nested");
     const help = await commands.run(packageRunnerCli, ["--help"], environment);
     if (!help.includes("setup"))
-      throw new Error("packaged rea-agents alias did not expose setup");
+      throw new Error("packaged magnt alias did not expose setup");
     const processCaptureCapability = await readInstalledCapability(prefix);
     if (processCaptureCapability.available !== true)
       throw new Error(
@@ -84,11 +84,11 @@ export async function verifyPackageInstall({
   const verifyWithoutOptionalPty = async () => {
     const noOptionalPrefix = join(workspace, "prefix-no-optional");
     await install(noOptionalPrefix, "--prefer-offline", "--omit=optional");
-    const noOptionalCli = join(noOptionalPrefix, "bin", "rea");
+    const noOptionalCli = join(noOptionalPrefix, "bin", "magnt");
     await rm(
       join(
         noOptionalPrefix,
-        "lib/node_modules/rea-agents/node_modules/@lydell",
+        "lib/node_modules/magnt/node_modules/@lydell",
         `node-pty-${process.platform}-${process.arch}`,
       ),
       { recursive: true, force: true },
@@ -135,7 +135,7 @@ const verifyInstalledPackageCanRepack = async (
   const repackEnvironment = isActionsRunner(environment, "macOS")
     ? { ...withSemiSpace(environment, 8), UV_THREADPOOL_SIZE: "1" }
     : tarballEnvironment(environment);
-  const installedPackageRoot = join(prefix, "lib/node_modules/rea-agents");
+  const installedPackageRoot = join(prefix, "lib/node_modules/magnt");
   const repackedTarball = (
     await commands.execNpm(["pack", "--silent"], {
       cwd: installedPackageRoot,

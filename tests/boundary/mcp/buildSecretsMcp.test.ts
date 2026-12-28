@@ -52,7 +52,7 @@ const secretsConfig = async (
   files: Readonly<Record<string, { text: string; mode?: number }>>,
 ) => {
   const config = await createTestTempDirectory("xdg-config-");
-  const folder = join(config, "rea", "build-secrets");
+  const folder = join(config, "magnt", "build-secrets");
   await mkdir(folder, { recursive: true, mode: 0o700 });
   for (const [handle, { text, mode = 0o600 }] of Object.entries(files)) {
     await writeFile(join(folder, handle), text);
@@ -114,7 +114,7 @@ it("types a secret from its handle's file, showing neither its value nor an imag
   const absent = await act("type_secret", { secret: "absent" });
   results.push(absent);
   expect(errorMessage(absent)).toContain(
-    join(config, "rea", "build-secrets", "absent"),
+    join(config, "magnt", "build-secrets", "absent"),
   );
 
   computer.refuseNext("computer_type", `cannot type ${VALUE} here`);
@@ -246,7 +246,10 @@ it("refuses to write a bundle that holds a handle's value, naming the files but 
 
 it("refuses export if a declared handle cannot be checked", async () => {
   const config = await secretsConfig({ master: { text: VALUE } });
-  await symlink("missing", join(config, "rea", "build-secrets", "unreadable"));
+  await symlink(
+    "missing",
+    join(config, "magnt", "build-secrets", "unreadable"),
+  );
   const { client } = await buildCaptureFakes({
     serverEnv: { XDG_CONFIG_HOME: config },
   });
@@ -372,7 +375,7 @@ it("preserves unmarked token-shaped data in seeded UTF-16 and gzip files", async
   expect(compressed.equals(gzipSync(bytes))).toBe(true);
 });
 
-it("refuses a gzip file that expands past what REA checks for known secrets", async () => {
+it("refuses a gzip file that expands past what magnt checks for known secrets", async () => {
   const config = await secretsConfig({ master: { text: VALUE } });
   const { client, outputs } = await buildCaptureFakes({
     serverEnv: { XDG_CONFIG_HOME: config },
@@ -461,7 +464,7 @@ it("refuses an xz seed file the secret scan does not open", async () => {
 
 it("withholds the automatic draft before running it after a declared secret", async () => {
   const config = await secretsConfig({ master: { text: VALUE } });
-  const { client, rea } = await buildCaptureFakes({
+  const { client, magnt } = await buildCaptureFakes({
     serverEnv: { XDG_CONFIG_HOME: config },
   });
   const id = await startBuildComputer(client, REQUEST);
@@ -488,7 +491,7 @@ it("withholds the automatic draft before running it after a declared secret", as
     draft_refusal: expect.stringContaining("write the task manually"),
   });
   expect(repeated.structuredContent).toEqual(first.structuredContent);
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(
     calls.some(({ argv }) =>
       argv.includes("describe-desktop-application-task"),
@@ -544,7 +547,7 @@ it.each([
   "draft-failure",
 ] as const)("rechecks shared secret state during %s", async (phase) => {
   const config = await secretsConfig({ master: { text: VALUE } });
-  const { client, rea } = await buildCaptureFakes({
+  const { client, magnt } = await buildCaptureFakes({
     serverEnv: { XDG_CONFIG_HOME: config },
   });
   const first = await startBuildComputer(client, REQUEST);
@@ -633,7 +636,7 @@ it.each([
       draft: null,
       draft_refusal: expect.stringContaining("write the task manually"),
     });
-    const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+    const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
     expect(
       calls.some(({ argv }) =>
         argv.includes("describe-desktop-application-task"),

@@ -27,7 +27,7 @@ it("refuses changed admitted archives over stdio MCP before publishing extractio
     TMPDIR: temporary,
     TEMP: temporary,
     TMP: temporary,
-    REA_MCP_TOOL_FAMILIES: "session,artifact",
+    MAGNT_MCP_TOOL_FAMILIES: "session,artifact",
   });
   expect((await call("open_binary", { path })).isError).not.toBe(true);
   const inspect = async (digest: string, payload: string) => {

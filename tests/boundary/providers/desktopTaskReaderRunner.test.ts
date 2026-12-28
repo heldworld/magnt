@@ -27,7 +27,7 @@ path = sys.argv[1]
 data = open(path, "rb").read().decode()
 open(path, "ab").write(b" tampered")
 print("App 1.0 starting")
-print("REA " + json.dumps({
+print("magnt " + json.dumps({
     "home": os.environ.get("HOME"), "display": os.environ.get("DISPLAY"), "bus": os.environ.get("DBUS_SESSION_BUS_ADDRESS"),
     "config": os.environ.get("XDG_CONFIG_HOME"), "control": sorted(k for k in os.environ if k.startswith("AGENTENV_")),
     "path": path, "cwd": os.getcwd(), "content": data, "stdin": sys.stdin.read()}))
@@ -80,7 +80,7 @@ it("checks numeric exactness after a reader's duplicate JSON keys settle", async
     argv: [
       "python3",
       "-c",
-      `print(${JSON.stringify(`REA ${output}`)})`,
+      `print(${JSON.stringify(`magnt ${output}`)})`,
       "{file}",
     ],
     output: "json",
@@ -207,7 +207,7 @@ it("makes the marked lines a text view and drops the rest", async () => {
       argv: [
         "python3",
         "-c",
-        "import sys\nprint('ts> banner')\nfor line in open(sys.argv[1]): print('REA item ' + line.strip())\nprint('REA')\nprint('REAL news')",
+        "import sys\nprint('ts> banner')\nfor line in open(sys.argv[1]): print('magnt item ' + line.strip())\nprint('magnt')\nprint('REAL news')",
         "{file}",
       ],
       output: "lines",
@@ -228,7 +228,7 @@ it("answers absent for a file the home does not hold, without running the reader
   const stdout = await run(home, {
     id: "gone",
     file: "Documents/gone.txt",
-    argv: ["sh", "-c", `touch '${home}/ran'; echo 'REA x' {file}`],
+    argv: ["sh", "-c", `touch '${home}/ran'; echo 'magnt x' {file}`],
     output: "lines",
   });
   expect(readerAnswerView(stdout)).toBeUndefined();
@@ -270,7 +270,7 @@ it.each(["json", "lines"] as const)(
       output,
     });
     const malformed = readerAnswerView(
-      await run(home, reader(String.raw`b'REA {"value":"\xff"}\n'`)),
+      await run(home, reader(String.raw`b'magnt {"value":"\xff"}\n'`)),
     );
     expect(malformed).toMatchObject({ format: null, view: null });
     expect(malformed?.error).toContain("UTF-8");
@@ -278,7 +278,7 @@ it.each(["json", "lines"] as const)(
       await run(
         home,
         reader(
-          String.raw`b'\xff ignored banner\nREA {"value":"\xef\xbf\xbd"}\r\n'`,
+          String.raw`b'\xff ignored banner\nmagnt {"value":"\xef\xbf\xbd"}\r\n'`,
         ),
       ),
     );
@@ -300,7 +300,7 @@ it.each(["json", "lines"] as const)(
 it.each([
   [
     "exits non-zero",
-    ["sh", "-c", "echo 'REA x'; echo 'cannot open {file}' >&2; exit 3"],
+    ["sh", "-c", "echo 'magnt x'; echo 'cannot open {file}' >&2; exit 3"],
     "json",
     ["the reader exited 3", "cannot open"],
   ],
@@ -308,17 +308,17 @@ it.each([
     "prints no marked line",
     ["sh", "-c", "echo hello {file}"],
     "lines",
-    ['printed no line starting with "REA "'],
+    ['printed no line starting with "magnt "'],
   ],
   [
     "prints a view that is not JSON",
-    ["sh", "-c", "echo 'REA {not json' {file}"],
+    ["sh", "-c", "echo 'magnt {not json' {file}"],
     "json",
     ["are not one JSON value"],
   ],
   [
     "prints a number JSON cannot hold exactly",
-    ["sh", "-c", "echo 'REA {\"id\": 9007199254740993}'; : {file}"],
+    ["sh", "-c", "echo 'magnt {\"id\": 9007199254740993}'; : {file}"],
     "json",
     ["cannot be read exactly"],
   ],
@@ -327,20 +327,20 @@ it.each([
     [
       "sh",
       "-c",
-      `echo 'REA {"id":9007199254740993,"id":1,"kept":[9007199254740993]}'; : {file}`,
+      `echo 'magnt {"id":9007199254740993,"id":1,"kept":[9007199254740993]}'; : {file}`,
     ],
     "json",
     ["cannot be read exactly"],
   ],
   ...["9007199254740993.0", "1e-400", "-0.0"].map((number) => [
     `prints an inexact decimal ${number}`,
-    ["sh", "-c", `echo 'REA {"id": ${number}}'; : {file}`],
+    ["sh", "-c", `echo 'magnt {"id": ${number}}'; : {file}`],
     "json",
     ["cannot be read exactly"],
   ]),
   [
     "prints more than 1 MiB",
-    ["python3", "-c", "print('REA ' + 'x' * (1 << 20))", "{file}"],
+    ["python3", "-c", "print('magnt ' + 'x' * (1 << 20))", "{file}"],
     "lines",
     ["printed more than 1 MiB"],
   ],
@@ -377,7 +377,7 @@ it("stops a reader past its timeout, with the processes it started", async () =>
       argv: [
         "sh",
         "-c",
-        `(sleep 3; touch "${home}/late") & echo 'REA x'; sleep 30; : {file}`,
+        `(sleep 3; touch "${home}/late") & echo 'magnt x'; sleep 30; : {file}`,
       ],
       output: "lines",
       timeout_s: 1,
@@ -399,7 +399,7 @@ it("runs a reader whose file shares a name with the runner's own folders and fil
       await run(home, {
         id: "named",
         file: `Documents/${name}`,
-        argv: ["sh", "-c", 'echo REA $(cat "$1")', "sh", "{file}"],
+        argv: ["sh", "-c", 'echo magnt $(cat "$1")', "sh", "{file}"],
         output: "lines",
       }),
     );
@@ -418,7 +418,7 @@ it("stops a reader once it has printed more than 1 MiB, rather than at its timeo
     await run(home, {
       id: "flood",
       file: NOTE,
-      argv: ["sh", "-c", "yes 'REA x'; : {file}"],
+      argv: ["sh", "-c", "yes 'magnt x'; : {file}"],
       output: "lines",
       timeout_s: 30,
     }),

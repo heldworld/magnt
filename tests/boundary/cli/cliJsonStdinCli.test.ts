@@ -41,7 +41,7 @@ cliTest.for([false, true])(
     const child = processes.spawn(
       process.execPath,
       [
-        resolve("scripts/rea.mjs"),
+        resolve("scripts/magnt.mjs"),
         ...(snapshot
           ? ["environment-serve", "-", "--evidence", "{}"]
           : ["compare-wasm-interfaces", "-"]),
@@ -51,7 +51,7 @@ cliTest.for([false, true])(
         env: {
           ...process.env,
           NODE_OPTIONS: `--max-old-space-size=256 --import=${probe}`,
-          REA_LOG_LEVEL: "silent",
+          MAGNT_LOG_LEVEL: "silent",
         },
       },
     );
@@ -71,7 +71,9 @@ cliTest.for([false, true])(
       child.once("error", reject);
       child.once("close", () => resolve());
     });
-    await expect.poll(() => stderr.includes("REA_TEST_STDIN_READ")).toBe(true);
+    await expect
+      .poll(() => stderr.includes("MAGNT_TEST_STDIN_READ"))
+      .toBe(true);
     const input = `[${"[],".repeat(2_499_999)}[]]`;
     child.stdin.end(input);
     expect(await waitForExit(child, 10_000), stderr).toBe(true);
@@ -134,12 +136,12 @@ cliTest.skipIf(process.platform === "win32").for(
   async ({ command, signal, exitCode }, { processes }) => {
     const child = processes.spawn(
       process.execPath,
-      [resolve("scripts/rea.mjs"), command, "-", "--json"],
+      [resolve("scripts/magnt.mjs"), command, "-", "--json"],
       {
         env: {
           ...process.env,
           NODE_OPTIONS: `--import=${probe}`,
-          REA_LOG_LEVEL: "silent",
+          MAGNT_LOG_LEVEL: "silent",
         },
       },
     );
@@ -155,7 +157,9 @@ cliTest.skipIf(process.platform === "win32").for(
       child.once("error", reject);
       child.once("close", () => resolve());
     });
-    await expect.poll(() => stderr.includes("REA_TEST_STDIN_READ")).toBe(true);
+    await expect
+      .poll(() => stderr.includes("MAGNT_TEST_STDIN_READ"))
+      .toBe(true);
     child.kill(signal);
     expect(await waitForExit(child, 5_000), stderr).toBe(true);
     await closed;

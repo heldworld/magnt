@@ -49,7 +49,7 @@ const main = async () => {
       return;
     }
   }
-  process.env.REA_TYPESCRIPT_COMPILER = resolveTypeScriptCompiler().identity;
+  process.env.MAGNT_TYPESCRIPT_COMPILER = resolveTypeScriptCompiler().identity;
   await import(pathToFileURL(require.resolve("turbo/bin/turbo")).href);
 };
 

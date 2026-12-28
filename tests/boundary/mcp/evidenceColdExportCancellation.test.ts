@@ -80,7 +80,7 @@ const seedExport = (
 
 it("cancels a cold Evidence checkpoint before resetting the investigation", async () => {
   const root = await createTestTempDirectory(
-    "rea-mcp-reset-checkpoint-cancel-",
+    "magnt-mcp-reset-checkpoint-cancel-",
   );
   const path = join(root, "bundle.json");
   const session = createTestBinarySession(() => {
@@ -160,7 +160,7 @@ it.each(phases)(
   "cancels a cold SDK export during %s and rebuilds the snapshot on retry",
   async (phase) => {
     const root = await createTestTempDirectory(
-      "rea-mcp-export-snapshot-cancel-",
+      "magnt-mcp-export-snapshot-cancel-",
     );
     const path = join(root, "bundle.json");
     const session = createTestBinarySession(() => {

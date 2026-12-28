@@ -301,7 +301,7 @@ export class MachOSliceArtifactReader implements ArtifactReader {
       this.#coverage = {
         status: "unknown",
         limitations: [
-          `Integrity limitation: lipo slice metadata disagrees with the Mach-O FAT table (${disagreements.join("; ")}). Slices were enumerated from REA's FAT table parse; lipo's ranges were not used.`,
+          `Integrity limitation: lipo slice metadata disagrees with the Mach-O FAT table (${disagreements.join("; ")}). Slices were enumerated from magnt's FAT table parse; lipo's ranges were not used.`,
           ...unmatchedRowLimitations,
         ],
       };

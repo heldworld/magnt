@@ -1088,7 +1088,7 @@ it("enforces the caller-resolved representation allowance and names its setting"
   );
   expect(
     projectAnalysisError(lowered.error, "invocation").remediation.action,
-  ).toContain("REA_NATIVE_MATCHING_REPRESENTATION_BYTES");
+  ).toContain("MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES");
   expect((await matchNativeFunctions(small)).ok).toBe(true);
   const large = {
     left: nativeMatchingInventory("1", rows(15_000)),

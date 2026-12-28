@@ -39,9 +39,9 @@ const createSides = async () => {
 };
 
 const kunaEnvironment = (side: { directory: string; kuna: string }) => ({
-  REA_LOG_LEVEL: "silent",
-  REA_KUNA_COMMAND: side.kuna,
-  REA_KUNA_CACHE_DIR: join(side.directory, "cache"),
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_KUNA_COMMAND: side.kuna,
+  MAGNT_KUNA_CACHE_DIR: join(side.directory, "cache"),
 });
 
 describe("list-procedures feeds match-native-functions", () => {
@@ -117,7 +117,7 @@ describe("list-procedures feeds match-native-functions", () => {
           "--json",
         ],
         cwd: root,
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(matched.exitCode, matched.stderr).toBe(0);
       const report = nativeFunctionMatchingSchema.parse(
@@ -180,14 +180,14 @@ describe("match-native-functions inventory refusal", () => {
       const refused = await cli.run({
         arguments: ["match-native-functions", request, "--json"],
         cwd: root,
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(refused.exitCode).not.toBe(0);
       expect(refused.json).toMatchObject({
         code: "invalid_request",
         details: { issues: [{ path: ["left"], reason: "invalid_value" }] },
         remediation: {
-          action: expect.stringContaining("rea list-procedures"),
+          action: expect.stringContaining("magnt list-procedures"),
         },
       });
 

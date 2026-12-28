@@ -106,9 +106,9 @@ const transport = new StdioClientTransport({
   cwd: root,
   env: {
     ...process.env,
-    REA_ANALYSIS_PROVIDER: "hopper",
-    REA_LOG_LEVEL: "silent",
-    REA_HOPPER_CALLER_SCAN_BUDGET_MS: "5000",
+    MAGNT_ANALYSIS_PROVIDER: "hopper",
+    MAGNT_LOG_LEVEL: "silent",
+    MAGNT_HOPPER_CALLER_SCAN_BUDGET_MS: "5000",
   },
   stderr: "pipe",
 });
@@ -155,7 +155,7 @@ try {
   for (let i = 0; i < 4000; i++) {
     const id = String(i).padStart(4, "0");
     lines.push(
-      `__attribute__((noinline, used)) int rea_progress_${id}(void) { puts("REA_PROGRESS_${id}"); return ${i}; }`,
+      `__attribute__((noinline, used)) int rea_progress_${id}(void) { puts("MAGNT_PROGRESS_${id}"); return ${i}; }`,
     );
   }
   lines.push("int main(void) { return rea_progress_0000(); }");

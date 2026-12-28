@@ -127,7 +127,7 @@ export async function verifyInventoryOperations({
   const rejections =
     variant === "debug" ? await verifyBridgeRejections(client, names) : null;
   const stringSearch = await call(client, "search_strings", {
-    pattern: String.raw`^REA_GHIDRA_(?:INVENTORY_ENTRY|LEAF_VALUE)$`,
+    pattern: String.raw`^MAGNT_GHIDRA_(?:INVENTORY_ENTRY|LEAF_VALUE)$`,
     mode: "regex",
     case_sensitive: true,
     document: null,
@@ -135,7 +135,7 @@ export async function verifyInventoryOperations({
   if (!Array.isArray(stringSearch) || stringSearch.length !== 2)
     throw new Error("Ghidra regex string search drifted");
   const stringItem = strings.find(
-    (item) => item.value === "REA_GHIDRA_INVENTORY_ENTRY",
+    (item) => item.value === "MAGNT_GHIDRA_INVENTORY_ENTRY",
   );
   if (stringItem === undefined)
     throw new Error("Ghidra string probe address is unavailable");

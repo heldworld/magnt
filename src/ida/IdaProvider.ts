@@ -279,8 +279,8 @@ export class IdaProvider implements AnalysisProviderCandidate {
         code: "architecture_unsupported",
         reason:
           lane === "ghidra"
-            ? `REA's IDA adapter has no verified ${target.architecture} lane. Select a supported Ghidra profile instead.`
-            : `REA's IDA adapter has no verified ${target.architecture} lane.`,
+            ? `magnt's IDA adapter has no verified ${target.architecture} lane. Select a supported Ghidra profile instead.`
+            : `magnt's IDA adapter has no verified ${target.architecture} lane.`,
         diagnostics,
       };
     return target.format === "mach-o-universal"
@@ -335,7 +335,7 @@ export class IdaProvider implements AnalysisProviderCandidate {
       return {
         status: "unsupported",
         code: "target_format_unsupported",
-        reason: `Attached IDA records only the whole-file digest of a universal Mach-O, so REA cannot verify that the open database is its ${target.architecture} slice. Extract that slice with lipo -thin and open the thin file in both IDA and REA, or use headless mode.`,
+        reason: `Attached IDA records only the whole-file digest of a universal Mach-O, so magnt cannot verify that the open database is its ${target.architecture} slice. Extract that slice with lipo -thin and open the thin file in both IDA and magnt, or use headless mode.`,
         diagnostics: { ...base.diagnostics, mode: "attached" },
       };
     return {
@@ -431,10 +431,10 @@ export class IdaProvider implements AnalysisProviderCandidate {
 
 const readIdaConfigurationNotConfigured = () =>
   err(
-    new ConfigurationError("REA_IDA_MCP_CONFIG is not set.", {
+    new ConfigurationError("MAGNT_IDA_MCP_CONFIG is not set.", {
       settings: [
         {
-          setting: "REA_IDA_MCP_CONFIG",
+          setting: "MAGNT_IDA_MCP_CONFIG",
           constraint: "must name an upstream IDA MCP registration JSON file",
         },
       ],

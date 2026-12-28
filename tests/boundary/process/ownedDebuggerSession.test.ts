@@ -111,7 +111,7 @@ const startStopProbe = (source: string, pipeInput = false) => {
   const runId = randomUUID();
   const child = spawn(process.execPath, ["--input-type=module", "-e", source], {
     detached: process.platform !== "win32",
-    env: { ...process.env, REA_PROCESS_RUN_ID: runId },
+    env: { ...process.env, MAGNT_PROCESS_RUN_ID: runId },
     stdio: [pipeInput ? "pipe" : "ignore", "pipe", "pipe"],
   });
   const leaderPid = child.pid;
@@ -779,7 +779,7 @@ it.skipIf(process.platform === "win32")(
 );
 
 it.skipIf(process.platform === "win32")(
-  "preserves inferior output written to its selected PTY after the REA probe exits",
+  "preserves inferior output written to its selected PTY after the magnt probe exits",
   async () => {
     const inferiorSource = [
       'process.stdin.setEncoding("utf8");',
@@ -1040,7 +1040,9 @@ it("finds retained debugger IDs through composed failures without looping on cyc
 
 it("names every retained debugger in its remediation", () => {
   const remediation = retainedDebuggerRemediation([4242, 4243]);
-  expect(remediation).toMatch(/no later REA command can retry this cleanup/iu);
+  expect(remediation).toMatch(
+    /no later magnt command can retry this cleanup/iu,
+  );
   expect(remediation).toMatch(/\b4242\b/u);
   expect(remediation).toMatch(/\b4243\b/u);
 });

@@ -4,7 +4,7 @@
 library exposes to Kotlin, Swift, Python, C# and other bindings. The library
 exports one scaffolding function per object, constructor, method, function and
 callback interface, plus checksum and contract-version functions the bindings
-call at load time. Use `rea inspect-uniffi-library engine.dll --json` or MCP
+call at load time. Use `magnt inspect-uniffi-library engine.dll --json` or MCP
 `inspect_uniffi_library` to recover that interface from a PE or ELF library's
 exports, without loading or calling it.
 
@@ -23,9 +23,9 @@ The report groups the exports by namespace. Each namespace lists:
 - the count of RustBuffer, future and other runtime helpers, and any
   namespace symbol that follows none of these shapes.
 
-Legacy UDL-contract assignments take precedence. Otherwise REA uses the
+Legacy UDL-contract assignments take precedence. Otherwise magnt uses the
 decoded crate name, or the decoded module path if there is no crate name.
-When neither field is available, REA derives the owner from the metadata
+When neither field is available, magnt derives the owner from the metadata
 symbol. A `NAMESPACE` or `UDL_FILE` buffer can therefore appear under the
 crate namespace that carries its scaffolding exports even when its own decoded
 `name` or `namespace` differs.
@@ -50,7 +50,7 @@ and other metadata kinds are not decoded.
 A null checksum can also mean that the library exports no checksum
 function for that API. For example, compare three PE libraries with
 the same contract version export and `uniffi_engine_fn_func_version`.
-Run `rea inspect-uniffi-library engine.dll --detail complete --json`
+Run `magnt inspect-uniffi-library engine.dll --detail complete --json`
 and check the `version` function in the `engine` namespace.
 
 | `uniffi_engine_checksum_func_version` | `checksum` | `coverage.status` |
@@ -72,7 +72,7 @@ coverage is then `partial`. A library without UniFFI exports is reported with
 no namespaces and a limitation.
 
 ```sh
-rea inspect-uniffi-library /absolute/path/listary_engine.dll --json
+magnt inspect-uniffi-library /absolute/path/listary_engine.dll --json
 ```
 
 The per-call budgets are:

@@ -196,7 +196,7 @@ it("resolves a procedure_references name the same way in both directions", async
         result: { procedure: "0x1000005ac", direction },
         limitations: [
           expect.stringContaining(
-            'REA resolved "_strcmp" to 0x1000005ac (exact_name)',
+            'magnt resolved "_strcmp" to 0x1000005ac (exact_name)',
           ),
         ],
       },

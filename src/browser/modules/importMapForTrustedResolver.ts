@@ -1,10 +1,10 @@
 import type { JsonValue } from "../../domain/jsonValue.js";
 
 /**
- * Build the import map installed for REA's trusted resolver stub.
+ * Build the import map installed for magnt's trusted resolver stub.
  *
  * Chromium applies import-map `integrity` to the module script URL. The
- * resolver fulfills that URL with REA's replacement bytes, so integrity that
+ * resolver fulfills that URL with magnt's replacement bytes, so integrity that
  * covers the selected importer must not be installed. Dependency integrity and
  * the caller-selected map identity remain unchanged in Evidence.
  */

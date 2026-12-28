@@ -86,7 +86,7 @@ describe("bounded Ghidra PowerPC admission", () => {
     const ghidra = new GhidraProvider(
       configFor({
         GHIDRA_INSTALL_DIR: installDir,
-        REA_GHIDRA_LANGUAGE_ID: "PowerPC:BE:32:e500",
+        MAGNT_GHIDRA_LANGUAGE_ID: "PowerPC:BE:32:e500",
       }),
       silentLogger,
       {},
@@ -217,7 +217,7 @@ describe("bounded Ghidra PPC64 admission", () => {
     const ghidra = new GhidraProvider(
       configFor({
         GHIDRA_INSTALL_DIR: installDir,
-        REA_GHIDRA_LANGUAGE_ID: "PowerPC:LE:64:default",
+        MAGNT_GHIDRA_LANGUAGE_ID: "PowerPC:LE:64:default",
       }),
       silentLogger,
       {},

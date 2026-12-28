@@ -381,7 +381,7 @@ it("counts the delivery facts and the link in the frame check, at the exact boun
         },
         limit: {
           control_kind: "environment",
-          environment: "REA_MCP_MAX_RESPONSE_BYTES",
+          environment: "MAGNT_MCP_MAX_RESPONSE_BYTES",
           effective_value: total - 1 + 1024,
           unit: "bytes",
           applies_at: "next_startup",
@@ -698,7 +698,7 @@ it("charges escaped fragments identically for retained links and reads", async (
   });
 });
 
-it("names the bound a refused retained read crossed: REA's string limit before the byte budget", async () => {
+it("names the bound a refused retained read crossed: magnt's string limit before the byte budget", async () => {
   const evidence = await largeEntropyEvidence();
   const ledger = new EvidenceLedger();
   expect(ledger.record(evidence).ok).toBe(true);
@@ -748,16 +748,16 @@ it("names the bound a refused retained read crossed: REA's string limit before t
     next: narrow.data.next,
   });
   expect(long.message).toContain(
-    `REA's reserved single-string limit is ${String(completeBytes)} UTF-16 code units`,
+    `magnt's reserved single-string limit is ${String(completeBytes)} UTF-16 code units`,
   );
-  expect(long.message).toContain("REA_MCP_MAX_RESPONSE_BYTES does not raise");
+  expect(long.message).toContain("MAGNT_MCP_MAX_RESPONSE_BYTES does not raise");
   expect(long.message).not.toContain(`${String(roomy)} bytes`);
   expect(long.message).toContain(paging);
 
   const both = await refusal(2048, 2048);
   expect(both.data).toMatchObject({ constraint: "string-length" });
   expect(both.message).toContain(
-    "REA's reserved single-string limit is 2048 UTF-16 code units",
+    "magnt's reserved single-string limit is 2048 UTF-16 code units",
   );
 });
 
@@ -794,7 +794,7 @@ it("summarizes a failure with an oversized observation and still links its parti
     "resource_link",
   ]);
   expect(result.content[1]).toMatchObject({
-    uri: `rea://evidence/${evidence.evidence_id}`,
+    uri: `magnt://evidence/${evidence.evidence_id}`,
   });
   const [text] = result.content;
   expect(

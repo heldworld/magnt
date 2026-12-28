@@ -185,7 +185,7 @@ const readHopperResponse = async (
 };
 
 /**
- * Release a body REA will not admit. A stream that already failed (for example
+ * Release a body magnt will not admit. A stream that already failed (for example
  * a truncated error body) has nothing left to release, and its error must not
  * replace the response outcome that was already observed.
  */
@@ -281,7 +281,7 @@ export const describeHopperRequestFailure = (
     case "network":
       return `${subject} failed with a network error (${failure.detail}).`;
     case "response_too_large":
-      return `${subject} exceeded REA's ${failure.maxBytes}-byte response limit.`;
+      return `${subject} exceeded magnt's ${failure.maxBytes}-byte response limit.`;
     case "url_refused":
       return `${subject} was refused because ${refusals[failure.refusal]}.`;
   }
@@ -294,7 +294,7 @@ export const hopperRequestRecovery = (
     case "http_status": {
       const status = failure.httpStatus;
       if (status === 404 || status === 410)
-        return "The vendor reports this file as missing, so an immediate retry is unlikely to help; check for a newer REA release, then retry.";
+        return "The vendor reports this file as missing, so an immediate retry is unlikely to help; check for a newer magnt release, then retry.";
       if (
         status === 408 ||
         status === 429 ||
@@ -308,6 +308,6 @@ export const hopperRequestRecovery = (
       return "Check network, DNS, proxy and TLS access to this URL, then retry.";
     case "response_too_large":
     case "url_refused":
-      return "The vendor response did not meet REA's download limits; check for a newer REA release, then retry.";
+      return "The vendor response did not meet magnt's download limits; check for a newer magnt release, then retry.";
   }
 };

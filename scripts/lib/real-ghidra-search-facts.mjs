@@ -5,7 +5,7 @@ export async function verifyGhidraSearchFacts(
   { strings, procedures, entryAddress },
 ) {
   const marker = strings.find(
-    (row) => row.value === "REA_GHIDRA_INVENTORY_ENTRY",
+    (row) => row.value === "MAGNT_GHIDRA_INVENTORY_ENTRY",
   );
   const entry = procedures.find((row) => row.address === entryAddress);
   const external = procedures.find((row) => row.procedure.external);

@@ -100,7 +100,7 @@ describe("readOutput", () => {
           new AbortController().signal,
         ),
       ).rejects.toThrow(
-        /^The build computer's REA output is not valid UTF-8 JSON\.$/u,
+        /^The build computer's magnt output is not valid UTF-8 JSON\.$/u,
       );
     },
   );

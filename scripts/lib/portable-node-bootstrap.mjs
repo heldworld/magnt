@@ -2,7 +2,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const traceLauncher = (event, facts = {}) => {
-  if (process.env.REA_PORTABLE_LAUNCHER_TRACE === "1") {
+  if (process.env.MAGNT_PORTABLE_LAUNCHER_TRACE === "1") {
     process.stderr.write(
       JSON.stringify({ portable_launcher: { event, ...facts } }) + "\n",
     );
@@ -10,7 +10,7 @@ const traceLauncher = (event, facts = {}) => {
 };
 
 traceLauncher("bootstrap_started", { pid: process.pid });
-const entry = resolve(import.meta.dirname, "../app/scripts/rea.mjs");
+const entry = resolve(import.meta.dirname, "../app/scripts/magnt.mjs");
 process.argv[1] = entry;
 delete process.env.npm_command;
 traceLauncher("bootstrap_importing_entry");

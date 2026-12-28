@@ -230,7 +230,7 @@ export const waitForCommandFrames = async (
           code: "output-correlation-failure",
           reason:
             commandOutput === debuggerControlReplyOutput
-              ? `Rizin control readback exceeded the ${String(maxCommandOutputBytes)} byte control-reply budget. That budget is separate from REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES and has no runtime override.`
+              ? `Rizin control readback exceeded the ${String(maxCommandOutputBytes)} byte control-reply budget. That budget is separate from MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES and has no runtime override.`
               : `Rizin command output exceeded the ${String(maxCommandOutputBytes)} byte command limit. ${debuggerAdmissionRecovery(commandOutput)}`,
         };
       else if (outputLimit === "frame_bytes")

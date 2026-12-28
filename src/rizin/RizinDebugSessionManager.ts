@@ -198,7 +198,7 @@ export class RizinDebugSessionManager {
     } = {},
   ) {
     this.#environment = { ...environment };
-    this.#command = environment.REA_RIZIN_COMMAND ?? "rizin";
+    this.#command = environment.MAGNT_RIZIN_COMMAND ?? "rizin";
     const limits = debuggerConstructionLimits(this.#environment);
     this.#launchCommandDeadline = limits.commandDeadline;
     this.#startupTimeoutMs = options.startupTimeoutMs ?? STARTUP_TIMEOUT_MS;
@@ -764,7 +764,7 @@ export class RizinDebugSessionManager {
           ),
         );
       }
-      const marker = `__REA_COMMAND_COMPLETE_${randomUUID().replaceAll("-", "")}__`;
+      const marker = `__MAGNT_COMMAND_COMPLETE_${randomUUID().replaceAll("-", "")}__`;
       session.inferiorInventoryComplete = false;
       session.knownInferiorIdentities.clear();
       commandSent = true;
@@ -1089,7 +1089,7 @@ export class RizinDebugSessionManager {
     if (this.#closingAll)
       return {
         code: "server-shutdown",
-        reason: "REA is shutting down and closing every Rizin debug session.",
+        reason: "magnt is shutting down and closing every Rizin debug session.",
       };
     if (session.closeRequested)
       return {
@@ -1107,7 +1107,7 @@ export class RizinDebugSessionManager {
     if (session.closing || !session.ready)
       return {
         code: "stopped",
-        reason: "REA stopped this Rizin debug session.",
+        reason: "magnt stopped this Rizin debug session.",
       };
     return undefined;
   }
@@ -1515,7 +1515,7 @@ export class RizinDebugSessionManager {
     session.ready = false;
     session.frames.clear();
     session.queuedFrameBytes = 0;
-    const marker = `__REA_CLEANUP_SYNC_${randomUUID().replaceAll("-", "")}__`;
+    const marker = `__MAGNT_CLEANUP_SYNC_${randomUUID().replaceAll("-", "")}__`;
     await new Promise<void>((resolve, reject) => {
       let settled = false;
       const finish = (cause?: Error): void => {
@@ -1566,7 +1566,7 @@ export class RizinDebugSessionManager {
       throw new Error(
         "Unsolicited Rizin output prevents correlated cleanup readback.",
       );
-    const marker = `__REA_CLEANUP_COMPLETE_${randomUUID().replaceAll("-", "")}__`;
+    const marker = `__MAGNT_CLEANUP_COMPLETE_${randomUUID().replaceAll("-", "")}__`;
     const stdin = session.launched.process.stdin;
     if (
       stdin === null ||

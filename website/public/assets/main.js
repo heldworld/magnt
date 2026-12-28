@@ -10,7 +10,7 @@ async function initializeGitHubStars(t, pendingLabels) {
     count.textContent = formatted;
     count.hidden = false;
     const renderLabel = () => {
-      const label = t("REA on GitHub ({count})", { count: formatted });
+      const label = t("magnt on GitHub ({count})", { count: formatted });
       link.setAttribute("aria-label", label);
       link.setAttribute("title", label);
     };
@@ -37,7 +37,7 @@ async function initializeGitHubStars(t, pendingLabels) {
   try {
     const controller = new AbortController();
     timeout = setTimeout(() => controller.abort(), 5000);
-    const response = await fetch("https://api.github.com/repos/morluto/rea", {
+    const response = await fetch("https://api.github.com/repos/heldworld/rea", {
       headers: { Accept: "application/vnd.github+json" },
       credentials: "omit",
       signal: controller.signal,

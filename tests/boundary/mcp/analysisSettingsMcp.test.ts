@@ -53,7 +53,7 @@ it("binds runtime settings through the shared table, outside analysis admission"
     settings: [{ setting: "asar.max_listing_bytes" }],
     constraints: expect.arrayContaining([
       expect.objectContaining({
-        control: "REA_MCP_MAX_RESPONSE_BYTES",
+        control: "MAGNT_MCP_MAX_RESPONSE_BYTES",
         value: delivery.maximumResponseBytes,
       }),
     ]),

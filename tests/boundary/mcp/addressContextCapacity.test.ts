@@ -11,7 +11,7 @@ mcpTest.for(["compact"] as const)(
       await inspectCapacityContext(
         mcp,
         onTestFinished,
-        { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+        { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile },
         { procedureName: "f".repeat(16000) },
       );
     const contract = SESSION_TOOL_CONTRACTS.find(

@@ -41,7 +41,7 @@ it.skipIf(process.platform === "win32").each([
     const fixture = await session(
       "rea-kuna-inventory-attribution-",
       { inventory },
-      { REA_KUNA_TIMEOUT_MS: "1000" },
+      { MAGNT_KUNA_TIMEOUT_MS: "1000" },
     );
     const client = fixture.open();
     const result = await client.execute("search_procedures", {

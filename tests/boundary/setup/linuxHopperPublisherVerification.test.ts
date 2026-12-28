@@ -149,7 +149,7 @@ it.each([undefined, "", "/selected/cache", "relative/cache"])(
     else
       expect(selected).toEqual({
         ok: true,
-        value: join(setting || "/caller/home/.cache", "rea/hopper-releases"),
+        value: join(setting || "/caller/home/.cache", "magnt/hopper-releases"),
       });
   },
 );
@@ -167,7 +167,9 @@ portableTar.each(["HOME", "XDG_CACHE_HOME"] as const)(
     await symlink(join(physical, "child"), join(directory, "alias"), "dir");
     const selected = `${directory}/alias/..`;
     const suffix =
-      setting === "HOME" ? ".cache/rea/hopper-releases" : "rea/hopper-releases";
+      setting === "HOME"
+        ? ".cache/magnt/hopper-releases"
+        : "magnt/hopper-releases";
     const expected = `${physical}/${suffix}/${f.release.main_exe_hash}`;
     const decoy = `${directory}/${suffix}/${f.release.main_exe_hash}`;
     await mkdir(decoy, { recursive: true });
@@ -277,7 +279,7 @@ it("reports the current release and selected-path recovery for an unmatched laun
     expect(result.error.message).toContain(
       "Unset or update HOPPER_LAUNCHER_PATH",
     );
-    expect(result.error.message).toContain("rea setup --install-hopper");
+    expect(result.error.message).toContain("magnt setup --install-hopper");
     expect(network).toHaveBeenCalledOnce();
     expect(network).toHaveBeenCalledWith(
       HOPPER_RELEASES_URL,

@@ -20,12 +20,12 @@ const runDshJson =
     });
 
 cliTest.for([
-  ["ghidra", "REA_BINARY_NINJA_MCP_CONFIG", true],
-  ["ida", "REA_BINARY_NINJA_MCP_CONFIG", true],
-  ["binary-ninja", "REA_IDA_MCP_CONFIG", true],
-  ["binary-ninja", "REA_BINARY_NINJA_MCP_CONFIG", false],
-  ["auto", "REA_IDA_MCP_CONFIG", false],
-  ["auto", "REA_BINARY_NINJA_MCP_CONFIG", false],
+  ["ghidra", "MAGNT_BINARY_NINJA_MCP_CONFIG", true],
+  ["ida", "MAGNT_BINARY_NINJA_MCP_CONFIG", true],
+  ["binary-ninja", "MAGNT_IDA_MCP_CONFIG", true],
+  ["binary-ninja", "MAGNT_BINARY_NINJA_MCP_CONFIG", false],
+  ["auto", "MAGNT_IDA_MCP_CONFIG", false],
+  ["auto", "MAGNT_BINARY_NINJA_MCP_CONFIG", false],
 ] as const)(
   "DSH CLI budgets %s with an expression for %s (usable: %s)",
   async ([provider, setting, usable], { cli }) => {
@@ -46,22 +46,22 @@ cliTest.for([
         cwd: home,
         environment: { ...environment, ...overrides },
       });
-    const initial = await setup({ REA_ANALYSIS_PROVIDER: provider });
+    const initial = await setup({ MAGNT_ANALYSIS_PROVIDER: provider });
     expect(initial.exitCode, initial.stdout).toBe(0);
     const original = await readFile(config, "utf8");
     const expression = `${setting}: !!js process.env.${setting}`;
     const withExpression = original.replace(
-      /^([ \t]*)REA_ANALYSIS_PROVIDER: .*$/m,
+      /^([ \t]*)MAGNT_ANALYSIS_PROVIDER: .*$/m,
       `$&\n$1${expression}`,
     );
     expect(withExpression).not.toBe(original);
     await writeFile(config, withExpression);
-    const updated = await setup({ REA_MCP_TOOL_FAMILIES: "session" });
+    const updated = await setup({ MAGNT_MCP_TOOL_FAMILIES: "session" });
     expect(updated.exitCode).toBe(usable ? 0 : 1);
     if (usable) {
       const text = await readFile(config, "utf8");
       expect(text).toContain(expression);
-      expect(text).toContain("REA_MCP_TOOL_FAMILIES: session");
+      expect(text).toContain("MAGNT_MCP_TOOL_FAMILIES: session");
     } else {
       expect(updated.json).toMatchObject({
         status: "needs_human",
@@ -126,8 +126,8 @@ cliTest(
     });
     const text = await readFile(config, "utf8");
     expect(text).toContain("# caller patch");
-    expect(text).toContain("rea-mcp");
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(text).toContain("magnt-mcp");
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     expect(await readFile(skill, "utf8")).toContain(
       "name: reverse-engineer-anything",
     );
@@ -145,7 +145,7 @@ cliTest(
     expect(parse(await readFile(config, "utf8"))).toEqual([
       { insert: [{ id: "caller", name: "caller-plugin" }] },
     ]);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     await expect(readFile(skill)).rejects.toMatchObject({ code: "ENOENT" });
   },
 );
@@ -163,25 +163,25 @@ cliTest(
     await mkdir(profile);
     const original = `# caller home patch
 - insert:
-    - id: rea-mcp
+    - id: magnt-mcp
       name: '@deepseek-ai/dsh-mcp-client'
-      config: {serverName: rea, transport: stdio, command: stale, args: [mcp]}
+      config: {serverName: magnt, transport: stdio, command: stale, args: [mcp]}
 - holder: &op
     insert:
       - id: unrelated
         name: caller-plugin
         disabled: true
         config: {cwd: !!js process.cwd()}
-      - id: rea-mcp
+      - id: magnt-mcp
         name: '@deepseek-ai/dsh-mcp-client'
         config:
-          serverName: rea
+          serverName: magnt
           transport: stdio
           command: stale
           args: [mcp]
           cwd: !!js process.cwd()
           env:
-            REA_LOG_LEVEL: !!js process.env.REA_LOG_LEVEL
+            MAGNT_LOG_LEVEL: !!js process.env.MAGNT_LOG_LEVEL
 - *op
 `;
     await writeFile(config, original);
@@ -201,7 +201,7 @@ cliTest(
       ]),
     });
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(readFile(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
     await expect(readFile(skill)).rejects.toMatchObject({ code: "ENOENT" });
@@ -211,7 +211,7 @@ cliTest(
       appliedActions: [],
     });
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(readFile(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
     await expect(readFile(skill)).rejects.toMatchObject({ code: "ENOENT" });
@@ -240,7 +240,7 @@ cliTest(
         config: { cwd: { __jsExpr: "process.cwd()" } },
       },
     ]);
-    expect(rows.filter(({ id }) => id === "rea-mcp")).toHaveLength(1);
+    expect(rows.filter(({ id }) => id === "magnt-mcp")).toHaveLength(1);
     const registration = z
       .object({
         command: z.string(),
@@ -248,10 +248,10 @@ cliTest(
         cwd: z.unknown(),
         env: z.unknown(),
       })
-      .parse(rows.find(({ id }) => id === "rea-mcp")?.config);
+      .parse(rows.find(({ id }) => id === "magnt-mcp")?.config);
     expect(registration.cwd).toEqual({ __jsExpr: "process.cwd()" });
     expect(registration.env).toMatchObject({
-      REA_LOG_LEVEL: { __jsExpr: "process.env.REA_LOG_LEVEL" },
+      MAGNT_LOG_LEVEL: { __jsExpr: "process.env.MAGNT_LOG_LEVEL" },
     });
     const doctor = await run(["doctor", "--client", "dsh", "--skill"]);
     expect(doctor.exitCode).toBe(0);
@@ -271,7 +271,7 @@ cliTest(
       plannedActions: [],
     });
     expect(await readFile(config, "utf8")).toBe(text);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     const removed = await run(["uninstall"]);
     expect(removed.exitCode).toBe(0);
     expect(removed.json).toMatchObject({
@@ -286,7 +286,7 @@ cliTest(
     expect(
       remaining.flatMap((patch) => patch.insert ?? []).map(({ id }) => id),
     ).toEqual(["unrelated"]);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     await expect(readFile(skill)).rejects.toMatchObject({ code: "ENOENT" });
   },
 );
@@ -340,7 +340,7 @@ cliTest(
 - insert:
     - id: other
       name: caller-plugin
-    - id: rea-mcp
+    - id: magnt-mcp
       name: '@deepseek-ai/dsh-mcp-client'
       config: null
 `;
@@ -358,7 +358,7 @@ cliTest(
       remediation: expect.stringContaining("config: Use a literal mapping"),
     });
     expect(await readFile(config, "utf8")).toBe(initial);
-    await expect(readFile(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
     const removed = await run(["uninstall"]);
@@ -374,6 +374,6 @@ cliTest(
     expect(parse(remaining)).toEqual([
       { insert: [{ id: "other", name: "caller-plugin" }] },
     ]);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(initial);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(initial);
   },
 );

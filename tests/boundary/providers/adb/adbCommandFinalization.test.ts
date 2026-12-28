@@ -65,7 +65,7 @@ const capture = async (
   runAdbCapture(
     "inspect_adb_device",
     { device: "device" },
-    await host({ ...process.env, REA_ADB_PATH: process.execPath }),
+    await host({ ...process.env, MAGNT_ADB_PATH: process.execPath }),
     ["-e", script],
     limits,
     signal,
@@ -152,7 +152,7 @@ const clientScript = async (source: string) => {
   await writeFile(binary, `#!${process.execPath}\n${source}\n`, {
     mode: 0o755,
   });
-  return host({ ...process.env, REA_ADB_PATH: binary });
+  return host({ ...process.env, MAGNT_ADB_PATH: binary });
 };
 const nativeClientTest = test.skipIf(process.platform === "win32");
 
@@ -162,7 +162,7 @@ test.each([null, "caller stopped", new Error("caller stopped")] as const)(
     const controller = new AbortController();
     controller.abort(reason);
     const error: unknown = await inspectAdbClient(
-      await host({ REA_ADB_PATH: process.execPath }),
+      await host({ MAGNT_ADB_PATH: process.execPath }),
       controller.signal,
     ).catch((cause: unknown) => cause);
     expect(error).toMatchObject({
@@ -181,7 +181,7 @@ nativeClientTest(
       "process.stdout.write('x'.repeat(128 * 1024))",
     );
     const provider = new AdbProvider({
-      environment: { REA_ADB_PATH: selection.binary },
+      environment: { MAGNT_ADB_PATH: selection.binary },
     });
     onTestFinished(() => provider.close());
     const result = await provider.execute({
@@ -206,7 +206,7 @@ nativeClientTest(
     const controller = new AbortController();
     hooks.afterCommand = () => controller.abort(null);
     const error: unknown = await inspectAdbClient(
-      await host({ REA_ADB_PATH: join(root, "missing") }),
+      await host({ MAGNT_ADB_PATH: join(root, "missing") }),
       controller.signal,
     ).catch((cause: unknown) => cause);
     expect(error).toMatchObject({
@@ -227,7 +227,7 @@ nativeClientTest.each([
       "console.log('Android Debug Bridge version 1.0.41\\nVersion 34.0.5-test')",
     );
     const provider = new AdbProvider({
-      environment: { REA_ADB_PATH: selection.binary },
+      environment: { MAGNT_ADB_PATH: selection.binary },
     });
     onTestFinished(() => provider.close());
     const controller = new AbortController();
@@ -272,7 +272,7 @@ nativeClientTest.each([false, true])(
   async (lateAbort) => {
     const selection = await clientScript("setInterval(()=>{},1000)");
     const provider = new AdbProvider({
-      environment: { REA_ADB_PATH: selection.binary },
+      environment: { MAGNT_ADB_PATH: selection.binary },
     });
     onTestFinished(() => provider.close());
     const controller = new AbortController();
@@ -320,13 +320,13 @@ nativeClientTest(
     const root = dirname(selection.binary);
     const completed = await execFileOutput(
       process.execPath,
-      ["scripts/rea.mjs", "inspect-adb-client", "--json"],
+      ["scripts/magnt.mjs", "inspect-adb-client", "--json"],
       {
         env: {
           PATH: process.env.PATH,
           HOME: root,
           USERPROFILE: root,
-          REA_ADB_PATH: selection.binary,
+          MAGNT_ADB_PATH: selection.binary,
         },
         timeout: 20000,
         stopSignal: "SIGTERM",

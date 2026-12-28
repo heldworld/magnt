@@ -18,10 +18,10 @@ it.skipIf(process.platform === "win32")(
     const receipt = join(root, "receipt");
     const quotedReceipt = `'${receipt.replaceAll("'", "'\\''")}'`;
     const keys = [
-      "REA_MODULE_MISSING",
-      "REA_MODULE_UNSET",
-      "REA_MODULE_EMPTY",
-      "REA_MODULE_SELECTED",
+      "MAGNT_MODULE_MISSING",
+      "MAGNT_MODULE_UNSET",
+      "MAGNT_MODULE_EMPTY",
+      "MAGNT_MODULE_SELECTED",
     ];
     const fields = keys.map((key) => `"\${${key}-absent}"`).join(" ");
     await writeFile(
@@ -31,10 +31,10 @@ it.skipIf(process.platform === "win32")(
     );
 
     const environment: Record<string, string | undefined> = {
-      REA_BROWSER_EXECUTABLE: command,
-      REA_MODULE_UNSET: undefined,
-      REA_MODULE_EMPTY: "",
-      REA_MODULE_SELECTED: "selected-profile",
+      MAGNT_BROWSER_EXECUTABLE: command,
+      MAGNT_MODULE_UNSET: undefined,
+      MAGNT_MODULE_EMPTY: "",
+      MAGNT_MODULE_SELECTED: "selected-profile",
     };
     const resolver = new NativeModuleResolver(environment);
     onTestFinished(() => resolver.close());

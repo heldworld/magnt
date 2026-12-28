@@ -35,7 +35,7 @@ const copilotServer = (
 });
 
 const codexServer = (command: string) =>
-  `[mcp_servers.rea]\ncommand = ${JSON.stringify(command)}\nargs = ["mcp"]\n`;
+  `[mcp_servers.magnt]\ncommand = ${JSON.stringify(command)}\nargs = ["mcp"]\n`;
 
 const trust = (directory: string) =>
   `[projects.${JSON.stringify(directory)}]\ntrust_level = "trusted"\n`;
@@ -92,7 +92,7 @@ it("reads only the Copilot working directory outside a Git repository", async ()
   ]);
 });
 
-it("uses the nearest Copilot project rea server and keeps unrelated user servers", async () => {
+it("uses the nearest Copilot project magnt server and keeps unrelated user servers", async () => {
   const { clientFor, projectDirectory, repository, read } = await layout();
   const client = clientFor("copilot_cli");
   const rootConfig = join(repository, ".mcp.json");
@@ -100,18 +100,18 @@ it("uses the nearest Copilot project rea server and keeps unrelated user servers
   const childConfig = join(projectDirectory, ".mcp.json");
   await writeJson(client.configPath, {
     mcpServers: {
-      rea: copilotServer("/user/node", { env: { CALLER_SETTING: "user" } }),
+      magnt: copilotServer("/user/node", { env: { CALLER_SETTING: "user" } }),
       peer: copilotServer("/user/peer"),
     },
   });
   await writeJson(rootConfig, {
-    mcpServers: { rea: copilotServer("/root/node") },
+    mcpServers: { magnt: copilotServer("/root/node") },
   });
   await writeJson(childGithub, {
-    mcpServers: { rea: copilotServer("/github/node") },
+    mcpServers: { magnt: copilotServer("/github/node") },
   });
   await writeJson(childConfig, {
-    mcpServers: { rea: copilotServer("/project/node") },
+    mcpServers: { magnt: copilotServer("/project/node") },
   });
 
   const result = await read("copilot_cli");
@@ -122,7 +122,7 @@ it("uses the nearest Copilot project rea server and keeps unrelated user servers
     launcherConfigPath: childConfig,
     projectInspection: "evaluated",
   });
-  expect(reaServer(result.value.document, "rea")).toMatchObject(
+  expect(reaServer(result.value.document, "magnt")).toMatchObject(
     copilotServer("/project/node"),
   );
   expect(reaServer(result.value.document, "peer")).toMatchObject(
@@ -143,11 +143,11 @@ it("uses the nearest Copilot project rea server and keeps unrelated user servers
 it("accepts a bare Copilot project server map", async () => {
   const { projectDirectory, read } = await layout();
   const project = join(projectDirectory, ".mcp.json");
-  await writeJson(project, { rea: copilotServer("/bare/node") });
+  await writeJson(project, { magnt: copilotServer("/bare/node") });
   const result = await read("copilot_cli");
   if (!result.ok) throw new Error(result.error.detail);
   expect(result.value.configPath).toBe(project);
-  expect(reaServer(result.value.document, "rea")).toMatchObject({
+  expect(reaServer(result.value.document, "magnt")).toMatchObject({
     command: "/bare/node",
   });
 });
@@ -157,13 +157,13 @@ it("keeps valid Copilot project servers and skips invalid siblings during lookup
   const user = copilotServer("/user/node");
   const peer = copilotServer("/user/peer");
   await writeJson(clientFor("copilot_cli").configPath, {
-    mcpServers: { rea: user, peer },
+    mcpServers: { magnt: user, peer },
   });
   const project = join(projectDirectory, ".mcp.json");
   const bare = {
     $schema: "project.json",
     peer: null,
-    rea: copilotServer("/bare/node"),
+    magnt: copilotServer("/bare/node"),
   };
   const wrapped = copilotServer("/wrapped/node");
   const effective = async (document: Record<string, unknown>) => {
@@ -171,20 +171,20 @@ it("keeps valid Copilot project servers and skips invalid siblings during lookup
     const result = await read("copilot_cli");
     if (!result.ok) throw new Error(result.error.detail);
     expect(reaServer(result.value.document, "peer")).toMatchObject(peer);
-    return reaServer(result.value.document, "rea");
+    return reaServer(result.value.document, "magnt");
   };
-  expect(await effective(bare)).toMatchObject(bare.rea);
+  expect(await effective(bare)).toMatchObject(bare.magnt);
   expect(await effective({ ...bare, peer: { type: "stdio" } })).toMatchObject(
-    bare.rea,
+    bare.magnt,
   );
   expect(
-    await effective({ ...bare, mcpServers: { rea: wrapped } }),
+    await effective({ ...bare, mcpServers: { magnt: wrapped } }),
   ).toMatchObject(wrapped);
   expect(await effective({ ...bare, mcpServers: {} })).toMatchObject(user);
   expect(
     await effective({
       ...bare,
-      mcpServers: { rea: { type: "stdio" }, peer: null },
+      mcpServers: { magnt: { type: "stdio" }, peer: null },
     }),
   ).toMatchObject(user);
 });
@@ -204,7 +204,7 @@ it("uses the nearest trusted Codex project file", async () => {
   const nearest = await read("codex");
   if (!nearest.ok) throw new Error(nearest.error.detail);
   expect(nearest.value.configPath).toBe(childConfig);
-  expect(reaServer(nearest.value.document, "rea")).toMatchObject({
+  expect(reaServer(nearest.value.document, "magnt")).toMatchObject({
     command: "/child/node",
   });
 
@@ -212,7 +212,7 @@ it("uses the nearest trusted Codex project file", async () => {
   const rootOnly = await read("codex");
   if (!rootOnly.ok) throw new Error(rootOnly.error.detail);
   expect(rootOnly.value.configPath).toBe(rootConfig);
-  expect(reaServer(rootOnly.value.document, "rea")).toMatchObject({
+  expect(reaServer(rootOnly.value.document, "magnt")).toMatchObject({
     command: "/root/node",
   });
 });
@@ -232,7 +232,7 @@ it("keeps the Codex user registration when the project directory is not trusted"
   const result = await read("codex");
   if (!result.ok) throw new Error(result.error.detail);
   expect(result.value.configPath).toBe(rootConfig);
-  expect(reaServer(result.value.document, "rea")).toMatchObject({
+  expect(reaServer(result.value.document, "magnt")).toMatchObject({
     command: "/root/node",
   });
 
@@ -240,7 +240,7 @@ it("keeps the Codex user registration when the project directory is not trusted"
   const untrusted = await read("codex");
   if (!untrusted.ok) throw new Error(untrusted.error.detail);
   expect(untrusted.value.configPath).toBe(client.configPath);
-  expect(reaServer(untrusted.value.document, "rea")).toMatchObject({
+  expect(reaServer(untrusted.value.document, "magnt")).toMatchObject({
     command: "/user/node",
   });
   const owned = await readProjectRegistration(
@@ -285,7 +285,7 @@ it("does not load a Codex ancestor outside the Git repository", async () => {
   );
   const result = await read("codex");
   if (!result.ok) throw new Error(result.error.detail);
-  expect(reaServer(result.value.document, "rea")).toMatchObject({
+  expect(reaServer(result.value.document, "magnt")).toMatchObject({
     command: "/local/node",
   });
 });
@@ -296,28 +296,28 @@ it("lets a Kiro agent entry replace the workspace and user servers", async () =>
   const workspace = join(projectDirectory, ".kiro", "settings", "mcp.json");
   const profileAgent = join(home, ".kiro", "agents", "review.json");
   await writeJson(user, {
-    mcpServers: { rea: { command: "/user/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/user/node", args: ["mcp"] } },
   });
   await writeJson(workspace, {
-    mcpServers: { rea: { command: "/workspace/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/workspace/node", args: ["mcp"] } },
   });
 
   const workspaceOnly = await read("kiro");
   if (!workspaceOnly.ok) throw new Error(workspaceOnly.error.detail);
   expect(workspaceOnly.value.configPath).toBe(workspace);
-  expect(reaServer(workspaceOnly.value.document, "rea")).toMatchObject({
+  expect(reaServer(workspaceOnly.value.document, "magnt")).toMatchObject({
     command: "/workspace/node",
   });
 
   await writeJson(profileAgent, {
     mcpServers: {
-      rea: { command: "/agent/node", args: ["mcp"], disabled: true },
+      magnt: { command: "/agent/node", args: ["mcp"], disabled: true },
     },
   });
   const agent = await read("kiro");
   if (!agent.ok) throw new Error(agent.error.detail);
   expect(agent.value.configPath).toBe(profileAgent);
-  expect(reaServer(agent.value.document, "rea")).toMatchObject({
+  expect(reaServer(agent.value.document, "magnt")).toMatchObject({
     command: "/agent/node",
     disabled: true,
   });
@@ -334,34 +334,34 @@ it("lets one Kiro workspace agent replace the workspace settings file", async ()
     "local.json",
   );
   await writeJson(join(home, ".kiro", "settings", "mcp.json"), {
-    mcpServers: { rea: { command: "/user/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/user/node", args: ["mcp"] } },
   });
   await writeJson(join(home, ".kiro", "agents", "review.json"), {
     mcpServers: { other: { command: "/profile/node", args: ["mcp"] } },
   });
   await writeJson(workspace, {
-    mcpServers: { rea: { command: "/workspace/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/workspace/node", args: ["mcp"] } },
   });
   await writeJson(workspaceAgent, {
-    mcpServers: { rea: { command: "/workspace-agent/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/workspace-agent/node", args: ["mcp"] } },
   });
   const result = await read("kiro");
   if (!result.ok) throw new Error(result.error.detail);
   expect(result.value.configPath).toBe(workspaceAgent);
-  expect(reaServer(result.value.document, "rea")).toMatchObject({
+  expect(reaServer(result.value.document, "magnt")).toMatchObject({
     command: "/workspace-agent/node",
   });
 });
 
-it("names every Kiro agent file that defines rea instead of choosing one", async () => {
+it("names every Kiro agent file that defines magnt instead of choosing one", async () => {
   const { home, projectDirectory, clientFor, read } = await layout();
   const first = join(home, ".kiro", "agents", "alpha.json");
   const second = join(projectDirectory, ".kiro", "agents", "beta.json");
   await writeJson(first, {
-    mcpServers: { rea: { command: "/alpha/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/alpha/node", args: ["mcp"] } },
   });
   await writeJson(second, {
-    mcpServers: { rea: { command: "/beta/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/beta/node", args: ["mcp"] } },
   });
   const result = await read("kiro");
   expect(result.ok).toBe(false);
@@ -389,11 +389,11 @@ it("checks the Kiro profile agent during setup and leaves both files unchanged w
   });
   await writeText(user, userText);
   await writeJson(agent, {
-    mcpServers: { rea: { command: "/agent/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/agent/node", args: ["mcp"] } },
   });
 
   const configured = await configureClientConfiguration(clientFor("kiro"), {}, [
-    "rea",
+    "magnt",
     "mcp",
   ]);
   expect(configured).toMatchObject({
@@ -411,13 +411,13 @@ it("does not choose a Kiro agent file when setup finds more than one", async () 
   const first = join(home, ".kiro", "agents", "alpha.json");
   const second = join(home, ".kiro", "agents", "beta.json");
   await writeJson(first, {
-    mcpServers: { rea: { command: "/alpha/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/alpha/node", args: ["mcp"] } },
   });
   await writeJson(second, {
-    mcpServers: { rea: { command: "/beta/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/beta/node", args: ["mcp"] } },
   });
   const configured = await configureClientConfiguration(clientFor("kiro"), {}, [
-    "rea",
+    "magnt",
     "mcp",
   ]);
   expect(configured).toMatchObject({
@@ -436,13 +436,13 @@ it("reads Kiro agents from KIRO_HOME and reports an unreadable agents directory"
   const profile = join(root, "kiro-profile");
   const agent = join(profile, "agents", "review.json");
   await writeJson(join(home, ".kiro", "agents", "ignored.json"), {
-    mcpServers: { rea: { command: "/ignored/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/ignored/node", args: ["mcp"] } },
   });
   await writeJson(join(profile, "settings", "mcp.json"), {
-    mcpServers: { rea: { command: "/profile-user/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/profile-user/node", args: ["mcp"] } },
   });
   await writeJson(agent, {
-    mcpServers: { rea: { command: "/profile-agent/node", args: ["mcp"] } },
+    mcpServers: { magnt: { command: "/profile-agent/node", args: ["mcp"] } },
   });
   const selected = await read(
     "kiro",
@@ -464,7 +464,7 @@ it("replaces overridden Kiro settings in user reads and inspects the winning age
   const agent = join(home, ".kiro", "agents", "review.json");
   await writeJson(user, {
     mcpServers: {
-      rea: {
+      magnt: {
         command: "/user/node",
         args: ["mcp"],
         disabled: true,
@@ -474,7 +474,7 @@ it("replaces overridden Kiro settings in user reads and inspects the winning age
   });
   await writeJson(agent, {
     mcpServers: {
-      rea: { command: "npx", args: ["-y", "rea-agents@5.0.0", "mcp"] },
+      magnt: { command: "npx", args: ["-y", "magnt@5.0.0", "mcp"] },
     },
   });
 
@@ -484,14 +484,14 @@ it("replaces overridden Kiro settings in user reads and inspects the winning age
     process.platform,
   );
   if (!userOnly.ok) throw new Error(userOnly.error.detail);
-  expect(reaServer(userOnly.value.document, "rea")).toEqual({
+  expect(reaServer(userOnly.value.document, "magnt")).toEqual({
     command: "npx",
-    args: ["-y", "rea-agents@5.0.0", "mcp"],
+    args: ["-y", "magnt@5.0.0", "mcp"],
   });
 
   const inspection = await inspectClientConfiguration(clientFor("kiro"), {}, [
     "/durable/node",
-    "/durable/rea",
+    "/durable/magnt",
     "mcp",
   ]);
   expect(inspection).toMatchObject({
@@ -501,45 +501,45 @@ it("replaces overridden Kiro settings in user reads and inspects the winning age
 });
 
 const oldCopilot = copilotServer("npx", {
-  args: ["-y", "rea-agents@5.0.0", "mcp"],
+  args: ["-y", "magnt@5.0.0", "mcp"],
 });
 const foreignCopilot = copilotServer("other");
 const unknownCopilot = { type: "stdio" };
 it.each([
   {
     form: "bare",
-    entries: { rea: oldCopilot },
+    entries: { magnt: oldCopilot },
     remaining: {},
     status: "removed",
   },
   {
     form: "both owned",
-    entries: { rea: oldCopilot, mcpServers: { rea: oldCopilot } },
+    entries: { magnt: oldCopilot, mcpServers: { magnt: oldCopilot } },
     remaining: { mcpServers: {} },
     status: "removed",
   },
   {
     form: "foreign bare",
-    entries: { rea: foreignCopilot, mcpServers: { rea: oldCopilot } },
-    remaining: { rea: foreignCopilot, mcpServers: {} },
+    entries: { magnt: foreignCopilot, mcpServers: { magnt: oldCopilot } },
+    remaining: { magnt: foreignCopilot, mcpServers: {} },
     status: "removed",
   },
   {
     form: "foreign wrapped",
-    entries: { rea: oldCopilot, mcpServers: { rea: foreignCopilot } },
-    remaining: { mcpServers: { rea: foreignCopilot } },
+    entries: { magnt: oldCopilot, mcpServers: { magnt: foreignCopilot } },
+    remaining: { mcpServers: { magnt: foreignCopilot } },
     status: "removed",
   },
   {
     form: "malformed bare",
-    entries: { rea: unknownCopilot },
-    remaining: { rea: unknownCopilot },
+    entries: { magnt: unknownCopilot },
+    remaining: { magnt: unknownCopilot },
     status: "retained",
   },
   {
     form: "malformed dormant",
-    entries: { rea: unknownCopilot, mcpServers: {} },
-    remaining: { rea: unknownCopilot, mcpServers: {} },
+    entries: { magnt: unknownCopilot, mcpServers: {} },
+    remaining: { magnt: unknownCopilot, mcpServers: {} },
     status: "retained",
   },
 ])(
@@ -596,7 +596,7 @@ it("ignores an unrelated Codex trusted project behind a non-directory parent", a
   );
   const result = await read("codex");
   if (!result.ok) throw new Error(result.error.detail);
-  expect(reaServer(result.value.document, "rea")).toMatchObject({
+  expect(reaServer(result.value.document, "magnt")).toMatchObject({
     command: "/project/node",
   });
 });

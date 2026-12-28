@@ -18,25 +18,25 @@ import { registrationEnvironment } from "../../support/cli/registrationEnvironme
 cliTest(
   "mcp add reports each selected client's own refusal without writing settings or backups",
   async ({ cli }) => {
-    const home = await createTestTempDirectory("rea-mcp-client-policy-");
+    const home = await createTestTempDirectory("magnt-mcp-client-policy-");
     const system = join(home, "system", "settings.json");
     const clients = [
       {
         client: "gemini-cli",
         path: join(home, ".gemini", "settings.json"),
         original: '{"theme":"dark"}\n',
-        reason: "Gemini mcp.excluded blocks rea",
+        reason: "Gemini mcp.excluded blocks magnt",
       },
       {
         client: "opencode",
         path: join(home, ".config", "opencode", "opencode.json"),
         original:
-          '{"mcp":{"rea":{"type":"local","command":["rea","mcp"],"environment":{"EXAMPLE_SETTING":17}}}}\n',
+          '{"mcp":{"magnt":{"type":"local","command":["magnt","mcp"],"environment":{"EXAMPLE_SETTING":17}}}}\n',
         reason: "environment.EXAMPLE_SETTING",
       },
     ];
     await mkdir(dirname(system), { recursive: true });
-    await writeFile(system, '{"mcp":{"excluded":["rea"]}}\n');
+    await writeFile(system, '{"mcp":{"excluded":["magnt"]}}\n');
     for (const { path, original } of clients) {
       await mkdir(dirname(path), { recursive: true });
       await writeFile(path, original);
@@ -74,7 +74,7 @@ cliTest(
 
     for (const { path, original } of clients) {
       expect(await readFile(path, "utf8"), path).toBe(original);
-      await expect(access(`${path}.rea.backup`)).rejects.toMatchObject({
+      await expect(access(`${path}.magnt.backup`)).rejects.toMatchObject({
         code: "ENOENT",
       });
     }
@@ -85,7 +85,7 @@ cliTest(
   "project OpenCode registration verifies the launcher in native load order before publishing",
   async ({ cli }) => {
     const root = await createTestTempDirectory(
-      "rea-mcp-opencode-project-policy-",
+      "magnt-mcp-opencode-project-policy-",
     );
     const project = join(root, "project");
     const home = join(root, "home");
@@ -96,7 +96,9 @@ cliTest(
     const higher = join(project, ".opencode", "opencode.json");
     const local = (command: string) =>
       JSON.stringify({
-        mcp: { servers: { rea: { type: "local", command: [command, "mcp"] } } },
+        mcp: {
+          servers: { magnt: { type: "local", command: [command, "mcp"] } },
+        },
       });
     const original = local("previous-direct-launcher");
     const overriding = local("nested-launcher");
@@ -118,7 +120,7 @@ cliTest(
     expect(await readFile(selected, "utf8")).toBe(original);
     expect(await readFile(higher, "utf8")).toBe(overriding);
     for (const path of [selected, higher])
-      await expect(access(`${path}.rea.backup`)).rejects.toMatchObject({
+      await expect(access(`${path}.magnt.backup`)).rejects.toMatchObject({
         code: "ENOENT",
       });
 
@@ -127,9 +129,9 @@ cliTest(
       0,
     );
     expect(JSON.parse(await readFile(selected, "utf8"))).toMatchObject({
-      mcp: { servers: { rea: { command: ["rea", "mcp"] } } },
+      mcp: { servers: { magnt: { command: ["magnt", "mcp"] } } },
     });
-    expect(await readFile(`${selected}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${selected}.magnt.backup`, "utf8")).toBe(original);
 
     const fresh = join(root, "new-project");
     await mkdir(fresh);
@@ -139,7 +141,7 @@ cliTest(
     expect(
       JSON.parse(await readFile(join(fresh, "opencode.jsonc"), "utf8")),
     ).toMatchObject({
-      mcp: { rea: { command: ["rea", "mcp"] } },
+      mcp: { magnt: { command: ["magnt", "mcp"] } },
     });
   },
 );
@@ -147,7 +149,9 @@ cliTest(
 cliTest.skipIf(process.platform === "win32")(
   "project OpenCode registration cannot create a user settings file through an alias",
   async ({ cli }) => {
-    const root = await createTestTempDirectory("rea-mcp-opencode-user-alias-");
+    const root = await createTestTempDirectory(
+      "magnt-mcp-opencode-user-alias-",
+    );
     const project = join(root, "project");
     const parentAlias = join(root, "project-alias");
     const fileAlias = join(root, "user-override.jsonc");
@@ -164,7 +168,7 @@ cliTest.skipIf(process.platform === "win32")(
         }),
       );
       expect(result.exitCode, userPath).toBe(1);
-      for (const path of [selected, userPath, `${selected}.rea.backup`])
+      for (const path of [selected, userPath, `${selected}.magnt.backup`])
         await expect(access(path), path).rejects.toMatchObject({
           code: "ENOENT",
         });
@@ -188,13 +192,13 @@ cliTest.skipIf(process.platform === "win32")(
   "project OpenCode registration replays a proposed edit through a higher alias of the same file",
   async ({ cli }) => {
     const root = await createTestTempDirectory(
-      "rea-mcp-opencode-project-alias-",
+      "magnt-mcp-opencode-project-alias-",
     );
     const project = join(root, "project");
     const selected = join(project, "opencode.jsonc");
     const higher = join(project, ".opencode", "opencode.json");
     const original =
-      '{"mcp":{"servers":{"rea":{"type":"local","command":["previous-direct-launcher","mcp"]}}}}';
+      '{"mcp":{"servers":{"magnt":{"type":"local","command":["previous-direct-launcher","mcp"]}}}}';
     await mkdir(join(project, ".git"), { recursive: true });
     await mkdir(dirname(higher));
     await writeFile(selected, original);
@@ -213,9 +217,9 @@ cliTest.skipIf(process.platform === "win32")(
     });
     expect(await readlink(higher)).toBe(selected);
     expect(JSON.parse(await readFile(higher, "utf8"))).toMatchObject({
-      mcp: { servers: { rea: { command: ["rea", "mcp"] } } },
+      mcp: { servers: { magnt: { command: ["magnt", "mcp"] } } },
     });
-    expect(await readFile(`${selected}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${selected}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
@@ -239,7 +243,7 @@ cliTest(
           "--agent",
           "pi",
           "--command",
-          "rea mcp",
+          "magnt mcp",
           "--json",
         ],
         cwd: project,
@@ -264,7 +268,7 @@ cliTest(
       ],
     });
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(access(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
 
@@ -273,10 +277,10 @@ cliTest(
     expect(JSON.parse(await readFile(config, "utf8"))).toMatchObject({
       mcpServers: {
         peer: { command: "peer" },
-        rea: { command: "rea", args: ["mcp"] },
+        magnt: { command: "magnt", args: ["mcp"] },
       },
     });
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
@@ -293,7 +297,7 @@ const addOpenCodeProject = (
       "--agent",
       "opencode",
       "--command",
-      "rea mcp",
+      "magnt mcp",
       "--json",
     ],
     cwd,
@@ -317,7 +321,7 @@ cliTest.for(["global", "project"] as const)(
       "--agent",
       "mastra",
       "--command",
-      "rea mcp",
+      "magnt mcp",
       "--json",
       ...(scope === "global" ? [] : ["--no-global"]),
     ];
@@ -348,7 +352,7 @@ cliTest.for(["global", "project"] as const)(
     });
     expect(enabled.exitCode, enabled.stdout).toBe(0);
     expect(JSON.parse(await readFile(path, "utf8"))).toMatchObject({
-      mcpServers: { rea: { command: "rea", args: ["mcp"] } },
+      mcpServers: { magnt: { command: "magnt", args: ["mcp"] } },
     });
   },
 );

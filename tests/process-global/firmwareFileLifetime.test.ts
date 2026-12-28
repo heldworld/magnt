@@ -498,7 +498,7 @@ it.each(["descriptor-first", "workspace-first"])(
       },
     );
     const provider = new FirmwareProvider({
-      REA_FIRMWARE_PRLIMIT_COMMAND: process.execPath,
+      MAGNT_FIRMWARE_PRLIMIT_COMMAND: process.execPath,
     });
     providers.push(provider);
     const result = await provider.execute({
@@ -575,7 +575,7 @@ it("retains completed firmware observation when cancellation arrives during work
     },
   );
   const provider = new FirmwareProvider({
-    REA_FIRMWARE_PRLIMIT_COMMAND: process.execPath,
+    MAGNT_FIRMWARE_PRLIMIT_COMMAND: process.execPath,
   });
   providers.push(provider);
   const result = await provider.execute(
@@ -646,7 +646,7 @@ it.each([false, true])(
       },
     );
     const provider = new FirmwareProvider({
-      REA_FIRMWARE_PRLIMIT_COMMAND: process.execPath,
+      MAGNT_FIRMWARE_PRLIMIT_COMMAND: process.execPath,
     });
     providers.push(provider);
     const result = await provider.execute({
@@ -1062,7 +1062,7 @@ it("shares one workspace cleanup attempt across concurrent shutdown callers", as
     },
   );
   const provider = new FirmwareProvider({
-    REA_FIRMWARE_PRLIMIT_COMMAND: process.execPath,
+    MAGNT_FIRMWARE_PRLIMIT_COMMAND: process.execPath,
   });
   providers.push(provider);
   const result = await provider.execute({

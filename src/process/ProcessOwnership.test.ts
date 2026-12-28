@@ -52,10 +52,10 @@ describe("owned process-group cleanup discovery", () => {
   });
   it("preserves only named source entries in the Linux environment", () => {
     const environment = parseProcessEnvironment(
-      "=ignored\0REA_PROCESS_RUN_ID=earlier\0EMPTY=\0REA_PROCESS_RUN_ID=owned\0constructor=source\0__proto__=retained\0VALUE=a=b\0",
+      "=ignored\0MAGNT_PROCESS_RUN_ID=earlier\0EMPTY=\0MAGNT_PROCESS_RUN_ID=owned\0constructor=source\0__proto__=retained\0VALUE=a=b\0",
     );
     expect(environment).toEqual({
-      REA_PROCESS_RUN_ID: "owned",
+      MAGNT_PROCESS_RUN_ID: "owned",
       EMPTY: "",
       constructor: "source",
       ["__proto__"]: "retained",
@@ -82,8 +82,8 @@ describe("owned process-group cleanup discovery", () => {
   });
   it("signals only a group whose every member carries the run token", async () => {
     const { adapter, signalGroup } = host({
-      100: { REA_PROCESS_RUN_ID: "run-token" },
-      101: { REA_PROCESS_RUN_ID: "run-token" },
+      100: { MAGNT_PROCESS_RUN_ID: "run-token" },
+      101: { MAGNT_PROCESS_RUN_ID: "run-token" },
     });
     expect(await cleanupOwnedProcessGroup(ownership, adapter)).toEqual({
       cleaned: true,
@@ -93,10 +93,10 @@ describe("owned process-group cleanup discovery", () => {
   });
   it("does not signal a group when a member only inherits its matching token", async () => {
     const inherited: Record<string, string> = Object.create({
-      REA_PROCESS_RUN_ID: ownership.runId,
+      MAGNT_PROCESS_RUN_ID: ownership.runId,
     });
     const { adapter, signalGroup } = host({
-      100: { REA_PROCESS_RUN_ID: ownership.runId },
+      100: { MAGNT_PROCESS_RUN_ID: ownership.runId },
       101: inherited,
     });
     expect(await cleanupOwnedProcessGroup(ownership, adapter)).toMatchObject({
@@ -130,7 +130,7 @@ describe("opaque process neighbors during cleanup", () => {
         platform: "darwin",
         listProcesses: async () => processes,
         environment: async (pid) => ({
-          REA_PROCESS_RUN_ID: pid === 900 ? "unowned" : "run-token",
+          MAGNT_PROCESS_RUN_ID: pid === 900 ? "unowned" : "run-token",
         }),
         processIdentities: async (entries) => {
           const live = identitiesWithRelations(processes);
@@ -347,7 +347,7 @@ describe("withheld process evidence during cleanup", () => {
       listProcesses: () => Promise.resolve(processes),
       environment: (pid) =>
         pid === 100
-          ? Promise.resolve({ REA_PROCESS_RUN_ID: "run-token" })
+          ? Promise.resolve({ MAGNT_PROCESS_RUN_ID: "run-token" })
           : Promise.reject(new Error("EACCES: permission denied")),
       processIdentities: () => Promise.resolve(identities),
       runTokens: (members) =>
@@ -402,7 +402,7 @@ it("retains a missing group until a fresh listing confirms its membership", asyn
           : identities.get(pid)!,
       ),
     environment: async (pid) => ({
-      REA_PROCESS_RUN_ID: pid === worker.pid ? ownership.runId : "foreign",
+      MAGNT_PROCESS_RUN_ID: pid === worker.pid ? ownership.runId : "foreign",
     }),
     signalGroup,
   };
@@ -474,7 +474,7 @@ describe("sampled detached process groups during cleanup", () => {
             : [];
         },
         environment: async (pid) => ({
-          REA_PROCESS_RUN_ID:
+          MAGNT_PROCESS_RUN_ID:
             pid === launcher.pid ? ownership.runId : "nested-token",
         }),
         processIdentities: async (members) =>
@@ -547,7 +547,7 @@ describe("sampled detached process groups during cleanup", () => {
     expect(result).toMatchObject({
       cleaned: false,
       reason: expect.stringMatching(
-        /REA_PROCESS_RUN_ID was absent from the readable environment.*\b200\b/i,
+        /MAGNT_PROCESS_RUN_ID was absent from the readable environment.*\b200\b/i,
       ),
       failures: [{ pid: 200, reason: "run-token-mismatch", tokenAbsent: true }],
     });
@@ -571,7 +571,7 @@ describe("rooted process-group cleanup", () => {
     const result = await cleanupOwnedProcessGroup(ownership, {
       listProcesses: async () => processes,
       environment: async (pid) => ({
-        REA_PROCESS_RUN_ID: pid === 900 ? "foreign" : "run-token",
+        MAGNT_PROCESS_RUN_ID: pid === 900 ? "foreign" : "run-token",
       }),
       signalGroup,
     });
@@ -588,7 +588,7 @@ describe("rooted process-group cleanup", () => {
     new Error("post-signal inspection unavailable"),
     new ProcessOwnershipInspectionCancelled("stopped"),
   ])("retains an earlier intervention across %s", async (failure) => {
-    const fixture = host({ 100: { REA_PROCESS_RUN_ID: "run-token" } });
+    const fixture = host({ 100: { MAGNT_PROCESS_RUN_ID: "run-token" } });
     const attempt = cleanupOwnedProcessGroup(
       { ...ownership, sweepTokenOwnedProcesses: true, captureBaseline: [] },
       {

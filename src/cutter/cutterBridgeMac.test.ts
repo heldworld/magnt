@@ -28,7 +28,7 @@ it("matches one update of the joined client and response preimages", () => {
   );
 });
 
-it.skipIf(process.env.REA_BRIDGE_MAC_LIMIT_TEST !== "1")(
+it.skipIf(process.env.MAGNT_BRIDGE_MAC_LIMIT_TEST !== "1")(
   "hashes a preimage that does not fit in one Node string",
   () => {
     const prefix = `rea-cutter-client-v2:${SESSION}:${NONCE}:${NONCE}:`;

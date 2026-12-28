@@ -140,9 +140,9 @@ function requiredHeader(path, text, before, line) {
   return (
     text.startsWith("#!") ||
     (path === "bridge/ghidra/ReaGhidraBridge.java" &&
-      text === "// @category REA") ||
+      text === "// @category magnt") ||
     (/^tests\/conformance\/ghidra\/Rea\w+Probe\.java$/u.test(path) &&
-      text === "//@category REA Verification")
+      text === "//@category magnt Verification")
   );
 }
 
@@ -403,6 +403,13 @@ async function comments(path, language, source) {
   }).comments;
 }
 
+const withoutFormerName = (text) =>
+  text
+    .replace(/REA_/gu, "MAGNT_")
+    .replace(/\b(?:an )?(?:rea-agents|REA|rea)\b/gu, (name) =>
+      name.startsWith("an ") ? "a magnt" : "magnt",
+    );
+
 async function prose(path, source) {
   source = source.replace(/\r\n?/gu, "\n");
   const language = languageFor(path);
@@ -431,7 +438,7 @@ async function prose(path, source) {
     const after = source.slice(end, newline < 0 ? undefined : newline);
     const kind = before.trim() || after.trim() ? "inline" : "standalone";
     result.push({
-      key: kind + text,
+      key: kind + withoutFormerName(text),
       kind,
       line,
       column: start - lineStart + 1,

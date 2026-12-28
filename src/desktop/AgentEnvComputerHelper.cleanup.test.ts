@@ -25,7 +25,7 @@ it("retains a failed runner descriptor close for retry by the caller", async () 
     let failure: unknown;
     try {
       await agentEnvInterpreter(
-        { REA_AGENT_ENV_COMMAND: path },
+        { MAGNT_AGENT_ENV_COMMAND: path },
         "desktop_build_doctor",
         resources,
       );
@@ -44,7 +44,7 @@ it("retains a failed runner descriptor close for retry by the caller", async () 
     let unscoped: unknown;
     try {
       await agentEnvInterpreter(
-        { REA_AGENT_ENV_COMMAND: path },
+        { MAGNT_AGENT_ENV_COMMAND: path },
         "check_build_task",
       );
     } catch (cause: unknown) {
@@ -73,7 +73,7 @@ it.skipIf(process.platform === "win32")(
     });
     const helper = await ComputerHelper.spawn({
       bundle: directory,
-      environment: { ...process.env, REA_AGENT_ENV_COMMAND: runner },
+      environment: { ...process.env, MAGNT_AGENT_ENV_COMMAND: runner },
       signal: new AbortController().signal,
       operation: "check_build_task",
     });
@@ -120,7 +120,7 @@ it.skipIf(process.platform === "win32")(
     await writeFile(runner, `#!${staleDirectory}\n`);
     await expect(
       agentEnvInterpreter(
-        { REA_AGENT_ENV_COMMAND: runner },
+        { MAGNT_AGENT_ENV_COMMAND: runner },
         "desktop_build_doctor",
       ),
     ).resolves.toBe(siblingPython);
@@ -128,7 +128,7 @@ it.skipIf(process.platform === "win32")(
     await writeFile(runner, `#!${directoryLink}\n`);
     await expect(
       agentEnvInterpreter(
-        { REA_AGENT_ENV_COMMAND: runner },
+        { MAGNT_AGENT_ENV_COMMAND: runner },
         "desktop_build_doctor",
       ),
     ).resolves.toBe(siblingPython);
@@ -136,7 +136,7 @@ it.skipIf(process.platform === "win32")(
     await writeFile(runner, `#!${fileLink}\n`);
     await expect(
       agentEnvInterpreter(
-        { REA_AGENT_ENV_COMMAND: runner },
+        { MAGNT_AGENT_ENV_COMMAND: runner },
         "desktop_build_doctor",
       ),
     ).resolves.toBe(fileLink);
@@ -154,7 +154,7 @@ it.skipIf(process.platform === "win32")(
     await writeFile(runner, "#!/usr/bin/env python3\n");
     await expect(
       agentEnvInterpreter(
-        { REA_AGENT_ENV_COMMAND: runner },
+        { MAGNT_AGENT_ENV_COMMAND: runner },
         "desktop_build_doctor",
       ),
     ).rejects.toThrow(AnalysisCapabilityUnavailableError);

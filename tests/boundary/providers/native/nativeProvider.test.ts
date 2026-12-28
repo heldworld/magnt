@@ -422,7 +422,7 @@ describe("native command failure capture and limits", () => {
 
   it("projects the ownership helper prerequisite when a command cannot be supervised", async () => {
     const inspection = new DarwinProcessOwnershipInspectionError(
-      "Direct Darwin helper compilation requires absolute REA_DARWIN_SWIFTC_PATH and SDKROOT paths.",
+      "Direct Darwin helper compilation requires absolute MAGNT_DARWIN_SWIFTC_PATH and SDKROOT paths.",
     );
     const runner = nodeRunner(() => Promise.reject(inspection));
     const error = expectResultError(
@@ -592,7 +592,7 @@ describe("native cancellation cleanup provenance", () => {
       const nodeSource =
         'require("node:fs").writeFileSync(require("node:path").join(' +
         JSON.stringify(directory) +
-        ', process.env.REA_PROCESS_RUN_ID), "ready"); setInterval(() => {}, 1000);\n';
+        ', process.env.MAGNT_PROCESS_RUN_ID), "ready"); setInterval(() => {}, 1000);\n';
       const tool = await nodeTool(directory, nodeSource);
       const owners: Array<{
         readonly runId: string;
@@ -1505,7 +1505,7 @@ describe("native signature repeated entitlement keys", () => {
     });
     expect(signature.value.limitations).toContainEqual(
       expect.stringMatching(
-        /^Entitlements: 1 dictionary\(ies\) declare a key more than once \("com\.apple\.security\.get-task-allow"\)\. REA kept the last value for each key; 1 earlier value\(s\) are not reported/u,
+        /^Entitlements: 1 dictionary\(ies\) declare a key more than once \("com\.apple\.security\.get-task-allow"\)\. magnt kept the last value for each key; 1 earlier value\(s\) are not reported/u,
       ),
     );
   });
@@ -1938,6 +1938,6 @@ it("projects an ownership-helper compile timeout independently from the command 
   });
   expect(projected.details).toMatchObject({ timeout_ms: 1 });
   expect(projected.remediation.action).toMatch(
-    /^The effective REA_SWIFTC_COMPILE_TIMEOUT_MS value is 1 ms/u,
+    /^The effective MAGNT_SWIFTC_COMPILE_TIMEOUT_MS value is 1 ms/u,
   );
 });

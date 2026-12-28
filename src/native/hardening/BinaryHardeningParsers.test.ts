@@ -1194,7 +1194,7 @@ it("reports the note budget it hit and keeps the header rows", () => {
 });
 
 it("rejects an incomplete note at the hardening entry limit", () => {
-  const note = elfNote("REA", 9, Buffer.from([1]));
+  const note = elfNote("magnt", 9, Buffer.from([1]));
   const image = elfNoteFixture({
     ownership: "program",
     notes: Buffer.concat([

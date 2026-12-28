@@ -136,7 +136,7 @@ it.for([1, 4] as const)(
       {
         environment: {
           ...process.env,
-          REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+          MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
         },
       },
     );
@@ -270,7 +270,10 @@ it("carries unknown encrypted-directory coverage through compact MCP delivery", 
   const server = createServer(
     { kind: "session", session },
     {
-      environment: { ...process.env, REA_MCP_INPUT_SCHEMA_PROFILE: "compact" },
+      environment: {
+        ...process.env,
+        MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      },
     },
   );
   const client = await mcp.connect(server, {

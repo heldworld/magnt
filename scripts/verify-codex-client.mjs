@@ -19,7 +19,7 @@ import {
 import { clientCatalogFixture } from "./verify/clients/catalog.mjs";
 import { readClientVersion } from "./verify/clients/version.mjs";
 
-const native = process.env.REA_VERIFY_CODEX_COMMAND ?? "codex";
+const native = process.env.MAGNT_VERIFY_CODEX_COMMAND ?? "codex";
 assert.equal(
   process.argv[2] ?? "scoped-chat",
   "scoped-chat",
@@ -29,7 +29,7 @@ const fixture = clientCatalogFixture("scoped-chat");
 const probe = fileURLToPath(
   new URL("./verify/clients/environment-probe.mjs", import.meta.url),
 );
-const rea = fileURLToPath(new URL("../scripts/rea.mjs", import.meta.url));
+const magnt = fileURLToPath(new URL("../scripts/magnt.mjs", import.meta.url));
 await withVerifierFixture(
   await VerifierFixture.open({ prefix: "rea-codex-client-" }),
   async (lab) => {
@@ -45,7 +45,7 @@ await withVerifierFixture(
       LANG: "en_US.UTF-8",
     };
     const command = { command: process.execPath, args: [probe] };
-    const env = { REA_MCP_TOOL_FAMILIES: "electron,javascript-runtime" };
+    const env = { MAGNT_MCP_TOOL_FAMILIES: "electron,javascript-runtime" };
     await writeFile(
       join(config, "config.toml"),
       stringify({
@@ -68,7 +68,7 @@ await withVerifierFixture(
     const setup = await commands.exec(
       process.execPath,
       [
-        rea,
+        magnt,
         "setup",
         "--client",
         "codex",
@@ -158,20 +158,20 @@ await withVerifierFixture(
           name,
         );
       assert.deepEqual(servers.get("control"), ["probe_environment_absent"]);
-      const tools = servers.get("rea");
-      assert(tools, "Codex must launch the REA registration");
+      const tools = servers.get("magnt");
+      assert(tools, "Codex must launch the magnt registration");
       fixture.assertNames(tools);
       process.stdout.write(
         JSON.stringify({
           client: version,
           catalogSize: tools.length,
-          checked: ["plain", "structured", "control", "rea"],
+          checked: ["plain", "structured", "control", "magnt"],
         }) + "\n",
       );
     } catch (cause) {
       lab.releaseAfter(async () => {
         const path =
-          process.env.REA_VERIFY_CODEX_FAILURE_PATH ??
+          process.env.MAGNT_VERIFY_CODEX_FAILURE_PATH ??
           join(
             (
               await VerifierFixture.keepArtifacts({

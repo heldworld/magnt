@@ -307,7 +307,7 @@ describe("Windows process_spawn control vs executable classification", () => {
         "Caller CPU affinity cannot bound an owned process in another processor group [C:\\runtime\\bun.exe] (Win32 87): The parameter is incorrect.",
       ),
       {
-        code: "ERR_REA_WINDOWS_NATIVE",
+        code: "ERR_MAGNT_WINDOWS_NATIVE",
         constraint:
           "Caller CPU affinity cannot bound an owned process in another processor group",
         requestedPath: "C:\\runtime\\bun.exe",
@@ -412,7 +412,7 @@ describe("Windows process_spawn control vs executable classification", () => {
 
     const unclassifiedNativeError = Object.assign(
       new Error("Unexpected native failure"),
-      { code: "ERR_REA_WINDOWS_NATIVE" },
+      { code: "ERR_MAGNT_WINDOWS_NATIVE" },
     );
     expect(isWindowsExecutableLaunchFailure(unclassifiedNativeError)).toBe(
       false,

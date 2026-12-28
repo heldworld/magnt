@@ -7,8 +7,8 @@ Images that carry `LC_DATA_IN_CODE` mark jump tables and literal data inside
 `__TEXT`. The reader does not disassemble and does not execute the image.
 
 ```sh
-rea inspect-macho-function-starts /absolute/path/to/program --limit 0 --json
-rea inspect-macho-function-starts /absolute/path/to/program --architecture arm64 --kind starts --json
+magnt inspect-macho-function-starts /absolute/path/to/program --limit 0 --json
+magnt inspect-macho-function-starts /absolute/path/to/program --architecture arm64 --kind starts --json
 ```
 
 MCP accepts `{ "path": "/absolute/path/to/program" }`. A universal file also
@@ -85,12 +85,12 @@ A mapped data-in-code entry before the first function start has
 `owner: null` even with complete coverage. Check `vmaddr` and `issues`
 before treating that entry as unmapped.
 
-With `--kind data`, the `starts` array is empty but REA still resolves owners
+With `--kind data`, the `starts` array is empty but magnt still resolves owners
 against the full list. Use `owner.index` to retrieve a start by its position
 in that list. For example, for `owner.index: 2` on a thin image, run:
 
 ```sh
-rea inspect-macho-function-starts ./program --kind starts --offset 2 --limit 1 --json
+magnt inspect-macho-function-starts ./program --kind starts --offset 2 --limit 1 --json
 ```
 
 When a command is declared more than once, the first one is decoded. Decoding
@@ -120,8 +120,8 @@ For example, a thin image with three starts and three data-in-code
 entries needs a budget of six even when you request a single start.
 
 ```sh
-rea inspect-macho-function-starts app --kind starts --limit 1 --max-entries 5 --json
-rea inspect-macho-function-starts app --kind starts --limit 1 --max-entries 6 --json
+magnt inspect-macho-function-starts app --kind starts --limit 1 --max-entries 5 --json
+magnt inspect-macho-function-starts app --kind starts --limit 1 --max-entries 6 --json
 ```
 
 The first call returns `resource_constraint` with

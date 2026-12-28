@@ -59,7 +59,7 @@ const fixture = async (
     script,
     `import {readFileSync, writeFileSync, chmodSync, truncateSync} from 'node:fs';
 const mode = ${JSON.stringify(mode)};
-if (!process.argv.includes('--')) { if (process.argv.includes('--help')) process.stdout.write(mode === 'probe-help-overflow' ? 'h'.repeat(65 * 1024) : Buffer.from([...Buffer.from(' --as[=limits] --fsize[=limits] --cpu[=limits] --core[=limits]'), ...(mode === 'probe-invalid-utf8' ? [0xff] : []), 10])); else { console.log(mode === 'foreign-limiter' ? 'prlimit (fixture) 1.0' : process.env.REA_FIXTURE_LIMITER + ' from util-linux 2.39.3'); if (mode === 'probe-wait') setInterval(() => {}, 1000); } }
+if (!process.argv.includes('--')) { if (process.argv.includes('--help')) process.stdout.write(mode === 'probe-help-overflow' ? 'h'.repeat(65 * 1024) : Buffer.from([...Buffer.from(' --as[=limits] --fsize[=limits] --cpu[=limits] --core[=limits]'), ...(mode === 'probe-invalid-utf8' ? [0xff] : []), 10])); else { console.log(mode === 'foreign-limiter' ? 'prlimit (fixture) 1.0' : process.env.MAGNT_FIXTURE_LIMITER + ' from util-linux 2.39.3'); if (mode === 'probe-wait') setInterval(() => {}, 1000); } }
 else if (process.argv.includes('--version')) { console.log(mode === 'bad-version' ? 'TShark (Wireshark) 3.0.0' : mode === 'foreign-version' ? 'tcpdump version 4.99.4' : 'TShark (Wireshark) 4.6.9 (fixture)'); console.error('version warning'); }
 else if (['invalid-stdout', 'invalid-stderr', 'replacement', 'invalid-nonzero'].includes(mode)) {
   const marker = mode.startsWith('invalid-') && mode !== 'invalid-stderr' ? Buffer.from([0xff]) : Buffer.from('�');
@@ -117,9 +117,9 @@ else { if(readFileSync('capture', 'utf8') !== 'recording bytes') throw Error('wr
     {
       ...process.env,
       ...(mode === "path"
-        ? { PATH: directory, REA_TSHARK_COMMAND: undefined }
-        : { REA_TSHARK_COMMAND: configuredCommand }),
-      REA_TSHARK_PRLIMIT_COMMAND: limiterSetting(
+        ? { PATH: directory, MAGNT_TSHARK_COMMAND: undefined }
+        : { MAGNT_TSHARK_COMMAND: configuredCommand }),
+      MAGNT_TSHARK_PRLIMIT_COMMAND: limiterSetting(
         mode,
         directory,
         configuredCommand,
@@ -451,7 +451,7 @@ it.each([
 
 it("refuses a packet reply over the selected JSON expansion budget with the typed setting refusal", async () => {
   const f = await fixture("large", false, {
-    REA_CAPTURE_PACKET_JSON_EXPANSION_BYTES: String(1024 * 1024),
+    MAGNT_CAPTURE_PACKET_JSON_EXPANSION_BYTES: String(1024 * 1024),
   });
   const error = expectResultError(await f.service.inspect(addresses(f)));
   expect(error).toBeInstanceOf(AnalysisResourceConstraintError);
@@ -479,12 +479,12 @@ it("refuses a packet reply over the selected JSON expansion budget with the type
 
 it("refuses a malformed JSON expansion setting before reading the capture", async () => {
   const f = await fixture("ok", false, {
-    REA_CAPTURE_PACKET_JSON_EXPANSION_BYTES: "1.5",
+    MAGNT_CAPTURE_PACKET_JSON_EXPANSION_BYTES: "1.5",
   });
   const error = expectResultError(await f.service.inspect(addresses(f)));
   expect(error).toMatchObject({
     _tag: "ConfigurationError",
-    settings: [{ setting: "REA_CAPTURE_PACKET_JSON_EXPANSION_BYTES" }],
+    settings: [{ setting: "MAGNT_CAPTURE_PACKET_JSON_EXPANSION_BYTES" }],
   });
 });
 
@@ -627,7 +627,7 @@ it.each([
 
 it("refuses unsupported hosts before launching or allocating a workspace", async () => {
   const provider = new TsharkCaptureProvider(
-    { REA_TSHARK_COMMAND: process.execPath },
+    { MAGNT_TSHARK_COMMAND: process.execPath },
     async () => {
       throw new Error("Must not launch");
     },
@@ -683,9 +683,9 @@ it.each([
   },
 );
 
-it("refuses a relative REA_TSHARK_COMMAND instead of searching PATH", async () => {
+it("refuses a relative MAGNT_TSHARK_COMMAND instead of searching PATH", async () => {
   const provider = new TsharkCaptureProvider(
-    { REA_TSHARK_COMMAND: "tshark", PATH: "/usr/bin" },
+    { MAGNT_TSHARK_COMMAND: "tshark", PATH: "/usr/bin" },
     async () => {
       throw new Error("Must not launch");
     },
@@ -702,7 +702,8 @@ it("refuses a relative REA_TSHARK_COMMAND instead of searching PATH", async () =
   );
   expect(error).toMatchObject({
     _tag: "AnalysisCapabilityUnavailableError",
-    reason: "REA_TSHARK_COMMAND must be an absolute path to the tshark binary",
+    reason:
+      "MAGNT_TSHARK_COMMAND must be an absolute path to the tshark binary",
   });
 });
 
@@ -719,7 +720,7 @@ it.each([
       _tag: "AnalysisCapabilityUnavailableError",
       providerId: "tshark-capture",
       operation: "inspect_packet_capture",
-      diagnostics: { configuration_key: "REA_TSHARK_PRLIMIT_COMMAND" },
+      diagnostics: { configuration_key: "MAGNT_TSHARK_PRLIMIT_COMMAND" },
     });
     expect(error.capturedOutput?.stdout).toBe(
       mode === "foreign-limiter" ? "prlimit (fixture) 1.0\n" : undefined,
@@ -738,7 +739,7 @@ it("refuses limiter help output that is not valid UTF-8", async () => {
   expect(error).toMatchObject({
     _tag: "AnalysisCapabilityUnavailableError",
     diagnostics: {
-      configuration_key: "REA_TSHARK_PRLIMIT_COMMAND",
+      configuration_key: "MAGNT_TSHARK_PRLIMIT_COMMAND",
       stage: "limiter",
       invalid_utf8_streams: ["stdout"],
     },
@@ -767,7 +768,7 @@ it("reports the failed help probe's own output", async () => {
     retryable: false,
   });
   expect(analysisErrorRemediationAction(error)).toContain(
-    "REA_TSHARK_PRLIMIT_COMMAND",
+    "MAGNT_TSHARK_PRLIMIT_COMMAND",
   );
   expect(error.capturedOutput?.stdout).toMatch(/^h+$/u);
   expect(error.capturedOutput?.stdout).not.toContain("util-linux");
@@ -779,7 +780,7 @@ it("retains a limiter probe whose cleanup failed and retries it on close", async
   expect(error.cleanupIncomplete).toBe(true);
   expect(error.cleanupPrimary).toMatchObject({
     _tag: "AnalysisCapabilityUnavailableError",
-    diagnostics: { configuration_key: "REA_TSHARK_PRLIMIT_COMMAND" },
+    diagnostics: { configuration_key: "MAGNT_TSHARK_PRLIMIT_COMMAND" },
   });
   expect(
     error.cleanupResources.some((resource) =>
@@ -882,7 +883,7 @@ it("preserves termination signal and effective file ceiling as a resource failur
     capturedOutput: { signal: "SIGXFSZ", stderr: "before file limit\n" },
   });
   expect(analysisErrorRemediationAction(error)).toContain(
-    "REA retains the tighter inherited limit",
+    "magnt retains the tighter inherited limit",
   );
 });
 

@@ -27,10 +27,13 @@ export function executePortableBatchHelp(commands, directory, options) {
   return executePortableCommand(
     commands,
     join(process.env.SystemRoot, "System32/cmd.exe"),
-    ["/d", "/v:off", "/s", "/c", '""%REA_PORTABLE_BATCH%" "--help""'],
+    ["/d", "/v:off", "/s", "/c", '""%MAGNT_PORTABLE_BATCH%" "--help""'],
     {
       ...options,
-      env: { ...options.env, REA_PORTABLE_BATCH: join(directory, "rea.cmd") },
+      env: {
+        ...options.env,
+        MAGNT_PORTABLE_BATCH: join(directory, "magnt.cmd"),
+      },
       windowsVerbatimArguments: true,
     },
   );

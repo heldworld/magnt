@@ -152,7 +152,7 @@ it.each([
     title: "launch failure",
     code: "ENOEXEC",
     spawnFailed: true,
-    recovery: "Reinstall REA",
+    recovery: "Reinstall magnt",
   },
   {
     title: "execution failure",
@@ -221,7 +221,7 @@ it.each([
         diagnostics: {
           helper_path: installedHelper,
           reason: expect.stringContaining(reason),
-          remediation: "Reinstall REA for this host.",
+          remediation: "Reinstall magnt for this host.",
         },
       },
     });

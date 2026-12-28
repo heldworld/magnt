@@ -49,7 +49,7 @@ const INPUT = {
     },
     { kind: "function", name: "rea_call_add" },
   ],
-  environment: { REA_CALLS_MARKER: "observed" },
+  environment: { MAGNT_CALLS_MARKER: "observed" },
   duration_ms: 30_000,
   argument_registers: 4,
   backtrace_frames: 1,

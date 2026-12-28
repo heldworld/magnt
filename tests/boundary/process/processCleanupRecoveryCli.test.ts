@@ -17,9 +17,9 @@ import fs from "node:fs";
 import { basename, resolve } from "node:path";
 import { syncBuiltinESMExports } from "node:module";
 
-const cliEntry = process.env.REA_TEST_CLI_ENTRY;
+const cliEntry = process.env.MAGNT_TEST_CLI_ENTRY;
 if (cliEntry !== undefined && resolve(process.argv[1] ?? "") === cliEntry) {
-  const markerPath = process.env.REA_TEST_CLEANUP_MARKER;
+  const markerPath = process.env.MAGNT_TEST_CLEANUP_MARKER;
   const originalMkdtemp = fs.promises.mkdtemp;
   const originalRm = fs.promises.rm;
   let captureRoot;
@@ -105,7 +105,7 @@ itWithCaptureCapability(
 
     let captureRoot: string | undefined;
     try {
-      const cliEntry = resolve("scripts/rea.mjs");
+      const cliEntry = resolve("scripts/magnt.mjs");
       const result = await execFileAsync(
         process.execPath,
         [cliEntry, "capture-process", scenarioPath, "--json"],
@@ -114,8 +114,8 @@ itWithCaptureCapability(
           env: {
             ...process.env,
             NODE_OPTIONS: `--import=${pathToFileURL(preloadPath).href}`,
-            REA_TEST_CLI_ENTRY: cliEntry,
-            REA_TEST_CLEANUP_MARKER: markerPath,
+            MAGNT_TEST_CLI_ENTRY: cliEntry,
+            MAGNT_TEST_CLEANUP_MARKER: markerPath,
           },
           timeout: CLI_TIMEOUT_MS,
         },

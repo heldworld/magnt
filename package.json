@@ -1,16 +1,16 @@
 {
-  "name": "rea-agents",
-  "mcpName": "io.github.morluto/rea",
-  "version": "7.1.0",
+  "name": "magnt",
+  "mcpName": "io.github.heldworld/magnt",
+  "version": "8.0.0",
   "description": "Reverse engineer anything from your terminal or agent with one CLI and MCP server.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/morluto/rea.git"
+    "url": "git+https://github.com/heldworld/rea.git"
   },
-  "homepage": "https://rea.tools",
+  "homepage": "https://github.com/heldworld/rea#readme",
   "bugs": {
-    "url": "https://github.com/morluto/rea/issues"
+    "url": "https://github.com/heldworld/rea/issues"
   },
   "keywords": [
     "reverse-engineering",
@@ -21,7 +21,7 @@
     "mcp-server",
     "model-context-protocol",
     "static-analysis",
-    "rea",
+    "magnt",
     "decompiler",
     "mcp",
     "hopper",
@@ -40,8 +40,7 @@
     "#web-bundle-analysis-worker": "./dist/composition/webBundleAnalysisWorkerProcess.js"
   },
   "bin": {
-    "rea": "scripts/rea.mjs",
-    "rea-agents": "scripts/rea.mjs"
+    "magnt": "scripts/magnt.mjs"
   },
   "engines": {
     "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
@@ -52,11 +51,11 @@
     "install.sh",
     "bridge/hopper_bridge.py",
     "bridge/ida/hexrays_queries.py",
-    "bridge/cutter/rea_bridge.py",
+    "bridge/cutter/magnt_bridge.py",
     "bridge/native/NativeUIChildren.swift",
     "bridge/native/NativeUIValues.swift",
     "bridge/native/ReaNativeUI.swift",
-    "bridge/native/rea_lldb_tracer.py",
+    "bridge/native/magnt_lldb_tracer.py",
     "bridge/process/ProcessRunTokenReader.swift",
     "bridge/process/ProcessRunTokenReaderMain.swift",
     "bridge/ghidra/ReaGhidraBridge.java",
@@ -82,11 +81,11 @@
     "bridge/agentenv/computer.py",
     "bridge/agentenv/solve.py",
     "bridge/agentenv/solve_cleanup.py",
-    "scripts/rea.mjs",
+    "scripts/magnt.mjs",
     "scripts/lib/cli-compiled-runtime.mjs",
     "scripts/lib/cli-process-environment.mjs",
     "scripts/lib/runtime-admission.mjs",
-    "scripts/rea-android-workspace-guardian.mjs",
+    "scripts/magnt-android-workspace-guardian.mjs",
     "scripts/electron-active-hook.cjs",
     "scripts/electron-active-hook-boundaries.cjs",
     "scripts/hopper-demo-x11.py",
@@ -118,23 +117,21 @@
     "third_party/pwndbg/README.md",
     "third_party/pwndbg/LICENSE.md",
     "licenses",
-    "assets/rea-plugin.png",
+    "assets/magnt-plugin.png",
     ".claude-plugin/plugin.json",
     ".codex-plugin/plugin.json",
     ".codex-plugin/mcp.json",
     ".cursor-plugin/plugin.json",
     ".cursor-plugin/skills",
     "mcp.json",
-    "scripts/plugin-mcp-launcher.mjs",
     "npm-shrinkwrap.json"
   ],
   "scripts": {
-    "release:notes": "node scripts/release-notes.mjs",
     "deps:check": "node scripts/check-dependency-install.mjs",
     "pack:build-computer-runtime": "node scripts/pack-build-computer-runtime.mjs",
     "metadata:generate": "node scripts/run-exclusive.mjs artifacts node scripts/generate-package-metadata.mjs",
+    "version:set": "node scripts/set-version.mjs",
     "metadata:check": "node scripts/generate-package-metadata.mjs --check",
-    "mcp-registry:check": "node scripts/verify-mcp-registry-metadata.mjs",
     "prebuild": "node scripts/check-dependency-install.mjs",
     "build": "node scripts/run-exclusive.mjs artifacts node scripts/run-turbo.mjs run artifacts:skills --force",
     "precheck": "node scripts/check-dependency-install.mjs",
@@ -164,7 +161,7 @@
     "build:termux:run": "npm run compile:termux && npm run artifacts:skills",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "lint": "npm run lint:comments && node scripts/ci/static-check-report.mjs lint && npm run verify:module-boundaries && node scripts/verify/rea-numeric-limits.mjs && node scripts/verify/fixed-ceilings.mjs && node scripts/verify/named-completeness-enum-guard.mts",
+    "lint": "npm run lint:comments && node scripts/ci/static-check-report.mjs lint && npm run verify:module-boundaries && node scripts/verify/magnt-numeric-limits.mjs && node scripts/verify/fixed-ceilings.mjs && node scripts/verify/named-completeness-enum-guard.mts",
     "lint:comments": "node scripts/lint/new-comments.mjs",
     "lint:details": "npm run lint:comments && oxlint && npm run verify:module-boundaries",
     "lint:fix": "oxlint --fix && npm run lint:comments && npm run verify:module-boundaries",
@@ -172,7 +169,7 @@
     "jscpd": "node scripts/ci/static-check-report.mjs duplicates",
     "jscpd:details": "jscpd src/ tests/ --no-tips",
     "scan:todos": "node scripts/scan-todos.mjs",
-    "start": "node scripts/rea.mjs mcp",
+    "start": "node scripts/magnt.mjs mcp",
     "test": "npm run test:with-build",
     "test:with-build": "npm run test:prepare && node scripts/run-vitest.mjs",
     "test:run": "node scripts/run-vitest.mjs",
@@ -320,7 +317,6 @@
     "verify:hermes-client": "npm run build:cached && node scripts/verify-native-agent-client.mjs hermes",
     "verify:deepseek-client": "npm run build:cached && node scripts/verify-deepseek-client.mjs",
     "probe:windows-capabilities": "npm run build:cached && node scripts/windows-capabilities.mjs",
-    "verify:published": "node scripts/verify-published-package.mjs",
     "config:print": "node scripts/print-mcp-config.mjs",
     "evidence:generate": "node scripts/run-exclusive.mjs --check-deps artifacts node scripts/run-turbo.mjs run artifacts:managed-evidence",
     "evidence:check": "node scripts/run-exclusive.mjs --check-deps artifacts node scripts/run-turbo.mjs run evidence:check:built",
@@ -462,9 +458,6 @@
     "frida": {
       "minimatch": "11.0.10"
     },
-    "release-please": {
-      "node-html-parser": "9.0.22"
-    },
     "typed-rest-client": {
       "qs": "6.17.1"
     },
@@ -493,7 +486,6 @@
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
-    "release-please": "17.11.2",
     "rolldown": "1.4.0",
     "shiki": "2.5.0",
     "tsrs": "7.1.0-rc.1",

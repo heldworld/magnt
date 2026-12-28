@@ -386,7 +386,7 @@ it("carries the exact caller cancellation reason and completed prefix facts", as
   });
 });
 
-it("refuses work after close with REA's own cancellation reason, not an absent one", async () => {
+it("refuses work after close with magnt's own cancellation reason, not an absent one", async () => {
   const analyzer = new IsolatedWebBundleAnalyzer(() => ({
     analyze: async (script) => ok(analyzeCapturedWebScript(script)),
     close: async () => {},

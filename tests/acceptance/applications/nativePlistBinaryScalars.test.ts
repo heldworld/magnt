@@ -96,8 +96,8 @@ describe.skipIf(process.platform !== "darwin")(
         const environment = {
           HOME: root,
           USERPROFILE: root,
-          REA_LOG_LEVEL: "silent",
-          REA_ANALYSIS_PROVIDER: "auto",
+          MAGNT_LOG_LEVEL: "silent",
+          MAGNT_ANALYSIS_PROVIDER: "auto",
         };
 
         const inspectCli = async (path: string) => {

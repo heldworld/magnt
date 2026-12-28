@@ -9,8 +9,8 @@
 #include <unistd.h>
 
 int main(int argc, char **argv) {
-  char *python = getenv("REA_VERIFY_LIMITED_PYTHON");
-  char *limit = getenv("REA_VERIFY_LIMIT_OPTION");
+  char *python = getenv("MAGNT_VERIFY_LIMITED_PYTHON");
+  char *limit = getenv("MAGNT_VERIFY_LIMIT_OPTION");
   if (python == NULL || python[0] != '/' || limit == NULL) {
     fputs("limited Python fixture requires an absolute Python and limit\n", stderr);
     return 127;

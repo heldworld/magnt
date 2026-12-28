@@ -80,7 +80,7 @@ const callCurrentDocument = async (
     cwd: process.cwd(),
     env: {
       PATH: process.env.PATH ?? "",
-      REA_ANALYSIS_PROVIDER: "hopper",
+      MAGNT_ANALYSIS_PROVIDER: "hopper",
       HOPPER_LAUNCHER_PATH: process.execPath,
       ...(target === undefined
         ? {}
@@ -132,7 +132,7 @@ describe("production stdio runtime", () => {
     );
     expect(records).toContainEqual(
       expect.objectContaining({
-        application: "rea",
+        application: "magnt",
         mode: "mcp",
         layer: "server",
         tool: "current_document",
@@ -160,7 +160,7 @@ describe("production stdio runtime", () => {
       expect(evidence.raw_result).toBeNull();
       expect(records).toContainEqual(
         expect.objectContaining({
-          application: "rea",
+          application: "magnt",
           mode: "mcp",
           layer: "server",
           tool: "current_document",
@@ -270,7 +270,7 @@ describe("production stdio saved-database admission", () => {
                 provider_id: "hopper",
                 code: "target_kind_unsupported",
                 reason: expect.stringContaining(
-                  "cannot start REA's analysis bridge",
+                  "cannot start magnt's analysis bridge",
                 ),
                 diagnostics: {
                   target_kind: "database",

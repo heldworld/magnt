@@ -156,7 +156,7 @@ const checkServedInput = async (
 };
 
 const graphqlMcp = lazyLocalToolsMcp({
-  REA_MCP_TOOL_FAMILIES: "application,session",
+  MAGNT_MCP_TOOL_FAMILIES: "application,session",
 });
 
 it("continues a byte-limited GraphQL field page without losing rows", async () => {
@@ -537,7 +537,7 @@ cliTest(
       cliRefused.json as { remediation?: { action?: string } }
     ).remediation?.action;
     expect(cliRemediation).toContain("--max-file-bytes");
-    expect(cliRemediation).toContain("rea inspect-api-contract");
+    expect(cliRemediation).toContain("magnt inspect-api-contract");
 
     const cliAdmitted = await cli.run({
       arguments: [

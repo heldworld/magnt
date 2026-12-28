@@ -3,15 +3,15 @@
   jq,
   nodejs,
   procps,
-  rea,
+  magnt,
 }:
 
 runCommand "rea-installed-check" { nativeBuildInputs = [ jq ]; } ''
-  packageSource=${rea.src}
+  packageSource=${magnt.src}
   test -s "$packageSource/src/cli.ts"
-  test -s "$packageSource/scripts/rea.mjs"
+  test -s "$packageSource/scripts/magnt.mjs"
   test ! -e "$packageSource/scripts/ci"
-  jq -s 'map(.packages)' "$packageSource/package-lock.json" ${rea.npmDeps}/package-lock.json \
+  jq -s 'map(.packages)' "$packageSource/package-lock.json" ${magnt.npmDeps}/package-lock.json \
     | ${nodejs}/bin/node ${./check-npm-sources.mjs}
   excluded=$(find "$packageSource/src" \( -name '*.test.ts' -o -name '*.fixture.ts' \) -print -quit)
   test -z "$excluded"
@@ -20,7 +20,7 @@ runCommand "rea-installed-check" { nativeBuildInputs = [ jq ]; } ''
 
   export HOME="$TMPDIR/home"
   mkdir "$HOME"
-  cli=${rea}/bin/rea
+  cli=${magnt}/bin/magnt
   fromClient() {
     env -i HOME="$HOME" TMPDIR="$TMPDIR" PATH=/no-ambient-tools "$@"
   }
@@ -45,7 +45,7 @@ runCommand "rea-installed-check" { nativeBuildInputs = [ jq ]; } ''
   config="$HOME/.claude.json"
   test -s "$HOME/.claude/skills/reverse-engineer-anything/SKILL.md"
   jq -e --arg node "${nodejs}/bin/node" --arg cli "$cli" '
-    .mcpServers.rea | .command == $node and .args == [$cli, "mcp"]
+    .mcpServers.magnt | .command == $node and .args == [$cli, "mcp"]
   ' "$config"
   cp "$config" before.json
   fromClient "$cli" setup --client claude_code --yes --json > repeated.json
@@ -54,11 +54,11 @@ runCommand "rea-installed-check" { nativeBuildInputs = [ jq ]; } ''
 
   missing=/nix/store/0123456789abcdfghijklmnpqrsvwxyz
   oldNode=$missing-rea-nodejs-24.23.0/bin/node
-  oldRea=$missing-rea-agents-7.0.0/bin/rea
+  oldRea=$missing-magnt-7.0.0/bin/magnt
   for missingPart in package runtime both; do
     jq --arg part "$missingPart" --arg node "$oldNode" --arg cli "$oldRea" '
-      if $part != "package" then .mcpServers.rea.command = $node else . end |
-      if $part != "runtime" then .mcpServers.rea.args[0] = $cli else . end
+      if $part != "package" then .mcpServers.magnt.command = $node else . end |
+      if $part != "runtime" then .mcpServers.magnt.args[0] = $cli else . end
     ' before.json > "$config"
     cp "$config" stale.json
     fromClient "$cli" setup --client claude_code --dry-run --json > refresh.json
@@ -66,30 +66,30 @@ runCommand "rea-installed-check" { nativeBuildInputs = [ jq ]; } ''
     jq -e '.status == "planned" and any(.plannedActions[]; .kind == "configure_client")' refresh.json
     fromClient "$cli" setup --client claude_code --yes --json > repaired.json
     jq -e '.status == "ready"' repaired.json
-    if [ "$missingPart" = package ]; then cmp stale.json "$config.rea.backup"; fi
-    jq -e --slurp '.[0].mcpServers.rea == .[1].mcpServers.rea' before.json "$config"
+    if [ "$missingPart" = package ]; then cmp stale.json "$config.magnt.backup"; fi
+    jq -e --slurp '.[0].mcpServers.magnt == .[1].mcpServers.magnt' before.json "$config"
   done
 
-  jq --arg other "$missing-other-7.0.0/bin/rea" '.mcpServers.rea.args[0] = $other' before.json > "$config"
+  jq --arg other "$missing-other-7.0.0/bin/magnt" '.mcpServers.magnt.args[0] = $other' before.json > "$config"
   cp "$config" foreign.json
   if fromClient "$cli" setup --client claude_code --yes --json > refused.json; then exit 1; fi
   jq -e '.status == "needs_human" and .appliedActions == []' refused.json
   cmp foreign.json "$config"
   cp before.json "$config"
 
-  ln -s ${rea} result-1
-  link="$PWD/result-1/bin/rea"
-  jq --arg link "$link" '.mcpServers.rea.args[0] = $link' before.json > "$config"
+  ln -s ${magnt} result-1
+  link="$PWD/result-1/bin/magnt"
+  jq --arg link "$link" '.mcpServers.magnt.args[0] = $link' before.json > "$config"
   cp "$config" linked.json
   fromClient "$link" setup --client claude_code --dry-run --json > relink.json
   cmp linked.json "$config"
   jq -e '.status == "planned" and any(.plannedActions[]; .kind == "configure_client")' relink.json
   fromClient "$link" setup --client claude_code --yes --json > relinked.json
   jq -e '.status == "ready"' relinked.json
-  jq -e --slurp '.[0].mcpServers.rea == .[1].mcpServers.rea' before.json "$config"
+  jq -e --slurp '.[0].mcpServers.magnt == .[1].mcpServers.magnt' before.json "$config"
   unlink result-1
 
-  mapfile -t command < <(jq -r '.mcpServers.rea | .command, .args[]' "$config")
+  mapfile -t command < <(jq -r '.mcpServers.magnt | .command, .args[]' "$config")
   fromClient "''${command[@]}" doctor --json > doctor.json
   jq -e '
     .healthy and .adapter == "production-stdio"
@@ -101,7 +101,7 @@ runCommand "rea-installed-check" { nativeBuildInputs = [ jq ]; } ''
     .normalized_result.substeps[0].evidence.normalized_result
     | .manifest.root_format == "elf" and .coverage.status == "complete"
   ' elf.json
-  fromClient ${nodejs}/bin/node ${./terminal.mjs} ${rea}
+  fromClient ${nodejs}/bin/node ${./terminal.mjs} ${magnt}
   echo 'WldTDR8AAAAhAAAAXQAAgAAAGzKLioQgZhpCdWWh2npUPQGXJWTy2tlLiGb///5HoAA=' | base64 --decode > avm1.swf
   echo 'Q1dTDdgAAAB4nDWOva4BURRGv2/v7WyVTETkNrdTy6k8AMVQaZXmMtdPJqYwUSk8jregVh1vJBJWsuq1Ro/z9fJD3Hp3fMgwBMm2T4qmqOpNmP/ty1UTjmVVrhof13VVFgfdHRo71bu1/VfFRvqgO+kUpzrN2XIGQwC+smW4OEghQCWUoJBGGEi1kGKaIce7Lqop5oAIIZ0U10uJS1ngd8scUIpaluKzG4ABMwEGMn3PvwAPzh7O' | base64 --decode > abc.swf
   checkMovie() {
@@ -145,7 +145,7 @@ runCommand "rea-installed-check" { nativeBuildInputs = [ jq ]; } ''
   echo 'RldTCl4AAABwAAyAAAB9AAAYAQA4CCkAcAAMgAAAfQABABRktP8AEBXAyASxsK8PHwrwDhPErw8KiDx1EAXD6AyB4EsHiGQeG1B4+cAAigMrADgDAAAAAID/QAAAAA==' | base64 --decode > media.swf
   fromClient "$cli" inspect-artifact media.swf --detail complete --json > media-inventory.json
   fromClient "$cli" extract-artifact media.swf --output-root "$PWD/extracted-media" --json > media-extraction.json
-  fromClient ${nodejs}/bin/node ${./installed-mcp.mjs} ${rea}
+  fromClient ${nodejs}/bin/node ${./installed-mcp.mjs} ${magnt}
   cmp before.json "$config"
   touch "$out"
 ''

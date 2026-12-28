@@ -29,7 +29,7 @@ const expectedRegistration = (profile?: "compact") => ({
   args: command.slice(1),
   ...(profile === undefined
     ? {}
-    : { env: { REA_MCP_INPUT_SCHEMA_PROFILE: profile } }),
+    : { env: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile } }),
 });
 
 const installedHome = async (layout: "default" | "pointer" | "cache") => {
@@ -159,7 +159,7 @@ describe("LM Studio home resolution", () => {
       await mkdir(fallback);
       const original = JSON.stringify({
         mcpServers: {
-          rea: expectedRegistration(),
+          magnt: expectedRegistration(),
           peer: { command: "fixture" },
         },
       });
@@ -173,7 +173,7 @@ describe("LM Studio home resolution", () => {
       expect.soft(client.configPath).toBe(pointer);
       expect.soft(await file.status()).toMatchObject({ state: "unknown" });
       expect
-        .soft(await file.setup({ REA_MCP_INPUT_SCHEMA_PROFILE: "compact" }))
+        .soft(await file.setup({ MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" }))
         .toEqual({ status: "failed", reason: "path" });
       expect.soft((await file.uninstall()).status).toBe("failed");
       for (const directory of [cache, fallback]) {
@@ -197,7 +197,7 @@ describe("LM Studio home resolution", () => {
 
 describe("LM Studio registration lifecycle", () => {
   it.each(["default", "pointer", "cache"] as const)(
-    "registers rea with the default input profile in the %s home",
+    "registers magnt with the default input profile in the %s home",
     async (layout) => {
       const { home, directory, file } = await installedHome(layout);
       const pointer = join(home, ".lmstudio-home-pointer");
@@ -208,7 +208,7 @@ describe("LM Studio registration lifecycle", () => {
       expect((await file.setup()).status).toBe("configured");
       expect(
         JSON.parse(await readFile(join(directory, "mcp.json"), "utf8")),
-      ).toEqual({ mcpServers: { rea: expectedRegistration() } });
+      ).toEqual({ mcpServers: { magnt: expectedRegistration() } });
       expect(await file.status()).toMatchObject({
         state: "aligned",
         command,
@@ -221,7 +221,7 @@ describe("LM Studio registration lifecycle", () => {
     },
   );
 
-  it("preserves sibling servers, backs up, is idempotent, and uninstalls only rea", async () => {
+  it("preserves sibling servers, backs up, is idempotent, and uninstalls only magnt", async () => {
     const { client, file } = await installedHome("default");
     const original = `{
   "mcpServers": {
@@ -233,13 +233,13 @@ describe("LM Studio registration lifecycle", () => {
 
     expect(await file.setup()).toEqual({
       status: "configured",
-      backupPath: `${client.configPath}.rea.backup`,
+      backupPath: `${client.configPath}.magnt.backup`,
     });
     const text = await file.read();
     expect(JSON.parse(text)).toEqual({
       mcpServers: {
         other: { command: "other-server", args: ["--stdio"], cwd: "/srv" },
-        rea: expectedRegistration(),
+        magnt: expectedRegistration(),
       },
     });
     expect(text).not.toContain('"type"');
@@ -263,15 +263,15 @@ describe("LM Studio registration lifecycle", () => {
     const { file } = await installedHome("default");
     await file.write(
       JSON.stringify({
-        mcpServers: { rea: { command: command[0], args: command.slice(1) } },
+        mcpServers: { magnt: { command: command[0], args: command.slice(1) } },
       }),
     );
     expect(await file.status()).toMatchObject({ state: "aligned" });
 
     expect(
-      (await file.setup({ REA_MCP_INPUT_SCHEMA_PROFILE: "compact" })).status,
+      (await file.setup({ MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" })).status,
     ).toBe("configured");
-    expect(JSON.parse(await file.read()).mcpServers.rea).toEqual(
+    expect(JSON.parse(await file.read()).mcpServers.magnt).toEqual(
       expectedRegistration("compact"),
     );
     expect(await file.setup()).toEqual({

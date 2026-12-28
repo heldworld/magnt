@@ -43,7 +43,7 @@ it("retains BEAM import identity after filtering a module and paging a large nam
   const { session, client } = await connectRetainedFacts();
   const parent = createEvidence(
     { ...artifact, format: "file" },
-    { id: "rea-workflow", name: "REA workflow", version: "1" },
+    { id: "rea-workflow", name: "magnt workflow", version: "1" },
     {
       operation: "inspect_erlang_beam",
       parameters: {},

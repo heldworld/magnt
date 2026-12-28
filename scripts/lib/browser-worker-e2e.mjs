@@ -23,7 +23,7 @@ const observationReady = ({ message }) =>
 
 export async function verifyBrowserWorkers(
   executable,
-  entrypoint = fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+  entrypoint = fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
 ) {
   const site = await startWorkerSite();
   let fixture, browser, client, transport, foreignSite, artifacts, commands;
@@ -127,7 +127,7 @@ export async function verifyBrowserWorkers(
     transport = await createOwnedMcpStdioTransport({
       command: process.execPath,
       arguments: [entrypoint, "mcp"],
-      hostEnvironment: { ...process.env, REA_LOG_LEVEL: "silent" },
+      hostEnvironment: { ...process.env, MAGNT_LOG_LEVEL: "silent" },
       expectedCommand: null,
       sweepTokenOwnedProcesses: true,
     });

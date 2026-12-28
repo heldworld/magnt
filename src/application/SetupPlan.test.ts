@@ -46,7 +46,7 @@ it.skipIf(process.platform === "win32")(
     const home = pathInside(workspace.root, ".");
     const entrypoint = CURRENT_ENTRYPOINT_PATH;
     if (entrypoint === undefined)
-      throw new Error("Missing current REA entrypoint");
+      throw new Error("Missing current magnt entrypoint");
     const alias = pathInside(workspace.root, "alias.mjs");
     await symlink(symlinkTarget(entrypoint), alias);
     await mkdir(pathInside(workspace.root, ".cursor"));
@@ -55,7 +55,7 @@ it.skipIf(process.platform === "win32")(
       configPath,
       JSON.stringify({
         mcpServers: {
-          rea: { command: process.execPath, args: [alias, "mcp"] },
+          magnt: { command: process.execPath, args: [alias, "mcp"] },
         },
       }),
     );
@@ -109,7 +109,7 @@ it.each([
   },
   {
     settings: {},
-    launcher: { command: "./rea", args: ["mcp"] },
+    launcher: { command: "./magnt", args: ["mcp"] },
     state: "unknown",
     identity: "unknown",
     status: "unknown",
@@ -131,7 +131,7 @@ it.each([
     await mkdir(pathInside(workspace.root, ".cursor"));
     await writeFile(
       configPath,
-      JSON.stringify({ mcpServers: { rea: { ...launcher, ...settings } } }),
+      JSON.stringify({ mcpServers: { magnt: { ...launcher, ...settings } } }),
     );
     const registrations = await readClientRegistrationStatuses(
       home,

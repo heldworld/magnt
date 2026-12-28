@@ -1,7 +1,7 @@
 import { once } from "node:events";
 
 const readerClosed = once(process.stdin, "data");
-const expected = Number(process.env.REA_TEST_DOCUMENT_BYTES);
+const expected = Number(process.env.MAGNT_TEST_DOCUMENT_BYTES);
 let sent = 0;
 function afterBytes(length, callback) {
   sent += length;

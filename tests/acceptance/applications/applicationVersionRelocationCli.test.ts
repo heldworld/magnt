@@ -23,7 +23,7 @@ cliTest(
       );
       const response = await cli.run({
         arguments: ["analyze-javascript-application", application, "--json"],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(response.exitCode, response.stderr).toBe(0);
       versions.push(parseEvidence(response.json));
@@ -108,7 +108,7 @@ cliTest(
       );
       const run = await cli.run({
         arguments: ["analyze-javascript-application", application, "--json"],
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(run.exitCode, run.stderr).toBe(0);
       versions.push(parseEvidence(run.json));

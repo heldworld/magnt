@@ -1,4 +1,4 @@
-#ifdef REA_ARM_V5TEJ
+#ifdef MAGNT_ARM_V5TEJ
 __asm__(".eabi_attribute 6, 5");
 #endif
 
@@ -7,7 +7,7 @@ unsigned int rea_arm_compatibility(unsigned int value)
     return value * 3u + 7u;
 }
 
-#ifdef REA_ARM_HARDWARE_DIVIDE
+#ifdef MAGNT_ARM_HARDWARE_DIVIDE
 __attribute__((target("arm"))) int rea_arm_divide(int value, int divisor)
 {
     return value / divisor;

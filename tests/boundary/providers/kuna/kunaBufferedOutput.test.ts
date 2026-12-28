@@ -63,8 +63,8 @@ ${mode === "invalid" || mode === "invalid-long" ? `if (process.argv[2] === ${JSO
     availableArchitectures: ["x86_64"],
   };
   const provider = new KunaProvider({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
   });
   onTestFinished(async () => {
     const closed = await provider.closeOwnedResources();

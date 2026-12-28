@@ -41,7 +41,7 @@ const connectTraceSession = async (
   expect(opened.ok).toBe(true);
   const server = createServer(
     { kind: "session", session },
-    { environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
+    { environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
   );
   return connectFixtureClient(
     server,

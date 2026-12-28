@@ -329,7 +329,7 @@ it("grades the first valid state part with the same view admission as the host w
   expect(invalid.first_error).toMatch(/returned no state views/u);
 });
 
-it("evaluates every kind of file check without computer-exec as REA does", async () => {
+it("evaluates every kind of file check without computer-exec as magnt does", async () => {
   const checks: DesktopTaskCheck[] = CHECK_CASES.map(([check], index) => ({
     ...check,
     id: `check-${String(index + 1)}`,
@@ -367,7 +367,7 @@ it.each([
   ["\u2003", true],
   ["\u200b", false],
 ] as const)(
-  "grades numeric padding %j with the same trimming as REA",
+  "grades numeric padding %j with the same trimming as magnt",
   async (padding, expected) => {
     const file = "Documents/measurement.json";
     const checks: DesktopTaskCheck[] = [
@@ -428,7 +428,7 @@ it.each([
 );
 
 it.each([64, 350, 490])(
-  "grades nested XML selector text at depth %i like REA",
+  "grades nested XML selector text at depth %i like magnt",
   async (depth) => {
     const file = "Documents/deep.xml";
     const xml =
@@ -571,7 +571,7 @@ const READERS: readonly DesktopTaskReader[] = [
   {
     id: "objects",
     file: "Documents/scene.blend",
-    argv: ["blender", "-b", "{file}", "--python-expr", "print('REA {}')"],
+    argv: ["blender", "-b", "{file}", "--python-expr", "print('magnt {}')"],
     output: "json",
     timeout_s: 20,
   },
@@ -690,7 +690,7 @@ it("sends large reader input in the same bounded arguments as the witness", asyn
   ).toBe(true);
 });
 
-it("reads each reader's view through the computer's computer-exec and grades it as REA does", async () => {
+it("reads each reader's view through the computer's computer-exec and grades it as magnt does", async () => {
   const output = await runVerifier(READER_CHECKS, [[0, CHECK_VIEWS]], [], {
     readers: READERS,
     answers: ANSWERS,
@@ -856,7 +856,7 @@ it.each([
   [{ exec: false }, "offers no urn:agentenv:computer-exec/v1"],
   [
     { answers: { ...ANSWERS, layers: "Traceback (most recent call last)\n" } },
-    "REA's reader runner",
+    "magnt's reader runner",
   ],
 ])(
   "raises rather than grading when the readers cannot be run (%j)",

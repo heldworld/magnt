@@ -82,7 +82,7 @@ it.each(["Ghidra", "Hopper"] as const)(
     );
     const invocation = projectAnalysisError(refusal, "invocation");
     expect(invocation.remediation.action).toContain(
-      "REA_BRIDGE_MAX_REPLY_BYTES",
+      "MAGNT_BRIDGE_MAX_REPLY_BYTES",
     );
     expect(invocation.remediation.action).toContain(
       "Start a new provider session",

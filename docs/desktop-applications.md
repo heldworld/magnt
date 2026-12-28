@@ -96,7 +96,7 @@ Larger results can return a summary with `delivery` metadata. Pass
 a bundle and return a compact summary, run this command.
 
 ```bash
-rea inspect-desktop-application /artifacts/MyApplication \
+magnt inspect-desktop-application /artifacts/MyApplication \
   --detail summary --evidence_output /reports/application.evidence.json --json
 ```
 
@@ -189,7 +189,7 @@ For a standalone Godot pack, the directory scan needs 20 bytes to read
 at 19 bytes can therefore yield no Godot candidate. At 20 bytes, a
 version 2 prefix for Godot 4.2.0 yields a `godot-pck-header` fact and an
 `open_binary` probe with `application` priority. That prefix still lacks
-the pack directory. Running [`rea inspect-artifact demo.pck`](godot-pck.md)
+the pack directory. Running [`magnt inspect-artifact demo.pck`](godot-pck.md)
 on it reports `unsupported_target` with `details.failure_kind: "truncated"`.
 
 For `.deps.json` manifests, `inspect_desktop_application` parses the manifest
@@ -208,13 +208,13 @@ and `runtimeTargets` sections). To look up a DLL, select the
 targets. Each match reports the asset path and library key as declared,
 including keys for project assemblies.
 
-REA reads the target name from either a string `runtimeTarget` or an
+magnt reads the target name from either a string `runtimeTarget` or an
 object's `runtimeTarget.name`. For example, `"runtimeTarget": "net6.0"`
 and `"runtimeTarget": {"name": "net6.0"}` both yield `runtime_target`
 of `"net6.0"`.
 
 In `runtimeTargets`, .NET uses the file name `_._` to mark an empty
-runtime or native asset group. REA omits these placeholders from `assets`.
+runtime or native asset group. magnt omits these placeholders from `assets`.
 For example, `runtime/win/native/_._` contributes no native file. A missing
 or unknown `assetType` still produces a diagnostic.
 

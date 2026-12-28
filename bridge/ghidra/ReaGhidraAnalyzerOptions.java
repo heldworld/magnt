@@ -21,8 +21,8 @@ import ghidra.framework.options.Options;
 import ghidra.program.model.listing.Program;
 
 public final class ReaGhidraAnalyzerOptions extends HeadlessScript {
-    static final String REPORT_OPTION = "REA analyzer options";
-    private static final String SETTING = "REA_GHIDRA_ANALYZER_OPTIONS";
+    static final String REPORT_OPTION = "magnt analyzer options";
+    private static final String SETTING = "MAGNT_GHIDRA_ANALYZER_OPTIONS";
     private static final String FORMAT = "rea-ghidra-analyzer-options-v1";
     private static final Pattern DECIMAL = Pattern.compile("-?[0-9]+");
     private static final int ENUM_NAMES_SHOWN = 32;
@@ -105,7 +105,7 @@ public final class ReaGhidraAnalyzerOptions extends HeadlessScript {
         result.addProperty("format", FORMAT);
         result.add("options", report);
         currentProgram.getOptions(Program.PROGRAM_INFO).setString(REPORT_OPTION, result.toString());
-        println("REA analyzer options: " + result);
+        println("magnt analyzer options: " + result);
     }
 
     private static List<Entry> readEntries(Path path) throws Exception {
@@ -161,7 +161,7 @@ public final class ReaGhidraAnalyzerOptions extends HeadlessScript {
                     return enumConstant(entry, value, options);
                 default:
                     throw rejected("sets " + entry.label() + ", an option of type " + type.name() +
-                        ", which REA cannot set");
+                        ", which magnt cannot set");
             }
         } catch (ArithmeticException outOfRange) {
         }
@@ -173,7 +173,7 @@ public final class ReaGhidraAnalyzerOptions extends HeadlessScript {
         Object current = options.getObject(entry.path(), null);
         if (!(current instanceof Enum<?> constant)) {
             throw rejected("sets " + entry.label() +
-                ", an option of type ENUM_TYPE without a current value, which REA cannot set");
+                ", an option of type ENUM_TYPE without a current value, which magnt cannot set");
         }
         Object[] constants = constant.getDeclaringClass().getEnumConstants();
         if (value.isString()) {

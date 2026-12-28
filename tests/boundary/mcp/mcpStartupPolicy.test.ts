@@ -37,7 +37,7 @@ const expectPhaseText = (text: string, budget: McpPhaseBudget) => {
   expect(text).toContain(`default ${String(budget.defaultMilliseconds)} ms`);
   expect(text).toContain(`floor ${String(budget.floorMilliseconds)} ms`);
   expect(text).toContain(`maximum ${String(budget.maximumMilliseconds)} ms`);
-  expect(text).toContain("then restart REA");
+  expect(text).toContain("then restart magnt");
 };
 
 const expectThrownBudget = async (
@@ -60,7 +60,7 @@ describe("MCP startup policy", () => {
       "Codex startup_timeout_sec of 30 seconds is client guidance",
     );
     expect(doctor).toContain(
-      "REA does not enforce that figure as this deadline",
+      "magnt does not enforce that figure as this deadline",
     );
   });
 
@@ -76,9 +76,9 @@ describe("MCP startup policy", () => {
   it("profiles unique file-backed ESM modules without retaining paths", () => {
     const collector = createEsmModuleProfileCollector();
     collector.append(
-      "ESM 1: Storing file:///opt/node_modules/rea-agents/dist/main.js\n" +
-        "ESM 1: Translating StandardModule file:///opt/node_modules/rea-agents/dist/main.js\n" +
-        "ESM 1: Storing file:///opt/rea/node_modules/zod/index.js",
+      "ESM 1: Storing file:///opt/node_modules/magnt/dist/main.js\n" +
+        "ESM 1: Translating StandardModule file:///opt/node_modules/magnt/dist/main.js\n" +
+        "ESM 1: Storing file:///opt/magnt/node_modules/zod/index.js",
     );
 
     expect(collector.result()).toEqual({
@@ -106,16 +106,18 @@ const probePolicy = (
 ) => {
   const generous = 30_000;
   return resolveMcpStartupBudgets({
-    REA_MCP_INITIALIZE_BUDGET_MS: String(
+    MAGNT_MCP_INITIALIZE_BUDGET_MS: String(
       overrides.initializeBudgetMs ?? generous,
     ),
-    REA_MCP_TOOLS_LIST_BUDGET_MS: String(
+    MAGNT_MCP_TOOLS_LIST_BUDGET_MS: String(
       overrides.toolsListBudgetMs ?? generous,
     ),
-    REA_MCP_FIRST_CATALOG_BUDGET_MS: String(
+    MAGNT_MCP_FIRST_CATALOG_BUDGET_MS: String(
       overrides.firstCatalogBudgetMs ?? generous,
     ),
-    REA_MCP_DOCTOR_DEADLINE_MS: String(overrides.doctorDeadlineMs ?? generous),
+    MAGNT_MCP_DOCTOR_DEADLINE_MS: String(
+      overrides.doctorDeadlineMs ?? generous,
+    ),
   });
 };
 
@@ -138,7 +140,7 @@ it("counts a module once across split and intact UTF-8 writes", async () => {
     const profile = await profileMcpModuleLoading({
       command: process.execPath,
       args: [probeChild],
-      environment: { ...process.env, REA_MCP_PROBE_MODE: "serve" },
+      environment: { ...process.env, MAGNT_MCP_PROBE_MODE: "serve" },
       policy: probePolicy(),
       packageName: "fixture-package",
     });
@@ -157,12 +159,12 @@ it("counts early module lines and keeps late diagnostics from owned probe childr
   };
   const environment = {
     ...process.env,
-    REA_PROCESS_RUN_ID: "fixture-unowned",
-    REA_MCP_PROBE_SPLIT_DIAGNOSTIC: "1",
+    MAGNT_PROCESS_RUN_ID: "fixture-unowned",
+    MAGNT_MCP_PROBE_SPLIT_DIAGNOSTIC: "1",
   };
   const profile = await profileMcpModuleLoading({
     ...probe,
-    environment: { ...environment, REA_MCP_PROBE_MODE: "serve" },
+    environment: { ...environment, MAGNT_MCP_PROBE_MODE: "serve" },
     packageName: "fixture-package",
   });
   expect(profile.unique_package_modules).toBe(1);
@@ -171,7 +173,7 @@ it("counts early module lines and keeps late diagnostics from owned probe childr
   await expect(
     measureMcpStartup({
       ...probe,
-      environment: { ...environment, REA_MCP_PROBE_MODE: "fail" },
+      environment: { ...environment, MAGNT_MCP_PROBE_MODE: "fail" },
     }),
   ).rejects.toThrow("file:///opt/node_modules/fixture-package/café.mjs");
 });
@@ -191,9 +193,9 @@ describe.each([
           command: process.execPath,
           args: [refusalChild],
           environment: {
-            REA_TEST_FAILURE_MODE: mode,
-            REA_TEST_OWNERSHIP_MARKER: ownership,
-            REA_TEST_EXIT_MARKER: exit,
+            MAGNT_TEST_FAILURE_MODE: mode,
+            MAGNT_TEST_OWNERSHIP_MARKER: ownership,
+            MAGNT_TEST_EXIT_MARKER: exit,
           },
           policy: probePolicy(),
           packageName: "fixture-package",
@@ -296,7 +298,7 @@ describe("packaged MCP startup probe failures", () => {
       measureMcpStartup({
         command: process.execPath,
         args: [probeChild],
-        environment: { ...process.env, REA_MCP_PROBE_MODE: "hang" },
+        environment: { ...process.env, MAGNT_MCP_PROBE_MODE: "hang" },
         policy,
       }),
       policy.initialize,
@@ -312,7 +314,7 @@ describe("packaged MCP startup probe failures", () => {
         args: [probeChild],
         environment: {
           ...process.env,
-          REA_MCP_PROBE_MODE: "initialize-then-hang",
+          MAGNT_MCP_PROBE_MODE: "initialize-then-hang",
         },
         policy,
       }),
@@ -325,7 +327,7 @@ describe("packaged MCP startup probe failures", () => {
       await measureMcpStartup({
         command: process.execPath,
         args: [probeChild],
-        environment: { ...process.env, REA_MCP_PROBE_MODE: "fail" },
+        environment: { ...process.env, MAGNT_MCP_PROBE_MODE: "fail" },
         policy: probePolicy(),
       });
       throw new Error("expected the unrelated probe failure");
@@ -345,9 +347,9 @@ describe("packaged MCP startup probe failures", () => {
       profileMcpModuleLoading({
         command: process.execPath,
         args: [probeChild],
-        environment: { ...process.env, REA_MCP_PROBE_MODE: "hang" },
+        environment: { ...process.env, MAGNT_MCP_PROBE_MODE: "hang" },
         policy,
-        packageName: "rea-agents",
+        packageName: "magnt",
       }),
       policy.doctor,
     );
@@ -362,10 +364,10 @@ describe("packaged MCP startup probe failures", () => {
         args: [probeChild],
         environment: {
           ...process.env,
-          REA_MCP_PROBE_MODE: "initialize-then-hang",
+          MAGNT_MCP_PROBE_MODE: "initialize-then-hang",
         },
         policy,
-        packageName: "rea-agents",
+        packageName: "magnt",
       }),
       policy.toolsList,
     );
@@ -380,11 +382,11 @@ describe("packaged MCP startup probe failures", () => {
         args: [probeChild],
         environment: {
           ...process.env,
-          REA_MCP_PROBE_MODE: "refuse-list",
-          REA_MCP_PROBE_ERROR_MESSAGE: message,
+          MAGNT_MCP_PROBE_MODE: "refuse-list",
+          MAGNT_MCP_PROBE_ERROR_MESSAGE: message,
         },
         policy,
-        packageName: "rea-agents",
+        packageName: "magnt",
       }),
     ).rejects.toMatchObject({ code: -32601, message });
   });
@@ -396,18 +398,18 @@ describe("packaged MCP first-catalog budget while a phase is pending", () => {
       "initialize",
       "hang",
       { initializeBudgetMs: MAX_NODE_TIMER_DELAY_MS },
-      "REA_MCP_INITIALIZE_BUDGET_MS",
+      "MAGNT_MCP_INITIALIZE_BUDGET_MS",
     ],
     [
       "tools/list",
       "initialize-then-hang",
       { toolsListBudgetMs: MAX_NODE_TIMER_DELAY_MS },
-      "REA_MCP_TOOLS_LIST_BUDGET_MS",
+      "MAGNT_MCP_TOOLS_LIST_BUDGET_MS",
     ],
   ] as const)(
     "stops a pending %s at the first-catalog budget",
     async (method, mode, phaseOverride, phaseSetting) => {
-      const root = await createTestTempDirectory("rea-mcp-startup-");
+      const root = await createTestTempDirectory("magnt-mcp-startup-");
       const marker = "pending-request";
       const path = join(root, marker);
       const policy = probePolicy({
@@ -446,8 +448,8 @@ describe("packaged MCP first-catalog budget while a phase is pending", () => {
         args: [probeChild],
         environment: {
           ...process.env,
-          REA_MCP_PROBE_MODE: mode,
-          REA_MCP_PROBE_READY_PATH: path,
+          MAGNT_MCP_PROBE_MODE: mode,
+          MAGNT_MCP_PROBE_READY_PATH: path,
         },
         policy,
       });
@@ -474,7 +476,7 @@ describe("packaged MCP first-catalog budget while a phase is pending", () => {
     const measurement = await measureMcpStartup({
       command: process.execPath,
       args: [probeChild],
-      environment: { ...process.env, REA_MCP_PROBE_MODE: "serve" },
+      environment: { ...process.env, MAGNT_MCP_PROBE_MODE: "serve" },
       policy: probePolicy(),
     });
     expect(measurement.listed_tool_count).toBe(0);
@@ -487,7 +489,7 @@ describe("packaged MCP first-catalog budget while a phase is pending", () => {
 it("keeps complete diagnostic lines in a chunk larger than the line budget", () => {
   const collector = createEsmModuleProfileCollector();
   collector.append(
-    "ESM 1: Storing file:///opt/node_modules/rea-agents/main.js\n" +
+    "ESM 1: Storing file:///opt/node_modules/magnt/main.js\n" +
       "x".repeat(2 * 1024 * 1024) +
       "\nESM 2: file:///dep.js",
   );

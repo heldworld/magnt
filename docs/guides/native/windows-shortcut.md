@@ -8,7 +8,7 @@ strings. It reads the file without resolving or executing the target and does
 not require a Windows SDK, COM, or a network.
 
 ```bash
-rea inspect-windows-shortcut /absolute/path/to/shortcut.lnk --json
+magnt inspect-windows-shortcut /absolute/path/to/shortcut.lnk --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -140,7 +140,7 @@ Decoded fixed-size blocks with a mismatched length retain raw payload hashes
 and make coverage partial. Later blocks remain readable when the declared
 block extent fits the file.
 When `HasExpString`, `HasDarwinID`, `HasExpIcon`, or `RunWithShimLayer`
-declares a block, the terminal record lets REA report a missing block and mark
+declares a block, the terminal record lets magnt report a missing block and mark
 coverage partial. If parsing stops before the terminal, an unseen block remains
 unknown.
 

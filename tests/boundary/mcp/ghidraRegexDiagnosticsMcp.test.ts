@@ -27,7 +27,7 @@ it.each(["compact"] as const)(
                 )
               : ok([]),
           ),
-        { environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
+        { environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile } },
       ),
     );
     for (const operation of ["search_strings", "search_procedures"] as const) {

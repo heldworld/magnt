@@ -58,7 +58,7 @@ describe("Hopper launcher failure through the one-shot CLI", () => {
               ...workspace.environment,
               HOPPER_LAUNCHER_PATH: launcherPath,
               HOPPER_LOADER_ARGS_JSON: JSON.stringify(loaderArgs),
-              REA_LOG_LEVEL: "silent",
+              MAGNT_LOG_LEVEL: "silent",
             },
           });
           const retained = RetainedRuntime.safeParse(result.json);

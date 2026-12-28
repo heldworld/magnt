@@ -39,7 +39,7 @@ export const linuxHopperReleaseCacheDirectory = (
             selectedHome ?? homeDirectoryFromEnvironment(environment, "linux"),
             ".cache",
           ),
-        "rea/hopper-releases",
+        "magnt/hopper-releases",
       ),
     );
   } catch (cause: unknown) {

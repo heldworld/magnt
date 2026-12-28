@@ -374,7 +374,7 @@ export class FirmwareProvider implements FirmwareAnalysisPort {
       const target = await this.#files.snapshot(request, root.path, signal);
       const { command: limiter } = await admitLinuxLimiter({
         environment,
-        configurationKey: "REA_FIRMWARE_PRLIMIT_COMMAND",
+        configurationKey: "MAGNT_FIRMWARE_PRLIMIT_COMMAND",
         subject: `running ${engineName}`,
         signal,
         operation: request.operation,

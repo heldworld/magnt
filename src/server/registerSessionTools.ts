@@ -90,7 +90,7 @@ export const registerSessionTools = (
     },
   });
   server.registerCloseHook(() => processResources.close(), {
-    failureMessage: "REA session cleanup failed",
+    failureMessage: "magnt session cleanup failed",
     alwaysAggregate: true,
   });
   server.registerTransportCloseHook(() => {

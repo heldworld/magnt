@@ -175,7 +175,7 @@ describe("YaraXMatchOutputParser refuses output outside yr's record form", () =>
     ["a missing rules list", `{"path":"${TARGET}"}\n`, "record has no rules"],
     [
       "an unknown rule field",
-      record([rule({ namespace: "rea" })]),
+      record([rule({ namespace: "magnt" })]),
       'unknown rule field "namespace"',
     ],
     [

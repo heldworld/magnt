@@ -9,7 +9,7 @@ calls. GCC emits 32/64-bit x86 objects; LLD links ordinary, APS2-only and mixed
 APS2/standard-RELR variants. No multilib C runtime is needed. None of the
 produced shared objects is loaded or executed.
 
-After building REA, run with GCC and an LLD supporting Android packing
+After building magnt, run with GCC and an LLD supporting Android packing
 (qualified with GCC 14.2 and LLD 19.1.7 on Linux):
 
 ```sh
@@ -34,7 +34,7 @@ registration calls. GCC emits 32-bit and 64-bit x86 objects; LLD links each with
 both standard and Android RELR tags. No multilib C runtime is needed, and none
 of these shared objects is loaded or executed.
 
-After building REA, run with GCC and an LLD supporting
+After building magnt, run with GCC and an LLD supporting
 `--use-android-relr-tags` (qualified with GCC 14.2 and LLD 19.1.7 on Linux):
 
 ```sh
@@ -47,7 +47,7 @@ checks JNI names/descriptors/function values and slot locations, then runs the
 public `inspect-native-initializers` CLI and compares its constructor address
 with the source symbol. It verifies all input digests remain unchanged and
 removes its temporary objects and libraries. `--runtime-root /path/to/checkout`
-selects another built REA revision for a baseline comparison. This qualifies
+selects another built magnt revision for a baseline comparison. This qualifies
 both wire encodings on x86, not Android loading or ARM execution.
 
 ## Android NDK source fixture
@@ -127,7 +127,7 @@ symbolic table pointers unknown rather than treating them as absent.
 
 ## Independent evidence and limits
 
-`oracle.py` imports no REA parser. For these small generated artifacts it reads
+`oracle.py` imports no magnt parser. For these small generated artifacts it reads
 known ELF symbols and source-specified table slots, applies standard relative
 REL/RELA/RELR and APS2 records, checks the exact Modified UTF-8 bytes, and requires each
 function pointer to equal the compiled function symbol inside executable PT_LOAD.
@@ -159,7 +159,7 @@ would be a different negative case.
 
 ## Public workflow checker
 
-After building REA and selecting the existing JADX MCP JAR, the maintained
+After building magnt and selecting the existing JADX MCP JAR, the maintained
 [public MCP checker](../../../support/analysis-efficiency/android-jni.mjs) accepts
 the generated `full-expectations.json`. Run it under the same external resource
 supervisor; it does not rebuild fixtures or run target code.

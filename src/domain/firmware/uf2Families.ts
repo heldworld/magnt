@@ -1,10 +1,10 @@
 /**
- * UF2 family IDs that REA names, copied from Microsoft's registry
+ * UF2 family IDs that magnt names, copied from Microsoft's registry
  * `utils/uf2families.json` at microsoft/uf2
  * `cf3bd7f9c274b949528f8cd6a19eef2502a687d2` (2026-01-26, MIT licence; file
  * SHA-256 `9d8f561e050507c5909063005cd6f5b157e6fe6db1e8d25b5d9027d57064c194`).
  *
- * The subset covers the families named by REA's embedded work. The Espressif
+ * The subset covers the families named by magnt's embedded work. The Espressif
  * IDs equal esptool v4.12.0 and v5.6.0 `UF2_FAMILY_ID` values. Any other ID is
  * reported by value only; a missing name never means an unknown family is
  * invalid.

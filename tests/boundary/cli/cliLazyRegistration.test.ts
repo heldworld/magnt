@@ -28,8 +28,8 @@ import {
 import { serveInProcessCli } from "../../support/cli/serveInProcessCli.js";
 
 const ENVIRONMENT = { PATH: process.env.PATH };
-const COMPLETE_CLI_IMPORT = "REA_TEST_CLI_ENTRY_RESOLVED";
-const RESULT_OUTPUT_IMPORT = "REA_TEST_CLI_RESULT_OUTPUT_RESOLVED";
+const COMPLETE_CLI_IMPORT = "MAGNT_TEST_CLI_ENTRY_RESOLVED";
+const RESULT_OUTPUT_IMPORT = "MAGNT_TEST_CLI_RESULT_OUTPUT_RESOLVED";
 const monitorCompleteCli = (recording?: Readonly<Record<string, string>>) =>
   `data:text/javascript,${encodeURIComponent(`
 import { registerHooks } from "node:module";
@@ -123,7 +123,7 @@ describe("lazy CLI registration", () => {
       for (const path of topLevelNames(alone)) {
         const page = await help(alone, path);
         expect(page.exitCode, path).toBe(0);
-        expect(page.stdout, path).toContain(`Usage: rea ${path}`);
+        expect(page.stdout, path).toContain(`Usage: magnt ${path}`);
         expect(page, path).toEqual(await help(complete, path));
       }
     }
@@ -156,7 +156,7 @@ describe("lazy CLI execution", () => {
           process.execPath,
           [
             `--import=${monitorCompleteCli()}`,
-            join("scripts", "rea.mjs"),
+            join("scripts", "magnt.mjs"),
             ...arguments_,
           ],
           {
@@ -190,7 +190,7 @@ describe("lazy CLI execution", () => {
         error: { code: "MCP_MODE_REMOVED" },
         meta: {
           command: "doctor",
-          cta: { commands: [{ command: "rea mcp" }] },
+          cta: { commands: [{ command: "magnt mcp" }] },
         },
       });
       expect(retired.stderr).not.toContain(COMPLETE_CLI_IMPORT);
@@ -205,7 +205,7 @@ describe("lazy CLI execution", () => {
       const home = await createTestTempDirectory("rea-cli-stale-recording-");
       const result = await processes.run(
         process.execPath,
-        [`--import=${hook}`, join("scripts", "rea.mjs"), name, "--json"],
+        [`--import=${hook}`, join("scripts", "magnt.mjs"), name, "--json"],
         {
           env: { ...ENVIRONMENT, HOME: home, NODE_COMPILE_CACHE: compileCache },
         },
@@ -243,7 +243,7 @@ describe("lazy CLI execution", () => {
               process.execPath,
               [
                 `--import=${monitorCompleteCli()}`,
-                join("scripts", "rea.mjs"),
+                join("scripts", "magnt.mjs"),
                 ...invocation(name),
               ],
               {
@@ -284,7 +284,7 @@ interface LazyDiscoveryCase {
 }
 
 const assertScopedHelp = (stdout: string): void => {
-  expect(stdout).toContain("Usage: rea list-cutter-sessions");
+  expect(stdout).toContain("Usage: magnt list-cutter-sessions");
   expect(stdout).not.toContain("\nCommands:\n");
 };
 
@@ -293,15 +293,15 @@ const assertRootHelp = (stdout: string): void => {
 };
 
 const llmsCommandRows = (stdout: string): readonly string[] =>
-  stdout.split("\n").filter((line) => line.startsWith("| `rea "));
+  stdout.split("\n").filter((line) => line.startsWith("| `magnt "));
 
 const assertRootIndex = (stdout: string): void => {
-  expect(stdout).toContain("`rea inspect-keyed-archive <path> [archive]`");
-  expect(stdout).toContain("`rea demangle-swift <path> <symbols...>`");
+  expect(stdout).toContain("`magnt inspect-keyed-archive <path> [archive]`");
+  expect(stdout).toContain("`magnt demangle-swift <path> <symbols...>`");
 };
 
 const ROOT_DISCOVERY_CASES: readonly LazyDiscoveryCase[] = [
-  { label: "bare rea", arguments: [], assertOutput: assertRootHelp },
+  { label: "bare magnt", arguments: [], assertOutput: assertRootHelp },
   { label: "--help", arguments: ["--help"], assertOutput: assertRootHelp },
   { label: "-h", arguments: ["-h"], assertOutput: assertRootHelp },
   {
@@ -391,21 +391,21 @@ const LAZY_DISCOVERY_CASES: readonly LazyDiscoveryCase[] = [
     label: "builtin completions --help",
     arguments: ["completions", "--help"],
     assertOutput: (stdout) => {
-      expect(stdout).toContain("Usage: rea completions");
+      expect(stdout).toContain("Usage: magnt completions");
     },
   },
   {
     label: "Zsh completion script",
     arguments: ["completions", "zsh"],
     assertOutput: (stdout) => {
-      expect(stdout).toContain("#compdef rea");
+      expect(stdout).toContain("#compdef magnt");
     },
   },
   {
     label: "MCP help",
     arguments: ["mcp", "--help"],
     assertOutput: (stdout) => {
-      expect(stdout).toContain("Usage: rea mcp <command>");
+      expect(stdout).toContain("Usage: magnt mcp <command>");
       expect(stdout).toContain("doctor");
     },
   },
@@ -437,8 +437,8 @@ const LAZY_DISCOVERY_CASES: readonly LazyDiscoveryCase[] = [
     assertOutput: (stdout) => {
       const headings = stdout
         .split("\n")
-        .filter((line) => line.startsWith("# rea "));
-      expect(headings).toEqual(["# rea list-cutter-sessions"]);
+        .filter((line) => line.startsWith("# magnt "));
+      expect(headings).toEqual(["# magnt list-cutter-sessions"]);
     },
   },
 ];
@@ -450,7 +450,7 @@ const SCOPED_INDEX_CASES: readonly LazyDiscoveryCase[] = [
     assertOutput: (stdout) => {
       const rows = llmsCommandRows(stdout);
       expect(rows).toHaveLength(1);
-      expect(rows[0]).toContain("`rea list-cutter-sessions`");
+      expect(rows[0]).toContain("`magnt list-cutter-sessions`");
     },
   },
   {
@@ -488,7 +488,7 @@ const SCOPED_INDEX_CASES: readonly LazyDiscoveryCase[] = [
   },
   {
     label: "prefixed MCP --llms",
-    arguments: ["rea", "mcp", "--llms"],
+    arguments: ["magnt", "mcp", "--llms"],
     assertOutput: assertRootIndex,
   },
 ];
@@ -508,7 +508,7 @@ const runMonitoredDiscoveryCli = (
     process.execPath,
     [
       `--import=${monitorCompleteCli(options.recording)}`,
-      join("scripts", "rea.mjs"),
+      join("scripts", "magnt.mjs"),
       ...cliArguments,
     ],
     {
@@ -567,7 +567,7 @@ describe("lazy CLI discovery", () => {
       const home = await createTestTempDirectory("rea-cli-completion-");
       const result = await runMonitoredDiscoveryCli(
         processes,
-        ["--", "rea", ...words],
+        ["--", "magnt", ...words],
         { home, compileCache, completionIndex: index },
       );
       expect(result.exitCode, result.stderr).toBe(0);
@@ -580,7 +580,7 @@ describe("lazy CLI discovery", () => {
     "keeps command descriptions and builtins in root completion with or without recorded rows",
     async ({ processes }) => {
       const home = await createTestTempDirectory("rea-root-completion-");
-      const args = ["--", "rea", ""];
+      const args = ["--", "magnt", ""];
       const options = { home, compileCache, completionIndex: 1, shell: "zsh" };
       const recorded = await runMonitoredDiscoveryCli(processes, args, options);
       const fallback = await runMonitoredDiscoveryCli(processes, args, {

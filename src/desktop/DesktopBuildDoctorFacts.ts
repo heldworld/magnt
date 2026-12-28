@@ -53,7 +53,7 @@ export const readDesktopBuildFacts = async (
   const { environment } = input;
   const docker = await settingCommand(
     environment,
-    "REA_DOCKER_COMMAND",
+    "MAGNT_DOCKER_COMMAND",
     "docker",
   );
   const daemon =
@@ -62,7 +62,7 @@ export const readDesktopBuildFacts = async (
       : ({ status: "unchecked" } as const);
   const agentEnv = await settingCommand(
     environment,
-    "REA_AGENT_ENV_COMMAND",
+    "MAGNT_AGENT_ENV_COMMAND",
     "agent-env",
   );
   const versions = new Map<string, Promise<string | undefined>>();
@@ -76,7 +76,7 @@ export const readDesktopBuildFacts = async (
   const archive = await archiveFact(input, async () =>
     agentEnv.status === "found"
       ? agentEnvInterpreter(
-          { ...input.environment, REA_AGENT_ENV_COMMAND: agentEnv.path },
+          { ...input.environment, MAGNT_AGENT_ENV_COMMAND: agentEnv.path },
           "desktop_build_doctor",
           input.resources,
         ).catch((cause: unknown) => {
@@ -95,16 +95,16 @@ export const readDesktopBuildFacts = async (
       : command.status === "found"
         ? command.path
         : undefined;
-  const selectedDocker = chosenCommand("REA_DOCKER_COMMAND", docker);
-  const selectedAgentEnv = chosenCommand("REA_AGENT_ENV_COMMAND", agentEnv);
+  const selectedDocker = chosenCommand("MAGNT_DOCKER_COMMAND", docker);
+  const selectedAgentEnv = chosenCommand("MAGNT_AGENT_ENV_COMMAND", agentEnv);
   const selectedSettings: Partial<Record<BuildComputerSetting, string>> = {
     ...(selectedDocker === undefined
       ? {}
-      : { REA_DOCKER_COMMAND: selectedDocker }),
+      : { MAGNT_DOCKER_COMMAND: selectedDocker }),
     ...(selectedAgentEnv === undefined
       ? {}
-      : { REA_AGENT_ENV_COMMAND: selectedAgentEnv }),
-    REA_BUILD_COMPUTER_REA_ARCHIVE: archive.path,
+      : { MAGNT_AGENT_ENV_COMMAND: selectedAgentEnv }),
+    MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: archive.path,
   };
   return {
     ps: await psFact(input),
@@ -260,7 +260,7 @@ const archiveFact = async (
   input: DesktopBuildFactsInput,
   pythonForArchive: () => Promise<string | undefined>,
 ): Promise<DesktopBuildFacts["archive"]> => {
-  const selected = input.environment.REA_BUILD_COMPUTER_REA_ARCHIVE;
+  const selected = input.environment.MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE;
   const source =
     selected === undefined || selected === "" ? "cache" : "environment";
   const path =
@@ -277,7 +277,7 @@ const archiveFact = async (
           path,
           source,
           status: "unknown",
-          detail: `REA could not inspect ${path}: ${errorMessage(cause)}`,
+          detail: `magnt could not inspect ${path}: ${errorMessage(cause)}`,
         };
   }
   const python = await pythonForArchive();
@@ -286,7 +286,7 @@ const archiveFact = async (
       path,
       source,
       status: "unknown",
-      detail: `REA could not identify the selected runner's Python to inspect ${path}.`,
+      detail: `magnt could not identify the selected runner's Python to inspect ${path}.`,
     };
   const packed = await attempt(input, python, [
     "-I",
@@ -299,7 +299,7 @@ const archiveFact = async (
       path,
       source,
       status: "unknown",
-      detail: `REA could not inspect ${path}: ${packed.reason}`,
+      detail: `magnt could not inspect ${path}: ${packed.reason}`,
     };
   const parsed = safeParseJson(packed.stdout);
   const observation = parsed.ok
@@ -311,7 +311,7 @@ const archiveFact = async (
       path,
       source,
       status: "invalid",
-      detail: `${version === null ? path : `${path} declares REA ${version}`}. ${problem}`,
+      detail: `${version === null ? path : `${path} declares magnt ${version}`}. ${problem}`,
     };
   }
   const version =
@@ -323,13 +323,13 @@ const archiveFact = async (
           path,
           source,
           status: "unknown",
-          detail: `REA could not identify the version of the runnable archive ${path}.`,
+          detail: `magnt could not identify the version of the runnable archive ${path}.`,
         }
       : {
           path,
           source,
           status: "stale",
-          detail: `${path} holds REA ${version}; this is REA ${PRODUCT_IDENTITY.packageVersion}.`,
+          detail: `${path} holds magnt ${version}; this is magnt ${PRODUCT_IDENTITY.packageVersion}.`,
         };
 };
 
@@ -363,7 +363,7 @@ const registrationFacts = async (
     considered.map(async (client) => {
       const status = registered.find((entry) => entry.client === client);
       const values = status === undefined ? undefined : recorded.get(client);
-      const recordedRunner = values?.get("REA_AGENT_ENV_COMMAND");
+      const recordedRunner = values?.get("MAGNT_AGENT_ENV_COMMAND");
       const effectiveRunner =
         recordedRunner === undefined
           ? undefined
@@ -396,15 +396,15 @@ const registrationFacts = async (
       }
       const differing = (status?.provider_settings?.differing ?? []).filter(
         (name) =>
-          name !== "REA_AGENT_ENV_COMMAND" ||
+          name !== "MAGNT_AGENT_ENV_COMMAND" ||
           recordedRunner !== "" ||
           effectiveRunner === undefined ||
-          effectiveRunner !== selectedSettings.REA_AGENT_ENV_COMMAND,
+          effectiveRunner !== selectedSettings.MAGNT_AGENT_ENV_COMMAND,
       );
       const compared: string[] = [];
       const unchecked: string[] = [];
       for (const name of differing) {
-        if (name === "REA_AGENT_ENV_COMMAND") {
+        if (name === "MAGNT_AGENT_ENV_COMMAND") {
           if (runner !== undefined) compared.push(name);
           else unchecked.push(name);
           continue;
@@ -415,7 +415,7 @@ const registrationFacts = async (
           continue;
         }
         const environment = { ...input.environment, [name]: value };
-        if (name === "REA_DOCKER_COMMAND") {
+        if (name === "MAGNT_DOCKER_COMMAND") {
           const command = await settingCommand(environment, name, "docker");
           if (command.status !== "found") compared.push(name);
           else if (
@@ -423,14 +423,17 @@ const registrationFacts = async (
               .status !== "reachable"
           )
             unchecked.push(name);
-        } else if (name === "REA_BUILD_COMPUTER_REA_ARCHIVE") {
+        } else if (name === "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE") {
           const archive = await archiveFact(
             { ...input, environment },
             async () =>
               effectiveRunner === undefined || runner?.status === "invalid"
                 ? undefined
                 : agentEnvInterpreter(
-                    { ...environment, REA_AGENT_ENV_COMMAND: effectiveRunner },
+                    {
+                      ...environment,
+                      MAGNT_AGENT_ENV_COMMAND: effectiveRunner,
+                    },
                     "desktop_build_doctor",
                     input.resources,
                   ).catch((cause: unknown) => {
@@ -533,7 +536,7 @@ const doctorFileCleanupFailure = (
   cleanupPrimary?: AnalysisCancelledError,
 ): ProviderCleanupError => {
   const failure = new ProviderCleanupError(
-    "rea",
+    "magnt",
     resources,
     { reason },
     { operation: "doctor", cause, cleanupPrimary },

@@ -57,7 +57,7 @@ export const ownedFailure = (
 
 export const fixtureCommandRepair = {
   provider: "fixture",
-  setting: "REA_FIXTURE_COMMAND",
+  setting: "MAGNT_FIXTURE_COMMAND",
   remediationAction: "Configure the fixture command.",
 } as const;
 

@@ -7,7 +7,7 @@ signer and X.509 fields those entries carry. It reads the file without
 executing it and does not require a Windows SDK, catalog file, or disassembler.
 
 ```bash
-rea inspect-pe-certificates /absolute/path/to/application.exe --json
+magnt inspect-pe-certificates /absolute/path/to/application.exe --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -52,7 +52,7 @@ For example, inspect a PE32 file whose table contains a type-2 entry
 with one embedded certificate followed by a type-1 entry.
 
 ```sh
-rea inspect-pe-certificates pair.exe --json
+magnt inspect-pe-certificates pair.exe --json
 ```
 
 The report can show complete coverage with two entries examined and
@@ -77,7 +77,7 @@ escaping or RDN reversal, so a name of only single-valued RDNs still places
 
 Each signer reports `unsigned_attribute_oids`: null means the signer has no
 unsigned attributes, and an array lists their types. Evidence that omits the
-field (written before REA 6.9.0) is refused; recreate the observation. Unsigned attribute contents, including nested signatures and timestamp
+field (written before magnt 6.9.0) is refused; recreate the observation. Unsigned attribute contents, including nested signatures and timestamp
 tokens, are not decoded; their presence makes coverage partial and adds a
 limitation. Certificate and signer counts refer to the outer SignedData.
 
@@ -103,8 +103,8 @@ reader hashed the file before refusal.
 The distinction is visible in the CLI result:
 
 ```sh
-rea inspect-pe-certificates /artifacts/not-pe.bin --json
-rea inspect-pe-certificates /artifacts/truncated-mz.exe --json
+magnt inspect-pe-certificates /artifacts/not-pe.bin --json
+magnt inspect-pe-certificates /artifacts/truncated-mz.exe --json
 ```
 
 The first reports `unrecognized`; the second reports `truncated`.

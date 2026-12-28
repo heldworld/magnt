@@ -294,9 +294,9 @@ const connect = async (
     serverOptions: {
       environment: {
         ...process.env,
-        REA_MCP_MAX_INPUT_ELEMENTS:
+        MAGNT_MCP_MAX_INPUT_ELEMENTS:
           maximumInputElements === undefined
-            ? process.env.REA_MCP_MAX_INPUT_ELEMENTS
+            ? process.env.MAGNT_MCP_MAX_INPUT_ELEMENTS
             : String(maximumInputElements),
       },
       ...(binaryLayout === undefined ? {} : { binaryLayout }),
@@ -1392,7 +1392,7 @@ it("discovers an oversized native dossier by exact metadata and reads its retain
     "get_evidence_bundle and detail: summary",
   );
   expect(broadError.remediation?.action).toContain(
-    "REA_MCP_MAX_RESPONSE_BYTES",
+    "MAGNT_MCP_MAX_RESPONSE_BYTES",
   );
   const response = await client.callTool({
     name: "get_evidence_bundle",

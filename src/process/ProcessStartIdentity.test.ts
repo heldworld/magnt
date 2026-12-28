@@ -140,7 +140,7 @@ it.each([
           throw new Error("environment denied");
         if (token === "reused") identity = replacement;
         return {
-          REA_PROCESS_RUN_ID: token === "foreign" ? "another-run" : runId,
+          MAGNT_PROCESS_RUN_ID: token === "foreign" ? "another-run" : runId,
         };
       },
     };

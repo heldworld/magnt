@@ -31,7 +31,7 @@ export function openCodeVerificationEnvironment({
     OPENCODE_DISABLE_AUTOUPDATE: "true",
     OPENCODE_DISABLE_MODELS_FETCH: "true",
     ...(dialect === "v1" ? { OPENCODE_PURE: "true" } : {}),
-    REA_PROCESS_RUN_ID: runId,
+    MAGNT_PROCESS_RUN_ID: runId,
   };
   const clearedNames = new Set([
     "opencode_config",
@@ -44,7 +44,7 @@ export function openCodeVerificationEnvironment({
     if (clearedNames.has(key.toLowerCase())) delete environment[key];
   }
   environment.OPENCODE_CONFIG_DIR = profile;
-  environment.REA_MCP_TOOL_CATALOG_PROFILE = "full";
+  environment.MAGNT_MCP_TOOL_CATALOG_PROFILE = "full";
   return environment;
 }
 

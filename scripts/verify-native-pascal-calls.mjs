@@ -29,17 +29,17 @@ const signalHandlers = Object.fromEntries(
 for (const [signal, handler] of Object.entries(signalHandlers))
   process.on(signal, handler);
 
-const compiler = process.env.REA_VERIFY_FPC_COMMAND;
+const compiler = process.env.MAGNT_VERIFY_FPC_COMMAND;
 if (process.platform !== "darwin" || !isAbsolute(compiler ?? ""))
   throw new Error(
-    "Requires macOS and an absolute caller-selected REA_VERIFY_FPC_COMMAND; build the runtime first.",
+    "Requires macOS and an absolute caller-selected MAGNT_VERIFY_FPC_COMMAND; build the runtime first.",
   );
 const source = fileURLToPath(
   new URL("../tests/conformance/native/calls.pas", import.meta.url),
 );
 const fixtureLines = (await readFile(source, "utf8")).split(/\r?\n/u);
 const callerLines = new Set(
-  ["REA_VERIFY_CALLER_LOOP", "REA_VERIFY_CALLER_CALL"].map((marker) => {
+  ["MAGNT_VERIFY_CALLER_LOOP", "MAGNT_VERIFY_CALLER_CALL"].map((marker) => {
     const matches = fixtureLines.flatMap((line, index) =>
       line.includes(marker) ? [index + 1] : [],
     );

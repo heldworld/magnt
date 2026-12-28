@@ -6,7 +6,7 @@ it. It reads local files on Linux, Windows and macOS. It does not run the app
 and does not need Xcode or `security`.
 
 ```bash
-rea inspect-provisioning-profile /absolute/path/to/App.app --json
+magnt inspect-provisioning-profile /absolute/path/to/App.app --json
 ```
 
 `path` accepts:
@@ -49,7 +49,7 @@ entitlements an app is signed with. An app without a profile returns
 executable and checks each one against the profile. All architectures must be
 signed with the same entitlements. Otherwise `status` is `unknown` and `slices`
 shows what each one has. `status` is also `unknown` when a key is declared more
-than once in the property list REA has to rely on, because readers may keep
+than once in the property list magnt has to rely on, because readers may keep
 different values.
 
 | `result`            | Meaning                                                             |
@@ -63,7 +63,7 @@ different values.
 `unused` lists entitlements that the profile allows and the app does not claim.
 
 `not-in-allowlist` does not prove that the app fails to run. Apple documents
-only part of the entitlements that macOS leaves unrestricted. REA knows the ones
+only part of the entitlements that macOS leaves unrestricted. magnt knows the ones
 in [TN3125](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 and in Apple's App Sandbox and Hardened Runtime pages.
 

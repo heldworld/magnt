@@ -51,7 +51,7 @@ cliTest(
           HOME: root,
           USERPROFILE: root,
           TZ,
-          REA_LOG_LEVEL: "silent",
+          MAGNT_LOG_LEVEL: "silent",
         },
       });
       expect(output.exitCode, output.stderr).toBe(0);

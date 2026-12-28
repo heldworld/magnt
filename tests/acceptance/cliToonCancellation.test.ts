@@ -16,7 +16,7 @@ const gate = async () => {
   if (held) return;
   held = true;
   const released = new Promise(resolve => process.stdin.once("data", resolve));
-  process.stderr.write("REA_TOON_PHASE:${phase}\\n");
+  process.stderr.write("MAGNT_TOON_PHASE:${phase}\\n");
   await released;
   process.stdin.pause();
 };
@@ -82,7 +82,7 @@ workspaceCliTest.skipIf(!["linux", "darwin"].includes(process.platform)).for(
       [
         "--import",
         stagingHook(phase),
-        resolve("scripts/rea.mjs"),
+        resolve("scripts/magnt.mjs"),
         "inspect-managed-artifact",
         target,
       ],
@@ -98,7 +98,7 @@ workspaceCliTest.skipIf(!["linux", "darwin"].includes(process.platform)).for(
     });
     child.stderr.on("data", (chunk: Buffer) => {
       stderr += chunk.toString();
-      if (stderr.includes(`REA_TOON_PHASE:${phase}\n`)) acknowledgePhase();
+      if (stderr.includes(`MAGNT_TOON_PHASE:${phase}\n`)) acknowledgePhase();
     });
     const closed = new Promise<{
       code: number | null;
@@ -119,7 +119,7 @@ workspaceCliTest.skipIf(!["linux", "darwin"].includes(process.platform)).for(
       const result = await closed;
       expect(await readdir(temporary), JSON.stringify(result)).toEqual([]);
       expect(result, stderr).toEqual({ code: status, signal: null });
-      expect(stderr.trim()).toBe(`REA_TOON_PHASE:${phase}`);
+      expect(stderr.trim()).toBe(`MAGNT_TOON_PHASE:${phase}`);
       if (phase === "stage") expect(bytes).toBe(0);
       if (phase === "delivery") {
         expect(bytes).toBeGreaterThan(0);

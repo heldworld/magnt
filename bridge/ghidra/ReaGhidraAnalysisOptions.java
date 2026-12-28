@@ -18,8 +18,8 @@ import ghidra.program.model.listing.Program;
 import ghidra.util.classfinder.ClassSearcher;
 
 public final class ReaGhidraAnalysisOptions extends HeadlessScript {
-    static final String REPORT_OPTION = "REA disabled analyzers";
-    private static final String SETTING = "REA_GHIDRA_DISABLED_ANALYZERS";
+    static final String REPORT_OPTION = "magnt disabled analyzers";
+    private static final String SETTING = "MAGNT_GHIDRA_DISABLED_ANALYZERS";
     private static final int MAX_LIST_BYTES = 8192;
 
     @Override
@@ -89,14 +89,14 @@ public final class ReaGhidraAnalysisOptions extends HeadlessScript {
         report.addProperty("format", "rea-ghidra-disabled-analyzers-v1");
         report.add("analyzers", analyzers);
         currentProgram.getOptions(Program.PROGRAM_INFO).setString(REPORT_OPTION, report.toString());
-        println("REA disabled analyzers: " + report);
+        println("magnt disabled analyzers: " + report);
     }
 
     static IllegalArgumentException rejected(String setting, String constraint) {
         JsonObject rejection = new JsonObject();
         rejection.addProperty("setting", setting);
         rejection.addProperty("constraint", constraint);
-        return new IllegalArgumentException("REA setting rejected: " + rejection);
+        return new IllegalArgumentException("magnt setting rejected: " + rejection);
     }
 
     static Set<String> installedAnalyzerNames() {

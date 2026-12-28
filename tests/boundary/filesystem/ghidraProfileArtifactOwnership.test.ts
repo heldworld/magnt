@@ -65,7 +65,7 @@ const configured = (
   path: string,
   extra: Readonly<Record<string, string>> = {},
 ) => {
-  const result = parseConfig({ REA_GHIDRA_NATIVEAOT_JAR: path, ...extra });
+  const result = parseConfig({ MAGNT_GHIDRA_NATIVEAOT_JAR: path, ...extra });
   if (!result.ok) throw result.error;
   return result.value;
 };
@@ -376,7 +376,7 @@ it("joins whole provider resolution before shutdown and gates the next admission
   const provider = new GhidraProvider(
     configured(jar, {
       GHIDRA_INSTALL_DIR: "/ghidra",
-      REA_GHIDRA_SEED_FILE: seed,
+      MAGNT_GHIDRA_SEED_FILE: seed,
     }),
     silentLogger,
     {},
@@ -605,7 +605,7 @@ it.each(["seed", "extension"] as const)(
           details: {
             settings: [
               {
-                setting: "REA_GHIDRA_SEED_FILE",
+                setting: "MAGNT_GHIDRA_SEED_FILE",
                 constraint: expect.stringContaining("kind must be"),
               },
             ],

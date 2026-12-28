@@ -76,9 +76,9 @@ const fixture = async (
   replyClose.handles = [];
   const environment = snapshotEnvironment(
     {
-      REA_PWNDBG_GDB: process.execPath,
-      REA_PWNDBG_GDBINIT: init,
-      REA_PWNDBG_VENV_PATH: venv,
+      MAGNT_PWNDBG_GDB: process.execPath,
+      MAGNT_PWNDBG_GDBINIT: init,
+      MAGNT_PWNDBG_VENV_PATH: venv,
     },
     process.platform,
   );

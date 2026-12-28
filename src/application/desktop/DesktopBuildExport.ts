@@ -27,7 +27,7 @@ import { jsonValueSchema, type JsonValue } from "../../domain/jsonValue.js";
 import { err, ok, type Result } from "../../domain/result.js";
 import { AGENTENV_PROVIDER } from "../../desktop/AgentEnvProviderIdentity.js";
 import {
-  BUILD_REA_TIMEOUT_S,
+  BUILD_MAGNT_TIMEOUT_S,
   fetchHomeFolder,
 } from "../../desktop/BuildComputerController.js";
 import type { ControlledComputer } from "../../ports/BuildComputerControl.js";
@@ -137,7 +137,7 @@ const secretsRefusal = (
   const found = secrets.filter(({ handle }) => held.has(handle));
   return refused(
     EXPORT,
-    `The bundle holds the secret ${handles.join(", ")} in ${counted(holding.map(({ path }) => redactSecrets(path, found)))}, so REA wrote none of it to ${directory}: no bundle may hold a secret.`,
+    `The bundle holds the secret ${handles.join(", ")} in ${counted(holding.map(({ path }) => redactSecrets(path, found)))}, so magnt wrote none of it to ${directory}: no bundle may hold a secret.`,
     "Keep the secret out of the seed: delete the file that holds it in the app before marking seed, or capture again on a new build computer without it, then export again.",
   );
 };
@@ -356,7 +356,7 @@ export const exportBuild = async (
       }),
     ];
     const timeoutS =
-      BUILD_REA_TIMEOUT_S +
+      BUILD_MAGNT_TIMEOUT_S +
       request.tasks.reduce(
         (total, { task }) =>
           total +

@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 
 const require = createRequire(
-  join(process.argv[2], "lib/node_modules/rea-agents/package.json"),
+  join(process.argv[2], "lib/node_modules/magnt/package.json"),
 );
 const { Client } = require("@modelcontextprotocol/client");
 const { StdioClientTransport } = require("@modelcontextprotocol/client/stdio");
@@ -12,7 +12,7 @@ const { StdioClientTransport } = require("@modelcontextprotocol/client/stdio");
 const json = async (path) => JSON.parse(await readFile(path, "utf8"));
 const occurrences = (result) =>
   result.normalized_result.substeps[0].evidence.normalized_result.occurrences;
-const { command, args } = (await json("before.json")).mcpServers.rea;
+const { command, args } = (await json("before.json")).mcpServers.magnt;
 const client = new Client({ name: "rea-nix-check", version: "1" });
 const call = async (name, input) => {
   const result = await client.callTool({ name, arguments: input });

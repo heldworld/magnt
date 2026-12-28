@@ -101,16 +101,16 @@ for (const path of htmlPages) {
     sourceLinks++;
   }
   for (const destination of page.destinations) {
-    const url = new URL(destination, origin + "/rea/" + route);
+    const url = new URL(destination, origin + "/magnt/" + route);
     if (url.origin !== origin) continue;
     assert.ok(
-      url.pathname.startsWith("/rea/"),
+      url.pathname.startsWith("/magnt/"),
       route + ": local link escaped site base " + destination,
     );
     const key = url.pathname + url.hash;
     if (checked.has(key)) continue;
     checked.add(key);
-    let target = decodeURIComponent(url.pathname.slice("/rea/".length));
+    let target = decodeURIComponent(url.pathname.slice("/magnt/".length));
     if (!target || target.endsWith("/")) target += "index.html";
     else if (!basename(target).includes(".")) target += ".html";
     const physical = resolve(output, target);
@@ -151,7 +151,7 @@ for (const path of htmlPages) {
   }
 }
 function physicalEditSource(page, route) {
-  const prefix = "https://github.com/morluto/rea/edit/main/docs/";
+  const prefix = "https://github.com/heldworld/rea/edit/main/docs/";
   const edit = page.destinations.find((destination) =>
     destination.startsWith(prefix),
   );

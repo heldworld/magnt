@@ -116,7 +116,7 @@ it("keeps IDA configuration for setup without copying transport credentials or c
   });
   expect(inspection.checks[0]?.detail).toContain("no IDA process was launched");
   expect(providerRegistrationEnvironment([inspection])).toEqual({
-    REA_IDA_MCP_CONFIG: path,
+    MAGNT_IDA_MCP_CONFIG: path,
   });
   expect(JSON.stringify(inspection)).not.toContain("fixture-secret");
   await writeFile(path, JSON.stringify({ url: "https://example.com/mcp" }));

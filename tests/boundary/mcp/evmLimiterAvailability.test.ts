@@ -49,8 +49,8 @@ it.runIf(linuxX64)(
     const limiter = join(directory, "missing-prlimit");
     const harness = await connect({
       environment: {
-        REA_EVM_PRLIMIT_COMMAND: limiter,
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+        MAGNT_EVM_PRLIMIT_COMMAND: limiter,
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
       },
     });
     expect(await harness.availability()).toMatchObject({
@@ -72,8 +72,8 @@ it("keeps a caller-injected EVM service independent of the default prlimit prere
   });
   const harness = await connect({
     environment: {
-      REA_EVM_PRLIMIT_COMMAND: limiter,
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+      MAGNT_EVM_PRLIMIT_COMMAND: limiter,
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
     },
     evmInterface: service,
   });

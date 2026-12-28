@@ -35,7 +35,7 @@ import {
   type LinuxResourceLimits,
 } from "./LinuxResourceLimits.js";
 
-export const PRLIMIT_COMMAND_ENV = "REA_TSHARK_PRLIMIT_COMMAND";
+export const PRLIMIT_COMMAND_ENV = "MAGNT_TSHARK_PRLIMIT_COMMAND";
 export const linuxLimiterRemediation = (configurationKey: string): string =>
   `Check that ${configurationKey} (default /usr/bin/prlimit) names an absolute, executable util-linux prlimit.`;
 export const PCAP_LIMITER_REMEDIATION =

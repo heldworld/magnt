@@ -11,7 +11,7 @@ import { withVerifierCleanup } from "../../lib/verifier-cleanup.mjs";
 import { withLoggedVerifierMcpClient } from "../../lib/verifier-mcp-owner.mjs";
 
 const root = resolve(process.argv[2]);
-const entrypoint = resolve("scripts/rea.mjs");
+const entrypoint = resolve("scripts/magnt.mjs");
 const descriptor = "(Ljava/lang/Object;)Ljava/lang/Object;";
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const inProcessCli = createCli();

@@ -18,7 +18,7 @@ const sourceEvidence = (variant: string) =>
     unknownTarget("not-observed"),
     {
       id: "rea-readiness-fixture",
-      name: "REA readiness fixture",
+      name: "magnt readiness fixture",
       version: "1",
     },
     {

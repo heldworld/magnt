@@ -276,7 +276,7 @@ export const admitGhidraLanguageOverride = (
           diagnostics: {
             path,
             oversized_definition_count: catalog.oversizedFiles.length,
-            setting: "REA_GHIDRA_LANGUAGE_ID",
+            setting: "MAGNT_GHIDRA_LANGUAGE_ID",
           },
           ...fixedAllowanceOptions(
             "The Ghidra language-definition read allowance",
@@ -290,10 +290,10 @@ export const admitGhidraLanguageOverride = (
           ),
         },
       );
-    return new ConfigurationError("Invalid REA environment configuration", {
+    return new ConfigurationError("Invalid magnt environment configuration", {
       settings: [
         {
-          setting: "REA_GHIDRA_LANGUAGE_ID",
+          setting: "MAGNT_GHIDRA_LANGUAGE_ID",
           constraint: `is not a language defined by Ghidra ${providerVersion}`,
         },
       ],
@@ -303,10 +303,10 @@ export const admitGhidraLanguageOverride = (
     override.compilerSpecId !== undefined &&
     !language.compilerSpecIds.includes(override.compilerSpecId)
   )
-    return new ConfigurationError("Invalid REA environment configuration", {
+    return new ConfigurationError("Invalid magnt environment configuration", {
       settings: [
         {
-          setting: "REA_GHIDRA_COMPILER_SPEC_ID",
+          setting: "MAGNT_GHIDRA_COMPILER_SPEC_ID",
           constraint: `must be one of the selected language's compiler specs: ${language.compilerSpecIds.join(", ")}`,
         },
       ],

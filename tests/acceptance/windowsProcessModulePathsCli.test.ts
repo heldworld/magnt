@@ -21,15 +21,15 @@ public static class ModulePathAlias {
 }
 '@
 $buffer = New-Object System.Text.StringBuilder 32768
-if ($env:REA_TEST_ALIAS_ACTION -eq 'remove') {
-  if ([ModulePathAlias]::QueryDosDevice($env:REA_TEST_ALIAS_DRIVE, $buffer, $buffer.Capacity) -eq 0 -or $buffer.ToString() -ne $env:REA_TEST_ALIAS_TARGET) {
+if ($env:MAGNT_TEST_ALIAS_ACTION -eq 'remove') {
+  if ([ModulePathAlias]::QueryDosDevice($env:MAGNT_TEST_ALIAS_DRIVE, $buffer, $buffer.Capacity) -eq 0 -or $buffer.ToString() -ne $env:MAGNT_TEST_ALIAS_TARGET) {
     throw 'The test drive alias changed before cleanup'
   }
-  if (-not [ModulePathAlias]::DefineDosDevice(15, $env:REA_TEST_ALIAS_DRIVE, $env:REA_TEST_ALIAS_TARGET)) {
+  if (-not [ModulePathAlias]::DefineDosDevice(15, $env:MAGNT_TEST_ALIAS_DRIVE, $env:MAGNT_TEST_ALIAS_TARGET)) {
     throw 'Could not remove the exact test drive alias'
   }
   [void]$buffer.Clear()
-  if ([ModulePathAlias]::QueryDosDevice($env:REA_TEST_ALIAS_DRIVE, $buffer, $buffer.Capacity) -ne 0 -or [Runtime.InteropServices.Marshal]::GetLastWin32Error() -ne 2) {
+  if ([ModulePathAlias]::QueryDosDevice($env:MAGNT_TEST_ALIAS_DRIVE, $buffer, $buffer.Capacity) -ne 0 -or [Runtime.InteropServices.Marshal]::GetLastWin32Error() -ne 2) {
     throw 'The test drive alias remains after cleanup'
   }
   exit 0
@@ -75,7 +75,7 @@ cliTest.skipIf(process.platform !== "win32" || process.arch !== "x64").for([
           ["-NoProfile", "-NonInteractive", "-Command", driveAliasScript],
           {
             windowsHide: true,
-            env: { ...process.env, REA_TEST_ALIAS_ACTION: "create" },
+            env: { ...process.env, MAGNT_TEST_ALIAS_ACTION: "create" },
           },
         );
         expect(created.exitCode, created.stderr).toBe(0);
@@ -145,9 +145,9 @@ cliTest.skipIf(process.platform !== "win32" || process.arch !== "x64").for([
               windowsHide: true,
               env: {
                 ...process.env,
-                REA_TEST_ALIAS_ACTION: "remove",
-                REA_TEST_ALIAS_DRIVE: alias.drive,
-                REA_TEST_ALIAS_TARGET: alias.target,
+                MAGNT_TEST_ALIAS_ACTION: "remove",
+                MAGNT_TEST_ALIAS_DRIVE: alias.drive,
+                MAGNT_TEST_ALIAS_TARGET: alias.target,
               },
             },
           );

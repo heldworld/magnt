@@ -37,7 +37,7 @@ it("reports descriptor capacity without opening candidates or claiming no live s
   const selectedSession = await descriptor(directory, 1);
   for (let index = 1; index < 257; index += 1) await descriptor(directory, 1);
   const client = new CutterBridgeClient(
-    { REA_CUTTER_BRIDGE_DIR: directory },
+    { MAGNT_CUTTER_BRIDGE_DIR: directory },
     { platform: "linux" },
   );
   const result = await client.listSessions();
@@ -99,7 +99,7 @@ it("bounds simultaneous socket probes while examining every admitted descriptor"
     for (let index = 0; index < 24; index += 1)
       await descriptor(directory, address.port);
     const client = new CutterBridgeClient(
-      { REA_CUTTER_BRIDGE_DIR: directory },
+      { MAGNT_CUTTER_BRIDGE_DIR: directory },
       { platform: "linux" },
     );
     expect((await client.listSessions()).discovery_status).toBe(
@@ -120,7 +120,7 @@ it("rejects expanded authenticated frames before dispatch and retains no cleanup
   const sessionId = await descriptor(directory, 1);
   const service = new CutterBridgeService(
     new CutterBridgeClient(
-      { REA_CUTTER_BRIDGE_DIR: directory },
+      { MAGNT_CUTTER_BRIDGE_DIR: directory },
       { platform: "linux" },
     ),
   );

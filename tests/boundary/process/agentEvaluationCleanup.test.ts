@@ -69,10 +69,10 @@ process.exitCode = 1;
           {
             env: {
               ...process.env,
-              REA_CODEX_CLI: command,
-              REA_AGENT_EVAL_ROOT: parent,
-              REA_AGENT_EVAL_TIMEOUT_MS: "10000",
-              REA_AGENT_EVAL_KEEP_FIXTURES: String(keep),
+              MAGNT_CODEX_CLI: command,
+              MAGNT_AGENT_EVAL_ROOT: parent,
+              MAGNT_AGENT_EVAL_TIMEOUT_MS: "10000",
+              MAGNT_AGENT_EVAL_KEEP_FIXTURES: String(keep),
             },
           },
         );

@@ -1,4 +1,4 @@
-# Testing REA
+# Testing magnt
 
 Use the commands below for local checks. Choose a verification lane based on
 the behavior you changed and the claim you need to support.
@@ -115,7 +115,7 @@ npm run test:changed -- --dry-run
 
 Pass exact repository-relative test file paths to `test:focused`. Each file
 must belong to exactly one project in
-[`scripts/lib/test-projects.mjs`](https://github.com/morluto/rea/blob/main/scripts/lib/test-projects.mjs).
+[`scripts/lib/test-projects.mjs`](https://github.com/heldworld/rea/blob/main/scripts/lib/test-projects.mjs).
 If `test:focused` reports `No test project owns`, it stopped before building
 or running tests. Check the include and exclude patterns for the intended
 project and move the new file to a matching directory.
@@ -185,18 +185,18 @@ TypeScript versions.
 On FreeBSD and other hosts without a Turborepo binary, `npm run build:direct`
 runs the same `metadata:check`, `compile`, and `artifacts:skills` stages
 directly without Turborepo; see
-[FreeBSD and other non-Turborepo source checkouts](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#freebsd-and-other-non-turborepo-source-checkouts).
+[FreeBSD and other non-Turborepo source checkouts](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#freebsd-and-other-non-turborepo-source-checkouts).
 The build also records `dist/mcp-catalog.json` from the canonical SDK
 registrations, including each tool's compact output advertisement, and binds
 it to the runtime with its SHA-256 digest. Target-free stdio MCP startup with
 the default catalog serves those recorded schemas without constructing
-analysis validators. That includes a family limit (`REA_MCP_TOOL_FAMILIES`)
-and `REA_MCP_OUTPUT_SCHEMA_PROFILE=compact` when the catalog contains
+analysis validators. That includes a family limit (`MAGNT_MCP_TOOL_FAMILIES`)
+and `MAGNT_MCP_OUTPUT_SCHEMA_PROFILE=compact` when the catalog contains
 `compactOutputSchemas`. A compact profile whose recorded catalog has no
 compact output schemas falls back to eager composition.
 The internal catalog stores object roots for the SDK's result codec, preserves
 non-object output schemas for legacy wrapping, and retains the complete
-`binary_session` output schema for `rea mcp doctor`.
+`binary_session` output schema for `magnt mcp doctor`.
 The first tool or guided-workflow request materializes the canonical runtime
 on that same SDK server. It preserves the advertised schemas throughout
 materialization. Initial-target, HTTP, and family-scoped hot/cold startup
@@ -242,7 +242,7 @@ for the merged configuration. To scan a directory named `--list` instead, use
 `npm run jscpd -- -- --list`: npm consumes the first `--`, and jscpd treats
 everything after the second as a path.
 Both duplicate commands scan production and test code using the limit in
-[`.jscpd.json`](https://github.com/morluto/rea/blob/main/.jscpd.json).
+[`.jscpd.json`](https://github.com/heldworld/rea/blob/main/.jscpd.json).
 The summary commands preserve checker failures and restore reports from cached
 static tasks. Both lint caches include the website, documentation configuration,
 and experiment code scanned by the checker; a regression compares the actual
@@ -259,9 +259,9 @@ The lint gate treats `no-async-promise-executor`, `no-unreachable`, and
 dead code, and unsafe uses of optional-chain results. `no-unsafe-finally` remains
 a warning because cleanup paths can deliberately throw aggregated failures;
 review whether they preserve the primary failure. Two local rules
-cover narrower observed failures: `rea/no-buffer-deep-equality` flags Vitest
+cover narrower observed failures: `magnt/no-buffer-deep-equality` flags Vitest
 deep comparisons of Buffers from recognized constructors and file reads,
-including simple `const` aliases; `rea/cancellation-cause` requires an explicit
+including simple `const` aliases; `magnt/cancellation-cause` requires an explicit
 cause when a directly checked caller `AbortSignal` is converted to an
 `AnalysisCancelledError`. The rules do not infer arbitrary Buffer types,
 follow indirect cancellation helpers, or prove that an explicit cause equals
@@ -270,7 +270,7 @@ the caller's reason. Keep focused boundary and lifecycle tests for those facts.
 Build a cancellation with `cancelledBy` from `src/domain/analysisErrorCore.ts`.
 Its reason argument is required: an aborted `AbortSignal`, an earlier
 `AnalysisCancelledError`, a `carriedReason(...)` recovered from an inner
-failure, or an `OwnerCancellation` when REA itself closed the work's owner. The
+failure, or an `OwnerCancellation` when magnt itself closed the work's owner. The
 architecture guard rejects a direct `new AnalysisCancelledError(` outside that
 module. No file is allowed one, so this guard has no baseline file; a guard
 without one allows zero copies. Other counted guards still list the files that
@@ -282,17 +282,17 @@ changes to different guards never edit the same file. Resolve a conflict in one
 of these files by keeping both sides' entries (the higher count where they
 differ) and rerunning `--shrink-baselines`.
 
-`rea/no-evidence-json-preadmission` rejects direct generic JSON parses in
+`magnt/no-evidence-json-preadmission` rejects direct generic JSON parses in
 `createEvidence` payload expressions; it does not analyze intermediate values.
-`rea/no-positional-tool-contract` rejects catalog indices used to select
+`magnt/no-positional-tool-contract` rejects catalog indices used to select
 operation names, schemas or types; display-only selection remains allowed.
-`rea/no-fixture-root-cleanup` follows `const` fixture-root aliases into teardown
+`magnt/no-fixture-root-cleanup` follows `const` fixture-root aliases into teardown
 deletion; mutable bindings and mixed root arrays remain outside its scope.
-`rea/project-wait-deadline` resolves Vitest's `vi` and `expect` bindings,
+`magnt/project-wait-deadline` resolves Vitest's `vi` and `expect` bindings,
 including aliases and namespace imports; a shadowed local or a fixture method
 with the same name is not reported.
 
-`rea/no-shared-module-mock` resolves Vitest import bindings before rejecting
+`magnt/no-shared-module-mock` resolves Vitest import bindings before rejecting
 module mocks in projects without per-file isolation. The test-project definitions
 own isolation for Vitest and lint; the executable gate checks the resolved policy
 and runs the same collector. Aliases and namespace imports count; comments,
@@ -342,7 +342,7 @@ does not cap the complete process family's memory; measure the full invocation
 when enforcing a host budget.
 
 Routine iterations and rebases need focused regressions and relevant checks.
-Follow the [contributor checks](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#development-feedback-and-pr-verification)
+Follow the [contributor checks](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#development-feedback-and-pr-verification)
 before handing off a PR. Use `check:pr` for broad changes or CI diagnosis.
 Architecture guards run in `check`, `check:fast`, and `check:ci:deep`.
 In CI, the required fast static job runs the guards before installing
@@ -428,8 +428,8 @@ engines are pinned, hash-checked wheels listed in
 `scripts/verify/advertised-schemas/requirements.txt`; nothing installs them on
 a developer machine. To check them locally, install that file into a virtual
 environment with `pip install --require-hashes -r` and set
-`REA_SCHEMA_ENGINES_PYTHON` to its interpreter. A missing engine is reported
-as not verified rather than passed; `REA_REQUIRE_SCHEMA_ENGINES=1` turns it
+`MAGNT_SCHEMA_ENGINES_PYTHON` to its interpreter. A missing engine is reported
+as not verified rather than passed; `MAGNT_REQUIRE_SCHEMA_ENGINES=1` turns it
 into a failure. CI's build job sets it after uploading the build, using the
 runner's Go and a virtual environment cached by the requirements file's
 digest, so every code change runs every engine. The pre-push hook runs the
@@ -466,8 +466,8 @@ whose validators cannot run here keep their documented rejections as rules in
 `advertisedDialect.ts`, each citing its report: the keyword allowlist and type
 rules encode Gemini's function-declaration subset, and the root-shape rule the
 Anthropic and OpenAI function-calling root. OpenAI strict mode (`strict: true`)
-is not covered: it requires every property to be required, which REA's
-optional inputs do not meet, and REA does not claim strict-mode support.
+is not covered: it requires every property to be required, which magnt's
+optional inputs do not meet, and magnt does not claim strict-mode support.
 
 ### Worker and subprocess limits
 
@@ -476,7 +476,7 @@ coverage. Ordinary CI also exhausted the former 384 MiB budget after earlier
 files loaded the shared source/contract graph, while later command registration
 and schema/help rendering still needed transient allocation space. This is a
 measured capacity control, not a suite-wide speedup claim. The worker count
-remains bounded, and spawned REA processes retain their own heap settings.
+remains bounded, and spawned magnt processes retain their own heap settings.
 Coverage enablement still controls instrumentation, test deadlines and coverage
 thresholds; explicitly disabling it or selecting only a provider does not enable
 instrumentation.
@@ -541,7 +541,7 @@ is greater, to report a failure. Consider a local source test tagged
   the child's own deadline.
 
 A wait started late can outlast the test. Use the project's `waitFor` helper
-instead of `vi.waitFor`. The `rea/project-wait-deadline` rule rejects
+instead of `vi.waitFor`. The `magnt/project-wait-deadline` rule rejects
 `vi.waitFor` and explicit poll timeouts.
 
 Deadlines detect hangs. To test prompt cancellation, require it to finish
@@ -587,7 +587,7 @@ the worker reports a resident set of at least 1 GiB. A fatal worker failure
 or a broken session frame retires that process and waits for it to exit before
 the next command starts.
 In a `cliTest` file, `cli.run` uses that shared process when it reports the
-command exactly as a fresh `rea` process would. Both run the same one-shot
+command exactly as a fresh `magnt` process would. Both run the same one-shot
 owner (`src/cliOneShot.ts`), and the shared process presents the launcher's
 entrypoint. A command starts a fresh process instead when it supplies stdin or
 an explicit deadline, enters MCP or the MCP doctor (which the launcher routes
@@ -619,7 +619,7 @@ its own cache when `NODE_V8_COVERAGE` is set or `NODE_DISABLE_COMPILE_CACHE=1`.
 Workspace cleanup removes the temporary cache after the processes exit.
 
 The Apple artifact verifier step shares a job-temporary bytecode cache among
-its fresh CLI/MCP children via `REA_ARTIFACT_NODE_COMPILE_CACHE`. The artifact
+its fresh CLI/MCP children via `MAGNT_ARTIFACT_NODE_COMPILE_CACHE`. The artifact
 helper maps this setting to child `NODE_COMPILE_CACHE`; npm, Turbo, and nested
 Vitest runs do not inherit that setting. Explicit `NODE_COMPILE_CACHE` takes
 precedence, and coverage collection or `NODE_DISABLE_COMPILE_CACHE=1` disables
@@ -638,7 +638,7 @@ instrumentation remains equivalent.
 
 ### Verifier scripts
 
-Start compilers, linkers, `readelf`, and REA commands through
+Start compilers, linkers, `readelf`, and magnt commands through
 `createVerifierCommands()` in `scripts/lib/verify-commands.mjs`. Create the
 owner before discovering or starting tools. Use `requireLaneToolchain` for
 toolchain probes before workspace creation. Direct `spawn` or `execFile` calls
@@ -682,7 +682,7 @@ of those fixture states after each restore.
 
 ## CodeQL production scope
 
-[The production configuration](https://github.com/morluto/rea/blob/main/.github/codeql/production.yml) excludes
+[The production configuration](https://github.com/heldworld/rea/blob/main/.github/codeql/production.yml) excludes
 `tests/`, `scripts/fixtures/`, `*.test.*`, `*.fixture.*`, `test_*.py`, and `*_test.py` inputs
 during extraction. It retains the default queries and the existing `local`
 threat model. Production source, bridges, runtime scripts, installation and
@@ -698,17 +698,21 @@ These exclusions do not change which behavioral tests CI executes. CodeQL's
 JavaScript/TypeScript, Python, and Actions lanes do not add shell, Java, or Swift
 analysis; their existing checks remain responsible for those languages.
 
-To activate [the production workflow](https://github.com/morluto/rea/blob/main/.github/workflows/codeql.yml)
-in another repository, first disable CodeQL **default setup**, which rejects
+[The production workflow](https://github.com/heldworld/rea/blob/main/.github/workflows/codeql.yml)
+runs in `heldworld/rea` on pull requests, `main` pushes, the weekly schedule and
+manual dispatches. The `main` scan is the baseline that pull requests are compared
+with: without one, every existing alert in a changed file is reported as new.
+
+To activate the workflow in another repository, first disable CodeQL **default setup**, which rejects
 advanced CodeQL uploads. Set the Actions repository variable
-`REA_CODEQL_ADVANCED` to `true`, run **CodeQL production** manually on `main`
+`MAGNT_CODEQL_ADVANCED` to `true`, run **CodeQL production** manually on `main`
 and verify that all three analyses complete.
 
-GitHub withholds repository variables from fork pull requests. For those
-requests into `morluto/rea`, the workflow selects languages even when the
-variable is unavailable. Analysis requires a successful selection. To pause
-all scans before switching back to default setup, disable **CodeQL production**
-in Actions. Changing the variable alone cannot pause fork scans.
+In `heldworld/rea` the workflow runs even when the variable is unset, because
+GitHub withholds repository variables from fork pull requests. Pull-request
+analysis requires a successful language selection. To pause all scans before
+switching back to default setup, disable **CodeQL production** in Actions.
+Changing the variable alone cannot pause fork scans.
 
 Pull-request scans are cancelled when superseded. They select the CodeQL
 languages (`javascript-typescript`, `python`, `actions`) whose production inputs
@@ -747,7 +751,7 @@ affected consumer.
 
 - Use a controlled target with independently known facts and a meaningful
   counterexample. Compare native provider output with the target or a
-  format-aware oracle; a provider label, a mock, or another REA projection is
+  format-aware oracle; a provider label, a mock, or another magnt projection is
   not independent proof of the underlying fact.
 - Exercise the affected public CLI/MCP workflow, including handoffs between
   calls. Assert the requested result, caller-selected inputs, source identity,
@@ -781,14 +785,14 @@ producer's repair instructions, including which launch environment must change.
 When feasible, follow the advice and verify that the same operation now works.
 Report unexecuted recovery steps explicitly.
 
-Real-provider scripts that start compilers, linkers, readers, or the REA CLI
+Real-provider scripts that start compilers, linkers, readers, or the magnt CLI
 follow [Verifier scripts](#verifier-scripts).
 
 ### Public-corpus checks
 
 Synthetic fixtures prove the cases you thought of. Published files from
 well-known projects find the ones you didn't: unusual but valid headers,
-large real images and formats REA doesn't recognise yet. Use them for routing,
+large real images and formats magnt doesn't recognise yet. Use them for routing,
 parser-robustness and output-size checks, and download them during the check.
 Never commit them. Never execute downloaded files.
 
@@ -801,11 +805,11 @@ Never commit them. Never execute downloaded files.
 | x64dbg snapshot with its symbols archive          | 32- and 64-bit PEs with matching PDBs                          |
 | Orama-Interactive/Pixelorama releases             | Godot 3 and 4 `.pck`, embedded packs, a known two-version diff |
 
-For each file record the REA revision, the asset (repository, release tag,
+For each file record the magnt revision, the asset (repository, release tag,
 name, SHA-256), the command, whether it was accepted or refused, the
 suggested next probes, and the output size. Compare facts with an independent
 parser or the format specification where one exists. A count of accepted files
-says nothing about correctness. A refusal is a finding only when REA has a
+says nothing about correctness. A refusal is a finding only when magnt has a
 reader for that format or the refusal hides facts it already parsed.
 
 ### Checking installers and publisher downloads
@@ -813,9 +817,9 @@ reader for that format or the refusal hides facts it already parsed.
 When changing setup or investigating an install failure, check the stages affected
 by the change:
 
-1. **Does REA support installation on this host?** Check the distribution and CPU
+1. **Does magnt support installation on this host?** Check the distribution and CPU
    architecture, including an unsupported case. Recognizing RPM or DEB packages
-   does not mean REA can install on every related distribution. Check prompts in
+   does not mean magnt can install on every related distribution. Check prompts in
    a terminal and with redirected output; image builds cannot answer interactive
    prompts. `doctor` checks health; `setup` installs.
 2. **Does the downloaded package match the publisher's metadata?** Record the
@@ -825,19 +829,19 @@ by the change:
    about the RPM. Old fixtures cannot catch a newly published package mismatch.
    Test both an invalid signature and a valid signature with a mismatched launcher
    hash; setup must reject either before running the package manager.
-3. **Can download failures be diagnosed?** Use REA's request headers and timeout.
+3. **Can download failures be diagnosed?** Use magnt's request headers and timeout.
    Check whether the setup result identifies the failed URL, HTTP status or
    timeout, and next action; report missing details. Use controlled failures for
    repeatable tests. A fast download on one network does not rule out a timeout
    elsewhere, and curl with different headers may get a different response.
 4. **Does the installed provider run?** Check package-manager prerequisites and
-   run doctor for the selected provider. For Linux Hopper, check Python and REA's
+   run doctor for the selected provider. For Linux Hopper, check Python and magnt's
    private Xvfb display separately from package installation. Where relevant,
    test an unusable `/tmp/.X11-unix` and a blocked user/mount namespace fallback.
-   Starting an extra X server does not test the display REA creates and cleans up.
+   Starting an extra X server does not test the display magnt creates and cleans up.
 
 For a full Linux Hopper setup check, run `npm run verify:setup:linux` on a clean
-root Linux runner. Set `REA_VERIFY_SERVER_COMMAND` to the installed REA command.
+root Linux runner. Set `MAGNT_VERIFY_SERVER_COMMAND` to the installed magnt command.
 This checks setup, doctor, CLI/MCP analysis and repeated setup on that runner.
 Report which host, package format and steps you tested. Inspecting a Linux package
 on macOS verifies package contents, not a working Linux installation.
@@ -926,7 +930,7 @@ For format compatibility, identify the producer revision that establishes each
 rule. Include an accepted boundary case beside the rejected case so a stricter
 parser cannot pass by refusing both. Keep source-derived behavior, synthetic
 fixtures, and executed producer or runtime oracles distinct in validation
-reports. A fixture accepted by REA proves its reader behavior; it does not prove
+reports. A fixture accepted by magnt proves its reader behavior; it does not prove
 that a real loader accepts the artifact. If multiple producer revisions share a
 format identifier but differ in behavior, record that ambiguity rather than
 using one installed version as an oracle for all of them.
@@ -1040,7 +1044,7 @@ Artifact verification uses `artifactMcpCall` for both lifecycle and analysis
 calls. A fresh SDK client has no held tool listing, so a bare `callTool` can
 skip output-schema validation. The helper discovers actual advertised
 definitions, rejects missing or ambiguous schemas, and validates the requested
-tool without compiling unrelated catalog schemas. REA registers process-static
+tool without compiling unrelated catalog schemas. magnt registers process-static
 tool contracts; bindings share one discovery per negotiated connection and are
 discarded on reconnect or failed discovery. Keep raw artifact calls on this
 shared path and retain explicit request options such as timeouts.
@@ -1094,7 +1098,7 @@ To assert that a POSIX process or process group has stopped, use
 `tests/support/process/observePosixProcess.ts`, not signal 0. Signal 0 still
 reaches a zombie, and an orphan stays one wherever PID 1 does not reap it, as in
 a container started without an init process. For the opposite claim, that a
-process REA must not signal is still running, use `expectProcessRunning` from
+process magnt must not signal is still running, use `expectProcessRunning` from
 the same module. Assert a removed path with `expectRemoved` from
 `tests/support/expectRemoved.ts`, which fails when no path was recorded;
 `access(list[0] ?? "")` passes then, because an empty path is also ENOENT.
@@ -1264,11 +1268,11 @@ does not check those calls; run their orchestration tests against the built
 modules, including the verifier's failure and cleanup paths.
 
 Representative regressions include
-[process cleanup-time SIGINT](https://github.com/morluto/rea/blob/e78455338fe2d06c4cd03d59cbf33473d754998b/tests/boundary/process/processCaptureCancellationAdapters.test.ts),
-[late authenticated cleanup](https://github.com/morluto/rea/blob/e78455338fe2d06c4cd03d59cbf33473d754998b/tests/boundary/providers/hopper/hopperClient.handshakeRecovery.test.ts),
-[LLDB launch and finalization](https://github.com/morluto/rea/blob/e78455338fe2d06c4cd03d59cbf33473d754998b/tests/boundary/providers/native/lldbCallTracerFailures.test.ts),
-[composed child ownership](https://github.com/morluto/rea/blob/e78455338fe2d06c4cd03d59cbf33473d754998b/src/application/binary/CompositeProvider.test.ts),
-and [public CLI cleanup denial](https://github.com/morluto/rea/blob/e78455338fe2d06c4cd03d59cbf33473d754998b/tests/boundary/cli/wasmCleanupCli.test.ts).
+process cleanup-time SIGINT,
+late authenticated cleanup,
+LLDB launch and finalization,
+composed child ownership,
+and public CLI cleanup denial.
 These controlled probes do not replace the matching real-provider lane. Record
 the base failure, passing control, exact host/provider, verified cleanup, and
 unavailable coverage; a missing engine is not a pass.
@@ -1300,7 +1304,7 @@ Close owned resources before deleting their directories.
 `createTestWorkspace` requires caller cleanup.
 `npm run verify:test-temp-hygiene` checks for retained fixtures under a private
 temporary root. See the
-[temporary-file rules](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#temporary-files-and-diagnostics).
+[temporary-file rules](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#temporary-files-and-diagnostics).
 
 The reconstruction-readiness lane reports native CLI and static
 JavaScript/Electron observations separately from synthetic evaluator checks.
@@ -1327,8 +1331,8 @@ CI owns coverage; aggregate and domain/contract thresholds are maintained in
 Coverage does not replace named boundary or real-provider scenarios.
 
 Historical verification records may refer to `experiments/analysis-efficiency`.
-Find those scripts in the [archived source tree](https://github.com/morluto/rea/tree/a2e2c29b59e8775b0e6aedb09a9eb16adf32646b/experiments/analysis-efficiency).
-The retained [test support](https://github.com/morluto/rea/blob/main/tests/support/analysis-efficiency/README.md)
+Find those scripts in the archived source tree.
+The retained [test support](https://github.com/heldworld/rea/blob/main/tests/support/analysis-efficiency/README.md)
 contains deterministic checkers and fixtures. The [allocation report](../verification/analysis-efficiency/mcp-integer-allocation.md)
 and its original receipt JSON remain documentation, checked by the report producer.
 

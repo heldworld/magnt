@@ -52,7 +52,7 @@ it
       });
     `;
     const parent = execFileAsync(process.execPath, ["-e", parentCode], {
-      env: { ...process.env, REA_PROCESS_RUN_ID: runId },
+      env: { ...process.env, MAGNT_PROCESS_RUN_ID: runId },
       timeout: 10_000,
     });
     const parentPid = parent.child.pid;

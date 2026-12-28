@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -236,7 +236,7 @@ public class ReaSwitchEvidenceProbe extends GhidraScript {
         report.addProperty("check_count", checks.size());
         report.add("checks", checks);
         report.addProperty("scope", "production private methods on detached Ghidra model objects; no bridge run or imported-program mutation; reflection depends on pinned model internals");
-        println("REA_SWITCH_EVIDENCE_PROBE_JSON " + report);
-        println("REA_SWITCH_EVIDENCE_PROBE_COMPLETE");
+        println("MAGNT_SWITCH_EVIDENCE_PROBE_JSON " + report);
+        println("MAGNT_SWITCH_EVIDENCE_PROBE_COMPLETE");
     }
 }

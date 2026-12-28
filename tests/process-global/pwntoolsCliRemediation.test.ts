@@ -34,31 +34,31 @@ it
     const configurations = [
       {
         environment: {},
-        message: "Set REA_PWNTOOLS_PYTHON",
-        key: "REA_PWNTOOLS_PYTHON",
+        message: "Set MAGNT_PWNTOOLS_PYTHON",
+        key: "MAGNT_PWNTOOLS_PYTHON",
       },
       {
-        environment: { REA_PWNTOOLS_PYTHON: workspace.root },
+        environment: { MAGNT_PWNTOOLS_PYTHON: workspace.root },
         message: "not a directory",
-        key: "REA_PWNTOOLS_PYTHON",
+        key: "MAGNT_PWNTOOLS_PYTHON",
       },
       {
-        environment: { REA_PWNTOOLS_PYTHON: missing },
+        environment: { MAGNT_PWNTOOLS_PYTHON: missing },
         message: "ENOENT",
-        key: "REA_PWNTOOLS_PYTHON",
+        key: "MAGNT_PWNTOOLS_PYTHON",
       },
       {
-        environment: { REA_PWNTOOLS_PYTHON: nonExecutable },
+        environment: { MAGNT_PWNTOOLS_PYTHON: nonExecutable },
         message: "EACCES",
-        key: "REA_PWNTOOLS_PYTHON",
+        key: "MAGNT_PWNTOOLS_PYTHON",
       },
       {
         environment: {
-          REA_PWNTOOLS_PYTHON: process.execPath,
-          REA_PWNTOOLS_MAX_INPUT_BYTES: "0",
+          MAGNT_PWNTOOLS_PYTHON: process.execPath,
+          MAGNT_PWNTOOLS_MAX_INPUT_BYTES: "0",
         },
-        message: "REA_PWNTOOLS_MAX_INPUT_BYTES",
-        key: "REA_PWNTOOLS_MAX_INPUT_BYTES",
+        message: "MAGNT_PWNTOOLS_MAX_INPUT_BYTES",
+        key: "MAGNT_PWNTOOLS_MAX_INPUT_BYTES",
       },
     ];
     for (const { environment, message, key } of configurations) {
@@ -117,7 +117,7 @@ it
           ],
         },
       });
-      expect(stdout).not.toContain("rea doctor");
+      expect(stdout).not.toContain("magnt doctor");
       expect(process.exitCode).toBe(1);
     }
   },

@@ -8,8 +8,8 @@ import {
 
 const compiler = fixtureCommand(FIXTURE_TOOLS.riscvClang);
 const linker = fixtureCommand(FIXTURE_TOOLS.riscvLinker);
-const python = process.env.REA_ESPTOOL_PYTHON ?? "python3";
-export const xtensa = process.env.REA_XTENSA_ESP32_GCC;
+const python = process.env.MAGNT_ESPTOOL_PYTHON ?? "python3";
+export const xtensa = process.env.MAGNT_XTENSA_ESP32_GCC;
 export const commands = await createVerifierCommands();
 export const options = { maxBuffer: 16 * 1024 * 1024, timeout: 120_000 };
 export const execute = (command, args, settings = options) =>
@@ -29,7 +29,7 @@ export const source = (name) =>
   fileURLToPath(
     new URL(`../../../tests/conformance/esp/${name}`, import.meta.url),
   );
-const entrypoint = fileURLToPath(new URL("../../rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("../../magnt.mjs", import.meta.url));
 
 const PINNED_ESPTOOL = "v5.6.0";
 
@@ -70,7 +70,7 @@ export const checkTools = async (script = "verify:esp-images") => {
   );
   const versionText = await prerequisite(
     `a Python that runs esptool (tried ${python} -m esptool)`,
-    "REA_ESPTOOL_PYTHON",
+    "MAGNT_ESPTOOL_PYTHON",
     () => tool("esptool", ["version"]),
   );
   const version = /\bv(\d+)\.(\d+)\.(\d+)\b/u.exec(versionText);
@@ -78,7 +78,7 @@ export const checkTools = async (script = "verify:esp-images") => {
   v5 = Number(version[1]) >= 5;
   await prerequisite(
     `espsecure in the same Python (tried ${python} -m espsecure)`,
-    "REA_ESPTOOL_PYTHON",
+    "MAGNT_ESPTOOL_PYTHON",
     async () => {
       const help = await tool("espsecure", ["--help"]);
       for (const command of [
@@ -97,7 +97,7 @@ export const checkTools = async (script = "verify:esp-images") => {
       ? undefined
       : await prerequisite(
           `xtensa-esp32-elf-gcc (tried ${xtensa})`,
-          "REA_XTENSA_ESP32_GCC to Espressif's compiler, or unset it to skip that image",
+          "MAGNT_XTENSA_ESP32_GCC to Espressif's compiler, or unset it to skip that image",
           async () => firstLine(await execute(xtensa, ["--version"], options)),
         );
   return { compilerVersion, esptoolVersion: version[0], xtensaVersion };
@@ -207,7 +207,7 @@ const inspectArtifact = (file, flags) =>
       ...flags,
       "--json",
     ],
-    { ...options, env: { ...process.env, REA_LOG_LEVEL: "silent" } },
+    { ...options, env: { ...process.env, MAGNT_LOG_LEVEL: "silent" } },
   );
 
 export const inspect = async (file, flags = []) => {
@@ -249,7 +249,7 @@ export const extract = async (file, root, flags = []) => {
       ...options,
       env: {
         ...process.env,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
         TMPDIR: root,
         TMP: root,
         TEMP: root,
@@ -284,12 +284,12 @@ const assertDescriptorAgrees = (name, oracle, descriptor) => {
   }
 };
 
-export const assertAgrees = (name, oracle, rea) => {
-  assert.equal(rea.inventory.manifest.root_format, "esp-image", name);
-  assert.equal(rea.root.header.entry_addr, oracle.entry, `${name} entry`);
-  assert.equal(rea.root.header.chip_id, oracle.chipId, `${name} chip_id`);
+export const assertAgrees = (name, oracle, magnt) => {
+  assert.equal(magnt.inventory.manifest.root_format, "esp-image", name);
+  assert.equal(magnt.root.header.entry_addr, oracle.entry, `${name} entry`);
+  assert.equal(magnt.root.header.chip_id, oracle.chipId, `${name} chip_id`);
   assert.deepEqual(
-    rea.segments.map(({ format_metadata: segment }) => ({
+    magnt.segments.map(({ format_metadata: segment }) => ({
       index: segment.index,
       length: segment.data_len,
       address: segment.load_addr,
@@ -298,7 +298,7 @@ export const assertAgrees = (name, oracle, rea) => {
     oracle.segments,
     `${name} segments`,
   );
-  const { checksum, appended_sha256: digest } = rea.root;
+  const { checksum, appended_sha256: digest } = magnt.root;
   assert.equal(checksum.stored, oracle.checksum.stored, `${name} checksum`);
   assert.equal(checksum.computed, oracle.checksum.computed, name);
   assert.equal(checksum.status === "valid", oracle.checksum.valid, name);
@@ -308,7 +308,7 @@ export const assertAgrees = (name, oracle, rea) => {
     assert.equal(digest.computed, oracle.hash.computed, `${name} digest`);
     assert.equal(digest.status === "valid", oracle.hash.valid, name);
   }
-  assertDescriptorAgrees(name, oracle, rea.root.descriptor);
+  assertDescriptorAgrees(name, oracle, magnt.root.descriptor);
 };
 
 export const ESP8266_SELECTION = ["--target-format", "esp8266-image"];
@@ -332,10 +332,10 @@ const FLASH_FREQUENCIES = new Map([
 ]);
 const FLASH_MODES = ["QIO", "QOUT", "DIO", "DOUT"];
 
-export const assertEsp8266Agrees = (name, oracle, rea) => {
-  assert.equal(rea.inventory.manifest.root_format, "esp8266-image", name);
-  assert.equal(rea.root.kind, "esp8266-image", name);
-  const { header, checksum } = rea.root;
+export const assertEsp8266Agrees = (name, oracle, magnt) => {
+  assert.equal(magnt.inventory.manifest.root_format, "esp8266-image", name);
+  assert.equal(magnt.root.kind, "esp8266-image", name);
+  const { header, checksum } = magnt.root;
   assert.equal(header.entry_addr, oracle.entry, `${name} entry`);
   assert.equal(header.segment_count, oracle.segments.length, name);
   assert.equal(
@@ -350,7 +350,7 @@ export const assertEsp8266Agrees = (name, oracle, rea) => {
   );
   assert.equal(FLASH_MODES[header.spi_mode], oracle.flashMode, name);
   assert.deepEqual(
-    rea.segments.map(({ format_metadata: segment }) => ({
+    magnt.segments.map(({ format_metadata: segment }) => ({
       index: segment.index,
       length: segment.data_len,
       address: segment.load_addr,
@@ -360,7 +360,7 @@ export const assertEsp8266Agrees = (name, oracle, rea) => {
     `${name} segments`,
   );
   assert.ok(
-    rea.segments.every(
+    magnt.segments.every(
       ({ format_metadata: segment }) => segment.classification === "unknown",
     ),
     `${name} classes`,

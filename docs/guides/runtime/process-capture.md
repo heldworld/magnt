@@ -8,46 +8,46 @@ previous execution or emulate dependencies.
 
 The command runs with the current user's permissions and inherits the host
 environment before applying the scenario's explicit overrides. This is not a
-sandbox. Filesystem observation paths select what REA snapshots; they do not
+sandbox. Filesystem observation paths select what magnt snapshots; they do not
 restrict what the process can read or write. The inherited environment is not
 recorded, so its influence may remain unknown.
 
 The installed PTY backend cannot preserve an explicit environment name
-`__proto__`. REA rejects that override before launch; use `/usr/bin/env` with
+`__proto__`. magnt rejects that override before launch; use `/usr/bin/env` with
 `__proto__=VALUE` as an argument when that literal variable is required. The
-reserved `REA_PROCESS_RUN_ID` name also remains unavailable to scenario overrides.
+reserved `MAGNT_PROCESS_RUN_ID` name also remains unavailable to scenario overrides.
 
 ## Host support
 
 Capturing a new scenario requires a working native PTY backend on macOS or
 Linux with a glibc-linked Node.js runtime. On musl distributions such as Alpine,
-run REA on a glibc-based Linux distribution or on macOS. Native Windows
+run magnt on a glibc-based Linux distribution or on macOS. Native Windows
 capture is unavailable because the PTY
 adapter does not yet verify descendant cleanup. The native Job Object controls
-used by other REA providers do not establish PTY capture support. Reinstalling
+used by other magnt providers do not establish PTY capture support. Reinstalling
 the Windows PTY binary does not enable this workflow.
 
-For Linux commands, use Linux REA inside WSL. Adapt the scenario to that host;
+For Linux commands, use Linux magnt inside WSL. Adapt the scenario to that host;
 this does not establish capture of a native Windows process tree. Comparing
 existing capture Evidence through the CLI or MCP remains available on Windows
 and does not launch a PTY or the captured target.
 
 On supported capture hosts, a missing or incompatible native PTY binary has a
-different recovery: reinstall REA for the active platform, architecture, and
+different recovery: reinstall magnt for the active platform, architecture, and
 Node.js version with optional dependencies enabled. Capability diagnostics
 distinguish this from the Windows capture-adapter limitation. MCP
 `binary_session` checks that the native module loads without opening a
 terminal. A dry run validates a plan and can succeed even if the module
 is missing. Linux also needs a procps-compatible `ps` for child supervision.
 
-macOS also requires REA's process-inspection helper for ownership inspection.
-REA uses a helper shipped by the package when available. Otherwise, it reuses
+macOS also requires magnt's process-inspection helper for ownership inspection.
+magnt uses a helper shipped by the package when available. Otherwise, it reuses
 a verified cached helper or compiles one with the selected Swift
 toolchain before a capture or owned provider process starts; the same
 prerequisite applies to owned provider-process supervision on macOS.
 Per-process temporary helper directories are removed on exit; the verified
 cache persists. See [helper and toolchain configuration](#scenario-and-result-details)
-for cache validation and compiler overrides. REA does not
+for cache validation and compiler overrides. magnt does not
 install Xcode, Command Line Tools, or other software. Capability checks prepare
 this helper before reporting macOS capture as available.
 
@@ -70,13 +70,13 @@ For a small first capture, save this as `scenario.json`:
 Run the scenario through the CLI:
 
 ```sh
-rea capture-process ./scenario.json --json > capture.json
+magnt capture-process ./scenario.json --json > capture.json
 ```
 
 `--json` is required when saving input for JSON consumers; the default terminal
 format is TOON. The file contains the complete capture Evidence record.
 Choose an output file distinct from the scenario input: shell redirection opens
-and truncates the output before REA reads the scenario.
+and truncates the output before magnt reads the scenario.
 
 Read the result's terminal observations, exit/settlement status, and cleanup
 outcome. [Scenario and result details](#scenario-and-result-details) describe
@@ -97,7 +97,7 @@ cleanup or the inherited ambient environment.
 Compare saved capture Evidence with:
 
 ```sh
-rea compare-process-captures authority.json reconstruction.json
+magnt compare-process-captures authority.json reconstruction.json
 ```
 
 The comparison checks terminal, interaction, exit, filesystem, and
@@ -162,13 +162,13 @@ difference.
 
 The capture's Evidence subject names the launched root process:
 `{ "kind": "process", "pid", "start_time", "executable_sha256" }`, where
-`start_time` is the platform start identity REA read for that PID at launch,
+`start_time` is the platform start identity magnt read for that PID at launch,
 bound to the capture's run token, and `executable_sha256` is `null` unless the
 executable's path metadata stayed stable across spawn. `manifest.root_process`
 records the same observation. A PID alone does not identify a process, so when
 the start identity could not be read the subject is
 `{ "kind": "unknown", "reason": "not-observed" }` and `root_process` keeps the
-reason. When PID normalization is selected (the default), REA honours it: the
+reason. When PID normalization is selected (the default), magnt honours it: the
 raw PID and start identity are not recorded, `root_process` is
 `{ "state": "withheld-by-caller" }`, and the subject is
 `{ "kind": "unknown", "reason": "withheld-by-caller" }`. A planned scenario
@@ -178,7 +178,7 @@ raw PID and start identity are not recorded, `root_process` is
 
 Select the producer's report directory and give `file_bytes` enough room for
 the complete files you need, including other files in those roots. For example,
-save this scenario and run `rea capture-process ./scenario.json --json > capture.json`:
+save this scenario and run `magnt capture-process ./scenario.json --json > capture.json`:
 
 ```json
 {
@@ -198,7 +198,7 @@ budget. Its complete SHA-256 appears in `normalized_result.files_after` at
 `root_0:final.json`; check `truncation_details.filesystem_after` for omissions
 and actual bytes hashed. The verbose terminal output is truncated without
 preventing the report digest. The same scenario object is the MCP
-`capture_process_scenario` input. REA never returns a prefix hash as a full-file
+`capture_process_scenario` input. magnt never returns a prefix hash as a full-file
 digest: an insufficient remaining budget produces a null digest and an
 explicit omission reason.
 
@@ -208,16 +208,16 @@ can also have a complete digest. Choose the final file and verify the
 producer's documented completion marker, exit outcome and settlement
 observations before calling it final. `after_settlement` names a filesystem
 checkpoint, not a guarantee that an application finished successfully or
-that an unobserved writer will never change the file. REA checks opened-file
+that an unobserved writer will never change the file. magnt checks opened-file
 identity/state around hashing and reports observed changes or unavailable
 files; cancellation stops the hash. If an external sealer produces a manifest,
-keep its completion claims and digest separate from REA's checkpoint facts.
+keep its completion claims and digest separate from magnt's checkpoint facts.
 
 ## Scenario and result details
 
 ### Progress
 
-While the capture runs, REA writes live status to stderr as one JSON object per
+While the capture runs, magnt writes live status to stderr as one JSON object per
 line. Stdout stays the final Evidence document:
 
 ```json
@@ -234,7 +234,7 @@ line. Stdout stays the final Evidence document:
 
 `phase` is the observed lifecycle stage: `prepare`, `running`, `settling`, or
 `cleanup`. `completed` counts collected terminal frames, process samples, and
-interaction events. `total` stays null; REA does not invent a unit total or a
+interaction events. `total` stays null; magnt does not invent a unit total or a
 percentage. `message` reports elapsed time and those counts. The final line uses
 `phase` `cleanup` and sets `terminal` to true. Its `message` also contains
 `disposition=<value>` (`exited`, `timeout`, `idle_timeout`, `cancelled`, or `failed`)
@@ -337,13 +337,13 @@ Terminal width must be at least two columns: the pinned xterm renderer cannot
 represent a one-column screen. This applies to the initial size and every resize.
 Terminal dimensions must also satisfy `columns × (rows + scrollback) ≤ 1,000,000`.
 Every scheduled resize uses the same selected scrollback and must fit this
-working-buffer budget. REA rejects oversized scenarios before launching the
+working-buffer budget. magnt rejects oversized scenarios before launching the
 command; it never clamps the requested dimensions. This limit is independent
 of `limits.output_bytes`, which bounds retained terminal observations.
 
 The capture contains raw PTY output chunks and rendered terminal states,
 interaction dispatch outcomes, exit reason, sampled process-tree observations,
-and settlement status. When filesystem paths are selected, REA records
+and settlement status. When filesystem paths are selected, magnt records
 `files_before` and `files_after`, then classifies observed entries as created,
 deleted, modified, or unchanged. These are bounded snapshots, not a syscall
 trace; short-lived changes between snapshots may be missed. With no selected
@@ -352,7 +352,7 @@ paths, filesystem effects remain unknown.
 A missing entry proves creation or deletion only when the corresponding
 observation root's path enumeration was exhausted. Otherwise its effect has
 `status: "unknown"`, the available before/after state, and a reason; a null
-state in this variant means unobserved. Paths below symlinks that REA did not
+state in this variant means unobserved. Paths below symlinks that magnt did not
 follow also remain unknown. Each observed symlink records a
 `symlink_not_followed` enumeration omission with a null system code, including
 a stable selected root. The link's own metadata can remain unchanged while
@@ -419,7 +419,7 @@ that derived observation. A corrected raw-text projection that exceeds
 `limits.output_bytes` returns a typed capacity failure with collected facts in
 partial observations. No additional raw-screen copy or replay is retained.
 
-Before failure cleanup renders retained observations, REA cancels scheduled
+Before failure cleanup renders retained observations, magnt cancels scheduled
 interactions, waits for sampling to stop, and stops the owned process group.
 The terminal finalizer then freezes PTY input, retains normalized and rendered
 facts, and releases the renderer. Cleanup retry reuses those completed facts.
@@ -479,33 +479,33 @@ run the same owned-process cleanup path. Settlement reports whether the
 sampled process group quiesced or whether cleanup was needed or unverifiable;
 sampling cannot prove that every short-lived or detached descendant was seen.
 
-The target is the session leader of the capture PTY. When that leader exits, the terminal delivers SIGHUP to processes that are still in its foreground process group, as `script -c` and `ssh -t` do. A child that should outlive the target has to leave the group, for example with `setsid`, or ignore SIGHUP. This hangup comes from the terminal, not from REA's owned-process cleanup. POSIX
+The target is the session leader of the capture PTY. When that leader exits, the terminal delivers SIGHUP to processes that are still in its foreground process group, as `script -c` and `ssh -t` do. A child that should outlive the target has to leave the group, for example with `setsid`, or ignore SIGHUP. This hangup comes from the terminal, not from magnt's owned-process cleanup. POSIX
 captures record it as a limitation; native Windows capture is unavailable.
 
 ### Process-tree events
 
 Sampling reads the process table at intervals, so it can miss a child that
-starts and exits between two reads. On Linux, REA can also record process starts,
+starts and exits between two reads. On Linux, magnt can also record process starts,
 execs, and exits from kernel events. Captures keep samples in `process_samples`
 and reported events in `process_tree`.
 
 This requires the Linux process observer, a small helper built from
 `native/linux/src/process_observer.c` with
 `npm run build:linux-process-observer`. It is not part of the npm
-package, so an installed REA reports `observer_missing` and keeps sampling.
+package, so an installed magnt reports `observer_missing` and keeps sampling.
 The observer needs Linux 6.0 or later and a kernel that lets the current user
 open software performance events for its own processes, which
 `kernel.perf_event_paranoid` values of `2` or lower do. Some distributions
-default to a stricter value, and containers can block the call. REA does not
+default to a stricter value, and containers can block the call. magnt does not
 change that setting, request privileges or trace other processes.
 
-With the observer available, REA starts the terminal with the helper. The helper
+With the observer available, magnt starts the terminal with the helper. The helper
 waits until event collection is attached to its own process, then replaces itself
 with the selected command. The command keeps the same PID, arguments,
 environment, working directory and terminal, and its first child is observed. If
 collection is refused, the command runs with sampling only. If the observer fails
 before it confirms that the command started, the capture fails. A later failure
-keeps the capture without events. REA never starts the command a second time.
+keeps the capture without events. magnt never starts the command a second time.
 
 `process_tree.coverage` states what the events can prove:
 
@@ -519,13 +519,13 @@ An empty `events` list proves that no child started only when completeness is
 `complete`. A capture without `process_tree` predates this observation, and its
 event coverage is unknown.
 
-| Unavailable `reason` | Meaning                                                     |
-| -------------------- | ----------------------------------------------------------- |
-| `unsupported_host`   | The host has no event observer, such as macOS.              |
-| `observer_missing`   | The helper is not installed.                                |
-| `observer_invalid`   | The helper does not match its manifest or this REA version. |
-| `observation_denied` | The kernel refused event collection.                        |
-| `observer_failed`    | The helper stopped or broke its protocol.                   |
+| Unavailable `reason` | Meaning                                                       |
+| -------------------- | ------------------------------------------------------------- |
+| `unsupported_host`   | The host has no event observer, such as macOS.                |
+| `observer_missing`   | The helper is not installed.                                  |
+| `observer_invalid`   | The helper does not match its manifest or this magnt version. |
+| `observation_denied` | The kernel refused event collection.                          |
+| `observer_failed`    | The helper stopped or broke its protocol.                     |
 
 Each event names a `process`, an identifier within this capture. `1` is the
 command itself, whose own exit stays in `exit`. PIDs appear only with
@@ -551,13 +551,13 @@ are replaced with `<pid>`.
 The journal records process-tree events together during finalization. It
 preserves their order within that stream. A trace constraint that depends on
 their order relative to other observations can return `unknown`.
-Events describe what happened; they never authorize REA to signal a process.
+Events describe what happened; they never authorize magnt to signal a process.
 Cleanup continues to use the ownership checks described below.
 
 ### Finalization interval
 
 By default a deadline sends `SIGKILL` at once. Set `finalization_ms` to give the
-target time to finish: when `timeout_ms` or `idle_timeout_ms` fires, REA sends
+target time to finish: when `timeout_ms` or `idle_timeout_ms` fires, magnt sends
 `SIGTERM`, keeps capturing output and selected files, and sends `SIGKILL` once
 if the interval ends first. Cancellation is not delayed: it sends `SIGKILL`
 immediately, also during finalization, and ends the run as cancelled.
@@ -572,12 +572,12 @@ immediately, also during finalization, and ends the run as cancelled.
 }
 ```
 
-REA binds the captured root's first start identity to its ownership token,
+magnt binds the captured root's first start identity to its ownership token,
 checking the identity before and after reading that token. A missing or
 mismatched token, or an identity change during validation, leaves the identity
 unverified rather than adopting a replacement process. Both finalization
 signals recheck that retained identity immediately before the call; the check
-and signal remain separate operating-system operations. REA does not fall back
+and signal remain separate operating-system operations. magnt does not fall back
 to a bare PID kill for either finalization signal; failed identity or ownership
 validation is recorded as `unverified` with its reason. Cancellation before any
 deadline keeps the existing terminal kill. Descendants are not signalled during
@@ -624,7 +624,7 @@ absent when no finalization was attempted:
   extend it. An attempt recorded `unverified` after
   that bound can still complete later; it stays identity-checked, and its late
   result is not added to the record.
-- `elapsed_ms` is when REA observed the exit, relative to the start of
+- `elapsed_ms` is when magnt observed the exit, relative to the start of
   finalization, or `null` when no exit was observed. The PTY layer can deliver the
   exit slightly after the operating system ended the process.
 - `exit_code` is the code the PTY reported when the exit was observed during
@@ -637,7 +637,7 @@ absent when no finalization was attempted:
   deadline exit. The record does not attribute an exit to a particular signal,
   and a `SIGKILL` from a scenario event next to the escalation cannot be told
   apart from it.
-- If the `SIGKILL` cannot be delivered, REA stops waiting for an exit, keeps every
+- If the `SIGKILL` cannot be delivered, magnt stops waiting for an exit, keeps every
   observation collected so far with the delivery results, and releases the run
   through owned-process cleanup.
 - The `SIGKILL` is not sequenced after the `SIGTERM` delivery result: the two
@@ -781,7 +781,7 @@ cleanup. If the ownership layer reports that cleanup sent termination signals,
 unknowns explain that the intervention may have ended further terminal or
 filesystem work. Failed resource cleanup remains `failed` and retains the same
 intervention fact in partial observations. This does not establish how an
-uncaptured run would have continued or change which processes REA may signal.
+uncaptured run would have continued or change which processes magnt may signal.
 
 An observed signal is retained even if a later group signal or final ownership
 verification fails. It does not establish complete cleanup: the failed resource,
@@ -798,7 +798,7 @@ A quiesced settlement can report `cleaned` as well as `not_required`. Saved
 captures keep their recorded outcome; missing historical signal facts are not
 reconstructed.
 
-When the host withholds an unrelated process's ownership token, REA leaves that
+When the host withholds an unrelated process's ownership token, magnt leaves that
 process untouched and records its PID and reason in `cleanup.unverified_processes`
 and process residual unknowns. Successful cleanup verifies the owned group;
 it does not attribute those unrelated processes. Related or otherwise unexplained
@@ -818,51 +818,51 @@ capture with unresolved cleanup. Interrupted snapshots retain examined entries
 with incomplete coverage in `partial_observation`, alongside the failure.
 File-handle retry uses the exact retained owner. After a directory close rejects,
 Node does not expose enough handle validity to authorize another native close;
-REA retains that unresolved owner and blocks further captures in the session.
+magnt retains that unresolved owner and blocks further captures in the session.
 
 On Linux, Chromium-based apps can leave a readable process environment without
-`REA_PROCESS_RUN_ID`. Cleanup reports an absent token separately from a token
+`MAGNT_PROCESS_RUN_ID`. Cleanup reports an absent token separately from a token
 belonging to another run. A different token always blocks cleanup. An absent
-token does too, unless REA started the process group itself and the process it
+token does too, unless magnt started the process group itself and the process it
 started has not exited: only that process and its descendants can be in the
-group, so REA can stop the whole group.
+group, so magnt can stop the whole group.
 
 On macOS, changing a Node process's `process.title` can make its run token
 unreadable. Node documents that [setting the title overwrites argv memory](https://nodejs.org/download/release/v24.18.0/docs/api/process.html#processtitle).
 With the pinned toolchain, a live child retained a readable start identity
 while its token became unavailable after this change; npm changes its title
 as well. A newly started unreadable process can prevent verified cleanup even
-after the selected command exits. REA preserves this uncertainty and leaves
+after the selected command exits. magnt preserves this uncertainty and leaves
 that process untouched.
 
 Reading those tokens uses a small Swift helper. Downstream packages can build it
 from the matching release sources and install it as
-`bridge/process/rea-process-token-reader` under the installed REA package. The
-packaged executable is outside REA's writable caches and temporary workspace.
+`bridge/process/rea-process-token-reader` under the installed magnt package. The
+packaged executable is outside magnt's writable caches and temporary workspace.
 A package can also supply `bridge/native/rea-native-ui` from the matching release
 for native UI observation, which keeps the existing host permissions.
 
 Without a packaged ownership helper or with an explicit compiler or module
-cache selection, REA prepares the helper using the Swift toolchain. The default
+cache selection, magnt prepares the helper using the Swift toolchain. The default
 compiler is `xcrun swiftc`. By default compilation reuses Swift's shared module cache, while the
-compiler's intermediate objects stay inside the per-run temporary root that REA
-removes afterwards. Set `REA_DARWIN_MODULE_CACHE_PATH` to a writable directory
+compiler's intermediate objects stay inside the per-run temporary root that magnt
+removes afterwards. Set `MAGNT_DARWIN_MODULE_CACHE_PATH` to a writable directory
 when a shared cache is unavailable, for example under an enforced write
-boundary. REA creates the directory, passes it to the compiler as
+boundary. magnt creates the directory, passes it to the compiler as
 `-module-cache-path`, and exports it as `CLANG_MODULE_CACHE_PATH` so the
-Objective-C header modules the helper builds land there too. REA never removes
+Objective-C header modules the helper builds land there too. magnt never removes
 that directory: it outlives each run, so the first compilation into a new
 directory pays a cold-cache build and later runs reuse it. An absent or empty
 value keeps the shared default.
 
-With the default `xcrun` compiler and module cache, REA also keeps one verified
-copy of the compiled helper in `~/Library/Caches/rea/process-helper/`, so later
-REA processes skip both the compile and macOS's first-launch assessment of a
+With the default `xcrun` compiler and module cache, magnt also keeps one verified
+copy of the compiled helper in `~/Library/Caches/magnt/process-helper/`, so later
+magnt processes skip both the compile and macOS's first-launch assessment of a
 new executable. Each entry is keyed by the helper source, the `swiftc` and SDK
 that `xcrun --find swiftc` and `xcrun --show-sdk-path` resolve (their real
 paths, sizes and modification times, so `DEVELOPER_DIR`, `TOOLCHAINS`,
 `xcode-select` and in-place toolchain updates all select a new entry), the CPU
-architecture and the Darwin release. Before running an entry, REA requires the
+architecture and the Darwin release. Before running an entry, magnt requires the
 cache directory, the entry and its files to be owned by the current user and
 not writable by group or others, every real parent directory to be owned by
 the current user or root and not writable by others (sticky root-owned
@@ -870,32 +870,32 @@ directories excepted), no ACL on any of them to allow another principal a
 write-class right (the default `deny delete` entries are fine), the helper and
 manifest to be regular files rather than
 links or FIFOs, and the helper's SHA-256 to match the manifest. Anything else is
-never executed and never removed, because another REA process may still be
-verifying or running that path; REA then compiles a per-process helper as
+never executed and never removed, because another magnt process may still be
+verifying or running that path; magnt then compiles a per-process helper as
 before. A published entry is never replaced. If the cache is unavailable, for
 example under a read-only home directory, the ownership operation proceeds
 with the per-process compile. These checks reject corruption, loosened
 permissions and other users, but they do not defend against another process
-running as the same user, which could already modify REA itself. Setting
-`REA_DARWIN_SWIFTC_PATH` or `REA_DARWIN_MODULE_CACHE_PATH` keeps the per-process
-compile and writes nothing to this cache. REA does not prune old entries; each
-is about 240 KiB. Delete the directory while no REA process is running, or run
-`rea uninstall --purge-data`, to remove them.
+running as the same user, which could already modify magnt itself. Setting
+`MAGNT_DARWIN_SWIFTC_PATH` or `MAGNT_DARWIN_MODULE_CACHE_PATH` keeps the per-process
+compile and writes nothing to this cache. magnt does not prune old entries; each
+is about 240 KiB. Delete the directory while no magnt process is running, or run
+`magnt uninstall --purge-data`, to remove them.
 
 `xcrun` also maintains a separate tool-lookup cache. Its `--no-cache` option
 refreshes entries and does not guarantee a write-free lookup. To avoid that
-lookup while compiling REA's helper, set `REA_DARWIN_SWIFTC_PATH` to the absolute
+lookup while compiling magnt's helper, set `MAGNT_DARWIN_SWIFTC_PATH` to the absolute
 path of an installed `swiftc` and `SDKROOT` to the absolute path of a compatible
-macOS SDK. REA invokes that compiler directly with `-sdk` and the selected SDK;
+macOS SDK. magnt invokes that compiler directly with `-sdk` and the selected SDK;
 an unset or empty compiler setting keeps the normal `xcrun swiftc` path. A
 missing or relative SDK/compiler path fails with an actionable prerequisite
 error before compilation. An incompatible installation reports the compiler's
-bounded diagnostics; REA does not repair or replace the toolchain.
+bounded diagnostics; magnt does not repair or replace the toolchain.
 
-The compile deadline is `REA_SWIFTC_COMPILE_TIMEOUT_MS`. An omitted value is
-120,000 ms, and accepted values are integers from 1 to 2,147,483,647. REA reads
+The compile deadline is `MAGNT_SWIFTC_COMPILE_TIMEOUT_MS`. An omitted value is
+120,000 ms, and accepted values are integers from 1 to 2,147,483,647. magnt reads
 the variable from the environment that starts the process and keeps that
-deadline for every helper compile in that process. Restart REA to apply a
+deadline for every helper compile in that process. Restart magnt to apply a
 change; the next ownership-helper compile uses the new value. A timeout names
 the effective milliseconds. Invalid values fail configuration validation at
 startup. Embedded compiler diagnostics are cut at 512 bytes, and this release
@@ -905,25 +905,25 @@ For example, select paths from your existing Xcode or Command Line Tools
 installation **before** entering an enforced write boundary:
 
 ```sh
-export REA_DARWIN_SWIFTC_PATH="$(xcrun --find swiftc)"
+export MAGNT_DARWIN_SWIFTC_PATH="$(xcrun --find swiftc)"
 export SDKROOT="$(xcrun --show-sdk-path)"
-export REA_DARWIN_MODULE_CACHE_PATH="$PWD/rea-cache/modules"
+export MAGNT_DARWIN_MODULE_CACHE_PATH="$PWD/rea-cache/modules"
 export TMPDIR="$PWD/rea-cache/tmp"
 mkdir -p "$TMPDIR"
-rea analyze-javascript-application ./fixture --artifact-format directory
+magnt analyze-javascript-application ./fixture --artifact-format directory
 ```
 
-Keep the selected compiler and SDK paired. Permit REA's evidence/output paths
-and its temporary directory as well as the caller-owned module cache. REA does
+Keep the selected compiler and SDK paired. Permit magnt's evidence/output paths
+and its temporary directory as well as the caller-owned module cache. magnt does
 not create a sandbox or claim that these settings contain every write made by
-arbitrary toolchains or analysis providers. They bypass REA's `xcrun` lookup
+arbitrary toolchains or analysis providers. They bypass magnt's `xcrun` lookup
 and select the helper's Swift/Clang cache without disabling ownership checks.
 The caller-owned cache survives cancellation and cleanup; per-run compiler
-intermediates and the compiled helper remain REA-owned temporary files.
+intermediates and the compiled helper remain magnt-owned temporary files.
 
 The boundary must also permit process-table inspection. On macOS, `/bin/ps`
 is setuid and a blanket sandbox may reject its launch with `spawn EPERM`.
-REA then preserves ownership uncertainty and can report `cleanup_incomplete`;
+magnt then preserves ownership uncertainty and can report `cleanup_incomplete`;
 it does not disable verification to continue. A sandbox that explicitly allows
 this read-only process inspector is a separate prerequisite from the compiler
 and cache settings.

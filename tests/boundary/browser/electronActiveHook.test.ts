@@ -3186,14 +3186,14 @@ it.each([
     `
     const argv = ${JSON.stringify(argv)};
     process.argv = argv;
-    delete process.env.REA_ELECTRON_CAPTURE_ARGV;
+    delete process.env.MAGNT_ELECTRON_CAPTURE_ARGV;
     const handoff = ${JSON.stringify(
       mode === "absent" ? null : mode === "invalid-json" ? "{" : handoff,
     )};
-    if (handoff !== null) process.env.REA_ELECTRON_CAPTURE_ARGV = handoff;
+    if (handoff !== null) process.env.MAGNT_ELECTRON_CAPTURE_ARGV = handoff;
     require("./electron-active-hook.cjs");
     console.log(JSON.stringify({ argv: process.argv, same: process.argv === argv,
-      handoff_present: "REA_ELECTRON_CAPTURE_ARGV" in process.env,
+      handoff_present: "MAGNT_ELECTRON_CAPTURE_ARGV" in process.env,
       hook_error: globalThis.__reaElectronActiveSnapshot().hook_error }));
   `,
   );

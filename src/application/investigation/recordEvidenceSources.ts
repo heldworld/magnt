@@ -36,7 +36,7 @@ export const retainAnalysisResultSources = <Value>(
     options.sourceOwner !== "caller"
       ? err(
           new AnalysisCapabilityUnavailableError(
-            "rea",
+            "magnt",
             operation,
             "Provider source Evidence requires an explicit retention owner.",
             {

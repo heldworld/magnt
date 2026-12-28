@@ -74,9 +74,9 @@ const publish = async (
     ],
     environment: {
       HOME: root,
-      REA_LOG_LEVEL: "silent",
-      REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
-        prefix: join(await realpath(root), ".rea-write-"),
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+        prefix: join(await realpath(root), ".magnt-write-"),
         marker,
         ...publication,
       }),
@@ -84,7 +84,7 @@ const publish = async (
     },
   });
   const staging = (await readdir(root)).filter((name) =>
-    name.startsWith(".rea-write-"),
+    name.startsWith(".magnt-write-"),
   );
   return { reply, destination, marker, staging };
 };
@@ -249,8 +249,8 @@ cliTest(
       ],
       environment: {
         ...environment,
-        REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
-          prefix: join(expectedCacheReal, ".rea-write-"),
+        MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+          prefix: join(expectedCacheReal, ".magnt-write-"),
           marker,
           phase: "staging",
           signal: "SIGINT",
@@ -277,7 +277,7 @@ cliTest(
       "inspect_byte_entropy",
     );
     const staging = (await readdir(expectedCacheReal)).filter((name) =>
-      name.startsWith(".rea-write-"),
+      name.startsWith(".magnt-write-"),
     );
     expect(staging).toHaveLength(1);
   },
@@ -336,8 +336,8 @@ cliTest(
       ],
       environment: {
         ...environment,
-        REA_CLI_RETAINED_EVIDENCE_BYTES: String(completeBytes + 32),
-        REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+        MAGNT_CLI_RETAINED_EVIDENCE_BYTES: String(completeBytes + 32),
+        MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
           prefix: `${expectedCacheReal}${sep}`,
           marker,
           rm_failures: 1,

@@ -31,7 +31,7 @@ const [
   read("contracts/promptToolFamilyScope.js"),
 ]);
 const recordCatalog = async () => {
-  const home = await mkdtemp(join(tmpdir(), "rea-mcp-catalog-"));
+  const home = await mkdtemp(join(tmpdir(), "magnt-mcp-catalog-"));
   const environment = {
     HOME: home,
     USERPROFILE: home,
@@ -86,7 +86,7 @@ const recordCatalog = async () => {
       };
     });
     const { client: compactClient } = await connectRecorder(
-      { ...environment, REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
+      { ...environment, MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact" },
       "rea-catalog-recorder-compact",
     );
     const compactOutputSchemas = Object.fromEntries(

@@ -190,7 +190,7 @@ it.skipIf(process.platform === "win32").each(["command", "version probe"])(
     const descendantScript = [
       "const fs = require('node:fs');",
       "process.on('SIGTERM', () => {});",
-      "fs.writeFileSync(process.env.REA_TEST_DESCENDANT_STARTED, 'started');",
+      "fs.writeFileSync(process.env.MAGNT_TEST_DESCENDANT_STARTED, 'started');",
       "setInterval(() => {}, 1000);",
     ].join("\n");
     await writeFile(path, "before");
@@ -200,15 +200,15 @@ it.skipIf(process.platform === "win32").each(["command", "version probe"])(
 import { spawn } from "node:child_process";
 import { appendFileSync, writeFileSync } from "node:fs";
 const versionProbe = process.argv.includes("-v");
-appendFileSync(process.env.REA_TEST_INVOCATIONS, versionProbe ? "probe\\n" : "command\\n");
-if (versionProbe && process.env.REA_TEST_HANG !== "version probe") {
+appendFileSync(process.env.MAGNT_TEST_INVOCATIONS, versionProbe ? "probe\\n" : "command\\n");
+if (versionProbe && process.env.MAGNT_TEST_HANG !== "version probe") {
   process.stdout.write("rizin 0.9.1 @ linux-x86-64\\n");
   process.exit(0);
 }
-writeFileSync(process.env.REA_TEST_PROVIDER_PID, String(process.pid));
+writeFileSync(process.env.MAGNT_TEST_PROVIDER_PID, String(process.pid));
 process.stdout.write("provider output before cancellation");
 const child = spawn(process.execPath, ["-e", ${JSON.stringify(descendantScript)}], { env: process.env, stdio: "ignore" });
-writeFileSync(process.env.REA_TEST_DESCENDANT_PID, String(child.pid));
+writeFileSync(process.env.MAGNT_TEST_DESCENDANT_PID, String(child.pid));
 setInterval(() => {}, 1000);
 `,
     );
@@ -219,13 +219,13 @@ setInterval(() => {}, 1000);
     });
     const service = new ReverseEngineeringService({
       environment: {
-        REA_RIZIN_COMMAND: provider,
-        REA_TEST_ARTIFACT: path,
-        REA_TEST_HANG: phase,
-        REA_TEST_INVOCATIONS: invocations,
-        REA_TEST_PROVIDER_PID: providerPidMarker,
-        REA_TEST_DESCENDANT_STARTED: descendantStartedMarker,
-        REA_TEST_DESCENDANT_PID: descendantPidMarker,
+        MAGNT_RIZIN_COMMAND: provider,
+        MAGNT_TEST_ARTIFACT: path,
+        MAGNT_TEST_HANG: phase,
+        MAGNT_TEST_INVOCATIONS: invocations,
+        MAGNT_TEST_PROVIDER_PID: providerPidMarker,
+        MAGNT_TEST_DESCENDANT_STARTED: descendantStartedMarker,
+        MAGNT_TEST_DESCENDANT_PID: descendantPidMarker,
       },
     });
 

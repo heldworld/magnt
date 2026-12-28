@@ -25,7 +25,7 @@ export const ghidraExtensionFailure = (
         `${failed.id}: ${failed.reason}`,
         {
           remediationAction:
-            "Omit REA_GHIDRA_NATIVEAOT_JAR to continue ordinary native analysis.",
+            "Omit MAGNT_GHIDRA_NATIVEAOT_JAR to continue ordinary native analysis.",
         },
       )
     : new ProviderAdapterError("ghidra", operation, {

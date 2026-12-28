@@ -28,9 +28,11 @@ import {
 const root = process.cwd();
 const sourceRoot = join(root, "tests/conformance");
 const destination =
-  process.env.REA_CONFORMANCE_BUILD ?? join(root, "build/conformance");
+  process.env.MAGNT_CONFORMANCE_BUILD ?? join(root, "build/conformance");
 if (destination.length === 0)
-  throw new Error("REA_CONFORMANCE_BUILD must name a fixture output directory");
+  throw new Error(
+    "MAGNT_CONFORMANCE_BUILD must name a fixture output directory",
+  );
 const outputRoot = resolve(destination);
 const hostPlatform = platform();
 if (hostPlatform !== "darwin" && hostPlatform !== "linux")
@@ -78,13 +80,13 @@ async function prepareOutputDirectory() {
   if (!(await lstat(outputRoot)).isDirectory())
     throw new Error("The fixture output directory must not be a symbolic link");
   const entries = await readdir(outputRoot, { withFileTypes: true });
-  const marker = ".rea-conformance-build";
+  const marker = ".magnt-conformance-build";
   const markerPath = join(outputRoot, marker);
   const owner = entries.find((entry) => entry.name === marker);
-  const identity = "REA conformance fixtures\n";
+  const identity = "magnt conformance fixtures\n";
   const unowned = () =>
     new Error(
-      `Cannot identify an existing REA fixture build in ${outputRoot}. Set REA_CONFORMANCE_BUILD to an empty directory.`,
+      `Cannot identify an existing magnt fixture build in ${outputRoot}. Set MAGNT_CONFORMANCE_BUILD to an empty directory.`,
     );
   if (owner) {
     if (!owner.isFile() || (await readFile(markerPath, "utf8")) !== identity)
@@ -121,7 +123,7 @@ async function buildPortableFixtures(toolchain) {
       symbols: ["rea_entry", "rea_branch", "rea_leaf", "rea_c_global"].map(
         (name) => `${symbolPrefix}${name}`,
       ),
-      stringMarkers: ["REA_C_ENTRY", "REA_C_LEAF"],
+      stringMarkers: ["MAGNT_C_ENTRY", "MAGNT_C_LEAF"],
       hopperOracle: HOPPER_C_ORACLE,
     },
   });
@@ -140,7 +142,7 @@ async function buildPortableFixtures(toolchain) {
           `${symbolPrefix}rea_version_leaf`,
           ...(second ? [`${symbolPrefix}rea_added`] : []),
         ],
-        stringMarkers: [second ? "REA_VERSION_TWO" : "REA_VERSION_ONE"],
+        stringMarkers: [second ? "MAGNT_VERSION_TWO" : "MAGNT_VERSION_ONE"],
       },
     });
   }
@@ -155,7 +157,7 @@ async function buildPortableFixtures(toolchain) {
     expectations: {
       symbolPrefix: `${symbolPrefix}rea_inventory_`,
       symbolCount: LARGE_FIXTURE_COUNT,
-      stringPrefix: "REA_INVENTORY_",
+      stringPrefix: "MAGNT_INVENTORY_",
       stringCount: LARGE_FIXTURE_COUNT,
     },
   });
@@ -217,7 +219,7 @@ async function buildDarwinFixtures(toolchain) {
         join(sourceRoot, "swift/fixture.swift"),
       ],
       expectations: {
-        stringMarkers: ["REA_SWIFT_EXECUTE"],
+        stringMarkers: ["MAGNT_SWIFT_EXECUTE"],
         stringFragments: ["REAService", "REARecord", "REAState", "REAProtocol"],
       },
       compiler: swiftc,

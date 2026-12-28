@@ -448,7 +448,7 @@ export const historicalCaptureFailure = (
           reason: cause.reason === "limit" ? "out_of_range" : "invalid_format",
           message:
             cause.reason === "limit"
-              ? `${cause.message}. Increase max_input_bytes above ${String(captureBudgets().inputBytes)} on the next call without restarting REA, or select a smaller complete ${sourceLabel}. Reply, worker heap and capture_timeout_ms controls remain separate.`
+              ? `${cause.message}. Increase max_input_bytes above ${String(captureBudgets().inputBytes)} on the next call without restarting magnt, or select a smaller complete ${sourceLabel}. Reply, worker heap and capture_timeout_ms controls remain separate.`
               : cause.message,
           ...(cause.reason === "limit"
             ? {

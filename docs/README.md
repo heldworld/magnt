@@ -1,7 +1,6 @@
 # Documentation directory
 
 Find an installation step, investigation guide, or contributor reference by task.
-The [REA website](https://rea.tools/) has worked examples and product pages.
 
 ## Getting started
 
@@ -25,7 +24,7 @@ The [REA website](https://rea.tools/) has worked examples and product pages.
 
 ## Agent environments
 
-- [Build RL environments with REA](agent-environments-quickstart.md)
+- [Build RL environments with magnt](agent-environments-quickstart.md)
 - [Agent environments from recorded captures](agent-environments.md)
 
 ## Native binaries
@@ -252,26 +251,26 @@ The [REA website](https://rea.tools/) has worked examples and product pages.
 - [Directory identity](reference/directory-identity.md)
 - [Reconstruction obligation ledgers](reference/reconstruction-obligation-ledgers.md)
 - [Reconstruction coverage](reconstruction-coverage.md)
-- [How REA records evidence](rea-guide.md)
+- [How magnt records evidence](magnt-guide.md)
 
 ## Development and verification
 
 - [Documentation ownership and authoring](development/documentation.md)
 - [Settings and recovery](reference/limits-and-recovery.md)
-- [REA limit inventory](reference/rea-limit-inventory.md)
+- [magnt limit inventory](reference/magnt-limit-inventory.md)
 - [MCP tool design](development/tool-design.md)
 - [Adding an artifact format](development/artifact-formats.md)
-- [Testing REA](development/testing.md)
+- [Testing magnt](development/testing.md)
 - [Client and agent verification](development/client-verification.md)
 - [Reconstruction readiness conformance](development/reconstruction-readiness.md)
-- [Releasing REA](development/releasing.md)
+- [Releasing magnt](development/releasing.md)
 - [Testing lanes and provider verification](testing-lanes.md)
 - [Measure MCP catalog costs in Codex](mcp-catalog-evaluation.md)
 - [Static analysis in GitHub Actions](ci-analysis.md)
 
 ## Release migrations
 
-- [Upgrading from REA 6.1 to 6.2](migrations/migration-6.2.md)
+- [Upgrading from magnt 6.1 to 6.2](migrations/migration-6.2.md)
 
 ## Signal recordings
 
@@ -287,7 +286,7 @@ The [REA website](https://rea.tools/) has worked examples and product pages.
 | `verification/managed-conformance-*.json` | Ignored managed conformance projections; `npm run evidence:generate`                                    |
 | `error-contract.schema.json`              | Tracked schema from contracts; `npm run docs:error-schema`                                              |
 | `user-visible-errors.csv`                 | Generated error code and category per domain and provider-owned error case; `npm run docs:error-schema` |
-| `releases/<version>.contributions.json`   | Durable release contribution record; follow the [release guide](development/releasing.md)               |
+| `releases/<version>.contributions.json`   | Durable release contribution record; from releases before 8.0.0                                         |
 
 Regenerate catalogs and Evidence projections from their canonical source.
 Release records preserve the exact commit messages and references for each release.

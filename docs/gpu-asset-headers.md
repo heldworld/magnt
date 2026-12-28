@@ -36,7 +36,7 @@ Detection reads the bytes, so the file name does not matter:
   4×4 block, respectively. Files written for Direct3D 9 can store a D3DFORMAT
   number in the FourCC field instead of four letters, so an HDR texture in
   `D3DFMT_A16B16G16R16F` has the FourCC value 113, and `four_cc` reports it as
-  `q` followed by three NUL characters. REA derives the size for legacy
+  `q` followed by three NUL characters. magnt derives the size for legacy
   numbers 116 and 117. Numbers 36 and 110–115 can refer to a Direct3D 9 or
   DXGI format, so the exact size stays null and coverage is `unknown`.
   The raw FourCC and stored bytes remain available.
@@ -182,8 +182,8 @@ only up to 16 MiB. A larger or invalid JSON chunk stays a region, and
 ## CLI
 
 ```sh
-rea inspect-artifact Duck.glb --detail summary --evidence_output duck-evidence.json --json
-rea extract-artifact texture.ktx2 --json
+magnt inspect-artifact Duck.glb --detail summary --evidence_output duck-evidence.json --json
+magnt extract-artifact texture.ktx2 --json
 ```
 
 ## Verification scope

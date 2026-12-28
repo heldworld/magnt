@@ -155,19 +155,19 @@ it.each([
   },
   {
     name: "recognizes an env-file flag split from its path",
-    execArgv: ["--env-file", "rea.env"],
+    execArgv: ["--env-file", "magnt.env"],
     nodeOptions: undefined,
     heap: { kind: "unknown" } as const,
   },
   {
     name: "lets a later absolute flag win when an inherited NODE_OPTIONS blocks the env file",
-    execArgv: ["--max-old-space-size=32", "--env-file-if-exists=rea.env"],
+    execArgv: ["--max-old-space-size=32", "--env-file-if-exists=magnt.env"],
     nodeOptions: "--max-old-space-size=64",
     heap: effective(32, true),
   },
   {
     name: "keeps the 128 MiB request when an empty NODE_OPTIONS blocks the env file",
-    execArgv: ["--env-file=rea.env"],
+    execArgv: ["--env-file=magnt.env"],
     nodeOptions: "",
     heap: effective(128, false),
   },
@@ -346,18 +346,18 @@ it("recovers launch exec argv from the command line, not process.execArgv", () =
   expect(execArgvFromCommandLine(Buffer.from([0xff, 0]))).toEqual({
     kind: "unrecoverable",
   });
-  expect(execArgvFromCommandLine(commandLine("rea"))).toEqual({
+  expect(execArgvFromCommandLine(commandLine("magnt"))).toEqual({
     kind: "unrecoverable",
   });
   expect(
     execArgvFromCommandLine(
-      Buffer.concat([Buffer.from("rea\0"), Buffer.alloc(32)]),
+      Buffer.concat([Buffer.from("magnt\0"), Buffer.alloc(32)]),
     ),
   ).toEqual({ kind: "unrecoverable" });
   expect(
     resolveLaunchRegexWorkerHeap(
       execArgvFromCommandLine(
-        Buffer.concat([Buffer.from("rea\0"), Buffer.alloc(32)]),
+        Buffer.concat([Buffer.from("magnt\0"), Buffer.alloc(32)]),
       ),
       { kind: "recovered", value: undefined },
     ),
@@ -392,8 +392,8 @@ it("describes the effective heap and the configurable matching deadline", () => 
       "source default",
       "regex.matching_deadline_ms",
       "regex.worker_heap_request_mib",
-      "REA_REGEX_MATCHING_DEADLINE_MS",
-      "REA_REGEX_WORKER_HEAP_REQUEST_MIB",
+      "MAGNT_REGEX_MATCHING_DEADLINE_MS",
+      "MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB",
       "update_analysis_settings",
     ])
       expect(limitation).toContain(fact);
@@ -494,8 +494,8 @@ it("keeps a selected heap request unless a positive Node flag overrides it", () 
 });
 
 it.each([
-  ["regex.matching_deadline_ms", "REA_REGEX_MATCHING_DEADLINE_MS", 3000],
-  ["regex.worker_heap_request_mib", "REA_REGEX_WORKER_HEAP_REQUEST_MIB", 128],
+  ["regex.matching_deadline_ms", "MAGNT_REGEX_MATCHING_DEADLINE_MS", 3000],
+  ["regex.worker_heap_request_mib", "MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB", 128],
 ] as const)(
   "preserves pre-aborted cancellation before invalid %s and rejects the invalid seed until overridden",
   async (setting, environmentName, value) => {

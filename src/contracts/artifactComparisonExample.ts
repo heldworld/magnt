@@ -4,7 +4,7 @@ import { rootArtifactInventoryExample } from "./rootArtifactInventoryExample.js"
 
 const provider = {
   id: "rea-artifact",
-  name: "REA artifact graph",
+  name: "magnt artifact graph",
   version: "1",
 } as const;
 

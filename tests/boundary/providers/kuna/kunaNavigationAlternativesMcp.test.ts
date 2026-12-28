@@ -28,7 +28,10 @@ test("names only Kuna's assembly text for navigation refusals in a scoped catalo
     new AnalysisProviderRegistry(
       [
         new KunaProvider(
-          { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: join(root, "cache") },
+          {
+            MAGNT_KUNA_COMMAND: kuna,
+            MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+          },
           { platform: process.platform },
         ),
       ],
@@ -39,7 +42,7 @@ test("names only Kuna's assembly text for navigation refusals in a scoped catalo
     const client = await mcp.connect(
       createServer(
         { kind: "session", session },
-        { environment: { REA_MCP_TOOL_FAMILIES: "session,direct" } },
+        { environment: { MAGNT_MCP_TOOL_FAMILIES: "session,direct" } },
       ),
     );
     const opened = await client.callTool({

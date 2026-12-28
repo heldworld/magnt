@@ -29,9 +29,9 @@ import {
 const test = mcpTest.skipIf(process.platform === "win32");
 
 const UNPLACED =
-  "1 Kuna inventory entry lies outside every Mach-O section and the header, so REA cannot tell whether it is code or data and keeps it.";
+  "1 Kuna inventory entry lies outside every Mach-O section and the header, so magnt cannot tell whether it is code or data and keeps it.";
 const UNREADABLE =
-  "REA could not read the target's Mach-O section table (sections __TEXT,__text and __TEXT,__stubs overlap), so Kuna's inventory is kept unclassified and may include data symbols.";
+  "magnt could not read the target's Mach-O section table (sections __TEXT,__text and __TEXT,__stubs overlap), so Kuna's inventory is kept unclassified and may include data symbols.";
 
 const classificationCaveats = (limitations: readonly string[]) =>
   limitations.filter((limitation) => limitation.includes("Mach-O"));
@@ -55,7 +55,10 @@ const machoSession = async (
     new AnalysisProviderRegistry(
       [
         new KunaProvider(
-          { REA_KUNA_COMMAND: kuna, REA_KUNA_CACHE_DIR: join(root, "cache") },
+          {
+            MAGNT_KUNA_COMMAND: kuna,
+            MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+          },
           { platform: process.platform },
         ),
       ],

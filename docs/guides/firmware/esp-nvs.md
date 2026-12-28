@@ -1,6 +1,6 @@
 # ESP-IDF Non-Volatile Storage (NVS) partitions
 
-`inspect_esp_nvs` (`rea inspect-esp-nvs`) decodes ESP-IDF v1 and v2 Non-Volatile
+`inspect_esp_nvs` (`magnt inspect-esp-nvs`) decodes ESP-IDF v1 and v2 Non-Volatile
 Storage (NVS) flash partitions directly from either a carved `nvs.bin` file or a
 4096-byte aligned slice of a raw ESP32/ESP8266 SPI flash dump without executing
 target code.
@@ -58,7 +58,7 @@ An entry's `namespace` uses the selected name for its `namespace_id`,
 even for a setting stored before that name was written. For example,
 suppose page 0 (`seq_no: 12`) names namespace 1 `fresh`, while page 1
 (`seq_no: 5`) names it `old` and stores the key `mode`. In
-`rea inspect-esp-nvs nvs.bin --detail complete --json`, the `mode`
+`magnt inspect-esp-nvs nvs.bin --detail complete --json`, the `mode`
 entry has `page_index: 1` and `namespace: "fresh"`. Follow the matching
 `namespaces` row to page 0 for the name's source. Swapping the physical
 pages changes both page indices but leaves the selected name unchanged.
@@ -80,13 +80,13 @@ For entries at offsets 96 and 128, compare the bytes starting at 104 and
 
 ```bash
 # Standalone carved NVS partition
-rea inspect-esp-nvs partitions/nvs.bin
+magnt inspect-esp-nvs partitions/nvs.bin
 
 # Directly inside a full ESP32 flash dump (offset 0x9000 = 36864, size 0x6000 = 24576)
-rea inspect-esp-nvs esp32_flash.bin --partition-offset 36864 --partition-bytes 24576
+magnt inspect-esp-nvs esp32_flash.bin --partition-offset 36864 --partition-bytes 24576
 
 # Summarize inline while retaining the complete decoded NVS Evidence bundle
-rea inspect-esp-nvs partitions/nvs.bin --detail summary --evidence_output nvs.evidence.json
+magnt inspect-esp-nvs partitions/nvs.bin --detail summary --evidence_output nvs.evidence.json
 ```
 
 ## Delivery and retained entries
@@ -154,5 +154,5 @@ The layout follows ESP-IDF's own implementation in `components/nvs_flash`:
 `FLOAT` 0x24 and `DOUBLE` 0x28), and the
 [NVS encryption documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/nvs_encryption.html).
 ESP-IDF's offline `nvs_partition_tool/nvs_parser.py` labels page state 0 as
-"Corrupted" and does not name 0xfffffff0; REA follows the firmware constants,
+"Corrupted" and does not name 0xfffffff0; magnt follows the firmware constants,
 where 0 is `INVALID` and 0xfffffff0 is `CORRUPT`.

@@ -1,6 +1,6 @@
 # JavaScript Application Graph
 
-JavaScript Application Graph is REA's provider-neutral domain model for
+JavaScript Application Graph is magnt's provider-neutral domain model for
 connecting shipped application bytes, JavaScript structure, Electron process
 boundaries, passive browser observations, and native add-ons. It is a durable,
 canonical data contract; it is not an extractor or a new CLI/MCP tool.
@@ -12,7 +12,7 @@ I/O, does not evaluate JavaScript, and has no application-specific node kinds.
 
 ## Layer boundary
 
-The graph complements existing REA models instead of replacing them:
+The graph complements existing magnt models instead of replacing them:
 
 | Existing model               | Responsibility                                                                         | Application Graph use                                      |
 | ---------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -38,7 +38,7 @@ Using it in `where.kinds` for a `javascript-facts` view returns
 complete analysis instead:
 
 ```bash
-rea analyze-javascript-application ./app --detail complete --json > analysis.json &&
+magnt analyze-javascript-application ./app --detail complete --json > analysis.json &&
   jq '.normalized_result.semantic_graph.nodes[]
       | select(.kind == "child-process")
       | {method: .properties.method, path: .identity.module_path, range: .identity.source_range}' analysis.json
@@ -143,7 +143,7 @@ tree, save the complete graph and filter by the resolved target path.
 Different relative specifiers can resolve to the same file.
 
 ```sh
-rea analyze-javascript-application ./app --detail complete --json > application.json
+magnt analyze-javascript-application ./app --detail complete --json > application.json
 jq '[.normalized_result.graph.edges[]
      | select(.relation == "imports" and .properties.kind == "static-import"
               and .properties.resolution_status == "resolved"
@@ -159,7 +159,7 @@ coverage before treating the target as unused.
 
 Source module links retain their resolution mode. Static ES imports in `.ts` and
 `.tsx` are `compiler-dependent` when compiler options have not been retained.
-REA compares Node import and require resolution: a shared outcome remains
+magnt compares Node import and require resolution: a shared outcome remains
 available with a limitation; divergent outcomes remain unavailable with both
 conditional branches and their limitations. This models source relationships,
 not verified emitted code or execution. A declaration file found only through

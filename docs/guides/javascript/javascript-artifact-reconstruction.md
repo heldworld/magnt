@@ -13,11 +13,11 @@ when an operation is interrupted.
 If process-table inspection fails after analysis completes, the one-shot CLI returns
 `cleanup_incomplete` with completed Evidence in `details.partial_observation`.
 `details.diagnostics.inspection` identifies the inspector command, arguments,
-and observed system error (for example `EPERM`). REA selects `ps` from its fixed
+and observed system error (for example `EPERM`). magnt selects `ps` from its fixed
 system locations, then the caller's PATH only when none is executable. Use a host
 context that permits the reported inspector to execute and read the process table,
 and review the reported retained resources. Analysis completion does not establish
-cleanup. REA keeps inspection mandatory and ownership unresolved until the owning
+cleanup. magnt keeps inspection mandatory and ownership unresolved until the owning
 runtime confirms resource release.
 
 ## Public workflow
@@ -25,12 +25,12 @@ runtime confirms resource release.
 The tool reads the caller-selected local directory or ASAR path directly:
 
 ```bash
-rea analyze /absolute/path/to/apps/app.asar --json
-rea analyze-javascript-application /absolute/path/to/apps/app.asar \
+magnt analyze /absolute/path/to/apps/app.asar --json
+magnt analyze-javascript-application /absolute/path/to/apps/app.asar \
   --integrity-policy record-and-continue --json
 ```
 
-Generic `rea analyze` selects this static provider for directories and `.asar`
+Generic `magnt analyze` selects this static provider for directories and `.asar`
 paths when neither `--provider` nor `--snapshot` is supplied. With `--detail`
 omitted, both CLI routes use the agent result budget to choose whether to print
 complete Evidence or a summary. See [Read the analysis](#read-the-analysis).
@@ -42,7 +42,7 @@ If the complete directory inventory contains files but no recognized
 JavaScript application inputs, both commands return `unsupported_target`.
 Check `details.diagnostics.entries_by_format` for counts such as `pe` or
 `mach-o-universal`. To identify candidate executables, run
-[`rea inspect-desktop-application`](../../desktop-applications.md) on the
+[`magnt inspect-desktop-application`](../../desktop-applications.md) on the
 directory. For a complete inventory with no files, analysis instead
 succeeds with a no-input warning in `normalized_result.limitations`.
 
@@ -54,10 +54,10 @@ the newest is printed within a second, so a stalled source is still named.
 Stdout remains the selected result document. Completion is reported after
 Evidence creation; a failed analysis retains its typed diagnostic result.
 
-Configure an MCP client with the ordinary REA setup command:
+Configure an MCP client with the ordinary magnt setup command:
 
 ```bash
-rea setup
+magnt setup
 ```
 
 The equivalent MCP input is:
@@ -108,7 +108,7 @@ Previously retained Evidence keeps its original properties.
 
 ### Diagnose a missing renderer entry
 
-When a package names a nonempty `renderer`, REA selects it before it resolves
+When a package names a nonempty `renderer`, magnt selects it before it resolves
 the path. A missing file leaves the edge unresolved. An empty `renderer` can
 let `browser` supply the candidate instead. Find the package entry in
 `normalized_result.graph.edges` and check the `loads` edge's
@@ -127,13 +127,13 @@ When both `browser_windows` and `ipc.operations` are zero, check
 give the same two counts:
 
 - With only `require("node:path")`, the field is absent.
-- With only `require("electron")`, it is `empty`. REA found an Electron
+- With only `require("electron")`, it is `empty`. magnt found an Electron
   reference but recovered no boundary facts.
 - If that file also exposes a literal API through Electron's
   `contextBridge.exposeInMainWorld`, it can report `recovered` with
   `context_bridge_apis: 1`. The two zero counts alone would miss that API.
 
-Also check `normalized_result.summary.unproven`. It appears when REA found
+Also check `normalized_result.summary.unproven`. It appears when magnt found
 Electron calls but can't prove that they reach Electron, and counts the windows,
 bridges, IPC operations and main handlers left out of the counts above. One
 cause is a Webpack bundle containing code that can replace a loaded module, such
@@ -144,7 +144,7 @@ For a question about known entry sources, supply exact artifact-relative file
 paths in `source_paths`, or repeat `--source-path` on either CLI route:
 
 ```bash
-rea analyze /absolute/path/to/app.asar \
+magnt analyze /absolute/path/to/app.asar \
   --source-path package.json --source-path main.js --json
 ```
 
@@ -156,11 +156,11 @@ rea analyze /absolute/path/to/app.asar \
 }
 ```
 
-REA inventories and verifies the complete artifact, including unselected bytes,
+magnt inventories and verifies the complete artifact, including unselected bytes,
 but allocates source text and performs static analysis only for selected files.
 Include supporting manifests, HTML or source maps explicitly when needed;
 imports do not expand the selection. The one exception is the `package.json`
-nearest to a selected source: REA reads it only to tell whether the source is a
+nearest to a selected source: magnt reads it only to tell whether the source is a
 CommonJS or an ES module, and a limitation names it. The file stays unselected. Paths must match relevant inventoried
 files exactly, including nested ASAR prefixes. Unknown paths, aliases and globs
 return an `invalid_request` correction. Selected files are analyzed in request
@@ -177,7 +177,7 @@ the `cmd.exe` shim that `npx` uses on Windows. Its entries follow any
 against the working directory:
 
 ```bash
-rea analyze-javascript-application /absolute/path/to/app.asar \
+magnt analyze-javascript-application /absolute/path/to/app.asar \
   --source-paths-json /absolute/path/to/paths.json --json
 ```
 
@@ -219,7 +219,7 @@ remains an error. Explicit readers that require selected child bytes keep their
 access errors rather than treating denied paths as absent.
 Unavailable source files also retain their applicable per-file processing gap
 in the application graph. Their container inventory identity anchors that gap;
-REA does not invent a content digest for bytes it could not read.
+magnt does not invent a content digest for bytes it could not read.
 Incomplete traversal also qualifies negative path and package-metadata lookups:
 an unobserved earlier loader candidate cannot be skipped in favor of a later
 observed candidate. An explicit source selection whose discovery is unknown
@@ -230,10 +230,10 @@ identity; unknown traversal cannot establish a unique application root.
 ASAR header/index admission defaults to 16 MiB / 16777216 bytes. In MCP, use
 `update_analysis_settings` to set `asar.max_header_bytes` to an integer byte
 count from 1 to 268435456 (256 MiB), then retry the same full-archive request.
-The update applies to new operations without restarting REA; cached headers
+The update applies to new operations without restarting magnt; cached headers
 must also satisfy the new admission. For CLI or future MCP processes, set
-`REA_ASAR_MAX_HEADER_BYTES` in the launch environment. Changing that environment
-requires a new REA process. Invalid launch values are configuration errors,
+`MAGNT_ASAR_MAX_HEADER_BYTES` in the launch environment. Changing that environment
+requires a new magnt process. Invalid launch values are configuration errors,
 never a silent fallback. See the
 [analysis settings and recovery](../../reference/limits-and-recovery.md#failure-and-retry) for recovery
 metadata, precedence, and reset behavior.
@@ -264,7 +264,7 @@ retained. Pass `--detail complete` when a downstream script expects
 and write the full Evidence to a bundle at a path you select, run:
 
 ```bash
-rea analyze-javascript-application /absolute/path/to/app \
+magnt analyze-javascript-application /absolute/path/to/app \
   --detail summary --evidence_output analysis-evidence.json --json
 ```
 
@@ -343,7 +343,7 @@ graph coverage partial and include every contradicted path in the limitations.
 Mismatched nested ASARs stay opaque rather than being expanded.
 
 An unpacked entry whose companion bytes were not supplied remains
-`unavailable`. REA continues analyzing embedded JavaScript and records the
+`unavailable`. magnt continues analyzing embedded JavaScript and records the
 missing native/resource bytes as unknown. The occurrence keeps
 `hash_status: unavailable`; no content-addressed child artifact is created for
 those missing bytes. New ASAR file occurrences record `unpacked: true` for
@@ -449,7 +449,7 @@ parsed as inert text; analysis does not execute them.
 JavaScript application analysis recognizes Hermes bytecode, the compiled
 bundle React Native ships, by its eight-byte magic under any file name,
 including `main.jsbundle` and `index.android.bundle`. It reports `file_kind`
-`hermes-bytecode` and a limitation that names it. REA does not decompile or
+`hermes-bytecode` and a limitation that names it. magnt does not decompile or
 disassemble Hermes bytecode, so application coverage stays partial and the
 logic the bundle holds remains unknown, not absent.
 
@@ -499,7 +499,7 @@ The parser applies this context to grammar as well as dependency identity.
 Check the importing file's suffix when an inventoried dependency appears
 unresolved. In a package with `"type": "commonjs"`, a call to
 `require("./dep.cjs")` in `lower.js` can resolve to its sibling `dep.cjs`.
-REA also analyzes `entry.JS`, but the uppercase suffix leaves the loader
+magnt also analyzes `entry.JS`, but the uppercase suffix leaves the loader
 uncertain. The same call there produces `imports` edges with
 `loader_authority: "candidate"` and `resolved_path: null` even when
 `dep.cjs` is present.
@@ -853,13 +853,13 @@ When a local `.map` file starts with the anti-XSSI prefix `)]}'`, open the
 complete result with `--detail complete`. In
 `normalized_result.graph.nodes[].observations[]`, find the
 `parse-local-source-map` operation and read `properties.limitation`. If
-the file ends after those four bytes, REA reports that the framing prefix is
+the file ends after those four bytes, magnt reports that the framing prefix is
 truncated before its line terminator. If a newline follows the prefix
-and the remaining text is just `{`, REA reports invalid JSON instead.
+and the remaining text is just `{`, magnt reports invalid JSON instead.
 Retrieve the complete map before drawing conclusions about original
 sources. Both cases leave the map unavailable in the application graph.
 
-Only explicitly present BrowserWindow values are observations. REA does not
+Only explicitly present BrowserWindow values are observations. magnt does not
 substitute version-dependent Electron defaults for omitted `webPreferences`.
 A value written as `!` applied to an exact literal, such as the `!0` and `!1`
 that minifiers emit for `true` and `false`, is read as the boolean JavaScript
@@ -1082,11 +1082,11 @@ Exact endpoint values, and the renderer path an Electron `loadURL` call
 reports, preserve useful local diagnostics, including query values and
 fragments, while removing URL username/password credentials when the value
 parses as a URL, including a scheme-relative `//user:password@host/path` that a
-page resolves against its own base URL. REA preserves the written authority and port. When it cannot remove userinfo without guessing the endpoint, it reports that reference as unresolved. When a recognized request target cannot
+page resolves against its own base URL. magnt preserves the written authority and port. When it cannot remove userinfo without guessing the endpoint, it reports that reference as unresolved. When a recognized request target cannot
 be resolved exactly, the endpoint's partial resolution retains the original
 source expression with its call-site provenance. This does not establish that
 the request executed. Artifact paths, digests, parse locations, and analysis
-metadata remain actionable because REA is local-only.
+metadata remain actionable because magnt is local-only.
 
 ## Safety boundary
 
@@ -1173,7 +1173,7 @@ limit and next-call recovery guidance. These results are partial and retain
 the findings already established. With `--full-output`, the CLI also names
 `--semantic-precision` in `meta.cli_controls`; selecting a low budget that was
 not reached does not add a limitation.
-An override applies to that next analysis without restarting REA, remains in
+An override applies to that next analysis without restarting magnt, remains in
 Evidence parameters and effective coverage, and cannot change already retained
 facts. Increasing these budgets does not raise graph retention, worker heap,
 transfer admission, or parent result memory. Cyclic or unsupported evaluations
@@ -1207,7 +1207,7 @@ Changing only `--detail` changes delivery and cannot recover skipped analysis.
 Member-mutation analysis also has a work allowance of 1,048,576 alias states
 per source, selected by the `javascript.member_mutation_alias_states` setting
 (1 to 8,388,608). Change it with `update_analysis_settings` on MCP, or with
-`REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES` for CLI or future REA processes;
+`MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES` for CLI or future magnt processes;
 it applies to the next `analyze_javascript_application`, `analyze_web_bundle`
 or `import-reference-source` operation. It is not a `semantic_precision` field.
 A source whose alias histories exceed it is refused with a
@@ -1288,7 +1288,7 @@ For defaults across new MCP operations, use `update_analysis_settings` with
 `javascript.max_heap_mb` or `javascript.analysis_timeout_ms`. Explicit per-call
 arguments take precedence, and accepted work keeps its original settings. See
 the [analysis settings and recovery](../../reference/limits-and-recovery.md#precedence-and-lifetime).
-V8 old-space limits do not impose a process RSS limit. When REA runs on Bun,
+V8 old-space limits do not impose a process RSS limit. When magnt runs on Bun,
 the analyzer ignores the V8 heap flags; resource failures then report
 `worker_heap_limit_bytes` as null instead of a requested or V8-reported limit.
 On Windows, the analyzer's owned Job Object instead limits its committed
@@ -1366,7 +1366,7 @@ process. On Node, the failure names `max_heap_mb` (CLI `--max-heap-mb`), the
 effective mebibytes, the inclusive range 128 to 16384, and the 1024 MiB
 default. A changed value applies on the next analysis, which starts a new
 worker. It does not change a worker that is already running and does not
-require restarting the REA server. On Bun, the same heap-exhaustion diagnostic
+require restarting the magnt server. On Bun, the same heap-exhaustion diagnostic
 is not attributed to that V8 old-space limit, because Bun ignores the flag.
 Raising `max_heap_mb` does not raise the parent result budget,
 the transfer record ceiling, the 2 GiB transfer file maximum, the CLI/MCP
@@ -1462,7 +1462,7 @@ To check which target an array selected for `import "demo"`, find the
 `properties.specifier: "demo"` in `normalized_result.graph.edges`.
 The same statement can also produce a module link with
 `properties.module_link_kind: "import"`. Counting both as separate
-attempts would overstate how many targets REA tried.
+attempts would overstate how many targets magnt tried.
 
 For example, suppose the package contains only `package.json` and
 `ok.mjs`. With `"exports": ["../missing.mjs", "./ok.mjs"]`, the invalid
@@ -1512,7 +1512,7 @@ source-relative `resolution_base_path` on the graph edge. This follows Node's
 `createRequire(filename)` contract; the path is a loader-resolution fact and
 does not change the source file or call-site Evidence identity. An unmodified
 `import.meta.url` or CommonJS `__filename` base is the source file itself. If
-the filename cannot be proven, REA keeps the require target unresolved rather
+the filename cannot be proven, magnt keeps the require target unresolved rather
 than silently resolving it from the caller's directory.
 
 Module-reference graph edges, including native-addon `loads` edges, retain

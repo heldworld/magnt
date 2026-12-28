@@ -88,12 +88,12 @@ describe("OMP disabledServers denylist", () => {
     return clientConfigurationFile(home, client, command);
   };
 
-  it("removes rea from disabledServers while keeping other names and comments", async () => {
+  it("removes magnt from disabledServers while keeping other names and comments", async () => {
     const file = await ompClient();
     await file.write(`{
   // Keep this note.
   "mcpServers": { "other": { "command": "other-server" } },
-  "disabledServers": ["other", "rea"]
+  "disabledServers": ["other", "magnt"]
 }
 `);
     expect((await file.setup()).status).toBe("configured");
@@ -102,7 +102,7 @@ describe("OMP disabledServers denylist", () => {
     expect(parseJsonc(text)).toEqual({
       mcpServers: {
         other: { command: "other-server" },
-        rea: { type: "stdio", command: command[0], args: command.slice(1) },
+        magnt: { type: "stdio", command: command[0], args: command.slice(1) },
       },
       disabledServers: ["other"],
     });
@@ -130,31 +130,33 @@ describe("OMP disabledServers denylist", () => {
     };
     expect(
       await stateOf({
-        mcpServers: { rea: registration },
-        disabledServers: ["rea"],
+        mcpServers: { magnt: registration },
+        disabledServers: ["magnt"],
       }),
     ).toBe("stale");
     const disabledEntry = { ...registration, enabled: false };
-    expect(await stateOf({ mcpServers: { rea: disabledEntry } })).toBe("stale");
+    expect(await stateOf({ mcpServers: { magnt: disabledEntry } })).toBe(
+      "stale",
+    );
     expect(
       await stateOf({
-        mcpServers: { rea: disabledEntry },
-        enabledServers: ["rea"],
+        mcpServers: { magnt: disabledEntry },
+        enabledServers: ["magnt"],
       }),
     ).toBe("aligned");
     expect(
       await stateOf({
-        mcpServers: { rea: disabledEntry },
-        enabledServers: ["rea"],
-        disabledServers: ["rea"],
+        mcpServers: { magnt: disabledEntry },
+        enabledServers: ["magnt"],
+        disabledServers: ["magnt"],
       }),
     ).toBe("stale");
-    expect(await stateOf({ mcpServers: { rea: registration } })).toBe(
+    expect(await stateOf({ mcpServers: { magnt: registration } })).toBe(
       "aligned",
     );
     expect(
       await stateOf({
-        mcpServers: { rea: { ...registration, type: "http" } },
+        mcpServers: { magnt: { ...registration, type: "http" } },
       }),
     ).toBe("invalid");
     expect(file.client.configPath).toBe(

@@ -25,7 +25,7 @@ import java.util.Set;
 
 public final class ReaGhidraPrepareElfLoad extends HeadlessScript {
     static final String POLICY = "nobits-reservation-overlay-v1";
-    static final String REPORT_KEY = "REA ELF load preparation";
+    static final String REPORT_KEY = "magnt ELF load preparation";
     private static final int FAILURE_DETAIL_MAX = 512;
 
     private record Label(String name, long offset, Namespace namespace, SourceType source) {}
@@ -237,7 +237,7 @@ public final class ReaGhidraPrepareElfLoad extends HeadlessScript {
             for (String key : counts.keySet()) result.add(key, counts.get(key));
         }
         currentProgram.getOptions(Program.PROGRAM_INFO).setString(REPORT_KEY, result.toString());
-        println("REA ELF load preparation: " + result);
+        println("magnt ELF load preparation: " + result);
     }
 
     private void refuse(String reason) throws ImproperUseException {
@@ -245,7 +245,7 @@ public final class ReaGhidraPrepareElfLoad extends HeadlessScript {
         result.addProperty("policy", POLICY);
         result.addProperty("refused", reason);
         currentProgram.getOptions(Program.PROGRAM_INFO).setString(REPORT_KEY, result.toString());
-        println("REA ELF load preparation refused: " + reason);
+        println("magnt ELF load preparation refused: " + reason);
         enableHeadlessAnalysis(false);
     }
 
@@ -284,9 +284,9 @@ public final class ReaGhidraPrepareElfLoad extends HeadlessScript {
     private String unusedBlockName(String base, String... finalNames) {
         Memory memory = currentProgram.getMemory();
         Set<String> reserved = Set.copyOf(List.of(finalNames));
-        String name = base + ".rea";
+        String name = base + ".magnt";
         for (int index = 1; memory.getBlock(name) != null || reserved.contains(name); index++) {
-            name = base + ".rea." + index;
+            name = base + ".magnt." + index;
         }
         return name;
     }

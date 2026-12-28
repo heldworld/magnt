@@ -5,7 +5,7 @@ import { chromium } from "playwright-core";
 
 await test("contents ignore mixed-case aria-hidden headings and text", async (t) => {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();

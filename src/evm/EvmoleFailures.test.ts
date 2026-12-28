@@ -409,7 +409,7 @@ it("gives unsupported-host and invalid-limiter refusals distinct remediation ins
   }
 
   const badLimiter = new EvmoleInterfaceProvider(
-    { REA_EVM_PRLIMIT_COMMAND: "relative-prlimit" },
+    { MAGNT_EVM_PRLIMIT_COMMAND: "relative-prlimit" },
     undefined,
     undefined,
     { platform: "linux", architecture: "x64" },
@@ -423,13 +423,13 @@ it("gives unsupported-host and invalid-limiter refusals distinct remediation ins
     const projected = projectAnalysisError(limiterResult.error);
     expect(projected.code).toBe("capability_unavailable");
     expect(projected.remediation.action).not.toBe(projected.message);
-    expect(projected.remediation.action).toContain("REA_EVM_PRLIMIT_COMMAND");
+    expect(projected.remediation.action).toContain("MAGNT_EVM_PRLIMIT_COMMAND");
   }
 
   const missingPath = resolve("/missing-prlimit");
   const enoent = Object.assign(new Error("no such file"), { code: "ENOENT" });
   const missingAvailability = await evmLimiterAvailability(
-    { REA_EVM_PRLIMIT_COMMAND: missingPath },
+    { MAGNT_EVM_PRLIMIT_COMMAND: missingPath },
     {
       platform: "linux",
       arch: "x64",
@@ -450,7 +450,7 @@ it("gives unsupported-host and invalid-limiter refusals distinct remediation ins
       missingAvailability.reason,
     );
     expect(missingAvailability.remediation).toContain(
-      "REA_EVM_PRLIMIT_COMMAND",
+      "MAGNT_EVM_PRLIMIT_COMMAND",
     );
     expect(missingAvailability.remediation).toContain("was not found");
   }
@@ -460,7 +460,7 @@ it("gives unsupported-host and invalid-limiter refusals distinct remediation ins
     code: "EACCES",
   });
   const deniedAvailability = await evmLimiterAvailability(
-    { REA_EVM_PRLIMIT_COMMAND: deniedPath },
+    { MAGNT_EVM_PRLIMIT_COMMAND: deniedPath },
     {
       platform: "linux",
       arch: "x64",
@@ -481,6 +481,8 @@ it("gives unsupported-host and invalid-limiter refusals distinct remediation ins
     expect(deniedAvailability.remediation).toContain(
       "Grant execute permission",
     );
-    expect(deniedAvailability.remediation).toContain("REA_EVM_PRLIMIT_COMMAND");
+    expect(deniedAvailability.remediation).toContain(
+      "MAGNT_EVM_PRLIMIT_COMMAND",
+    );
   }
 });

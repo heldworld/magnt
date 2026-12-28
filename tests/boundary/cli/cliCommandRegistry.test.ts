@@ -11,7 +11,7 @@ const entry = (name: string) => {
   return found;
 };
 
-describe("REA's CLI command table", () => {
+describe("magnt's CLI command table", () => {
   it("names the operations a direct-analysis command runs and the flag of each field", () => {
     expect(entry("function").operations).toEqual([
       { name: "analyze_function", flags: expect.any(Object) },

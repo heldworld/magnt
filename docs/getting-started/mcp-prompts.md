@@ -1,12 +1,12 @@
 # Guided MCP prompts and completion
 
-REA exposes six provider-neutral investigation workflows through the MCP
+magnt exposes six provider-neutral investigation workflows through the MCP
 `prompts` capability. They complement the generated tool catalog; they do not add, remove, or
 invoke tools by themselves.
 
 Clients that expose tools but not prompts can use the target-free
 `guided_workflows` tool with `action: "list"` or `action: "render"`. CLI callers
-can use `rea guided-workflows` to list workflows, or pass `--action render`,
+can use `magnt guided-workflows` to list workflows, or pass `--action render`,
 `--workflow-id ID`, and `--arguments-json '{"feature":"offline search"}'` to
 render one. Both paths use the same contracts and renderer as native prompts;
 rendering returns guidance only and does not inspect a target, start analysis,
@@ -19,7 +19,7 @@ It accepts no workflow identifier or arguments. A render result contains
 prompt text from the CLI, select `rendered_prompt` and decode the JSON string:
 
 ```bash
-rea guided-workflows --action render --workflow-id investigate_feature \
+magnt guided-workflows --action render --workflow-id investigate_feature \
   --arguments-json '{"feature":"offline search"}' --json | jq -r '.rendered_prompt'
 ```
 
@@ -27,7 +27,7 @@ Unknown argument names and non-string values are rejected with field paths.
 
 If you restrict [tool families](../reference/mcp-contracts.md#tool-family-advertising-scope),
 include `application` for the `guided_workflows` tool and keep the families
-required by the workflow. For example, `REA_MCP_TOOL_FAMILIES=session` exposes
+required by the workflow. For example, `MAGNT_MCP_TOOL_FAMILIES=session` exposes
 `audit_residual_unknowns` as a native prompt but disables `guided_workflows`.
 Use `session,application` to list and render that workflow through the tool.
 
@@ -37,8 +37,8 @@ available workflows and their argument requirements.
 
 To find a section in the installed guidance bundle by analyst question, use
 `search_guidance` and pass a returned locator to `read_guidance_section`. The
-CLI equivalent is `rea guidance --query "exact JavaScript module"`, followed
-by `rea guidance --action read --locator LOCATOR`. Search is limited to the
+CLI equivalent is `magnt guidance --query "exact JavaScript module"`, followed
+by `magnt guidance --action read --locator LOCATOR`. Search is limited to the
 packaged managed skill files, works without providers or a target, and returns
 deterministically paged matches. Every non-generic query word must occur in the
 section or its subsections; generic-only queries return no matches. Results are documentation; locators
@@ -63,8 +63,8 @@ context excerpts. If the opening excerpt misses every matched word, the
 excerpt shifts to include a match that fits. When `has_more` is true,
 repeat the same query with
 `next_cursor` as the `cursor` argument. For example, after
-`rea guidance --query javascript --json`, pass the returned token to
-`rea guidance --query javascript --cursor TOKEN --json`. Changing the query
+`magnt guidance --query javascript --json`, pass the returned token to
+`magnt guidance --query javascript --cursor TOKEN --json`. Changing the query
 while reusing the cursor gives `invalid_request`. If the installed guidance
 changes, `stale_continuation` means you need to restart without a cursor.
 
@@ -87,7 +87,7 @@ locator unreadable.
 | `audit_residual_unknowns`         | Audit current residual-unknown heads and evidence-qualified resolution.              |
 | `prepare_bounded_process_capture` | Design a bounded controlled process experiment before execution.                     |
 
-A `REA_MCP_TOOL_FAMILIES` scope advertises a workflow when its required tools
+A `MAGNT_MCP_TOOL_FAMILIES` scope advertises a workflow when its required tools
 belong to selected families. Optional APK, managed, Apple-resource, and archive
 routes in `investigate_feature` are omitted when their tools are disabled;
 they do not make the existing native and JavaScript workflow unavailable.
@@ -97,10 +97,10 @@ the opener and the artifact readers. An opener alone never advertises an Apple
 resource route; opening resources switches away from the active binary session.
 Workflows missing a required tool are omitted from `prompts/list`, and
 `prompts/get` reports them as not found. Rendering, the server identity digest,
-and `rea mcp doctor` use the same scoped contracts, so guidance never directs
+and `magnt mcp doctor` use the same scoped contracts, so guidance never directs
 the agent to a disabled call.
 
-Every rendered prompt provides optional starting points using current REA tool
+Every rendered prompt provides optional starting points using current magnt tool
 names. Agents can call tools directly, skip irrelevant suggestions, and inspect
 provider or target state only when it helps answer the request or a tool
 requires it. The prompts also ask agents to keep observations, inferences, and
@@ -122,7 +122,7 @@ For a JavaScript/Electron application directory, `investigate_feature` points
 directly to `analyze_javascript_application` with `input_path`; it does not
 require `open_binary`. When that Evidence, or `inspect_binary_layout` Evidence,
 is already retained, it suggests `inspect_analysis_view` before tracing a
-feature seed. The CLI equivalent is `rea analyze <directory>`.
+feature seed. The CLI equivalent is `magnt analyze <directory>`.
 `open_binary` and the doctor target check admit files and Apple bundle
 directories (`.app`, `.appex`, `.framework`, `.xpc`, `.systemextension`,
 `.bundle` and `.plugin`). Another Apple bundle type is refused as unsupported,
@@ -167,7 +167,7 @@ Unexpected handler failures retain JSON-RPC `-32603`.
 ## Session-aware completion
 
 MCP `completion/complete` completes guided-prompt arguments; it does not define
-completion for arbitrary tool-call arguments. REA attaches completion to
+completion for arbitrary tool-call arguments. magnt attaches completion to
 optional prompt arguments that accept a session value. Suggestions provide
 identifiers only; they do not retrieve or replace the inline Evidence result.
 

@@ -64,7 +64,7 @@ describe.skipIf(process.platform !== "darwin")(
         const inspect = async (path: string) => {
           const result = await cli.run({
             arguments: ["inspect-macho", path, "--json"],
-            environment: { REA_LOG_LEVEL: "silent" },
+            environment: { MAGNT_LOG_LEVEL: "silent" },
           });
           expect(result.exitCode, result.stdout + result.stderr).toBe(0);
           return inspectMachoSchema.parse(
@@ -162,7 +162,7 @@ describe.skipIf(process.platform !== "darwin")(
           };
           const refused = await cli.run({
             arguments: ["inspect-macho", path, "--json"],
-            environment: { REA_LOG_LEVEL: "silent" },
+            environment: { MAGNT_LOG_LEVEL: "silent" },
           });
           expect(refused.exitCode, refused.stdout + refused.stderr).toBe(1);
           expect(refused.json, JSON.stringify(refused.json)).toMatchObject(

@@ -73,7 +73,7 @@ describe.skipIf(process.platform !== "darwin")(
 
         const result = await cli.run({
           arguments: ["inspect-macho", fat, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(result.exitCode, result.stdout + result.stderr).toBe(0);
         const inspected = evidenceSchema.parse(result.json).normalized_result;

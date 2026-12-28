@@ -41,7 +41,7 @@ it("keeps observed user absence until the caller reads a new configuration", asy
   expect(absent).toEqual({ ok: true, value: undefined });
   if (!absent.ok) throw absent.error;
 
-  await writeFile(configPath, JSON.stringify({ mcp: { excluded: ["rea"] } }));
+  await writeFile(configPath, JSON.stringify({ mcp: { excluded: ["magnt"] } }));
   expect(await readClientPolicyBlock(client, absent.value)).toEqual({
     ok: true,
     value: undefined,
@@ -57,7 +57,7 @@ it("keeps observed user absence until the caller reads a new configuration", asy
 
 it("preserves the parsed user policy when its source disappears", async () => {
   const { client, configPath } = await fixture();
-  await writeFile(configPath, JSON.stringify({ mcp: { excluded: ["rea"] } }));
+  await writeFile(configPath, JSON.stringify({ mcp: { excluded: ["magnt"] } }));
   const observed = await readConfigurationFile(configPath, "json");
   if (!observed.ok) throw observed.error;
   await rm(configPath);
@@ -72,7 +72,7 @@ it("still reads independent system policy when the user file was absent", async 
   const { client, configPath, systemPath } = await fixture();
   const absent = await readConfigurationFile(configPath, "json");
   if (!absent.ok) throw absent.error;
-  await writeFile(systemPath, JSON.stringify({ mcp: { excluded: ["rea"] } }));
+  await writeFile(systemPath, JSON.stringify({ mcp: { excluded: ["magnt"] } }));
 
   expect(await readClientPolicyBlock(client, absent.value)).toMatchObject({
     ok: true,
@@ -89,7 +89,7 @@ it.each([{ enabled: false }, { enabled: 0 }])(
   "reports the user registration Gemini keeps disabled as %j",
   async (state) => {
     const { client, enablementPath } = await fixture();
-    await writeFile(enablementPath, JSON.stringify({ rea: state }));
+    await writeFile(enablementPath, JSON.stringify({ magnt: state }));
 
     const block = await readClientPolicyBlock(client, undefined);
     expect(block).toMatchObject({
@@ -97,7 +97,7 @@ it.each([{ enabled: false }, { enabled: 0 }])(
       value: expect.stringContaining(enablementPath),
     });
     expect(block).toMatchObject({
-      value: expect.stringContaining("gemini mcp enable rea"),
+      value: expect.stringContaining("gemini mcp enable magnt"),
     });
   },
 );
@@ -106,10 +106,10 @@ it.each([
   {},
   { other: { enabled: false } },
   { Rea: { enabled: false } },
-  { rea: { enabled: true } },
-  { rea: { enabled: null } },
-  { rea: {} },
-  { rea: null },
+  { magnt: { enabled: true } },
+  { magnt: { enabled: null } },
+  { magnt: {} },
+  { magnt: null },
 ])("accepts the server enablement state %j", async (state) => {
   const { client, enablementPath } = await fixture();
   await writeFile(enablementPath, JSON.stringify(state));
@@ -135,8 +135,11 @@ it.each(["{ invalid", "[]", "null"])(
 
 it("reports settings policy before the disabled server state", async () => {
   const { client, systemPath, enablementPath } = await fixture();
-  await writeFile(systemPath, JSON.stringify({ mcp: { excluded: ["rea"] } }));
-  await writeFile(enablementPath, JSON.stringify({ rea: { enabled: false } }));
+  await writeFile(systemPath, JSON.stringify({ mcp: { excluded: ["magnt"] } }));
+  await writeFile(
+    enablementPath,
+    JSON.stringify({ magnt: { enabled: false } }),
+  );
 
   expect(await readClientPolicyBlock(client, undefined)).toMatchObject({
     ok: true,
@@ -159,7 +162,7 @@ it("accepts a system registration whose Windows environment names differ only in
   });
   await writeFile(
     systemPath,
-    JSON.stringify({ mcpServers: { rea: entry({ Path: "C:\\bin" }) } }),
+    JSON.stringify({ mcpServers: { magnt: entry({ Path: "C:\\bin" }) } }),
   );
   expect(
     await readClientPolicyBlock(windows, undefined, entry({ PATH: "C:\\bin" })),
@@ -171,31 +174,31 @@ it("accepts a system registration whose Windows environment names differ only in
 
 it.each([
   {
-    system: { allowed: ["rea", "other"] },
+    system: { allowed: ["magnt", "other"] },
     defaults: { allowed: ["other"] },
-    user: { allowed: ["rea", "other"] },
+    user: { allowed: ["magnt", "other"] },
     block: "mcp.allowed",
   },
   {
-    system: { allowed: ["rea", "other"] },
-    defaults: { allowed: ["rea"] },
-    user: { allowed: ["rea", "other"] },
+    system: { allowed: ["magnt", "other"] },
+    defaults: { allowed: ["magnt"] },
+    user: { allowed: ["magnt", "other"] },
   },
   {
-    system: { allowed: ["rea", "other"] },
+    system: { allowed: ["magnt", "other"] },
     defaults: { allowed: [] },
-    user: { allowed: ["rea", "other"] },
+    user: { allowed: ["magnt", "other"] },
   },
   {
-    system: { allowed: ["REA", "other"] },
-    defaults: { allowed: ["rea", "other"] },
+    system: { allowed: ["MAGNT", "other"] },
+    defaults: { allowed: ["magnt", "other"] },
   },
   {
-    system: { allowed: ["rea", "other"] },
-    defaults: { allowed: ["REA", "other"] },
+    system: { allowed: ["magnt", "other"] },
+    defaults: { allowed: ["MAGNT", "other"] },
   },
-  { system: { allowed: [" REA "] }, defaults: {} },
-  { system: { excluded: [" REA "] }, defaults: {}, block: "mcp.excluded" },
+  { system: { allowed: [" MAGNT "] }, defaults: {} },
+  { system: { excluded: [" MAGNT "] }, defaults: {}, block: "mcp.excluded" },
 ])(
   "combines normalized names across system $system, default $defaults and user $user policy",
   async ({ system, defaults, user, block }) => {
@@ -226,7 +229,7 @@ it("reads workspace policy only with valid trust rules or folder trust disabled"
   await mkdir(join(project, ".gemini"), { recursive: true });
   await writeFile(
     join(project, ".gemini/settings.json"),
-    JSON.stringify({ mcp: { excluded: ["rea"] } }),
+    JSON.stringify({ mcp: { excluded: ["magnt"] } }),
   );
   expect(await readClientPolicyBlock(inProject, undefined)).toEqual({
     ok: true,
@@ -282,7 +285,7 @@ it.each([
   await mkdir(join(project, ".gemini"));
   await writeFile(
     join(project, ".gemini", "settings.json"),
-    JSON.stringify({ mcp: { excluded: ["rea"] } }),
+    JSON.stringify({ mcp: { excluded: ["magnt"] } }),
   );
   await writeFile(
     trustedFoldersPath,

@@ -31,7 +31,7 @@ import { createAnthropicModelFixture } from "./verify/clients/anthropic-model-fi
 import { VerifierFixture } from "./lib/verifier-fixture.mjs";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const runtimeRoot = process.env.REA_VERIFY_RUNTIME_ROOT ?? repo;
+const runtimeRoot = process.env.MAGNT_VERIFY_RUNTIME_ROOT ?? repo;
 const [
   { TOOL_CONTRACTS, toolContract },
   { contractsForToolFamilies },
@@ -56,7 +56,7 @@ const [
     "resolveMcpOutputSchemaProfile",
   ]),
 ]);
-const command = process.env.REA_VERIFY_CLAUDE_COMMAND ?? "claude";
+const command = process.env.MAGNT_VERIFY_CLAUDE_COMMAND ?? "claude";
 const mode = process.argv[2] ?? "call";
 assert(
   ["chat", "scoped-chat", "call"].includes(mode),
@@ -95,9 +95,9 @@ await withVerifierCleanup(async () => {
       CLAUDE_CONFIG_DIR: profile,
       DISABLE_AUTOUPDATER: "1",
       CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
-      REA_PROCESS_RUN_ID: verifier.run_id,
+      MAGNT_PROCESS_RUN_ID: verifier.run_id,
     };
-    delete environment.REA_MCP_TOOL_FAMILIES;
+    delete environment.MAGNT_MCP_TOOL_FAMILIES;
     try {
       clientVersion = await readClientVersion(commands, command, environment);
     } catch (cause) {
@@ -106,7 +106,7 @@ await withVerifierCleanup(async () => {
           ? " On Windows, select claude.exe; npm installs provide it under node_modules/@anthropic-ai/claude-code/bin."
           : "";
       throw new Error(
-        `Claude Code preflight failed for ${command}; install Claude Code or set REA_VERIFY_CLAUDE_COMMAND.${windowsHint} ${String(cause)}`,
+        `Claude Code preflight failed for ${command}; install Claude Code or set MAGNT_VERIFY_CLAUDE_COMMAND.${windowsHint} ${String(cause)}`,
         { cause },
       );
     }
@@ -126,7 +126,7 @@ await withVerifierCleanup(async () => {
       directory: lab,
       onRequest: async ({ body, tools, requestIndex }) => {
         if (tools.length === 0)
-          return [{ type: "text", text: "REA fixture title" }];
+          return [{ type: "text", text: "magnt fixture title" }];
         assert(
           requestIndex <= 8,
           "Local model workflow exceeded its turn budget",
@@ -141,7 +141,7 @@ await withVerifierCleanup(async () => {
           mode === "scoped-chat" &&
           tools.some((tool) => tool.name === "ToolSearch")
         ) {
-          const prefix = "mcp__rea__";
+          const prefix = "mcp__magnt__";
           const names = new Set(
             tools
               .map(({ name }) => name)
@@ -165,17 +165,17 @@ await withVerifierCleanup(async () => {
             catalogFixture.assertNames(names, prefix);
             catalogSize = names.size;
             finalSeen = true;
-            return [{ type: "text", text: "REA_CLIENT_COMPATIBILITY_OK" }];
+            return [{ type: "text", text: "MAGNT_CLIENT_COMPATIBILITY_OK" }];
           }
         }
         if (!analysis) {
           const wait = tools.find((t) => t.name === "WaitForMcpServers");
           assert(
             wait,
-            "Claude must expose REA tools or its native pending-server wait",
+            "Claude must expose magnt tools or its native pending-server wait",
           );
           pendingServerWaits++;
-          return call(wait.name, { servers: ["rea"] });
+          return call(wait.name, { servers: ["magnt"] });
         }
         const prefix = analysis.name.slice(
           0,
@@ -212,7 +212,7 @@ await withVerifierCleanup(async () => {
               result: expandMcpSessionStatus(parsedStatus.result),
             };
             const outputProfile = parseMcpOutputSchemaProfile(
-              environment.REA_MCP_OUTPUT_SCHEMA_PROFILE,
+              environment.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE,
             );
             assert.ok(outputProfile.ok);
             assert.deepEqual(
@@ -247,7 +247,7 @@ await withVerifierCleanup(async () => {
             const session = tools.find(
               (tool) => tool.name === `${prefix}binary_session`,
             );
-            assert(session, "Claude must expose the REA binary_session tool");
+            assert(session, "Claude must expose the magnt binary_session tool");
             sessionRequested = true;
             return call(session.name, {});
           }
@@ -274,7 +274,7 @@ await withVerifierCleanup(async () => {
         }
         if (mode !== "call" || (sessionStatusSeen && evidenceSeen)) {
           finalSeen = true;
-          return [{ type: "text", text: "REA_CLIENT_COMPATIBILITY_OK" }];
+          return [{ type: "text", text: "MAGNT_CLIENT_COMPATIBILITY_OK" }];
         }
         if (!skillRequested) {
           const skill = tools.find((t) => t.name === "Skill");
@@ -284,7 +284,7 @@ await withVerifierCleanup(async () => {
         }
         assert(
           skillLoaded,
-          "Claude must load the complete installed personal REA skill",
+          "Claude must load the complete installed personal magnt skill",
         );
         return call(analysis.name, { input_path: target, format: "directory" });
       },
@@ -333,14 +333,14 @@ await withVerifierCleanup(async () => {
                 allow: [
                   "Skill",
                   "WaitForMcpServers",
-                  "mcp__rea__analyze_javascript_application",
-                  ...(mode === "call" ? ["mcp__rea__binary_session"] : []),
+                  "mcp__magnt__analyze_javascript_application",
+                  ...(mode === "call" ? ["mcp__magnt__binary_session"] : []),
                 ],
               },
             }),
             mode !== "call"
               ? "Say hello briefly."
-              : `Use the REA skill and tools to analyze the JavaScript directory ${target}. Report the result.`,
+              : `Use the magnt skill and tools to analyze the JavaScript directory ${target}. Report the result.`,
           ],
           {
             env: {
@@ -364,7 +364,7 @@ await withVerifierCleanup(async () => {
     const parsed = JSON.parse(response.stdout);
     assert.equal(parsed.is_error, false);
     assert.equal(parsed.subtype, "success");
-    assert.equal(parsed.result, "REA_CLIENT_COMPATIBILITY_OK");
+    assert.equal(parsed.result, "MAGNT_CLIENT_COMPATIBILITY_OK");
     assert.deepEqual(parsed.permission_denials, []);
     assert(finalSeen);
     if (mode === "call")

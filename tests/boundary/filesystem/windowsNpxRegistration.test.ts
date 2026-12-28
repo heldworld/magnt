@@ -36,7 +36,7 @@ vi.mock(
     return {
       ...actual,
       CURRENT_ENTRYPOINT_PATH: fileURLToPath(
-        new URL("../../../scripts/rea.mjs", import.meta.url),
+        new URL("../../../scripts/magnt.mjs", import.meta.url),
       ),
     };
   },
@@ -44,12 +44,12 @@ vi.mock(
 
 const configurationSchema = z.object({
   mcpServers: z.object({
-    rea: z.object({ command: z.string(), args: z.array(z.string()) }),
+    magnt: z.object({ command: z.string(), args: z.array(z.string()) }),
   }),
 });
 
 it.skipIf(process.platform !== "win32").each(["global", "local"] as const)(
-  "identifies the Windows %s npm shim selected by a bare rea command",
+  "identifies the Windows %s npm shim selected by a bare magnt command",
   async (layout) => {
     const root = await createTestTempDirectory("rea-windows-bare-shim-");
     const script = join(
@@ -57,11 +57,11 @@ it.skipIf(process.platform !== "win32").each(["global", "local"] as const)(
       "node_modules",
       PRODUCT_IDENTITY.packageName,
       "scripts",
-      "rea.mjs",
+      "magnt.mjs",
     );
     const bin = layout === "local" ? join(root, "node_modules", ".bin") : root;
     const targetDirectory = layout === "local" ? ".." : "node_modules";
-    const target = `${targetDirectory}\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs`;
+    const target = `${targetDirectory}\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs`;
     await mkdir(dirname(script), { recursive: true });
     await mkdir(bin, { recursive: true });
     await writeFile(script, "#!/usr/bin/env node\n");
@@ -92,9 +92,9 @@ it.each([
       "mcp",
     ],
   },
-  { previousCommand: ["cmd", "/c", "npx", "-y", "rea-agents@5.0.0", "mcp"] },
+  { previousCommand: ["cmd", "/c", "npx", "-y", "magnt@5.0.0", "mcp"] },
 ])(
-  "migrates Windows npx registration $previousCommand idempotently and uninstalls only REA",
+  "migrates Windows npx registration $previousCommand idempotently and uninstalls only magnt",
   async ({ previousCommand }) => {
     const home = await createTestTempDirectory("rea-windows-registration-");
     const configPath = join(home, ".claude.json");
@@ -102,7 +102,7 @@ it.each([
       theme: "dark",
       mcpServers: {
         other: { command: "another-server" },
-        rea: {
+        magnt: {
           command: previousCommand[0],
           args: previousCommand.slice(1),
         },
@@ -138,7 +138,7 @@ it.each([
     expect(await configureClientConfiguration(client, {}, command)).toEqual({
       status: "unchanged",
     });
-    expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(original);
     expect(await systemUninstallHost(home).removeClient(client)).toMatchObject({
       status: "removed",
     });
@@ -155,7 +155,7 @@ it("keeps the Windows direct launcher aligned through Codex TOML setup and remov
   await mkdir(join(home, ".codex"));
   const configPath = join(home, ".codex", "config.toml");
   const original =
-    '\uFEFF# Keep this explanation.\nnotify = ["a", "b"]\nliteral = \'C:\\demo\\path\'\ndisabled_mcp_servers = ["rea"]\n\n[mcp_servers.other]\ncommand = "another-server"\n';
+    '\uFEFF# Keep this explanation.\nnotify = ["a", "b"]\nliteral = \'C:\\demo\\path\'\ndisabled_mcp_servers = ["magnt"]\n\n[mcp_servers.other]\ncommand = "another-server"\n';
   await writeFile(configPath, original);
   const client = {
     name: "codex",
@@ -178,7 +178,7 @@ it("keeps the Windows direct launcher aligned through Codex TOML setup and remov
   expect(await configureClientConfiguration(client, {}, command)).toEqual({
     status: "unchanged",
   });
-  expect(await readFile(`${configPath}.rea.backup`, "utf8")).toBe(original);
+  expect(await readFile(`${configPath}.magnt.backup`, "utf8")).toBe(original);
   expect(await systemUninstallHost(home).removeClient(client)).toMatchObject({
     status: "removed",
   });
@@ -196,24 +196,24 @@ it("retains rea-named custom shell registrations without writing a backup", asyn
   } as const;
   for (const command of [
     ["cmd.exe", "/d", "/c", "node", "custom.js", "mcp"],
-    ["cmd.exe", "/k", "npx", "-y", "rea-agents@5.0.0", "mcp"],
-    ["cmd.exe", "/c", "npx -y rea-agents@5.0.0 mcp"],
+    ["cmd.exe", "/k", "npx", "-y", "magnt@5.0.0", "mcp"],
+    ["cmd.exe", "/c", "npx -y magnt@5.0.0 mcp"],
     ["cmd.exe", "/c", "npx", "-y", "another-package", "mcp"],
-    ["cmd.exe", "/c", "npx", "-y", "rea-agents@5.0.0", "mcp", "&", "other"],
-    ["cmd.exe", "/c", "npx", "-y", "rea-agents@5.0.0 & other", "mcp"],
+    ["cmd.exe", "/c", "npx", "-y", "magnt@5.0.0", "mcp", "&", "other"],
+    ["cmd.exe", "/c", "npx", "-y", "magnt@5.0.0 & other", "mcp"],
     ["cmd.exe", "/c", "bunx", "another-package", "mcp"],
-    ["cmd.exe", "/c", "bunx", "-y", "rea-agents@5.0.0", "mcp"],
-    ["cmd.exe", "/c", "bunx", "rea-agents@5.0.0", "mcp", "&", "other"],
+    ["cmd.exe", "/c", "bunx", "-y", "magnt@5.0.0", "mcp"],
+    ["cmd.exe", "/c", "bunx", "magnt@5.0.0", "mcp", "&", "other"],
   ]) {
     const original = JSON.stringify({
-      mcpServers: { rea: { command: command[0], args: command.slice(1) } },
+      mcpServers: { magnt: { command: command[0], args: command.slice(1) } },
     });
     await writeFile(configPath, original);
     expect(await systemUninstallHost(home).removeClient(client)).toMatchObject({
       status: "retained",
     });
     expect(await readFile(configPath, "utf8")).toBe(original);
-    await expect(readFile(`${configPath}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${configPath}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   }
@@ -238,7 +238,7 @@ it.skipIf(process.platform !== "win32")(
     });
     const registration = configurationSchema.parse(
       JSON.parse(await readFile(configPath, "utf8")),
-    ).mcpServers.rea;
+    ).mcpServers.magnt;
     expect([registration.command, ...registration.args]).toEqual(command);
     expect(isAbsolute(registration.command)).toBe(true);
     const marker = join(home, "runner-called.txt");
@@ -290,17 +290,17 @@ processTest.skipIf(process.platform !== "win32")(
       CLAUDE_CONFIG_DIR: home,
     });
     const isolatedConfig = join(home, ".claude.json");
-    const installed = join(home, "installed", "rea.mjs");
+    const installed = join(home, "installed", "magnt.mjs");
     const privateEntry = join(
       home,
       "localappdata",
       "Packages",
       "Fixture_123",
       "LocalCache",
-      "rea.mjs",
+      "magnt.mjs",
     );
     const original = '{"mcpServers":{"other":{"command":"unchanged"}}}\n';
-    const launcher = `import ${JSON.stringify(pathToFileURL(resolve("scripts/rea.mjs")).href)};\n`;
+    const launcher = `import ${JSON.stringify(pathToFileURL(resolve("scripts/magnt.mjs")).href)};\n`;
     for (const entry of [installed, privateEntry]) {
       await mkdir(dirname(entry), { recursive: true });
       await writeFile(entry, launcher);
@@ -327,18 +327,18 @@ processTest.skipIf(process.platform !== "win32")(
     });
     expect(await readFile(isolatedConfig, "utf8")).toBe(original);
     await expect(
-      readFile(`${isolatedConfig}.rea.backup`, "utf8"),
+      readFile(`${isolatedConfig}.magnt.backup`, "utf8"),
     ).rejects.toMatchObject({ code: "ENOENT" });
 
     const allowed = await run(installed);
     expect(allowed.exitCode, allowed.stderr).toBe(0);
     expect(JSON.parse(await readFile(isolatedConfig, "utf8"))).toMatchObject({
       mcpServers: {
-        rea: { command: process.execPath, args: [installed, "mcp"] },
+        magnt: { command: process.execPath, args: [installed, "mcp"] },
         other: { command: "unchanged" },
       },
     });
-    expect(await readFile(`${isolatedConfig}.rea.backup`, "utf8")).toBe(
+    expect(await readFile(`${isolatedConfig}.magnt.backup`, "utf8")).toBe(
       original,
     );
 
@@ -348,7 +348,7 @@ processTest.skipIf(process.platform !== "win32")(
     ]);
     expect(explicit.exitCode, explicit.stderr).toBe(0);
     expect(JSON.parse(await readFile(isolatedConfig, "utf8"))).toMatchObject({
-      mcpServers: { rea: { command: "custom executable", args: ["mcp"] } },
+      mcpServers: { magnt: { command: "custom executable", args: ["mcp"] } },
     });
   },
 );

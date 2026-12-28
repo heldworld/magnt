@@ -72,12 +72,12 @@ const runtimeAt = async (root: string) => {
 
 const selectedEnvironment = (memberCount: string): NodeJS.ProcessEnv => ({
   ...process.env,
-  REA_ARTIFACT_MEMBER_COUNT: memberCount,
+  MAGNT_ARTIFACT_MEMBER_COUNT: memberCount,
 });
 
 it("sends the selected SAZ member count and reports that source", async () => {
   const selectedCount =
-    process.env.REA_ARTIFACT_MEMBER_COUNT === "1" ? "2" : "1";
+    process.env.MAGNT_ARTIFACT_MEMBER_COUNT === "1" ? "2" : "1";
   const root = await createTestTempDirectory("rea-saz-selected-count-");
   const path = join(root, "capture.saz");
   await writeFile(path, "saz");

@@ -5,7 +5,7 @@ import { AGENTENV_BRIDGE_SOURCES } from "../src/desktop/AgentEnvBridgeSources.ts
 import { GHIDRA_BRIDGE_SOURCES } from "../src/ghidra/GhidraBridgeSources.ts";
 
 const packedHopperBridge = "package/bridge/hopper_bridge.py";
-const packedCutterBridge = "package/bridge/cutter/rea_bridge.py";
+const packedCutterBridge = "package/bridge/cutter/magnt_bridge.py";
 const packedHexRaysBridge = "package/bridge/ida/hexrays_queries.py";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const packedAgentEnvSources = Object.values(AGENTENV_BRIDGE_SOURCES).map(

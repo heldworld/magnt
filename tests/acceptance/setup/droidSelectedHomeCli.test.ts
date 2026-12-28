@@ -7,7 +7,7 @@ import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 import { cliTest } from "../../support/cli/cliFixture.js";
 
 const [launcherCommand, ...launcherArgs] = currentClientRegistrationCommand({
-  entrypointPath: resolve("scripts/rea.mjs"),
+  entrypointPath: resolve("scripts/magnt.mjs"),
 });
 
 cliTest(
@@ -47,7 +47,7 @@ cliTest(
     expect(JSON.parse(configured)).toEqual({
       mcpServers: {
         peer: { command: "peer" },
-        rea: {
+        magnt: {
           command: launcherCommand,
           args: launcherArgs,
           env: {
@@ -58,13 +58,13 @@ cliTest(
         },
       },
     });
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     await expect(
       access(join(home, ".factory", "mcp.json")),
     ).rejects.toMatchObject({ code: "ENOENT" });
     const second = await run();
     expect(second.exitCode, second.stdout).toBe(0);
     expect(await readFile(config, "utf8")).toBe(configured);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
   },
 );

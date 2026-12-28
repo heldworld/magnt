@@ -33,12 +33,12 @@ it.skipIf(process.platform === "win32")(
       import { readFileSync, writeFileSync } from 'node:fs';
       const bootstrap = readFileSync(process.argv[process.argv.indexOf('-Y') + 1], 'utf8');
       const setting = name => JSON.parse(bootstrap.split('\\n').find(line => line.startsWith(name + ' = ')).slice(name.length + 3));
-      writeFileSync(process.env.REA_LAUNCHER_MARKER, process.env.REA_SELECTED_LAUNCHER);
-      process.argv = [process.execPath, ${JSON.stringify(fakeBridge)}, setting('REA_SOCKET'), setting('REA_TOKEN'), setting('REA_RUN_ID')];
+      writeFileSync(process.env.MAGNT_LAUNCHER_MARKER, process.env.MAGNT_SELECTED_LAUNCHER);
+      process.argv = [process.execPath, ${JSON.stringify(fakeBridge)}, setting('MAGNT_SOCKET'), setting('MAGNT_TOKEN'), setting('MAGNT_RUN_ID')];
       await import(${JSON.stringify(fakeBridge)});
     `,
     );
-    const script = `#!/bin/sh\nREA_SELECTED_LAUNCHER="$0" exec '${process.execPath}' '${helper}' "$@"\n`;
+    const script = `#!/bin/sh\nMAGNT_SELECTED_LAUNCHER="$0" exec '${process.execPath}' '${helper}' "$@"\n`;
     for (const path of [
       join(root, "my-hopper"),
       join(root, "physical/my-hopper"),
@@ -60,10 +60,10 @@ it.skipIf(process.platform === "win32")(
       const results = [];
       for (const selected of ['my-hopper', './my-hopper', 'link/../my-hopper']) {
         process.chdir(root);
-        const config = parseConfig({ HOPPER_LAUNCHER_PATH: selected, HOPPER_LOADER_ARGS_JSON: '["--fixture"]', REA_HOPPER_STARTUP_TIMEOUT_MS: '3000' });
+        const config = parseConfig({ HOPPER_LAUNCHER_PATH: selected, HOPPER_LOADER_ARGS_JSON: '["--fixture"]', MAGNT_HOPPER_STARTUP_TIMEOUT_MS: '3000' });
         if (!config.ok) throw config.error;
         const marker = root + '/marker-' + results.length;
-        const provider = new HopperProvider(config.value, silentLogger, { REA_LAUNCHER_MARKER: marker }, 'darwin');
+        const provider = new HopperProvider(config.value, silentLogger, { MAGNT_LAUNCHER_MARKER: marker }, 'darwin');
         process.chdir(${JSON.stringify(away)});
         const availability = provider.inspectAvailability();
         const profile = await provider.resolveAnalysisProfile(target.value);

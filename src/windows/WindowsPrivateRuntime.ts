@@ -34,16 +34,16 @@ const fileSchema = windowsFileIdentitySchema.extend({
 });
 const runtimes = new Map<string, WindowsPrivateRuntime>();
 const transientRuntimeAdmissionSchema = z.object({
-  code: z.literal("ERR_REA_WINDOWS_NATIVE"),
+  code: z.literal("ERR_MAGNT_WINDOWS_NATIVE"),
   win32Code: z.union([z.literal(32), z.literal(33)]),
   runtimeAllocation: z.literal("not-started"),
 });
 const transientRuntimeCleanupSchema = z.object({
-  code: z.literal("ERR_REA_WINDOWS_NATIVE"),
+  code: z.literal("ERR_MAGNT_WINDOWS_NATIVE"),
   win32Code: z.union([z.literal(32), z.literal(33)]),
 });
 const snapshotCancellationSchema = z.object({
-  code: z.literal("ERR_REA_WINDOWS_NATIVE"),
+  code: z.literal("ERR_MAGNT_WINDOWS_NATIVE"),
   win32Code: z.literal(995),
 });
 

@@ -43,7 +43,7 @@ const launch = async (
     command: "/usr/bin/env",
     arguments: [
       "-i",
-      "REA_LAUNCH_FIXTURE=leader",
+      "MAGNT_LAUNCH_FIXTURE=leader",
       process.execPath,
       fixture,
       scenario,

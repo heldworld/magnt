@@ -48,8 +48,8 @@ const setup = async (profile: "compact") => {
       serverOptions: {
         environment: {
           ...process.env,
-          REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-          REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+          MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+          MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
         },
       },
     })),

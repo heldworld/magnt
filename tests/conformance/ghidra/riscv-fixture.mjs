@@ -39,7 +39,7 @@ const BUILDS = {
     sources: [...FLOAT_ABI_SOURCES, "../c/riscv-float-abi-empty.cpp"],
     march: () => "rv32imafc_zicsr_zifencei",
     mabi: () => "ilp32f",
-    defines: ["REA_RISCV_ABI_UNMODELLED"],
+    defines: ["MAGNT_RISCV_ABI_UNMODELLED"],
     flags: 3,
   },
   esp: {

@@ -9,23 +9,23 @@ it.each(["win32", "linux"] as const)(
   "merges explicit environment layers using %s key identity",
   (platform) => {
     const existing = {
-      rea_analysis_provider: "hopper",
+      magnt_analysis_provider: "hopper",
       CallerSetting: "retain",
     };
-    const overrides = { REA_ANALYSIS_PROVIDER: "ghidra", Path: "chosen" };
+    const overrides = { MAGNT_ANALYSIS_PROVIDER: "ghidra", Path: "chosen" };
     const merged = mergeEnvironmentOverrides(existing, overrides, platform);
     expect(merged).toEqual(
       platform === "win32"
         ? {
-            REA_ANALYSIS_PROVIDER: "ghidra",
+            MAGNT_ANALYSIS_PROVIDER: "ghidra",
             CallerSetting: "retain",
             Path: "chosen",
           }
         : { ...existing, ...overrides },
     );
     expect(Object.isFrozen(merged)).toBe(true);
-    expect(existing.rea_analysis_provider).toBe("hopper");
-    expect(overrides.REA_ANALYSIS_PROVIDER).toBe("ghidra");
+    expect(existing.magnt_analysis_provider).toBe("hopper");
+    expect(overrides.MAGNT_ANALYSIS_PROVIDER).toBe("ghidra");
   },
 );
 

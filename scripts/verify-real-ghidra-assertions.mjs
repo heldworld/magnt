@@ -449,8 +449,8 @@ export async function assertMalformedFixture(path) {
 
 function assertStrings(strings) {
   for (const expected of [
-    "REA_GHIDRA_INVENTORY_ENTRY",
-    "REA_GHIDRA_LEAF_VALUE",
+    "MAGNT_GHIDRA_INVENTORY_ENTRY",
+    "MAGNT_GHIDRA_LEAF_VALUE",
   ]) {
     const item = strings.find((candidate) => candidate.value === expected);
     if (

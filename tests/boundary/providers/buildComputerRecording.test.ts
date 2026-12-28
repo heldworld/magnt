@@ -23,7 +23,7 @@ const startComputer = async (options: FakeComputerOptions = {}) => {
   return { computer, computers, id, session };
 };
 
-it("records a build session under REA's request id and fetches its segments before teardown", async () => {
+it("records a build session under magnt's request id and fetches its segments before teardown", async () => {
   const { computer, computers, id, session } = await startComputer();
   const recording = await session.startRecording("rea-build:1");
   const acted = await computers.act(

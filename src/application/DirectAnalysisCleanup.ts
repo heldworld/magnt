@@ -74,7 +74,7 @@ export const withSessionCleanup = async <Value, CleanupFailure = Value>(
         cause instanceof AnalysisError
           ? cause
           : new ProviderCleanupError(
-              "rea",
+              "magnt",
               ["binary-session"],
               { reason: "binary session close rejected unexpectedly" },
               { cause },
@@ -136,7 +136,7 @@ const failedFinalization = (
   completed?: JsonValue,
 ): AnalysisError => {
   const failure = new ProviderAdapterError(
-    error instanceof ProviderAdapterError ? error.providerId : "rea",
+    error instanceof ProviderAdapterError ? error.providerId : "magnt",
     "close_binary",
     {
       cleanupPrimary: error,

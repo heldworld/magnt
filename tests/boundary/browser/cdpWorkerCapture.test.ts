@@ -1575,7 +1575,7 @@ it("preserves worker coverage and warnings through CLI export even without worke
   const { stdout } = await promisify(execFile)(
     process.execPath,
     [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       "export-web-scripts",
       capture,
       join(root, "export"),
@@ -3490,11 +3490,11 @@ it.each([
       await writeFile(file, JSON.stringify(request));
       const { stdout } = await promisify(execFile)(
         process.execPath,
-        ["scripts/rea.mjs", "reconcile-javascript-runtime", file, "--json"],
+        ["scripts/magnt.mjs", "reconcile-javascript-runtime", file, "--json"],
         { maxBuffer: 8 * 1024 * 1024 },
       );
       const { call } = await connectLocalToolsMcp({
-        REA_MCP_MAX_INPUT_ELEMENTS: "100000",
+        MAGNT_MCP_MAX_INPUT_ELEMENTS: "100000",
       });
       const mcp = await call("reconcile_javascript_runtime", request);
       expect(mcp.isError, JSON.stringify(mcp.content)).not.toBe(true);
@@ -4196,7 +4196,13 @@ it.each([
     await expect(
       promisify(execFile)(
         process.execPath,
-        ["scripts/rea.mjs", "export-web-scripts", capture, cliOutput, "--json"],
+        [
+          "scripts/magnt.mjs",
+          "export-web-scripts",
+          capture,
+          cliOutput,
+          "--json",
+        ],
         { maxBuffer: 8 * 1024 * 1024 },
       ),
     ).rejects.toMatchObject({

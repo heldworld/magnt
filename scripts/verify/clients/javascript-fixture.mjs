@@ -5,7 +5,7 @@ import { toolContract } from "../../../dist/contracts/toolContracts.js";
 import { assertJavaScriptApplicationInputPaths } from "../../lib/javascript-application-paths.mjs";
 
 export const CLIENT_JAVASCRIPT_FIXTURE_SOURCE =
-  'export function result() { return { clientCompatibility: "REA_CLIENT_FIXTURE", count: 7 }; }\n';
+  'export function result() { return { clientCompatibility: "MAGNT_CLIENT_FIXTURE", count: 7 }; }\n';
 
 export async function createClientJavaScriptFixture(lab) {
   const target = join(lab, "fixture α测试");
@@ -43,7 +43,7 @@ export const assertClientJavaScriptFixtureEvidence = async (
   for (const shape of shapes) {
     const fields = shape.static_return_shapes.flatMap((item) => item.fields);
     for (const [path, expected, label] of [
-      ["/clientCompatibility", "REA_CLIENT_FIXTURE", "compatibility"],
+      ["/clientCompatibility", "MAGNT_CLIENT_FIXTURE", "compatibility"],
       ["/count", 7, "count"],
     ]) {
       assert(

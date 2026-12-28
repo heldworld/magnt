@@ -26,7 +26,7 @@ export const settleConcurrent = async <T extends readonly unknown[]>(tasks: {
       const primary =
         failure instanceof AnalysisError
           ? failure
-          : new ProviderAdapterError("rea", "doctor", { cause: failure });
+          : new ProviderAdapterError("magnt", "doctor", { cause: failure });
       failure = analysisErrorWithCleanupDependencies(
         primary,
         sibling,

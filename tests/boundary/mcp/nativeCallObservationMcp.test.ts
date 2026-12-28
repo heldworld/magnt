@@ -267,7 +267,7 @@ it.each([
     const sha256 = createHash("sha256").update(selectedBytes).digest("hex");
     await writeFile(path, selectedBytes);
     const launchArguments = ["--fixture", "selected argument"];
-    const launchEnvironment = { REA_NATIVE_FIXTURE: "selected value" };
+    const launchEnvironment = { MAGNT_NATIVE_FIXTURE: "selected value" };
     const workingDirectory = directory;
     const partialObservation = partialObservationFor({
       path,

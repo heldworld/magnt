@@ -14,7 +14,10 @@ cliTest(
     const fixture = await keyedArchivePrototypeKeyFixture();
     const output = await cli.run({
       arguments: ["inspect-keyed-archive", fixture.path, "--json"],
-      environment: { REA_LOG_LEVEL: "silent", REA_ANALYSIS_PROVIDER: "auto" },
+      environment: {
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_ANALYSIS_PROVIDER: "auto",
+      },
     });
     expect(output.exitCode, output.stderr).toBe(0);
     const cliResult = parseEvidence(output.json).normalized_result;

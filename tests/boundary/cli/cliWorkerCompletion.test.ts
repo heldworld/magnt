@@ -40,7 +40,7 @@ process.stdout.write = (chunk, ...arguments_) => {
   if (frame?.id === 1 && frame.fatal !== true)
     writeFileSync(${JSON.stringify(observed)}, JSON.stringify({
       cwd: process.cwd(),
-      marker: process.env.REA_TEST_CLI_CONTEXT,
+      marker: process.env.MAGNT_TEST_CLI_CONTEXT,
     }));
   return write(chunk, ...arguments_);
 };
@@ -53,7 +53,7 @@ process.stdout.write = (chunk, ...arguments_) => {
           ["--import", pathToFileURL(preload).href, worker],
           {
             cwd: root,
-            env: { ...environment, REA_TEST_CLI_CONTEXT: "launch" },
+            env: { ...environment, MAGNT_TEST_CLI_CONTEXT: "launch" },
           },
         ),
     });
@@ -62,8 +62,8 @@ process.stdout.write = (chunk, ...arguments_) => {
       cwd: work,
       environment: {
         PATH: process.env.PATH ?? "",
-        REA_LOG_LEVEL: "silent",
-        REA_TEST_CLI_CONTEXT: "command",
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_TEST_CLI_CONTEXT: "command",
       },
     };
     try {
@@ -139,7 +139,7 @@ process.stdout.write = (chunk, ...arguments_) => {
         id: 1,
         arguments: ["--help"],
         cwd: root,
-        env: { PATH: process.env.PATH ?? "", REA_LOG_LEVEL: "silent" },
+        env: { PATH: process.env.PATH ?? "", MAGNT_LOG_LEVEL: "silent" },
       }),
     );
     expect(await waitForExit(child, 15_000), stderr).toBe(true);
@@ -207,7 +207,7 @@ process.stdout.write = (chunk, ...arguments_) => {
         id,
         arguments: ["--help"],
         cwd: root,
-        env: { PATH: process.env.PATH ?? "", REA_LOG_LEVEL: "silent" },
+        env: { PATH: process.env.PATH ?? "", MAGNT_LOG_LEVEL: "silent" },
       });
     const reader = createCliSessionFrameReader((value: unknown) => {
       const frame = z
@@ -259,7 +259,7 @@ processTest(
           id: 2,
           arguments: ["--help"],
           cwd: root,
-          env: { PATH: process.env.PATH ?? "", REA_LOG_LEVEL: "silent" },
+          env: { PATH: process.env.PATH ?? "", MAGNT_LOG_LEVEL: "silent" },
         }),
       ]),
     );

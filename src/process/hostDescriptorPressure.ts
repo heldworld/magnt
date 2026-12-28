@@ -12,7 +12,7 @@ const DESCRIPTOR_EXHAUSTION_CODES: ReadonlySet<string> = new Set([
 ]);
 
 export const DESCRIPTOR_PRESSURE_REMEDIATION =
-  "Close unused files or raise the open-file limit of the REA process, then retry; the request does not need to change.";
+  "Close unused files or raise the open-file limit of the magnt process, then retry; the request does not need to change.";
 
 export const hostDescriptorPressure = (
   operation: string,

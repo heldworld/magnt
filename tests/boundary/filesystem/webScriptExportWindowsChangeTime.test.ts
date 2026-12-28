@@ -25,7 +25,7 @@ it("retains invalid Windows ChangeTime configuration at the capture read boundar
     input.capture_path,
     JSON.stringify(scriptCaptureEvidenceFixture()),
   );
-  vi.stubEnv("REA_WINDOWS_CHANGE_TIME_DRIFT_MS", "invalid");
+  vi.stubEnv("MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS", "invalid");
   onTestFinished(() => {
     vi.unstubAllEnvs();
   });
@@ -34,6 +34,6 @@ it("retains invalid Windows ChangeTime configuration at the capture read boundar
   if (result.ok) throw new Error("Expected configuration refusal");
   expect(projectAnalysisError(result.error)).toMatchObject({
     code: "configuration_invalid",
-    details: { settings: [{ setting: "REA_WINDOWS_CHANGE_TIME_DRIFT_MS" }] },
+    details: { settings: [{ setting: "MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS" }] },
   });
 });

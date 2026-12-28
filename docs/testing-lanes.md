@@ -1,6 +1,6 @@
 # Testing lanes and provider verification
 
-For test design and developer commands, see [Testing REA](development/testing.md).
+For test design and developer commands, see [Testing magnt](development/testing.md).
 
 ## Real-toolchain verification lanes
 
@@ -13,7 +13,7 @@ protocol, and checks that the target survives debugger close and writes to the
 selected TTY. The suite is included in the reverse-tools Vitest and mutation
 typecheck selections; its real-provider assertions skip when Rizin 0.7.4 is
 unavailable. Run the focused command above on a host with that provider for the
-explicit real-provider verification gate. With `REA_REQUIRE_RIZIN=0.7.4`, the
+explicit real-provider verification gate. With `MAGNT_REQUIRE_RIZIN=0.7.4`, the
 suite fails instead of skipping when the host is not Linux or the Rizin on
 `PATH` is missing or is not 0.7.4.
 
@@ -27,11 +27,11 @@ decodes. It also reads bytes below the base address, at it, at the end of the
 image and past it, and checks a call with only `base_address`. Two of the images are ones that Rizin's AVR and
 BIOS loaders claim without `-n`. It also selects an arch that no host uses by
 default, an arch plugin that Rizin does not have, and a bits value that the
-arch lacks. It checks that REA rejects a width that no plugin declares, such
+arch lacks. It checks that magnt rejects a width that no plugin declares, such
 as 17, which Rizin would apply, and that Rizin applies the declared ARM widths
 as given. The test names the Rizin version it ran. It skips when no Rizin is
 on `PATH`; to check another build, put its directory first on `PATH`. Set
-`REA_REQUIRE_RIZIN` to a version, such as `0.9.1`, to make a missing Rizin, or a
+`MAGNT_REQUIRE_RIZIN` to a version, such as `0.9.1`, to make a missing Rizin, or a
 Rizin on `PATH` that reports another version, fail the suite instead of
 skipping it. It has passed with Rizin 0.9.1 (Homebrew, macOS arm64) and Rizin
 0.7.4 (official static build, Linux x86_64).
@@ -45,7 +45,7 @@ import. `tests/boundary/filesystem/ciChangeScope.test.ts` reads the gates that
 the workflow runs and fails when one of their imports does not select the
 scope. Its matrix installs the official static
 Linux x86_64 release of each version the docs make claims about, and sets
-`REA_REQUIRE_RIZIN` to that version. The decoder and map input gate runs on
+`MAGNT_REQUIRE_RIZIN` to that version. The decoder and map input gate runs on
 both legs; the inferior TTY gate runs on the 0.7.4 leg only. The job summary
 records the Rizin binary, its version banner and the archive hash. Each leg
 downloads its archive (more than 100 MB) on every run.
@@ -97,9 +97,9 @@ user's Ghidra settings unchanged.
 The Xtensa lane writes its windowed and call0 base fixtures from annotated
 instruction bytes, so it needs no Xtensa compiler. It also opens copies with
 changed `.xtensa.info` declarations: copies that declare absolute literals or
-unrecognized values, or have no section, are refused. `REA_XTENSA_CC` adds C
+unrecognized values, or have no section, are refused. `MAGNT_XTENSA_CC` adds C
 fixtures built with Espressif's GCC, one of them with `-mabi=call0`, and
-`REA_XTENSA_LX106_CC` adds a call0 fixture built with an ESP8266 compiler.
+`MAGNT_XTENSA_LX106_CC` adds a call0 fixture built with an ESP8266 compiler.
 
 The optional Swift lane compiles a source-owned fixture and checks modern and
 provider-demangled procedure names through real stdio MCP, with and without the
@@ -115,7 +115,7 @@ The host lane also verifies namespaced C++ ABI symbols and annotation identity.
 That facet requires Ghidra's matching `demangler_gnu_v2_41` native component in
 `GPL/DemanglerGnu/os/<platform>/` or `build/os/<platform>/`, in addition to the
 native decompiler. The namespace verifier reports missing or non-executable
-components before testing the fixture. REA does not build or install them.
+components before testing the fixture. magnt does not build or install them.
 
 Windows native conformance runs with `npm run verify:windows-native` and does
 not require Ghidra or Java. It includes Job Object commit-limit controls (a
@@ -130,7 +130,7 @@ rename, later-query handle-based recovery, successful-admission caching, and
 environment-teardown cleanup. It neither
 establishes the cause of the intermittent #1701 host failure nor replaces
 verification with the shipped production artifact.
-`npm run verify:ghidra:windows:package` additionally packs and installs REA into
+`npm run verify:ghidra:windows:package` additionally packs and installs magnt into
 an isolated prefix and runs ordinary-user CLI/MCP operations against their
 canonical schemas. Run the controlled fixture generator before that lane, or
 supply an installed package root and an explicit fixture as arguments.
@@ -220,7 +220,7 @@ It also invokes the actual bridge methods on detached Ghidra model objects to
 check ambiguous dispatches, signed literals, precision bounds, shared targets,
 and conflicting labels. This reflection fixture depends on the pinned Ghidra
 model and does not claim a compiler produced those synthetic graph shapes.
-Pass `--entrypoint /path/to/installed/rea-agents/scripts/rea.mjs` directly to
+Pass `--entrypoint /path/to/installed/magnt/scripts/magnt.mjs` directly to
 `scripts/verify-real-ghidra-switch.mjs` to verify an installed package through
 the same compiler oracles and CLI/MCP checks.
 
@@ -230,7 +230,7 @@ requires unresolved table bounds or case mappings to remain visible as
 residual unknowns.
 
 `npm run verify:inspector` requires the supported Node.js runtime and installed
-REA dependencies. CI runs it on Linux and macOS x64/arm64 and Windows x64. It starts owned loopback
+magnt dependencies. CI runs it on Linux and macOS x64/arm64 and Windows x64. It starts owned loopback
 Node Inspector fixtures and verifies discovery and passive observation through
 the CLI and stdio MCP, including special filenames, unresolved discovery
 locations, and independently resolved loaded scripts. Double-quote filenames
@@ -244,11 +244,11 @@ helpers; their producer workflows remain distinct.
 
 Run `npm run verify:jvm` with a trusted
 [Vineflower launcher](guides/artifacts/jvm-analysis.md) and a full JDK
-17 or newer. Set `REA_VINEFLOWER_COMMAND` to the absolute executable or
+17 or newer. Set `MAGNT_VINEFLOWER_COMMAND` to the absolute executable or
 put `vineflower` on `PATH`. Set `JAVA_HOME` or make `javac` and `jar`
 available on `PATH`.
 
-The [real source export workflow](https://github.com/morluto/rea/actions/workflows/real-jvm-source.yml)
+The [real source export workflow](https://github.com/heldworld/rea/actions/workflows/real-jvm-source.yml)
 checks Linux and macOS on arm64 and x64. It runs x64 Node with the matching
 native addon on Windows x64 and Windows 11 Arm. The latter uses an Arm JDK
 and x64 Node under emulation. On Windows the verifier checks native Job
@@ -292,11 +292,11 @@ also downloads two test archives from Maven Central, verifies their SHA-256
 digests and extracts only `kotlin/Pair.class` from Kotlin stdlib 2.2.21 and
 `scala/Some.class` from Scala library 2.13.17. Neither archive goes on a classpath.
 
-To check the library classes locally, set `REA_TEST_JVM_LIBRARIES` to the
+To check the library classes locally, set `MAGNT_TEST_JVM_LIBRARIES` to the
 directory containing those two relative paths and run
 `npm run test:focused -- tests/acceptance/applications/jvmAdmissionIdentity.test.ts`.
 Without that setting, the library checks skip and local tests download nothing.
-The independent `REA_TEST_JVM_CLASSES` fixture directory supplies the JDK cases.
+The independent `MAGNT_TEST_JVM_CLASSES` fixture directory supplies the JDK cases.
 Use the Android lane below for DEX.
 
 After the CLI and MCP checks, CI invokes Vineflower 1.12.0 directly with JDK 21.
@@ -311,7 +311,7 @@ CLI and MCP check both code arrays without the interface JAR. With it supplied,
 Vineflower infers `@Override` on the string overload. Given a missing JAR, it
 warns and exits successfully with the same text as when no JAR was supplied.
 Keep the diagnostic with that view. The comparisons do not establish that the
-output compiles or preserves behavior. REA uses a caller-supplied launcher for source export.
+output compiles or preserves behavior. magnt uses a caller-supplied launcher for source export.
 
 ## Android APK analysis
 
@@ -323,7 +323,7 @@ handler and can leave temporary workspace files. `verify:windows-native`
 separately checks binary input, backpressure, EOF and pending-write job closure.
 
 `npm run verify:android` requires an existing Java 17+ and an explicit
-`REA_JADX_MCP_JAR` for jadx-headless-mcp 0.8.0. Set `REA_ANDROID_TEST_APK` to the
+`MAGNT_JADX_MCP_JAR` for jadx-headless-mcp 0.8.0. Set `MAGNT_ANDROID_TEST_APK` to the
 fixed public ApiDemos v6.0.18 fixture. Obtain both with the explicit
 `npm run fixtures:android` command; files are SHA-256 verified and
 kept under ignored `_reference/`. No Gradle build, Android SDK, emulator or
@@ -338,13 +338,13 @@ workflow, or fixture download helpers. The matrix checks the architecture of
 Node and JDK 21 on Linux x64 and arm64, macOS arm64, Windows Server x64 and
 Windows 11 arm64. The bridge checks use two active processors and a 512 MiB heap
 without installing npm dependencies. A passing Windows arm64 bridge test
-covers the Java bridge alone. REA's Windows process controls require x64.
+covers the Java bridge alone. magnt's Windows process controls require x64.
 The tests check raw and displayed class selectors, raw member names, field
 DEX types used by mapping lookups and metadata before code generation.
 Use `verify:android` for CLI/MCP parity. Both lanes read the APK as data.
 
 For a native arm64 check, manually run **Real Android metadata bridge** with
-`verify_arm` selected. On Linux and macOS this builds REA and runs
+`verify_arm` selected. On Linux and macOS this builds magnt and runs
 `npm run verify:android` with the same JDK and verified fixtures. Windows 11
 arm64 runs the built-in APK signature inspection tests through the CLI and
 MCP. Those tests exercise a portable reader without starting a JADX process.
@@ -366,12 +366,12 @@ The workflow installs locked npm dependencies only for selected application
 checks. For a manual run of the five bridge checks alone, leave all options off.
 
 `verify:jeb` requires a caller-started JEB client serving MCP at
-`REA_JEB_MCP_URL` (default `http://127.0.0.1:8425/mcp`) with a project
+`MAGNT_JEB_MCP_URL` (default `http://127.0.0.1:8425/mcp`) with a project
 already open, and exercises shared application/provider client inspection, unit listing coverage,
 and method decompilation. The script records the engine's exact response to
 `open_jeb_project`; the earlier licensed 5.48.0 headless verification did not
 advertise that tool.
-REA does not install or launch JEB; see [JEB analysis](providers/jeb-analysis.md) for
+magnt does not install or launch JEB; see [JEB analysis](providers/jeb-analysis.md) for
 the bring-your-own boundary. The earlier licensed build was verified against JEB 5.48.0 serving
 `jeb-mcp-server` 1.3.0 at four scales: a compiled Java class fixture, a
 locally built signed probe APK with a launcher activity (manifest, v1/v2/v3
@@ -384,7 +384,7 @@ analyzed as native code (75k methods on arm64) and decompiled through both
 CLI and MCP with explicit unit selection, plus the thin Java wrapper and
 decoded manifest. The dedicated Dart snapshot processor and `run_script`
 remained GUI-only surfaces in that headless build.
-The separate [Linux CE native audit](https://github.com/morluto/rea/blob/42e1a17d6e6c0487f17be0bae248553c4caba7f7/experiments/analysis-efficiency/jeb-linux-native.md)
+The separate Linux CE native audit
 uses the official CE `5.48.0.202610071539` direct CLI launcher and real
 CLI/stdio MCP ELF workflows. That audit does not qualify CE Java/Android
 decompilation or GUI project opening, and it does not replace the licensed
@@ -395,7 +395,7 @@ Authenticated IPA and macOS application inventory projection is documented in
 `npm run verify:harmony` requires no SDK or engine. It projects the pinned
 harmony-next-pipeline 1.0.1 release HAP from an MIT-licensed source repository,
 fetched by `npm run fixtures:harmony` into ignored
-`_reference/harmony-integration/`, set as `REA_HARMONY_TEST_HAP`.
+`_reference/harmony-integration/`, set as `MAGNT_HARMONY_TEST_HAP`.
 The lane exercises `inspect_artifact`, projection determinism, Stage-model
 path hints, exact component sets, signing-entry limitations, and CLI/MCP parity.
 The release artifact has no independently established compiler/SDK or
@@ -413,7 +413,7 @@ npm run test:focused -- tests/boundary/process/jadxIntegration.test.ts tests/bou
 ## Apktool resource decoding
 
 `npm run verify:apktool -- --apk PATH` exercises both Apktool operations
-against a real launcher (`REA_APKTOOL_COMMAND` or PATH) and one APK. No
+against a real launcher (`MAGNT_APKTOOL_COMMAND` or PATH) and one APK. No
 download or build step is involved. Record: apktool 2.7.0-dirty (Debian
 packaging) on Linux with OpenJDK 25, against a signed aapt2-built probe APK
 carrying two resource locales — launcher version, on-disk digest agreement
@@ -457,7 +457,7 @@ budgets.
 ## ADB device acquisition
 
 `npm run verify:adb` exercises ADB observation and transfer operations against a live device or
-emulator through the caller's adb binary (`REA_ADB_PATH` or PATH). No SDK
+emulator through the caller's adb binary (`MAGNT_ADB_PATH` or PATH). No SDK
 installation or emulator management is involved. `--install-apk` is unavailable
 until the selected APK identity and device cleanup ownership can be established
 safely. The transfer probe creates and removes a temporary device file. `--pull`
@@ -509,7 +509,7 @@ then `npm run build:fixtures:nativeaot`. Running `vcvars64.bat` as a child of
 PowerShell does not preserve its environment in the parent PowerShell session.
 
 Build the clean pinned upstream adapter with `build:ghidra:nativeaot`, then set
-`REA_GHIDRA_NATIVEAOT_JAR`. Run `verify:ghidra:nativeaot -- symbols`, `-- stripped`,
+`MAGNT_GHIDRA_NATIVEAOT_JAR`. Run `verify:ghidra:nativeaot -- symbols`, `-- stripped`,
 `-- ordinary`, `-- unsupported`, `-- malformed`, `-- ambiguous`, and
 `-- loader-failure`, and `-- default-native` separately. The loader-failure mode source-builds
 a deliberately failing JDK 21 initializer and checks the actual loader cause and
@@ -517,21 +517,21 @@ cleanup. The default-native mode verifies ordinary analysis with the optional
 extension disabled.
 The real MCP lane checks source identity, inline format discovery, metadata
 relationships/slots against independent compiler symbols, frozen strings,
-pseudocode and owned cleanup. Set `REA_NATIVEAOT_PROOF_CLI=1` for one equivalent
+pseudocode and owned cleanup. Set `MAGNT_NATIVEAOT_PROOF_CLI=1` for one equivalent
 CLI type inspection; this costs an additional full import. Select an unpacked
-installed package with `REA_NATIVEAOT_PROOF_PACKAGE_ROOT`, a fixture directory
-with `REA_NATIVEAOT_PROOF_FIXTURE_ROOT`, and optional evidence capture directory
-with `REA_NATIVEAOT_PROOF_CAPTURE_DIR` (absolute paths).
+installed package with `MAGNT_NATIVEAOT_PROOF_PACKAGE_ROOT`, a fixture directory
+with `MAGNT_NATIVEAOT_PROOF_FIXTURE_ROOT`, and optional evidence capture directory
+with `MAGNT_NATIVEAOT_PROOF_CAPTURE_DIR` (absolute paths).
 
 Keep builds/imports sequential on small hosts; scope `GHIDRA_HEADLESS_MAXMEM`
-(e.g. `768M`) to this command and use CPU affinity if needed. REA does not install
+(e.g. `768M`) to this command and use CPU affinity if needed. magnt does not install
 or upgrade Java, Ghidra, .NET or native toolchains. See
 [the supported layout and provenance](providers/ghidra-nativeaot.md).
 
 ## IDA MCP adapter
 
 `npm run verify:ida -- --target /absolute/path/to/program --procedure main`
-uses the existing `REA_IDA_MCP_CONFIG` registration. It installs no engine,
+uses the existing `MAGNT_IDA_MCP_CONFIG` registration. It installs no engine,
 Python package, or compiler. The target must already be open in the GUI for
 the native attached profile; the database-supervisor headless profile opens
 a digest-verified private copy. A caller-supplied fixture keeps prerequisites
@@ -541,7 +541,7 @@ provides an optional small native fixture source with exported
 use `--second-procedure rea_fixture_subtract --second-marker='- 13'`.
 
 The lane invokes the production CLI dispatcher and connects the pinned MCP
-client SDK to the production REA server. It verifies function Evidence and
+client SDK to the production magnt server. It verifies function Evidence and
 CLI/MCP parity, inventory/search, pseudocode, instructions, xrefs, malformed
 input, original-input preservation, and lifecycle cleanup. The headless
 profile also checks containing procedures, the admitted program as the
@@ -549,7 +549,7 @@ document, address context, and feature tracing. For headless
 analysis it confirms that the owned database IDs disappear from upstream
 discovery and private workspaces are removed. For attached analysis it confirms
 the existing GUI target remains reachable with the same input identity.
-`--package-root` selects an installed/extracted REA artifact. `--report` writes
+`--package-root` selects an installed/extracted magnt artifact. `--report` writes
 private local observations with mode `0600`; the console summary contains no
 target paths or upstream output.
 
@@ -557,7 +557,7 @@ Adapter and composition tests cover producer parsing, pagination, canonical
 entries, external callees, target switches, cancellation draining, snapshot
 replay exclusion, ownership failures, and incomplete cleanup. They do not
 establish real IDA operation. The initial real workflows cover legacy upstream
-1.4.0 on a Windows GUI (a profile REA has since removed) and the modern supervisor at upstream commit
+1.4.0 on a Windows GUI (a profile magnt has since removed) and the modern supervisor at upstream commit
 `c133c3853faa111a9b00ee615c013b720d0c4acd` with Windows x64 IDA 9.3, and the
 headless profile on macOS arm64 with IDA Professional 9.1 (build 9.1.250226)
 at the same upstream commit, using `tests/conformance/ida/inventory.c` built
@@ -573,12 +573,12 @@ remain unverified; see the
 
 Native IDA MCP verification uses `"protocol": "native"` with an already-running native plugin and requires `--second-procedure other_function --second-marker unique_second_body_text` to exercise GUI function switching and a return to the first function. These options remain optional for other profiles. The literal marker must appear in the second function's pseudocode and be absent from the first. Native cloud/widget failures are reported without hidden retries.
 
-The initial Linux x64 IDA Free 9.4 run used native MCP 1.1.2 with a local navigation correction. Windows x64 verification uses **IDA Pro 9.3**, the two-function public fixture, and the shipped Windows `whoami.exe` application. The native plugin was built from upstream `c9d15d98e8a143fc74f6e14037c48f63889b6d6c`, including the merged navigation fix, with a local loopback-listener change. Production CLI/MCP parity, switching, identity and cleanup passed. Correctness and performance measurements are recorded in the [Windows native verification notes](https://github.com/morluto/rea/blob/a2e2c29b59e8775b0e6aedb09a9eb16adf32646b/experiments/analysis-efficiency/ida-native-windows.md). Stock 1.1.2 switching, native macOS, and Windows IDA Free remain unverified. See the [native bridge prerequisites](providers/ida-provider.md#native-ida-mcp-bridge).
+The initial Linux x64 IDA Free 9.4 run used native MCP 1.1.2 with a local navigation correction. Windows x64 verification uses **IDA Pro 9.3**, the two-function public fixture, and the shipped Windows `whoami.exe` application. The native plugin was built from upstream `c9d15d98e8a143fc74f6e14037c48f63889b6d6c`, including the merged navigation fix, with a local loopback-listener change. Production CLI/MCP parity, switching, identity and cleanup passed. Correctness and performance measurements are recorded in the Windows native verification notes. Stock 1.1.2 switching, native macOS, and Windows IDA Free remain unverified. See the [native bridge prerequisites](providers/ida-provider.md#native-ida-mcp-bridge).
 
 ## Binary Ninja lane
 
 `npm run verify:binary-ninja -- --target /absolute/path/to/program --procedure NAME`
-uses the existing `REA_BINARY_NINJA_MCP_CONFIG` registration and a running
+uses the existing `MAGNT_BINARY_NINJA_MCP_CONFIG` registration and a running
 Binary Ninja 6.0+ GUI MCP server with the target already open. The verifier
 compares the procedure identity, Pseudo C and assembly in the CLI and MCP
 function dossiers. Through MCP it also checks inventories, search, instructions,
@@ -600,8 +600,8 @@ ELF, Mach-O and PE files, and two large paginated functions. See the
 
 ## Kuna lane
 
-`npm run verify:kuna` requires a caller-supplied `kuna` in `REA_KUNA_COMMAND`
-and a host C compiler (`REA_CC`, default `cc`) with `strip` and `nm`. It builds a
+`npm run verify:kuna` requires a caller-supplied `kuna` in `MAGNT_KUNA_COMMAND`
+and a host C compiler (`MAGNT_CC`, default `cc`) with `strip` and `nm`. It builds a
 source-owned fixture with non-inlined calls, with symbols and stripped, then verifies through MCP that
 callers, callees and exact incoming xrefs agree with those calls, graph/path
 composition reaches the callee, reference-only queries leave project/staging
@@ -639,7 +639,7 @@ zlib 1.3.2 `minigzip`, coreutils 9.9 `sort` and the sqlite
 3.54.0 shell, built at `-O2` for ELF x86-64, ELF AArch64, Mach-O arm64 and
 Mach-O x86-64, each with symbols and stripped. A separate Linux x86-64 run verified
 the fixture and system zlib 1.2.13 / SQLite 3.40.1 libraries through MCP, including
-cached byte spans and a Ghidra comparison. See the [Linux report](https://github.com/morluto/rea/pull/3854#issuecomment-6185870391)
+cached byte spans and a Ghidra comparison. See the Linux report
 for measured scope and limitations. Windows, PE and universal Mach-O remain
 unverified by this lane.
 
@@ -697,7 +697,7 @@ runtime or PC-98 device execution.
 
 `npm run verify:ghidra:6502` uses `ca65` and `ld65` to build the source-owned
 NMOS 6502 fixture from `tests/conformance/ghidra/6502.s` and `6502.cfg`. Set
-`REA_CA65` and `REA_LD65` for non-PATH installations (tested with cc65 `V2.19`).
+`MAGNT_CA65` and `MAGNT_LD65` for non-PATH installations (tested with cc65 `V2.19`).
 With the [supported Ghidra and JDK installation](getting-started/installation.md#ghidra),
 it verifies real CLI/stdio MCP mapping parity, exact source bytes, functions, a
 direct call reference, decompilation, 16-bit overflow rejection without
@@ -736,7 +736,7 @@ real-provider lane. See [raw binary analysis](providers/raw-binary.md).
 `npm run verify:ghidra:cortex-m` checks ARM M-profile raw images through the
 compiled CLI and stdio MCP server. It needs the supported Ghidra and JDK
 installation and LLVM with Thumb targets and the Cortex-M55 CPU (`clang` and `llvm-objdump`, or
-`REA_CLANG` and `REA_LLVM_OBJDUMP`). Its source-owned fixtures are:
+`MAGNT_CLANG` and `MAGNT_LLVM_OBJDUMP`). Its source-owned fixtures are:
 
 - a Cortex-M0 (`armv6-m`) image at bases `0x0` and `0x08000000`;
 - the same image after a 256-byte boot2-style header, opened with
@@ -785,7 +785,7 @@ and after only when it did. The decompiler effect on the original MIPS case
 was observed on the reporter's binary, not in this lane. The lane never
 executes the fixture and needs the [supported Ghidra and JDK installation](getting-started/installation.md#ghidra)
 with the native decompiler and a Linux C compiler. The
-change-selected [Ghidra bridge CI lane](https://github.com/morluto/rea/blob/main/.github/workflows/ghidra-bridge-sources.yml)
+change-selected [Ghidra bridge CI lane](https://github.com/heldworld/rea/blob/main/.github/workflows/ghidra-bridge-sources.yml)
 runs it with its checksum-verified Ghidra distribution. Read-only sessions
 (Windows P0 and caller-owned existing projects) record the same limitation but
 mark nothing volatile; no real-provider lane covers them.
@@ -823,7 +823,7 @@ Copy-Item bridge/ghidra/ReaGhidraBridge.java, bridge/ghidra/ReaGhidraExtensions.
 & "$env:GHIDRA_INSTALL_DIR/support/analyzeHeadless.bat" $proofRoot source-proof -import "$PWD/build/fixtures/rea-ghidra-windows.exe" -scriptPath $proofRoot -postScript ReaFileOffsetSourceProbe.java -deleteProject
 ```
 
-Require the `REA_FILE_OFFSET_SOURCE_OK` marker and no script errors; Ghidra may
+Require the `MAGNT_FILE_OFFSET_SOURCE_OK` marker and no script errors; Ghidra may
 exit successfully even when a post-script fails. The probe edits only its
 temporary analysis database and does not execute the fixture. This producer
 regression supplements public CLI/MCP coverage and does not establish Linux
@@ -846,8 +846,8 @@ not make native host acceptance unavailable.
 ## Native platform baseline in CI
 
 Start with [PR test selection](development/testing.md#pull-request-test-selection)
-for the fast and full tiers. The [CI planner](https://github.com/morluto/rea/blob/main/scripts/ci/plan.mjs)
-and [scope table](https://github.com/morluto/rea/blob/main/scripts/ci/scopes.mjs)
+for the fast and full tiers. The [CI planner](https://github.com/heldworld/rea/blob/main/scripts/ci/plan.mjs)
+and [scope table](https://github.com/heldworld/rea/blob/main/scripts/ci/scopes.mjs)
 own the path-to-lane mapping. The **Classify changes** job records the selection
 and the reasons for any fallback.
 
@@ -859,7 +859,7 @@ and the reasons for any fallback.
   portable and Linux x64 installed-package baseline. Add `ci:full` when effects
   may reach a native host or provider outside the selected scope.
 - **Main pushes** warm build and schema caches by default. Set
-  `REA_CI_FULL_ON_PUSH=true` to enable fast verification against a verified
+  `MAGNT_CI_FULL_ON_PUSH=true` to enable fast verification against a verified
   scheduled ancestor. Full qualification runs the native-host matrix and every portable provider
   lane on manual dispatch, release qualification, or with `ci:full`.
 
@@ -869,14 +869,14 @@ between those slots run the portable suite and changed host/provider lanes.
 Other scheduled runs can reuse a trusted successful receipt for the exact
 source revision while both the receipt and run are under 24 hours old. Reuse
 makes no new provider observation and issues no new receipt. See the
-[qualification code](https://github.com/morluto/rea/blob/main/scripts/ci/qualification.mjs)
+[qualification code](https://github.com/heldworld/rea/blob/main/scripts/ci/qualification.mjs)
 for receipt admission and fallback.
 
 **CI required** rejects missing classification, incomplete scope values, and
 failed, cancelled, or unexpectedly skipped selected jobs. Branch protection
 also requires **Static checks**, **Portable tests**, and **Conventional PR
 title**. Fork PRs need approval of the current head. See
-[PR readiness](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#pull-request-ownership-and-readiness)
+[PR readiness](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#pull-request-ownership-and-readiness)
 for the approval rule. Editing the title reruns its check without restarting
 the test suite. New commits cancel superseded fast feedback runs for the same
 PR. Release qualification stays bound to the exact source and tarball that
@@ -888,9 +888,14 @@ CI checks the pinned Node.js runtime on native hosted runners:
 | -------------- | ------------------ | --------------------------------------------------------------------------------- |
 | Linux x64      | `ubuntu-latest`    | Installed package and real Node Inspector CLI/MCP                                 |
 | Linux arm64    | `ubuntu-24.04-arm` | Installed package and real Node Inspector CLI/MCP                                 |
-| macOS 15 arm64 | `macos-15`         | Installed package and real Node Inspector CLI/MCP                                 |
+| macOS 15 arm64 | `macos-15`         | Installed package and real Node Inspector CLI/MCP in full qualification           |
 | macOS 15 x64   | `macos-15-intel`   | Installed package and real Node Inspector CLI/MCP in full qualification           |
 | Windows x64    | `windows-latest`   | Installed package, real Node Inspector, curated capabilities, and native controls |
+
+macOS jobs do not run on ordinary pull requests, so a shortage of macOS runners
+cannot fail one. Add `ci:full` to run them on a pull request; the label takes effect
+in the JVM workflows at the next push. Scheduled and manual full qualification
+always include macOS, except the JVM workflows, which you start by hand.
 
 Package verification records the actual platform, architecture and Node.js
 version. Apple artifacts and real providers run in their own lanes. For
@@ -908,15 +913,15 @@ The build job supplies compiled runtime and generated metadata to test and
 provider jobs. Jobs still run `npm ci`, and consumers verify artifact or task
 identity before reuse. Shared npm caches store downloads. Default-branch CI
 supplies shared caches, while PRs restore npm downloads and use local Turbo
-caches. See the [workflow](https://github.com/morluto/rea/blob/main/.github/workflows/ci.yml)
-and [cache retention job](https://github.com/morluto/rea/blob/main/.github/workflows/cache-retention.yml)
+caches. See the [workflow](https://github.com/heldworld/rea/blob/main/.github/workflows/ci.yml)
+and [cache retention job](https://github.com/heldworld/rea/blob/main/.github/workflows/cache-retention.yml)
 for writer and retention rules.
 
 ### Termux Android JVM class inspection
 
 Select `verify_jvm` in **Actions → Real Termux browser verification →
 Run workflow**. This uses the same Android 11 x86_64 emulator and verified
-Termux APK as the browser check. The Linux runner builds REA's JavaScript and
+Termux APK as the browser check. The Linux runner builds magnt's JavaScript and
 compiles the repository's `Probe.java` for Java 8 and 21 with annotation
 processing disabled. Termux uses its own supported Android Node build, the
 pinned npm version and the locked runtime dependencies. The JVM check
@@ -945,7 +950,7 @@ service. Root access is limited to staging files, sending the intent, and readin
 diagnostics; installation, compilation, Node, and Chromium run as Termux's app
 UID. On the disposable emulator, the in-app script accepts package maintainers'
 configuration files during upgrades, then reopens the Termux login shell.
-It checks Termux's Android build of Node.js against REA's `engines.node`
+It checks Termux's Android build of Node.js against magnt's `engines.node`
 range. Desktop development still uses `.nvmrc`. The script verifies the
 pinned npm package, logs the installed versions of Node.js, npm and Chromium,
 runs `npm ci`, and builds with `build:termux`.
@@ -1033,47 +1038,47 @@ fixture's Unblob extractor. The provider also accepts other 3.1.x and
 26.6.x builds and reports them as unverified; this lane proves the audited
 releases. It verifies CLI/MCP parity, selected ranges,
 unknown chunks, depth limits and extracted child digests. The optional
-`REA_FIRMWARE_VERIFY_EXT4=1` lane requires existing mke2fs/debugfs; the separate
-`REA_FIRMWARE_VERIFY_GHIDRA=1` lane checks a selected host ELF through real Ghidra.
+`MAGNT_FIRMWARE_VERIFY_EXT4=1` lane requires existing mke2fs/debugfs; the separate
+`MAGNT_FIRMWARE_VERIFY_GHIDRA=1` lane checks a selected host ELF through real Ghidra.
 Neither optional toolchain is a base-lane prerequisite. See
 [firmware analysis](guides/firmware/firmware-analysis.md) for limits and unverified formats.
 
 `npm run verify:esp-images` requires a Clang with the RISC-V target and
-`ld.lld` (`REA_RISCV_CLANG`, `REA_RISCV_LLD`) and a Python that runs esptool
-and espsecure (`REA_ESPTOOL_PYTHON`). It builds ESP32-C3 app and bootloader
+`ld.lld` (`MAGNT_RISCV_CLANG`, `MAGNT_RISCV_LLD`) and a Python that runs esptool
+and espsecure (`MAGNT_ESPTOOL_PYTHON`). It builds ESP32-C3 app and bootloader
 ELF files from `tests/conformance/esp/`, converts them with `esptool
 elf2image`, including `--secure-pad-v2`, `--ram-only-header` and
 `--pad-to-size`, signs one with RSA, ECDSA P-256 and P-384 keys, and compares
-REA's facts with `esptool image-info` and `espsecure signature-info-v2`. It
+magnt's facts with `esptool image-info` and `espsecure signature-info-v2`. It
 compares extracted segments and signature blocks with the producer's bytes,
 and derives malformed images. It builds ESP8266 v1 and v3 images, checks that
-REA refuses them without the chip, and compares their
+magnt refuses them without the chip, and compares their
 `--target-format esp8266-image` reads with `esptool image-info --chip
 esp8266`. It checks each tool before building and warns when esptool is not
 the pinned v5.6.0.
-`REA_XTENSA_ESP32_GCC` adds an ESP32 Xtensa build. See
+`MAGNT_XTENSA_ESP32_GCC` adds an ESP32 Xtensa build. See
 [ESP images](esp-image.md).
 
 `npm run verify:uf2` needs only a Python that runs esptool, named by
-`REA_ESPTOOL_PYTHON` (default `python3`). It writes inputs at known addresses,
+`MAGNT_ESPTOOL_PYTHON` (default `python3`). It writes inputs at known addresses,
 builds UF2 files with esptool's `merge-bin --format uf2` (v4 `merge_bin`) with
 and without MD5 and with 256-byte payloads, and concatenates two chips'
 outputs. Inspection and extraction through the built CLI must return each input
 at its address under the familyID esptool itself reports. It is not part of CI.
 See [UF2 and DfuSe images](uf2-dfuse.md).
 `npm run verify:esp-flash` needs the same tools and an ESP-IDF checkout
-(`REA_ESP_IDF_PATH`) for `gen_esp32part.py` and `otatool.py`. It builds
+(`MAGNT_ESP_IDF_PATH`) for `gen_esp32part.py` and `otatool.py`. It builds
 partition tables, assembles dumps with `esptool merge-bin`, writes OTA records
 with otatool through `tests/conformance/esp/flash_file_tool.py`, and compares
-REA's flash facts with `image-info`, the decoded table and
+magnt's flash facts with `image-info`, the decoded table and
 `otatool read_otadata`. See [ESP flash images](esp-flash-image.md).
 
 ### JavaScript source recovery
 
 Build once with `npm run build:cached`, then run `npm run verify:javascript:recovery`.
 This focused lane requires Linux x64, util-linux `prlimit`,
-`REA_WAKARU_COMMAND` pointing to the official Wakaru 1.14.0 Linux x64 binary,
-and `REA_JAVASCRIPT_FIXTURE_TOOLS` pointing to an isolated npm prefix installed
+`MAGNT_WAKARU_COMMAND` pointing to the official Wakaru 1.14.0 Linux x64 binary,
+and `MAGNT_JAVASCRIPT_FIXTURE_TOOLS` pointing to an isolated npm prefix installed
 from the lockfile in `scripts/fixtures/javascript-recovery/`.
 The lane compiles source-owned fixtures, exercises CLI and stdio MCP, verifies
 published bytes and provenance, feeds recovered modules into existing analysis,
@@ -1091,19 +1096,19 @@ lane uses real Chrome for browser capture and website workflows.
 
 `npm run verify:browser:source-maps` checks actual Chromium capture/export and
 source-map point tracing through CLI and stdio MCP. It requires absolute
-`REA_BROWSER_EXECUTABLE` and `REA_WEB_SOURCE_MAP_COMPILER` pointing to esbuild
+`MAGNT_BROWSER_EXECUTABLE` and `MAGNT_WEB_SOURCE_MAP_COMPILER` pointing to esbuild
 0.25.10's `lib/main.js` in a caller-owned isolated installation. Preflight reports
 missing prerequisites for this lane. The compiler is used only to generate the
 source-owned fixture. No Hopper, Ghidra or application dependency installation
 is required.
 
 ```bash
-REA_BROWSER_EXECUTABLE=/absolute/path/to/chromium \
-REA_WEB_SOURCE_MAP_COMPILER=/absolute/path/to/fixture-tools/node_modules/esbuild/lib/main.js \
+MAGNT_BROWSER_EXECUTABLE=/absolute/path/to/chromium \
+MAGNT_WEB_SOURCE_MAP_COMPILER=/absolute/path/to/fixture-tools/node_modules/esbuild/lib/main.js \
 npm run verify:browser:source-maps
 ```
 
-`scripts/verify-browser-source-maps.mjs /absolute/path/to/installed/rea.mjs`
+`scripts/verify-browser-source-maps.mjs /absolute/path/to/installed/magnt.mjs`
 checks an installed package after building the verifier dependencies. The separate
 conditional `real-web-source-map` CI job supplies Chrome and an isolated pinned
 fixture compiler; static/unit checks do not acquire a browser. See
@@ -1115,7 +1120,7 @@ fixture compiler; static/unit checks do not acquire a browser. See
 the running Node engine's single-string limit. Shared input leaves keep the
 fixture's graph small; the verifier writes one temporary output file, checks its
 complete byte count and an independent digest, then removes it. It requires only
-Node and the built REA runtime, with space for the output plus a 1 GiB reserve.
+Node and the built magnt runtime, with space for the output plus a 1 GiB reserve.
 Run `npm run verify:javascript:output -- jsonl` for compact JSONL coverage. Its
 row collection must match independent row and final-metadata byte/digest goldens;
 its token count is checked against the actual file one line at a time, even when
@@ -1126,7 +1131,7 @@ arbitrary third-party application's parsing cost or MCP client capacity.
 ### Website runtime attribution lane
 
 `npm run verify:browser:runtime` uses caller-supplied
-`REA_BROWSER_EXECUTABLE` and an owned synthetic site/profile. It exercises public
+`MAGNT_BROWSER_EXECUTABLE` and an owned synthetic site/profile. It exercises public
 CLI and stdio MCP for precise execution and native listener source locations,
 including actual armed progress, Unicode/CRLF digests, repeated source URLs with
 distinct script IDs, zero branches and function-only unknowns on repeated
@@ -1144,8 +1149,8 @@ coverage limits.
 `npm run verify:binary:layout` requires Linux x64, GCC/binutils, the
 `aarch64-linux-gnu`, `i686-linux-gnu`, `arm-linux-gnueabi`, `mips-linux-gnu` and
 `mipsel-linux-gnu` cross `gcc`/`readelf` toolchains, absolute
-`REA_PWNTOOLS_PYTHON` with pwntools 4.15.0/pyelftools 0.33/Unicorn 2.1.2 and
-absolute `REA_VERIFY_STRACE_COMMAND`. It compiles ephemeral source-owned ELF
+`MAGNT_PWNTOOLS_PYTHON` with pwntools 4.15.0/pyelftools 0.33/Unicorn 2.1.2 and
+absolute `MAGNT_VERIFY_STRACE_COMMAND`. It compiles ephemeral source-owned ELF
 fixtures and checks public CLI/MCP, lossless addresses/names, file ranges,
 mitigation inferences, malformed/unsupported input, original file hashes and
 released process ownership. Cross-compiled ELF64 AArch64 and ELF32 executables and relocatable
@@ -1156,15 +1161,15 @@ separate verification lanes. Pass an installed package entrypoint as the script'
 first argument to verify packaging independently of the checkout.
 The valid SHN_XINDEX fixture has 65,281 full section rows; CLI is checked in
 the ordinary lane. Its large MCP transfer is opt-in with
-`REA_VERIFY_LARGE_ELF_MCP=1` (or the workflow dispatch `large_mcp` input), an
-explicit 256 MiB SDK receive buffer, matching server `REA_MCP_MAX_RESPONSE_BYTES`,
+`MAGNT_VERIFY_LARGE_ELF_MCP=1` (or the workflow dispatch `large_mcp` input), an
+explicit 256 MiB SDK receive buffer, matching server `MAGNT_MCP_MAX_RESPONSE_BYTES`,
 and five-minute request timeout. Ordinary
 MCP fixtures retain the pinned SDK defaults.
 
 ### Offline EVM interface
 
 `npm run verify:evm:interface` requires Linux x64, an absolute
-`REA_VERIFY_STRACE_COMMAND`, caller-supplied util-linux `prlimit` and `REA_VERIFY_SOLC_MODULE` selecting the absolute module path for
+`MAGNT_VERIFY_STRACE_COMMAND`, caller-supplied util-linux `prlimit` and `MAGNT_VERIFY_SOLC_MODULE` selecting the absolute module path for
 solc 0.8.30. It compiles source-owned plain/optimized/via-IR Cancun fixtures in
 private storage and checks actual CLI/MCP selector evidence, raw/hex identity,
 unknowns, malformed carriers and independent cleanup. An optional positional
@@ -1174,9 +1179,9 @@ or chain dependency and does not execute a contract on a chain.
 ### Recorded crash evidence
 
 `npm run verify:recorded:crash` is a separate Linux x64 lane. It requires GCC,
-GDB, absolute `REA_PWNTOOLS_PYTHON` with the offline ELF profile above,
-`REA_PWNDBG_GDBINIT` and `REA_PWNDBG_VENV_PATH` with unchanged pwndbg 2026.09.15,
-and `REA_VERIFY_STRACE_COMMAND`. Its disposable CI runner installs GDB, checks out the exact upstream
+GDB, absolute `MAGNT_PWNTOOLS_PYTHON` with the offline ELF profile above,
+`MAGNT_PWNDBG_GDBINIT` and `MAGNT_PWNDBG_VENV_PATH` with unchanged pwndbg 2026.09.15,
+and `MAGNT_VERIFY_STRACE_COMMAND`. Its disposable CI runner installs GDB, checks out the exact upstream
 commit and installs its frozen lockfile in isolated runner storage. No developer
 host configuration or core-pattern setting changes.
 
@@ -1188,7 +1193,7 @@ missing/unsupported plugin errors. A historical-PID collision fixture references
 an owned live sentinel; inspection syscall traces reject process attach/memory
 access, provider lookups of that PID's `/proc` files and attempted Internet sockets. Traces admit
 the observed upstream startup helpers (`iconv -l`, the selected checkout's Git
-version lookup) and REA ownership inspection separately from target execution.
+version lookup) and magnt ownership inspection separately from target execution.
 This is fixture evidence, not a sandbox claim. Inputs remain unchanged and the
 sentinel must stay alive; owned cleanup and empty verifier descendants are required. Pass an
 installed package entrypoint as the script's first argument for package coverage.
@@ -1196,9 +1201,9 @@ installed package entrypoint as the script's first argument for package coverage
 ### Exported environment bundles
 
 `npm run verify:agentenv:environment` is the `real-agentenv` lane. It requires
-the host's Docker CLI named by absolute `REA_DOCKER_COMMAND`, Python 3.12 with
+the host's Docker CLI named by absolute `MAGNT_DOCKER_COMMAND`, Python 3.12 with
 `agentenv-framework==0.9.1431` installed in a virtual environment whose
-`agent-env` binary is named by absolute `REA_AGENT_ENV_COMMAND`, and outbound
+`agent-env` binary is named by absolute `MAGNT_AGENT_ENV_COMMAND`, and outbound
 network for `pip` on the runner, for the framework's image pulls from `ghcr.io`
 and for `npm` inside the image build. Both
 variables are required; neither upstream executable is resolved from `PATH`,
@@ -1232,7 +1237,7 @@ ends the lane at once.
 
 The verifier writes the Grafana-shaped HAR the view tests own, packs the
 checkout with `npm pack`, builds the bundle from the HAR with
-`rea environment-build --package-tarball` through the built CLI, the command
+`magnt environment-build --package-tarball` through the built CLI, the command
 users run, so the image installs this checkout rather than the registry
 package, and runs `agent-env run` on the bundle. It checks that the build
 reports the 28-record capture, the default template rules, the planned file set
@@ -1261,8 +1266,8 @@ from advertisement bytes and from completed-task correctness.
 
 `npm run verify:agent` evaluates investigation scenarios through a real local
 Codex CLI. The lane runs sequentially; select scenarios with
-`REA_AGENT_EVAL_SCENARIOS` and choose the installed client/model with
-`REA_CODEX_CLI` and `REA_AGENT_EVAL_MODEL`. The detailed
+`MAGNT_AGENT_EVAL_SCENARIOS` and choose the installed client/model with
+`MAGNT_CODEX_CLI` and `MAGNT_AGENT_EVAL_MODEL`. The detailed
 [agent evaluation reference](development/client-verification.md#agent-evaluation-and-conformance-records)
 contains isolation, authentication cleanup, grading, and conformance boundaries.
 
@@ -1275,9 +1280,9 @@ uncertainty and a negative control rejecting claims of complete coverage.
 
 ## Frida instrumentation
 
-`npm run verify:frida` builds REA, spawns a short-lived local Node.js fixture,
+`npm run verify:frida` builds magnt, spawns a short-lived local Node.js fixture,
 loads a harmless marker script before resuming it, captures the message, and
-detaches. This lane requires Linux on the REA host and the optional Frida
+detaches. This lane requires Linux on the magnt host and the optional Frida
 binding; it does not need a Frida server or a caller-selected process. To run
 the separate remote attach lane, pass `-- --address HOST:PORT --pid PID` for an
 explicitly selected process. Optional remote flags are `--token`,
@@ -1288,7 +1293,7 @@ real device/server compatibility.
 ### Offline WASM artifacts
 
 `npm run verify:wasm:artifact -- --require-tools` uses an absolute
-`REA_WABT_BIN_DIRECTORY` containing WABT 1.0.42, including `wat2wasm` for fixture
+`MAGNT_WABT_BIN_DIRECTORY` containing WABT 1.0.42, including `wat2wasm` for fixture
 generation. It installs nothing. Without configuration, the default invocation
 reports a named skip; `--require-tools` makes missing configuration fail.
 
@@ -1306,8 +1311,8 @@ input descriptors, checks recovered CLI errors, and verifies retry on the same
 MCP connection after repeated runtime-removal denial. These are controlled
 faults, not naturally occurring permission failures; no WASM target is executed.
 Pass an installed package's
-`scripts/rea.mjs` as the first argument to run the same lane against the package.
-`npm run verify:wasm:package` packs and installs REA into an isolated temporary
+`scripts/magnt.mjs` as the first argument to run the same lane against the package.
+`npm run verify:wasm:package` packs and installs magnt into an isolated temporary
 prefix with lifecycle scripts disabled and runs the same required real-tool lane.
 It requires WABT configuration and makes no host tool installation.
 

@@ -137,7 +137,7 @@ const readerSchema = z.strictObject({
     .min(1)
     .max(64)
     .describe(
-      `The app's own headless command, run in the computer on a private copy of the file that ${READER_FILE_PLACEHOLDER} names, in a fresh home without the display; each line it prints starting with "REA " is a line of its view.`,
+      `The app's own headless command, run in the computer on a private copy of the file that ${READER_FILE_PLACEHOLDER} names, in a fresh home without the display; each line it prints starting with "magnt " is a line of its view.`,
     ),
   stdin: z
     .string()
@@ -177,7 +177,7 @@ export const desktopTaskSchema = z.strictObject({
     .max(8)
     .optional()
     .describe(
-      "Commands that read a file REA cannot read itself, such as a binary document, with the app's own headless mode; a check reads one's view by naming it in reader.",
+      "Commands that read a file magnt cannot read itself, such as a binary document, with the app's own headless mode; a check reads one's view by naming it in reader.",
     ),
 });
 

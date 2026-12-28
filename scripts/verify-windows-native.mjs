@@ -98,7 +98,7 @@ const privateRuntimeAclObserver = String.raw`
   Trace-AclPhase 'started'
   # Separates powershell.exe startup from the observation itself.
   [Console]::Error.WriteLine('private-runtime-acl: process-uptime ' + [int]([DateTime]::Now - [Diagnostics.Process]::GetCurrentProcess().StartTime).TotalMilliseconds + 'ms')
-  $p = $env:REA_TEST_PRIVATE_RUNTIME_PATH
+  $p = $env:MAGNT_TEST_PRIVATE_RUNTIME_PATH
   $sid = [Security.Principal.SecurityIdentifier]
   $a = [Security.AccessControl.DirectorySecurity]::new($p, [Security.AccessControl.AccessControlSections]'Access, Owner')
   Trace-AclPhase 'acl-read'
@@ -143,12 +143,12 @@ const startDeleteSharingDeniedReader = async (path) => {
     "powershell.exe",
     windowsPowerShellArguments(
       "$ErrorActionPreference = 'Stop'; " +
-        "$stream = [IO.File]::Open($env:REA_CLEANUP_HELD_PATH, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite); " +
+        "$stream = [IO.File]::Open($env:MAGNT_CLEANUP_HELD_PATH, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite); " +
         "try { [Console]::WriteLine('ready'); [void][Console]::In.ReadLine() } " +
         "finally { $stream.Dispose() }",
     ),
     {
-      env: { ...windowsPowerShellEnvironment, REA_CLEANUP_HELD_PATH: path },
+      env: { ...windowsPowerShellEnvironment, MAGNT_CLEANUP_HELD_PATH: path },
       stdio: ["pipe", "pipe", "pipe"],
       windowsHide: true,
     },
@@ -238,7 +238,7 @@ process.stdout.write(JSON.stringify({executable:basename(process.execPath),abiVe
     report.controls.renamedHostNodeApi = true;
     const projectionRoot = join(
       homedir(),
-      ".rea",
+      ".magnt",
       "cache",
       "native",
       "windows",
@@ -318,7 +318,7 @@ process.stdout.write(JSON.stringify({executable:basename(process.execPath),abiVe
     const junctionTarget = join(workspace, "projection-junction-target");
     await mkdir(junctionHome);
     await mkdir(junctionTarget);
-    await symlink(junctionTarget, join(junctionHome, ".rea"), "junction");
+    await symlink(junctionTarget, join(junctionHome, ".magnt"), "junction");
     const refusedLoad = await commands.exec(
       process.execPath,
       [
@@ -370,7 +370,7 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
           String.raw`
         $user = [Security.Principal.WindowsIdentity]::GetCurrent().User
         $system = [Security.Principal.SecurityIdentifier]::new('S-1-5-18')
-        $image = [IO.FileInfo]$env:REA_TEST_PROJECTION_IMAGE
+        $image = [IO.FileInfo]$env:MAGNT_TEST_PROJECTION_IMAGE
         foreach ($item in @($image, $image.Directory)) {
           $acl = $item.GetAccessControl('Owner,Access')
           if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
@@ -391,7 +391,7 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
         timeout: windowsPowerShellObserverTimeoutMs,
         env: {
           ...windowsPowerShellEnvironment,
-          REA_TEST_PROJECTION_IMAGE: heldTarget,
+          MAGNT_TEST_PROJECTION_IMAGE: heldTarget,
         },
       },
     );
@@ -461,16 +461,16 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
       );
     const configured = await configureClientConfiguration(client, {}, [
       process.execPath,
-      join(packageRoot, "scripts/rea.mjs"),
+      join(packageRoot, "scripts/magnt.mjs"),
       "mcp",
     ]);
     assert.equal(configured.status, "configured", JSON.stringify(configured));
     assert((await lstat(client.configPath)).isSymbolicLink());
     const updatedConfig = JSON.parse(await readFile(targetConfig, "utf8"));
     assert.equal(updatedConfig.theme, "keep");
-    assert(updatedConfig.mcpServers?.rea);
+    assert(updatedConfig.mcpServers?.magnt);
     assert.equal(
-      await readFile(client.configPath + ".rea.backup", "utf8"),
+      await readFile(client.configPath + ".magnt.backup", "utf8"),
       originalConfig,
     );
     report.controls.ownedClientConfigSymlink = true;
@@ -562,13 +562,13 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
           }
           [IO.Directory]::SetAccessControl($target, $ds)
         }
-        Set-ProtectedDirectoryTrustees $env:REA_TEST_DACL_THREE_PATH @($u, $sys, $auth)
-        Set-ProtectedDirectoryTrustees $env:REA_TEST_DACL_UNRELATED_PATH @($u, $auth)
-        Set-ProtectedDirectoryTrustees $env:REA_TEST_DACL_INHERITING_PATH @($u, $sys)
-        $inheriting = [IO.Directory]::GetAccessControl($env:REA_TEST_DACL_INHERITING_PATH)
+        Set-ProtectedDirectoryTrustees $env:MAGNT_TEST_DACL_THREE_PATH @($u, $sys, $auth)
+        Set-ProtectedDirectoryTrustees $env:MAGNT_TEST_DACL_UNRELATED_PATH @($u, $auth)
+        Set-ProtectedDirectoryTrustees $env:MAGNT_TEST_DACL_INHERITING_PATH @($u, $sys)
+        $inheriting = [IO.Directory]::GetAccessControl($env:MAGNT_TEST_DACL_INHERITING_PATH)
         $inheriting.SetAccessRuleProtection($false, $true)
-        [IO.Directory]::SetAccessControl($env:REA_TEST_DACL_INHERITING_PATH, $inheriting)
-        if ([IO.Directory]::GetAccessControl($env:REA_TEST_DACL_INHERITING_PATH).AreAccessRulesProtected) {
+        [IO.Directory]::SetAccessControl($env:MAGNT_TEST_DACL_INHERITING_PATH, $inheriting)
+        if ([IO.Directory]::GetAccessControl($env:MAGNT_TEST_DACL_INHERITING_PATH).AreAccessRulesProtected) {
           throw 'The inheritance test directory must have an unprotected DACL'
         }
       `,
@@ -577,9 +577,9 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
         timeout: windowsPowerShellObserverTimeoutMs,
         env: {
           ...windowsPowerShellEnvironment,
-          REA_TEST_DACL_INHERITING_PATH: inheritingDirectory,
-          REA_TEST_DACL_THREE_PATH: threeTrusteesDirectory,
-          REA_TEST_DACL_UNRELATED_PATH: unrelatedPrincipalDirectory,
+          MAGNT_TEST_DACL_INHERITING_PATH: inheritingDirectory,
+          MAGNT_TEST_DACL_THREE_PATH: threeTrusteesDirectory,
+          MAGNT_TEST_DACL_UNRELATED_PATH: unrelatedPrincipalDirectory,
         },
       },
     );
@@ -685,15 +685,15 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
       } finally {
         native.call("close", [readback.handle]);
       }
-      if (process.env.REA_TEST_CROSS_VOLUME_SOURCE !== undefined) {
+      if (process.env.MAGNT_TEST_CROSS_VOLUME_SOURCE !== undefined) {
         const crossVolume = observeVolumeSemantics(
-          process.env.REA_TEST_CROSS_VOLUME_SOURCE,
+          process.env.MAGNT_TEST_CROSS_VOLUME_SOURCE,
         );
         assert.ok(crossVolume !== undefined && volumeSemantics !== undefined);
         assert.notEqual(crossVolume.filesystem, volumeSemantics.filesystem);
         const crossSnapshot = await native.call("runtime_snapshot", [
           driveRootRuntime.handle,
-          process.env.REA_TEST_CROSS_VOLUME_SOURCE,
+          process.env.MAGNT_TEST_CROSS_VOLUME_SOURCE,
           "cross-volume.bin",
         ]);
         assert.equal(crossSnapshot.source.filesystem, crossVolume.filesystem);
@@ -798,7 +798,7 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
     try {
       const acl = JSON.parse(
         observeWithWindowsPowerShell(privateRuntimeAclObserver, {
-          REA_TEST_PRIVATE_RUNTIME_PATH: runtime.path,
+          MAGNT_TEST_PRIVATE_RUNTIME_PATH: runtime.path,
         }),
       );
       assert.deepEqual(acl, {
@@ -938,12 +938,12 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
         );
         const readerDigest = observeWithWindowsPowerShell(
           String.raw`
-          $stream = [IO.File]::Open($env:REA_SNAPSHOT_READER_PATH, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+          $stream = [IO.File]::Open($env:MAGNT_SNAPSHOT_READER_PATH, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
           $hash = [Security.Cryptography.SHA256]::Create()
           try { [Console]::Out.Write([BitConverter]::ToString($hash.ComputeHash($stream)).Replace('-', '').ToLowerInvariant()) }
           finally { $hash.Dispose(); $stream.Dispose() }
         `,
-          { REA_SNAPSHOT_READER_PATH: snapshotPath },
+          { MAGNT_SNAPSHOT_READER_PATH: snapshotPath },
         );
         assert.equal(readerDigest, readbackSnapshot.sha256);
         await assert.rejects(writeFile(snapshotPath, "replace"));
@@ -1062,7 +1062,7 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
       const readonlyChildren = JSON.parse(
         observeWithWindowsPowerShell(
           String.raw`
-          $observations = foreach ($item in $env:REA_TEST_READONLY_CHILDREN.Split([char]10)) {
+          $observations = foreach ($item in $env:MAGNT_TEST_READONLY_CHILDREN.Split([char]10)) {
             $current = [int][IO.File]::GetAttributes($item)
             $next = if (($current -band 16) -ne 0) { $current -bor 1 } else { 1 }
             [IO.File]::SetAttributes($item, [IO.FileAttributes]$next)
@@ -1074,7 +1074,7 @@ catch (cause) { process.stdout.write(cause.failureStage + " " + cause.retryable)
           [Console]::Out.Write('[' + ($observations -join ',') + ']')
         `,
           {
-            REA_TEST_READONLY_CHILDREN: [
+            MAGNT_TEST_READONLY_CHILDREN: [
               join(runtime.path, "inputs"),
               join(runtime.path, "inputs", "target.bin"),
             ].join("\n"),
@@ -1242,10 +1242,10 @@ setInterval(()=>{},1000);\n`,
           "z_REA=z",
           "_REA=underscore",
           "A_REA=a",
-          "REA_CASE=first",
-          "rea_case=last",
-          "REA_ß=sharp",
-          "REA_SS=double",
+          "MAGNT_CASE=first",
+          "magnt_case=last",
+          "MAGNT_ß=sharp",
+          "MAGNT_SS=double",
         ],
       ]);
       const childEnvironment = await wait(environmentChild);

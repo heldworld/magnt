@@ -19,7 +19,7 @@ const rea_bootloader_desc_t rea_bootloader_desc = {
     .magic_byte = 80,
     .secure_version = 2,
     .version = 7,
-    .idf_ver = "v6.1-rea",
+    .idf_ver = "v6.1-magnt",
     .date_time = "Jan  1 2026 00:00:00",
 };
 

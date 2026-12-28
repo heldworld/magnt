@@ -120,7 +120,7 @@ test("preserves Harmony archive formats through the public CLI/MCP lifecycle", a
     XDG_CACHE_HOME: workspace.path("cache"),
     XDG_STATE_HOME: workspace.path("state"),
     NODE_OPTIONS: "--max-old-space-size=512",
-    REA_LOG_LEVEL: "silent",
+    MAGNT_LOG_LEVEL: "silent",
   };
   const client = closedAfterTest(
     new Client(
@@ -130,7 +130,7 @@ test("preserves Harmony archive formats through the public CLI/MCP lifecycle", a
   );
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [resolve("scripts/rea.mjs"), "mcp"],
+    args: [resolve("scripts/magnt.mjs"), "mcp"],
     env: environment,
     stderr: "pipe",
   });

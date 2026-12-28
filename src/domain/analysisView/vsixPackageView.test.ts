@@ -15,7 +15,7 @@ const parent = (override: typeof report = report): AnalysisViewParent => {
       sha256: override.artifact.sha256,
       format: "file",
     },
-    { id: "rea-vsix-package", name: "REA VS Code vsix reader", version: "1" },
+    { id: "rea-vsix-package", name: "magnt VS Code vsix reader", version: "1" },
     {
       operation: "inspect_vsix_package",
       parameters: {},

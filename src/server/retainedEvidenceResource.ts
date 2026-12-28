@@ -26,7 +26,7 @@ import {
 
 export const RETAINED_EVIDENCE_RESOURCE = "retained-evidence";
 
-const URI_PREFIX = "rea://evidence/";
+const URI_PREFIX = "magnt://evidence/";
 const MIME_TYPE = "application/json";
 
 export const retainedEvidenceUri = (evidenceId: string): string =>

@@ -238,7 +238,7 @@ it("inventories volume facts and classifies an extracted executable child", asyn
       ?.format_metadata,
   ).toMatchObject({
     kind: "iso9660",
-    volume_identifier: "REA_TEST",
+    volume_identifier: "MAGNT_TEST",
     logical_block_size: 2048,
     el_torito_boot_record: true,
     creation_date: "2024-01-02T03:04:05.00+01:00",

@@ -2,9 +2,9 @@
 
 This lane extends native ELF analysis; it does not execute MIPS code or rehost
 firmware. It advances the generic-MIPS portion of
-[#718](https://github.com/morluto/rea/issues/718), not the whole firmware roadmap.
+#718, not the whole firmware roadmap.
 PSP/Allegrex has a [separate static-ELF profile](ghidra-psp.md) tracked in
-[#1330](https://github.com/morluto/rea/issues/1330).
+#1330.
 
 ## Admission boundary
 
@@ -26,7 +26,7 @@ Ghidra also accepts ELF32 `ET_EXEC` and `ET_DYN` files that declare o32 and an
 earlier ISA: MIPS-I, MIPS-II or MIPS32 Release 1. Many routers and cameras ship
 such programs, for example with the flags `0x00001007`, `0x10001007` or
 `0x50001007`. Only `NOREORDER`, `PIC` and `CPIC` may accompany the ISA and ABI
-fields. REA pins the endian-matched 32-bit language and requires complete
+fields. magnt pins the endian-matched 32-bit language and requires complete
 inspection of ABI declarations. An ABI flags record, when present, must agree
 with the ISA that the header declares. The pinned language also decodes later
 MIPS32 instructions, so Evidence states that conformance to the MIPS-I or MIPS-II
@@ -37,7 +37,7 @@ and 2; Release 1 objects have the separate GNU soft-float admission described
 below.
 
 A second admission covers recordless legacy firmware images
-([#1620](https://github.com/morluto/rea/issues/1620)): ELF32 `ET_EXEC` headers
+(#1620): ELF32 `ET_EXEC` headers
 declaring `EF_MIPS_ARCH_1` (MIPS-I, a zero ISA field), `EF_MIPS_ARCH_32` or
 `EF_MIPS_ARCH_32R2` with an unspecified ABI
 field, `EF_MIPS_ABI2` clear, and an _inspected_ absence of any ABI flags
@@ -51,8 +51,8 @@ stay unverified. Ghidra's own header auto-selection picks a 64-bit language
 for exactly these files, so the lane pins `-processor MIPS:<LE|BE>:32:default`
 through a `provider-pinned` profile selection and checks the
 bridge-reported `language_id` after import. On a fresh open, an explicit
-`REA_GHIDRA_LANGUAGE_ID` selects a configured profile, with
-`REA_GHIDRA_COMPILER_SPEC_ID` when supplied. If the target already has a pinned
+`MAGNT_GHIDRA_LANGUAGE_ID` selects a configured profile, with
+`MAGNT_GHIDRA_COMPILER_SPEC_ID` when supplied. If the target already has a pinned
 profile, reopen it to resolve a new profile after changing the environment
 override. An inspection that could not examine
 every ABI declaration source does not establish the recordless admission
@@ -86,7 +86,7 @@ A separate debug file from `objcopy --only-keep-debug` keeps the
 file, but its ABI flags stay unknown and this Ghidra lane refuses it. Open the
 original binary instead.
 GNU `SHT_GNU_ATTRIBUTES` sections are located by numeric section type; section
-names never control detection. REA validates the full declared file extent before
+names never control detection. magnt validates the full declared file extent before
 applying its 4096-byte payload limit. It parses format version `A`, the `gnu`
 vendor's file-scope `Tag_GNU_MIPS_ABI_FP` (4) and `Tag_GNU_MIPS_ABI_MSA` (8)
 only. Unknown vendors, scopes or tags, repeated declarations, malformed lengths,
@@ -97,7 +97,7 @@ format](https://sourceware.org/binutils/docs/as/Object-Attributes-v1.html) and
 [GNU MIPS tag definitions](https://sourceware.org/binutils/docs/as/GNU-Object-Attributes.html)
 are the format references. The MSA tag describes the vector
 argument ABI, while the ABI flags ASE field describes instruction-set
-extensions; REA does not treat those as interchangeable. The 128-bit MSA
+extensions; magnt does not treat those as interchangeable. The 128-bit MSA
 argument ABI and unknown nonzero MSA values remain unsupported. Without a
 separate ABI flags record, the legacy executable profiles accept absent, `ANY`
 (0), double precision (1), or FPXX (5) attributes. The GNU-attribute-backed
@@ -131,14 +131,14 @@ executables and shared libraries of the four ISAs above, and relocatable objects
 with the `EF_MIPS_ARCH_32R2` header encoding, that have a GNU double-precision
 hard-float (1), soft-float (3), or FPXX (5) declaration. FPXX
 [needs at least MIPS-II](https://sourceware.org/binutils/docs/as/MIPS-FP-ABI-Variants.html),
-so REA refuses it on a MIPS-I file.
+so magnt refuses it on a MIPS-I file.
 [GNU binutils also uses this encoding for Releases 3 and 5](https://sourceware.org/legacy-ml/binutils/2014-05/msg00199.html).
 Without the ABI flags record, the exact ISA revision remains unverified. The
 real Ghidra fixtures for this encoding cover Release 2.
 
 An executable or shared library without an ABI flags record doesn't say how it passes
 floating-point values when it also has no GNU attribute, or has the value 0 (`ANY`).
-REA opens it with Ghidra's default o32 model, which can use floating-point registers,
+magnt opens it with Ghidra's default o32 model, which can use floating-point registers,
 leaves `mips_fp_abi_basis` out of the profile, and says so in Evidence. If the program
 was built for software floating point, its `float` and `double` arguments and results
 may be wrong in pseudocode. Relocatable objects still need the declaration.
@@ -153,8 +153,8 @@ in either byte order, with the usual [relocation and address limits](#relocatabl
 
 For all these encodings, only `NOREORDER`, `PIC` and `CPIC` may accompany the ISA
 and ABI fields of a file without an ABI flags record.
-REA verifies the byte-order-matched MIPS32 language and the `default` compiler
-specification at import. A matching `REA_GHIDRA_LANGUAGE_ID` setting with no
+magnt verifies the byte-order-matched MIPS32 language and the `default` compiler
+specification at import. A matching `MAGNT_GHIDRA_LANGUAGE_ID` setting with no
 compiler override uses the same verified compiler. The existing o32 soft-float
 storage policy applies when selected. For FPXX the analysis uses the 32-bit
 compatible register mode.
@@ -178,7 +178,7 @@ section relocation tables (including `--emit-relocs` output) remain unsupported.
 Symbol-bearing REL32,
 other relocation types, RELA and PLT declarations remain unsupported. A real
 negative control shows that Ghidra can normalize a symbol-bearing MIPS16 function
-pointer to an even address, losing the source mode tag. REA refuses that shape
+pointer to an even address, losing the source mode tag. magnt refuses that shape
 rather than rewriting the source or silently repairing the analysis result.
 
 The profile pins the endian-matched `MIPS:<LE|BE>:32:default` processor and default
@@ -217,8 +217,8 @@ is executed or patched after linking. Floating-point behavior of compressed
 functions is not established by these integer controls.
 
 ```bash
-REA_MIPS_AS=/absolute/path/to/mips-linux-gnu-as \
-REA_MIPS_LD=/absolute/path/to/mips-linux-gnu-ld \
+MAGNT_MIPS_AS=/absolute/path/to/mips-linux-gnu-as \
+MAGNT_MIPS_LD=/absolute/path/to/mips-linux-gnu-ld \
 GHIDRA_INSTALL_DIR=/absolute/path/to/ghidra \
 npm run verify:ghidra:mips-shared
 ```
@@ -240,10 +240,10 @@ shared-load coverage unavailable in the MIPS profiles. An Android prelink
 trailer also prevents admission because Ghidra prefers its base over the
 program headers. The support lane is `elf32-dyn-o32-<isa>-standard`, where `<isa>` is
 `arch1`, `arch2`, `arch32` or `arch32r2`. It covers files with a consistent ABI flags
-record, with a GNU floating-point declaration, and with neither. REA pins the language
+record, with a GNU floating-point declaration, and with neither. magnt pins the language
 from the declared byte order, except for Release 2 files with an ABI flags record.
 
-REA imports the image at its own ELF image base (`-loader-imagebase`, the
+magnt imports the image at its own ELF image base (`-loader-imagebase`, the
 lowest `PT_LOAD` address among the first 20 program headers, as Ghidra computes
 it) and commits that base in the analysis profile; the session handshake must
 report it. Ghidra's default moves a library linked at 0 to `0x10000` and then
@@ -253,9 +253,9 @@ unshifted value and calls through it decompile to wrong addresses. At the link
 base nothing moves: returned addresses equal those readelf and objdump report,
 and every GOT entry is correct as stored. They are not a process's runtime
 addresses. Because the image base is an import option, checkpoint mode
-(`REA_GHIDRA_CHECKPOINT_DIR`) and caller-selected existing projects refuse this
+(`MAGNT_GHIDRA_CHECKPOINT_DIR`) and caller-selected existing projects refuse this
 lane rather than open a Program placed by another import; unset the setting to
-analyze the library through REA's own import.
+analyze the library through magnt's own import.
 
 Ghidra fills the global GOT itself. Entries for undefined symbols point into its
 `EXTERNAL` block, or, for imported functions with a `.MIPS.stubs` lazy-binding
@@ -281,7 +281,7 @@ registers the code never writes and drop the real dataflow. That applies to
 functions, external functions and indirect calls through typed function
 pointers alike.
 
-For soft-float targets REA commits
+For soft-float targets magnt commits
 `mips_soft_float_storage: o32-soft-float-prototype-v1` in the analysis profile
 and runs `ReaGhidraMipsSoftFloat.java` after auto-analysis. The script encodes
 the program's own default o32 prototype, removes its floating-point parameter
@@ -295,7 +295,7 @@ function, and to every function-pointer definition, whose declared types use
 
 The script fails, and writes no report, if the derived prototype still places a
 float in an FPU register or any reassigned function does. It records the
-function and definition counts last; REA requires that report exactly when the
+function and definition counts last; magnt requires that report exactly when the
 profile commits the policy and refuses the session otherwise, before serving any
 operation. Session Evidence carries the policy and counts as limitations.
 Callables without typed float signatures keep Ghidra's default prototype, under
@@ -321,21 +321,21 @@ An explicit soft-float declaration selects the soft-float storage policy.
 With a caller-installed Ghidra and compatible JDK on a supported Linux/macOS host:
 
 ```bash
-rea analyze /absolute/path/to/mips.elf --provider ghidra --json
-rea function /absolute/path/to/mips.elf function_name --provider ghidra --json
+magnt analyze /absolute/path/to/mips.elf --provider ghidra --json
+magnt function /absolute/path/to/mips.elf function_name --provider ghidra --json
 ```
 
 MCP uses the existing tools, including `open_binary` with an absolute path and
 `provider_id: "ghidra"`. No MIPS-specific tool catalog or emulator is introduced.
 Inspect instructions, caller relationships and data alongside pseudocode. In
 particular, delay-slot semantics are supplied by Ghidra, not reconstructed by
-REA's ELF parser.
+magnt's ELF parser.
 
 ### Repeatable results
 
 By default Ghidra analyzes on several threads. For MIPS programs the functions
 and references it finds then depend on which thread finishes first, so the same
-file can list different functions each time it is opened. REA therefore runs
+file can list different functions each time it is opened. magnt therefore runs
 Ghidra's analysis of a newly imported MIPS program on one thread, with Ghidra's
 `cpu.core.override` property. This replaces a value set in Ghidra's
 `support/launch.properties` for that import. The profile records
@@ -347,7 +347,7 @@ Ghidra then uses its own thread count, including any `cpu.core.override` or
 `cpu.core.limit` in `launch.properties`:
 
 ```bash
-export REA_GHIDRA_ANALYZER_OPTIONS='{"MIPS Constant Reference Analyzer":{"Max Threads":2}}'
+export MAGNT_GHIDRA_ANALYZER_OPTIONS='{"MIPS Constant Reference Analyzer":{"Max Threads":2}}'
 ```
 
 An existing Ghidra project and a restored checkpoint keep the analysis they
@@ -361,9 +361,9 @@ The source-owned freestanding fixture is `tests/conformance/c/mips.c`; the
 soft-float variant also links `tests/conformance/c/mips-soft-float.c`. The
 optional cross-target lane requires a caller-supplied Clang with MIPS targets,
 LLD, GNU `readelf`, Ghidra and its compatible JDK; ordinary host-native checks
-do not acquire these tools. `REA_MIPS_CLANG` selects Clang and
-`REA_MIPS_READELF` selects GNU readelf (for example `greadelf` on macOS).
-These are test-time prerequisites, not REA runtime providers.
+do not acquire these tools. `MAGNT_MIPS_CLANG` selects Clang and
+`MAGNT_MIPS_READELF` selects GNU readelf (for example `greadelf` on macOS).
+These are test-time prerequisites, not magnt runtime providers.
 
 ```bash
 GHIDRA_INSTALL_DIR=/absolute/path/to/ghidra npm run verify:ghidra:mips
@@ -372,7 +372,7 @@ GHIDRA_INSTALL_DIR=/absolute/path/to/ghidra npm run verify:ghidra:mips
 The lane compiles both byte orders with hard-float and soft-float ABIs and never
 executes the targets. GNU readelf
 independently supplies header/ABI facts and symbol addresses, compared with the
-production REA target resolver before provider startup. Its version, bounded
+production magnt target resolver before provider startup. Its version, bounded
 command output and selected tool path are retained in the verification report.
 The parser deliberately recognizes only this fixture's GNU output, rejecting
 missing, ambiguous or unexpected fields rather than substituting defaults.
@@ -382,7 +382,7 @@ specification and loaded-file hashes. The source-owned `mips-probe.S` supplies
 fixed ADDIU and conditional-branch encodings: verification checks bytes, length,
 immediate and direct destination, independent of decompiler variable names.
 Global and string bytes are checked at independently reported symbol addresses.
-ELF load-image results retain observations even though REA's independent
+ELF load-image results retain observations even though magnt's independent
 load-image comparison currently covers DOS, not ELF; this lane checks those
 observations and does not relabel the upstream result as verified.
 

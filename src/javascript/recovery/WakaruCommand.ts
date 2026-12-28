@@ -42,7 +42,7 @@ import { errorMessage } from "../../kernel/errorMessage.js";
 
 const OPERATION = "recover_javascript_sources";
 const WAKARU_REQUIREMENT =
-  "Provide an absolute REA_WAKARU_COMMAND pointing to a Wakaru ^1.13.0 Linux x64 binary (verified with 1.14.0); no tool is installed by REA. See docs/guides/javascript/javascript-recovery.md#install-wakaru.";
+  "Provide an absolute MAGNT_WAKARU_COMMAND pointing to a Wakaru ^1.13.0 Linux x64 binary (verified with 1.14.0); no tool is installed by magnt. See docs/guides/javascript/javascript-recovery.md#install-wakaru.";
 
 export const wakaruHostSupported = (
   platform: NodeJS.Platform,
@@ -94,10 +94,10 @@ export const resolveWakaruCommand = async (
     const reason = `Wakaru recovery runs only on Linux x64; this host is ${host.platform} ${host.architecture}`;
     throw new AnalysisCapabilityUnavailableError("wakaru", OPERATION, reason, {
       userMessage: `${reason}.`,
-      remediationAction: `Run recover_javascript_sources on Linux x64 with REA_WAKARU_COMMAND set, or analyze an externally recovered modules directory on this host with analyze_javascript_application. See docs/guides/javascript/javascript-recovery.md#unsupported-hosts-and-manual-recovery-example-windows.`,
+      remediationAction: `Run recover_javascript_sources on Linux x64 with MAGNT_WAKARU_COMMAND set, or analyze an externally recovered modules directory on this host with analyze_javascript_application. See docs/guides/javascript/javascript-recovery.md#unsupported-hosts-and-manual-recovery-example-windows.`,
     });
   }
-  const configured = environment.REA_WAKARU_COMMAND;
+  const configured = environment.MAGNT_WAKARU_COMMAND;
   if (configured === undefined || !isAbsolute(configured))
     throw new AnalysisCapabilityUnavailableError(
       "wakaru",

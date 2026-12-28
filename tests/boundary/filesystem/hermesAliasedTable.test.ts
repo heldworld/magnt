@@ -33,7 +33,7 @@ const configuration = (
     "# Personal settings\nmodel: custom\nmask: 0x1F\n" +
     "server_defaults: &servers\n" +
     (existing
-      ? "  rea: &server\n    command: npx\n    args: [ '-y', 'rea-agents@6.1.0', 'mcp' ]\n    env:\n      FLAG: 'on'\n  other: *server\n"
+      ? "  magnt: &server\n    command: npx\n    args: [ '-y', 'magnt@6.1.0', 'mcp' ]\n    env:\n      FLAG: 'on'\n  other: *server\n"
       : "  other: &server\n    command: other-server\n    args: [ 'on', '0600' ]\n");
   return {
     defaults,
@@ -50,7 +50,7 @@ it.each([
   ["1.1", false],
   ["1.2", true],
 ] as const)(
-  "changes REA in an aliased YAML %s table (existing %s) without changing its source",
+  "changes magnt in an aliased YAML %s table (existing %s) without changing its source",
   async (version, existing) => {
     const file = await hermesProfile();
     const environment = {
@@ -67,9 +67,9 @@ it.each([
     expect(parsed.server_defaults).toEqual(before.server_defaults);
     expect(parsed.observer).toEqual(before.observer);
     expect(parsed.mcp_servers.other).toEqual(before.mcp_servers.other);
-    expect(parsed.mcp_servers.rea).toMatchObject({ enabled: true });
+    expect(parsed.mcp_servers.magnt).toMatchObject({ enabled: true });
     if (existing)
-      expect(parsed.mcp_servers.rea.env).toEqual({
+      expect(parsed.mcp_servers.magnt.env).toEqual({
         FLAG: "on",
         ...environment,
       });
@@ -89,7 +89,7 @@ it.each([
   },
 );
 
-it("uninstall preserves an aliased table without REA under YAML 1.2", async () => {
+it("uninstall preserves an aliased table without magnt under YAML 1.2", async () => {
   const file = await hermesProfile();
   const original = configuration("1.2", false).text;
   await file.write(original);
@@ -105,7 +105,7 @@ it("still registers into an explicit table", async () => {
   expect((await file.setup()).status).toBe("configured");
   const parsed = parse(await file.read());
   expect(parsed.mcp_servers.other).toEqual(parse(original).mcp_servers.other);
-  expect(parsed.mcp_servers.rea).toMatchObject({ enabled: true });
+  expect(parsed.mcp_servers.magnt).toMatchObject({ enabled: true });
   expect(await file.readBackup()).toBe(original);
 });
 
@@ -127,10 +127,10 @@ it("detaches the selected table with each shadowed alias still bound", async () 
   expect(await file.readBackup()).toBe(original);
 });
 
-it("detaches an aliased table before deleting REA", async () => {
+it("detaches an aliased table before deleting magnt", async () => {
   const file = await hermesProfile();
   const defaults = {
-    rea: {
+    magnt: {
       command: command[0],
       args: command.slice(1),
       enabled: true,

@@ -150,8 +150,8 @@ export class SetupSkillInstallError extends Error {
   }) {
     const message = [
       input.completed === true
-        ? "REA skill files were installed and verified, but staging cleanup remains incomplete."
-        : `REA skill ${input.stage} failed at ${input.path}.`,
+        ? "magnt skill files were installed and verified, but staging cleanup remains incomplete."
+        : `magnt skill ${input.stage} failed at ${input.path}.`,
       `Reason: ${input.reason}`,
       ...(input.rollbackFailures.length === 0
         ? []
@@ -664,7 +664,7 @@ export const installCanonicalSkill = async (
       await operations.mkdir(dirname(destination));
       if (original !== undefined) {
         const preserved = await preserveCurrentRecoveryBackup(
-          `${destination}.rea.backup`,
+          `${destination}.magnt.backup`,
           destination,
           original.bytes,
           {

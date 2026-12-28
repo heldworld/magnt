@@ -41,7 +41,7 @@ const partialResult = () => ({
       producerLimitControl("output_bytes", 4, 8),
       {
         control_kind: "environment",
-        environment: "REA_FIXTURE_BYTES",
+        environment: "MAGNT_FIXTURE_BYTES",
         parameter: "ignored",
       },
     ],

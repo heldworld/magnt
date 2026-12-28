@@ -654,7 +654,7 @@ const fixtureLifecycleLanes = {
 };
 
 it.each([
-  "scripts/rea.mjs",
+  "scripts/magnt.mjs",
   "scripts/lib/cli-compiled-runtime.mjs",
   "scripts/lib/cli-process-environment.mjs",
   "scripts/lib/runtime-admission.mjs",
@@ -2291,11 +2291,11 @@ it.each([
     { code: false, docs: true, website: true, package: false },
   ],
   [
-    "docs/assets/rea-showcases.svg",
+    "docs/assets/magnt-showcases.svg",
     { code: false, docs: true, website: true, package: false },
   ],
   [
-    "docs/assets/rea-showcases-dark.svg",
+    "docs/assets/magnt-showcases-dark.svg",
     { code: false, docs: true, website: false, package: false },
   ],
   ["src/domain/skillManifest.ts", { website: true }],
@@ -2430,7 +2430,7 @@ it.each([
     { code: true, packet_capture: true, signal_recording: true },
   ],
   [
-    "scripts/ci/npm-release-state.mjs",
+    "scripts/release-changelog.mjs",
     { code: true, package: true, runtime: true, apple: false },
   ],
   [
@@ -2519,7 +2519,7 @@ it.each([
     { code: true, apple: true, package: false, runtime: false },
   ],
   [
-    "bridge/native/rea_lldb_tracer.py",
+    "bridge/native/magnt_lldb_tracer.py",
     { code: true, runtime: true, apple: true, python: true },
   ],
   ["tests/conformance/binary-ninja/probe_headless_api.py", { python: true }],
@@ -3110,10 +3110,6 @@ it.each([
     ".github/actions/example/nested/action.yaml",
   ),
   [
-    ".github/actions/publish-mcp/registry-state.mjs",
-    { workflows: false, code: true, runtime: true, package: true },
-  ],
-  [
     ".github/actionlint.yml",
     { workflows: true, code: false, runtime: false, package: false },
   ],
@@ -3274,8 +3270,10 @@ it("keeps macOS x64 package verification only for full qualification", async () 
       (await classifyPaths(["src/windows/Example.ts"], event, full)).matrix,
     ).include;
   const pullRequest = await hosts("pull_request", false);
-  expect(pullRequest).toHaveLength(3);
-  expect(pullRequest).not.toContainEqual(INTEL_HOST);
+  expect(pullRequest).toHaveLength(2);
+  expect(pullRequest).not.toContainEqual(
+    expect.objectContaining({ platform: "darwin" }),
+  );
   expect(await hosts("pull_request", true)).toContainEqual(INTEL_HOST);
   expect(await hosts("push", false)).not.toContainEqual(INTEL_HOST);
   for (const event of ["schedule", "workflow_dispatch"])
@@ -3331,7 +3329,7 @@ it("selects the JVM source workflow when its shared verification inputs change",
   expect(
     [
       ".github/actions/windows-cross-compiler/action.yml",
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       "scripts/lib/owned-mcp-stdio.mjs",
       "scripts/lib/mcp-verifier-results.mjs",
       "scripts/lib/complete-evidence.mjs",
@@ -3560,13 +3558,13 @@ it.each([
   "package-lock.json",
   ".nvmrc",
   ".npmrc",
-  "scripts/plugin-mcp-launcher.mjs",
+  "scripts/magnt.mjs",
   ".claude-plugin/plugin.json",
   ".codex-plugin/plugin.json",
   ".codex-plugin/mcp.json",
   ".cursor-plugin/plugin.json",
   "mcp.json",
-  "assets/rea-plugin.png",
+  "assets/magnt-plugin.png",
 ])("selects package hosts when %s changes", async (path) => {
   const plan = await classifyPaths([path]);
   expect(plan).toMatchObject({
@@ -3579,7 +3577,6 @@ it.each([
     include: [
       { os: "ubuntu-latest", platform: "linux", architecture: "x64" },
       { os: "ubuntu-24.04-arm", platform: "linux", architecture: "arm64" },
-      { os: "macos-15", platform: "darwin", architecture: "arm64" },
     ],
   });
 });

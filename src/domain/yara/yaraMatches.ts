@@ -178,7 +178,7 @@ export const yaraMatchesSchema = z.strictObject({
   implementation: z
     .enum(YARA_IMPLEMENTATIONS)
     .describe(
-      "The implementation REA ran: yara (YARA 4.x) or yara-x (the YARA-X yr command)",
+      "The implementation magnt ran: yara (YARA 4.x) or yara-x (the YARA-X yr command)",
     ),
   fast_scan: z.boolean(),
   matches: z.array(yaraRuleMatchSchema),

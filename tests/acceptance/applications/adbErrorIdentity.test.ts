@@ -43,8 +43,8 @@ process.exit(1);
     const environment = {
       HOME: root,
       USERPROFILE: root,
-      REA_ADB_PATH: binary,
-      REA_LOG_LEVEL: "silent",
+      MAGNT_ADB_PATH: binary,
+      MAGNT_LOG_LEVEL: "silent",
     };
     const { client, call } = await connectLocalToolsMcp(environment);
     for (const scenario of [

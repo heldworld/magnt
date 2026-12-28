@@ -103,7 +103,7 @@ it.each(["compact"] as const)(
       session,
       schemaValidator: schemaValidation,
       serverOptions: {
-        environment: { REA_MCP_OUTPUT_SCHEMA_PROFILE: profile },
+        environment: { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile },
       },
     });
     const toolDefinition = (await client.listTools()).tools.find(

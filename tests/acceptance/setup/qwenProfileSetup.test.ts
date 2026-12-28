@@ -46,16 +46,16 @@ cliTest(
     const installed = await run(["setup", "--client", "qwen_code", "--yes"]);
     expect(installed.exitCode, installed.stderr).toBe(0);
     expect(installed.json).toMatchObject({ status: "ready" });
-    expect(await readFile(`${settings}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${settings}.magnt.backup`, "utf8")).toBe(original);
     const configured = await readFile(settings, "utf8");
     expect(configured).toContain("// Keep my configuration.");
     expect(parse(configured)).toMatchObject({
       model: { name: "existing" },
       mcpServers: {
         other: { command: "other-server" },
-        rea: {
+        magnt: {
           command: process.execPath,
-          args: [resolve("scripts/rea.mjs"), "mcp"],
+          args: [resolve("scripts/magnt.mjs"), "mcp"],
         },
       },
     });

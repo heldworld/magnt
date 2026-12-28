@@ -22,23 +22,23 @@ input.on('line', (line) => {
     ? { protocolVersion: request.params.protocolVersion, capabilities: { tools: {} }, serverInfo: { name: 'environment-producer', version: '1' } }
     : request.method === 'tools/list'
       ? { tools: [{ name: 'environment', inputSchema: { type: 'object' } }] }
-      : { content: [{ type: 'text', text: JSON.stringify({ selected: process.env.REA_SELECTED_CONTEXT ?? null, registration: process.env.REA_REGISTRATION_CONTEXT ?? null, ambient: process.env.REA_AMBIENT_CONTEXT ?? null, home: process.env.HOME ?? null, path: process.env.PATH ?? null }) }] };
+      : { content: [{ type: 'text', text: JSON.stringify({ selected: process.env.MAGNT_SELECTED_CONTEXT ?? null, registration: process.env.MAGNT_REGISTRATION_CONTEXT ?? null, ambient: process.env.MAGNT_AMBIENT_CONTEXT ?? null, home: process.env.HOME ?? null, path: process.env.PATH ?? null }) }] };
   process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result }) + '\\n');
 });
 `,
   );
-  vi.stubEnv("REA_SELECTED_CONTEXT", "ambient");
-  vi.stubEnv("REA_AMBIENT_CONTEXT", "ambient-only");
+  vi.stubEnv("MAGNT_SELECTED_CONTEXT", "ambient");
+  vi.stubEnv("MAGNT_AMBIENT_CONTEXT", "ambient-only");
   vi.stubEnv("HOME", "/ambient-home");
   vi.stubEnv("PATH", "/ambient-path");
   const environment = {
-    REA_SELECTED_CONTEXT: "selected",
-    REA_REGISTRATION_CONTEXT: "selected-base",
+    MAGNT_SELECTED_CONTEXT: "selected",
+    MAGNT_REGISTRATION_CONTEXT: "selected-base",
     HOME: "/selected-home",
     PATH: "/selected-path",
   };
   const registrationEnvironment: Record<string, string> = {
-    REA_REGISTRATION_CONTEXT: "registration",
+    MAGNT_REGISTRATION_CONTEXT: "registration",
   };
   if (process.platform === "win32") {
     const systemRoot = process.env.SYSTEMROOT;
@@ -61,7 +61,7 @@ input.on('line', (line) => {
       selected,
       idaConnectionDependencies(),
     );
-    environment.REA_SELECTED_CONTEXT = "mutated-after-construction";
+    environment.MAGNT_SELECTED_CONTEXT = "mutated-after-construction";
     try {
       expect(await connection.connect()).toEqual(["environment"]);
       expect(await connection.call("environment", {})).toEqual({

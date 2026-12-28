@@ -57,19 +57,19 @@ it.skipIf(process.platform === "win32")(
   async () => {
     const harness = createRizinCoverageHarness();
     const environment = {
-      REA_DEBUGGER_COMMAND_DEADLINE_MS: "invalid",
-      REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "invalid",
-      REA_DEBUGGER_MAX_PENDING_COMMANDS: "1",
+      MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "invalid",
+      MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "invalid",
+      MAGNT_DEBUGGER_MAX_PENDING_COMMANDS: "1",
     };
     const caps = [
       {
         setting: "debugger.command_deadline_ms",
-        seed: "REA_DEBUGGER_COMMAND_DEADLINE_MS",
+        seed: "MAGNT_DEBUGGER_COMMAND_DEADLINE_MS",
         value: 5000,
       },
       {
         setting: "debugger.max_command_output_bytes",
-        seed: "REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES",
+        seed: "MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES",
         value: 4096,
       },
     ];

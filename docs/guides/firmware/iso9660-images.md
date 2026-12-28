@@ -3,11 +3,11 @@
 `inspect-artifact` and `extract-artifact` read ISO 9660 (ECMA-119) disc
 images, such as installer, recovery, and appliance `.iso` files, on every
 host. The first volume descriptor starts at sector 16 (byte offset 32768).
-Its type occupies one byte. REA checks for the `CD001` identifier at byte
+Its type occupies one byte. magnt checks for the `CD001` identifier at byte
 offset 32769 regardless of filename. It reads the local bytes without
 mounting the image, calling a host tool, or executing anything in it.
 
-If the file ends immediately after `CD001`, REA recognizes ISO 9660 even
+If the file ends immediately after `CD001`, magnt recognizes ISO 9660 even
 without the descriptor version byte. `inspect-artifact --json` reports
 `unsupported_target` with `details.failure_kind` set to `truncated` and
 `details.field` set to `volume_descriptor`. The reported offset of 32774
@@ -36,7 +36,7 @@ counts are derived from the descriptors found and the tree walked.
 
 Both-endian fields are decoded from both halves. A disagreement is a
 malformed image, except in the data length of a directory record inside a
-directory extent. REA takes that length from its little-endian half, as
+directory extent. magnt takes that length from its little-endian half, as
 Linux, libarchive, and pycdlib do, because mastering programs have written
 images whose big-endian copy is wrong. A file or directory entry whose
 record disagrees carries a limitation with both values; which one is
@@ -54,14 +54,14 @@ length agrees in both halves.
 
 Every directory record names its volume. A volume sequence number of 0 or
 above the declared volume set size names no volume and is malformed. Another
-volume within the set returns `unsupported_target`, because REA reads one
+volume within the set returns `unsupported_target`, because magnt reads one
 image and does not follow references to other volumes.
 
 ### Check the offset byte when a date is null
 
 A valid calendar date can still give `null` for the volume's
 `creation_date` or a file's `recording_date`. Both fields end with a
-signed UTC offset in 15-minute units. REA accepts offsets from -48
+signed UTC offset in 15-minute units. magnt accepts offsets from -48
 through 52 and preserves the local clock time in the result.
 
 For example, take the volume creation digits `2024010203040500` and
@@ -79,13 +79,13 @@ field before interpreting a missing date as an unrecorded timestamp.
 
 ## Entries
 
-REA walks one directory tree, and every file and directory in that tree
+magnt walks one directory tree, and every file and directory in that tree
 becomes an occurrence. When an eligible Joliet supplementary descriptor is
 present (version 1, registered escape sequences), its tree and UCS-2 names are
 used; otherwise the primary tree is. `name_source` records which tree was
 walked. The primary, Joliet, and other supplementary hierarchies are separate
 and may list different files or extents, so a file present only in a tree that
-was not walked is not reported. REA does not establish that two trees list the
+was not walked is not reported. magnt does not establish that two trees list the
 same files. The inventory's coverage is therefore `complete` only when the
 primary tree is the image's only tree, the image ends exactly at the declared
 volume space, and the system area holds only zeros. Bytes after the declared
@@ -137,7 +137,7 @@ can each have a 2,048-byte section followed by a nine-byte section.
 | `fragmented`                    | 2048                     | 2057            |
 
 To verify the fragmented member's hash, use the full 2,057-byte file
-from `rea extract-artifact disc.iso --json`. Reading 2,057 consecutive
+from `magnt extract-artifact disc.iso --json`. Reading 2,057 consecutive
 bytes from the first extent's offset would pick up nine bytes from the
 gap and miss the second section.
 
@@ -155,7 +155,7 @@ content. Images that also boot from a USB drive keep an MBR, GPT, or Apple
 partition map there, sometimes with boot code. Directory entries do not
 normally name these bytes.
 
-REA checks these bytes and does not interpret them. If any are nonzero, a
+magnt checks these bytes and does not interpret them. If any are nonzero, a
 limitation gives their count and first offset, and coverage is `unknown`. The
 files in the directory tree are still listed and can be extracted. For
 example, an image with an MBR in its first sector and an otherwise zero system
@@ -198,9 +198,9 @@ unallocated sentinel `0xfffffff0` there, and the entry carries a limitation
 saying its `source_location` names no stored bytes.
 
 ```sh
-rea inspect-artifact ./installer.iso --detail summary \
+magnt inspect-artifact ./installer.iso --detail summary \
   --evidence_output installer.evidence.json --json
-rea extract-artifact ./installer.iso --json
+magnt extract-artifact ./installer.iso --json
 ```
 
 ## Rock Ridge names
@@ -219,13 +219,13 @@ Data in the [system area](#system-area) is reported but not interpreted.
 
 ECMA-119 limits the primary directory hierarchy to eight levels, including the
 root. [ECMA-119, §7.8.2.2](https://ecma-international.org/wp-content/uploads/ECMA-119_6th_edition_december_2025.pdf#page=22)
-REA does not enforce that recording limit: root is depth 0 and the reader
+magnt does not enforce that recording limit: root is depth 0 and the reader
 admits deeper directories until `artifact_limits.iso9660.directory_depth`
 (default 64) is exceeded, so a nine-level primary tree inspects with complete
 coverage.
 
 When bsdtar relocates a Rock Ridge directory, it places the directory under
-`rr_moved` and leaves an empty file record at its original path. REA's
+`rr_moved` and leaves an empty file record at its original path. magnt's
 primary-tree inventory reports the empty file and the directory with its
 contents under `RR_MOVED`, the stored ISO 9660 identifier.
 

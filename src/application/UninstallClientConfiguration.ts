@@ -128,13 +128,13 @@ export const retainedRegistration = (
     name,
     "retained",
     removal.ownershipUnknown
-      ? "REA could not verify ownership of this registration. Check the saved command and permissions. If you removed REA first, restore the launcher at its original path and rerun rea uninstall."
-      : "The rea-named registration is not REA-owned.",
+      ? "magnt could not verify ownership of this registration. Check the saved command and permissions. If you removed magnt first, restore the launcher at its original path and rerun magnt uninstall."
+      : "The rea-named registration is not magnt-owned.",
   );
 
-const SHADOWED_UNOWNED_MEMBER_DETAIL = `Configuration repeats the "${PRODUCT_IDENTITY.mcpServerKey}" member, and an earlier duplicate is not REA-owned; removing the registration the client reads would activate an earlier duplicate, so no change was made. Remove the duplicate members manually, then rerun uninstall.`;
+const SHADOWED_UNOWNED_MEMBER_DETAIL = `Configuration repeats the "${PRODUCT_IDENTITY.mcpServerKey}" member, and an earlier duplicate is not magnt-owned; removing the registration the client reads would activate an earlier duplicate, so no change was made. Remove the duplicate members manually, then rerun uninstall.`;
 
-const UNOWNED_LEGACY_FALLBACK_DETAIL = `OpenCode falls back to the V1 "mcp.${PRODUCT_IDENTITY.mcpServerKey}" entry, which is not REA-owned; removing REA's native registration would activate it, so no change was made. Remove or replace that V1 entry manually, then rerun uninstall.`;
+const UNOWNED_LEGACY_FALLBACK_DETAIL = `OpenCode falls back to the V1 "mcp.${PRODUCT_IDENTITY.mcpServerKey}" entry, which is not magnt-owned; removing magnt's native registration would activate it, so no change was made. Remove or replace that V1 entry manually, then rerun uninstall.`;
 
 export const clientRegistrationRemoval = (
   parsed: ClientConfigurationDocument,

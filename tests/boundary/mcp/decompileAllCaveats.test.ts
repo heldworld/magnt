@@ -228,7 +228,7 @@ it("returns a bounded caveat summary and keeps each function's caveats in its fi
   });
   expect(evidence.limitations).toHaveLength(10);
   expect(evidence.limitations).toContain(
-    "Derived by an REA composed workflow.",
+    "Derived by a magnt composed workflow.",
   );
   expect(evidence.limitations).toEqual(
     expect.arrayContaining(

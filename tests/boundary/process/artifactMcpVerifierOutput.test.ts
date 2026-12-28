@@ -29,7 +29,7 @@ async function probe(mode: string) {
   await mkdir(join(target, "Contents", "Resources"), { recursive: true });
   await writeFile(
     join(target, "Contents", "Info.plist"),
-    '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>dev.rea.schema-probe</string></dict></plist>',
+    '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>dev.magnt.schema-probe</string></dict></plist>',
   );
   const owner = await createVerifierCommands();
   const { stdout } = await withVerifierCleanup(

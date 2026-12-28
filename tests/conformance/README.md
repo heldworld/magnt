@@ -16,11 +16,11 @@ hashes and toolchain versions in a manifest, and checks symbols and strings.
 C fixtures produce Mach-O on macOS and ELF on Linux. Objective-C, Swift,
 and N-API-like fixtures are macOS-only.
 
-For a custom output directory, set `REA_CONFORMANCE_BUILD` to a new or empty
+For a custom output directory, set `MAGNT_CONFORMANCE_BUILD` to a new or empty
 directory under `build/`, or one from a previous fixture build. Run
 `npm run build:fixtures`, then verify that build with
-`node scripts/verify-conformance-fixtures.mjs "$REA_CONFORMANCE_BUILD/manifest.json"`.
-The builder keeps a `.rea-conformance-build` marker so you can retry an
+`node scripts/verify-conformance-fixtures.mjs "$MAGNT_CONFORMANCE_BUILD/manifest.json"`.
+The builder keeps a `.magnt-conformance-build` marker so you can retry an
 interrupted build. It replaces generated files individually, leaves unrelated
 entries in place and removes the previous manifest before rebuilding.
 

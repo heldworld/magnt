@@ -123,7 +123,7 @@ describe("inspection branch diagnostics", () => {
           "--json",
         ],
         cwd: workspace.root,
-        environment: { ...workspace.environment, REA_LOG_LEVEL: "silent" },
+        environment: { ...workspace.environment, MAGNT_LOG_LEVEL: "silent" },
       });
       expect(result.exitCode).toBe(1);
       const owner = schemaIssue(
@@ -159,7 +159,7 @@ describe("browser and Inspector CLI input diagnostics", () => {
       const result = await cli.run({
         arguments: [input.command, ...input.arguments, "--json"],
         cwd: workspace.root,
-        environment: { ...workspace.environment, REA_LOG_LEVEL: "silent" },
+        environment: { ...workspace.environment, MAGNT_LOG_LEVEL: "silent" },
       });
 
       const owner = schemaIssue(
@@ -175,7 +175,7 @@ describe("browser and Inspector CLI input diagnostics", () => {
         message: expect.stringMatching(/input.*invalid/iu),
         retryable: false,
         remediation: {
-          action: expect.stringContaining(`rea ${input.command}`),
+          action: expect.stringContaining(`magnt ${input.command}`),
         },
         recovery: {
           kind: "inspect_input_contract",
@@ -212,7 +212,7 @@ describe("browser and Inspector CLI input diagnostics", () => {
       const result = await cli.run({
         arguments: [command, endpoint, "--json"],
         cwd: workspace.root,
-        environment: { ...workspace.environment, REA_LOG_LEVEL: "debug" },
+        environment: { ...workspace.environment, MAGNT_LOG_LEVEL: "debug" },
       });
 
       const owner = schemaIssue(
@@ -258,7 +258,7 @@ describe("browser correction facts", () => {
           "--json",
         ],
         cwd: workspace.root,
-        environment: { ...workspace.environment, REA_LOG_LEVEL: "silent" },
+        environment: { ...workspace.environment, MAGNT_LOG_LEVEL: "silent" },
       });
 
       const owner = schemaIssue(
@@ -294,7 +294,7 @@ describe("browser correction facts", () => {
       const result = await cli.run({
         arguments: ["compare-web-captures", "{}", "{}", "--json"],
         cwd: workspace.root,
-        environment: { ...workspace.environment, REA_LOG_LEVEL: "silent" },
+        environment: { ...workspace.environment, MAGNT_LOG_LEVEL: "silent" },
       });
 
       expect(result.exitCode).toBe(1);
@@ -325,7 +325,10 @@ describe("browser correction facts", () => {
           await cli.run({
             arguments: ["compare-web-captures", ...argv, "--json"],
             cwd: workspace.root,
-            environment: { ...workspace.environment, REA_LOG_LEVEL: "silent" },
+            environment: {
+              ...workspace.environment,
+              MAGNT_LOG_LEVEL: "silent",
+            },
           })
         ).json;
       expect(await run('{"steps":[]}', "{}")).toMatchObject({
@@ -377,7 +380,7 @@ describe("browser correction facts", () => {
           "--json",
         ],
         cwd: workspace.root,
-        environment: { ...workspace.environment, REA_LOG_LEVEL: "silent" },
+        environment: { ...workspace.environment, MAGNT_LOG_LEVEL: "silent" },
       });
 
       expect(result.exitCode).toBe(1);
@@ -407,7 +410,7 @@ describe("browser correction facts", () => {
       const result = await cli.run({
         arguments: ["list-browser-targets", "--json"],
         cwd: workspace.root,
-        environment: { ...workspace.environment, REA_LOG_LEVEL: "silent" },
+        environment: { ...workspace.environment, MAGNT_LOG_LEVEL: "silent" },
       });
 
       expect(result.exitCode).toBe(1);
@@ -433,7 +436,7 @@ describe("empty browser and Inspector selectors", () => {
       const result = await cli.run({
         arguments: [input.command, ...input.arguments, "--json"],
         cwd: workspace.root,
-        environment: { ...workspace.environment, REA_LOG_LEVEL: "silent" },
+        environment: { ...workspace.environment, MAGNT_LOG_LEVEL: "silent" },
       });
       expect(result.exitCode).toBe(1);
       expect(result.json).toMatchObject({

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
-const origin = "https://rea.tools";
+const origin = "https://example.org";
 const body =
   '<!doctype html><html lang="en"><head><script type="module" src="/assets/dino-demo.js"></script></head><body>' +
   '<figure data-dino-demo><svg class="dino-fallback"></svg>' +
@@ -19,7 +19,7 @@ const body =
 
 async function dinoPage(t, translations) {
   const browser = await chromium.launch({
-    executablePath: process.env.REA_BROWSER_EXECUTABLE,
+    executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
   const page = await browser.newPage();

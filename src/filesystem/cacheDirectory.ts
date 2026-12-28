@@ -49,7 +49,7 @@ export const reaCacheDirectory = (
       platform === "darwin" ? "Library/Caches" : ".cache",
       platform,
     );
-  return appendCallerPath(root, `rea/${name}`, platform);
+  return appendCallerPath(root, `magnt/${name}`, platform);
 };
 
 export const sameLexicalDirectory = (

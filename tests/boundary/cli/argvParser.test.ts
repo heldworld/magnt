@@ -288,7 +288,7 @@ describe("parseCliArgv", () => {
     [["file", "--"], "Unknown flag: --"],
     [["file", "--block-size"], "Missing value for flag: --block-size"],
     [["file", "-m"], "Missing value for flag: -m"],
-  ])("refuses %j with the message REA prints", (argv, message) => {
+  ])("refuses %j with the message magnt prints", (argv, message) => {
     expect(failure(argv)).toEqual({ kind: "parse", message });
   });
 

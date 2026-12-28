@@ -24,7 +24,7 @@ describe("owned process-group cleanup discovery", () => {
     });
     const adapter: ProcessOwnershipHost = {
       listProcesses: () => Promise.resolve(processes),
-      environment: () => Promise.resolve({ REA_PROCESS_RUN_ID: "run-token" }),
+      environment: () => Promise.resolve({ MAGNT_PROCESS_RUN_ID: "run-token" }),
       signalGroup,
     };
 

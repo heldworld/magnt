@@ -1,6 +1,6 @@
 # Reconstruction coverage
 
-`rea evaluate-reconstruction-coverage coverage.json --json` evaluates an inline
+`magnt evaluate-reconstruction-coverage coverage.json --json` evaluates an inline
 coverage workspace and its selected `boundary_id`. MCP exposes the same input
 through `evaluate_reconstruction_coverage`. Results contain a status, reasons,
 recommended probes and Evidence references; the supplied bundle retains the
@@ -108,7 +108,7 @@ produced a recorded `diff_image`. A recorded image beside a comparison whose
 setting requested none, or a missing image when the setting requested one,
 leaves the claim `unknown`.
 
-When both the recorded and replayed images are present, REA decodes them and
+When both the recorded and replayed images are present, magnt decodes them and
 compares their pixels with zero channel tolerance. A PNG re-encoded with
 different compressed bytes but identical pixels is accepted; any pixel
 difference leaves the claim `unknown`. Check `include_diff_image` and

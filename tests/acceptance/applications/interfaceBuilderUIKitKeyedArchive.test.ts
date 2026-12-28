@@ -36,7 +36,7 @@ cliTest(
 
     const output = await cli.run({
       arguments: ["decode-interface-builder", app, "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(output.exitCode, output.stderr).toBe(0);
     const result = interfaceBuilderAnalysisSchema.parse(
@@ -155,7 +155,7 @@ cliTest.for(["xml", "binary"] as const)(
     const path = join(app, "Contents/Resources/Main.nib");
     const output = await cli.run({
       arguments: ["decode-interface-builder", app, "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(output.exitCode, output.stderr).toBe(0);
     const evidence = parseEvidence(output.json);
@@ -294,7 +294,7 @@ cliTest(
 
     const output = await cli.run({
       arguments: ["decode-interface-builder", app, "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(output.exitCode, output.stderr).toBe(0);
     const result = interfaceBuilderAnalysisSchema.parse(

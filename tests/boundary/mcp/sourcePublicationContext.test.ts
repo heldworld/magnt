@@ -103,8 +103,8 @@ it.each(
         {
           environment: {
             ...process.env,
-            REA_MCP_TOOL_FAMILIES: "session",
-            REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+            MAGNT_MCP_TOOL_FAMILIES: "session",
+            MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
           },
         },
       ),

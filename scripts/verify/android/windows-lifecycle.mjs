@@ -269,13 +269,13 @@ function startJavaObserver(WindowsOwnedProcess) {
       [Console]::Error.WriteLine('java-observer: self-query ' + $clock.ElapsedMilliseconds + 'ms')
       [Console]::Out.WriteLine('ready')
       $ownerPid=[int][Console]::ReadLine()
-      if ($ownerPid -le 0) { throw 'Missing REA owner' }
+      if ($ownerPid -le 0) { throw 'Missing magnt owner' }
       $owner=[Diagnostics.Process]::GetProcessById($ownerPid)
       $null=$owner.Handle; $ownerStart=$owner.StartTime
       $query.Query.QueryString='SELECT Name, CommandLine, ProcessId, CreationDate FROM Win32_Process WHERE ParentProcessId = ' + $ownerPid
       $deadline=[DateTime]::UtcNow.AddSeconds(45)
       while ([DateTime]::UtcNow -lt $deadline) {
-        if ($owner.HasExited) { throw 'REA owner exited before Java acquisition' }
+        if ($owner.HasExited) { throw 'magnt owner exited before Java acquisition' }
         $rows=$query.Get()
         try {
           foreach ($row in $rows) {

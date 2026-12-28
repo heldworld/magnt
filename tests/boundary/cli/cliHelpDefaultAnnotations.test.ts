@@ -41,8 +41,8 @@ const optionLine = (help: string, option: string): string | undefined => {
 
 it("shows capture help even when the decoder heap setting is invalid", async () => {
   const cli = createCli({
-    REA_LOG_LEVEL: "silent",
-    REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "7",
+    MAGNT_LOG_LEVEL: "silent",
+    MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "7",
   });
   const { stdout, exitCode } = await serve(cli, [
     "inspect-web-network-capture",

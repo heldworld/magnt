@@ -31,8 +31,8 @@ test.each([
     else await mkdir(cachePath);
 
     const inspection = await inspectKunaProviderOwned({
-      REA_KUNA_COMMAND: command,
-      REA_KUNA_CACHE_DIR: cachePath,
+      MAGNT_KUNA_COMMAND: command,
+      MAGNT_KUNA_CACHE_DIR: cachePath,
     });
     expect(inspection.available).toBe(true);
     expect(inspection.checks[0]).toMatchObject({

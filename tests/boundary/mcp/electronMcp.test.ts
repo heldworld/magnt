@@ -81,7 +81,9 @@ it("retains failed JavaScript inventory cleanup through server shutdown retries"
       },
     });
     expect(owners.size).toBe(1);
-    await expect(server.close()).rejects.toThrow("REA session cleanup failed");
+    await expect(server.close()).rejects.toThrow(
+      "magnt session cleanup failed",
+    );
     blocked = false;
     await server.close();
     expect(owners.size).toBe(1);
@@ -463,7 +465,7 @@ it("runs active Electron scenarios with selected paths and inferred working dire
       electronActiveObservation: provider,
       environment: {
         ...process.env,
-        REA_MCP_TOOL_FAMILIES: "electron",
+        MAGNT_MCP_TOOL_FAMILIES: "electron",
       },
       availabilityPolicy: () => ({
         processCaptureEnabled: false,

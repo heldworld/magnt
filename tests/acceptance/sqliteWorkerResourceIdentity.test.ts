@@ -31,7 +31,7 @@ cliTest.runIf(SQLITE_NATIVE_LIMITS_AVAILABLE)(
         "records",
         "--json",
       ],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     const { call } = await connectLocalToolsMcp();
     const mcpResult = await call("inspect_sqlite_database", {
@@ -74,7 +74,7 @@ cliTest.runIf(SQLITE_NATIVE_LIMITS_AVAILABLE)(
     }
     const result = await cli.run({
       arguments: ["inspect-sqlite-database", path, "--table", "t", "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(result.exitCode).toBe(1);
     expect(result.json).toMatchObject({

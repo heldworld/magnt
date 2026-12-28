@@ -577,7 +577,7 @@ it("preserves observed devices when CLI provider cleanup fails", async () => {
   });
 });
 
-it("forwards spawn arguments spelled like REA's own flags", async () => {
+it("forwards spawn arguments spelled like magnt's own flags", async () => {
   const { calls, provider } = createFridaRecorder();
   const values = [
     "--version",

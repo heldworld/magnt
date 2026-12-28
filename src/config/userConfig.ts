@@ -5,26 +5,26 @@ import { err, ok, type Result } from "../domain/result.js";
 import { hasUnpairedSurrogate } from "../kernel/hasUnpairedSurrogate.js";
 import { parseEnvironmentValues } from "./environment.js";
 
-export const USER_CONFIG_FILE_NAME = "rea.json";
+export const USER_CONFIG_FILE_NAME = "magnt.json";
 
 export const PERSISTED_SETTINGS = [
   "GHIDRA_INSTALL_DIR",
   "JAVA_HOME",
-  "REA_IDA_MCP_CONFIG",
-  "REA_JADX_MCP_JAR",
-  "REA_GHIDRA_NATIVEAOT_JAR",
-  "REA_ILSPY_CMD_PATH",
+  "MAGNT_IDA_MCP_CONFIG",
+  "MAGNT_JADX_MCP_JAR",
+  "MAGNT_GHIDRA_NATIVEAOT_JAR",
+  "MAGNT_ILSPY_CMD_PATH",
   "HOPPER_LAUNCHER_PATH",
-  "REA_WABT_BIN_DIRECTORY",
-  "REA_KUNA_COMMAND",
+  "MAGNT_WABT_BIN_DIRECTORY",
+  "MAGNT_KUNA_COMMAND",
 ] as const;
 
 export type PersistedSetting = (typeof PERSISTED_SETTINGS)[number];
 
 const PROVIDER_OWNED_ABSOLUTE_SETTINGS = [
-  "REA_JADX_MCP_JAR",
-  "REA_WABT_BIN_DIRECTORY",
-  "REA_KUNA_COMMAND",
+  "MAGNT_JADX_MCP_JAR",
+  "MAGNT_WABT_BIN_DIRECTORY",
+  "MAGNT_KUNA_COMMAND",
 ] as const satisfies readonly PersistedSetting[];
 export type UserSettings = Partial<Record<PersistedSetting, string>>;
 
@@ -35,7 +35,7 @@ export const parseUserConfig = (
 ): Result<UserSettings, ConfigurationError> => {
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
     return err(
-      new ConfigurationError("Invalid REA user configuration", {
+      new ConfigurationError("Invalid magnt user configuration", {
         settings: [
           {
             setting: USER_CONFIG_FILE_NAME,
@@ -52,7 +52,7 @@ export const parseUserConfig = (
       settings.push({
         setting: key,
         constraint:
-          "is not a persistable REA setting; supported: " +
+          "is not a persistable magnt setting; supported: " +
           PERSISTED_SETTINGS.join(", "),
       });
       continue;
@@ -75,7 +75,7 @@ export const parseUserConfig = (
   }
   if (settings.length > 0) {
     return err(
-      new ConfigurationError("Invalid REA user configuration", { settings }),
+      new ConfigurationError("Invalid magnt user configuration", { settings }),
     );
   }
   const native = parseEnvironmentValues(parsed);
@@ -86,7 +86,7 @@ export const parseUserConfig = (
   });
   if (relative.length > 0)
     return err(
-      new ConfigurationError("Invalid REA user configuration", {
+      new ConfigurationError("Invalid magnt user configuration", {
         settings: relative.map((setting) => ({
           setting,
           constraint: "must be absolute",
@@ -126,7 +126,7 @@ export const parseUserConfigText = (
     raw = JSON.parse(contents);
   } catch (cause) {
     return err(
-      new ConfigurationError("Invalid REA user configuration", {
+      new ConfigurationError("Invalid magnt user configuration", {
         cause,
         settings: [
           {

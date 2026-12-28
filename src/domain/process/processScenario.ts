@@ -39,7 +39,7 @@ const timedControlEventSchemas = () =>
       signal: z.enum(["SIGINT", "SIGTERM", "SIGKILL"]),
     }),
   ] as const;
-const reservedRunIdEnvironmentName = "REA_PROCESS_RUN_ID";
+const reservedRunIdEnvironmentName = "MAGNT_PROCESS_RUN_ID";
 const ENVIRONMENT_NAME_CHARACTER = "[^=\\x00]";
 
 const environmentNamePattern = (reserved: string): RegExp => {

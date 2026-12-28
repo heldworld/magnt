@@ -19,11 +19,11 @@ const connect = async (command: string) => {
   );
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [resolve("scripts/rea.mjs"), "mcp"],
+    args: [resolve("scripts/magnt.mjs"), "mcp"],
     env: {
       PATH: process.env.PATH ?? "",
-      REA_LOG_LEVEL: "silent",
-      REA_VINEFLOWER_COMMAND: command,
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_VINEFLOWER_COMMAND: command,
     },
     stderr: "pipe",
   });
@@ -46,7 +46,10 @@ cliTest(
     const command = join(root, "missing-vineflower");
     const response = await cli.run({
       arguments: ["inspect-jvm-decompiler", "--json"],
-      environment: { REA_VINEFLOWER_COMMAND: command, REA_LOG_LEVEL: "silent" },
+      environment: {
+        MAGNT_VINEFLOWER_COMMAND: command,
+        MAGNT_LOG_LEVEL: "silent",
+      },
       freshProcess: true,
     });
     expect(response.exitCode).toBe(1);
@@ -97,7 +100,10 @@ cliTest(
         "summary",
         "--json",
       ],
-      environment: { REA_VINEFLOWER_COMMAND: command, REA_LOG_LEVEL: "silent" },
+      environment: {
+        MAGNT_VINEFLOWER_COMMAND: command,
+        MAGNT_LOG_LEVEL: "silent",
+      },
     });
     expect(missingBundle.exitCode).toBe(1);
     expect(missingBundle.json).toMatchObject({
@@ -109,7 +115,10 @@ cliTest(
     expect(await readdir(root)).toEqual(["Fixture.class"]);
     const decompilation = await cli.run({
       arguments: ["decompile-jvm-artifact", path, output, "--json"],
-      environment: { REA_VINEFLOWER_COMMAND: command, REA_LOG_LEVEL: "silent" },
+      environment: {
+        MAGNT_VINEFLOWER_COMMAND: command,
+        MAGNT_LOG_LEVEL: "silent",
+      },
     });
     expect(decompilation.exitCode).toBe(1);
     expect(decompilation.json).toMatchObject({
@@ -141,7 +150,10 @@ cliTest(
     await writeFile(preserved, "caller-owned source\n");
     const response = await cli.run({
       arguments: ["decompile-jvm-artifact", path, output, "--json"],
-      environment: { REA_VINEFLOWER_COMMAND: command, REA_LOG_LEVEL: "silent" },
+      environment: {
+        MAGNT_VINEFLOWER_COMMAND: command,
+        MAGNT_LOG_LEVEL: "silent",
+      },
     });
     expect(response.exitCode).toBe(1);
     expect(response.json).toMatchObject({ code: "invalid_request" });
@@ -169,7 +181,7 @@ cliTest(
         issues: [{ ...issue, path: ["outputDirectory"] }],
       },
       remediation: {
-        action: expect.stringContaining("rea decompile-jvm-artifact"),
+        action: expect.stringContaining("magnt decompile-jvm-artifact"),
       },
     });
     expect((await readFile(path)).equals(inputBytes)).toBe(true);

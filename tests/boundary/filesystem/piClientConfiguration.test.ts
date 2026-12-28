@@ -43,8 +43,8 @@ const piLauncherEntry = (argv: readonly string[]) => ({
   args: argv.slice(1),
 });
 
-const piConfiguration = (rea: unknown) =>
-  JSON.stringify({ mcpServers: { rea } });
+const piConfiguration = (magnt: unknown) =>
+  JSON.stringify({ mcpServers: { magnt } });
 
 const writePiProjectServers = async (
   projectDirectory: string,
@@ -178,10 +178,10 @@ describe("Pi registration semantics", () => {
         piConfiguration({ ...piLauncherEntry(command), enabled, timeout: 45 }),
       );
 
-      const environment = { REA_GHIDRA_STARTUP_TIMEOUT_MS: "17000" };
+      const environment = { MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "17000" };
       expect(await setup(environment)).toMatchObject({ status: "configured" });
       const saved = await read();
-      expect(JSON.parse(saved).mcpServers.rea).toMatchObject({
+      expect(JSON.parse(saved).mcpServers.magnt).toMatchObject({
         enabled,
         timeout: 45,
         env: environment,
@@ -193,7 +193,7 @@ describe("Pi registration semantics", () => {
       if (!enabled)
         expect(status).toMatchObject({
           state: "stale",
-          remediation: "Open /mcp in Pi and enable the REA server.",
+          remediation: "Open /mcp in Pi and enable the magnt server.",
         });
     },
   );
@@ -206,9 +206,9 @@ describe("Pi registration semantics", () => {
       "_npx",
       "af752b90495482d7",
       "node_modules",
-      "rea-agents",
+      "magnt",
       "scripts",
-      "rea.mjs",
+      "magnt.mjs",
     );
     await write(
       piConfiguration({
@@ -220,7 +220,7 @@ describe("Pi registration semantics", () => {
     const status = await piStatus(home);
     expect(status).toMatchObject({ state: "stale", command_identity: "owned" });
     expect(status?.remediation).toMatch(
-      /npx cache entry that npm has removed.*Open \/mcp in Pi and enable the REA server\./u,
+      /npx cache entry that npm has removed.*Open \/mcp in Pi and enable the magnt server\./u,
     );
   });
 
@@ -230,7 +230,7 @@ describe("Pi registration semantics", () => {
     const original = `{"autoEnableCodemode": false,
   "mcpServers": { "other": { "command": "other-server" } },
   "enabledServers": ["other"],
-  "disabledServers": ["rea", "other"]
+  "disabledServers": ["magnt", "other"]
 }\n`;
     await write(original);
     expect(await setup()).toMatchObject({ status: "configured" });
@@ -240,14 +240,14 @@ describe("Pi registration semantics", () => {
       autoEnableCodemode: false,
       mcpServers: {
         other: { command: "other-server" },
-        rea: {
+        magnt: {
           type: "stdio",
           command: command[0],
           args: command.slice(1),
         },
       },
       enabledServers: ["other"],
-      disabledServers: ["rea", "other"],
+      disabledServers: ["magnt", "other"],
     });
     expect(await setup()).toEqual({
       status: "unchanged",
@@ -274,7 +274,7 @@ describe("Pi registration semantics", () => {
       await write(
         JSON.stringify({
           mcpServers: {
-            rea: {
+            magnt: {
               command: command[0],
               args: command.slice(1),
               type,
@@ -282,7 +282,7 @@ describe("Pi registration semantics", () => {
               disabled: true,
             },
           },
-          enabledServers: ["rea"],
+          enabledServers: ["magnt"],
         }),
       );
       expect(await piStatus(home)).toMatchObject({
@@ -348,7 +348,7 @@ describe("Pi strict JSON parsing", () => {
     expect(() => JSON.parse(created)).not.toThrow();
     expect(JSON.parse(created)).toEqual({
       mcpServers: {
-        rea: {
+        magnt: {
           type: "stdio",
           command: command[0],
           args: command.slice(1),
@@ -403,7 +403,7 @@ describe("Pi project-scoped discovery and overrides", () => {
     const projectDir = await openTrustedProject(home);
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: piLauncherEntry(command),
+      magnt: piLauncherEntry(command),
     });
 
     const status = await piStatus(home);
@@ -423,12 +423,12 @@ describe("Pi project-scoped discovery and overrides", () => {
     await write(
       piConfiguration({
         command: "npx",
-        args: ["-y", "rea-agents@1.0.0", "mcp"],
+        args: ["-y", "magnt@1.0.0", "mcp"],
       }),
     );
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: piLauncherEntry(command),
+      magnt: piLauncherEntry(command),
     });
 
     const status = await piStatus(home);
@@ -437,22 +437,22 @@ describe("Pi project-scoped discovery and overrides", () => {
     );
   });
 
-  it("evaluates a project full replacement even when the shadowed user row has invalid REA environment", async () => {
+  it("evaluates a project full replacement even when the shadowed user row has invalid magnt environment", async () => {
     const { home, write } = await piClient();
     const projectDir = await openTrustedProject(home);
 
     await write(
       piConfiguration({
         command: "npx",
-        args: ["-y", "rea-agents@1.0.0", "mcp"],
+        args: ["-y", "magnt@1.0.0", "mcp"],
         env: {
-          REA_GHIDRA_STARTUP_TIMEOUT_MS: "bad",
+          MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "bad",
         },
       }),
     );
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: piLauncherEntry(command),
+      magnt: piLauncherEntry(command),
     });
 
     const status = await piStatus(home);
@@ -468,7 +468,7 @@ it.runIf(process.platform === "win32")(
     const home = await createTestTempDirectory("rea-pi-case-home-");
     const projectDirectory = await createTestTempDirectory("rea-pi-case-cwd-");
     await writePiProjectServers(projectDirectory, {
-      rea: piLauncherEntry(command),
+      magnt: piLauncherEntry(command),
     });
     const matchingPi = piPath(home, "win32", {
       PI_CODING_AGENT_DIR: join(projectDirectory.toLowerCase(), ".pi"),
@@ -496,7 +496,7 @@ describe("Pi project-scoped partial overrides", () => {
     await write(piConfiguration(piLauncherEntry(command)));
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: { enabled: false },
+      magnt: { enabled: false },
     });
 
     const status = await piStatus(home);
@@ -504,9 +504,9 @@ describe("Pi project-scoped partial overrides", () => {
       expectedPiProjectStatus("stale", projectConfigPath),
     );
     expect(status?.remediation).toContain(
-      "REA setup writes only user-level client configuration and does not modify project-scoped configuration",
+      "magnt setup writes only user-level client configuration and does not modify project-scoped configuration",
     );
-    expect(status?.remediation).not.toContain("Run rea setup");
+    expect(status?.remediation).not.toContain("Run magnt setup");
   });
 
   it("names the invalid project file when a flags-only override carries environment fields", async () => {
@@ -522,9 +522,9 @@ describe("Pi project-scoped partial overrides", () => {
     );
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: {
+      magnt: {
         enabled: true,
-        env: { REA_GHIDRA_STARTUP_TIMEOUT_MS: "invalid-number" },
+        env: { MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "invalid-number" },
       },
     });
 
@@ -542,15 +542,15 @@ describe("Pi project-scoped inherited environment validation", () => {
     await write(
       piConfiguration({
         command: "npx",
-        args: ["-y", "rea-agents@1.0.0", "mcp"],
+        args: ["-y", "magnt@1.0.0", "mcp"],
         env: {
-          REA_GHIDRA_PROGRAM_NAME: "sample",
+          MAGNT_GHIDRA_PROGRAM_NAME: "sample",
         },
       }),
     );
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: { enabled: true },
+      magnt: { enabled: true },
     });
 
     const status = await piStatus(home);
@@ -574,7 +574,7 @@ describe("Pi project-scoped inherited environment validation", () => {
     );
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: { enabled: false },
+      magnt: { enabled: false },
     });
 
     const status = await piStatus(home);
@@ -586,7 +586,7 @@ describe("Pi project-scoped inherited environment validation", () => {
     expect(status?.scope).toBeUndefined();
     expect(status?.remediation).not.toContain(projectConfigPath);
     expect(status?.remediation).not.toContain(
-      "REA setup writes only user-level configuration",
+      "magnt setup writes only user-level configuration",
     );
   });
 });
@@ -609,7 +609,7 @@ it.each(["user", "project"] as const)(
       projectPath,
       JSON.stringify({
         mcpServers: {
-          rea:
+          magnt:
             scope === "user"
               ? { enabled: true }
               : { ...launcher, type: "http" },
@@ -639,7 +639,7 @@ it("attributes a Pi replacement with a missing launcher to the project file", as
   await writeFile(
     configPath,
     JSON.stringify({
-      mcpServers: { rea: { type: "stdio", env: { CALLER: "retained" } } },
+      mcpServers: { magnt: { type: "stdio", env: { CALLER: "retained" } } },
     }),
   );
   const registrations = await readClientRegistrationStatuses(home, undefined, {
@@ -661,7 +661,7 @@ describe("Pi standalone partial override validation", () => {
     const projectDir = await openTrustedProject(home);
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: { enabled: true },
+      magnt: { enabled: true },
     });
 
     const status = await piStatus(home);
@@ -669,7 +669,7 @@ describe("Pi standalone partial override validation", () => {
       expectedPiProjectStatus("invalid", projectConfigPath),
     );
     expect(status?.remediation).toContain(
-      "REA setup writes only user-level configuration and does not modify project-scoped configuration",
+      "magnt setup writes only user-level configuration and does not modify project-scoped configuration",
     );
   });
 });
@@ -679,12 +679,12 @@ describe("Pi project-scoped launcher provenance and fallback", () => {
     const { home, write } = await piClient();
     const projectDir = await openTrustedProject(home);
 
-    const staleCommand = ["npx", "-y", "rea-agents@1.0.0", "mcp"];
+    const staleCommand = ["npx", "-y", "magnt@1.0.0", "mcp"];
 
     await write(piConfiguration(piLauncherEntry(staleCommand)));
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: { enabled: true },
+      magnt: { enabled: true },
     });
 
     const status = await piStatus(home);
@@ -695,13 +695,13 @@ describe("Pi project-scoped launcher provenance and fallback", () => {
       launcher_scope: "user",
       config_path: projectConfigPath,
     });
-    expect(status?.remediation).toContain("rea setup --client pi");
+    expect(status?.remediation).toContain("magnt setup --client pi");
     expect(status?.remediation).not.toContain(projectConfigPath);
   });
 
   it.each([
-    { reference: "rea-agents@1.0.0", expected: "rea setup --client pi" },
-    { reference: "rea-agents", expected: "Run rea setup" },
+    { reference: "magnt@1.0.0", expected: "magnt setup --client pi" },
+    { reference: "magnt", expected: "Run magnt setup" },
     { reference: "other-package", expected: "user-registration-file" },
   ])(
     "keeps both repairs when Pi disables a project override of $reference",
@@ -714,7 +714,7 @@ describe("Pi project-scoped launcher provenance and fallback", () => {
       await write(piConfiguration(piLauncherEntry(staleCommand)));
 
       const projectConfigPath = await writePiProjectServers(projectDir, {
-        rea: { enabled: false },
+        magnt: { enabled: false },
       });
 
       const status = await piStatus(home);
@@ -744,11 +744,11 @@ describe("Pi project-scoped package launcher repair", () => {
       const { home } = await piClient();
       const projectDir = await openTrustedProject(home);
 
-      const reference = `rea-agents@${version}`;
+      const reference = `magnt@${version}`;
       const staleCommand = ["npx", "-y", reference, "mcp"];
 
       const projectConfigPath = await writePiProjectServers(projectDir, {
-        rea: {
+        magnt: {
           command: staleCommand[0],
           args: staleCommand.slice(1),
           enabled,
@@ -760,20 +760,20 @@ describe("Pi project-scoped package launcher repair", () => {
         expectedPiProjectStatus("stale", projectConfigPath),
       );
       expect(status?.remediation).toContain(
-        `Replace the launcher in ${projectConfigPath} with the installed JavaScript runtime and REA entry script`,
+        `Replace the launcher in ${projectConfigPath} with the installed JavaScript runtime and magnt entry script`,
       );
       expect(status?.remediation).toContain(reference);
-      expect(status?.remediation).toContain("rea setup --client pi");
+      expect(status?.remediation).toContain("magnt setup --client pi");
       if (!enabled)
         expect(status?.remediation).toContain(
-          `Update or remove the rea registration in ${projectConfigPath}`,
+          `Update or remove the magnt registration in ${projectConfigPath}`,
         );
       else {
         await writeFile(
           projectConfigPath,
           JSON.stringify({
             mcpServers: {
-              rea: { command: command[0], args: command.slice(1), enabled },
+              magnt: { command: command[0], args: command.slice(1), enabled },
             },
           }),
         );
@@ -807,7 +807,7 @@ describe("Pi project-scoped fallback on sibling servers", () => {
       config_path: client?.configPath,
     });
     expect(status?.remediation).toContain(
-      "Run rea setup --client pi to add the REA registration",
+      "Run magnt setup --client pi to add the magnt registration",
     );
   });
 });
@@ -822,7 +822,7 @@ describe("Pi project trust enforcement", () => {
     await write(piConfiguration(piLauncherEntry(alignedCommand)));
 
     const projectConfigPath = await writePiProjectServers(projectDir, {
-      rea: { enabled: false },
+      magnt: { enabled: false },
     });
 
     const status = await piStatus(home);
@@ -850,7 +850,7 @@ describe("Pi project trust error handling", () => {
 
     const projectDir = await createTestTempDirectory("rea-pi-malformed-trust-");
     await writePiProjectServers(projectDir, {
-      rea: piLauncherEntry(alignedCommand),
+      magnt: piLauncherEntry(alignedCommand),
     });
 
     const trustPath = join(home, ".pi", "agent", "trust.json");
@@ -873,7 +873,7 @@ describe("Pi project trust error handling", () => {
       "rea-pi-malformed-settings-",
     );
     await writePiProjectServers(projectDir, {
-      rea: { enabled: false },
+      magnt: { enabled: false },
     });
 
     const settingsPath = join(home, ".pi", "agent", "settings.json");
@@ -898,7 +898,7 @@ it.runIf(process.platform !== "win32")(
     );
     const emptyDirectory = await createTestTempDirectory("rea-pi-alias-empty-");
     await writePiProjectServers(projectDirectory, {
-      rea: piLauncherEntry(command),
+      magnt: piLauncherEntry(command),
     });
     const alias = join(home, "linked-agent");
     await symlink(join(projectDirectory, ".pi"), alias, "dir");

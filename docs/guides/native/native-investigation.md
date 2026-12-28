@@ -12,13 +12,13 @@ Set up [Ghidra](../../getting-started/installation.md#ghidra) for these examples
 For Hopper, see its [installation instructions](../../getting-started/installation.md#hopper).
 
 ```bash
-rea inspect /absolute/path/to/program --provider ghidra --json
-rea search /absolute/path/to/program entry --kind procedures --provider ghidra --json
+magnt inspect /absolute/path/to/program --provider ghidra --json
+magnt search /absolute/path/to/program entry --kind procedures --provider ghidra --json
 ```
 
 Select an exact name or address from the returned inventory, then use it with
-`rea function PATH PROCEDURE --provider ghidra --json` for a function dossier,
-`rea instructions` for assembly, or `rea decompile` for pseudocode. Do not assume
+`magnt function PATH PROCEDURE --provider ghidra --json` for a function dossier,
+`magnt instructions` for assembly, or `magnt decompile` for pseudocode. Do not assume
 that every target names its entry function `entry`. MCP uses `open_binary` and
 focused tools such as `list_procedures` and `analyze_function` on the same session.
 
@@ -100,9 +100,9 @@ retry with the preceding page's `coverage.next_offset` on the same Evidence.
 `xrefs` accepts `--address=<name-or-address>`. `search` accepts `--pattern=<text>`
 and `trace` accepts `--query=<text>`. These alternatives preserve names and text
 that begin with a dash, including Objective-C names such as
-`rea function ./app '--procedure=-[REAWidget delegate]' --provider hopper --format json`.
+`magnt function ./app '--procedure=-[REAWidget delegate]' --provider hopper --format json`.
 Use the equals form when the value resembles a CLI flag, for example
-`rea trace ./app --query=--help --provider hopper --format json`.
+`magnt trace ./app --query=--help --provider hopper --format json`.
 The existing positional forms remain available. Missing selectors and conflicting
 positional/named values fail before analysis starts; identical selections agree.
 
@@ -112,10 +112,10 @@ Use these Ghidra commands to inspect an instruction, resolve call targets, or
 inspect a data type. Substitute addresses and a type path from your target.
 
 ```bash
-rea inspect-native-instruction /absolute/path/to/program 0x401000 --provider ghidra
-rea resolve-native-call-targets /absolute/path/to/program 0x401020 --provider ghidra
-rea inspect-native-data-type /absolute/path/to/program --type /MyStruct --provider ghidra
-rea inspect-native-data-type /absolute/path/to/program --address 0x404000 --provider ghidra
+magnt inspect-native-instruction /absolute/path/to/program 0x401000 --provider ghidra
+magnt resolve-native-call-targets /absolute/path/to/program 0x401020 --provider ghidra
+magnt inspect-native-data-type /absolute/path/to/program --type /MyStruct --provider ghidra
+magnt inspect-native-data-type /absolute/path/to/program --address 0x404000 --provider ghidra
 ```
 
 Ghidra accepts hexadecimal addresses with or without a `0x` prefix, in either
@@ -132,7 +132,7 @@ the same names, in leaf or qualified spelling: the function appears once with
 its primary name as `value`, and `matched_aliases` lists the qualified names of
 the secondary symbols that matched.
 For Ghidra case-insensitive literal searches of procedures or strings, use
-`normalized_result` for matches. REA applies Unicode-aware matching to the
+`normalized_result` for matches. magnt applies Unicode-aware matching to the
 bridge's candidates. When that removes a candidate or a matched secondary
 name, `raw_result` contains the bridge candidates, which need not match, and
 `limitations` says so. When it removes nothing, the candidates are the matches
@@ -158,7 +158,7 @@ middle of a table or points past the start of a string. With `size`, `range`
 gives the first and last byte covered, and each edge's `target_address` is the
 exact byte referenced. Include the terminator in `size` if a reference to it
 matters to you. The CLI equivalent is
-`rea procedure-references ./program 0x402000 --direction incoming --size 256 --provider ghidra`.
+`magnt procedure-references ./program 0x402000 --direction incoming --size 256 --provider ghidra`.
 An index computed at run time is usually recorded only at the start of the table,
 or not at all, so an empty range is not proof that nothing uses it.
 
@@ -207,7 +207,7 @@ native-context views.
 For a one-shot CLI handoff, save the complete Evidence and its linked sources:
 
 ```bash
-rea procedure-references /absolute/path/to/program my_function --provider ghidra \
+magnt procedure-references /absolute/path/to/program my_function --provider ghidra \
   --direction incoming --detail summary --evidence_output /absolute/path/to/references.json --json
 ```
 
@@ -219,16 +219,16 @@ This command requires a provider that supports `procedure_references`. Kuna
 reports that capability as unavailable.
 
 Ghidra regex searches use Java Pattern semantics. If compiling or matching a
-pattern exhausts the engine's stack, REA returns a resource constraint and
+pattern exhausts the engine's stack, magnt returns a resource constraint and
 preserves the active database and annotations. Retry in literal mode or simplify
 the regex; successful literal searches retain complete matching strings.
 Cancelling an active read, such as a decompilation, stops that request and
 keeps the database, its annotations and the requests queued behind it, provided
 Ghidra answers the request within the cancel grace (2,000 ms by default; see
 [active request cancellation](../../providers/ghidra-provider.md#active-request-cancellation)
-for `REA_GHIDRA_CANCEL_GRACE_MS`). Cancelling an active edit, or a
+for `MAGNT_GHIDRA_CANCEL_GRACE_MS`). Cancelling an active edit, or a
 read Ghidra does not answer in time, terminates the ephemeral database and
-discards its annotations. REA then retains the selected target and imports the
+discards its annotations. magnt then retains the selected target and imports the
 original artifact again on the next Ghidra query.
 
 Opening the same target and profile again retains the live database, including
@@ -275,7 +275,7 @@ Instruction facts include bytes, length, decoder text, ordered register/scalar/
 address tokens, typed references and flow destinations. Mid-instruction, data,
 outside-memory and unlisted addresses have separate outcomes. For Ghidra,
 `not-in-listing` means the address is in memory without a listed instruction or
-defined data. REA does not attempt a decode there: the memory may be uninitialized
+defined data. magnt does not attempt a decode there: the memory may be uninitialized
 or contain valid instructions. Effective
 memory base/index/displacement roles remain unavailable. Ghidra reports its program
 language variant in `mode`; other providers retain their own mode label. Ghidra
@@ -326,7 +326,7 @@ The analysis profile commits this decoder behavior. Snapshots from the earlier
 profile produce a profile mismatch rather than replaying the former generic
 terminal result. Call `import_evidence_bundle` with the old snapshot path and
 `snapshot: true` to validate the snapshot and import its historical Evidence.
-On the CLI, `rea evidence-import /absolute/path/to/analysis.json --snapshot`
+On the CLI, `magnt evidence-import /absolute/path/to/analysis.json --snapshot`
 validates the snapshot and counts its records. Run analysis without the old
 snapshot and save a fresh one under the current profile. Other providers may
 omit the classification evidence field.
@@ -334,7 +334,7 @@ omit the classification evidence field.
 Call resolution reports direct, resolved indirect, ambiguous, unresolved and
 non-call outcomes from static call references. A `direct` result describes
 the provider's classification of the transfer. To check the instruction
-itself, run `rea inspect-native-instruction` or MCP `inspect_native_instruction`
+itself, run `magnt inspect-native-instruction` or MCP `inspect_native_instruction`
 at the same address. For a decoded instruction, compare `bytes` and `mnemonic`
 with the typed references and `flow.classification_evidence` when available.
 An `unavailable` result leaves the question open. Neither tool establishes
@@ -364,7 +364,7 @@ controls delivery. Follow the retained parent to page individual bodies.
 interrupted attempt. For current Evidence, `succeeded + failed + remaining`
 equals `total`. Older Evidence may report a null `remaining`.
 
-`decompile_all` (`rea decompile-all <target> --output <directory>`) writes one
+`decompile_all` (`magnt decompile-all <target> --output <directory>`) writes one
 pseudocode file per analyzed function and returns only a manifest: counts, the
 output directory, capped failure reasons, provider identity, and the
 analysis-profile digest. The manifest and `decompile-index.json` do not contain
@@ -451,7 +451,7 @@ wait. MCP delivers
 these as progress notifications when the request carries a progress token, and
 the CLI writes each as a `rea_progress` JSON line on stderr, leaving stdout for
 the manifest. Ghidra bounds one function with its decompile deadline. Hopper
-has no per-function deadline and REA cannot interrupt a decompilation Hopper
+has no per-function deadline and magnt cannot interrupt a decompilation Hopper
 has started, so a pathological function holds the serial bridge until Hopper
 finishes or is quit. Cancelling such an export from the CLI ends the command
 with `cleanup_incomplete` while Hopper keeps working; the remediation then
@@ -485,17 +485,17 @@ whether Ghidra recovered the original source layout.
 Hopper Evidence commits `analysis_profile.parameters.producer` as
 `{ rea_version, sources_sha256 }`. It replaces the former
 `function_dossier_coverage` marker. The source digest covers the packaged
-`bridge/hopper_bridge.py` that REA launches; changing that script or the REA
+`bridge/hopper_bridge.py` that magnt launches; changing that script or the magnt
 release changes the profile digest and Evidence identity. A snapshot with the
 earlier profile is refused with `evidence_integrity_mismatch` before starting
-Hopper. Open the target without the old snapshot and save a fresh one; REA does
+Hopper. Open the target without the old snapshot and save a fresh one; magnt does
 not rewrite the old file. A matching profile does not enable Hopper snapshot
 replay: document observations remain live because Hopper has no revision token.
 
-Producer identity is computed once per REA process, so restart REA after editing
+Producer identity is computed once per magnt process, so restart magnt after editing
 packaged bridge files. Between releases, TypeScript-only edits within the same
-REA version do not change this identity. Regenerate observations after such
-development changes; the bridge digest does not fingerprint REA's TypeScript.
+magnt version do not change this identity. Regenerate observations after such
+development changes; the bridge digest does not fingerprint magnt's TypeScript.
 
 Cursor navigation returns the observed object start when Hopper snaps an interior
 address; adjacent-object navigation rejects unmapped inputs and document ends.
@@ -509,7 +509,7 @@ requires exact final readback. New bookmarks must point into mapped memory;
 existing legacy bookmarks outside it can still be removed.
 String results read each native typed object's complete bytes, retain the original
 provider display in `provider_value`, and report its encoding, byte length, and
-termination. `encoding_status: inferred` distinguishes REA's decoding from an
+termination. `encoding_status: inferred` distinguishes magnt's decoding from an
 observed source encoding. Hopper can split long literals into adjacent
 unterminated objects; search matches each object's decoded bytes independently.
 Undecodable objects retain native display text with `decoding.available: false`
@@ -523,7 +523,7 @@ the call. Reference rows are emitted once per target address, preserving any
 duplicates in the provider's observation. Native call edges retain
 Hopper's partial `CallReference` classification and exact endpoints; detailed
 reference flags remain unavailable rather than being invented. Caller and callee
-procedure inventories come from independent Hopper APIs; REA retains observed
+procedure inventories come from independent Hopper APIs; magnt retains observed
 relationships but reports their completeness as unknown. In particular, a resolved
 tail call observed in one direction does not prove that the reverse inventory is
 complete. An empty Hopper inventory cannot establish that no such call exists.
@@ -544,7 +544,7 @@ collection: "references", offset: 0, limit: 64}` to page the original rows;
 `address`; references accept exact `source_address` and `target_address`
 filters. Row indices refer to the retained collection, and page coverage does not establish provider discovery
 completeness. `list_unknowns` pages the independently managed question heads.
-In the one-shot CLI, `rea trace ... --detail summary --evidence_output PATH`
+In the one-shot CLI, `magnt trace ... --detail summary --evidence_output PATH`
 stores the trace and its linked source Evidence for later
 `inspect-analysis-view` calls. This bundle does not include the CLI session's
 Unknown registry; its original question texts remain available in the trace's
@@ -552,30 +552,30 @@ Unknown registry; its original question texts remain available in the trace's
 Regex searches use ECMAScript Unicode syntax in a cancellable worker with a
 matching deadline and a worker old-generation heap. Deadline or cancellation
 stops matching while leaving the Hopper API available. The deadline is
-`REA_REGEX_MATCHING_DEADLINE_MS`, a positive decimal integer from 1 to
+`MAGNT_REGEX_MATCHING_DEADLINE_MS`, a positive decimal integer from 1 to
 2147483647 ms. Unset uses 5000 ms. A larger value is refused because Node
 schedules a delay past that signed 32-bit bound as 1 ms. Invalid values are
 configuration errors and do not fall back to the default. The setting is read
-from the environment that starts REA; changing that environment needs a restart.
+from the environment that starts magnt; changing that environment needs a restart.
 In MCP, `regex.matching_deadline_ms` overrides the deadline for newly accepted
-searches without restarting REA. A deadline failure names the effective
+searches without restarting magnt. A deadline failure names the effective
 milliseconds, known source, default, and maximum. The worker old-generation heap
 does not raise it. IDA and Kuna use these same regex controls; Ghidra's Java
 matcher does not. The worker
-heap request is `REA_REGEX_WORKER_HEAP_REQUEST_MIB`, a decimal integer from
+heap request is `MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB`, a decimal integer from
 7 to 16384 MiB. Unset uses 128 MiB. A request below 7 MiB aborts the worker
 during startup, and a larger value is refused. Invalid values are
 configuration errors and do not fall back to 128. The setting is read from
-the environment that starts REA, while MCP `regex.worker_heap_request_mib`
+the environment that starts magnt, while MCP `regex.worker_heap_request_mib`
 can override it for workers belonging to newly accepted searches. Use
 `update_analysis_settings` for either runtime control; accepted work keeps its
 budget. See the [analysis settings and recovery](../../reference/limits-and-recovery.md).
 A heap failure names the effective request, known source, default, floor, and
 maximum. A positive Node.js
 `--max-old-space-size` on the process that starts
-REA, including `NODE_OPTIONS`, overrides that request and sets the effective
+magnt, including `NODE_OPTIONS`, overrides that request and sets the effective
 heap. `--max-old-space-size-percentage` takes precedence over that flag in
-either order. REA does not turn the percentage into a MiB, so the effective
+either order. magnt does not turn the percentage into a MiB, so the effective
 heap stays unestablished instead of the worker heap request or the absolute flag.
 The reported `NODE_OPTIONS` value is the process initial environment when that
 block can be read. A later edit to the environment is not the value Node
@@ -602,7 +602,7 @@ line or in the recovered `NODE_OPTIONS`. Node accepts the config path as
 `=` or the next argument.
 Literal mode retains Python Unicode full case folding, which can expand a
 character into a sequence: for example, `ss` matches `ß`. This differs from
-REA's Unicode simple case folding used by other native search providers and
+magnt's Unicode simple case folding used by other native search providers and
 Hopper regex mode.
 
 ## Bounded static traces
@@ -613,8 +613,8 @@ standalone query or composed workflow scans the current document in pages of at
 most 64 procedures and retains at most 4 MiB of encoded scan results. A composed
 workflow reuses its own index and clears it when the workflow finishes. The
 default cooperative scan budget is
-2,000 ms; set `REA_HOPPER_CALLER_SCAN_BUDGET_MS` to a positive integer number of
-milliseconds before starting REA to change the launch value, or use
+2,000 ms; set `MAGNT_HOPPER_CALLER_SCAN_BUDGET_MS` to a positive integer number of
+milliseconds before starting magnt to change the launch value, or use
 `update_analysis_settings` with `hopper.caller_scan_budget_ms` for newly accepted
 operations. The default limits additional
 work on the serial Hopper bridge; larger documents may need a higher setting.
@@ -623,14 +623,14 @@ An individual page, native caller list, and target instruction list each have
 a 512 KiB encoded allowance. Hitting one reports the incomplete observation.
 Cancellation is checked between pages, but cannot interrupt a Hopper API call
 already executing; Hopper's native API itself materializes its reference arrays
-before REA can bound their copies. Hopper exposes no document revision token, so scans are not
+before magnt can bound their copies. Hopper exposes no document revision token, so scans are not
 reused across workflows and coverage and consistency during a live scan remain
 unknown even when every procedure was examined.
 Hopper observations are re-observed rather than replayed from snapshots because
 the provider has no document revision token. Safe observations may still be
 retained as Evidence.
 
-`trace_native_ui_action` / `rea trace-native-ui-action <target> <seed>` accepts
+`trace_native_ui_action` / `magnt trace-native-ui-action <target> <seed>` accepts
 one authored selector/object ID, native symbol or exact function address. It
 joins UI wiring to uniquely matched class/selector implementations and follows
 bounded typed call references. Direct references, resolved indirect references,
@@ -674,7 +674,7 @@ These routes add no request option or default mode, so discovery omits
 `default_mode_available`. Availability describes source prerequisites;
 the result reports the query's actual matches, coverage and failures.
 
-`trace_native_values` / `rea trace-native-values <binary> <procedure> --provider
+`trace_native_values` / `magnt trace-native-values <binary> <procedure> --provider
  ghidra` composes high-p-code def-use graphs across statically resolved calls.
 Logical CALL arguments bind to recovered parameter ordinals; recovered RETURN
 values bind to CALL outputs. These edges are decompiler-derived. Constants,
@@ -727,7 +727,7 @@ admitted before the stop is retained as partial Evidence with a located unknown
 at the stopping read. A successful seed without a native def-use
 model still returns its procedure and an explicit coverage unknown. An unrecorded
 facet stays unknown; when the provider explicitly reports unavailability, the trace
-retains its reason. REA's Kuna provider explicitly reports that it does not supply
+retains its reason. magnt's Kuna provider explicitly reports that it does not supply
 native def-use observations. A new trace can retry failed selectors.
 
 Paging and traversal completeness are separate facts. `page_truncated` means the
@@ -810,8 +810,8 @@ To distinguish an unsupported operation from an incomplete capture,
 inspect the file before choosing a reader.
 
 ```sh
-rea inspect-artifact ./Demo.class --detail complete --json
-rea inspect-jvm-members ./Demo.class --table methods --json
+magnt inspect-artifact ./Demo.class --detail complete --json
+magnt inspect-jvm-members ./Demo.class --table methods --json
 ```
 
 For example, a complete `Demo.class` compiled with `javac --release 8`
@@ -883,8 +883,8 @@ identified JSON sources can have scalar roots. Unidentified primitive text keeps
 its existing conversion route, so OpenStep `123` remains a string. OpenStep,
 unsupported XML encodings such as UTF-32 and declared legacy encodings, and JSON
 numbers requiring XML type facts retain the `plutil` route. So does XML that
-REA's XML reader rejects as not well-formed, which CoreFoundation can still
-accept: a limitation names REA's reason, and a document `plutil` also rejects
+magnt's XML reader rejects as not well-formed, which CoreFoundation can still
+accept: a limitation names magnt's reason, and a document `plutil` also rejects
 stays refused with its diagnostic. Plist structure errors in well-formed XML
 remain refusals without conversion. Invalid UTF-8 and
 encoding-declaration mismatches remain explicit failures. Direct-source
@@ -914,7 +914,7 @@ diagnostics. Archive and Interface Builder decoding retain their separate
 128-level allowance. Worker limits and host memory do not raise these fixed
 allowances, and the unchanged request fails the same way.
 
-On macOS, `rea inspect-plist <path> --json` can return `target_unavailable`
+On macOS, `magnt inspect-plist <path> --json` can return `target_unavailable`
 when the file is readable but cannot be decoded. For example, a file
 containing only `bplist00` or `bplist01` has a complete binary header and no
 object data. The eighth byte accepts revisions `00` and `01`; a `bplist01`
@@ -925,8 +925,8 @@ unreadable default plist of another target reports `capability_unavailable`.
 Permission failures remain `access_denied`; output and cleanup failures retain
 their own error categories.
 
-If the entire file is `bplist` or `bplist0`, REA recognizes a binary plist
-with an incomplete revision. `rea inspect-plist <path> --json` returns
+If the entire file is `bplist` or `bplist0`, magnt recognizes a binary plist
+with an incomplete revision. `magnt inspect-plist <path> --json` returns
 `unsupported_target` with `details.failure_kind` set to `truncated` and
 `details.field` set to `header`. The 6 or 7 available bytes fall short of
 the 8 bytes reported in `details.required_bytes`. Retrieve the complete
@@ -947,7 +947,7 @@ Evidence subject names the plist that was read: its `source_path`,
 `source_sha256`, and format `plist`, not the open program. A resource-only
 session keeps a null subject.
 For either bundle session, the selected plist must resolve inside the opened
-bundle. Use `rea inspect-plist <path>` or open the plist itself in MCP when
+bundle. Use `magnt inspect-plist <path>` or open the plist itself in MCP when
 it resides outside the bundle.
 
 A conversion refusal includes plutil's diagnostic from either output stream.
@@ -983,15 +983,15 @@ represent in bytes retains `alignment_exponent` instead.
 
 Read build platforms for the selected slice. For legacy
 `LC_VERSION_MIN_IPHONEOS`, `LC_VERSION_MIN_TVOS`, and
-`LC_VERSION_MIN_WATCHOS` commands, REA uses the slice's CPU type. Intel
+`LC_VERSION_MIN_WATCHOS` commands, magnt uses the slice's CPU type. Intel
 slices report simulator platforms. Device slices report device platforms.
 
 Use `name` for the exact import or export spelling. A chained-import row from
 `dyld_info` that ends in `+0x...` can describe an addend or a literal symbol
-name. REA looks up the row's ordinal in the slice's chained-fixup import
+name. magnt looks up the row's ordinal in the slice's chained-fixup import
 table. If the row matches the table name plus the suffix, the suffix becomes
 `addend`. If the row matches the full table name, `name` keeps the suffix.
-When the table is unusable or neither name matches, REA preserves the full
+When the table is unusable or neither name matches, magnt preserves the full
 expression in `raw_name`, leaves `name` and `addend` null, and reports
 `name_status: "ambiguous"`.
 
@@ -1108,7 +1108,7 @@ stream failure, and output exhaustion retain the captured output, exit details,
 and cleanup outcome in the error result. Truncated output is never parsed as a
 complete observation.
 
-- `trace_dylib_resolution` / `rea trace-dylib-resolution <app-or-mach-o>`
+- `trace_dylib_resolution` / `magnt trace-dylib-resolution <app-or-mach-o>`
   parses Mach-O load commands in TypeScript and follows dyld's path expansion
   for every executable in an app bundle, or for one Mach-O within its directory.
   It reports each `@rpath`, `@loader_path` and `@executable_path` candidate with
@@ -1126,7 +1126,7 @@ complete observation.
   A dependency symlink whose target is not valid UTF-8 is undetermined, with
   its stored target bytes in the limitation and partial coverage; a selected
   root crossing such a symlink is refused with the same bytes in its diagnostic.
-- `inspect_asset_catalog` / `rea inspect-asset-catalog <app>` reads compiled
+- `inspect_asset_catalog` / `magnt inspect-asset-catalog <app>` reads compiled
   `Assets.car` metadata through macOS `assetutil --info`. Catalog digests, raw
   rendition fields, pagination and exact UI resource-name matches are returned.
   `inventory_coverage` describes traversal of source entries and remains
@@ -1148,7 +1148,7 @@ complete observation.
   cleanup is confirmed. A catalog failure also retains cleanup failures from
   its parallel Interface Builder join. Image extraction and undocumented rendition
   interpretation are unsupported.
-- `inspect_keyed_archive` / `rea inspect-keyed-archive <plist>` reads XML or
+- `inspect_keyed_archive` / `magnt inspect-keyed-archive <plist>` reads XML or
   binary Foundation keyed archives without instantiating classes. For an active
   app, provide its relative archive path as the second CLI argument or MCP
   `path`. Results retain original `$objects` indices, named `$top` roots,
@@ -1173,7 +1173,7 @@ complete observation.
   failures; explicit `<data></data>` represents empty data.
   Each XML dictionary key must have a following value element; a final key
   without one is malformed. An explicit empty string remains a value.
-  Binary UID payloads may use nonminimal byte widths. REA normalizes them only
+  Binary UID payloads may use nonminimal byte widths. magnt normalizes them only
   in a private decoder copy; archive digests still identify the original bytes.
   Positive binary-plist offset and object-reference table widths are read from
   the source; nonstandard widths are normalized only in that private copy for
@@ -1196,7 +1196,7 @@ complete observation.
   interpreted as Objective-C declarations; class definition versus import origin
   remains unsupported coverage rather than an inferred classification.
 
-- `decode_interface_builder` / `rea decode-interface-builder <app>` reads
+- `decode_interface_builder` / `magnt decode-interface-builder <app>` reads
   compiled storyboard and nib resources into objects, outlets, actions,
   connections and controller/class names. A full app graph is often several
   megabytes (XLD.app: 6.7 MB, about 2M tokens, which also exceeds the default
@@ -1301,7 +1301,7 @@ complete observation.
   coverage until their navigation semantics are decoded.
 
 - `inspect_native_dispatch_metadata` /
-  `rea inspect-native-dispatch-metadata <app-or-binary>` prefers a validated macOS Mach-O byte reader. It decodes
+  `magnt inspect-native-dispatch-metadata <app-or-binary>` prefers a validated macOS Mach-O byte reader. It decodes
   64-bit little-endian Objective-C class/metaclass records, superclass pointers,
   absolute/relative method entries, ivar offsets/sizes/alignment and protocol
   declarations. It also decodes Swift nominal type declarations, simple Swift
@@ -1509,10 +1509,10 @@ that name.
 Decoded classes carry the virtual addresses the image file declares. They join
 `classes`, at addresses no class label names, only when the analysis provider
 states that its program keeps those declared addresses: Ghidra does for a thin
-Mach-O that REA imported itself or restored from its own checkpoint. A
+Mach-O that magnt imported itself or restored from its own checkpoint. A
 selected Ghidra project may be rebased, a universal slice also needs the
 provider's own slice selection, and Hopper, IDA and Kuna do not state it
-because REA has not verified the base they load the image at. In those cases `file_declared_classes` lists each decoded class
+because magnt has not verified the base they load the image at. In those cases `file_declared_classes` lists each decoded class
 as `name` and `file_declared_address`, apart from `classes` and without
 deduplication against labels, because the program address of that class is
 unknown.
@@ -1613,7 +1613,7 @@ use UI Automation patterns (`Invoke`/`Toggle`/`SelectionItem`/`ExpandCollapse`,
 `Scroll`/`RangeValue`, and `Value.SetValue`). No global event
 injection is used on either platform. Unsupported actions fail explicitly. The result preserves
 ordered before/after captures and gaps; an action may have occurred before a
-post-action capture fails. Application state is left as-is; REA does not attempt
+post-action capture fails. Application state is left as-is; magnt does not attempt
 to restore it. Failed or cancelled scenarios return a typed error with the
 collected report in `partial_observation`, including ordered step outcomes.
 Cancellation preserves the caller's reason and remains observable through helper
@@ -1625,19 +1625,19 @@ One wait step stays capped at 180000 ms. That cap has no runtime override.
 The operation deadline is `native_ui_deadline_ms` (omitted means 180000 ms)
 and does not raise the wait-step cap. The complete scenario result has a
 64 MiB output budget. Screenshots are scaled to
-at most 2,048 pixels and captured only for the selected window. On macOS, REA
+at most 2,048 pixels and captured only for the selected window. On macOS, magnt
 uses the [packaged UI helper](../runtime/process-capture.md#finalization-interval)
 when available. Otherwise it compiles one helper per scenario and removes the
 temporary compiler cache on cleanup. Both paths stop the helper on cancellation.
-On Windows, REA runs each capture inside a Job-Object-owned worker process so
+On Windows, magnt runs each capture inside a Job-Object-owned worker process so
 cancellation and `native_ui_deadline_ms` terminate even a hung capture
-without abandoning host resources. REA does not
+without abandoning host resources. magnt does not
 launch or own the selected application. UI actions may change application data
 or trigger network activity.
 
 Read a saved `capture_native_ui_scenario` Evidence record without interacting
 with the application. Pass either request to `inspect_analysis_view` over MCP
-or save it as `request.json` and run `rea inspect-analysis-view request.json --json`.
+or save it as `request.json` and run `magnt inspect-analysis-view request.json --json`.
 
 ```json
 {
@@ -1663,9 +1663,9 @@ A standalone `partial_observation` needs an Evidence envelope to be a source.
 
 ## Windows read-only process sampling
 
-`sample_windows_process` / `rea sample-windows-process <pe-executable> --pid <pid>`
+`sample_windows_process` / `magnt sample-windows-process <pe-executable> --pid <pid>`
 samples one explicitly selected already-running Windows process read-only
-against the active PE executable target. REA starts no target process, injects
+against the active PE executable target. magnt starts no target process, injects
 no DLL or code, and requests no elevation. Each sampling call runs its native
 probes inside a reusable Job-Object-owned worker process so caller cancellation
 terminates even a stalled backing-file read without abandoning host resources.
@@ -1713,7 +1713,7 @@ returned cleanly with `exited_during_sampling: true` and `coverage: "partial"`.
 
 ## Native call observation
 
-`observe_native_calls` / `rea observe-native-calls <app-or-mach-o> <input-json>`
+`observe_native_calls` / `magnt observe-native-calls <app-or-mach-o> <input-json>`
 launches the active Mach-O as a new, owned process under LLDB. It stops at
 caller-selected entries, records them and continues:
 
@@ -1728,7 +1728,7 @@ retain their own error categories; only actual discovery unavailability reports
 missing LLDB. `duration_ms` controls the later target observation window.
 
 ```sh
-rea observe-native-calls /Applications/Example.app '{"breakpoints":[{"kind":"objc-method","class_name":"NSURLSession","selector":"dataTaskWithRequest:completionHandler:"},{"kind":"function","name":"open","module":"libsystem_kernel.dylib"}],"duration_ms":5000,"backtrace_frames":4}' --json
+magnt observe-native-calls /Applications/Example.app '{"breakpoints":[{"kind":"objc-method","class_name":"NSURLSession","selector":"dataTaskWithRequest:completionHandler:"},{"kind":"function","name":"open","module":"libsystem_kernel.dylib"}],"duration_ms":5000,"backtrace_frames":4}' --json
 ```
 
 Function names select LLDB runtime symbols. On Darwin, the Mach-O symbol table
@@ -1753,14 +1753,14 @@ the raw integer argument registers, optional caller frames and, for an
 Objective-C method, the selector read from `_cmd` and the receiver's dynamic
 class. Breakpoints stop at the symbol itself, so the registers hold the ABI
 arguments. The receiver class comes from LLDB's Objective-C runtime reader
-without running target code; no expression is evaluated, and REA never
+without running target code; no expression is evaluated, and magnt never
 attaches to a process it did not launch.
 
 Resolved breakpoint locations, entries and caller frames also retain
 `source_location` from LLDB's line tables when available. Its `file_path`,
 one-based `line` and one-based `column` are independently nullable. An invalid
 line entry is null; historical captures may omit the field. This is debug metadata
-attribution: REA does not read that source path or verify the source file bytes.
+attribution: magnt does not read that source path or verify the source file bytes.
 Absent coordinates do not imply that the executable has no source code.
 
 Free Pascal programs with retained native symbols and usable DWARF can use this
@@ -1768,16 +1768,16 @@ same bounded call observation on macOS. Select an exact emitted symbol from the
 binary rather than assuming a source procedure name. The owned Pascal fixture
 uses an explicit C calling convention and a public symbol; its verification
 covers call entries, raw integer registers and source coordinates, without
-establishing typed Pascal locals or interactive stepping. After building REA,
+establishing typed Pascal locals or interactive stepping. After building magnt,
 run the real lane with an existing caller-selected compiler:
 
 ```sh
-REA_VERIFY_FPC_COMMAND=/absolute/path/to/fpc npm run verify:native:pascal-calls
+MAGNT_VERIFY_FPC_COMMAND=/absolute/path/to/fpc npm run verify:native:pascal-calls
 ```
 
 The run ends when the process exits, `max_events` entries are recorded,
 `duration_ms` elapses, or the aggregate trace resource budget is exhausted.
-Bounded termination reports partial coverage. REA checks process termination
+Bounded termination reports partial coverage. magnt checks process termination
 using a launch-time OS start identity; if ownership or cleanup cannot be
 verified, the result or error preserves that uncertainty. The result reports:
 Launch errors keep the fact that LLDB created a process separate from whether
@@ -1785,7 +1785,7 @@ it remains alive. An exited `SBProcess` is reported as exited only after LLDB
 confirms that state; unresolved ownership remains retained for cleanup retry.
 An invalid process returned by `Launch`, including a rejected working directory,
 reports explicit no-process creation. With no target PID or other retained
-resource, REA releases that runtime and admits the next observation.
+resource, magnt releases that runtime and admits the next observation.
 Cancellation observed while output and Evidence are finalized returns partial
 cancellation Evidence, even if the target has already exited.
 
@@ -1803,7 +1803,7 @@ cancellation Evidence, even if the target has already exited.
   breakpoint trap, and any signal or exception stop on a requested location,
   stays in `other_stops`, is counted in
   `coverage.unattributed_breakpoint_stops`, and makes coverage partial, because
-  it may be a hit REA could not record;
+  it may be a hit magnt could not record;
 - every breakpoint's resolved locations; a breakpoint that matched no loaded
   code makes coverage partial;
 - limitations.
@@ -1820,7 +1820,7 @@ raise complete Evidence/transport admission. Omitted fields keep their defaults.
 For example, `"capture_limits":{"trace_bytes":16777216,"output_bytes":2097152}`
 selects 16 MiB trace/journal and 2 MiB retained output per stream. These choices
 do not extend `duration_ms`, `max_events`, the outer client deadline or MCP
-receive allowance, and require no REA restart. A larger budget applies to a new
+receive allowance, and require no magnt restart. A larger budget applies to a new
 authorized observation; it cannot recover facts omitted from an earlier run. It checks admission before retaining another complete event;
 `resource-limit` reports which observations could not be completed without
 silently changing the requested event or frame settings.
@@ -1872,7 +1872,7 @@ at the selected instruction. Annotation text must contain no NUL or
 unpaired Unicode surrogate; a rejection identifies the field and UTF-16 index
 and leaves every annotation unchanged. CRLF, supplementary Unicode characters,
 and combining characters are preserved. Windows P0 remains read-only. Ghidra has no
-GUI authority, and REA never falls back automatically to Hopper.
+GUI authority, and magnt never falls back automatically to Hopper.
 
 For a target without debug information, set a function's prototype and the
 types it needs so later pseudocode uses field and parameter names instead of
@@ -1900,7 +1900,7 @@ back when its function and type names are C identifiers,
 `annotations.signature_source` is `user_defined` for a caller-authored
 prototype rather than `default`, `analysis` or `imported`, and
 `annotations.calling_convention` is the convention that storage follows. When
-the function has no calling convention and the prototype names none, REA
+the function has no calling convention and the prototype names none, magnt
 records the compiler specification's default convention, which is the one
 Ghidra already uses to assign the storage; without it the decompiler prefixes
 the pseudocode with `Unknown calling convention -- yet parameter storage is
@@ -1921,7 +1921,7 @@ that name to definitions that are not equivalent, such as
 `details.diagnostics.remote_code` `conflicting_type_definitions` and stores
 nothing. `typedef struct s { ... } s;` is one struct and is stored.
 
-Ghidra's C parser accepts several constructs and records nothing for them. REA
+Ghidra's C parser accepts several constructs and records nothing for them. magnt
 refuses those before parsing, names the construct and its line and column, and
 changes nothing:
 
@@ -1953,7 +1953,7 @@ A function-pointer member or typedef, including one after a comma as in
 `int (*open)(int), (*close)(int);`, is stored as a pointer to a function
 type in `/rea_caller_defined`, named `owner.member` for a member (for example
 `/rea_caller_defined/ops.open`) and `typedef.target` for a typedef. Ghidra's
-parser names these types by a counter that restarts with every call, so REA
+parser names these types by a counter that restarts with every call, so magnt
 names them by declarator: repeating an equivalent definition reports
 `unchanged`, and a differing one is refused. `inspect_native_data_type`
 reports such a type with `kind: "function"` and its `function_definition`:
@@ -1961,9 +1961,9 @@ return type, parameters with their names, `varargs` and `calling_convention`.
 A calling convention written before the parenthesis, as in
 `int __stdcall (*name)(int)`, is stored by name as written, whether or not the
 program's compiler specification defines it; inside the parenthesis Ghidra
-drops it, so REA refuses that spelling. `()` is refused because Ghidra stores
+drops it, so magnt refuses that spelling. `()` is refused because Ghidra stores
 it as `(void)`; write `(void)`. A parameter that is itself a function pointer
-gets a function type named after the parameter, so REA refuses it: define a
+gets a function type named after the parameter, so magnt refuses it: define a
 typedef for the inner function pointer and use its name. In a signature or
 a function pointer, a repeated parameter name is refused, and so is a
 parameter written as a bare name that is not a type, such as a K&R identifier
@@ -1980,11 +1980,11 @@ Ghidra evaluates enum values, array sizes and bit-field widths with its own
 rules, which differ from C: it does not evaluate names such as an earlier
 enumerator (`MASK = FIRST << 4` would be stored as the next implicit value),
 it truncates values outside `int`, and comparisons and unsigned arithmetic
-give other results (`~0U >> 1` is -1). REA therefore admits each one only as a
+give other results (`~0U >> 1` is -1). magnt therefore admits each one only as a
 single decimal or hex integer literal within `int`, optionally negated,
 without suffixes, and refuses anything else at its position: write the
 computed value. Ghidra's parser can report a diagnostic, such as a repeated enumerator it
-drops, and still succeed; REA refuses such text with Ghidra's message, which
+drops, and still succeed; magnt refuses such text with Ghidra's message, which
 names the nearest type but has no line or column. Parsing runs inside the
 edit's own transaction, because Ghidra's parser fills an existing empty
 composite of the same name in place, so a refusal leaves even such a type
@@ -2179,7 +2179,7 @@ Dates are reported as `{ "$plist_type": "date", "iso8601": "<timestamp>" }`.
 XML dates require a complete UTC spelling with fixed two-digit month, day and
 time fields; short, negative and extended years are interpreted as UTC year
 fields within JavaScript's date range. Unsupported calendar fields (including
-leap seconds) and out-of-range dates remain explicit unknowns. REA does not
+leap seconds) and out-of-range dates remain explicit unknowns. magnt does not
 emulate CoreFoundation's normalization of overflowing calendar fields. Invalid
 dates returned by other decoders retain `{ "$plist_type": "date", "iso8601": null }`
 with a counted limitation. `inspect_plist` and Interface Builder decoding use
@@ -2207,10 +2207,10 @@ same limitation. Other plist readers may keep a different value. Opening an
 app bundle refuses an `Info.plist` that may declare `CFBundleExecutable` more
 than once, because which declaration names the program is ambiguous. JSON
 sources and plists decoded through a `plutil` conversion are not checked:
-those parsers keep one value per key before REA sees the result.
+those parsers keep one value per key before magnt sees the result.
 
 When two XML keys look identical, check their line endings before
-normalizing the file. For example, `rea inspect-plist file.plist --json`
+normalizing the file. For example, `magnt inspect-plist file.plist --json`
 preserves both `"a\r\nb"` and `"a\nb"` in `normalized_result.value` when
 the source keys contain a literal CRLF and LF respectively. Converting
 the CRLF to LF before inspection collapses the two keys. The last
@@ -2233,7 +2233,7 @@ still pass strict well-formedness checks. Empty integer, real and date elements
 are unknown scalars; boolean elements must be empty. Complete decimal/exponent
 reals and signed decimal/hexadecimal integers accept their respective native
 leading whitespace but reject trailing text. Arbitrary-precision integers
-remain an intentional REA extension beyond CoreFoundation's integer range.
+remain an intentional magnt extension beyond CoreFoundation's integer range.
 Finite real spellings that overflow the numeric representation remain unknown,
 rather than becoming observed infinities. Known non-finite and unresolved scalar
 values have separate counts. This replaces the former prefix-number and
@@ -2246,7 +2246,7 @@ Use `search_bytes` after opening a target with Ghidra to locate a known constant
 or instruction sequence. For example, `{"pattern":"48 8B ?? ?? 89","limit":100}`
 returns ordered addresses with segments, source file offsets and containing
 procedures. The CLI equivalent is
-`rea search-bytes ./program '48 8B ?? ?? 89' --provider ghidra`.
+`magnt search-bytes ./program '48 8B ?? ?? 89' --provider ghidra`.
 Use `start`/`end` to constrain the inclusive address window, and continue with
 `next_cursor` until `complete` is true. A cursor from another target, analysis
 profile or project, pattern, mask, bounds, or document is rejected without
@@ -2277,11 +2277,11 @@ skipped blocks.
 
 A match shows that the first instructions are the same, not the whole function.
 Compare both versions with `analyze_function` and `compare_functions` before you
-carry a finding over. REA does not copy names to the new build; use
+carry a finding over. magnt does not copy names to the new build; use
 `set_addresses_names` for that.
 
-In the CLI, run `rea derive-byte-signature ./old 0x401000 --provider ghidra`,
-then `rea search-bytes ./new PATTERN --provider ghidra`. Add `--mask MASK` if
+In the CLI, run `magnt derive-byte-signature ./old 0x401000 --provider ghidra`,
+then `magnt search-bytes ./new PATTERN --provider ghidra`. Add `--mask MASK` if
 the signature has a mask.
 
 ## Find code that uses a constant
@@ -2293,7 +2293,7 @@ such as `0x5a827999`, or `cpuid`, `rdtsc`, `svc #0x80` or an `mrs` of
 whose decoded immediate equals that value, with its address, containing
 function, mnemonic, operands and bytes. Combine criteria to narrow it:
 `{"mnemonic":"^svc$","mode":"regex","operand":"0x80"}`. The CLI equivalent is
-`rea search-instructions ./program --scalar 0x5a827999 --provider ghidra`.
+`magnt search-instructions ./program --scalar 0x5a827999 --provider ghidra`.
 
 Select `procedure` to search one function, or `start`/`end` for an inclusive
 window. Continue with `next_cursor` until `complete` is true; `truncated: true`
@@ -2307,7 +2307,7 @@ target.
 
 ### Name and import selectors
 
-REA shares name selection across `find_xrefs_to_name`, `xrefs`,
+magnt shares name selection across `find_xrefs_to_name`, `xrefs`,
 `procedure_callers`, and both directions of `procedure_references` where
 the provider offers the operation. An exact observed name wins. Otherwise a
 provider-reported import matches by its imported name or library-qualified
@@ -2317,7 +2317,7 @@ name, so `VirtualAlloc` and
 provider's procedure lookup and reports the provider's spelling as
 `resolved_name`. Hopper reports imported names without their library, so a
 library-qualified name stays unresolved there and lists the bare-name rows as
-`candidates`; REA does not select one.
+`candidates`; magnt does not select one.
 
 `procedure_callers` and incoming `procedure_references` can also report
 references to a symbol or address outside every procedure, such as an imported

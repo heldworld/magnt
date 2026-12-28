@@ -37,14 +37,14 @@ const captureSeedAndEnd = async (client: Client, id: string) => {
 };
 
 const captureCalls = async (
-  rea: Awaited<ReturnType<typeof fakes>>["rea"],
+  magnt: Awaited<ReturnType<typeof fakes>>["magnt"],
 ): Promise<string[][]> =>
-  ((await rea.notes("calls.jsonl")) as { argv: string[] }[])
+  ((await magnt.notes("calls.jsonl")) as { argv: string[] }[])
     .map(({ argv }) => argv)
     .filter((argv) => argv[0] === "capture-desktop-application");
 
 it("stops a capture whose start reply was lost, and retries that stop before starting another", async () => {
-  const { rea, client } = await fakes({
+  const { magnt, client } = await fakes({
     dropReplies: ["start", "stop", "stop"],
   });
   const id = await startBuildComputer(client, BUILD_REQUEST);
@@ -56,20 +56,22 @@ it("stops a capture whose start reply was lost, and retries that stop before sta
     await call(client, "start_build_capture", { computer_id: id }),
   );
   expect(unconfirmed.error.message).toContain("captures/1");
-  expect(await captureCalls(rea)).toHaveLength(1);
+  expect(await captureCalls(magnt)).toHaveLength(1);
   const started = await callOk(client, "start_build_capture", {
     computer_id: id,
   });
   expect(started.structuredContent).toMatchObject({ package_lists: 1 });
-  const calls = await captureCalls(rea);
+  const calls = await captureCalls(magnt);
   expect(calls).toHaveLength(2);
-  expect(calls[1]).toContain(join(rea.home, ".rea-build/captures/2/capture"));
-  expect(await rea.notes("stopped.jsonl")).toHaveLength(1);
+  expect(calls[1]).toContain(
+    join(magnt.home, ".magnt-build/captures/2/capture"),
+  );
+  expect(await magnt.notes("stopped.jsonl")).toHaveLength(1);
   await callOk(client, "stop_build_capture", { computer_id: id });
 });
 
 it("recovers the original checkpoint acknowledgement after the caller cancels its screenshot", async () => {
-  const { rea, computer, client } = await fakes({
+  const { magnt, computer, client } = await fakes({
     screenshotDelaysMs: [0, 0, 60_000],
   });
   const id = await startBuildComputer(client, BUILD_REQUEST);
@@ -111,7 +113,7 @@ it("recovers the original checkpoint acknowledgement after the caller cancels it
     );
 
     const progress = await readFile(
-      join(rea.home, ".rea-build/captures/1/progress.log"),
+      join(magnt.home, ".magnt-build/captures/1/progress.log"),
       "utf8",
     );
     const seeds = progress
@@ -126,7 +128,7 @@ it("recovers the original checkpoint acknowledgement after the caller cancels it
 });
 
 it("finishes a stop whose draft reply was lost when stop is asked again, and repeats its result", async () => {
-  const { rea, client } = await fakes({
+  const { magnt, client } = await fakes({
     dropReplies: ["run:describe-desktop-application-task"],
   });
   const id = await startBuildComputer(client, BUILD_REQUEST);
@@ -142,7 +144,7 @@ it("finishes a stop whose draft reply was lost when stop is asked again, and rep
     expect.objectContaining({ file: "Documents/today.txt" }),
   ]);
   expect((await stop()).structuredContent).toEqual(first.structuredContent);
-  expect(await rea.notes("stopped.jsonl")).toHaveLength(1);
+  expect(await magnt.notes("stopped.jsonl")).toHaveLength(1);
   const exported = await call(client, "export_build_environment", {
     computer_id: id,
     tasks: [{ task: BUILD_TASK }],
@@ -167,7 +169,7 @@ it("reports a failed package list download with apt's own message", async () => 
 });
 
 it("downloads the package lists again when an update exits 0 with no list", async () => {
-  const { client, rea } = await fakes({
+  const { client, magnt } = await fakes({
     env: { FAKE_APT_EMPTY: "1", FAKE_APT_IGNORE_ERROR_MODE: "1" },
   });
   const id = await startBuildComputer(client, BUILD_REQUEST);
@@ -180,13 +182,13 @@ it("downloads the package lists again when an update exits 0 with no list", asyn
     expect(value.package_lists_error, `start ${String(attempt)}`).toContain(
       "without a package list",
     );
-    expect(await rea.notes("apt.jsonl")).toHaveLength(attempt);
+    expect(await magnt.notes("apt.jsonl")).toHaveLength(attempt);
     await callOk(client, "stop_build_capture", { computer_id: id });
   }
 });
 
 it("retries an empty apt update that Error-Mode turns into a failure", async () => {
-  const { client, rea } = await fakes({ env: { FAKE_APT_EMPTY: "1" } });
+  const { client, magnt } = await fakes({ env: { FAKE_APT_EMPTY: "1" } });
   const id = await startBuildComputer(client, BUILD_REQUEST);
   for (const attempt of [1, 2]) {
     const value = toolContract("start_build_capture").outputSchema.parse(
@@ -197,13 +199,13 @@ it("retries an empty apt update that Error-Mode turns into a failure", async () 
     expect(value.package_lists_error, `start ${String(attempt)}`).toContain(
       "exited 100",
     );
-    expect(await rea.notes("apt.jsonl")).toHaveLength(attempt);
+    expect(await magnt.notes("apt.jsonl")).toHaveLength(attempt);
     await callOk(client, "stop_build_capture", { computer_id: id });
   }
 });
 
 it("downloads the package lists again on the next start after an update that fetched some and failed", async () => {
-  const { client, rea } = await fakes({
+  const { client, magnt } = await fakes({
     env: { FAKE_APT_EXIT: "100", FAKE_APT_PARTIAL: "1" },
   });
   const id = await startBuildComputer(client, BUILD_REQUEST);
@@ -216,7 +218,7 @@ it("downloads the package lists again on the next start after an update that fet
     expect(value.package_lists_error, `start ${String(attempt)}`).toContain(
       "exited 100",
     );
-    expect(await rea.notes("apt.jsonl")).toHaveLength(attempt);
+    expect(await magnt.notes("apt.jsonl")).toHaveLength(attempt);
     await callOk(client, "stop_build_capture", { computer_id: id });
   }
 });
@@ -246,7 +248,7 @@ it("releases a capture whose start was cancelled after launch, so another start 
 });
 
 it("stops a detached capture when the computer closes", async () => {
-  const { rea, client, computer } = await fakes();
+  const { magnt, client, computer } = await fakes();
   const id = await startBuildComputer(client, BUILD_REQUEST);
   await callOk(client, "start_build_capture", { computer_id: id });
   const running = () =>
@@ -254,7 +256,7 @@ it("stops a detached capture when the computer closes", async () => {
       .split("\n")
       .filter(
         (line) =>
-          line.includes(rea.home) &&
+          line.includes(magnt.home) &&
           line.includes("capture-desktop-application"),
       );
   expect(running().length).toBeGreaterThan(0);
@@ -302,7 +304,7 @@ it("reports cancellation and the published bundle when the computer closes durin
 });
 
 const captureRequest = async (
-  { rea, client }: Awaited<ReturnType<typeof fakes>>,
+  { magnt, client }: Awaited<ReturnType<typeof fakes>>,
   install: Record<string, unknown>,
 ) => {
   const started = toolContract("start_build_computer").outputSchema.parse(
@@ -329,9 +331,9 @@ const captureRequest = async (
       })
     ).structuredContent,
   );
-  const calls = ((await rea.notes("calls.jsonl")) as { argv: string[] }[]).map(
-    ({ argv }) => argv,
-  );
+  const calls = (
+    (await magnt.notes("calls.jsonl")) as { argv: string[] }[]
+  ).map(({ argv }) => argv);
   const argv = (command: string) =>
     calls.find(
       (candidate) =>
@@ -353,7 +355,7 @@ const captureDebRequest = async (
     dependencies,
   });
   expect(argv("capture-desktop-application")).toEqual(
-    expect.arrayContaining(["--package-file", "/opt/rea/package.deb"]),
+    expect.arrayContaining(["--package-file", "/opt/magnt/package.deb"]),
   );
   return {
     started,
@@ -468,7 +470,7 @@ it("passes an AppImage request's download to the export in a file, whose bundle 
   });
 
   const exportCall = (
-    (await fakeSet.rea.notes("calls.jsonl")) as {
+    (await fakeSet.magnt.notes("calls.jsonl")) as {
       argv: string[];
       cwd: string;
     }[]
@@ -500,7 +502,7 @@ it("passes an AppImage request's download to the export in a file, whose bundle 
 });
 
 it("brings back a bundle whose file list outgrows a command's 1 MiB of output", async () => {
-  const { outputs, client, rea } = await fakes();
+  const { outputs, client, magnt } = await fakes();
   const segment = "λ".repeat(100);
   const nested = join("seed", segment, segment);
   const extra = join(outputs.bundle, nested);
@@ -523,7 +525,10 @@ it("brings back a bundle whose file list outgrows a command's 1 MiB of output", 
       })
     ).structuredContent,
   );
-  const listing = join(rea.home, ".rea-build/captures/1/bundle-1.listing.json");
+  const listing = join(
+    magnt.home,
+    ".magnt-build/captures/1/bundle-1.listing.json",
+  );
   expect((await stat(listing)).size).toBeGreaterThan(1024 * 1024);
   expect(exported.files).toBeGreaterThan(names.length);
   expect((await readdir(join(directory, nested))).sort()).toEqual(names.sort());

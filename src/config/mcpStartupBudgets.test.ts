@@ -16,10 +16,10 @@ import {
 it("resolves default budgets with the launch setting for each startup phase", () => {
   const budgets = resolveMcpStartupBudgets({});
   for (const [phase, setting, milliseconds] of [
-    ["initialize", "REA_MCP_INITIALIZE_BUDGET_MS", 15_000],
-    ["toolsList", "REA_MCP_TOOLS_LIST_BUDGET_MS", 5_000],
-    ["firstCatalog", "REA_MCP_FIRST_CATALOG_BUDGET_MS", 20_000],
-    ["doctor", "REA_MCP_DOCTOR_DEADLINE_MS", 30_000],
+    ["initialize", "MAGNT_MCP_INITIALIZE_BUDGET_MS", 15_000],
+    ["toolsList", "MAGNT_MCP_TOOLS_LIST_BUDGET_MS", 5_000],
+    ["firstCatalog", "MAGNT_MCP_FIRST_CATALOG_BUDGET_MS", 20_000],
+    ["doctor", "MAGNT_MCP_DOCTOR_DEADLINE_MS", 30_000],
   ] as const)
     expect(budgets[phase]).toMatchObject({
       setting,
@@ -31,10 +31,10 @@ it("resolves default budgets with the launch setting for each startup phase", ()
 
 it("admits distinct overrides for all four startup phases", () => {
   const environment = {
-    REA_MCP_INITIALIZE_BUDGET_MS: String(MCP_PHASE_BUDGET_FLOOR_MS),
-    REA_MCP_TOOLS_LIST_BUDGET_MS: "6000",
-    REA_MCP_FIRST_CATALOG_BUDGET_MS: "21000",
-    REA_MCP_DOCTOR_DEADLINE_MS: String(MAX_NODE_TIMER_DELAY_MS),
+    MAGNT_MCP_INITIALIZE_BUDGET_MS: String(MCP_PHASE_BUDGET_FLOOR_MS),
+    MAGNT_MCP_TOOLS_LIST_BUDGET_MS: "6000",
+    MAGNT_MCP_FIRST_CATALOG_BUDGET_MS: "21000",
+    MAGNT_MCP_DOCTOR_DEADLINE_MS: String(MAX_NODE_TIMER_DELAY_MS),
   };
   expect(resolveMcpStartupBudgets(environment)).toMatchObject({
     initialize: { milliseconds: MCP_PHASE_BUDGET_FLOOR_MS, source: "setting" },
@@ -43,18 +43,18 @@ it("admits distinct overrides for all four startup phases", () => {
     doctor: { milliseconds: MAX_NODE_TIMER_DELAY_MS, source: "setting" },
   });
   expect(expectResultValue(parseEnvironment(environment))).toMatchObject({
-    REA_MCP_INITIALIZE_BUDGET_MS: MCP_PHASE_BUDGET_FLOOR_MS,
-    REA_MCP_TOOLS_LIST_BUDGET_MS: 6_000,
-    REA_MCP_FIRST_CATALOG_BUDGET_MS: 21_000,
-    REA_MCP_DOCTOR_DEADLINE_MS: MAX_NODE_TIMER_DELAY_MS,
+    MAGNT_MCP_INITIALIZE_BUDGET_MS: MCP_PHASE_BUDGET_FLOOR_MS,
+    MAGNT_MCP_TOOLS_LIST_BUDGET_MS: 6_000,
+    MAGNT_MCP_FIRST_CATALOG_BUDGET_MS: 21_000,
+    MAGNT_MCP_DOCTOR_DEADLINE_MS: MAX_NODE_TIMER_DELAY_MS,
   });
 });
 
 it.each([
-  ["REA_MCP_INITIALIZE_BUDGET_MS", ""],
-  ["REA_MCP_TOOLS_LIST_BUDGET_MS", "0"],
-  ["REA_MCP_FIRST_CATALOG_BUDGET_MS", "1e3"],
-  ["REA_MCP_DOCTOR_DEADLINE_MS", String(MAX_NODE_TIMER_DELAY_MS + 1)],
+  ["MAGNT_MCP_INITIALIZE_BUDGET_MS", ""],
+  ["MAGNT_MCP_TOOLS_LIST_BUDGET_MS", "0"],
+  ["MAGNT_MCP_FIRST_CATALOG_BUDGET_MS", "1e3"],
+  ["MAGNT_MCP_DOCTOR_DEADLINE_MS", String(MAX_NODE_TIMER_DELAY_MS + 1)],
 ])("rejects invalid %s=%j as a configuration error", (setting, value) => {
   const environment = { [setting]: value };
   const error = expectResultError(parseMcpStartupBudgets(environment));
@@ -68,16 +68,18 @@ it.each([
 
 it("reports both invalid phase budgets alongside a valid override", () => {
   const environment = {
-    REA_MCP_INITIALIZE_BUDGET_MS: "0",
-    REA_MCP_TOOLS_LIST_BUDGET_MS: "6000",
-    REA_MCP_DOCTOR_DEADLINE_MS: "nope",
+    MAGNT_MCP_INITIALIZE_BUDGET_MS: "0",
+    MAGNT_MCP_TOOLS_LIST_BUDGET_MS: "6000",
+    MAGNT_MCP_DOCTOR_DEADLINE_MS: "nope",
   };
   const error = expectResultError(parseMcpStartupBudgets(environment));
   expect(error.settings.map(({ setting }) => setting)).toEqual([
-    "REA_MCP_INITIALIZE_BUDGET_MS",
-    "REA_MCP_DOCTOR_DEADLINE_MS",
+    "MAGNT_MCP_INITIALIZE_BUDGET_MS",
+    "MAGNT_MCP_DOCTOR_DEADLINE_MS",
   ]);
-  expect(error.message).not.toContain(environment.REA_MCP_TOOLS_LIST_BUDGET_MS);
+  expect(error.message).not.toContain(
+    environment.MAGNT_MCP_TOOLS_LIST_BUDGET_MS,
+  );
   expect(() => resolveMcpStartupBudgets(environment)).toThrow(
     ConfigurationError,
   );

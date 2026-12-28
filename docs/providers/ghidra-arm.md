@@ -1,12 +1,12 @@
 # 32-bit ARM ELF analysis through Ghidra
 
-REA analyzes 32-bit ARM ELF with Ghidra. The ARMv7-A hard-float
-`ET_EXEC` lane from [#1745](https://github.com/morluto/rea/issues/1745)
+magnt analyzes 32-bit ARM ELF with Ghidra. The ARMv7-A hard-float
+`ET_EXEC` lane from #1745
 uses a pinned decoder to handle ARM and Thumb-2 interworking.
 
 ## Admission boundary
 
-REA preserves ELF class, byte order, `e_type`, raw `e_flags`, whether the file
+magnt preserves ELF class, byte order, `e_type`, raw `e_flags`, whether the file
 declares a `PT_INTERP` segment inside its bounds, and inspected
 `.ARM.attributes`.
 The supported little-endian ELF32 shapes are:
@@ -35,17 +35,17 @@ those instructions. Elsewhere these declarations still require separate
 verification, as does nonzero `Tag_T2EE_use` everywhere. Big-endian
 and BE8 images, relocatable objects, and conflicting float ABI flags are
 refused. An unexamined attributes declaration
-also prevents admission. REA bounds attributes inspection and refuses
+also prevents admission. magnt bounds attributes inspection and refuses
 declaration ranges that overlap the ELF, section, or program headers.
 The interpreter declaration is a load-shape fact.
-REA performs static analysis of the ELF in a temporary project.
+magnt performs static analysis of the ELF in a temporary project.
 
 ## Pinned import language
 
-For the hard-float ARMv7-A ET_EXEC shape, REA pins `-processor ARM:LE:32:v7` with the default
+For the hard-float ARMv7-A ET_EXEC shape, magnt pins `-processor ARM:LE:32:v7` with the default
 compiler spec and checks the bridge-reported `language_id` after import, the
-same mechanism the DOS lanes use. On a fresh open, an explicit `REA_GHIDRA_LANGUAGE_ID` selects a configured
-profile, with `REA_GHIDRA_COMPILER_SPEC_ID` when supplied. If a target already has
+same mechanism the DOS lanes use. On a fresh open, an explicit `MAGNT_GHIDRA_LANGUAGE_ID` selects a configured
+profile, with `MAGNT_GHIDRA_COMPILER_SPEC_ID` when supplied. If a target already has
 a pinned profile, reopen it to resolve a new profile after changing the
 environment override.
 
@@ -61,7 +61,7 @@ the program passes them in integer registers. Session Evidence says so.
 `npm run verify:ghidra:arm` builds a source-owned freestanding fixture with
 Clang (`arm-linux-gnueabihf`, ARMv7-A, hard float, linked with `lld`)
 containing both an ARM-mode probe and a Thumb-2 interworked probe with fixed
-reviewable encodings, checks REA's ELF interpretation against GNU readelf
+reviewable encodings, checks magnt's ELF interpretation against GNU readelf
 (with the attributes-stripped refusal variant built by `llvm-objcopy`,
 GNU `objcopy` when it can read ARM input, or a built-in ELF section-header
 neutralizer when neither can), asserts the pinned language after import, decodes both
@@ -75,7 +75,7 @@ header variant of the ARMv5TE program. For the ARMv7-A PIE and a hard-float `ET_
 for Cortex-A7, it also requires ARM `sdiv` and Thumb-2 `udiv` to decompile as
 divisions, and `hvc` and `smc` to decode. No third-party binary is analyzed
 and no target code is executed. The build tools can be redirected with
-`REA_ARM_CLANG` and `REA_ARM_READELF`; `REA_ARM_OBJCOPY` is optional and, when
+`MAGNT_ARM_CLANG` and `MAGNT_ARM_READELF`; `MAGNT_ARM_OBJCOPY` is optional and, when
 set, is the only objcopy tried: its failure fails the lane. Without it, the
 objcopy candidate is selected by performing the strip, not by asking for its
 version, so a GNU objcopy built without the ARM target falls through instead of

@@ -96,7 +96,7 @@ export async function inspectMipsSharedReadelf(
   floatAbi,
   run = execute,
 ) {
-  const command = process.env.REA_MIPS_READELF ?? "readelf";
+  const command = process.env.MAGNT_MIPS_READELF ?? "readelf";
   const options = {
     env: { ...process.env, LC_ALL: "C" },
     timeout: 10000,

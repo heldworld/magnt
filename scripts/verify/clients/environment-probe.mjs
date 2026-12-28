@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 
-const selection = process.env.REA_MCP_TOOL_FAMILIES;
+const selection = process.env.MAGNT_MCP_TOOL_FAMILIES;
 const state =
   selection === undefined
     ? "absent"

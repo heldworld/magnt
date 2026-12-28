@@ -291,7 +291,7 @@ describe("test module isolation", () => {
       const errors =
         report.diagnostics?.filter(
           ({ code, severity }) =>
-            code === "rea(no-shared-module-mock)" && severity === "error",
+            code === "magnt(no-shared-module-mock)" && severity === "error",
         ) ?? [];
       expect(errors).toHaveLength(
         4 * probes.filter(({ isolated }) => !isolated).length,

@@ -14,7 +14,7 @@ cliTest.skipIf(process.platform === "win32")(
     execFileSync("mkfifo", [registration], { timeout: 5_000 });
     const result = await cli.run({
       arguments: ["doctor", "--provider", "ida", "--json"],
-      environment: { HOME: root, REA_IDA_MCP_CONFIG: registration },
+      environment: { HOME: root, MAGNT_IDA_MCP_CONFIG: registration },
     });
     expect(result.exitCode, result.stderr).toBe(1);
     expect(result.json).toMatchObject({
@@ -62,7 +62,7 @@ cliTest.skipIf(process.platform !== "darwin").for([true, false])(
     const before = (await readdir(physical)).sort();
     const result = await cli.run({
       arguments: ["doctor", "--provider", "ida", "--json"],
-      environment: { HOME: root, REA_IDA_MCP_CONFIG: registration },
+      environment: { HOME: root, MAGNT_IDA_MCP_CONFIG: registration },
     });
     expect(result.exitCode, result.stderr).toBe(usable ? 0 : 1);
     expect(result.json).toMatchObject({
@@ -149,7 +149,7 @@ cliTest.for([
     await writeFile(path, JSON.stringify(registration));
     const result = await cli.run({
       arguments: ["doctor", "--provider", "ida", "--json"],
-      environment: { HOME: root, REA_IDA_MCP_CONFIG: path },
+      environment: { HOME: root, MAGNT_IDA_MCP_CONFIG: path },
     });
     expect(result.exitCode, result.stderr).toBe(
       constraint === undefined ? 0 : 1,
@@ -175,7 +175,7 @@ cliTest.for([
     if (constraint?.startsWith("timeoutMs") === true) {
       const providers = await cli.run({
         arguments: ["providers", "--json"],
-        environment: { HOME: root, REA_IDA_MCP_CONFIG: path },
+        environment: { HOME: root, MAGNT_IDA_MCP_CONFIG: path },
       });
       expect(providers.exitCode, providers.stderr).toBe(0);
       expect(providers.json).toMatchObject({
@@ -190,7 +190,7 @@ cliTest.for([
                 configuration_details: expect.objectContaining({
                   settings: expect.arrayContaining([
                     expect.objectContaining({
-                      setting: "REA_IDA_MCP_CONFIG",
+                      setting: "MAGNT_IDA_MCP_CONFIG",
                       constraint: expect.stringContaining(constraint),
                     }),
                   ]),

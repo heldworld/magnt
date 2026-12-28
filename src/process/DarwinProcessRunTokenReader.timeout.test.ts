@@ -11,15 +11,15 @@ describe("resolveSwiftcCompileTimeoutMs", () => {
     expect(
       resolveSwiftcCompileTimeoutMs({
         compileTimeoutMs: 12_000,
-        environment: { REA_SWIFTC_COMPILE_TIMEOUT_MS: "300000" },
+        environment: { MAGNT_SWIFTC_COMPILE_TIMEOUT_MS: "300000" },
       }),
     ).toBe(12_000);
   });
 
-  it("reads a valid REA_SWIFTC_COMPILE_TIMEOUT_MS value", () => {
+  it("reads a valid MAGNT_SWIFTC_COMPILE_TIMEOUT_MS value", () => {
     expect(
       resolveSwiftcCompileTimeoutMs({
-        environment: { REA_SWIFTC_COMPILE_TIMEOUT_MS: "300000" },
+        environment: { MAGNT_SWIFTC_COMPILE_TIMEOUT_MS: "300000" },
       }),
     ).toBe(300_000);
   });
@@ -27,7 +27,7 @@ describe("resolveSwiftcCompileTimeoutMs", () => {
   it("falls back to the default for a malformed environment value", () => {
     expect(
       resolveSwiftcCompileTimeoutMs({
-        environment: { REA_SWIFTC_COMPILE_TIMEOUT_MS: "loud" },
+        environment: { MAGNT_SWIFTC_COMPILE_TIMEOUT_MS: "loud" },
       }),
     ).toBe(120_000);
   });

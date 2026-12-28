@@ -237,8 +237,8 @@ export const hopperDeclinedArchitectureReason = (
   architecture: HopperDeclinedArchitecture,
 ): string =>
   architecture === "arm64_32"
-    ? "REA's Hopper adapter has no verified arm64_32 lane."
-    : `REA's Hopper adapter does not admit ${architecture} targets. Select the Ghidra provider instead.`;
+    ? "magnt's Hopper adapter has no verified arm64_32 lane."
+    : `magnt's Hopper adapter does not admit ${architecture} targets. Select the Ghidra provider instead.`;
 
 export const hopperLoaderArgsForTarget = (
   target: BinaryTarget,

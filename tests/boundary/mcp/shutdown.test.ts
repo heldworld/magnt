@@ -44,8 +44,8 @@ it("reports ordinary and retained debugger shutdown failures at their owning bou
     },
     {
       failure: new AggregateError(
-        [new AggregateError([retained], "REA provider cleanup failed")],
-        "REA server cleanup failed",
+        [new AggregateError([retained], "magnt provider cleanup failed")],
+        "magnt server cleanup failed",
       ),
       stderr: [
         `${MCP_SHUTDOWN_FAILED}\n`,

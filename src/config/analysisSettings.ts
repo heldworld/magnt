@@ -45,45 +45,48 @@ import {
 } from "../domain/agentResultBudget.js";
 const environmentSchemas: Readonly<Record<string, z.ZodType<number, string>>> =
   {
-    REA_ARTIFACT_MEMBER_COUNT: artifactMemberCountSchema,
-    REA_ASAR_MAX_HEADER_BYTES: asarMaxHeaderBytesSchema,
-    REA_ASAR_MAX_LISTING_BYTES: asarMaxListingBytesSchema,
-    REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS: ghidraValueFlowCountSchema,
-    REA_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION: ghidraValueFlowCountSchema,
-    REA_GHIDRA_VALUE_FLOW_MAX_EDGES: ghidraValueFlowCountSchema,
-    REA_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS:
+    MAGNT_ARTIFACT_MEMBER_COUNT: artifactMemberCountSchema,
+    MAGNT_ASAR_MAX_HEADER_BYTES: asarMaxHeaderBytesSchema,
+    MAGNT_ASAR_MAX_LISTING_BYTES: asarMaxListingBytesSchema,
+    MAGNT_GHIDRA_VALUE_FLOW_MAX_OPERATIONS: ghidraValueFlowCountSchema,
+    MAGNT_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION:
+      ghidraValueFlowCountSchema,
+    MAGNT_GHIDRA_VALUE_FLOW_MAX_EDGES: ghidraValueFlowCountSchema,
+    MAGNT_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS:
       ghidraInstructionSearchBudgetSchema,
-    REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB: ghidraDecompilePayloadMiBSchema,
-    REA_GHIDRA_STARTUP_TIMEOUT_MS: providerStartupTimeoutSchema,
-    REA_HOPPER_STARTUP_TIMEOUT_MS: providerStartupTimeoutSchema,
-    REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: ghidraDecompileTimeoutSchema,
-    REA_JADX_OPERATION_TIMEOUT_MS: providerStartupTimeoutSchema,
-    REA_REGEX_MATCHING_DEADLINE_MS: regexMatchingDeadlineMsSchema,
-    REA_REGEX_WORKER_HEAP_REQUEST_MIB: regexWorkerHeapRequestMiBSchema,
-    REA_CAPTURE_DECODER_OLD_GENERATION_MIB:
+    MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB: ghidraDecompilePayloadMiBSchema,
+    MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: providerStartupTimeoutSchema,
+    MAGNT_HOPPER_STARTUP_TIMEOUT_MS: providerStartupTimeoutSchema,
+    MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: ghidraDecompileTimeoutSchema,
+    MAGNT_JADX_OPERATION_TIMEOUT_MS: providerStartupTimeoutSchema,
+    MAGNT_REGEX_MATCHING_DEADLINE_MS: regexMatchingDeadlineMsSchema,
+    MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: regexWorkerHeapRequestMiBSchema,
+    MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB:
       captureDecoderOldGenerationMiBSchema,
-    REA_CAPTURE_PACKET_JSON_EXPANSION_BYTES:
+    MAGNT_CAPTURE_PACKET_JSON_EXPANSION_BYTES:
       capturePacketJsonExpansionBytesSchema,
-    REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES:
+    MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES:
       javaScriptMemberMutationAliasStatesSchema,
-    REA_BRIDGE_MAX_REQUEST_BYTES: bridgeMaxRequestBytesSchema,
-    REA_BRIDGE_MAX_REPLY_BYTES: bridgeMaxReplyBytesSchema,
-    REA_DEBUGGER_COMMAND_DEADLINE_MS: debuggerCommandDeadlineMsSchema,
-    REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: debuggerMaxCommandOutputBytesSchema,
-    REA_HOPPER_CALLER_SCAN_BUDGET_MS: providerStartupTimeoutSchema,
-    REA_JEB_MCP_TIMEOUT_MS: providerStartupTimeoutSchema,
-    REA_KUNA_PROJECT_TIMEOUT_MS: providerStartupTimeoutSchema,
-    REA_KUNA_TIMEOUT_MS: providerStartupTimeoutSchema,
-    REA_PWNTOOLS_MAX_INPUT_BYTES: pwntoolsInputBytesSchema,
-    REA_PRODUCER_OUTPUT_BYTES: producerOutputBytesSchema,
-    REA_WINDOWS_CHANGE_TIME_DRIFT_MS: windowsChangeTimeDriftMsSchema,
-    REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: windowsChangeTimeSettlePollMsSchema,
-    REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS:
+    MAGNT_BRIDGE_MAX_REQUEST_BYTES: bridgeMaxRequestBytesSchema,
+    MAGNT_BRIDGE_MAX_REPLY_BYTES: bridgeMaxReplyBytesSchema,
+    MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: debuggerCommandDeadlineMsSchema,
+    MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES:
+      debuggerMaxCommandOutputBytesSchema,
+    MAGNT_HOPPER_CALLER_SCAN_BUDGET_MS: providerStartupTimeoutSchema,
+    MAGNT_JEB_MCP_TIMEOUT_MS: providerStartupTimeoutSchema,
+    MAGNT_KUNA_PROJECT_TIMEOUT_MS: providerStartupTimeoutSchema,
+    MAGNT_KUNA_TIMEOUT_MS: providerStartupTimeoutSchema,
+    MAGNT_PWNTOOLS_MAX_INPUT_BYTES: pwntoolsInputBytesSchema,
+    MAGNT_PRODUCER_OUTPUT_BYTES: producerOutputBytesSchema,
+    MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: windowsChangeTimeDriftMsSchema,
+    MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS:
+      windowsChangeTimeSettlePollMsSchema,
+    MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS:
       windowsChangeTimeSettleMaxPollsSchema,
-    REA_ZSTD_MAX_FRAMES: zstandardMaxFramesSchema,
+    MAGNT_ZSTD_MAX_FRAMES: zstandardMaxFramesSchema,
     ...YARA_SETTING_SEEDS,
-    REA_AGENT_RESULT_BUDGET_BYTES: agentResultBudgetBytesSchema,
-    REA_CLI_RETAINED_EVIDENCE_BYTES: cliRetainedEvidenceBytesSchema,
+    MAGNT_AGENT_RESULT_BUDGET_BYTES: agentResultBudgetBytesSchema,
+    MAGNT_CLI_RETAINED_EVIDENCE_BYTES: cliRetainedEvidenceBytesSchema,
   };
 export const launchAnalysisSetting = (
   id: AnalysisSettingId,

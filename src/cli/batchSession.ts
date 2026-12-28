@@ -43,7 +43,7 @@ export const runBatchSession = async (input: {
       ...input.environment,
       ...(options.provider === undefined
         ? {}
-        : { REA_ANALYSIS_PROVIDER: options.provider }),
+        : { MAGNT_ANALYSIS_PROVIDER: options.provider }),
     },
     HOST_PLATFORM.platform,
   );

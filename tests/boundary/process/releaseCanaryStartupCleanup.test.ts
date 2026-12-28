@@ -12,11 +12,6 @@ processTest.for([
     args: ["staged-package.tgz", "1.2.3"],
     prefix: "rea-release-rehearsal-",
   },
-  {
-    script: "scripts/verify-published-package.mjs",
-    args: ["1.2.3"],
-    prefix: "rea-published-canary-",
-  },
 ])(
   "removes the canary workspace when $script cannot start its command owner",
   async ({ script, args, prefix }, { processes }) => {

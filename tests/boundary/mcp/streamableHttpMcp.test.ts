@@ -54,7 +54,7 @@ const expectIdentity = async ({
   });
 };
 
-describe("rea mcp --http", () => {
+describe("magnt mcp --http", () => {
   processTest(
     "keeps hot/cold visibility within its HTTP session and refreshes named contracts",
     async ({ processes }) => {
@@ -62,7 +62,7 @@ describe("rea mcp --http", () => {
         processes,
         ["mcp", "--http", "--port", "0"],
         {
-          REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+          MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
         },
       );
       const listenerExit = once(started.child, "exit");

@@ -563,7 +563,7 @@ export class GhidraProvider implements AnalysisProviderCandidate {
           classifyProviderFailure(
             cause,
             ghidraFileDialect("resolve_analysis_profile", {
-              setting: "REA_GHIDRA_LANGUAGE_ID",
+              setting: "MAGNT_GHIDRA_LANGUAGE_ID",
             }),
           ),
         );
@@ -647,7 +647,7 @@ export class GhidraProvider implements AnalysisProviderCandidate {
           {
             settings: [
               {
-                setting: "REA_GHIDRA_CHECKPOINT_DIR",
+                setting: "MAGNT_GHIDRA_CHECKPOINT_DIR",
                 constraint:
                   "Select a stock native import on Linux/macOS, or unset this setting for the existing ephemeral workflow.",
               },
@@ -860,14 +860,14 @@ const existingProjectUnsupported = (
 ): ConfigurationError => {
   const constraint = debugCompanion
     ? "Existing-project mode opens a saved Ghidra program with -process -noanalysis and does not import or analyze a dsym_path companion"
-    : "Existing-project mode supports native ELF/PE/Mach-O programs on POSIX without fresh-import loader preparation or pinned language overrides; unset REA_GHIDRA_PROJECT_PATH to use fresh import for this target/host.";
+    : "Existing-project mode supports native ELF/PE/Mach-O programs on POSIX without fresh-import loader preparation or pinned language overrides; unset MAGNT_GHIDRA_PROJECT_PATH to use fresh import for this target/host.";
   return new ConfigurationError(constraint, {
-    settings: [{ setting: "REA_GHIDRA_PROJECT_PATH", constraint }],
+    settings: [{ setting: "MAGNT_GHIDRA_PROJECT_PATH", constraint }],
     ...(debugCompanion
       ? {
           related: { parameters: ["dsym_path"] },
           remediationAction:
-            "Unset REA_GHIDRA_PROJECT_PATH (and REA_GHIDRA_PROGRAM_NAME if set) to run a fresh Ghidra import with dsym_path, or omit dsym_path to inspect the saved Ghidra project as-is.",
+            "Unset MAGNT_GHIDRA_PROJECT_PATH (and MAGNT_GHIDRA_PROGRAM_NAME if set) to run a fresh Ghidra import with dsym_path, or omit dsym_path to inspect the saved Ghidra project as-is.",
         }
       : {}),
   });
@@ -882,7 +882,7 @@ const inspectWindowsP0TargetSupport = (
       status: "unsupported",
       code: "target_format_unsupported",
       reason:
-        "Windows Ghidra P0 does not admit ELF targets. For a Linux import, run REA and Ghidra inside WSL2 or on a supported Linux host. See https://github.com/morluto/rea/blob/main/docs/providers/windows-ghidra-p0.md#elf-targets-on-windows.",
+        "Windows Ghidra P0 does not admit ELF targets. For a Linux import, run magnt and Ghidra inside WSL2 or on a supported Linux host. See https://github.com/heldworld/rea/blob/main/docs/providers/windows-ghidra-p0.md#elf-targets-on-windows.",
       diagnostics,
     };
   if (target.format === "raw-binary" && target.architecture === "6502")

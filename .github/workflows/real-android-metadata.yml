@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       verify_arm:
-        description: Exercise the REA CLI and MCP on native arm64 runners
+        description: Exercise the magnt CLI and MCP on native arm64 runners
         type: boolean
         default: false
       verify_x64: &verify-x64
@@ -60,7 +60,6 @@ jobs:
         include:
           - { os: ubuntu-24.04, architecture: x64, jdk: JAVA_HOME_21_X64 }
           - { os: ubuntu-24.04-arm, architecture: arm64, jdk: JAVA_HOME_21_X64 }
-          - { os: macos-15, architecture: arm64, jdk: JAVA_HOME_21_arm64 }
           - { os: windows-2025, architecture: x64, jdk: JAVA_HOME_21_X64 }
           - {
               os: windows-11-arm,
@@ -71,7 +70,7 @@ jobs:
     defaults: &android-defaults
       run:
         shell: bash
-    env:
+    env: &android-env
       EXPECTED_ARCH: ${{ matrix.architecture }}
       JDK_ARCH: ${{ matrix.architecture }}
       JDK_VARIABLE: ${{ matrix.jdk }}
@@ -121,11 +120,11 @@ jobs:
             apk="$android_root/ApiDemos-debug.apk"
             if [[ "$RUNNER_OS" == Windows ]]; then
               echo "JAVA_HOME=$(cygpath -w "$JAVA_HOME")" >> "$GITHUB_ENV"
-              echo "REA_JADX_MCP_JAR=$(cygpath -w "$jar")" >> "$GITHUB_ENV"
-              echo "REA_ANDROID_TEST_APK=$(cygpath -w "$apk")" >> "$GITHUB_ENV"
+              echo "MAGNT_JADX_MCP_JAR=$(cygpath -w "$jar")" >> "$GITHUB_ENV"
+              echo "MAGNT_ANDROID_TEST_APK=$(cygpath -w "$apk")" >> "$GITHUB_ENV"
             else
-              echo "REA_JADX_MCP_JAR=$jar" >> "$GITHUB_ENV"
-              echo "REA_ANDROID_TEST_APK=$apk" >> "$GITHUB_ENV"
+              echo "MAGNT_JADX_MCP_JAR=$jar" >> "$GITHUB_ENV"
+              echo "MAGNT_ANDROID_TEST_APK=$apk" >> "$GITHUB_ENV"
             fi
           fi
           mkdir -p "$classes"
@@ -153,7 +152,7 @@ jobs:
             | tee "$android_root/external-references.log"
           grep -F 'EXTERNAL_REFERENCE_REGRESSION_PASS prototypes=2 using_nodes=3 sites=4' \
             "$android_root/external-references.log"
-      - name: Prepare REA for the selected hosts
+      - name: Prepare magnt for the selected hosts
         if: env.VERIFY_REA == 'true'
         run: |
           git sparse-checkout disable
@@ -174,6 +173,21 @@ jobs:
         run: |
           npm run compile
           node scripts/run-exact-tests.mjs run tests/acceptance/apkSignatureViewsCliMcp.test.ts
+
+  android-metadata-macos:
+    needs: windows-native
+    if: >-
+      ${{ !cancelled() && (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full')) && (!inputs.verify_additional_x64 || inputs.verify_arm || inputs.verify_x64) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ ((inputs.verify_arm && matrix.architecture == 'arm64') || (inputs.verify_x64 && matrix.architecture == 'x64')) && 30 || 10 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, architecture: arm64, jdk: JAVA_HOME_21_arm64 }
+    defaults: *android-defaults
+    env: *android-env
+    steps: *android-steps
 
   android-additional-x64:
     needs: windows-native

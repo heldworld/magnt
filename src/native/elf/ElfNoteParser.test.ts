@@ -777,7 +777,7 @@ it("reports missing note tables without claiming notes never existed", async () 
 });
 
 it("diagnoses incomplete note framing at the entry limit", async () => {
-  const note = elfNote("REA", 9, Buffer.from([1]));
+  const note = elfNote("magnt", 9, Buffer.from([1]));
   const truncatedName = Buffer.from(note);
   truncatedName.writeUInt32LE(16);
   const truncatedDescriptor = Buffer.from(note);

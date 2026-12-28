@@ -18,4 +18,4 @@ plutil -lint "$out/archive.xml" "$out/little-endian.plist" "$out/big-endian.plis
 
 Only the UTF-8 XML source capture is committed. The tests encode its same text
 as UTF-16 so no compiled binaries or binary fixtures are committed. This is
-format/filesystem verification; no archived classes are instantiated by REA.
+format/filesystem verification; no archived classes are instantiated by magnt.

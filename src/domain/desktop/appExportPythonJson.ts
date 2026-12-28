@@ -16,7 +16,7 @@ JSON_ATOMS = {"true": True, "false": False, "null": None}
 
 
 def _deeper_than(root, limit: int) -> bool:
-    """Whether a parsed JSON value nests deeper than a limit, as REA checks it: a value's depth is the number of
+    """Whether a parsed JSON value nests deeper than a limit, as magnt checks it: a value's depth is the number of
     iterators open above it, one per nesting level, so no child list is copied."""
     levels = [iter((root,))]
     while levels:
@@ -153,7 +153,7 @@ def _read_json(text: str, build: bool = True):
 
 
 def _json_view(text: str, size: int):
-    """A JSON text's format and view, or why it has none, as REA reads it; None when it is not JSON. Text over the
+    """A JSON text's format and view, or why it has none, as magnt reads it; None when it is not JSON. Text over the
     parsed-view limit is told apart without building its value."""
     if size > MAX_PARSED_BYTES:
         valid = _read_json(text, build=False) is not _INVALID_JSON

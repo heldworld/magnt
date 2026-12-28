@@ -23,7 +23,7 @@ it.skipIf(process.platform === "win32")(
       const launcher = join(directory, "ghidraRun");
       await writeFile(
         launcher,
-        '#!/bin/sh\nprintf "launched\\n" >> "$REA_PATH_TEST_MARKER"\n',
+        '#!/bin/sh\nprintf "launched\\n" >> "$MAGNT_PATH_TEST_MARKER"\n',
         { mode: 0o700 },
       );
       await writeFile(join(directory, "support/analyzeHeadless"), "", {
@@ -46,7 +46,7 @@ it.skipIf(process.platform === "win32")(
       ...process.env,
       JAVA_HOME: join(root, "missing-jdk"),
       GHIDRA_INSTALL_DIR: undefined,
-      REA_PATH_TEST_MARKER: marker,
+      MAGNT_PATH_TEST_MARKER: marker,
     };
     for (const path of paths.slice(0, 4))
       await execute("ghidra", [], {

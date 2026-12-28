@@ -70,7 +70,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform)).for([
       environment: {
         JAVA_HOME: jdk,
         GHIDRA_INSTALL_DIR: install,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.exitCode, `${result.stdout}\n${result.stderr}`).toBe(1);
@@ -140,7 +140,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       `#!${process.execPath}
 const fs = require("node:fs");
 process.on("SIGTERM", () => {});
-fs.writeFileSync(${JSON.stringify(`${started}.tmp`)}, JSON.stringify({ pid: process.pid, runId: process.env.REA_PROCESS_RUN_ID }));
+fs.writeFileSync(${JSON.stringify(`${started}.tmp`)}, JSON.stringify({ pid: process.pid, runId: process.env.MAGNT_PROCESS_RUN_ID }));
 fs.renameSync(${JSON.stringify(`${started}.tmp`)}, ${JSON.stringify(started)});
 setInterval(() => { if (fs.existsSync(${JSON.stringify(release)})) process.exit(0); }, 50);
 setTimeout(() => process.exit(92), ${testWaitDeadline()});
@@ -173,7 +173,7 @@ setTimeout(() => process.exit(92), ${testWaitDeadline()});
         environment: {
           JAVA_HOME: jdk,
           GHIDRA_INSTALL_DIR: install,
-          REA_LOG_LEVEL: "silent",
+          MAGNT_LOG_LEVEL: "silent",
         },
       });
       expect(result.exitCode, `${result.stdout}\n${result.stderr}`).toBe(1);
@@ -251,7 +251,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       environment: {
         PATH: ["", bin].join(delimiter),
         JAVA_HOME: join(root, "missing-jdk"),
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.exitCode, `${result.stdout}\n${result.stderr}`).toBe(1);

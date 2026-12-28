@@ -63,7 +63,7 @@ describe("screen_judge checks", () => {
     if (!parsed.ok) expect(parsed.error).toContain(message);
   });
 
-  it("leaves a screen judge undecided in REA's evaluator, which reads no screen", () => {
+  it("leaves a screen judge undecided in magnt's evaluator, which reads no screen", () => {
     const parsed = parse({});
     if (!parsed.ok) throw new Error(parsed.error);
     const [outcome] = evaluateTaskChecks(parsed.value.checks, new Map());

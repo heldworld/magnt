@@ -78,7 +78,7 @@ processTest.skipIf(process.platform === "win32")(
     await writeFile(
       join(candidate, "package.json"),
       JSON.stringify({
-        name: "rea-agents",
+        name: "magnt",
         version,
         type: "module",
         files: ["scripts"],
@@ -94,14 +94,14 @@ processTest.skipIf(process.platform === "win32")(
       JSON.stringify(snapshot),
     );
     await writeFile(
-      join(candidate, "scripts/rea.mjs"),
+      join(candidate, "scripts/magnt.mjs"),
       `
 import { fileURLToPath } from "node:url";
 if (process.argv[2] === "mcp") {
   process.argv[2] = fileURLToPath(new URL("./reply.json", import.meta.url));
   await import("./replay.mjs");
 } else if (["--help", "--llms"].includes(process.argv[2])) {
-  console.log("REA fixture CLI");
+  console.log("magnt fixture CLI");
 } else { process.exitCode = 1; }
 `,
     );
@@ -148,7 +148,7 @@ if (process.argv[2] === "mcp") {
     expect(successful.exitCode, successful.stderr).toBe(0);
     const result = JSON.parse(successful.stdout);
     expect(result).toMatchObject({
-      package: "rea-agents",
+      package: "magnt",
       version,
       source: tarball,
       mcpTools: snapshot.tools.tools.length,
@@ -168,7 +168,7 @@ if (process.argv[2] === "mcp") {
     expect(drifted.exitCode).toBe(1);
     expect(drifted.stderr).toContain("invalid canonical tool catalog");
     for (const identity of [
-      { name: "rea-agents", version: "0.0.0" },
+      { name: "magnt", version: "0.0.0" },
       { name: "unexpected-package", version },
     ]) {
       await writeFile(
@@ -178,7 +178,7 @@ if (process.argv[2] === "mcp") {
       const mismatched = await invoke(await pack());
       expect(mismatched.exitCode).toBe(1);
       expect(mismatched.stderr).toContain(
-        `Installed package identity is ${identity.name}@${identity.version}, expected rea-agents@${version}`,
+        `Installed package identity is ${identity.name}@${identity.version}, expected magnt@${version}`,
       );
     }
   },

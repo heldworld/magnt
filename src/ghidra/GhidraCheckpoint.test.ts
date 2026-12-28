@@ -449,7 +449,7 @@ it.skipIf(process.platform === "win32").each([
     ).rejects.toMatchObject({
       settings: [
         {
-          setting: "REA_GHIDRA_CHECKPOINT_DIR",
+          setting: "MAGNT_GHIDRA_CHECKPOINT_DIR",
           constraint: expect.stringContaining(`lease ${race.kind}`),
         },
       ],
@@ -525,7 +525,7 @@ it.skipIf(process.platform === "win32").each([
       wait ?? { waitMs: 30_000, source: "default" },
     );
     expect(String(busy)).toContain(
-      `REA_GHIDRA_CHECKPOINT_SAVE_WAIT_MS is ${String(waitMs ?? 30_000)} ms (source ${waitMs === undefined ? "default" : "launch environment"}; default 30000, floor 50, maximum 600000)`,
+      `MAGNT_GHIDRA_CHECKPOINT_SAVE_WAIT_MS is ${String(waitMs ?? 30_000)} ms (source ${waitMs === undefined ? "default" : "launch environment"}; default 30000, floor 50, maximum 600000)`,
     );
     expect(session.hasResources).toBe(false);
   },
@@ -633,7 +633,7 @@ it.skipIf(process.platform === "win32")(
         _tag: "ConfigurationError",
         settings: [
           {
-            setting: "REA_GHIDRA_CHECKPOINT_DIR",
+            setting: "MAGNT_GHIDRA_CHECKPOINT_DIR",
             constraint: "the manifest is malformed",
           },
         ],
@@ -977,7 +977,7 @@ it.skipIf(process.platform === "win32")(
     expect(rejected).toMatchObject({
       settings: [
         {
-          setting: "REA_GHIDRA_CHECKPOINT_DIR",
+          setting: "MAGNT_GHIDRA_CHECKPOINT_DIR",
           constraint: expect.stringContaining("lease directory_close"),
         },
       ],
@@ -1044,7 +1044,7 @@ it.skipIf(process.platform === "win32")(
     expect(rejected).toMatchObject({
       settings: [
         {
-          setting: "REA_GHIDRA_CHECKPOINT_DIR",
+          setting: "MAGNT_GHIDRA_CHECKPOINT_DIR",
           constraint: expect.stringContaining("lease owner_unverified"),
         },
       ],

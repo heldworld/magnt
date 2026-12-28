@@ -101,7 +101,7 @@ const fixture = async (
     throw new Error(`Unexpected ADB fixture command: ${JSON.stringify(args)}`);
   });
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: binary },
+    environment: { MAGNT_ADB_PATH: binary },
     ...(createRuntimeRoot === undefined ? {} : { createRuntimeRoot }),
   });
   onTestFinished(() => provider.close());
@@ -174,7 +174,7 @@ test("closes retained snapshot handles before removing their runtime root", asyn
   const runtime = await PrivateRuntimeRoot.create({ prefix: "rea-adb-order-" });
   runtimePath = runtime.path;
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: join(f.root, "adb") },
+    environment: { MAGNT_ADB_PATH: join(f.root, "adb") },
     createRuntimeRoot: async () => ({
       path: runtime.path,
       close: async () => {
@@ -267,7 +267,7 @@ test("retries the same retained snapshot owner before removing its root", async 
   });
 
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: join(f.root, "adb") },
+    environment: { MAGNT_ADB_PATH: join(f.root, "adb") },
     createRuntimeRoot: async () => ({
       path: runtime.path,
       close: async () => {
@@ -813,7 +813,7 @@ test("retains the push input workspace until unfinished command cleanup succeeds
   });
 
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: join(f.root, "adb") },
+    environment: { MAGNT_ADB_PATH: join(f.root, "adb") },
     createRuntimeRoot: async () => ({
       path: runtime.path,
       close: async () => {
@@ -1001,7 +1001,7 @@ test("retains the install APK workspace until unfinished command cleanup succeed
   });
 
   const provider = new AdbProvider({
-    environment: { REA_ADB_PATH: join(f.root, "adb") },
+    environment: { MAGNT_ADB_PATH: join(f.root, "adb") },
     createRuntimeRoot: async () => ({
       path: runtime.path,
       close: async () => {

@@ -32,15 +32,15 @@ import {
 } from "./fixtures/solidity/compiler-artifacts.mjs";
 import { EVMOLE_PROVIDER_IDENTITY } from "../dist/evm/EvmoleProviderIdentity.js";
 
-const modulePath = process.env.REA_VERIFY_SOLC_MODULE;
+const modulePath = process.env.MAGNT_VERIFY_SOLC_MODULE;
 if (!isAbsolute(modulePath ?? ""))
   throw new Error(
-    "Select unchanged solc 0.8.30 with absolute REA_VERIFY_SOLC_MODULE; this verifier compiles its own fixture only.",
+    "Select unchanged solc 0.8.30 with absolute MAGNT_VERIFY_SOLC_MODULE; this verifier compiles its own fixture only.",
   );
 const { linked, unlinked, failedCompile } =
   await createSolcFixtureOutputs(modulePath);
 const entrypoint =
-  process.argv[2] ?? fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  process.argv[2] ?? fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const commands = await createVerifierCommands();
 const run = createVerifierRun();
 const environment = Object.fromEntries(
@@ -568,7 +568,7 @@ try {
       assert.equal(output.diagnosticTruncated, undefined);
       for (const line of output.stderr.text.split("\n").filter(Boolean)) {
         const log = JSON.parse(line);
-        assert.equal(log.application, "rea");
+        assert.equal(log.application, "magnt");
         assert.equal(log.mode, "cli");
         assert.equal(typeof log.level, "number");
       }

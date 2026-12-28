@@ -1454,7 +1454,7 @@ const comparisonEvidence = (
     unknownTarget("derived-from-linked-evidence"),
     {
       id: "rea-function-comparison",
-      name: "REA function comparison",
+      name: "magnt function comparison",
       version: "1",
     },
     {
@@ -1608,7 +1608,7 @@ describe("normalized view static/runtime consumer", () => {
       unknownTarget("derived-from-linked-evidence"),
       {
         id: "rea-process",
-        name: "REA deterministic process harness",
+        name: "magnt deterministic process harness",
         version: "3",
       },
       {

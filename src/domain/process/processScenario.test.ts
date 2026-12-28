@@ -29,7 +29,7 @@ it("advertises the same unsupported PTY environment name as runtime admission", 
       NORMAL_CAPTURE_KEY: "control",
     }),
   ).toBe(true);
-  expect(validate({ REA_PROCESS_RUN_ID: "reserved" })).toBe(false);
+  expect(validate({ MAGNT_PROCESS_RUN_ID: "reserved" })).toBe(false);
   for (const name of ["", "A=B", "A\0B"]) {
     const environment = { [name]: "value" };
     expect(validate(environment), name).toBe(false);
@@ -39,8 +39,8 @@ it("advertises the same unsupported PTY environment name as runtime admission", 
     ).toBe(false);
   }
   for (const name of [
-    "REA_PROCESS_RUN_ID_2",
-    "REA_PROCESS_RUN",
+    "MAGNT_PROCESS_RUN_ID_2",
+    "MAGNT_PROCESS_RUN",
     "XREA_PROCESS_RUN_ID",
   ]) {
     expect(validate({ [name]: "value" }), name).toBe(true);

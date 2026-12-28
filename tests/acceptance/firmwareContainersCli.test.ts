@@ -96,7 +96,7 @@ cliTest.for(cases)(
         .map((row) => row.logical_path),
     ).toEqual(Object.keys(regions));
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
     });
     await callOk(call, "open_binary", { path: source });
     try {

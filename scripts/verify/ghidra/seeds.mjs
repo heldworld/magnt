@@ -59,7 +59,7 @@ await withVerifierFixture(workspaceFixture, async () => {
     "ReaSeedRegressionProbe.java",
     seeds,
   ]);
-  assert.ok(output.includes("REA_SEED_REGRESSION_OK "), output);
+  assert.ok(output.includes("MAGNT_SEED_REGRESSION_OK "), output);
 
   const analyzer = "Decompiler Switch Analysis";
   const validAnalyzersPath = join(workspace, "disabled-valid.txt");
@@ -72,9 +72,9 @@ await withVerifierFixture(workspaceFixture, async () => {
     "ReaAnalyzerOptionsRegressionProbe.java",
     analyzer,
   ]);
-  assert.ok(disabled.includes("REA_ANALYZER_OPTIONS_PROBE_ENTER"), disabled);
+  assert.ok(disabled.includes("MAGNT_ANALYZER_OPTIONS_PROBE_ENTER"), disabled);
   assert.ok(
-    disabled.includes(`REA_ANALYZER_OPTIONS_DISABLED_OK ${analyzer}`),
+    disabled.includes(`MAGNT_ANALYZER_OPTIONS_DISABLED_OK ${analyzer}`),
     disabled,
   );
 
@@ -89,7 +89,7 @@ await withVerifierFixture(workspaceFixture, async () => {
     { analyze: true },
   );
   assert.ok(
-    seededOnly.includes(`REA_ANALYZER_RUN ${seededAnalyzer}=true`),
+    seededOnly.includes(`MAGNT_ANALYZER_RUN ${seededAnalyzer}=true`),
     seededOnly,
   );
   const seededDisabled = await runHeadless(
@@ -104,9 +104,9 @@ await withVerifierFixture(workspaceFixture, async () => {
     ],
     { analyze: true },
   );
-  assert.ok(seededDisabled.includes("REA seeds applied: "), seededDisabled);
+  assert.ok(seededDisabled.includes("magnt seeds applied: "), seededDisabled);
   assert.ok(
-    seededDisabled.includes(`REA_ANALYZER_RUN ${seededAnalyzer}=false`),
+    seededDisabled.includes(`MAGNT_ANALYZER_RUN ${seededAnalyzer}=false`),
     seededDisabled,
   );
 
@@ -134,12 +134,12 @@ await withVerifierFixture(workspaceFixture, async () => {
     ],
   );
   assert.ok(
-    notApplicable.includes("REA_ANALYZER_OPTIONS_PROBE_ENTER"),
+    notApplicable.includes("MAGNT_ANALYZER_OPTIONS_PROBE_ENTER"),
     notApplicable,
   );
   assert.ok(
     notApplicable.includes(
-      `REA_ANALYZER_OPTIONS_REPORT ${JSON.stringify({
+      `MAGNT_ANALYZER_OPTIONS_REPORT ${JSON.stringify({
         format: "rea-ghidra-disabled-analyzers-v1",
         analyzers: [
           { name: analyzer, status: "disabled" },
@@ -151,7 +151,7 @@ await withVerifierFixture(workspaceFixture, async () => {
     notApplicable,
   );
 
-  const unknownAnalyzer = "REA Unknown Analyzer";
+  const unknownAnalyzer = "magnt Unknown Analyzer";
   const unknownAnalyzersPath = join(workspace, "disabled-unknown.txt");
   await writeFile(unknownAnalyzersPath, `${analyzer}\n${unknownAnalyzer}\n`);
   const rejected = await runHeadless(target, "analyzer-regression-unknown", [
@@ -164,8 +164,8 @@ await withVerifierFixture(workspaceFixture, async () => {
   ]);
   assert.ok(
     rejected.includes(
-      `REA setting rejected: ${JSON.stringify({
-        setting: "REA_GHIDRA_DISABLED_ANALYZERS",
+      `magnt setting rejected: ${JSON.stringify({
+        setting: "MAGNT_GHIDRA_DISABLED_ANALYZERS",
         constraint: `names ${unknownAnalyzer}, which is not an analyzer in this Ghidra installation`,
       })}`,
     ),
@@ -175,8 +175,8 @@ await withVerifierFixture(workspaceFixture, async () => {
     rejected.includes("Processing aborted as a result of pre-script."),
     rejected,
   );
-  assert.ok(!rejected.includes("REA_ANALYZER_OPTIONS_PROBE_ENTER"), rejected);
-  assert.ok(!rejected.includes("REA_ANALYZER_OPTIONS_DISABLED_OK"), rejected);
+  assert.ok(!rejected.includes("MAGNT_ANALYZER_OPTIONS_PROBE_ENTER"), rejected);
+  assert.ok(!rejected.includes("MAGNT_ANALYZER_OPTIONS_DISABLED_OK"), rejected);
 
   const emptyPath = join(workspace, "disabled-empty.txt");
   await writeFile(emptyPath, "   \n\n");
@@ -205,8 +205,8 @@ await withVerifierFixture(workspaceFixture, async () => {
       invalid.includes("Processing aborted as a result of pre-script."),
       invalid,
     );
-    assert.ok(!invalid.includes("REA_ANALYZER_OPTIONS_PROBE_ENTER"), invalid);
-    assert.ok(!invalid.includes("REA_ANALYZER_OPTIONS_DISABLED_OK"), invalid);
+    assert.ok(!invalid.includes("MAGNT_ANALYZER_OPTIONS_PROBE_ENTER"), invalid);
+    assert.ok(!invalid.includes("MAGNT_ANALYZER_OPTIONS_DISABLED_OK"), invalid);
   }
 
   const timeout = {
@@ -217,7 +217,7 @@ await withVerifierFixture(workspaceFixture, async () => {
   const optionPath = `${timeout.analyzer}.${timeout.option}`;
   const notRegistered = {
     analyzer: formatSpecificAnalyzer,
-    option: "REA Unregistered Option",
+    option: "magnt Unregistered Option",
     value: true,
   };
   const optionsFile = async (name, options) => {
@@ -239,7 +239,7 @@ await withVerifierFixture(workspaceFixture, async () => {
   ]);
   assert.ok(
     applied.includes(
-      `REA_ANALYZER_SUB_OPTION_REPORT ${JSON.stringify({
+      `MAGNT_ANALYZER_SUB_OPTION_REPORT ${JSON.stringify({
         format: "rea-ghidra-analyzer-options-v1",
         options: [
           {
@@ -260,7 +260,7 @@ await withVerifierFixture(workspaceFixture, async () => {
     "ReaGhidraAnalyzerOptions.java",
     await optionsFile("analyzer-options-refused.json", [
       timeout,
-      { analyzer, option: "REA Unknown Option", value: 1 },
+      { analyzer, option: "magnt Unknown Option", value: 1 },
     ]),
     "-postScript",
     "ReaAnalyzerSubOptionRegressionProbe.java",
@@ -269,9 +269,9 @@ await withVerifierFixture(workspaceFixture, async () => {
   ]);
   assert.ok(
     refused.includes(
-      `REA setting rejected: ${JSON.stringify({
-        setting: "REA_GHIDRA_ANALYZER_OPTIONS",
-        constraint: `names option "REA Unknown Option" of ${analyzer}, which Ghidra did not register for this program`,
+      `magnt setting rejected: ${JSON.stringify({
+        setting: "MAGNT_GHIDRA_ANALYZER_OPTIONS",
+        constraint: `names option "magnt Unknown Option" of ${analyzer}, which Ghidra did not register for this program`,
       })}`,
     ),
     refused,
@@ -280,7 +280,7 @@ await withVerifierFixture(workspaceFixture, async () => {
     refused.includes("Processing aborted as a result of pre-script."),
     refused,
   );
-  assert.ok(!refused.includes("REA_ANALYZER_SUB_OPTION_OK"), refused);
+  assert.ok(!refused.includes("MAGNT_ANALYZER_SUB_OPTION_OK"), refused);
 
   const atomic = await runHeadless(target, "analyzer-sub-option-atomic", [
     "-postScript",
@@ -290,7 +290,7 @@ await withVerifierFixture(workspaceFixture, async () => {
     "60",
   ]);
   assert.ok(
-    atomic.includes(`REA_ANALYZER_SUB_OPTION_UNCHANGED ${optionPath}=60`),
+    atomic.includes(`MAGNT_ANALYZER_SUB_OPTION_UNCHANGED ${optionPath}=60`),
     atomic,
   );
 
@@ -303,7 +303,7 @@ await withVerifierFixture(workspaceFixture, async () => {
   ]);
   const refusalLine = long
     .split("\n")
-    .find((line) => line.includes("REA setting rejected: "));
+    .find((line) => line.includes("magnt setting rejected: "));
   assert.ok(refusalLine !== undefined, long);
   assert.ok(refusalLine.length <= 4096, refusalLine);
   assert.ok(refusalLine.includes("(2050 characters)"), refusalLine);

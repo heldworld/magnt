@@ -17,7 +17,7 @@ export class StructuredContentMcpClient extends OwnedMcpClient {
   readonly #toolResult: StandardSchemaV1<unknown, CallToolResult> = {
     "~standard": {
       version: 1,
-      vendor: "rea-mcp-structured-content",
+      vendor: "magnt-mcp-structured-content",
       validate: (input) => {
         const parsed = this._wireCodec().validateResult("tools/call", input);
         if (!parsed.ok)

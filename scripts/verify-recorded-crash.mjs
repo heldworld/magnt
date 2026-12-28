@@ -22,13 +22,13 @@ import { historicalPidTraceContract } from "./verify/recorded-crash/trace-policy
 const environment = Object.fromEntries(
   Object.entries(process.env).filter(([, value]) => typeof value === "string"),
 );
-environment.REA_PWNDBG_GDB ??= "/usr/bin/gdb";
+environment.MAGNT_PWNDBG_GDB ??= "/usr/bin/gdb";
 for (const key of [
-  "REA_PWNTOOLS_PYTHON",
-  "REA_PWNDBG_GDB",
-  "REA_PWNDBG_GDBINIT",
-  "REA_PWNDBG_VENV_PATH",
-  "REA_VERIFY_STRACE_COMMAND",
+  "MAGNT_PWNTOOLS_PYTHON",
+  "MAGNT_PWNDBG_GDB",
+  "MAGNT_PWNDBG_GDBINIT",
+  "MAGNT_PWNDBG_VENV_PATH",
+  "MAGNT_VERIFY_STRACE_COMMAND",
 ])
   if (!isAbsolute(environment[key] ?? ""))
     throw new Error(
@@ -37,11 +37,11 @@ for (const key of [
 if (process.platform !== "linux" || process.arch !== "x64")
   throw new Error("verify:recorded:crash requires Linux x64.");
 const run = createVerifierRun();
-environment.REA_PROCESS_RUN_ID = run.run_id;
+environment.MAGNT_PROCESS_RUN_ID = run.run_id;
 const root = await VerifierFixture.open({ prefix: "rea-core-verifier-" });
 const options = { root: root.path, environment, runId: run.run_id };
 const entrypoint =
-  process.argv[2] ?? fileURLToPath(new URL("./rea.mjs", import.meta.url));
+  process.argv[2] ?? fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const failures = [];
 let sentinel;
 let verifier;
@@ -51,8 +51,8 @@ let catalogTools;
 try {
   for (const [command, args] of [
     ["gcc", ["--version"]],
-    [environment.REA_PWNDBG_GDB, ["--version"]],
-    [environment.REA_VERIFY_STRACE_COMMAND, ["-V"]],
+    [environment.MAGNT_PWNDBG_GDB, ["--version"]],
+    [environment.MAGNT_VERIFY_STRACE_COMMAND, ["-V"]],
   ]) {
     try {
       await fixtureCommand(command, args, options);
@@ -71,7 +71,7 @@ try {
   assert.ok(Number.isSafeInteger(pidMaximum) && pidMaximum < unlistedPid);
   const fixtures = JSON.parse(
     await fixtureCommand(
-      environment.REA_PWNTOOLS_PYTHON,
+      environment.MAGNT_PWNTOOLS_PYTHON,
       [
         "-I",
         fileURLToPath(
@@ -290,16 +290,16 @@ try {
     cases++;
   }
   for (const [name, changes] of [
-    ["missing", { REA_PWNDBG_GDBINIT: join(root.path, "missing-plugin.py") }],
+    ["missing", { MAGNT_PWNDBG_GDBINIT: join(root.path, "missing-plugin.py") }],
     [
       "wrong-profile",
-      { REA_PWNDBG_GDBINIT: join(root.path, "wrong-profile.py") },
+      { MAGNT_PWNDBG_GDBINIT: join(root.path, "wrong-profile.py") },
     ],
   ]) {
     if (name === "wrong-profile") {
       await writeFile(
-        changes.REA_PWNDBG_GDBINIT,
-        `from pathlib import Path\nentry = ${JSON.stringify(environment.REA_PWNDBG_GDBINIT)}\nexec(compile(Path(entry).read_bytes(), entry, 'exec'), {'__name__': '__main__', '__file__': entry})\nimport pwndbg.lib.version\npwndbg.lib.version.__version__ = '0.0.0-source-owned'\n`,
+        changes.MAGNT_PWNDBG_GDBINIT,
+        `from pathlib import Path\nentry = ${JSON.stringify(environment.MAGNT_PWNDBG_GDBINIT)}\nexec(compile(Path(entry).read_bytes(), entry, 'exec'), {'__name__': '__main__', '__file__': entry})\nimport pwndbg.lib.version\npwndbg.lib.version.__version__ = '0.0.0-source-owned'\n`,
       );
     }
     const session = await connectRecordedCrash({
@@ -314,7 +314,7 @@ try {
       });
       assert.ok(
         JSON.stringify(error).includes(
-          name === "missing" ? "REA_PWNDBG_GDBINIT" : "source-owned",
+          name === "missing" ? "MAGNT_PWNDBG_GDBINIT" : "source-owned",
         ),
       );
       cases++;

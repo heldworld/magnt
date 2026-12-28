@@ -109,7 +109,7 @@ describe("CLI output argument boundary", () => {
         expect(rendered).not.toContain("[truncated:");
         if (format === "jsonl")
           expect(JSON.parse(rendered)).toMatchObject({
-            $rea: "jsonl/v1",
+            $magnt: "jsonl/v1",
             type: "error",
             result: {
               ok: false,
@@ -438,7 +438,7 @@ describe("CLI output filter slice validation", () => {
       await writeFile(target, Buffer.alloc(64 * 1024, 0x41));
       const result = await cli.run({
         delivery: "budgeted",
-        environment: { REA_AGENT_RESULT_BUDGET_BYTES: "4096" },
+        environment: { MAGNT_AGENT_RESULT_BUDGET_BYTES: "4096" },
         arguments: [
           "inspect-byte-entropy",
           target,
@@ -619,7 +619,7 @@ describe("compiled CLI filter results", () => {
       const jsonLines = await run("jsonl");
       expect(jsonLines.exitCode).toBe(1);
       expect(JSON.parse(jsonLines.stdout)).toMatchObject({
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "error",
         result: {
           code: "invalid_request",
@@ -866,7 +866,7 @@ describe("version report requests", () => {
 
 describe("version report rendering", () => {
   const host = {
-    packageName: "rea-agents",
+    packageName: "magnt",
     packageVersion: "6.7.0",
     versions: { node: "24.22.1" },
     platform: "linux",
@@ -902,7 +902,7 @@ describe("unknown MCP subcommand correction", () => {
         expect(timed.json).toMatchObject({
           cta: {
             commands: [
-              { command: `rea ${timing} mcp ${timing} add --format json` },
+              { command: `magnt ${timing} mcp ${timing} add --format json` },
               {},
             ],
           },
@@ -918,11 +918,11 @@ describe("unknown MCP subcommand output", () => {
     async ({ cli }) => {
       const expected = {
         code: "COMMAND_NOT_FOUND",
-        message: "'bogus' is not a command for 'rea mcp'.",
+        message: "'bogus' is not a command for 'magnt mcp'.",
         cta: {
           commands: [
             {
-              command: "rea mcp --help",
+              command: "magnt mcp --help",
               description: "see all available commands",
             },
           ],
@@ -940,7 +940,7 @@ describe("unknown MCP subcommand output", () => {
         arguments: ["mcp", "bogus", "--format", "yaml"],
       });
       expect(yaml.exitCode).toBe(1);
-      expect(yaml.stdout).toContain("    - command: rea mcp --help\n");
+      expect(yaml.stdout).toContain("    - command: magnt mcp --help\n");
       const markdown = await cli.run({
         arguments: ["mcp", "bogus", "--format", "md"],
       });
@@ -959,14 +959,16 @@ describe("unknown MCP subcommand output", () => {
         arguments: ["mcp", "ad", "--format", "json"],
       });
       expect(suggested.json).toMatchObject({
-        message: "'ad' is not a command for 'rea mcp'. Did you mean 'add'?",
-        cta: { commands: [{ command: "rea mcp add --format json" }, {}] },
+        message: "'ad' is not a command for 'magnt mcp'. Did you mean 'add'?",
+        cta: { commands: [{ command: "magnt mcp add --format json" }, {}] },
       });
       const optionValue = await cli.run({
         arguments: ["mcp", "ad", "--command", "ad", "--json"],
       });
       expect(optionValue.json).toMatchObject({
-        cta: { commands: [{ command: "rea mcp add --command ad --json" }, {}] },
+        cta: {
+          commands: [{ command: "magnt mcp add --command ad --json" }, {}],
+        },
       });
       const manifest = await cli.run({
         arguments: ["mcp", "bogus", "--llms", "--json"],
@@ -992,31 +994,31 @@ describe("unknown MCP subcommand output", () => {
       });
       expect(delimited.exitCode).toBe(1);
       expect(delimited.stdout).toContain(
-        "rea mcp add --format csv --filter-output cta.commands --columns command",
+        "magnt mcp add --format csv --filter-output cta.commands --columns command",
       );
       const spaced = await cli.run({
         arguments: ["mcp", "ad", "--command", "/path with spaces", "--json"],
       });
       expect(spaced.json).toMatchObject({
-        message: "'ad' is not a command for 'rea mcp'. Did you mean 'add'?",
+        message: "'ad' is not a command for 'magnt mcp'. Did you mean 'add'?",
         cta: {
           commands: [
             {
-              command: "rea mcp --help",
+              command: "magnt mcp --help",
               description: "see all available commands",
             },
           ],
         },
       });
-      expect(spaced.stdout).not.toContain("rea mcp add");
+      expect(spaced.stdout).not.toContain("magnt mcp add");
       for (const shellActive of ["@args", "%PATH%", "=node"]) {
         const result = await cli.run({
           arguments: ["mcp", "ad", "--command", shellActive, "--json"],
         });
         expect(result.exitCode).toBe(1);
-        expect(result.stdout).not.toContain("rea mcp add");
+        expect(result.stdout).not.toContain("magnt mcp add");
         expect(result.json).toMatchObject({
-          cta: { commands: [{ command: "rea mcp --help" }] },
+          cta: { commands: [{ command: "magnt mcp --help" }] },
         });
       }
       const emphasis = await cli.run({
@@ -1026,7 +1028,7 @@ describe("unknown MCP subcommand output", () => {
       expect(emphasis.stdout).toContain("'\\*oops\\*' is not a command");
       const help = await cli.run({ arguments: ["mcp", "", "--json"] });
       expect(help.exitCode).toBe(0);
-      expect(help.stdout).toContain("rea mcp");
+      expect(help.stdout).toContain("magnt mcp");
       const toon = await cli.run({ arguments: ["mcp", "bogus"] });
       expect(toon.exitCode).toBe(1);
       expect(toon.stdout).toMatch(/^code: COMMAND_NOT_FOUND\n/u);

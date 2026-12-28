@@ -1202,7 +1202,7 @@ it("admits raw_result and parameters before authenticating a portable capture", 
 
 const manifestView = { kind: "environment-manifest" } as const;
 const writeEvidenceFile = async (value: unknown): Promise<string> => {
-  const root = await createTestTempDirectory("rea-analysis-view-file-");
+  const root = await createTestTempDirectory("magnt-analysis-view-file-");
   const path = join(root, "capture.json");
   await writeFile(path, JSON.stringify(value));
   return path;
@@ -1267,7 +1267,7 @@ describe("inspectAnalysisView", () => {
       }),
     ).toMatchObject({ ok: false, error: { _tag: "AnalysisInputError" } });
     const missing = join(
-      await createTestTempDirectory("rea-analysis-view-missing-"),
+      await createTestTempDirectory("magnt-analysis-view-missing-"),
       "absent.json",
     );
     expect(

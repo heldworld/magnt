@@ -220,10 +220,10 @@ function manifestObject(value, path) {
 
 /** @param {ManagedOracleSupport} context */
 async function runOptionalManagedAppManifest(context) {
-  const manifestPath = process.env.REA_MANAGED_APP_MANIFEST_PATH;
+  const manifestPath = process.env.MAGNT_MANAGED_APP_MANIFEST_PATH;
   if (manifestPath === undefined) return null;
   if (manifestPath.trim().length === 0)
-    throw new Error("REA_MANAGED_APP_MANIFEST_PATH is set but empty");
+    throw new Error("MAGNT_MANAGED_APP_MANIFEST_PATH is set but empty");
   const resolvedManifestPath = resolve(process.cwd(), manifestPath);
   const text = await readFile(resolvedManifestPath, "utf8");
   let manifest;
@@ -243,15 +243,15 @@ async function runOptionalManagedAppManifest(context) {
 
 /** @param {ManagedOracleSupport} context */
 async function runOptionalIlspyOracle(context) {
-  const ilspyPath = process.env.REA_ILSPY_CMD_PATH;
+  const ilspyPath = process.env.MAGNT_ILSPY_CMD_PATH;
   if (ilspyPath === undefined) return null;
   ensureIlspy(
     ilspyPath.trim().length > 0,
-    "REA_ILSPY_CMD_PATH is set but empty",
+    "MAGNT_ILSPY_CMD_PATH is set but empty",
   );
   ensureIlspy(
     isAbsolute(ilspyPath),
-    "REA_ILSPY_CMD_PATH must be an absolute path",
+    "MAGNT_ILSPY_CMD_PATH must be an absolute path",
   );
   await ensureExecutable(ilspyPath);
   const versionOutput = await runIlspy(ilspyPath, ["--version"], 64 * 1024);
@@ -295,7 +295,7 @@ async function runOptionalIlspyOracle(context) {
     csharp,
   });
   return {
-    env: "REA_ILSPY_CMD_PATH",
+    env: "MAGNT_ILSPY_CMD_PATH",
     configured: true,
     version,
     executable_sha256: executableSha256,

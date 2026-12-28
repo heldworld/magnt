@@ -363,15 +363,17 @@ describe("MCP compact input schema canonical enforcement", () => {
     const valid = { executable: "node", environment: { APP_MODE: "test" } };
     const reserved = {
       executable: "node",
-      environment: { REA_PROCESS_RUN_ID: "caller-value" },
+      environment: { MAGNT_PROCESS_RUN_ID: "caller-value" },
     };
     const reservedWithTrailingNewline = {
       executable: "node",
-      environment: { "REA_PROCESS_RUN_ID\n": "caller-value" },
+      environment: { "MAGNT_PROCESS_RUN_ID\n": "caller-value" },
     };
     expect(validate(valid)).toBe(true);
     expect(processScenarioSchema.safeParse(valid).success).toBe(true);
-    expect(advertised.description).toContain("REA_PROCESS_RUN_ID is reserved");
+    expect(advertised.description).toContain(
+      "MAGNT_PROCESS_RUN_ID is reserved",
+    );
     expect(processScenarioSchema.safeParse(reserved).success).toBe(false);
     expect(validate(reservedWithTrailingNewline)).toBe(true);
     expect(

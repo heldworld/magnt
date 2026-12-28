@@ -164,7 +164,7 @@ export class KunaProvider implements AnalysisProviderCandidate {
       return {
         status: "unsupported",
         code: "architecture_unsupported",
-        reason: `REA verified the Kuna provider on x86-64 PE; ${target.architecture} PE is not admitted yet.`,
+        reason: `magnt verified the Kuna provider on x86-64 PE; ${target.architecture} PE is not admitted yet.`,
         diagnostics: { ...diagnostics, architecture: target.architecture },
       };
     if (
@@ -177,15 +177,15 @@ export class KunaProvider implements AnalysisProviderCandidate {
         code: "target_format_unsupported",
         reason:
           target.format === "mach-o-universal"
-            ? "REA's Kuna provider has no verified universal Mach-O slice selection yet; open a thin slice or use another provider."
-            : `REA verified the Kuna provider on ELF, thin Mach-O and PE images; ${target.format} is not admitted yet.`,
+            ? "magnt's Kuna provider has no verified universal Mach-O slice selection yet; open a thin slice or use another provider."
+            : `magnt verified the Kuna provider on ELF, thin Mach-O and PE images; ${target.format} is not admitted yet.`,
         diagnostics,
       };
     if (KUNA_ARCHITECTURE_LABELS[target.architecture] === null)
       return {
         status: "unsupported",
         code: "architecture_unsupported",
-        reason: `REA verified the Kuna provider on ${kunaArchitectureLabels}; ${target.architecture} is not admitted yet.`,
+        reason: `magnt verified the Kuna provider on ${kunaArchitectureLabels}; ${target.architecture} is not admitted yet.`,
         diagnostics: { ...diagnostics, architecture: target.architecture },
       };
     return { status: "supported", code: null, reason: null, diagnostics };
@@ -245,7 +245,7 @@ export class KunaProvider implements AnalysisProviderCandidate {
           "open_binary",
           `Kuna ${value.version} cannot take a function map; function_bounds_path needs Kuna ${KUNA_FUNCTION_BOUNDS_VERSION} or later.`,
           {
-            remediationAction: `Ask the person to point REA_KUNA_COMMAND at Kuna ${KUNA_FUNCTION_BOUNDS_VERSION} or later and restart REA, or open the target without function_bounds_path.`,
+            remediationAction: `Ask the person to point MAGNT_KUNA_COMMAND at Kuna ${KUNA_FUNCTION_BOUNDS_VERSION} or later and restart magnt, or open the target without function_bounds_path.`,
           },
         ),
       );

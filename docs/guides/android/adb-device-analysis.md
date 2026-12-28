@@ -1,15 +1,15 @@
 # ADB device inspection and acquisition
 
-REA inspects connected Android devices, reads device state, and transfers
+magnt inspects connected Android devices, reads device state, and transfers
 files and packages through the caller's `adb` binary. Emulators, USB
-devices, and network devices participate alike: REA neither starts nor
+devices, and network devices participate alike: magnt neither starts nor
 manages them and never installs platform tools. Every operation composes a
 fixed adb argument vector — caller values occupy positional arguments only
 and are quoted when adb forwards them to the device shell.
 
-Before a device operation, REA runs `adb start-server`, which starts the local
+Before a device operation, magnt runs `adb start-server`, which starts the local
 adb server only when none is running. The server is a shared service that
-other tools on the host use: REA may start it but never stops it, and a device
+other tools on the host use: magnt may start it but never stops it, and a device
 command's cleanup does not reach it. `inspect_adb_client` probes only the
 binary and never contacts the server.
 
@@ -20,18 +20,18 @@ through the environment:
 
 ```sh
 # Optional: absolute path to the adb binary; without it, adb resolves from PATH.
-export REA_ADB_PATH=/absolute/path/to/adb
+export MAGNT_ADB_PATH=/absolute/path/to/adb
 ```
 
-REA never installs the Android SDK, an emulator, or a system image.
-Readiness is `rea inspect-adb-client`: it runs `adb version` and reports the
+magnt never installs the Android SDK, an emulator, or a system image.
+Readiness is `magnt inspect-adb-client`: it runs `adb version` and reports the
 resolved binary, where it was selected from, the build version printed on the
 `Version` line, and the `Installed as` path when present. A recognizable
 `Android Debug Bridge version` banner is sufficient when no build version is
 printed: inspection succeeds with `version: null` and `installed_path: null`
 unless the same output names an install path. Arbitrary successful output is
 still refused. A missing
-binary reports `capability_unavailable` with the `REA_ADB_PATH` remediation
+binary reports `capability_unavailable` with the `MAGNT_ADB_PATH` remediation
 rather than attempting an installation. A path that cannot resolve to a file
 (`ENOENT`, `ENOTDIR`, `ELOOP` or `ENAMETOOLONG`) is reported as missing. A
 selected path the host refuses to execute, such as a directory or a file
@@ -45,7 +45,7 @@ inventory, and any device operation whose adb cannot start at its version
 probe or at a later adb command, return a `resource_constraint` error rather
 than a capability refusal, an availability status or an adb protocol failure.
 Host capacity is retryable after freeing processes or descriptors; `E2BIG`
-is not retryable unchanged. Neither blames `REA_ADB_PATH`. The diagnostics
+is not retryable unchanged. Neither blames `MAGNT_ADB_PATH`. The diagnostics
 record the spawn error as `system_code` with the launch `boundary`, and an
 `E2BIG` also records `oversized_launch_input`: `environment` for the version
 probe, whose arguments are fixed, or `request_and_environment` for a device
@@ -58,45 +58,45 @@ serial is reachable. Device state is checked by each device operation.
 
 ```sh
 # Device identity
-rea inspect-adb-client
-rea list-adb-devices
-rea inspect-adb-device emulator-5554
-rea inspect-adb-display emulator-5554
-rea list-adb-features emulator-5554
-rea list-adb-services emulator-5554
+magnt inspect-adb-client
+magnt list-adb-devices
+magnt inspect-adb-device emulator-5554
+magnt inspect-adb-display emulator-5554
+magnt list-adb-features emulator-5554
+magnt list-adb-services emulator-5554
 
 # Find and acquire an app (the easy-get flow)
-rea resolve-adb-packages emulator-5554 whatsapp
-rea list-adb-packages emulator-5554 --scope third_party
-rea inspect-adb-package emulator-5554 com.whatsapp
-rea pull-adb-package emulator-5554 com.whatsapp --output-directory /tmp/acq
-rea inspect-android-package /tmp/acq/com.whatsapp/base.apk
+magnt resolve-adb-packages emulator-5554 whatsapp
+magnt list-adb-packages emulator-5554 --scope third_party
+magnt inspect-adb-package emulator-5554 com.whatsapp
+magnt pull-adb-package emulator-5554 com.whatsapp --output-directory /tmp/acq
+magnt inspect-android-package /tmp/acq/com.whatsapp/base.apk
 
 # Device state and files
-rea list-adb-processes emulator-5554
-rea inspect-adb-window emulator-5554
-rea read-adb-setting emulator-5554 global adb_enabled
-rea read-adb-logcat emulator-5554 --count 200
-rea list-adb-directory emulator-5554 /data/data/com.whatsapp
-rea pull-adb-file emulator-5554 /data/local/tmp/notes.txt --output-directory /tmp/acq
-rea push-adb-file emulator-5554 /tools/frida-server /data/local/tmp/frida-server
-rea capture-adb-screen emulator-5554 --output-directory /tmp/shots
-rea collect-adb-bugreport emulator-5554 --output-directory /tmp/bugs
+magnt list-adb-processes emulator-5554
+magnt inspect-adb-window emulator-5554
+magnt read-adb-setting emulator-5554 global adb_enabled
+magnt read-adb-logcat emulator-5554 --count 200
+magnt list-adb-directory emulator-5554 /data/data/com.whatsapp
+magnt pull-adb-file emulator-5554 /data/local/tmp/notes.txt --output-directory /tmp/acq
+magnt push-adb-file emulator-5554 /tools/frida-server /data/local/tmp/frida-server
+magnt capture-adb-screen emulator-5554 --output-directory /tmp/shots
+magnt collect-adb-bugreport emulator-5554 --output-directory /tmp/bugs
 
 # Package lifecycle and dynamic analysis (device-mutating)
-rea install-adb-package emulator-5554 /tmp/app.apk --replace
-rea start-adb-app emulator-5554 com.example.app
-rea read-adb-logcat emulator-5554 --pid 12345
-rea start-adb-activity emulator-5554 android.intent.action.VIEW --data-uri https://example.com
-rea stop-adb-app emulator-5554 com.example.app
-rea uninstall-adb-package emulator-5554 com.example.app
+magnt install-adb-package emulator-5554 /tmp/app.apk --replace
+magnt start-adb-app emulator-5554 com.example.app
+magnt read-adb-logcat emulator-5554 --pid 12345
+magnt start-adb-activity emulator-5554 android.intent.action.VIEW --data-uri https://example.com
+magnt stop-adb-app emulator-5554 com.example.app
+magnt uninstall-adb-package emulator-5554 com.example.app
 ```
 
 Equivalent MCP methods use the snake_case names (`list_adb_devices`,
 `pull_adb_package`, `resolve_adb_packages`, …). Device operations take
 `serial` exactly as `adb devices` reports it. The pulled APK set feeds the
 existing analysis families directly, for example
-`rea inspect-android-package /tmp/acq/<package>/base.apk`.
+`magnt inspect-android-package /tmp/acq/<package>/base.apk`.
 
 ## Operations
 
@@ -156,12 +156,12 @@ preserves its focus declarations and display headers in source order.
 field. The singular `focused_window` and `focused_app` summarize that context;
 they do not establish device-wide focus. Multiple contexts or repeated fields
 produce `ambiguous` with null singular fields and all declarations retained.
-When no focus field was declared, the status is `unavailable`. REA reads the
+When no focus field was declared, the status is `unavailable`. magnt reads the
 displays section only when the windows section declares neither focus field.
 
 For `install_adb_package`, `replace_requested` records whether `-r` was sent.
 The `replaced` result is `null`: the successful install response does not say
-whether the package was installed fresh or replaced, and REA does not query the
+whether the package was installed fresh or replaced, and magnt does not query the
 device first. The install verdict and host APK digest remain available.
 
 Push and install consume a private snapshot of the selected local input. The
@@ -221,7 +221,7 @@ changes between calls.
 - **Device paths are not host paths.** `base_apk_device_path` values live on
   the device filesystem. Only pulls and captures produce host-local paths,
   with byte size and SHA-256 digest on success. A pulled file's host name is
-  the device path's final POSIX segment. REA preserves the original device
+  the device path's final POSIX segment. magnt preserves the original device
   path and filename; a missing final segment or `.`/`..` is refused before
   output creation. Windows hosts follow [Windows filename rules](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file),
   while POSIX hosts retain valid POSIX filenames such as names with spaces or
@@ -287,7 +287,7 @@ changes between calls.
 - The selected output directory can already exist. A package pull requires a new
   package-named subdirectory. A file pull or screen capture refuses to overwrite
   an existing output file.
-- If a single-file pull fails and REA observes a regular file at the destination,
+- If a single-file pull fails and magnt observes a regular file at the destination,
   the error includes its `local_path` with `transfer_status: "unconfirmed"`
   and `digest_status: "unknown"`. The file remains in place; the receipt does
   not establish that the transfer completed.
@@ -305,11 +305,11 @@ changes between calls.
 - Failed package acquisition rollback retains its directory identity and retries
   cleanup before later work and during shutdown. Cleanup refuses a replacement
   directory. Terminal shutdown stops admission and drains active operations.
-- Each adb invocation runs under a deadline. On Linux and macOS, REA starts
-  adb in its own process group. On cancellation or timeout, REA sends
+- Each adb invocation runs under a deadline. On Linux and macOS, magnt starts
+  adb in its own process group. On cancellation or timeout, magnt sends
   `SIGTERM` and cleans up any remaining processes it owns from the run. On
-  Windows, REA runs adb in a Job Object and terminates the job on
-  cancellation or timeout. The adb server belongs to the host. REA may
+  Windows, magnt runs adb in a Job Object and terminates the job on
+  cancellation or timeout. The adb server belongs to the host. magnt may
   start it with `adb start-server` and leaves it running.
 
 ## Related capability and follow-up lanes
@@ -324,7 +324,7 @@ beyond already-connected devices (`adb connect`) are not exposed yet.
 ## Real verification
 
 `npm run verify:adb` exercises observation and transfer operations against a
-live device or emulator through `adb` (or `REA_ADB_PATH`). The
+live device or emulator through `adb` (or `MAGNT_ADB_PATH`). The
 [ADB device acquisition lane](../../testing-lanes.md#adb-device-acquisition)
 owns its options and the verified adb 34.0.5 / Android 14 (API 34) x86_64
 emulator record.

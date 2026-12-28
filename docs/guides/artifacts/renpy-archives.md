@@ -5,8 +5,8 @@
 file is a member that can be hashed, classified and extracted.
 
 ```bash
-rea inspect-artifact archive.rpa --detail complete --json
-rea extract-artifact archive.rpa --output-root /absolute/new/directory --json
+magnt inspect-artifact archive.rpa --detail complete --json
+magnt extract-artifact archive.rpa --output-root /absolute/new/directory --json
 ```
 
 Detection reads the header, so the file name does not matter. Version 1.0 keeps
@@ -16,7 +16,7 @@ version is recognized and reported as unsupported.
 ## The index is never executed
 
 A Ren'Py index is a compressed Python pickle, and loading an untrusted pickle in
-Python can run code. REA reads the pickle's instructions as data. It accepts only
+Python can run code. magnt reads the pickle's instructions as data. It accepts only
 a dictionary that maps file names to byte ranges, and refuses anything else.
 
 ## What is reported

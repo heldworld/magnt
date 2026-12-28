@@ -161,7 +161,7 @@ export const createServer = (
     selectCompactInputSchemaPresentation(environment);
   const selectedOutputSchemaProfile = outputSchemaProfile(environment);
   const catalogProfile = parseMcpToolCatalogProfile(
-    environment.REA_MCP_TOOL_CATALOG_PROFILE,
+    environment.MAGNT_MCP_TOOL_CATALOG_PROFILE,
   );
   if (!catalogProfile.ok) throw catalogProfile.error;
   const advertisedToolFamilies = selectAdvertisedToolFamilies(environment);
@@ -293,8 +293,8 @@ export const createServer = (
       compactInputPresentation,
       selectedOutputSchemaProfile,
       advertisedToolFamilies,
-      environment.REA_MCP_MAX_INPUT_ELEMENTS,
-      environment.REA_MCP_TOOLS_LIST_PAGE_BYTES,
+      environment.MAGNT_MCP_MAX_INPUT_ELEMENTS,
+      environment.MAGNT_MCP_TOOLS_LIST_PAGE_BYTES,
     );
   server.analysisSettings = analysisSettings;
   if (options.mcpServer !== undefined) {
@@ -383,7 +383,7 @@ export const createServer = (
     });
   });
   server.registerCloseHook(closeProviders, {
-    failureMessage: "REA server cleanup failed",
+    failureMessage: "magnt server cleanup failed",
   });
   const contractTools = {
     logger: toolLogger,
@@ -663,7 +663,7 @@ const selectToolResultDelivery = (
       summarizeOverBudgetEvidenceCooperatively,
     );
   const configured = parseMcpResponseBudget(
-    environment.REA_MCP_MAX_RESPONSE_BYTES,
+    environment.MAGNT_MCP_MAX_RESPONSE_BYTES,
   );
   if (!configured.ok) throw configured.error;
   return createToolResultDelivery(configured.value, environment);
@@ -673,7 +673,7 @@ const outputSchemaProfile = (
   environment: Readonly<NodeJS.ProcessEnv>,
 ): McpOutputSchemaProfile => {
   const configured = parseMcpOutputSchemaProfile(
-    environment.REA_MCP_OUTPUT_SCHEMA_PROFILE,
+    environment.MAGNT_MCP_OUTPUT_SCHEMA_PROFILE,
   );
   if (!configured.ok) throw configured.error;
   return resolveMcpOutputSchemaProfile(configured.value);
@@ -683,7 +683,7 @@ const selectCompactInputSchemaPresentation = (
   environment: Readonly<NodeJS.ProcessEnv>,
 ): CompactInputSchemaPresentation => {
   const configured = parseMcpInputSchemaProfile(
-    environment.REA_MCP_INPUT_SCHEMA_PROFILE,
+    environment.MAGNT_MCP_INPUT_SCHEMA_PROFILE,
   );
   if (!configured.ok) throw configured.error;
   return COMPACT_INPUT_SCHEMA_PRESENTATION;
@@ -716,7 +716,7 @@ const createSessionRecorders = (
 const selectAdvertisedToolFamilies = (
   environment: Readonly<NodeJS.ProcessEnv>,
 ): ReadonlySet<string> | undefined => {
-  const configured = parseMcpToolFamilies(environment.REA_MCP_TOOL_FAMILIES);
+  const configured = parseMcpToolFamilies(environment.MAGNT_MCP_TOOL_FAMILIES);
   if (!configured.ok) throw configured.error;
   return toolFamilyScope(configured.value);
 };

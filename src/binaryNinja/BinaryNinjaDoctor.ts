@@ -8,7 +8,7 @@ import type { Result } from "../domain/result.js";
 import type { ConfigurationError } from "../domain/configurationErrors.js";
 
 export const BINARY_NINJA_DOCTOR_SETTINGS = [
-  "REA_BINARY_NINJA_MCP_CONFIG",
+  "MAGNT_BINARY_NINJA_MCP_CONFIG",
 ] as const;
 
 export const inspectBinaryNinjaRegistration = async (
@@ -32,7 +32,9 @@ export const inspectBinaryNinjaRegistration = async (
     available: valid,
     providerVersion: null,
     registrationEnvironment:
-      valid && path !== undefined ? { REA_BINARY_NINJA_MCP_CONFIG: path } : {},
+      valid && path !== undefined
+        ? { MAGNT_BINARY_NINJA_MCP_CONFIG: path }
+        : {},
     checks: [
       valid
         ? {
@@ -54,7 +56,7 @@ export const inspectBinaryNinjaRegistration = async (
                 ? parsed.error.message
                 : "Binary Ninja MCP registration is not configured.",
             remediation:
-              "Set REA_BINARY_NINJA_MCP_CONFIG to your Binary Ninja GUI MCP registration JSON; see docs/providers/binary-ninja.md.",
+              "Set MAGNT_BINARY_NINJA_MCP_CONFIG to your Binary Ninja GUI MCP registration JSON; see docs/providers/binary-ninja.md.",
             classification:
               path === undefined ? "missing_analysis_engine" : "config_drift",
           },

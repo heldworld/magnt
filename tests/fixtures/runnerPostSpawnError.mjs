@@ -22,7 +22,7 @@ export function spawn(command, args, options) {
   child.once("close", () => clearInterval(timer));
   child.once("spawn", () => {
     timer = setInterval(() => {
-      if (!existsSync(process.env.REA_TEST_RUNNER_READY_PATH)) return;
+      if (!existsSync(process.env.MAGNT_TEST_RUNNER_READY_PATH)) return;
       clearInterval(timer);
       process.stdout.write("controlled-post-spawn-error\n");
       child.emit("error", new Error("controlled post-spawn child error"));

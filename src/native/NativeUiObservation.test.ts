@@ -634,7 +634,7 @@ describe("native UI interruption provenance", () => {
       diagnostics: {
         helper_path: executable,
         reason: "exec format error",
-        remediation: expect.stringContaining("Reinstall REA"),
+        remediation: expect.stringContaining("Reinstall magnt"),
       },
     });
   });

@@ -35,7 +35,7 @@ it("directs Termux to its PATH when ps runs but exits nonzero", async () => {
     userMessage: expect.stringContaining("could not obtain the process table"),
     diagnostics: { ps_command: "ps", ps_source: "path" },
     remediationAction:
-      "Install a procps-compatible ps in REA's PATH, then retry.",
+      "Install a procps-compatible ps in magnt's PATH, then retry.",
   });
 
   const linux = createSystemProcessOwnershipHost(
@@ -132,7 +132,7 @@ it.each([
         },
         {
           listProcesses: linuxHost().listProcesses,
-          environment: async () => ({ REA_PROCESS_RUN_ID: "fixture" }),
+          environment: async () => ({ MAGNT_PROCESS_RUN_ID: "fixture" }),
           signalGroup,
         },
       );
@@ -171,7 +171,7 @@ it("keeps unclassified revalidation failures unchanged without inferring inspect
       { leaderPid: 100, processGroupId: 100, runId: "fixture" },
       {
         listProcesses,
-        environment: async () => ({ REA_PROCESS_RUN_ID: "fixture" }),
+        environment: async () => ({ MAGNT_PROCESS_RUN_ID: "fixture" }),
         signalGroup,
       },
     ),

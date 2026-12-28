@@ -34,7 +34,7 @@ fi
 `;
 
 const storeTarget = (version: string): string =>
-  `../.mise/rea-agents@${version}/node_modules/rea-agents/scripts/rea.mjs`;
+  `../.mise/magnt@${version}/node_modules/magnt/scripts/magnt.mjs`;
 
 const installWithMise = async (
   installs: string,
@@ -50,20 +50,20 @@ const installWithMise = async (
   );
   await mkdir(bin, { recursive: true });
   await symlink(process.execPath, join(bin, "node"));
-  await writeFile(join(bin, "rea"), aubeShim(shimTarget), { mode: 0o755 });
+  await writeFile(join(bin, "magnt"), aubeShim(shimTarget), { mode: 0o755 });
   await rm(join(installs, "latest"), { force: true });
   await symlink(`./${version}`, join(installs, "latest"));
   const latestBin = join(installs, "latest", "node_modules", ".bin");
   return {
     entrypoint: join(latestBin, storeTarget(version)),
-    shim: join(latestBin, "rea"),
+    shim: join(latestBin, "magnt"),
   };
 };
 
 const createMiseFixture = async (prefix: string) => {
   const home = await createTestTempDirectory(prefix);
   const installed = await installWithMise(
-    join(home, "installs", "rea"),
+    join(home, "installs", "magnt"),
     "6.7.0",
   );
   return { home, ...installed };
@@ -143,7 +143,7 @@ const registerWithClaudeCode = async (
     join(home, ".claude.json"),
     JSON.stringify({
       mcpServers: {
-        rea: { command: command[0], args: command.slice(1) },
+        magnt: { command: command[0], args: command.slice(1) },
       },
     }),
   );
@@ -164,7 +164,7 @@ it.skipIf(process.platform === "win32")(
   "registers the aube bin shim, which stays aligned across a mise upgrade",
   async () => {
     const home = await createTestTempDirectory("rea-aube-registration-");
-    const installs = join(home, "installs", "rea");
+    const installs = join(home, "installs", "magnt");
     const before = await installWithMise(installs, "6.7.0");
 
     const command = registerCommand(before.entrypoint);
@@ -210,7 +210,7 @@ it.skipIf(process.platform === "win32")(
       writeFile(
         configPath,
         JSON.stringify({
-          mcp: { servers: { rea: { type: "local", command } } },
+          mcp: { servers: { magnt: { type: "local", command } } },
         }),
       );
     const readProject = async () =>
@@ -223,7 +223,7 @@ it.skipIf(process.platform === "win32")(
       ).find(({ client }) => client === "opencode");
     const cwd = vi.spyOn(process, "cwd").mockReturnValue(project);
     try {
-      await registerProject(["npx", "-y", "rea-agents@1.0.0", "mcp"]);
+      await registerProject(["npx", "-y", "magnt@1.0.0", "mcp"]);
       expect(await readProject()).toMatchObject({
         state: "stale",
         scope: "project",
@@ -251,7 +251,7 @@ it.skipIf(process.platform === "win32")(
   async () => {
     const { home, entrypoint, shim } =
       await createMiseFixture("rea-aube-link-");
-    const link = join(home, "bin", "rea");
+    const link = join(home, "bin", "magnt");
     await mkdir(dirname(link), { recursive: true });
     await symlink(shim, link);
 
@@ -266,7 +266,7 @@ it.skipIf(process.platform === "win32")(
   async () => {
     const home = await createTestTempDirectory("rea-aube-foreign-shim-");
     const { entrypoint, shim } = await installWithMise(
-      join(home, "installs", "rea"),
+      join(home, "installs", "magnt"),
       "6.7.0",
       "../.mise/other@1.0.0/node_modules/other/bin.js",
     );
@@ -352,7 +352,7 @@ it
 
 it.skipIf(process.platform === "win32").each([
   ["this installation's script", "owned", "owned", "stale"],
-  ["an installed REA package", "owned", "owned", "stale"],
+  ["an installed magnt package", "owned", "owned", "stale"],
   ["an unverified package", "unknown", "foreign", "unknown"],
 ] as const)(
   "classifies a saved Aube launcher of another runtime whose target is %s",
@@ -363,12 +363,12 @@ it.skipIf(process.platform === "win32").each([
     const current =
       target === "this installation's script"
         ? entrypoint
-        : (await installWithMise(join(home, "other", "rea"), "6.8.0"))
+        : (await installWithMise(join(home, "other", "magnt"), "6.8.0"))
             .entrypoint;
-    if (target === "an installed REA package")
+    if (target === "an installed magnt package")
       await writeFile(
         join(dirname(dirname(entrypoint)), "package.json"),
-        JSON.stringify({ name: "rea-agents", bin: { rea: "scripts/rea.mjs" } }),
+        JSON.stringify({ name: "magnt", bin: { magnt: "scripts/magnt.mjs" } }),
       );
     await rm(join(dirname(shim), "node"));
     const runtime = join(home, "old-node", "node");
@@ -411,7 +411,7 @@ it.skipIf(process.platform === "win32")(
     const aliasParent = join(home, "alias");
     await mkdir(aliasParent);
     await symlink(dirname(shim), join(aliasParent, ".bin"), "dir");
-    const alias = join(aliasParent, ".bin", "rea");
+    const alias = join(aliasParent, ".bin", "magnt");
     expect(classifyClientRegistrationCommand([alias, "mcp"], entrypoint)).toBe(
       "unknown",
     );
@@ -609,12 +609,12 @@ it.skipIf(process.platform === "win32")(
     const nativeBin = join(nativeBase, ".bin");
     await mkdir(join(nativeBase, "sub"), { recursive: true });
     await mkdir(nativeBin);
-    await writeFile(join(nativeBin, "rea"), aubeShim(storeTarget("6.7.0")), {
+    await writeFile(join(nativeBin, "magnt"), aubeShim(storeTarget("6.7.0")), {
       mode: 0o755,
     });
     await symlink(join(nativeBase, "sub"), join(lexicalBin, "..", "helper"));
     await rm(shim);
-    await symlink("../helper/../.bin/rea", shim);
+    await symlink("../helper/../.bin/magnt", shim);
     const direct = [shim, "mcp"];
     expect(
       inspectClientRegistrationCommand(direct, entrypoint).installation,

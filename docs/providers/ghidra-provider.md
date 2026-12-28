@@ -1,6 +1,6 @@
 # Ghidra provider semantics
 
-REA imports one target into an ephemeral Ghidra database. Linux/macOS support
+magnt imports one target into an ephemeral Ghidra database. Linux/macOS support
 read-only analysis and atomic function-name/entry-comment edits; Windows P0 is
 read-only. The [Windows database-edit boundary and WSL2 fallback](windows-ghidra-p0.md#database-edit-boundary)
 explain unavailable annotation, name and type-definition calls. GUI controls and
@@ -9,7 +9,7 @@ remain unchanged.
 
 An opt-in [owned Program checkpoint](../getting-started/installation.md#automatically-checkpoint-an-owned-ghidra-program)
 retains analysis across Linux/macOS processes. It saves initial completed analysis
-and normal-close metadata changes to `REA_GHIDRA_CHECKPOINT_DIR`; cancellation
+and normal-close metadata changes to `MAGNT_GHIDRA_CHECKPOINT_DIR`; cancellation
 and process failure recover only the last successfully saved state. The restored
 packed Program's digest is reported with restored observations. Initial analysis
 keeps one stable generation through its first save; later saved states bind their
@@ -30,16 +30,16 @@ snapshot parser and a separate optional annotation extension. The
 See [import language and analysis seeds](../getting-started/installation.md#ghidra-import-language-and-analysis-seeds)
 to override the header-detected language or seed analysis. An override that conflicts with a fixed raw, DOS, PSP, MIPS, RISC-V or GameCube DOL import
 is a configuration error naming the conflicting settings. It does not make an
-otherwise admitted target unsupported; REA preserves the requested settings.
+otherwise admitted target unsupported; magnt preserves the requested settings.
 An inaccessible language
 catalog remains a read failure; it does not prove that a configured language is
 undefined. Installation `application.properties` has a fixed 1 MiB read allowance
 with no runtime override. The failure retains that allowance and directs recovery
 at the selected installation metadata.
 
-If `rea doctor --provider ghidra --json` fails, find the `java` check in
+If `magnt doctor --provider ghidra --json` fails, find the `java` check in
 `providerInspections[].checks[]`. Even when `detail` identifies a full JDK,
-`ok: false` with `code: "version_unresolved"` can mean REA could not read
+`ok: false` with `code: "version_unresolved"` can mean magnt could not read
 Ghidra's Java requirements. If `remediation` names an unavailable
 `application.properties` or a missing `application.java.min`, point
 `GHIDRA_INSTALL_DIR` at the extracted release root containing
@@ -51,17 +51,17 @@ language and report the canonical `xtensa` architecture in CLI/MCP results.
 Ghidra opens an Xtensa ELF only when its `.xtensa.info` section declares
 PC-relative literals (`USE_ABSOLUTE_LITERALS=0`) and the windowed (`ABI=0`) or
 call0 (`ABI=1`) ABI. GNU as writes this section and GNU ld keeps it in the
-linked file. REA refuses a file that declares absolute literals, because
+linked file. magnt refuses a file that declares absolute literals, because
 Ghidra's Xtensa language computes every L32R address from the instruction's
 address and never reads `LITBASE`. It also refuses a file whose section is
 missing or unreadable or declares other values. No setting changes this check.
-For a call0 file, REA assigns Ghidra's `__call0` prototype to every function,
+For a call0 file, magnt assigns Ghidra's `__call0` prototype to every function,
 external function and function definition after a fresh import's analysis.
 Ghidra then assumes that a12-a15 keep their values across a call and that
 a8-a11 may change, as call0 specifies; its default prototype assumes that
 a8-a11 keep theirs. A call to an address with no function, such as an ESP8266
 mask-ROM routine, keeps the default prototype. In existing-project mode
-(`REA_GHIDRA_PROJECT_PATH`), REA reads the project as the caller left it: it
+(`MAGNT_GHIDRA_PROJECT_PATH`), magnt reads the project as the caller left it: it
 does not assign `__call0`, and a limitation says so. A `0`
 declaration states the toolchain's literal mode; it does not prove that
 hand-written code never sets `LITBASE`. Processor extensions and
@@ -71,15 +71,15 @@ language; family recognition alone does not establish them.
 Xtensa code, such as an ESP32's, repeats short stretches with a `loop`, `loopgtz`
 or `loopnez` instruction instead of a jump back. Ghidra 12.2 shows such a stretch
 without the repeat ([Ghidra issue 9027](https://github.com/NationalSecurityAgency/ghidra/issues/9027)).
-After a fresh import's analysis, REA connects the end of a loop to its start, so
+After a fresh import's analysis, magnt connects the end of a loop to its start, so
 pseudocode, basic blocks and references show the repeat. A session limitation gives
-the counts. REA leaves a loop alone when its body does not decode in one piece, changes
+the counts. magnt leaves a loop alone when its body does not decode in one piece, changes
 the loop's own registers, or ends in an instruction that Ghidra would leave another way.
-Assemblers write the second kind for bodies over 256 bytes. In existing-project mode REA
+Assemblers write the second kind for bodies over 256 bytes. In existing-project mode magnt
 changes nothing. A result for a function with such a loop names it.
 
 Retained process diagnostics can report termination by `SIGKILL`; the signal alone
-cannot establish an OOM kill. REA gives neutral recovery guidance and preserves the
+cannot establish an OOM kill. magnt gives neutral recovery guidance and preserves the
 signal. Confirm resource causes from process output or host/container records;
 operation-scoped JVM `OutOfMemoryError` observations retain their separate resource
 classification. Automatic kernel or cgroup OOM attribution is not implemented.
@@ -96,19 +96,19 @@ The Ghidra client still owns its bounded cumulative output; this projection does
 not clear it or alter session readiness. Log paths refer to the owned ephemeral
 runtime and are removed by normal cleanup.
 
-To keep logs after cleanup, set `REA_GHIDRA_DIAGNOSTICS_DIR` to the absolute path
-of an existing directory before starting REA. Each Ghidra run creates a
+To keep logs after cleanup, set `MAGNT_GHIDRA_DIAGNOSTICS_DIR` to the absolute path
+of an existing directory before starting magnt. Each Ghidra run creates a
 subdirectory. Failures, including rejected requests, report its path in
 `diagnostics_export_path`.
 
-After shutdown, `manifest.json` lists the status of each file. REA records
+After shutdown, `manifest.json` lists the status of each file. magnt records
 `stdout.log` and `stderr.log` beyond the in-memory limit and marks those streams
-`complete`, `incomplete` or `error`. REA copies `ghidra.log` and `script.log` after
+`complete`, `incomplete` or `error`. magnt copies `ghidra.log` and `script.log` after
 the process stops. A `captured` log contains the available bytes. Whether Ghidra
 produced every message remains unknown. An absent source is `unavailable`.
 
-REA redacts transport credentials. Logs may include target paths and other
-diagnostic data. You own the exports and decide when to delete them. REA reports
+magnt redacts transport credentials. Logs may include target paths and other
+diagnostic data. You own the exports and decide when to delete them. magnt reports
 export failures and still cleans up the runtime. It publishes a new manifest
 without replacing an existing file. Use a directory on a filesystem that
 supports hard links. If publication fails, the logs can remain without a new
@@ -122,29 +122,29 @@ not equivalence with another engine's pseudocode or analysis database.
 
 ## Compiled bridge cache
 
-Ghidra compiles REA's Java bridge when a session starts. On Linux and macOS, REA
-keeps the compiled classes in `${XDG_CACHE_HOME:-~/.cache}/rea/ghidra-bridge`
-(`~/Library/Caches/rea/ghidra-bridge` on macOS) and copies them into later
+Ghidra compiles magnt's Java bridge when a session starts. On Linux and macOS, magnt
+keeps the compiled classes in `${XDG_CACHE_HOME:-~/.cache}/magnt/ghidra-bridge`
+(`~/Library/Caches/magnt/ghidra-bridge` on macOS) and copies them into later
 sessions, so only the first start compiles them. The cache holds no target data.
 
-REA compiles the bridge again when the bridge sources, a library in the Ghidra
+magnt compiles the bridge again when the bridge sources, a library in the Ghidra
 installation, the Ghidra release or the JDK changes. It keeps the eight most
 recently used builds. If the directory is missing, unwritable, or writable by
 other accounts, the session starts without the cache. You can delete the
-directory at any time; `rea uninstall --purge-data` also removes it. Windows
+directory at any time; `magnt uninstall --purge-data` also removes it. Windows
 sessions compile the bridge on every start.
 
 ## Request payload ceiling
 
-Ghidra requests use `REA_BRIDGE_MAX_REQUEST_BYTES`: default 16 MiB, with a
-configurable range of 7,464–536,870,887 bytes. REA measures UTF-8 JSON, including
+Ghidra requests use `MAGNT_BRIDGE_MAX_REQUEST_BYTES`: default 16 MiB, with a
+configurable range of 7,464–536,870,887 bytes. magnt measures UTF-8 JSON, including
 escaping, before allocating the serialized request or sending it. The framing
 newline is excluded. An oversized request returns `resource_constraint` with
 the effective setting, its source, and the exact payload byte count.
 
 `bridge.max_request_bytes` can be changed at runtime with
-`update_analysis_settings`. The launch seed is `REA_BRIDGE_MAX_REQUEST_BYTES`.
-This setting is enforced by the REA client; the Java bridge has no corresponding
+`update_analysis_settings`. The launch seed is `MAGNT_BRIDGE_MAX_REQUEST_BYTES`.
+This setting is enforced by the magnt client; the Java bridge has no corresponding
 request ceiling.
 
 ## Admitted inventory semantics
@@ -170,12 +170,12 @@ bytes and references.
 ### Delphi string literals
 
 Ghidra does not define short Delphi strings such as `"6"`, and it can cut a text
-at its first accented letter. REA reads these literals from the program bytes and
+at its first accented letter. magnt reads these literals from the program bytes and
 adds them to `list_strings`, `search_strings`, `trace_feature` and the
 `referenced_strings` of `analyze_function`. It does not change the Ghidra
 database, so pseudocode can still show a name such as `DAT_0040eea0`.
 
-REA does this only for programs that Ghidra or the DOS header identifies as
+magnt does this only for programs that Ghidra or the DOS header identifies as
 Borland or Delphi. A literal has a reference count of `-1`, a length, the text
 and an end marker exactly where the length says. The program must also use its
 address, either through a Ghidra reference or as a stored pointer. Resources are
@@ -184,11 +184,11 @@ not searched.
 These rows have a `layout` in their `string` facts:
 
 - `delphi_ansi_literal`: one or more bytes for each character. Delphi 2009 and
-  later store the code page with the text. For older programs, REA uses the code
+  later store the code page with the text. For older programs, magnt uses the code
   page from the version information, or `windows-1252` when there is none, and
   reports `encoding_status: "inferred"`. If the text looks wrong, read the bytes
   with `read_bytes` and decode them with another code page.
-  An encoding such as `code page 57002` means that REA cannot decode the code page
+  An encoding such as `code page 57002` means that magnt cannot decode the code page
   the literal declares, and characters outside ASCII are shown as the replacement character.
 - `delphi_unicode_literal`: UTF-16 text from Delphi 2009 and later.
 
@@ -208,12 +208,12 @@ Use `inspect_analysis_settings` or a result's named recovery to inspect
 `ghidra.value_flow_max_inputs_per_operation` (default 64), and
 `ghidra.value_flow_max_edges` (default 12000). Each accepts a positive Java
 integer count. `update_analysis_settings` applies changes to the next operation
-on the same Program without restarting REA. Launch seeds use the corresponding
-`REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS`,
-`REA_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION`, and
-`REA_GHIDRA_VALUE_FLOW_MAX_EDGES` environment settings.
+on the same Program without restarting magnt. Launch seeds use the corresponding
+`MAGNT_GHIDRA_VALUE_FLOW_MAX_OPERATIONS`,
+`MAGNT_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION`, and
+`MAGNT_GHIDRA_VALUE_FLOW_MAX_EDGES` environment settings.
 For a one-shot CLI retry, set the named seed in the environment that launches
-the next `rea` invocation; the completed invocation's Program is no longer
+the next `magnt` invocation; the completed invocation's Program is no longer
 active. Runtime MCP changes preserve the current Program. A changed launch seed
 only affects a running MCP server after that server restarts.
 
@@ -226,17 +226,17 @@ inspection. Other observation caches keep their existing policy.
 
 `ghidra.decompile_max_payload_mib` controls the native decompiler's response
 payload, separately from p-code projection and decompile time. Its launch seed
-is `REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB`; explicit values are 1..2047 MiB to
+is `MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB`; explicit values are 1..2047 MiB to
 avoid overflow in Ghidra's signed integer byte conversion. Omission or runtime
 `null` preserves the installed provider's default. Changes apply before the
 next native decompile, and native option changes clear its old cached function
-state. A failed decompile preserves the original diagnostic. REA reports the
+state. A failed decompile preserves the original diagnostic. magnt reports the
 effective payload allowance and how to raise it only when that diagnostic
 identifies payload exhaustion. Raising these controls does not raise the MCP
 client's deadline or receive buffer.
 
 `Low-level Error: PTRSUB off of non structured pointer type` is a defect in
-Ghidra's decompiler that no REA setting changes. Ghidra 12.2 is known to fail
+Ghidra's decompiler that no magnt setting changes. Ghidra 12.2 is known to fail
 this way when one variable is used as both a structure pointer and a function
 pointer ([ghidra#10375](https://github.com/NationalSecurityAgency/ghidra/issues/10375)).
 `analyze_function` still returns the function's assembly, callers, callees,
@@ -248,7 +248,7 @@ function's structure-pointer parameters to `void *` with the
 
 `annotate_native_function` `signature` and `define_native_data_types`
 `declarations` are parsed by Ghidra's C parser, which cannot be cancelled, so
-REA bounds that text before parsing it. Each bound has a per-call parameter;
+magnt bounds that text before parsing it. Each bound has a per-call parameter;
 `parenthesis_max_depth` applies to `signature`; a `declarations` text admits parentheses only in a function-pointer declarator, `ret (*name)(parameters)`, which nests one level and needs no bound.
 
 | Bound                                         | Default | Floor | Maximum | Slowest measured parse at the maximum      |
@@ -307,7 +307,7 @@ locator budget. This observation is independent of Ghidra's reported filename.
 Original names and types may be missing even when auto-analysis completes.
 An empty name search does not establish that a function is absent; use
 `list_procedures` and address-based analysis to inspect recovered functions.
-REA imports a private executable copy and does not admit a caller-selected
+magnt imports a private executable copy and does not admit a caller-selected
 PDB companion. This reporting does not search symbol servers, copy a sibling
 PDB, or change analyzer settings.
 
@@ -321,11 +321,11 @@ string bytes. Complete inventories remain available through the list tools.
 Overview reuse follows the target/profile snapshot lifetime and is invalidated
 by session metadata edits.
 
-`rea analyze <path> --provider ghidra --json` and MCP `binary_overview` report
+`magnt analyze <path> --provider ghidra --json` and MCP `binary_overview` report
 the observed loaded `image_base` in `normalized_result`. They retain each
 segment's reported `image_base` and `address_space`. A provider that does not
 report a base, or whose segments disagree, omits the overview field, following
-the existing contract on main. REA does not substitute zero or the first
+the existing contract on main. magnt does not substitute zero or the first
 segment's address. All reported bases and address spaces remain visible in the
 complete segment inventory, including conflicting observations.
 
@@ -376,7 +376,7 @@ finished result for its function, including a failure or timeout, without
 decompiling it again; waits for one still running, whose own decompile deadline
 bounds the wait; or decompiles a queued one itself. Cancelling that request
 cancels the read-ahead. Selectors beyond 32 are ignored. The workers run on
-REA's own threads, separate from Ghidra's shared pools, and close their
+magnt's own threads, separate from Ghidra's shared pools, and close their
 decompiler processes after 30 seconds without work, a Program edit, a
 payload-limit change, cancellation or shutdown. Each worker is a native
 decompiler process, so a large batch uses more CPU and memory while it runs.
@@ -394,16 +394,16 @@ changing the backend failure code.
 Cancelling a request that is still queued removes it without touching the
 session. Cancelling the request Ghidra is working on depends on the operation:
 
-| Active operation                                                                                         | Cancellation                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Reads: every operation except the edits below                                                            | REA sends the bridge a `cancel` frame naming the request and waits up to the cancel grace (2,000 ms by default) for that request's reply. A decompilation (`procedure_pseudo_code`, `analyze_function`) stops its native decompiler and answers at once; other reads answer when they reach a cancellation check or finish. Once the reply arrives the call returns a cancellation, and the session, its annotations and the requests queued behind it stay. |
-| Edits: `annotate_native_function`, `set_address_name`, `set_addresses_names`, `define_native_data_types` | Not interrupted. REA closes the session, so a reply that raced the cancel cannot leave a committed edit behind a cancelled call.                                                                                                                                                                                                                                                                                                                             |
+| Active operation                                                                                         | Cancellation                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reads: every operation except the edits below                                                            | magnt sends the bridge a `cancel` frame naming the request and waits up to the cancel grace (2,000 ms by default) for that request's reply. A decompilation (`procedure_pseudo_code`, `analyze_function`) stops its native decompiler and answers at once; other reads answer when they reach a cancellation check or finish. Once the reply arrives the call returns a cancellation, and the session, its annotations and the requests queued behind it stay. |
+| Edits: `annotate_native_function`, `set_address_name`, `set_addresses_names`, `define_native_data_types` | Not interrupted. magnt closes the session, so a reply that raced the cancel cannot leave a committed edit behind a cancelled call.                                                                                                                                                                                                                                                                                                                             |
 
 The bridge reads the connection on one extra thread, which only cancels the
 named request's Ghidra `TaskMonitor`; requests still run one at a time on the
 script thread, and a `cancel` frame has no reply of its own. The reply to the
 cancelled request is the confirmation. If none arrives within the cancel grace,
-or the request fails without a bridge reply, REA closes the session exactly as it
+or the request fails without a bridge reply, magnt closes the session exactly as it
 does for an edit: the Ghidra process is stopped, queued requests fail, session
 annotations are discarded, and the next provider query starts a new session
 (restoring the last checkpoint when one is configured). A result that raced the
@@ -411,14 +411,14 @@ cancel is discarded and the call still returns a cancellation; a bridge failure
 other than the cancellation that raced it stays the reported failure, with the
 session kept.
 
-The cancel grace is 2,000 ms by default. Set `REA_GHIDRA_CANCEL_GRACE_MS` to
-an integer from 100 to 60,000 milliseconds in the environment that starts REA
+The cancel grace is 2,000 ms by default. Set `MAGNT_GHIDRA_CANCEL_GRACE_MS` to
+an integer from 100 to 60,000 milliseconds in the environment that starts magnt
 to change it. The floor is about five times the slowest acknowledgement
 measured with real Ghidra 12.2 (19 ms); a shorter grace closes sessions that
 would have answered. The maximum is one minute, the pinned MCP client SDK's
 default tool-call deadline: while the grace runs, the cancelled call has not
 returned and the requests queued behind it wait, so a stuck bridge delays all
-of them by the whole grace. REA reads the value when it starts and each session
+of them by the whole grace. magnt reads the value when it starts and each session
 keeps the grace it opened with, so a change needs a restart;
 `update_analysis_settings` does not change it and `inspect_analysis_settings`
 does not list it. A fresh-import session's cancellation limitation states the
@@ -426,7 +426,7 @@ value applied and whether it is the default or was set at launch. When the
 grace expires, the requests queued behind the cancelled one fail with a message
 naming the control, the value applied, its source and the range. An empty,
 malformed or out-of-range value does not fall back to the default:
-`rea doctor` and registration validation report it, REA still starts, and a
+`magnt doctor` and registration validation report it, magnt still starts, and a
 Ghidra session refuses to open with `configuration_invalid` until it is
 corrected.
 
@@ -447,11 +447,11 @@ Use `list_procedures` to select an observed procedure address. To relate file
 bytes to loaded memory, call MCP `inspect_native_load_image` or:
 
 ```sh
-rea search <path> . --kind procedures --mode regex --provider ghidra --json
-rea inspect-native-load-image <path> --provider ghidra --json
-rea decompile <path> <observed-procedure-address> --provider ghidra --json
-rea decompile <path> --file-offset=0x1013 --provider ghidra --json
-rea address-to-file-offset <path> <observed-procedure-address> --provider ghidra --json
+magnt search <path> . --kind procedures --mode regex --provider ghidra --json
+magnt inspect-native-load-image <path> --provider ghidra --json
+magnt decompile <path> <observed-procedure-address> --provider ghidra --json
+magnt decompile <path> --file-offset=0x1013 --provider ghidra --json
+magnt address-to-file-offset <path> <observed-procedure-address> --provider ghidra --json
 ```
 
 The load-image result preserves source-file indexes, file offsets, address
@@ -500,7 +500,7 @@ of its page coverage.
 CLI summary delivery requires a complete Evidence bundle:
 
 ```sh
-rea inspect-native-load-image <path> --provider ghidra --detail summary --evidence_output /new/load-image.json --json
+magnt inspect-native-load-image <path> --provider ghidra --detail summary --evidence_output /new/load-image.json --json
 ```
 
 Read selected pages later through `inspect-analysis-view` using the returned
@@ -556,7 +556,7 @@ profile stages before retrying their retained descriptors.
 
 | Concern                 | Ghidra contract                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Decompiler lifetime     | One persistent `DecompInterface` is opened for the imported Program and disposed during bridge shutdown. Native decompilation has no fixed per-function deadline unless the launch setting `REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS` or runtime override `ghidra.decompile_timeout_seconds` sets one; a decompile that reaches it fails only that request with `remote_code` `decompile_timed_out`, the Program and session stay open, and the next decompile uses a fresh decompiler process. External functions or functions without bodies return `null`; cancellation and native failure remain distinct.                                                                                                                                                                                                     |
+| Decompiler lifetime     | One persistent `DecompInterface` is opened for the imported Program and disposed during bridge shutdown. Native decompilation has no fixed per-function deadline unless the launch setting `MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS` or runtime override `ghidra.decompile_timeout_seconds` sets one; a decompile that reaches it fails only that request with `remote_code` `decompile_timed_out`, the Program and session stay open, and the next decompile uses a fresh decompiler process. External functions or functions without bodies return `null`; cancellation and native failure remain distinct.                                                                                                                                                                                                   |
 | Serialization           | A FIFO sends one Program request at a time. Caller cancellation removes queued work promptly. Cancelling the active request follows [active request cancellation](#active-request-cancellation). This is an adapter safety commitment, not a claim that every Ghidra API is thread-safe.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Function identity       | Every function result carries the entry address and Ghidra FunctionManager classification for external, thunk, and resolved thunk target. These are observations, not proof that unresolved targetless calls have been recovered.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Assembly and pseudocode | Assembly is complete Ghidra Listing text; pseudocode is Ghidra decompiler output. Neither is original source, and cross-provider comparison never treats Hopper and Ghidra text as equal or unequal semantic facts.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -574,9 +574,9 @@ same function can be retried after raising the limit. See the
 [analysis settings and recovery](../reference/limits-and-recovery.md#precedence-and-lifetime)
 for precedence and lifetime.
 
-Every Ghidra analysis profile commits `producer`: the REA release and a SHA-256
+Every Ghidra analysis profile commits `producer`: the magnt release and a SHA-256
 of the packaged bridge scripts. A snapshot replays only under the same
-producer, so after an REA upgrade or a bridge script change an older snapshot is
+producer, so after a magnt upgrade or a bridge script change an older snapshot is
 refused; open the target without it and save a fresh snapshot.
 
 When `inspect_native_instruction` selects a byte inside a listed instruction,
@@ -611,16 +611,16 @@ that Ghidra excluded that call's fall-through from the body and pseudocode, so
 code reachable only through it is missing if the callee returns. That analyzer can mark returning callees, such as an
 imported `operator new` thunk, so a constructor may decompile to a few lines. To
 compare, open a fresh import with
-`REA_GHIDRA_DISABLED_ANALYZERS='Non-Returning Functions - Discovered'`; an
-existing project (`REA_GHIDRA_PROJECT_PATH`) keeps the flags its analysis
-already stored. A flag without that bookmark keeps an unknown origin; REA does
+`MAGNT_GHIDRA_DISABLED_ANALYZERS='Non-Returning Functions - Discovered'`; an
+existing project (`MAGNT_GHIDRA_PROJECT_PATH`) keeps the flags its analysis
+already stored. A flag without that bookmark keeps an unknown origin; magnt does
 not treat it as declared. Analysis profiles version this observation contract so older
 snapshots cannot replay unqualified results.
 
 Ghidra starts its Swift demangler once for every Swift symbol. On macOS, a fresh
 import passes Ghidra the `swift-demangle` that `xcrun --find` selects, because
 Ghidra's own choice, `/usr/bin/swift`, starts several times slower and returns
-the same names. Set `GHIDRA_SWIFT_DEMANGLER` in the environment that starts REA
+the same names. Set `GHIDRA_SWIFT_DEMANGLER` in the environment that starts magnt
 to choose another demangler. When `xcrun` finds none, Ghidra keeps its own
 lookup.
 
@@ -672,7 +672,7 @@ keep their names. Only when an instruction or a data item starting before the
 destination occupies it is the whole block marked volatile instead.
 Permissions and source `FileBytes` are unchanged. A procedure that reads an
 unapplied destination adds a limitation naming the relocation. Windows P0 and
-existing projects (`REA_GHIDRA_PROJECT_PATH`) have no database-mutation
+existing projects (`MAGNT_GHIDRA_PROJECT_PATH`) have no database-mutation
 authority: they add the same limitation, but their pseudocode may still show
 the file-backed value. ELF relocatable objects and core files are excluded.
 Analysis profiles version this behavior.
@@ -686,14 +686,14 @@ serialized concurrency, malformed-target rejection, profile identity, and
 process/project cleanup. Its namespace-annotation check also needs the host's
 GNU demangler native component (`demangler_gnu_v2_41` under
 `GPL/DemanglerGnu/os/<platform>/`); the Ghidra 12.2 release ships it only for
-`linux_x86_64` and `win_x86_64`, and REA does not build it. Recorded on Ghidra
+`linux_x86_64` and `win_x86_64`, and magnt does not build it. Recorded on Ghidra
 12.1.4 (no longer accepted); not yet re-run on 12.2. A 12.2 run on macOS arm64
 stopped at that missing demangler. Unit fixtures separately cover startup deadlines, process
 exit, queued cancellation, and malformed wire output.
 
 `npm run verify:ghidra:cross-format` adds AArch64 ELF, x86-64 PE, and x86-64
 Mach-O target coverage. It requires `clang`, LLD, and `lld-link`; set
-`REA_CLANG`, `REA_LLD`, or `REA_LLD_LINK` to select them. The verifier checks
+`MAGNT_CLANG`, `MAGNT_LLD`, or `MAGNT_LLD_LINK` to select them. The verifier checks
 these tools before compilation. Keeping this matrix separate lets Linux
 host/provider acceptance run with only the host compiler.
 
@@ -706,7 +706,7 @@ for real-provider coverage and exclusions.
 These lanes exercise read-only operations, target/snapshot/import SHA-256 linkage,
 and project, endpoint, process, and runtime cleanup. The independent native
 lane checks DACLs, handle admission, cancellation, and Job Object lifecycle.
-`npm run verify:ghidra:windows:package` packs and installs REA into an isolated
+`npm run verify:ghidra:windows:package` packs and installs magnt into an isolated
 prefix, then checks ordinary-user CLI/MCP operations against canonical contracts.
 It accepts the same architecture and DLL flags and verifies the selected PE role
 in the analysis profile.
@@ -715,7 +715,7 @@ only package compatibility.
 
 ## Masked byte search
 
-`search_bytes` (`rea search-bytes PATH '48 8B ?? ?? 89' --provider ghidra`)
+`search_bytes` (`magnt search-bytes PATH '48 8B ?? ?? 89' --provider ghidra`)
 searches initialized analyzed memory, including loader fixups. Supply hexadecimal
 byte pairs, with `??` for any byte. An optional equal-length hexadecimal `mask`
 selects bits: `pattern: "a0"`, `mask: "f0"` matches bytes from `a0` through `af`.
@@ -762,7 +762,7 @@ Hopper byte search remains unavailable until its implementation is verified.
 ## Byte signatures
 
 `derive_byte_signature`
-(`rea derive-byte-signature PATH 0x401000 --provider ghidra`) builds a pattern
+(`magnt derive-byte-signature PATH 0x401000 --provider ghidra`) builds a pattern
 for the instructions at an address and compares it with all loaded, initialized,
 non-overlay memory. Use it to find the same code in another build, where
 addresses have shifted. See
@@ -795,7 +795,7 @@ may find nothing in a build that moved the data.
 ## Instruction search
 
 `search_instructions`
-(`rea search-instructions PATH --scalar 0x5a827999 --provider ghidra`) finds
+(`magnt search-instructions PATH --scalar 0x5a827999 --provider ghidra`) finds
 analyzed instructions in Ghidra's Listing by mnemonic, operand text and decoded
 immediate value, without the decompiler. Supply at least one of `mnemonic`,
 `operand` and `scalar`; every supplied criterion must match one instruction.
@@ -823,7 +823,7 @@ searched, so an empty result does not establish absence.
 
 A page stops at `limit` matches (default 100, 1 to 1000) or after examining
 `ghidra.instruction_search_max_instructions` instructions (default 1000000,
-launch seed `REA_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS`). A page that
+launch seed `MAGNT_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS`). A page that
 reaches the budget returns its matches with `truncated: true`; `budget` names
 the setting and the value applied. Continue with `next_cursor`, or raise the
 setting with `update_analysis_settings` for the next page. The cursor is bound
@@ -834,6 +834,6 @@ providers report the operation unavailable.
 
 MIPS16 shared-image admission requires examined dynamic REL declarations.
 RELR dynamic tags or nonempty `SHT_RELR` sections leave relocation coverage
-unavailable and the profile unsupported; REA does not infer an empty relocation
+unavailable and the profile unsupported; magnt does not infer an empty relocation
 set from the absence of REL declarations. RELR loader semantics have not been
 verified for this lane.

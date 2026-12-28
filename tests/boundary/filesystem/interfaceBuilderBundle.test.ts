@@ -35,7 +35,7 @@ const decodeBundleWithCli = async (
 ) => {
   const output = await cli.run({
     arguments: ["decode-interface-builder", bundle, "--json"],
-    environment: { REA_LOG_LEVEL: "silent", REA_ANALYSIS_PROVIDER: "auto" },
+    environment: { MAGNT_LOG_LEVEL: "silent", MAGNT_ANALYSIS_PROVIDER: "auto" },
   });
   if (diagnostics === "none") expect(output.exitCode).toBe(0);
   else

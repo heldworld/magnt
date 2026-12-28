@@ -60,17 +60,17 @@ Check that minification really occurred and all expected original symbols are
 present; compiler warnings or an empty output are not success. Record compiler,
 source/config, input JAR, output DEX/archive and mapping SHA-256 values together.
 The DEX ZIP is a static analysis artifact, not an installable or runnable APK.
-If the REA APK-path adapter needs an `.apk` suffix, copy this generated ZIP to
+If the magnt APK-path adapter needs an `.apk` suffix, copy this generated ZIP to
 an explicitly labelled DEX-only `fixture.apk`; do not imply manifest coverage.
 
-## Independent raw DEX oracle and REA checks
+## Independent raw DEX oracle and magnt checks
 
-`PrintDexInventory.java` reads one extracted DEX through dexlib2 without the REA
+`PrintDexInventory.java` reads one extracted DEX through dexlib2 without the magnt
 mapping parser, bridge, provider or JADX aliases. The oracle uses dexlib2 from
 the JADX MCP JAR. Use the [currently pinned release](../../../../src/android/JadxRelease.ts)
 for a new run. The [October 27 verification](../../../../docs/verification/android-r8-mapping-2026-10-27.md#pinned-artifacts)
 used JADX MCP 0.7.1. The oracle's 16 MiB input bound applies to this fixture.
-The oracle checks name resolution independently of REA. Build association
+The oracle checks name resolution independently of magnt. Build association
 remains a caller claim.
 
 ```bash

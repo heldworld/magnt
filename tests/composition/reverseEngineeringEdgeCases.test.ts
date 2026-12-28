@@ -173,7 +173,7 @@ it("records pathless objdump architecture support as provider capability evidenc
 
 it("uses the host environment when the service environment is omitted", async () => {
   const { path } = await createArtifact();
-  const key = "REA_REVERSE_TOOLS_ENV_FALLBACK_TEST";
+  const key = "MAGNT_REVERSE_TOOLS_ENV_FALLBACK_TEST";
   const previous = process.env[key];
   process.env[key] = "host-value";
   let observedEnvironment: NodeJS.ProcessEnv | undefined;

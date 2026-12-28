@@ -119,7 +119,7 @@ it("retains both failed JAR owners and retries them before the next read", async
 });
 
 it("keeps the member limit primary while a failed JAR close remains owned", async () => {
-  const environment = { REA_ARTIFACT_MEMBER_COUNT: "1" };
+  const environment = { MAGNT_ARTIFACT_MEMBER_COUNT: "1" };
   const { service, input, identity } = await fixture(environment);
   const archiveClose = vi
     .spyOn(ZipArtifactReader.prototype, "close")
@@ -136,7 +136,7 @@ it("keeps the member limit primary while a failed JAR close remains owned", asyn
   ]);
   expect(archiveClose).toHaveBeenCalledTimes(1);
 
-  environment.REA_ARTIFACT_MEMBER_COUNT = "3";
+  environment.MAGNT_ARTIFACT_MEMBER_COUNT = "3";
   const next = await service.inspect(input);
   if (!next.ok) throw next.error;
   expect(next.value.normalized_result).toMatchObject({

@@ -877,7 +877,7 @@ cliTest(
 
     const response = await cli.run({
       arguments: ["analyze-javascript-application", root, "--format", "json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
 
     expect(response.exitCode, response.stderr).toBe(0);
@@ -1129,7 +1129,7 @@ cliTest(
 
     const response = await cli.run({
       arguments: ["analyze-javascript-application", root, "--format", "json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(response.exitCode, response.stderr).toBe(0);
     const evidence = parseEvidence(response.json);

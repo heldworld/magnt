@@ -1257,7 +1257,7 @@ describe("assetutil producer_limits.output_bytes", () => {
       );
 
       const clampedSeed = await analyzeAppleAssetCatalogs({
-        environment: { REA_PRODUCER_OUTPUT_BYTES: String(aboveCap) },
+        environment: { MAGNT_PRODUCER_OUTPUT_BYTES: String(aboveCap) },
         bundlePath: bundle,
         targetSha256: "a".repeat(64),
         analyzeInterfaceBuilder: noInterfaceBuilder,

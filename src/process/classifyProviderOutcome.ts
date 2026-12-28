@@ -111,7 +111,7 @@ export const classifyLaunchFailure = (
         {
           ...details,
           retryable: true,
-          remediationAction: `The host ran out of ${name} capacity (${failure.code}). Close unused processes or files, or raise the process or open-file limit of the REA process, then retry; ${unchanged}.`,
+          remediationAction: `The host ran out of ${name} capacity (${failure.code}). Close unused processes or files, or raise the process or open-file limit of the magnt process, then retry; ${unchanged}.`,
         },
       );
     }
@@ -138,7 +138,7 @@ export const classifyLaunchFailure = (
           retryable: false,
           remediationAction:
             context.fixedArguments === true
-              ? `This command's arguments do not depend on the request, so the environment REA passes to it is too large. Remove large or unneeded variables from the environment REA runs with, then retry; ${unchanged}. Retrying in the same environment fails the same way.`
+              ? `This command's arguments do not depend on the request, so the environment magnt passes to it is too large. Remove large or unneeded variables from the environment magnt runs with, then retry; ${unchanged}. Retrying in the same environment fails the same way.`
               : `Select less input for one call, or pass large values through a file, then retry; ${unchanged}. An unchanged request fails the same way.`,
         },
       );

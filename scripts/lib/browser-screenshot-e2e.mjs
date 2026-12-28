@@ -28,10 +28,10 @@ const compareScreenshots = (input) =>
 
 export async function verifyLargeScreenshotE2e(endpoint, origin) {
   const commands = await createVerifierCommands();
-  const entrypoint = fileURLToPath(new URL("../rea.mjs", import.meta.url));
+  const entrypoint = fileURLToPath(new URL("../magnt.mjs", import.meta.url));
   const env = {
     PATH: process.env.PATH ?? "/usr/bin:/bin",
-    REA_LOG_LEVEL: "silent",
+    MAGNT_LOG_LEVEL: "silent",
     HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
   };
   let client;
@@ -134,7 +134,7 @@ export async function verifyLargeScreenshotE2e(endpoint, origin) {
     transport = new StdioClientTransport({
       command: process.execPath,
       args: [entrypoint, "mcp"],
-      env: { ...env, REA_MCP_MAX_RESPONSE_BYTES: String(maxBufferSize) },
+      env: { ...env, MAGNT_MCP_MAX_RESPONSE_BYTES: String(maxBufferSize) },
       stderr: "pipe",
       maxBufferSize,
     });

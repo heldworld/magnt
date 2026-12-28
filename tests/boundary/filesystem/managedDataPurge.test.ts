@@ -26,9 +26,9 @@ itOnPosix.each([
   "finishes purging after $name removes the working directory (relative selection: $relative)",
   async ({ name, relative }) => {
     const home = await createTestTempDirectory("rea-managed-cache-cwd-");
-    const cwd = join(home, ".rea", name);
+    const cwd = join(home, ".magnt", name);
     const cacheRoot = join(home, "cache");
-    const cache = join(cacheRoot, "rea", "kuna");
+    const cache = join(cacheRoot, "magnt", "kuna");
     await mkdir(cwd, { recursive: true });
     await mkdir(cache, { recursive: true });
     await writeFile(join(cache, "cached"), "owned cache");
@@ -48,7 +48,7 @@ itOnPosix.each([
         `import { systemUninstallHost } from ${JSON.stringify(moduleUrl)};
 const [home, cwd, cacheRoot, selected] = process.argv.slice(1);
 const host = systemUninstallHost(home, undefined, {
-  XDG_CACHE_HOME: cacheRoot, REA_KUNA_CACHE_DIR: selected,
+  XDG_CACHE_HOME: cacheRoot, MAGNT_KUNA_CACHE_DIR: selected,
 }, "linux");
 // Reset Node's cwd cache after module loading, before the real removal.
 process.chdir(cwd);
@@ -85,16 +85,16 @@ finally { await host.close?.(); }`,
 
 it("purges the Windows cache and state while retaining the separate Kuna cache", async () => {
   const home = await createTestTempDirectory("rea-managed-windows-purge-");
-  const cache = join(home, ".rea", "cache");
-  const state = join(home, ".rea", "state");
-  const custom = join(home, ".rea", "selected-kuna");
+  const cache = join(home, ".magnt", "cache");
+  const state = join(home, ".magnt", "state");
+  const custom = join(home, ".magnt", "selected-kuna");
   for (const path of [cache, state, custom])
     await mkdir(path, { recursive: true });
   await writeFile(join(custom, "evidence"), "caller evidence");
   const host = systemUninstallHost(
     home,
     undefined,
-    { REA_KUNA_CACHE_DIR: custom },
+    { MAGNT_KUNA_CACHE_DIR: custom },
     "win32",
   );
   try {
@@ -125,16 +125,18 @@ it.each(["darwin", "linux"] as const)(
       platform === "darwin" ? "Library/Caches" : "xdg-cache",
     );
     const directories = [
-      join(home, ".rea", "cache"),
-      join(home, ".rea", "state"),
-      join(cache, "rea", "kuna"),
-      ...(platform === "linux" ? [join(cache, "rea", "hopper-releases")] : []),
+      join(home, ".magnt", "cache"),
+      join(home, ".magnt", "state"),
+      join(cache, "magnt", "kuna"),
+      ...(platform === "linux"
+        ? [join(cache, "magnt", "hopper-releases")]
+        : []),
     ];
     for (const directory of directories) {
       await mkdir(directory, { recursive: true });
-      await writeFile(join(directory, "cached"), "REA cache");
+      await writeFile(join(directory, "cached"), "magnt cache");
     }
-    const sibling = join(cache, "rea", "caller-evidence");
+    const sibling = join(cache, "magnt", "caller-evidence");
     await mkdir(sibling);
     await writeFile(join(sibling, "retained"), "caller evidence");
     const host = systemUninstallHost(
@@ -171,13 +173,13 @@ itOnPosix("retains custom caches and refuses a linked namespace", async () => {
   await writeFile(join(custom, "evidence"), "retained");
   const cache = join(home, "cache");
   await mkdir(cache);
-  await symlink(custom, join(cache, "rea"), "dir");
+  await symlink(custom, join(cache, "magnt"), "dir");
   const host = systemUninstallHost(
     home,
     undefined,
     {
       XDG_CACHE_HOME: cache,
-      REA_KUNA_CACHE_DIR: custom,
+      MAGNT_KUNA_CACHE_DIR: custom,
     },
     "linux",
   );
@@ -220,14 +222,14 @@ itOnPosix.each([
   async ({ spelling }) => {
     const home = await createTestTempDirectory("rea-managed-cache-spelling-");
     const root = join(home, "Library/Caches");
-    const cache = join(root, "rea", "kuna");
+    const cache = join(root, "magnt", "kuna");
     await mkdir(cache, { recursive: true });
-    await writeFile(join(cache, "cached"), "REA cache");
+    await writeFile(join(cache, "cached"), "magnt cache");
     const host = systemUninstallHost(
       home,
       undefined,
       {
-        REA_KUNA_CACHE_DIR: spelling(cache),
+        MAGNT_KUNA_CACHE_DIR: spelling(cache),
       },
       "darwin",
     );
@@ -249,8 +251,8 @@ itOnPosix.each([
 );
 
 it.each([
-  ["linux", ".cache/rea/ghidra-bridge"],
-  ["darwin", "Library/Caches/rea/ghidra-bridge"],
+  ["linux", ".cache/magnt/ghidra-bridge"],
+  ["darwin", "Library/Caches/magnt/ghidra-bridge"],
 ] as const)(
   "purges the compiled Ghidra bridge on %s",
   async (platform, path) => {
@@ -272,9 +274,9 @@ it.each([
 
 it("purges the Darwin ownership-helper cache with the default Kuna namespace", async () => {
   const home = await createTestTempDirectory("rea-managed-helper-cache-");
-  const helper = join(home, "Library/Caches/rea/process-helper");
+  const helper = join(home, "Library/Caches/magnt/process-helper");
   await mkdir(join(helper, "a".repeat(64)), { recursive: true });
-  await writeFile(join(helper, "a".repeat(64), "reader"), "REA helper");
+  await writeFile(join(helper, "a".repeat(64), "reader"), "magnt helper");
   const host = systemUninstallHost(home, undefined, {}, "darwin");
   try {
     expect(await host.purgeData()).toContainEqual(
@@ -288,7 +290,7 @@ it("purges the Darwin ownership-helper cache with the default Kuna namespace", a
 
 it("reports the Hopper producer's invalid cache selection rather than silently falling back", async () => {
   const home = await createTestTempDirectory("rea-managed-cache-invalid-");
-  const fallback = join(home, ".cache", "rea", "hopper-releases");
+  const fallback = join(home, ".cache", "magnt", "hopper-releases");
   await mkdir(fallback, { recursive: true });
   await writeFile(join(fallback, "release"), "retained");
   const host = systemUninstallHost(
@@ -316,19 +318,23 @@ itOnPosix(
   async () => {
     const home = await createTestTempDirectory("rea-managed-cache-parent-");
     const root = join(home, "cache");
-    const cache = join(root, "rea", "kuna");
+    const cache = join(root, "magnt", "kuna");
     const external = join(home, "external");
     await mkdir(cache, { recursive: true });
     await mkdir(join(external, "subdir"), { recursive: true });
     await mkdir(join(external, "kuna"));
     await writeFile(join(cache, "cached"), "owned cache");
     await writeFile(join(external, "kuna", "evidence"), "caller evidence");
-    await symlink(join(external, "subdir"), join(root, "rea", "alias"), "dir");
-    const custom = `${root}/rea/alias/../kuna`;
+    await symlink(
+      join(external, "subdir"),
+      join(root, "magnt", "alias"),
+      "dir",
+    );
+    const custom = `${root}/magnt/alias/../kuna`;
     const host = systemUninstallHost(
       home,
       undefined,
-      { XDG_CACHE_HOME: root, REA_KUNA_CACHE_DIR: custom },
+      { XDG_CACHE_HOME: root, MAGNT_KUNA_CACHE_DIR: custom },
       "linux",
     );
     try {
@@ -377,15 +383,15 @@ const nestedSelections: readonly NestedSelection[] = [
     namespace: "kuna",
     prepare: async (home) => {
       const cacheHome = join(home, "xdg-cache");
-      const custom = join(cacheHome, "rea", "kuna", "selected");
+      const custom = join(cacheHome, "magnt", "kuna", "selected");
       return { cacheHome, custom, evidence: await withEvidence(custom) };
     },
   },
   {
-    label: "inside ~/.rea/cache",
+    label: "inside ~/.magnt/cache",
     namespace: "cache",
     prepare: async (home) => {
-      const custom = join(home, ".rea", "cache", "selected");
+      const custom = join(home, ".magnt", "cache", "selected");
       return {
         cacheHome: join(home, "xdg-cache"),
         custom,
@@ -394,10 +400,10 @@ const nestedSelections: readonly NestedSelection[] = [
     },
   },
   {
-    label: "equal to ~/.rea/cache",
+    label: "equal to ~/.magnt/cache",
     namespace: "cache",
     prepare: async (home) => {
-      const custom = join(home, ".rea", "cache");
+      const custom = join(home, ".magnt", "cache");
       return {
         cacheHome: join(home, "xdg-cache"),
         custom,
@@ -410,7 +416,7 @@ const nestedSelections: readonly NestedSelection[] = [
     namespace: "kuna",
     prepare: async (home) => {
       const cacheHome = join(home, "xdg-cache");
-      const custom = join(cacheHome, "rea", "kuna", "selected");
+      const custom = join(cacheHome, "magnt", "kuna", "selected");
       return {
         cacheHome: `${cacheHome}/../xdg-cache`,
         custom,
@@ -422,12 +428,12 @@ const nestedSelections: readonly NestedSelection[] = [
     label: "reached through a symbolic link and parent traversal",
     namespace: "cache",
     prepare: async (home) => {
-      const inner = join(home, ".rea", "cache", "inner");
+      const inner = join(home, ".magnt", "cache", "inner");
       await mkdir(inner, { recursive: true });
       await mkdir(join(home, "outside"), { recursive: true });
       await symlink(inner, join(home, "outside", "alias"), "dir");
       const evidence = await withEvidence(
-        join(home, ".rea", "cache", "selected"),
+        join(home, ".magnt", "cache", "selected"),
       );
       return {
         cacheHome: join(home, "xdg-cache"),
@@ -446,7 +452,7 @@ itOnPosix.for(nestedSelections)(
     const host = systemUninstallHost(
       home,
       undefined,
-      { XDG_CACHE_HOME: cacheHome, REA_KUNA_CACHE_DIR: custom },
+      { XDG_CACHE_HOME: cacheHome, MAGNT_KUNA_CACHE_DIR: custom },
       "linux",
     );
     try {
@@ -470,7 +476,7 @@ itOnPosix(
   "keeps managed data when the selected cache lookup rejects without a reason",
   async () => {
     const home = await createTestTempDirectory("rea-managed-cache-unreported-");
-    const evidence = await withEvidence(join(home, ".rea", "cache"));
+    const evidence = await withEvidence(join(home, ".magnt", "cache"));
     const custom = join(home, "caller-cache");
     const host = systemUninstallHost(
       home,
@@ -479,7 +485,7 @@ itOnPosix(
         realpath: (path) =>
           path === custom ? Promise.reject(undefined) : realpath(path),
       },
-      { REA_KUNA_CACHE_DIR: custom },
+      { MAGNT_KUNA_CACHE_DIR: custom },
       "linux",
     );
     try {
@@ -502,19 +508,19 @@ it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
   async () => {
     const home = await createTestTempDirectory("rea-managed-cache-unknown-");
     const outside = join(home, "outside");
-    await mkdir(join(home, ".rea", "state"), { recursive: true });
+    await mkdir(join(home, ".magnt", "state"), { recursive: true });
     const evidence = await withEvidence(
-      join(home, ".rea", "cache", "selected"),
+      join(home, ".magnt", "cache", "selected"),
     );
     await mkdir(outside);
-    await symlink(join(home, ".rea", "cache"), join(outside, "alias"), "dir");
+    await symlink(join(home, ".magnt", "cache"), join(outside, "alias"), "dir");
     const unrelated = await withEvidence(join(home, "unrelated"));
     const host = systemUninstallHost(
       home,
       undefined,
       {
         XDG_CACHE_HOME: join(home, "xdg-cache"),
-        REA_KUNA_CACHE_DIR: `${outside}/alias/../cache/selected`,
+        MAGNT_KUNA_CACHE_DIR: `${outside}/alias/../cache/selected`,
       },
       "linux",
     );

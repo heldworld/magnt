@@ -11,7 +11,7 @@ import { supportedClients } from "./SupportedClients.js";
 import { ArtifactResourceScope } from "../resources/ArtifactResourceScope.js";
 
 const selectAgent = async (agent: string) => {
-  const root = await createTestTempDirectory("rea-mcp-alias-");
+  const root = await createTestTempDirectory("magnt-mcp-alias-");
   const resources = new ArtifactResourceScope();
   try {
     return await resolveMcpRegistrationClients(
@@ -120,8 +120,8 @@ const catalogObservationsSchema = z.object({
 });
 
 const FAKE_GIT_PROGRAM = String.raw`const fs = require("node:fs");
-const state = JSON.parse(fs.readFileSync(process.env.REA_TEST_GIT_STATE,"utf8"));
-fs.appendFileSync(process.env.REA_TEST_GIT_CALLS,JSON.stringify(process.argv.slice(2))+"\n");
+const state = JSON.parse(fs.readFileSync(process.env.MAGNT_TEST_GIT_STATE,"utf8"));
+fs.appendFileSync(process.env.MAGNT_TEST_GIT_CALLS,JSON.stringify(process.argv.slice(2))+"\n");
 if (state.invalid) process.stdout.write(Buffer.from([255,10]));
 else if (state.unterminated) process.stdout.write(state.root);
 else if (state.hang) { fs.writeFileSync(state.hang,"ready"); setInterval(()=>{},1000); }
@@ -179,7 +179,7 @@ const CATALOG_PROGRAM = `
       await mkdir(join(cwd, '.git'));
       const gitProgram = ${JSON.stringify("#!" + process.execPath + "\n" + FAKE_GIT_PROGRAM)};
       await writeFile(join(gitBin,'git'),gitProgram,{mode:0o755});
-      const gitEnvironment = {...process.env, PATH:gitBin+delimiter+process.env.PATH, REA_TEST_GIT_STATE:gitState, REA_TEST_GIT_CALLS:gitCalls};
+      const gitEnvironment = {...process.env, PATH:gitBin+delimiter+process.env.PATH, MAGNT_TEST_GIT_STATE:gitState, MAGNT_TEST_GIT_CALLS:gitCalls};
       const state = {root:cwd,git:join(cwd,'.git'),common:join(cwd,'.git')};
       await writeFile(gitState,JSON.stringify(state));
       selection.environment = gitEnvironment;
@@ -578,7 +578,7 @@ const resolveWith = async (
   environment: NodeJS.ProcessEnv,
   prepare: (home: string) => Promise<void> = async () => {},
 ) => {
-  const home = await createTestTempDirectory("rea-mcp-override-");
+  const home = await createTestTempDirectory("magnt-mcp-override-");
   await prepare(home);
   const resources = new ArtifactResourceScope();
   try {

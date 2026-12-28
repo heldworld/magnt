@@ -57,7 +57,7 @@ const inspectViewFile = async (
 cliTest(
   "authenticates an exact portable parent for non-managed views and rejects ambiguous or altered sources",
   async ({ cli }) => {
-    const root = await createTestTempDirectory("rea-analysis-bundle-cli-");
+    const root = await createTestTempDirectory("magnt-analysis-bundle-cli-");
     const path = join(root, "bundle.json");
     const parent = analysisViewLayoutEvidence();
     const view = {
@@ -694,7 +694,7 @@ cliTest(
       HOME: root,
       XDG_CONFIG_HOME: root,
       XDG_CACHE_HOME: root,
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
     };
 
     let offset = 0;
@@ -781,7 +781,9 @@ cliTest("rejects malformed JSON before projection", async ({ cli }) => {
 });
 
 cliTest("rejects a request that omits source", async ({ cli }) => {
-  const root = await createTestTempDirectory("rea-analysis-view-cli-missing-");
+  const root = await createTestTempDirectory(
+    "magnt-analysis-view-cli-missing-",
+  );
   const input = join(root, "missing-source.json");
   await writeFile(input, JSON.stringify({ view: { kind: "summary" } }));
   const result = await cli.run({
@@ -970,8 +972,8 @@ cliTest(
       ],
       environment: {
         HOME: root,
-        REA_LOG_LEVEL: "silent",
-        REA_TEST_EVIDENCE_COMPLETION: JSON.stringify({
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_TEST_EVIDENCE_COMPLETION: JSON.stringify({
           operation: "inspect_analysis_view",
           parent_evidence_id: parent.evidence_id,
           marker,

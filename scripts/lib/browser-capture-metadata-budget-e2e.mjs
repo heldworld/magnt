@@ -103,8 +103,8 @@ export async function verifyBrowserCaptureMetadataBudget(endpoint) {
       cliFacts.omittedMaps,
     );
     const transport = browserVerifierMcpTransport(
-      fileURLToPath(new URL("../rea.mjs", import.meta.url)),
-      { PATH: process.env.PATH ?? "", REA_LOG_LEVEL: "silent" },
+      fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
+      { PATH: process.env.PATH ?? "", MAGNT_LOG_LEVEL: "silent" },
     );
     const client = browserVerifierMcpClient("browser-metadata-e2e");
     try {

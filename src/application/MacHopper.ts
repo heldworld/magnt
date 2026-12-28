@@ -541,7 +541,7 @@ export const systemMacHopperInstallHost = (
           async createStagingRoot(parent) {
             await mkdir(parent, { recursive: true });
             return mkdtemp(
-              appendCallerPath(parent, ".rea-hopper-stage-", "darwin"),
+              appendCallerPath(parent, ".magnt-hopper-stage-", "darwin"),
             );
           },
           copyBundle: async (bundle, staged) => {
@@ -597,7 +597,7 @@ const macHopperIncomparableMinimumDetail = (
   declared: string,
   hostVersion: string,
 ): string =>
-  `The signed Hopper application declares LSMinimumSystemVersion ${JSON.stringify(declared)}, which REA cannot compare with macOS ${hostVersion}. Nothing was copied.`;
+  `The signed Hopper application declares LSMinimumSystemVersion ${JSON.stringify(declared)}, which magnt cannot compare with macOS ${hostVersion}. Nothing was copied.`;
 
 const minimumSystemVersionSchema = z.looseObject({
   LSMinimumSystemVersion: z.string().optional(),

@@ -6,7 +6,7 @@ of selected EVM bytecode. It runs offline: no engine, execution, IPFS or Swarm
 access, and no source retrieval.
 
 ```bash
-rea verify-solidity-metadata /absolute/path/runtime.hex hex /absolute/path/metadata.json --json
+magnt verify-solidity-metadata /absolute/path/runtime.hex hex /absolute/path/metadata.json --json
 ```
 
 Supply the metadata exactly as the compiler emitted it (the `metadata` string of
@@ -47,7 +47,7 @@ Standard JSON output file and runs offline: it does not compile, execute, or
 fetch sources.
 
 ```bash
-rea map-solidity-source /absolute/path/output.json contracts/Vault.sol Vault deployed \
+magnt map-solidity-source /absolute/path/output.json contracts/Vault.sol Vault deployed \
   --pcs 0 --pcs 412 \
   --sources '[{"name":"contracts/Vault.sol","path":"/project/contracts/Vault.sol"}]' \
   --json
@@ -91,7 +91,7 @@ either.
 ### Lines and snippets
 
 Supply source files with `sources` to get lines and snippets. Use an absolute
-path for each file. REA compares each file with the literal content or IPFS
+path for each file. magnt compares each file with the literal content or IPFS
 hash in the compiler metadata:
 
 - `verified`: the bytes match.
@@ -111,7 +111,7 @@ modifier applies.
 `max_artifact_bytes` (default 64 MiB), `max_source_bytes` (default 4 MiB per
 file) and `max_snippet_bytes` (default 240) apply to the next call.
 
-If the compiler output would not fit in REA's memory, the tool stops before
+If the compiler output would not fit in magnt's memory, the tool stops before
 parsing it and reports the estimated and available bytes. Compile with a
-narrower `outputSelection`, or restart REA with a larger
+narrower `outputSelection`, or restart magnt with a larger
 `--max-old-space-size`.

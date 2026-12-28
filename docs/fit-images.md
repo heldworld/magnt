@@ -1,14 +1,14 @@
 # U-Boot FIT images
 
-REA inventories U-Boot Flattened Image Tree (FIT, `.itb`) files through
+magnt inventories U-Boot Flattened Image Tree (FIT, `.itb`) files through
 `inspect-artifact` / `inspect_artifact`, and materializes the stored bytes of
 each image through `extract-artifact` / `extract_artifact`. Decoding is static
 and needs no external tool.
 
 ```sh
-rea inspect-artifact ./boot.itb --json
-rea inspect-artifact ./boot.itb --detail summary --evidence_output evidence.json --json
-rea extract-artifact ./boot.itb --json
+magnt inspect-artifact ./boot.itb --json
+magnt inspect-artifact ./boot.itb --detail summary --evidence_output evidence.json --json
+magnt extract-artifact ./boot.itb --json
 ```
 
 For MCP, open the file with `open_binary`, then call `inspect_artifact`. Summary
@@ -162,15 +162,15 @@ use eight bytes for `flat_dt` images.
 
 `mkimage -E` from U-Boot 2020.07 through 2023.10 rounds `totalsize` up to the
 external-data alignment without clearing the added bytes. A few old bytes can
-remain there. REA cannot tell them from hidden data, so coverage is `unknown`
+remain there. magnt cannot tell them from hidden data, so coverage is `unknown`
 for those files too. Later versions clear them.
 
 Unexplained bytes can also lie inside the FIT, between the devicetree, the
-aligned external-data store and later images. REA reports each interior gap
+aligned external-data store and later images. magnt reports each interior gap
 with its size and starting offset; the image entries and their declared offsets
 remain available, and coverage becomes `unknown`. A gap stays complete only
 when its position and length match mkimage padding or `-p` fill and every byte
-in it is zero. REA reads the whole gap before accepting that fill.
+in it is zero. magnt reads the whole gap before accepting that fill.
 
 ## Limits
 
@@ -182,7 +182,7 @@ into memory. A FIT may declare at most 1,024 images and 1,024
 configurations, and an image at most 8 hash nodes; the devicetree parser's
 node, property and depth bounds also apply. These are fixed resource bounds
 with no runtime override; configurable ceilings are tracked in
-[#6176](https://github.com/morluto/rea/issues/6176).
+#6176.
 
 Every image is charged against `artifact_limits.expanded_bytes` before any is
 hashed, including images that share one range through `image-data`, because
@@ -218,24 +218,24 @@ components, or establish runtime equivalence.
 Retain each complete inspection while returning a summary:
 
 ```sh
-rea inspect-artifact /absolute/baseline.itb --detail summary \
+magnt inspect-artifact /absolute/baseline.itb --detail summary \
   --evidence_output /absolute/baseline-evidence.json --json
-rea inspect-artifact /absolute/candidate.itb --detail summary \
+magnt inspect-artifact /absolute/candidate.itb --detail summary \
   --evidence_output /absolute/candidate-evidence.json --json
 ```
 
 The CLI returns a `{summary, evidence_bundle}` receipt. Use each response's
 `summary.normalized_result.parent_evidence_id` as the corresponding
 `evidence_id` below. Save this request as `comparison.json`, replacing the paths
-and IDs with the returned values, then run `rea compare-artifacts comparison.json
+and IDs with the returned values, then run `magnt compare-artifacts comparison.json
 --json`. Naming the exact complete parent avoids ambiguity when a bundle
 contains several inspection or inventory records.
 
 The CLI also accepts relative `evidence-file` paths. It resolves them from
 the working directory. For example, with both bundles in the current
 directory, use `baseline-evidence.json` and `candidate-evidence.json` as
-the paths even if you run `rea compare-artifacts requests/comparison.json
---json`. Changing into `requests` first makes REA look for both bundles
+the paths even if you run `magnt compare-artifacts requests/comparison.json
+--json`. Changing into `requests` first makes magnt look for both bundles
 there. If `invalid_request` reports `details.reason: "missing"`, check
 `details.path` or use the absolute paths from the export receipts.
 
@@ -353,7 +353,7 @@ Their SHA-256 values are
 An independent FDT byte-range/hash oracle found changed kernel and initrd bytes
 and an identical DTB. Both files end in zero padding to a 64 KiB boundary (4,840
 and 57,756 bytes after the devicetree, which embeds every image), so their
-coverage is `unknown`. REA reported the two changed components and the changed
+coverage is `unknown`. magnt reported the two changed components and the changed
 outer `.`, and the identical DTB as unknown rather than unchanged. A controlled
 copy changing only the root timestamp reported `.` changed and all three
 components unknown. Public

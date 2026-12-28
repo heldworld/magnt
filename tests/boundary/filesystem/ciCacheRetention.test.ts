@@ -305,7 +305,7 @@ describe("npm download duplicate retention", () => {
 });
 
 describe("retention orchestration", () => {
-  const repository = "morluto/rea";
+  const repository = "heldworld/rea";
   const prefix = "rea-static-v1-Linux-X64-";
 
   it.each([
@@ -464,7 +464,7 @@ describe("retention orchestration", () => {
 });
 
 describe("cache listing and retention", () => {
-  const repository = "morluto/rea";
+  const repository = "heldworld/rea";
   const prefix = "rea-static-v1-Linux-X64-";
 
   it("can plan retention for exactly ten full pages without exceeding the cap", async () => {
@@ -629,7 +629,7 @@ describe("cache listing and retention", () => {
 });
 
 describe("repeated cache ids", () => {
-  const repository = "morluto/rea";
+  const repository = "heldworld/rea";
   const prefix = "rea-static-v1-Linux-X64-";
 
   it("treats one cache id on two pages as a single snapshot", () => {
@@ -689,7 +689,7 @@ exit 1
       env: {
         ...process.env,
         PATH: `${root}${delimiter}${process.env.PATH ?? ""}`,
-        CI_REPOSITORY: "morluto/rea",
+        CI_REPOSITORY: "heldworld/rea",
         CACHE_PREFIX: "npm-download-Linux-x64-",
         CACHE_KEEP_KEY: "npm-download-Linux-x64-lock",
       },
@@ -746,7 +746,7 @@ it.each([
     let reads = 0;
     await expect(
       retainCaches({
-        repository: "fixture/rea",
+        repository: "fixture/magnt",
         families: [
           { prefix: family, keepKey: family + first },
           { prefix: family, keepKey: family + second },
@@ -797,7 +797,7 @@ it.each([
     const deleted: number[] = [];
     await expect(
       retainCaches({
-        repository: "owner/rea",
+        repository: "owner/magnt",
         families: dedupeNpmDownloads
           ? [firstFamily]
           : [firstFamily, { prefix: second }],
@@ -847,7 +847,7 @@ exit 1
     execFileSync("node", ["scripts/ci/cache-retention.mjs"], {
       env: {
         PATH: `${root}${delimiter}${process.env.PATH ?? ""}`,
-        CI_REPOSITORY: "owner/rea",
+        CI_REPOSITORY: "owner/magnt",
         CACHE_PREFIX: prefix,
         CACHE_KEEP_KEY: prefix + "3",
         CACHE_RETENTION_DRY_RUN: dryRun,

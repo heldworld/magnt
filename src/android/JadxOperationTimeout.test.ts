@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { projectAnalysisError } from "../domain/analysisErrorProjection.js";
 import { captureJadxFailure } from "./JadxFailure.js";
 
-it("names REA_JADX_OPERATION_TIMEOUT_MS when the operation deadline elapses", () => {
+it("names MAGNT_JADX_OPERATION_TIMEOUT_MS when the operation deadline elapses", () => {
   const timeout = AbortSignal.abort(new Error("deadline"));
   const present = captureJadxFailure({
     cause: timeout.reason,
@@ -19,7 +19,7 @@ it("names REA_JADX_OPERATION_TIMEOUT_MS when the operation deadline elapses", ()
   const projected = projectAnalysisError(present());
   expect(projected.message).toContain("1500 ms");
   expect(projected.remediation.action).toContain(
-    "REA_JADX_OPERATION_TIMEOUT_MS",
+    "MAGNT_JADX_OPERATION_TIMEOUT_MS",
   );
   expect(projected.remediation.action).toContain("update_analysis_settings");
   expect(projected.remediation.action).toContain("jadx.operation_timeout_ms");

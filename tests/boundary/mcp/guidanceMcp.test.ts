@@ -385,7 +385,7 @@ mcpTest(
       throw new Error("Expected guidance matches");
     expect(parsed).toMatchObject({
       source: "installed_rea_guidance",
-      package: expect.stringMatching(/^rea-agents@/u),
+      package: expect.stringMatching(/^magnt@/u),
     });
     const [selected] = parsed.matches;
     expect(selected).toMatchObject({
@@ -446,7 +446,7 @@ it("matches guidance search, section and continuation results across CLI and the
   const root = await createTestTempDirectory("rea-guidance-parity-stdio-");
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [resolve("scripts/rea.mjs"), "mcp"],
+    args: [resolve("scripts/magnt.mjs"), "mcp"],
     env: {
       PATH: process.env.PATH ?? "",
       HOME: root,
@@ -456,7 +456,7 @@ it("matches guidance search, section and continuation results across CLI and the
       XDG_DATA_HOME: join(root, "data"),
       HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
       NODE_OPTIONS: "--max-old-space-size=3072",
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
     },
     stderr: "pipe",
   });

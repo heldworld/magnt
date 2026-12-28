@@ -551,7 +551,7 @@ const selectElfHashSegment = (
       furtherHashSegments: rest.map((row) => row.index),
       limitations: rest.map(
         (row) =>
-          `program header ${String(row.index)} is also a hash segment; REA reports program header ${String(first.index)}`,
+          `program header ${String(row.index)} is also a hash segment; magnt reports program header ${String(first.index)}`,
       ),
     },
   };

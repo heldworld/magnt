@@ -18,10 +18,10 @@ import { completeEvidenceCliArguments } from "../../lib/complete-evidence.mjs";
 import { withLoggedVerifierMcpClient } from "../../lib/verifier-mcp-owner.mjs";
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const hap = process.env.REA_HARMONY_TEST_HAP;
+const hap = process.env.MAGNT_HARMONY_TEST_HAP;
 if (hap === undefined)
   throw new Error(
-    "verify:harmony requires REA_HARMONY_TEST_HAP. Run npm run fixtures:harmony and set it to the downloaded file; see docs/guides/harmony/harmony-analysis.md.",
+    "verify:harmony requires MAGNT_HARMONY_TEST_HAP. Run npm run fixtures:harmony and set it to the downloaded file; see docs/guides/harmony/harmony-analysis.md.",
   );
 await access(hap);
 assert.equal(
@@ -30,7 +30,8 @@ assert.equal(
   "Real HarmonyOS lane requires the pinned Harmony pipeline release fixture",
 );
 const entrypoint =
-  process.env.REA_HARMONY_ENTRYPOINT ?? resolve(repository, "scripts/rea.mjs");
+  process.env.MAGNT_HARMONY_ENTRYPOINT ??
+  resolve(repository, "scripts/magnt.mjs");
 const execute = promisify(execFile);
 const path = resolve(hap);
 const workspaceFixture = await VerifierFixture.open({

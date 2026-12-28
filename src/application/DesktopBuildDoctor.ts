@@ -67,8 +67,8 @@ export const selectedDesktopBuildChecks = async (
 
 const setupCommand = (clients: readonly string[]): string =>
   clients.length === 1
-    ? `rea setup --client ${clients[0]} --desktop-build`
-    : "rea setup --client <client> --desktop-build";
+    ? `magnt setup --client ${clients[0]} --desktop-build`
+    : "magnt setup --client <client> --desktop-build";
 
 export const desktopBuildChecks = (
   facts: DesktopBuildFacts,
@@ -80,7 +80,7 @@ export const desktopBuildChecks = (
     classification: "missing_dependency",
     remediation: toolSetupRemediation(
       "procps",
-      "Install procps, whose ps REA's process supervisor runs from /bin/ps or /usr/bin/ps: sudo apt install procps.",
+      "Install procps, whose ps magnt's process supervisor runs from /bin/ps or /usr/bin/ps: sudo apt install procps.",
     ),
   }),
   dockerCheck(facts.docker),
@@ -103,7 +103,7 @@ const hostCheck = (host: DesktopBuildContext["host"]): DoctorCheck =>
     {
       classification: "unsupported_host",
       remediation:
-        "Builds run on a Linux host on amd64 or arm64 and target its own architecture; run REA on such a host.",
+        "Builds run on a Linux host on amd64 or arm64 and target its own architecture; run magnt on such a host.",
     },
   );
 
@@ -118,13 +118,13 @@ const dockerCheck = (docker: DesktopBuildCommand): DoctorCheck =>
   result(
     "docker",
     docker.status === "found",
-    commandDetail(docker, "REA_DOCKER_COMMAND"),
+    commandDetail(docker, "MAGNT_DOCKER_COMMAND"),
     {
       classification:
         docker.status === "invalid" ? "config_drift" : "missing_dependency",
       remediation:
         docker.status === "invalid"
-          ? "Set REA_DOCKER_COMMAND to the absolute path of the Docker CLI, or unset it to use docker on PATH."
+          ? "Set MAGNT_DOCKER_COMMAND to the absolute path of the Docker CLI, or unset it to use docker on PATH."
           : toolSetupRemediation(
               "docker",
               "Install Docker Engine: https://docs.docker.com/engine/install/",
@@ -145,7 +145,7 @@ const daemonCheck = (daemon: DesktopBuildFacts["daemon"]): DoctorCheck =>
       ? {
           classification: "runtime_failure",
           remediation:
-            "Start Docker (sudo systemctl start docker), then rerun rea doctor --provider desktop_build.",
+            "Start Docker (sudo systemctl start docker), then rerun magnt doctor --provider desktop_build.",
         }
       : {
           classification: "config_drift",
@@ -159,7 +159,7 @@ const diskCheck = (disk: DesktopBuildFacts["disk"]): DoctorCheck => {
   return "error" in disk
     ? result("disk", false, `${disk.path}: ${disk.error}`, {
         classification: "unknown",
-        remediation: `Check that ${disk.path} is readable, then rerun rea doctor --provider desktop_build.`,
+        remediation: `Check that ${disk.path} is readable, then rerun magnt doctor --provider desktop_build.`,
       })
     : result(
         "disk",
@@ -179,13 +179,13 @@ const agentEnvCheck = (facts: DesktopBuildFacts): DoctorCheck => {
   if (
     clients.some(
       ({ runner, unresolved }) =>
-        runner !== undefined || unresolved.includes("REA_AGENT_ENV_COMMAND"),
+        runner !== undefined || unresolved.includes("MAGNT_AGENT_ENV_COMMAND"),
     )
   ) {
     const rows = clients.map(({ client, runner, unresolved }) => ({
       client,
       ...(runner ??
-        (unresolved.includes("REA_AGENT_ENV_COMMAND")
+        (unresolved.includes("MAGNT_AGENT_ENV_COMMAND")
           ? { status: "unknown" as const }
           : agentEnv.status !== "found"
             ? { status: "invalid" as const }
@@ -210,7 +210,7 @@ const agentEnvCheck = (facts: DesktopBuildFacts): DoctorCheck => {
         classification: rows.some(({ status }) => status === "unknown")
           ? "unknown"
           : "missing_dependency",
-        remediation: `${AGENTENV_INSTALL_COMMAND}, or rea setup --desktop-build --install-agentenv.`,
+        remediation: `${AGENTENV_INSTALL_COMMAND}, or magnt setup --desktop-build --install-agentenv.`,
         details: {
           expected_version: DESKTOP_EXPORT_FRAMEWORK_VERSION,
           clients: rows,
@@ -221,17 +221,17 @@ const agentEnvCheck = (facts: DesktopBuildFacts): DoctorCheck => {
   const pinned = agentEnv.version === DESKTOP_EXPORT_FRAMEWORK_VERSION;
   const detail =
     agentEnv.status !== "found"
-      ? commandDetail(agentEnv, "REA_AGENT_ENV_COMMAND")
-      : `${commandDetail(agentEnv, "REA_AGENT_ENV_COMMAND")} reports ${agentEnv.version === undefined ? "no version" : `agentenv-framework ${agentEnv.version}`}; bundles target ${DESKTOP_EXPORT_FRAMEWORK_VERSION}.`;
+      ? commandDetail(agentEnv, "MAGNT_AGENT_ENV_COMMAND")
+      : `${commandDetail(agentEnv, "MAGNT_AGENT_ENV_COMMAND")} reports ${agentEnv.version === undefined ? "no version" : `agentenv-framework ${agentEnv.version}`}; bundles target ${DESKTOP_EXPORT_FRAMEWORK_VERSION}.`;
   return result("agent-env", agentEnv.status === "found" && pinned, detail, {
     classification:
       agentEnv.status === "invalid" ? "config_drift" : "missing_dependency",
     remediation:
       agentEnv.status === "invalid"
-        ? `Set REA_AGENT_ENV_COMMAND to the absolute path of agent-env, or unset it to use agent-env on PATH. To install it: ${AGENTENV_INSTALL_COMMAND}`
+        ? `Set MAGNT_AGENT_ENV_COMMAND to the absolute path of agent-env, or unset it to use agent-env on PATH. To install it: ${AGENTENV_INSTALL_COMMAND}`
         : toolSetupRemediation(
             "agentenv",
-            `${AGENTENV_INSTALL_COMMAND}, or rea setup --desktop-build --install-agentenv.`,
+            `${AGENTENV_INSTALL_COMMAND}, or magnt setup --desktop-build --install-agentenv.`,
           ),
     details: { expected_version: DESKTOP_EXPORT_FRAMEWORK_VERSION },
   });
@@ -246,13 +246,13 @@ const archiveCheck = (
     archive.status === "current",
     archive.detail ??
       (archive.status === "current"
-        ? `${archive.path} holds this REA version.`
+        ? `${archive.path} holds this magnt version.`
         : `${archive.path} is missing.`),
     {
       classification: archive.status === "unknown" ? "unknown" : "config_drift",
       remediation:
         archive.source === "environment"
-          ? `Repack it with npm run pack:build-computer-runtime -- ${archive.path}, or unset REA_BUILD_COMPUTER_REA_ARCHIVE and run ${setupCommand(clients)}.`
+          ? `Repack it with npm run pack:build-computer-runtime -- ${archive.path}, or unset MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE and run ${setupCommand(clients)}.`
           : `Run ${setupCommand(clients)} to pack it.`,
       details: { path: archive.path, source: archive.source },
     },
@@ -288,7 +288,7 @@ const registrationCheck = (
       missing.length > 0 ||
       (differing ?? []).some(
         (name) =>
-          name !== "REA_AGENT_ENV_COMMAND" || runner?.status !== "current",
+          name !== "MAGNT_AGENT_ENV_COMMAND" || runner?.status !== "current",
       ),
   );
   const unknown = gaps.filter(
@@ -299,15 +299,15 @@ const registrationCheck = (
   const remediation = failing.some(
     ({ differing }) => (differing?.length ?? 0) > 0,
   )
-    ? "Correct or remove the failed settings in the client's REA registration, then restart the client and run doctor again."
+    ? "Correct or remove the failed settings in the client's magnt registration, then restart the client and run doctor again."
     : unknown.length > 0
-      ? "Check the unverified settings in the client's REA registration, then restart the client and run doctor again."
+      ? "Check the unverified settings in the client's magnt registration, then restart the client and run doctor again."
       : `Run ${setupCommand(repair === undefined ? clients : [repair])}, then restart the client.`;
   return result(
     "registration",
     gaps.length > 0 && failing.length === 0 && unknown.length === 0,
     gaps.length === 0
-      ? "No REA registration was found."
+      ? "No magnt registration was found."
       : gaps.map(registrationDetail).join(" "),
     {
       classification:
@@ -326,7 +326,7 @@ const registrationDetail = (gap: {
   readonly differing?: readonly string[];
   readonly unchecked?: readonly string[];
 }): string => {
-  if (!gap.registered) return `${gap.client} does not register REA.`;
+  if (!gap.registered) return `${gap.client} does not register magnt.`;
   const details = [
     ...(gap.missing.length === 0
       ? []
@@ -335,7 +335,7 @@ const registrationDetail = (gap: {
         ]),
     ...(gap.unresolved.length === 0
       ? []
-      : [`REA could not read ${gap.client}'s ${gap.unresolved.join(", ")}.`]),
+      : [`magnt could not read ${gap.client}'s ${gap.unresolved.join(", ")}.`]),
     ...(gap.differing === undefined
       ? []
       : [
@@ -344,7 +344,7 @@ const registrationDetail = (gap: {
     ...(gap.unchecked === undefined
       ? []
       : [
-          `REA could not verify ${gap.client}'s recorded ${gap.unchecked.join(", ")}.`,
+          `magnt could not verify ${gap.client}'s recorded ${gap.unchecked.join(", ")}.`,
         ]),
   ];
   return details.length > 0
@@ -356,11 +356,12 @@ const skillCheck = (skill: DesktopBuildContext["skill"]): DoctorCheck =>
   result(
     "skill",
     skill.state === "aligned",
-    `The installed REA skill, with its desktop-build reference, is ${skill.state}.`,
+    `The installed magnt skill, with its desktop-build reference, is ${skill.state}.`,
     {
       classification: skill.state === "unknown" ? "unknown" : "config_drift",
       remediation:
-        skill.remediation ?? "Run rea setup --skill to update the REA skill.",
+        skill.remediation ??
+        "Run magnt setup --skill to update the magnt skill.",
     },
   );
 
@@ -369,7 +370,7 @@ const solveEndpointCheck = (where: string | null | undefined): DoctorCheck =>
     "solve-endpoint",
     where !== undefined && where !== null,
     where === null
-      ? "REA could not determine whether agentenv has a model endpoint configured."
+      ? "magnt could not determine whether agentenv has a model endpoint configured."
       : where === undefined
         ? "No model endpoint is configured for solver runs."
         : `A model endpoint is configured in ${where}; its availability was not checked.`,

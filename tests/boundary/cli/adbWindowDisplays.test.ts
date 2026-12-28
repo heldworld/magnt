@@ -38,7 +38,7 @@ if (args.length === 1 && args[0] === 'version') {
         { mode: 0o700 },
       );
       const environment = {
-        REA_ADB_PATH: binary,
+        MAGNT_ADB_PATH: binary,
         HOME: root,
         TMPDIR: root,
         PATH: `${dirname(process.execPath)}:/usr/bin:/bin`,

@@ -29,7 +29,9 @@ import { issuesByContractField } from "../../support/cli/cliIssueFields.js";
 
 const execute = promisify(execFile);
 const it = runtimeTest.skipIf(!hasMemoryBound || !runtimeSupported);
-const cli = fileURLToPath(new URL("../../../scripts/rea.mjs", import.meta.url));
+const cli = fileURLToPath(
+  new URL("../../../scripts/magnt.mjs", import.meta.url),
+);
 const sharedMcp = lazyLocalToolsMcp();
 const runSharedCli = createSharedCliRunner(afterAll);
 it("preserves aioquic recovery packet-number spaces and their source records", async () => {

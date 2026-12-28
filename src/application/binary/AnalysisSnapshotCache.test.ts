@@ -34,7 +34,7 @@ import {
   snapshotBinding,
   snapshotTarget,
 } from "../../domain/analysisSnapshot.js";
-import { REA_WORKFLOW_PROVIDER } from "../../domain/investigationProviders.js";
+import { MAGNT_WORKFLOW_PROVIDER } from "../../domain/investigationProviders.js";
 import { APPLE_DISPATCH_METADATA_ANALYSIS_PROFILE } from "../../native/NativeMacOSProviderMetadata.js";
 import { workflowAnalysisProfile } from "../WorkflowAnalysisProfile.js";
 import type {
@@ -79,7 +79,7 @@ it.each(["provider", "workflow"] as const)(
       structuredClone(
         kind === "provider"
           ? ANALYSIS_SNAPSHOT_PROVIDER
-          : REA_WORKFLOW_PROVIDER,
+          : MAGNT_WORKFLOW_PROVIDER,
       ),
       {
         rawResult: { nested: { value: "raw" } },
@@ -154,7 +154,7 @@ it("exports independent nested query, workflow and Evidence payloads", () => {
     parameters,
     execution: {
       ...snapshotExecution(
-        createAnalysisExecution(result, REA_WORKFLOW_PROVIDER, {
+        createAnalysisExecution(result, MAGNT_WORKFLOW_PROVIDER, {
           subject: target,
           rawResult: result,
         }),
@@ -170,7 +170,7 @@ it("exports independent nested query, workflow and Evidence payloads", () => {
       rawResult: result,
       analysisProfile: profile,
     }),
-    createEvidence(target, REA_WORKFLOW_PROVIDER, {
+    createEvidence(target, MAGNT_WORKFLOW_PROVIDER, {
       operation: "analyze_function",
       confidence: "derived",
       parameters,
@@ -225,7 +225,9 @@ it.each(["provider", "workflow"] as const)(
     const operation =
       kind === "provider" ? "procedure_info" : "analyze_function";
     const provider =
-      kind === "provider" ? ANALYSIS_SNAPSHOT_PROVIDER : REA_WORKFLOW_PROVIDER;
+      kind === "provider"
+        ? ANALYSIS_SNAPSHOT_PROVIDER
+        : MAGNT_WORKFLOW_PROVIDER;
     const evidenceProfile =
       kind === "provider" ? profile : workflowAnalysisProfile(profile);
     const dependencies = [1, 2].map((source) =>
@@ -329,7 +331,9 @@ it.each(["provider", "workflow"] as const)(
     const profile = ANALYSIS_SNAPSHOT_PROFILE;
     const operation = kind === "provider" ? "procedure_info" : "trace_feature";
     const provider =
-      kind === "provider" ? ANALYSIS_SNAPSHOT_PROVIDER : REA_WORKFLOW_PROVIDER;
+      kind === "provider"
+        ? ANALYSIS_SNAPSHOT_PROVIDER
+        : MAGNT_WORKFLOW_PROVIDER;
     const analysisProfile =
       kind === "provider"
         ? profile
@@ -431,7 +435,7 @@ it("counts newly retained direct and workflow bindings when staging", () => {
     parameters: { query: "feature" },
     execution: {
       ...snapshotExecution(
-        createAnalysisExecution("workflow", REA_WORKFLOW_PROVIDER, {
+        createAnalysisExecution("workflow", MAGNT_WORKFLOW_PROVIDER, {
           subject: target,
         }),
       ),
@@ -445,7 +449,7 @@ it("counts newly retained direct and workflow bindings when staging", () => {
       result: "direct",
       analysisProfile: profile,
     }),
-    createEvidence(target, REA_WORKFLOW_PROVIDER, {
+    createEvidence(target, MAGNT_WORKFLOW_PROVIDER, {
       operation: "trace_feature",
       confidence: "derived",
       parameters: { query: "feature" },
@@ -533,7 +537,7 @@ it("keeps one exportable binding when a query switches between provider and work
     result: "direct",
     analysisProfile: profile,
   });
-  const derived = createEvidence(target, REA_WORKFLOW_PROVIDER, {
+  const derived = createEvidence(target, MAGNT_WORKFLOW_PROVIDER, {
     operation,
     parameters,
     result: "workflow",
@@ -553,7 +557,7 @@ it("keeps one exportable binding when a query switches between provider and work
     ...query,
     execution: {
       ...snapshotExecution(
-        createAnalysisExecution("workflow", REA_WORKFLOW_PROVIDER, {
+        createAnalysisExecution("workflow", MAGNT_WORKFLOW_PROVIDER, {
           subject: target,
         }),
       ),
@@ -666,7 +670,7 @@ describe("analysis snapshot cache capacity", () => {
     const profile = ANALYSIS_SNAPSHOT_PROFILE;
     const execution = {
       ...snapshotExecution(
-        createAnalysisExecution("workflow", REA_WORKFLOW_PROVIDER, {
+        createAnalysisExecution("workflow", MAGNT_WORKFLOW_PROVIDER, {
           subject: target,
         }),
       ),
@@ -728,7 +732,7 @@ describe("analysis snapshot cache capacity", () => {
       target: snapshotTarget(target),
       binding: snapshotBinding(profile),
     });
-    const evidence = createEvidence(target, REA_WORKFLOW_PROVIDER, {
+    const evidence = createEvidence(target, MAGNT_WORKFLOW_PROVIDER, {
       operation: workflowInput.operation,
       confidence: "derived",
       parameters: workflowInput.parameters,
@@ -1329,7 +1333,7 @@ it.each([
       parameters,
       execution: {
         ...snapshotExecution(
-          createAnalysisExecution(oldResult, REA_WORKFLOW_PROVIDER, {
+          createAnalysisExecution(oldResult, MAGNT_WORKFLOW_PROVIDER, {
             subject: target,
             rawResult: oldResult,
           }),
@@ -1337,7 +1341,7 @@ it.each([
         analysisProfile: oldProfile,
       },
     });
-    const evidence = createEvidence(target, REA_WORKFLOW_PROVIDER, {
+    const evidence = createEvidence(target, MAGNT_WORKFLOW_PROVIDER, {
       operation,
       confidence: "derived",
       parameters,
@@ -1359,7 +1363,7 @@ it.each([
         bindingProfile: profile,
         operation,
         parameters,
-        provider: REA_WORKFLOW_PROVIDER,
+        provider: MAGNT_WORKFLOW_PROVIDER,
         evidenceProfile: revisedProfile,
       }),
     ).toBeUndefined();
@@ -1384,7 +1388,7 @@ it.each([1, 2])(
     const oldProfile =
       revision === 1
         ? workflowAnalysisProfile(profile)
-        : createAnalysisProfile(REA_WORKFLOW_PROVIDER, {
+        : createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, {
             ...workflowAnalysisProfile(profile, operation).parameters,
             workflow_revision: 2,
           });
@@ -1414,14 +1418,14 @@ it.each([1, 2])(
     };
     const execution = {
       ...snapshotExecution(
-        createAnalysisExecution(oldResult, REA_WORKFLOW_PROVIDER, {
+        createAnalysisExecution(oldResult, MAGNT_WORKFLOW_PROVIDER, {
           subject: target,
         }),
       ),
       analysisProfile: oldProfile,
     };
     cache.recordWorkflow({ target, profile, operation, parameters, execution });
-    const evidence = createEvidence(target, REA_WORKFLOW_PROVIDER, {
+    const evidence = createEvidence(target, MAGNT_WORKFLOW_PROVIDER, {
       operation,
       parameters,
       result: oldResult,
@@ -1442,7 +1446,7 @@ it.each([1, 2])(
         bindingProfile: profile,
         operation,
         parameters,
-        provider: REA_WORKFLOW_PROVIDER,
+        provider: MAGNT_WORKFLOW_PROVIDER,
         evidenceProfile: workflowAnalysisProfile(profile, operation),
       }),
     ).toBeUndefined();
@@ -1530,7 +1534,7 @@ it.each([1, 2, 3])("keeps workflow revision %i as history", (revision) => {
       revision: readerRevision,
     },
   );
-  const oldProfile = createAnalysisProfile(REA_WORKFLOW_PROVIDER, {
+  const oldProfile = createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, {
     ...workflowAnalysisProfile(oldReaderProfile, operation).parameters,
     workflow_revision: revision,
   });
@@ -1547,7 +1551,7 @@ it.each([1, 2, 3])("keeps workflow revision %i as history", (revision) => {
   };
   const execution = {
     ...snapshotExecution(
-      createAnalysisExecution(oldResult, REA_WORKFLOW_PROVIDER, {
+      createAnalysisExecution(oldResult, MAGNT_WORKFLOW_PROVIDER, {
         subject: target,
       }),
     ),
@@ -1560,7 +1564,7 @@ it.each([1, 2, 3])("keeps workflow revision %i as history", (revision) => {
     parameters,
     execution,
   });
-  const evidence = createEvidence(target, REA_WORKFLOW_PROVIDER, {
+  const evidence = createEvidence(target, MAGNT_WORKFLOW_PROVIDER, {
     operation,
     parameters,
     result: oldResult,
@@ -1581,7 +1585,7 @@ it.each([1, 2, 3])("keeps workflow revision %i as history", (revision) => {
       bindingProfile: APPLE_DISPATCH_METADATA_ANALYSIS_PROFILE,
       operation,
       parameters,
-      provider: REA_WORKFLOW_PROVIDER,
+      provider: MAGNT_WORKFLOW_PROVIDER,
       evidenceProfile: currentProfile,
     }),
   ).toBeUndefined();
@@ -1591,7 +1595,7 @@ it.each([1, 2, 3])("keeps workflow revision %i as history", (revision) => {
       bindingProfile: oldReaderProfile,
       operation,
       parameters,
-      provider: REA_WORKFLOW_PROVIDER,
+      provider: MAGNT_WORKFLOW_PROVIDER,
       evidenceProfile: currentProfile,
     }),
   ).toBeUndefined();
@@ -1607,7 +1611,7 @@ it("keeps revision 4 dispatch Evidence as history under the same deep provider",
     { loader: "mach-o-arm64" },
   );
   const current = workflowAnalysisProfile(bindingProfile, operation);
-  const old = createAnalysisProfile(REA_WORKFLOW_PROVIDER, {
+  const old = createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, {
     ...current.parameters,
     workflow_revision: 4,
   });
@@ -1616,7 +1620,7 @@ it("keeps revision 4 dispatch Evidence as history under the same deep provider",
     target_sha256: target.sha256,
     limitations: [],
   };
-  const evidence = createEvidence(target, REA_WORKFLOW_PROVIDER, {
+  const evidence = createEvidence(target, MAGNT_WORKFLOW_PROVIDER, {
     operation,
     parameters,
     result,
@@ -1630,7 +1634,7 @@ it("keeps revision 4 dispatch Evidence as history under the same deep provider",
     parameters,
     execution: {
       ...snapshotExecution(
-        createAnalysisExecution(result, REA_WORKFLOW_PROVIDER, {
+        createAnalysisExecution(result, MAGNT_WORKFLOW_PROVIDER, {
           subject: target,
         }),
       ),
@@ -1649,7 +1653,7 @@ it("keeps revision 4 dispatch Evidence as history under the same deep provider",
     bindingProfile,
     operation,
     parameters,
-    provider: REA_WORKFLOW_PROVIDER,
+    provider: MAGNT_WORKFLOW_PROVIDER,
   };
   expect(
     snapshotEvidenceForQuery(snapshot, { ...query, evidenceProfile: old }),
@@ -1715,21 +1719,21 @@ it("distinguishes value-flow binding semantics from ownership and caveat revisio
     value_flow_absence: "recorded-versus-unavailable-v1",
     workflow_revision: 1,
   };
-  const baseline = createAnalysisProfile(REA_WORKFLOW_PROVIDER, prior);
-  const ownership = createAnalysisProfile(REA_WORKFLOW_PROVIDER, {
+  const baseline = createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, prior);
+  const ownership = createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, {
     ...prior,
     workflow_revision: 2,
   });
-  const limitations = createAnalysisProfile(REA_WORKFLOW_PROVIDER, {
+  const limitations = createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, {
     ...prior,
     value_flow_limitations: "provider-attributed-v1",
   });
-  const combined = createAnalysisProfile(REA_WORKFLOW_PROVIDER, {
+  const combined = createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, {
     ...limitations.parameters,
     workflow_revision: 2,
   });
   const scoped = workflowAnalysisProfile(upstream, "trace_native_values");
-  const locatedBindings = createAnalysisProfile(REA_WORKFLOW_PROVIDER, {
+  const locatedBindings = createAnalysisProfile(MAGNT_WORKFLOW_PROVIDER, {
     ...combined.parameters,
     workflow_revision: 3,
   });

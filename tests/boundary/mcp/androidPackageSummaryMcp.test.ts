@@ -191,7 +191,7 @@ const createJniSummaryContractFixture = async (descriptor = "(I)I") => {
         inspectAvailability: vi.fn(),
       },
       environment: {
-        REA_MCP_TOOL_FAMILIES: "android,application,session",
+        MAGNT_MCP_TOOL_FAMILIES: "android,application,session",
       },
     },
   });
@@ -296,7 +296,7 @@ it.skipIf(process.platform === "win32")(
       serverOptions: {
         androidAnalysis: provider,
         environment: {
-          REA_MCP_TOOL_FAMILIES: "android,application,session",
+          MAGNT_MCP_TOOL_FAMILIES: "android,application,session",
         },
       },
     });

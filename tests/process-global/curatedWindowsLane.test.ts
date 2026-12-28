@@ -9,10 +9,6 @@ import { z } from "zod";
 import { conditionValue } from "../support/workflowSteps.js";
 
 const PORTABLE_PACKAGE_TESTS = [
-  "tests/boundary/filesystem/mcpRegistryPublication.test.ts",
-  "tests/boundary/filesystem/npmRelease.test.ts",
-  "tests/boundary/filesystem/releaseAttempt.test.ts",
-  "tests/boundary/filesystem/releaseRecovery.test.ts",
   "tests/boundary/mcp/packageCatalogVerification.test.ts",
   "tests/boundary/process/releaseArtifactCanary.test.ts",
   "tests/boundary/process/windowsNativeArtifactVerifier.test.ts",
@@ -32,7 +28,7 @@ const workflowSchema = z.object({
             id: z.string().optional(),
             name: z.string().optional(),
             env: z
-              .object({ REA_CI_WINDOWS_CURATED: z.string().optional() })
+              .object({ MAGNT_CI_WINDOWS_CURATED: z.string().optional() })
               .optional(),
             if: z.unknown().optional(),
             run: z.string().optional(),
@@ -285,7 +281,7 @@ it("schedules Windows capability, compiler, installed package, and portable chec
     curatedCapabilities,
   ]);
   expect(
-    steps.filter((step) => step.env?.REA_CI_WINDOWS_CURATED === "1"),
+    steps.filter((step) => step.env?.MAGNT_CI_WINDOWS_CURATED === "1"),
   ).toEqual(portableCommandSteps);
   expect(portableCommandSteps[0]?.name).toBe(
     "Run curated Windows capability tests",

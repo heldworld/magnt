@@ -4,7 +4,7 @@
 ROM (`.gba`) offline. The file name does not matter. A complete 192-byte
 header is recognized by an ARM `B` at `0x00`, the fixed value `0x96` at
 `0xB2`, and either the boot logo at `0x04..0xA0` or a matching complement
-check. REA compares the logo by SHA-256 digest and does not carry the logo
+check. magnt compares the logo by SHA-256 digest and does not carry the logo
 bytes. For a short header, a matching logo or the combination of the ARM
 branch and fixed value is enough to report truncation at the file's end
 offset.
@@ -50,7 +50,7 @@ Root `format_metadata` (`kind: "gba-rom"`) holds:
   is a multiboot image.
 
 Check each `target_offset` against `rom_bytes` before trying to read the
-target instruction. REA calculates the branch destination even when the
+target instruction. magnt calculates the branch destination even when the
 file ends before it. For example, a 196-byte file can contain the branch
 at `0xC0` and report `multiboot_layout: "possible"` with a `ram_entry`
 target of `0xE0`. The instruction at that destination is outside the file.
@@ -86,8 +86,8 @@ reads the stored members, including `program.bin`, to hash them.
 ## CLI
 
 ```sh
-rea inspect-artifact ./game.gba --detail summary --evidence_output gba-evidence.json --json
-rea extract-artifact ./game.gba --json
+magnt inspect-artifact ./game.gba --detail summary --evidence_output gba-evidence.json --json
+magnt extract-artifact ./game.gba --json
 ```
 
 ## Recover a short cartridge header
@@ -112,7 +112,7 @@ With Ghidra configured, inspect the complete extracted image at the
 cartridge base.
 
 ```sh
-rea inspect-native-load-image ./program.bin --target-format raw-binary \
+magnt inspect-native-load-image ./program.bin --target-format raw-binary \
   --architecture arm --entry-point 0x08000000 --provider ghidra --json
 ```
 
@@ -124,7 +124,7 @@ The generic ARM selection uses Ghidra's `ARM:LE:32:v7` language. Check
 instruction support against the ARM7TDMI. A separate `--base-address`
 requires an ARM M-profile variant, which does not describe this CPU.
 Caller-selected Ghidra languages are discussed in
-[#5657](https://github.com/morluto/rea/issues/5657).
+#5657.
 
 ## Verification scope
 

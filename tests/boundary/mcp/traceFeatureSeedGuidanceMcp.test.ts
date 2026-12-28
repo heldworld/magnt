@@ -20,10 +20,10 @@ const advertisedSeed = async (
 ) => {
   const environment: NodeJS.ProcessEnv = {
     ...parentEnvironment,
-    REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-    REA_MCP_TOOL_CATALOG_PROFILE: "full",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: "full",
   };
-  delete environment.REA_MCP_TOOL_FAMILIES;
+  delete environment.MAGNT_MCP_TOOL_FAMILIES;
   const harness = await createApplicationMcpHarness({
     session: createTestBinarySession(() => {
       throw new Error("tools/list must not acquire a binary provider");
@@ -52,8 +52,8 @@ it.each([
     const parent = restricted
       ? {
           ...process.env,
-          REA_MCP_TOOL_FAMILIES: "native",
-          REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+          MAGNT_MCP_TOOL_FAMILIES: "native",
+          MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
         }
       : process.env;
     const seed = await advertisedSeed(profile, parent);

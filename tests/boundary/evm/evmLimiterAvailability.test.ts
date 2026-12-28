@@ -46,7 +46,7 @@ it.each(["EACCES", "EPERM"])(
   async (code) => {
     const limiter = "/fixture/util-linux/prlimit";
     const availability = await evmLimiterAvailability(
-      { REA_EVM_PRLIMIT_COMMAND: limiter },
+      { MAGNT_EVM_PRLIMIT_COMMAND: limiter },
       {
         ...linux,
         fs: {
@@ -74,14 +74,14 @@ it.each(["EACCES", "EPERM"])(
       ...basePolicy,
       evmLimiterAvailability: availability,
     }).find(({ name }) => name === "inspect_evm_interface");
-    expect(entry?.remediation).toContain("REA_EVM_PRLIMIT_COMMAND");
+    expect(entry?.remediation).toContain("MAGNT_EVM_PRLIMIT_COMMAND");
     expect(entry?.remediation).toContain("execute permission");
   },
 );
 
 it("rejects a relative override and non-file without probing an alternate command", async () => {
   const relative = await evmLimiterAvailability(
-    { REA_EVM_PRLIMIT_COMMAND: "prlimit" },
+    { MAGNT_EVM_PRLIMIT_COMMAND: "prlimit" },
     {
       ...linux,
       fs: {
@@ -99,7 +99,7 @@ it("rejects a relative override and non-file without probing an alternate comman
     diagnostics: {
       limiter_path: "prlimit",
       code: "prlimit_not_absolute",
-      setting: "REA_EVM_PRLIMIT_COMMAND",
+      setting: "MAGNT_EVM_PRLIMIT_COMMAND",
     },
   });
 
@@ -133,12 +133,12 @@ it("delivers selected-path recovery from real filesystem probes to capability ou
     [
       join(root, "missing-limiter"),
       "executable_missing",
-      "REA_EVM_PRLIMIT_COMMAND",
+      "MAGNT_EVM_PRLIMIT_COMMAND",
     ],
     [executable, null, null],
   ] as const) {
     const availability = await evmLimiterAvailability(
-      { REA_EVM_PRLIMIT_COMMAND: path },
+      { MAGNT_EVM_PRLIMIT_COMMAND: path },
       linux,
     );
     expect(availability?.code).toBe(expectedCode);

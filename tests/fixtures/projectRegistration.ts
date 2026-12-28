@@ -18,7 +18,7 @@ export const writeProjectConfiguration = async (
 
 export const projectServer = (
   document: ClientConfigurationDocument | undefined,
-  name = "rea",
+  name = "magnt",
 ) =>
   document === undefined ? undefined : effectiveClientServer(document, name);
 

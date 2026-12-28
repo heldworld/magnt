@@ -206,7 +206,7 @@ const hopperAndGhidraBridgeOperations = [
 export const ANALYSIS_SETTINGS = {
   "ghidra.decompile_max_payload_mib": {
     updateMode: "runtime",
-    environment: "REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB",
+    environment: "MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB",
     defaultValue: null,
     minimum: 1,
     maximum: MAXIMUM_GHIDRA_DECOMPILE_PAYLOAD_MIB,
@@ -217,7 +217,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "artifact.member_count": {
     updateMode: "runtime",
-    environment: "REA_ARTIFACT_MEMBER_COUNT",
+    environment: "MAGNT_ARTIFACT_MEMBER_COUNT",
     defaultValue: DEFAULT_ARTIFACT_MEMBER_COUNT,
     minimum: 1,
     maximum: MAXIMUM_ARTIFACT_READER_COUNT,
@@ -245,7 +245,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "asar.max_listing_bytes": {
     updateMode: "runtime",
-    environment: "REA_ASAR_MAX_LISTING_BYTES",
+    environment: "MAGNT_ASAR_MAX_LISTING_BYTES",
     defaultValue: DEFAULT_ASAR_MAX_LISTING_BYTES,
     minimum: 1,
     maximum: MAXIMUM_ASAR_MAX_LISTING_BYTES,
@@ -257,7 +257,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "ghidra.value_flow_max_operations": {
     updateMode: "runtime",
-    environment: "REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS",
+    environment: "MAGNT_GHIDRA_VALUE_FLOW_MAX_OPERATIONS",
     defaultValue: DEFAULT_GHIDRA_VALUE_FLOW_MAX_OPERATIONS,
     minimum: 1,
     maximum: MAXIMUM_GHIDRA_VALUE_FLOW_RECORDS,
@@ -272,7 +272,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "ghidra.value_flow_max_inputs_per_operation": {
     updateMode: "runtime",
-    environment: "REA_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION",
+    environment: "MAGNT_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION",
     defaultValue: DEFAULT_GHIDRA_VALUE_FLOW_MAX_INPUTS_PER_OPERATION,
     minimum: 1,
     maximum: MAXIMUM_GHIDRA_VALUE_FLOW_RECORDS,
@@ -287,7 +287,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "ghidra.value_flow_max_edges": {
     updateMode: "runtime",
-    environment: "REA_GHIDRA_VALUE_FLOW_MAX_EDGES",
+    environment: "MAGNT_GHIDRA_VALUE_FLOW_MAX_EDGES",
     defaultValue: DEFAULT_GHIDRA_VALUE_FLOW_MAX_EDGES,
     minimum: 1,
     maximum: MAXIMUM_GHIDRA_VALUE_FLOW_RECORDS,
@@ -302,7 +302,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "ghidra.instruction_search_max_instructions": {
     updateMode: "runtime",
-    environment: "REA_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS",
+    environment: "MAGNT_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS",
     defaultValue: DEFAULT_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS,
     minimum: 1,
     maximum: MAXIMUM_GHIDRA_INSTRUCTION_SEARCH_MAX_INSTRUCTIONS,
@@ -313,7 +313,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "asar.max_header_bytes": {
     updateMode: "runtime",
-    environment: "REA_ASAR_MAX_HEADER_BYTES",
+    environment: "MAGNT_ASAR_MAX_HEADER_BYTES",
     defaultValue: DEFAULT_ASAR_MAX_HEADER_BYTES,
     minimum: 1,
     maximum: MAXIMUM_ASAR_MAX_HEADER_BYTES,
@@ -326,7 +326,7 @@ export const ANALYSIS_SETTINGS = {
   "ghidra.startup_timeout_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_GHIDRA_STARTUP_TIMEOUT_MS",
+    environment: "MAGNT_GHIDRA_STARTUP_TIMEOUT_MS",
     defaultValue: DEFAULT_GHIDRA_STARTUP_TIMEOUT_MS,
     appliesAt: "next_startup",
     provider: "ghidra",
@@ -348,7 +348,7 @@ export const ANALYSIS_SETTINGS = {
   "hopper.startup_timeout_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_HOPPER_STARTUP_TIMEOUT_MS",
+    environment: "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
     defaultValue: DEFAULT_HOPPER_STARTUP_TIMEOUT_MS,
     appliesAt: "next_startup",
     provider: "hopper",
@@ -369,7 +369,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "ghidra.decompile_timeout_seconds": {
     updateMode: "runtime",
-    environment: "REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
+    environment: "MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
     defaultValue: null,
     minimum: 1,
     maximum: MAX_GHIDRA_DECOMPILE_TIMEOUT_SECONDS,
@@ -381,7 +381,7 @@ export const ANALYSIS_SETTINGS = {
   "jadx.operation_timeout_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_JADX_OPERATION_TIMEOUT_MS",
+    environment: "MAGNT_JADX_OPERATION_TIMEOUT_MS",
     defaultValue: DEFAULT_JADX_OPERATION_TIMEOUT_MS,
     provider: "jadx",
     operations: [
@@ -395,7 +395,7 @@ export const ANALYSIS_SETTINGS = {
   "regex.matching_deadline_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_REGEX_MATCHING_DEADLINE_MS",
+    environment: "MAGNT_REGEX_MATCHING_DEADLINE_MS",
     defaultValue: DEFAULT_REGEX_MATCHING_DEADLINE_MS,
     maximum: MAX_NODE_TIMER_DELAY_MS,
     provider: "regex",
@@ -404,7 +404,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "regex.worker_heap_request_mib": {
     updateMode: "runtime",
-    environment: "REA_REGEX_WORKER_HEAP_REQUEST_MIB",
+    environment: "MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB",
     defaultValue: DEFAULT_REGEX_WORKER_HEAP_REQUEST_MIB,
     minimum: MINIMUM_REGEX_WORKER_HEAP_REQUEST_MIB,
     maximum: MAXIMUM_REGEX_WORKER_HEAP_REQUEST_MIB,
@@ -416,7 +416,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "capture.decoder_old_generation_mib": {
     updateMode: "runtime",
-    environment: "REA_CAPTURE_DECODER_OLD_GENERATION_MIB",
+    environment: "MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB",
     defaultValue: DEFAULT_CAPTURE_DECODER_OLD_GENERATION_MIB,
     minimum: CAPTURE_DECODER_SEMI_SPACE_MIB,
     maximum: MAXIMUM_CAPTURE_DECODER_OLD_GENERATION_MIB,
@@ -427,7 +427,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "capture.packet_json_expansion_bytes": {
     updateMode: "runtime",
-    environment: "REA_CAPTURE_PACKET_JSON_EXPANSION_BYTES",
+    environment: "MAGNT_CAPTURE_PACKET_JSON_EXPANSION_BYTES",
     defaultValue: DEFAULT_CAPTURE_PACKET_JSON_EXPANSION_BYTES,
     minimum: MINIMUM_CAPTURE_PACKET_JSON_EXPANSION_BYTES,
     maximum: MAXIMUM_CAPTURE_PACKET_JSON_EXPANSION_BYTES,
@@ -457,7 +457,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "javascript.member_mutation_alias_states": {
     updateMode: "runtime",
-    environment: "REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES",
+    environment: "MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES",
     defaultValue: DEFAULT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES,
     minimum: 1,
     maximum: MAXIMUM_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES,
@@ -479,7 +479,7 @@ export const ANALYSIS_SETTINGS = {
   "yara.command_timeout_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_YARA_COMMAND_TIMEOUT_MS",
+    environment: "MAGNT_YARA_COMMAND_TIMEOUT_MS",
     defaultValue: YARA_SETTING_BOUNDS.command_timeout_ms.default_value,
     minimum: YARA_SETTING_BOUNDS.command_timeout_ms.minimum,
     maximum: YARA_SETTING_BOUNDS.command_timeout_ms.maximum,
@@ -489,7 +489,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "yara.max_output_bytes": {
     updateMode: "runtime",
-    environment: "REA_YARA_MAX_OUTPUT_BYTES",
+    environment: "MAGNT_YARA_MAX_OUTPUT_BYTES",
     defaultValue: YARA_SETTING_BOUNDS.max_output_bytes.default_value,
     minimum: YARA_SETTING_BOUNDS.max_output_bytes.minimum,
     maximum: YARA_SETTING_BOUNDS.max_output_bytes.maximum,
@@ -501,7 +501,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "yara.max_matches": {
     updateMode: "runtime",
-    environment: "REA_YARA_MAX_MATCHES",
+    environment: "MAGNT_YARA_MAX_MATCHES",
     defaultValue: YARA_SETTING_BOUNDS.max_matches.default_value,
     minimum: YARA_SETTING_BOUNDS.max_matches.minimum,
     maximum: YARA_SETTING_BOUNDS.max_matches.maximum,
@@ -524,7 +524,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "native.matching_representation_bytes": {
     updateMode: "runtime",
-    environment: "REA_NATIVE_MATCHING_REPRESENTATION_BYTES",
+    environment: "MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES",
     defaultValue: DEFAULT_NATIVE_MATCHING_REPRESENTATION_BYTES,
     minimum: 1,
     maximum: MAXIMUM_NATIVE_MATCHING_REPRESENTATION_BYTES,
@@ -537,7 +537,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "bridge.max_request_bytes": {
     updateMode: "runtime",
-    environment: "REA_BRIDGE_MAX_REQUEST_BYTES",
+    environment: "MAGNT_BRIDGE_MAX_REQUEST_BYTES",
     defaultValue: DEFAULT_BRIDGE_MAX_REQUEST_BYTES,
     minimum: MINIMUM_BRIDGE_MAX_REQUEST_BYTES,
     maximum: MAXIMUM_BRIDGE_MAX_REQUEST_BYTES,
@@ -553,7 +553,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "bridge.max_reply_bytes": {
     updateMode: "runtime",
-    environment: "REA_BRIDGE_MAX_REPLY_BYTES",
+    environment: "MAGNT_BRIDGE_MAX_REPLY_BYTES",
     defaultValue: DEFAULT_BRIDGE_MAX_REPLY_BYTES,
     minimum: MINIMUM_BRIDGE_MAX_REPLY_BYTES,
     maximum: MAXIMUM_BRIDGE_MAX_REPLY_BYTES,
@@ -568,7 +568,7 @@ export const ANALYSIS_SETTINGS = {
   "debugger.command_deadline_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_DEBUGGER_COMMAND_DEADLINE_MS",
+    environment: "MAGNT_DEBUGGER_COMMAND_DEADLINE_MS",
     defaultValue: DEFAULT_DEBUGGER_COMMAND_DEADLINE_MS,
     minimum: MINIMUM_DEBUGGER_COMMAND_DEADLINE_MS,
     maximum: MAX_NODE_TIMER_DELAY_MS,
@@ -585,7 +585,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "debugger.max_command_output_bytes": {
     updateMode: "runtime",
-    environment: "REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES",
+    environment: "MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES",
     defaultValue: DEFAULT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES,
     minimum: MINIMUM_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES,
     maximum: MAXIMUM_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES,
@@ -598,7 +598,7 @@ export const ANALYSIS_SETTINGS = {
   "hopper.caller_scan_budget_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_HOPPER_CALLER_SCAN_BUDGET_MS",
+    environment: "MAGNT_HOPPER_CALLER_SCAN_BUDGET_MS",
     defaultValue: DEFAULT_HOPPER_CALLER_SCAN_BUDGET_MS,
     minimum: MINIMUM_HOPPER_CALLER_SCAN_BUDGET_MS,
     provider: "hopper",
@@ -611,7 +611,7 @@ export const ANALYSIS_SETTINGS = {
   "jeb.mcp_timeout_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_JEB_MCP_TIMEOUT_MS",
+    environment: "MAGNT_JEB_MCP_TIMEOUT_MS",
     defaultValue: DEFAULT_JEB_MCP_TIMEOUT_MS,
     provider: "jeb",
     operations: [
@@ -624,7 +624,7 @@ export const ANALYSIS_SETTINGS = {
   "kuna.project_timeout_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_KUNA_PROJECT_TIMEOUT_MS",
+    environment: "MAGNT_KUNA_PROJECT_TIMEOUT_MS",
     defaultValue: DEFAULT_KUNA_PROJECT_TIMEOUT_MS,
     provider: "kuna",
     operations: [
@@ -643,7 +643,7 @@ export const ANALYSIS_SETTINGS = {
   "kuna.function_timeout_ms": {
     updateMode: "runtime",
     ...timer,
-    environment: "REA_KUNA_TIMEOUT_MS",
+    environment: "MAGNT_KUNA_TIMEOUT_MS",
     defaultValue: DEFAULT_KUNA_FUNCTION_TIMEOUT_MS,
     provider: "kuna",
     operations: [
@@ -655,7 +655,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "pwntools.max_input_bytes": {
     updateMode: "runtime",
-    environment: "REA_PWNTOOLS_MAX_INPUT_BYTES",
+    environment: "MAGNT_PWNTOOLS_MAX_INPUT_BYTES",
     defaultValue: DEFAULT_PWNTOOLS_MAX_INPUT_BYTES,
     minimum: 1,
     maximum: MAXIMUM_PWNTOOLS_MAX_INPUT_BYTES,
@@ -667,7 +667,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "producer.output_bytes": {
     updateMode: "runtime",
-    environment: "REA_PRODUCER_OUTPUT_BYTES",
+    environment: "MAGNT_PRODUCER_OUTPUT_BYTES",
     defaultValue: BOUNDED_PRODUCER_LIMITS.output_bytes,
     minimum: 1,
     maximum: Number.MAX_SAFE_INTEGER,
@@ -691,7 +691,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "windows.change_time_drift_ms": {
     updateMode: "runtime",
-    environment: "REA_WINDOWS_CHANGE_TIME_DRIFT_MS",
+    environment: "MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS",
     defaultValue: DEFAULT_WINDOWS_CHANGE_TIME_DRIFT_MS,
     minimum: 1,
     maximum: MAXIMUM_WINDOWS_CHANGE_TIME_DRIFT_MS,
@@ -703,7 +703,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "windows.change_time_settle_poll_ms": {
     updateMode: "runtime",
-    environment: "REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS",
+    environment: "MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS",
     defaultValue: DEFAULT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS,
     minimum: 1,
     maximum: MAXIMUM_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS,
@@ -715,7 +715,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "windows.change_time_settle_max_polls": {
     updateMode: "runtime",
-    environment: "REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS",
+    environment: "MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS",
     defaultValue: DEFAULT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS,
     minimum: 1,
     maximum: MAXIMUM_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS,
@@ -727,7 +727,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "zstd.max_frames": {
     updateMode: "runtime",
-    environment: "REA_ZSTD_MAX_FRAMES",
+    environment: "MAGNT_ZSTD_MAX_FRAMES",
     defaultValue: DEFAULT_ZSTD_MAX_FRAMES,
     minimum: MINIMUM_ZSTD_MAX_FRAMES,
     maximum: MAXIMUM_ZSTD_MAX_FRAMES,
@@ -771,7 +771,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "delivery.agent_result_budget_bytes": {
     updateMode: "runtime",
-    environment: "REA_AGENT_RESULT_BUDGET_BYTES",
+    environment: "MAGNT_AGENT_RESULT_BUDGET_BYTES",
     defaultValue: DEFAULT_AGENT_RESULT_BUDGET_BYTES,
     minimum: MINIMUM_AGENT_RESULT_BUDGET_BYTES,
     maximum: MAXIMUM_AGENT_RESULT_BUDGET_BYTES,
@@ -782,7 +782,7 @@ export const ANALYSIS_SETTINGS = {
   },
   "delivery.cli_retained_evidence_bytes": {
     updateMode: "runtime",
-    environment: "REA_CLI_RETAINED_EVIDENCE_BYTES",
+    environment: "MAGNT_CLI_RETAINED_EVIDENCE_BYTES",
     defaultValue: DEFAULT_CLI_RETAINED_EVIDENCE_BYTES,
     minimum: MINIMUM_CLI_RETAINED_EVIDENCE_BYTES,
     maximum: MAXIMUM_CLI_RETAINED_EVIDENCE_BYTES,
@@ -833,7 +833,7 @@ export const analysisResultLimitSchema = z.union([
 /**
  * The schemas whose values are controls a result records itself. A result
  * schema that places one of these instances (directly, optional, in an array
- * or in a union) declares that position as REA's own control reference, so
+ * or in a union) declares that position as magnt's own control reference, so
  * an adapter can name its option. Values elsewhere, such as captured file
  * content that happens to look like a limit, are never read as controls.
  */

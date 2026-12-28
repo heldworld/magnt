@@ -47,8 +47,8 @@ const listen = async (
 
 const clientFor = (directory: string, ceiling: string): CutterBridgeClient => {
   const client = new CutterBridgeClient({
-    REA_CUTTER_BRIDGE_DIR: directory,
-    REA_BRIDGE_MAX_REQUEST_BYTES: ceiling,
+    MAGNT_CUTTER_BRIDGE_DIR: directory,
+    MAGNT_BRIDGE_MAX_REQUEST_BYTES: ceiling,
   });
   onTestFinished(() => client.close());
   return client;
@@ -56,7 +56,7 @@ const clientFor = (directory: string, ceiling: string): CutterBridgeClient => {
 
 it("preserves pre-aborted cancellation before admitting a malformed bridge limit", async () => {
   const client = new CutterBridgeClient({
-    REA_BRIDGE_MAX_REQUEST_BYTES: "invalid",
+    MAGNT_BRIDGE_MAX_REQUEST_BYTES: "invalid",
   });
   const reason = new Error("stop before discovery");
   const signal = AbortSignal.abort(reason);
@@ -147,7 +147,7 @@ it("retains the runtime limit when an authenticated status response is oversized
 
 it("rejects a bridge ceiling below the floor when the call has no override", async () => {
   const client = new CutterBridgeClient({
-    REA_BRIDGE_MAX_REQUEST_BYTES: "7463",
+    MAGNT_BRIDGE_MAX_REQUEST_BYTES: "7463",
   });
   await expect(client.listSessions()).rejects.toBeInstanceOf(
     ConfigurationError,
@@ -156,7 +156,7 @@ it("rejects a bridge ceiling below the floor when the call has no override", asy
 
 it("uses a runtime bridge ceiling when the launch value is below the floor", async () => {
   const client = new CutterBridgeClient({
-    REA_BRIDGE_MAX_REQUEST_BYTES: "7463",
+    MAGNT_BRIDGE_MAX_REQUEST_BYTES: "7463",
   });
   await runWithAnalysisOperationSnapshot(
     { revision: 1, overrides: { "bridge.max_request_bytes": 8192 } },
@@ -603,7 +603,7 @@ it("sends a Cutter command above 16 MiB when both sides raise the ceiling", asyn
     maxRequestBytes: ceiling,
   });
   const defaults = new CutterBridgeClient({
-    REA_CUTTER_BRIDGE_DIR: directoryForDefault,
+    MAGNT_CUTTER_BRIDGE_DIR: directoryForDefault,
   });
   onTestFinished(() => defaults.close());
   await expect(

@@ -7,8 +7,8 @@ a container, and each stored chunk is a member that can be hashed and
 extracted. Nothing is decompressed, and the NBT inside a chunk is not decoded.
 
 ```bash
-rea inspect-artifact r.0.0.mca --detail complete --json
-rea extract-artifact r.0.0.mca --output-root /absolute/new/directory --json
+magnt inspect-artifact r.0.0.mca --detail complete --json
+magnt extract-artifact r.0.0.mca --output-root /absolute/new/directory --json
 ```
 
 ## Detection

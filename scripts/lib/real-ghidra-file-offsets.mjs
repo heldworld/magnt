@@ -45,8 +45,8 @@ export async function verifyGhidraFileOffsets(
 ) {
   const environment = {
     ...process.env,
-    REA_ANALYSIS_PROVIDER: "ghidra",
-    REA_LOG_LEVEL: "silent",
+    MAGNT_ANALYSIS_PROVIDER: "ghidra",
+    MAGNT_LOG_LEVEL: "silent",
   };
   const { requestOptions } = resolveGhidraVerifierTimeouts(environment);
   const timeoutMs = requestOptions.timeout;

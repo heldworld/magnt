@@ -28,7 +28,7 @@ it("preserves relocation source indices across a filtered oversized MCP page", a
       sha256: report.target_sha256,
       format: "file",
     },
-    { id: "rea-workflow", name: "REA workflow", version: "1" },
+    { id: "rea-workflow", name: "magnt workflow", version: "1" },
     {
       operation: "inspect_native_load_image",
       parameters: {},

@@ -32,7 +32,7 @@ describe("Cutter CLI commands", () => {
     directory = await createTestTempDirectory("rea-cutter-cli-test-");
 
     const result = await serveCli(["list-cutter-sessions", "--json"], {
-      REA_CUTTER_BRIDGE_DIR: directory,
+      MAGNT_CUTTER_BRIDGE_DIR: directory,
     });
 
     expect(result.exitCode).toBe(0);
@@ -80,12 +80,12 @@ describe("Cutter CLI commands", () => {
       }
       const launched = await spawnOwnedProviderProcess({
         command: process.execPath,
-        arguments: ["scripts/rea.mjs", "list-cutter-sessions", "--json"],
+        arguments: ["scripts/magnt.mjs", "list-cutter-sessions", "--json"],
         runId: randomUUID(),
         hostEnvironment: {
           ...process.env,
-          REA_CUTTER_BRIDGE_DIR: directory,
-          REA_LOG_LEVEL: "silent",
+          MAGNT_CUTTER_BRIDGE_DIR: directory,
+          MAGNT_LOG_LEVEL: "silent",
         },
       });
       const supervisor = new ProviderProcessSupervisor({
@@ -117,7 +117,7 @@ describe("Cutter CLI commands", () => {
 
     const result = await serveCli(
       ["cutter-command", SESSION_ID, "0", "pdi", "--json"],
-      { REA_CUTTER_BRIDGE_DIR: directory },
+      { MAGNT_CUTTER_BRIDGE_DIR: directory },
     );
 
     expect(result.exitCode).toBe(1);
@@ -244,7 +244,7 @@ describe("Cutter CLI command output flags", () => {
 
     const result = await serveCli(
       ["cutter-command", SESSION_ID, "000", "pdi", "--json-output"],
-      { REA_CUTTER_BRIDGE_DIR: directory },
+      { MAGNT_CUTTER_BRIDGE_DIR: directory },
     );
 
     expect(result.exitCode).toBe(0);
@@ -253,7 +253,7 @@ describe("Cutter CLI command output flags", () => {
 
     const formatted = await serveCli(
       ["cutter-command", SESSION_ID, "0", "pdi", "--json"],
-      { REA_CUTTER_BRIDGE_DIR: directory },
+      { MAGNT_CUTTER_BRIDGE_DIR: directory },
     );
     expect(formatted.exitCode).toBe(0);
     expect(commandJsonModes).toEqual([true, false]);
@@ -269,7 +269,7 @@ describe("Cutter CLI command output flags", () => {
     ] as const) {
       const selected = await serveCli(
         ["cutter-command", SESSION_ID, "0", "pdi", ...flags],
-        { REA_CUTTER_BRIDGE_DIR: directory },
+        { MAGNT_CUTTER_BRIDGE_DIR: directory },
       );
       expect(selected.exitCode).toBe(0);
       expect(commandJsonModes.at(-1)).toBe(expected);
@@ -281,7 +281,7 @@ describe("Cutter CLI command output flags", () => {
     for (const flag of ["--json=true", "--json=false"]) {
       const rejected = await serveCli(
         ["cutter-command", SESSION_ID, "0", "pdi", flag],
-        { REA_CUTTER_BRIDGE_DIR: directory },
+        { MAGNT_CUTTER_BRIDGE_DIR: directory },
       );
       expect(rejected.exitCode).toBe(1);
       expect(rejected.stdout).toContain("Unknown flag: --json");

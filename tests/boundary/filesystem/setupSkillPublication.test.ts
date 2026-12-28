@@ -109,7 +109,7 @@ describe("skill publication ownership", () => {
         throw new Error("Expected published skill bytes");
       expect(Buffer.compare(await readFile(manifest), expected)).toBe(0);
       if (existing)
-        expect(await readFile(`${manifest}.rea.backup`, "utf8")).toBe(
+        expect(await readFile(`${manifest}.magnt.backup`, "utf8")).toBe(
           "original instructions\n",
         );
       else expect(result.error.recoveryBackupPaths).toEqual([]);
@@ -277,7 +277,9 @@ it.each([
         Buffer.concat([bytes, Buffer.from(edit)]),
       ),
     ).toBe(true);
-    expect((await readFile(`${manifest}.rea.backup`)).equals(bytes)).toBe(true);
+    expect((await readFile(`${manifest}.magnt.backup`)).equals(bytes)).toBe(
+      true,
+    );
     if (process.platform !== "win32")
       expect((await stat(manifest)).mode & 0o777).toBe(0o640);
     const { rollbackFailures } = result.error;
@@ -324,7 +326,7 @@ describe("skill publication recovery", () => {
     );
     expect(
       (await readdir(dirname(manifest))).some((name) =>
-        name.startsWith(".rea-skill-"),
+        name.startsWith(".magnt-skill-"),
       ),
     ).toBe(false);
   });
@@ -368,7 +370,7 @@ describe("skill publication recovery", () => {
       expect(result.error.remediation).toContain("staging cleanup");
       expect(result.error.rollbackFailures).toEqual([
         {
-          path: expect.stringContaining(".rea-skill-"),
+          path: expect.stringContaining(".magnt-skill-"),
           reason: "staging close denied",
         },
       ]);
@@ -383,7 +385,7 @@ describe("skill publication recovery", () => {
       expect(closeAttempts).toBe(3);
       expect(
         (await readdir(dirname(manifest))).some((name) =>
-          name.startsWith(".rea-skill-"),
+          name.startsWith(".magnt-skill-"),
         ),
       ).toBe(false);
     },
@@ -410,7 +412,7 @@ describe("skill staging preparation", () => {
       expect(result.error.reason).toContain("staging cleanup denied");
       expect(result.error.rollbackFailures).toEqual([
         {
-          path: expect.stringContaining(".rea-skill-"),
+          path: expect.stringContaining(".magnt-skill-"),
           reason: "staging cleanup still denied",
         },
       ]);
@@ -419,7 +421,7 @@ describe("skill staging preparation", () => {
       expect(close).toHaveBeenCalledTimes(3);
       expect(
         (await readdir(dirname(manifest))).some((name) =>
-          name.startsWith(".rea-skill-"),
+          name.startsWith(".magnt-skill-"),
         ),
       ).toBe(false);
     } finally {
@@ -572,7 +574,7 @@ it.each(["settled", "unresolved", "hopper-failed"] as const)(
       expect(result).toMatchObject({
         status: "needs_human",
         code: "skill_install_failed",
-        cleanup: { resources: [expect.stringContaining(".rea-skill-")] },
+        cleanup: { resources: [expect.stringContaining(".magnt-skill-")] },
       });
       expect(result.remediation).toContain("staging cleanup");
       expect(resources.hasPending).toBe(true);

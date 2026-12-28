@@ -12,7 +12,7 @@ const packagedBridgeVersion = () => {
   return identity.value.version;
 };
 
-const mode = process.env.REA_FAKE_JADX_MODE ?? "normal";
+const mode = process.env.MAGNT_FAKE_JADX_MODE ?? "normal";
 if (mode === "start-heap-exhausted") {
   process.stderr.write(
     'Exception in thread "main" java.lang.OutOfMemoryError: Java heap space\n',
@@ -29,7 +29,7 @@ const server = new McpServer({
         : packagedBridgeVersion(),
 });
 const requestedCount = Number.parseInt(
-  process.env.REA_FAKE_JADX_CLASS_COUNT ?? "",
+  process.env.MAGNT_FAKE_JADX_CLASS_COUNT ?? "",
   10,
 );
 const generatedCount =

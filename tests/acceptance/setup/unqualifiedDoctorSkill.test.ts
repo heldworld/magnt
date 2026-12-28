@@ -125,8 +125,8 @@ cliTest(
             state: "missing",
             remediation: expect.stringContaining(
               arguments_.includes("--client")
-                ? "rea setup --skill-client claude_code --skill"
-                : "rea setup --skill-client shared --skill",
+                ? "magnt setup --skill-client claude_code --skill"
+                : "magnt setup --skill-client shared --skill",
             ),
           },
         },

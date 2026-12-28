@@ -129,7 +129,7 @@ jobs:
             -postScript ReaInstructionContextProbe.java "${GITHUB_WORKSPACE}/bridge/ghidra" \
             > "${probe_root}/output.log" 2>&1 || { cat "${probe_root}/output.log"; exit 1; }
           cat "${probe_root}/output.log"
-          grep -F 'REA_ARM_CONTEXT_OK arm=0 thumb=1 unavailable=null (injected provider value)' "${probe_root}/output.log"
+          grep -F 'MAGNT_ARM_CONTEXT_OK arm=0 thumb=1 unavailable=null (injected provider value)' "${probe_root}/output.log"
           mkdir -p "${probe_root}/mips-project"
           # MIPS32 addiu v0,a0,3; MIPS16 li v0,90. These bytes are never executed.
           printf '\003\000\202\044\132\152\000\000' > "${probe_root}/mips.bin"
@@ -140,7 +140,7 @@ jobs:
             -postScript ReaInstructionContextProbe.java "${GITHUB_WORKSPACE}/bridge/ghidra" mips \
             > "${probe_root}/mips-output.log" 2>&1 || { cat "${probe_root}/mips-output.log"; exit 1; }
           cat "${probe_root}/mips-output.log"
-          grep -F 'REA_MIPS_CONTEXT_OK standard=0 mips16=1' "${probe_root}/mips-output.log"
+          grep -F 'MAGNT_MIPS_CONTEXT_OK standard=0 mips16=1' "${probe_root}/mips-output.log"
       - name: Decode M-profile ARM and Xtensa bytes in their default context
         shell: bash
         run: |
@@ -163,7 +163,7 @@ jobs:
               -postScript ReaDecodeProbe.java "${language}" "$@" \
               > "${probe_root}/${name}.log" 2>&1 || { cat "${probe_root}/${name}.log"; exit 1; }
             cat "${probe_root}/${name}.log"
-            grep -F "REA_DECODE_OK ${language} $*" "${probe_root}/${name}.log"
+            grep -F "MAGNT_DECODE_OK ${language} $*" "${probe_root}/${name}.log"
           }
           decode cortex ARM:LE:32:Cortex mrs/4/msp bx/2/lr
           decode v8m ARM:LE:32:v8-m mrs/4/msplim bx/2/lr
@@ -190,7 +190,7 @@ jobs:
             -postScript ReaComputedCallCoverageProbe.java "${GITHUB_WORKSPACE}/bridge/ghidra" \
             > "${probe_root}/output.log" 2>&1 || { cat "${probe_root}/output.log"; exit 1; }
           cat "${probe_root}/output.log"
-          grep -F 'REA_COMPUTED_CALL_COVERAGE_OK slot=observed-complete-discovery-unknown register=partial direct=complete callers=discovery-unknown' "${probe_root}/output.log"
+          grep -F 'MAGNT_COMPUTED_CALL_COVERAGE_OK slot=observed-complete-discovery-unknown register=partial direct=complete callers=discovery-unknown' "${probe_root}/output.log"
       - name: Distinguish fixed from recovered HighFunction parameter lists
         shell: bash
         run: |
@@ -212,4 +212,4 @@ jobs:
             -postScript ReaParameterListProbe.java "${GITHUB_WORKSPACE}/bridge/ghidra" \
             > "${probe_root}/output.log" 2>&1 || { cat "${probe_root}/output.log"; exit 1; }
           cat "${probe_root}/output.log"
-          grep -F 'REA_PARAMETER_LIST_OK default=recovered void=signature varargs=variadic one=signature used=recovered one_varargs=variadic' "${probe_root}/output.log"
+          grep -F 'MAGNT_PARAMETER_LIST_OK default=recovered void=signature varargs=variadic one=signature used=recovered one_varargs=variadic' "${probe_root}/output.log"

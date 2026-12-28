@@ -95,7 +95,7 @@ describe("hostile ELF program header tables", () => {
       furtherHashSegments: [2],
       facet: { hashCount: 4 },
       limitations: [
-        "program header 2 is also a hash segment; REA reports program header 1",
+        "program header 2 is also a hash segment; magnt reports program header 1",
       ],
     });
     if (inspection.kind !== "elf") throw new Error("not elf");

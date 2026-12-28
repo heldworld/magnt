@@ -22,11 +22,11 @@ import { GhidraFixtureLauncher } from "../providers/ghidra/ghidraClient.fixture.
 
 const environment = {
   GHIDRA_INSTALL_DIR: "/fixture/ghidra",
-  REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "1",
-  REA_GHIDRA_CANCEL_GRACE_MS: "100",
+  MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "1",
+  MAGNT_GHIDRA_CANCEL_GRACE_MS: "100",
 };
 const BRIDGE_MESSAGE =
-  "Ghidra decompilation of 0x1000 exceeded the 1-second configured decompilation limit (ghidra.decompile_timeout_seconds; launch seed REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)";
+  "Ghidra decompilation of 0x1000 exceeded the 1-second configured decompilation limit (ghidra.decompile_timeout_seconds; launch seed MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)";
 const GHIDRA_SESSION_RETAINED = "The Ghidra session remains usable.";
 
 const ghidraSession = (launcher: GhidraFixtureLauncher) => {
@@ -77,7 +77,7 @@ const invocationLimit = {
   ...enforcedLimit,
   applies_at: "next_invocation",
   scope: "rea-invocation",
-  environment: "REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
+  environment: "MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS",
 };
 
 const runId = z.object({
@@ -114,7 +114,7 @@ it("tells a finished CLI invocation to rerun with the launch setting, not to reu
     retryable: true,
     recovery: { kind: "inspect_timeout_state", timeout_ms: 1000 },
     remediation: {
-      action: expect.stringContaining("REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS"),
+      action: expect.stringContaining("MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS"),
     },
     details: {
       diagnostics: { remote_code: "decompile_timed_out" },
@@ -124,7 +124,7 @@ it("tells a finished CLI invocation to rerun with the launch setting, not to reu
   });
   const { message, remediation } = cliFailure.parse(projected);
   expect(remediation.action).not.toMatch(
-    /update_analysis_settings|rea function/u,
+    /update_analysis_settings|magnt function/u,
   );
   expect(message.startsWith(BRIDGE_MESSAGE)).toBe(true);
   expect(message).not.toContain(GHIDRA_SESSION_RETAINED);
@@ -167,7 +167,7 @@ it("keeps same-session and runtime-update guidance for a continuing MCP connecti
     expect(timedOut.remediation.action).toContain(
       "next operation on this Program",
     );
-    expect(timedOut.remediation.action).not.toContain("rea function");
+    expect(timedOut.remediation.action).not.toContain("magnt function");
     expect(timedOut.details?.limit).not.toHaveProperty("environment");
     expect(timedOut.message.startsWith(BRIDGE_MESSAGE)).toBe(true);
     expect(timedOut.message.endsWith(` ${GHIDRA_SESSION_RETAINED}`)).toBe(true);

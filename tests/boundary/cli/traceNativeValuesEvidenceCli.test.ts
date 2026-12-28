@@ -9,7 +9,7 @@ import { registerCoreNativeCommands } from "../../../src/cli/coreNativeCommands.
 import type { CliInstance } from "../../../src/cli/types.js";
 import { createEvidence, parseEvidence } from "../../../src/domain/evidence.js";
 import { parseEvidenceBundle } from "../../../src/domain/evidenceBundle.js";
-import { REA_WORKFLOW_PROVIDER } from "../../../src/domain/investigationProviders.js";
+import { MAGNT_WORKFLOW_PROVIDER } from "../../../src/domain/investigationProviders.js";
 import { nativeValueTraceSchema } from "../../../src/domain/native/nativeValueTrace.js";
 import { ok } from "../../../src/domain/result.js";
 import { composedWorkflowFixture } from "../../fixtures/composedWorkflowEvidence.js";
@@ -69,7 +69,7 @@ const createTraceFixture = () => {
     truncated: true,
     limitations: ["fixture trace limitation"],
   });
-  const trace = createEvidence(sourceTarget, REA_WORKFLOW_PROVIDER, {
+  const trace = createEvidence(sourceTarget, MAGNT_WORKFLOW_PROVIDER, {
     operation: "trace_native_values",
     parameters: { procedure: "main" },
     result: traceResult,

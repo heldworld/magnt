@@ -4,7 +4,7 @@
 #include <winternl.h>
 #include <cstddef>
 
-namespace rea {
+namespace magnt {
 
 static_assert(kPrivateDaclAccessDenied == ERROR_ACCESS_DENIED);
 
@@ -764,7 +764,7 @@ static napi_value snapshot(napi_env env, napi_value rootValue, Runtime& root,
   work->source = openFile(sourcePath);
   work->path = relativePath(root, relative);
   work->destination = createPrivateFile(root, relative, GENERIC_WRITE | GENERIC_READ | READ_CONTROL);
-  const auto label = string(env, std::string("REA admitted Windows snapshot"));
+  const auto label = string(env, std::string("magnt admitted Windows snapshot"));
   napi_value promise;
   check(napi_create_promise(env, &work->deferred, &promise));
   try {

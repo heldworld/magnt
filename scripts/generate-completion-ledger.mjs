@@ -18,8 +18,8 @@ const check = checkOnly("completion ledger");
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outputRoot = join(root, "docs/verification");
 const verifierEnvironment = { ...process.env };
-delete verifierEnvironment.REA_MANAGED_APP_MANIFEST_PATH;
-delete verifierEnvironment.REA_ILSPY_CMD_PATH;
+delete verifierEnvironment.MAGNT_MANAGED_APP_MANIFEST_PATH;
+delete verifierEnvironment.MAGNT_ILSPY_CMD_PATH;
 
 const { stdout } = await exec(
   process.execPath,

@@ -217,7 +217,7 @@ export async function verifyDylibResolution(app) {
   assert.deepEqual(trace.roots.map(({ image }) => image).sort(), [
     "Contents/Frameworks/Core.framework/Versions/A/XPCServices/FwSvc.xpc/Contents/MacOS/FwSvc",
     "Contents/Helpers/rea-tool",
-    "Contents/Library/LaunchServices/com.example.rea.helper",
+    "Contents/Library/LaunchServices/com.example.magnt.helper",
     "Contents/Library/LoginItems/Login.app/Contents/MacOS/Login",
     MAIN,
     "Contents/PlugIns/Ext.appex/Contents/MacOS/Ext",

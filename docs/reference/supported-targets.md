@@ -1,13 +1,13 @@
 # Supported targets and requirements
 
-REA requires Node.js 22.x (>=22.23.4), 24.x (>=24.22.1), or 26.12.1+, plus npm.
+magnt requires Node.js 22.x (>=22.23.4), 24.x (>=24.22.1), or 26.12.1+, plus npm.
 Check [your computer](#host-compatibility) first, then [the file or app](#target-types)
 you want to inspect.
 
 ## Host compatibility
 
-Use the row for the computer **running REA**. Ask your agent to check it, or run
-`node -p "process.platform + ' ' + process.arch"` in the same terminal as REA.
+Use the row for the computer **running magnt**. Ask your agent to check it, or run
+`node -p "process.platform + ' ' + process.arch"` in the same terminal as magnt.
 For example, `win32 x64` means Windows with x64 Node.js. The file can use a
 different operating system or processor. A Windows x64 computer can inspect
 an ARM64 program without running ARM64 Node.js.
@@ -15,18 +15,18 @@ an ARM64 program without running ARM64 Node.js.
 | Host and Node.js architecture | Options for compiled programs                                                                                                                                                                                 | Evidence and limits                                                                                                                           |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux x64                     | Ghidra, Hopper, [IDA](../providers/ida-provider.md#verification) and [Kuna](../kuna-provider.md). [Automatic Hopper installation](../getting-started/installation.md#hopper) supports selected distributions. | Package and portable tests, plus [real provider checks](../testing-lanes.md) on selected installations. Kuna 1.1000 was verified inside WSL2. |
-| Linux arm64                   | Ghidra needs a [matching native decompiler](../getting-started/installation.md#ghidra). Hopper's Linux packages require x64.                                                                                  | Package tests and [Ghidra CLI and MCP checks on Ubuntu arm64](https://github.com/morluto/rea/actions/runs/49371186119/job/151944145943).      |
+| Linux arm64                   | Ghidra needs a [matching native decompiler](../getting-started/installation.md#ghidra). Hopper's Linux packages require x64.                                                                                  | Package tests and Ghidra CLI and MCP checks on Ubuntu arm64.                                                                                  |
 | macOS arm64 (Apple silicon)   | Hopper, Ghidra with a [native decompiler](../getting-started/installation.md#macos-arm64-native-decompiler), [IDA](../providers/ida-provider.md#verification) or [Kuna](../kuna-provider.md).                 | Package and Apple tests, plus real Ghidra 12.2, IDA and Kuna checks on specific installations.                                                |
 | macOS x64 (Intel)             | Hopper or Ghidra with a [matching decompiler](../getting-started/installation.md#missing-macos-native-decompiler).                                                                                            | Intel package tests run during full CI checks.                                                                                                |
 | Windows x64                   | [Experimental, read-only Ghidra](../providers/windows-ghidra-p0.md) on local NTFS/ReFS drives and [IDA](../providers/ida-provider.md). No Hopper, native Kuna or live terminal capture.                       | Windows Server tests cover packaged process controls. See the provider guides for tests on specific installations.                            |
-| Windows arm64                 | The bundled Windows helper needs x64 Node.js. Native arm64 Node.js cannot use it for Ghidra, JADX or the JavaScript analysis worker.                                                                          | Java metadata and [APK signatures through CLI and MCP](https://github.com/morluto/rea/actions/runs/49425710458/job/152137414192).             |
+| Windows arm64                 | The bundled Windows helper needs x64 Node.js. Native arm64 Node.js cannot use it for Ghidra, JADX or the JavaScript analysis worker.                                                                          | Java metadata and APK signatures through CLI and MCP.                                                                                         |
 
 [Binary Ninja](../providers/binary-ninja.md#verification) also works with a file you already have open in its GUI. Earlier versions of this integration were tested on macOS arm64 and Windows x64. See the guide for the versions and files tested.
 
 These version numbers describe what the programs need to run.
 [Node.js supports an OS release only while its vendor does](https://github.com/nodejs/node/blob/v24.22.1/BUILDING.md#platform-list).
 
-- REA checks for **macOS 12 or newer**. On macOS 12 through 13.4,
+- magnt checks for **macOS 12 or newer**. On macOS 12 through 13.4,
   use [Node.js 22](https://github.com/nodejs/node/blob/v22.23.4/BUILDING.md#platform-list)
   at 22.23.4 or later in that series. The official
   [Node.js 24](https://github.com/nodejs/node/blob/v24.22.1/BUILDING.md#platform-list)
@@ -34,20 +34,20 @@ These version numbers describe what the programs need to run.
   builds require macOS 13.5 or newer. SQLite inspection is unavailable on Node.js 22.
 - For **JavaScript analysis and other tools that start a process**, Linux needs
   a [procps-compatible `ps`](../getting-started/installation.md#linux-owned-process-prerequisite).
-  On macOS, REA uses a packaged helper when available. Otherwise, it checks
+  On macOS, magnt uses a packaged helper when available. Otherwise, it checks
   the Swift toolchain and reuses a verified helper or builds one.
   [Terminal capture](../guides/runtime/process-capture.md) also
   needs the native terminal module. Comparing saved captures works on Windows.
-- On **Windows**, the [native helper](https://github.com/morluto/rea/blob/main/native/windows/README.md) uses
+- On **Windows**, the [native helper](https://github.com/heldworld/rea/blob/main/native/windows/README.md) uses
   Windows 10 or newer system APIs. Use **WSL2** for Linux workflows such as
   [ELF analysis](../providers/windows-ghidra-p0.md#elf-targets-on-windows)
-  or [Kuna](../kuna-provider.md#windows-with-wsl2). Run Node.js, REA and the
+  or [Kuna](../kuna-provider.md#windows-with-wsl2). Run Node.js, magnt and the
   provider inside the same Linux distribution. Use Linux paths and start your
-  agent's REA server there. For Mach-O, see
+  agent's magnt server there. For Mach-O, see
   [Windows Ghidra's recovery guidance](../providers/windows-ghidra-p0.md#mach-o-targets-on-windows).
 - On **Linux**, the Node.js platform tables above list kernel 4.18 and
   glibc 2.28 as the baseline for the standard x64 and arm64 builds.
-  REA checks the distribution separately. `rea doctor` recognizes NixOS
+  magnt checks the distribution separately. `magnt doctor` recognizes NixOS
   and the apt, dnf and pacman families.
 - The [Nix package](../getting-started/installation.md#nixos) targets x86_64
   and aarch64 Linux. Run `nix flake check` to test the installed commands.
@@ -55,29 +55,29 @@ These version numbers describe what the programs need to run.
   also exercises the system module, per-user setup, MCP startup and built-in
   ELF inspection. Verify external providers on your own host.
 - Alpine uses musl. [Node.js 26 has a separate Linux x64 musl build](https://github.com/nodejs/node/blob/v26.12.1/BUILDING.md#official-binary-platforms-and-toolchains).
-  [Alpine 3.24 checks](https://github.com/morluto/rea/actions/runs/50081800227)
+  Alpine 3.24 checks
   exercised package startup and built-in ELF inspection on x64 and arm64 with
-  REA 7.1.0 and Node.js 26.12.1. MCP doctor passed with `procps-ng`.
+  magnt 7.1.0 and Node.js 26.12.1. MCP doctor passed with `procps-ng`.
   To use MCP on Alpine, run `apk add procps-ng` as an administrator.
   Live terminal capture needs a glibc-based Node.js runtime on Linux.
-  Android/Termux and FreeBSD lack full REA host verification.
+  Android/Termux and FreeBSD lack full magnt host verification.
   Some built-in readers may still work on these systems.
 
-A package test checks that REA can start and perform selected tasks.
+A package test checks that magnt can start and perform selected tasks.
 Check optional tools separately. For example, ask your agent to check Ghidra
-or run `npx rea-agents@latest doctor --provider ghidra` before using it.
+or run `magnt doctor --provider ghidra` before using it.
 See [provider setup](#choosing-a-deep-analysis-provider) for other options.
 
 ## Target types
 
-For worked examples by target type, see the [guides on rea.tools](https://rea.tools/guides/).
+For worked examples by target type, see the [guides](../README.md).
 
 Use `inspect-artifact` or `inspect_artifact` to identify JVM class files and
 record their SHA-256 digests, internal names, class-file versions, access flags and
 declaration counts. The class and superclass indexes name constant-pool entries.
 A zero `super_class_index` means no superclass was declared. A nonzero index
 with a null `super_internal_name` means the name could not be decoded.
-`access_flag_names` lists recognized bits from the file. REA keeps the raw
+`access_flag_names` lists recognized bits from the file. magnt keeps the raw
 `access_flags` value and does not load the named classes or need a JDK.
 For field and method declarations, use [JVM member inspection](../getting-started/cli.md#inspect-jvm-members).
 Use the [Android APK workflow](../guides/android/android-analysis.md) for DEX.
@@ -97,7 +97,7 @@ reject the extracted file with `target_unavailable`. Check
 `details.reason` for the class identity limit before treating the file as
 damaged or trying a smaller method page.
 
-| Target                  | What REA returns                                                                                                                     | Requirements and guide                                                                                                                                           |
+| Target                  | What magnt returns                                                                                                                   | Requirements and guide                                                                                                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Desktop installations   | Runtime candidates, supporting files, component markers and next probes                                                              | Built-in bounded directory/header inspection; [desktop applications](../desktop-applications.md)                                                                 |
 | Native binaries         | Pseudocode, assembly, strings, symbols, calls and references                                                                         | Hopper, Ghidra, IDA, Binary Ninja or Kuna. See [native analysis](../guides/native/native-investigation.md)                                                       |
@@ -164,12 +164,12 @@ damaged or trying a smaller method page.
 | WASM artifact           | Validation, sections, exact import/export WAT forms and decoded WAT                                                                  | Caller-supplied [WABT](../guides/wasm/wasm-artifacts.md#configure-wabt); `inspect_wasm_artifact`                                                                 |
 | YARA rule matches       | Matching rules, tags, metadata and string offsets from caller-supplied rule files                                                    | Caller-supplied yara 4.x or YARA-X `yr`; [YARA rule matches](../guides/native/yara-matches.md)                                                                   |
 | EVM bytecode            | Dispatch selectors, byte offsets, inferred arguments and mutability                                                                  | Local raw/hex carrier on Linux x64; [offline EVM guide](../guides/evm/evm-bytecode.md)                                                                           |
-| SQLite databases        | Tables, columns, indexes, views, triggers and selected ordinary-table rows                                                           | Local database/WAL snapshot; REA on Node.js 24.x or 26.x (unavailable on 22.x)                                                                                   |
+| SQLite databases        | Tables, columns, indexes, views, triggers and selected ordinary-table rows                                                           | Local database/WAL snapshot; magnt on Node.js 24.x or 26.x (unavailable on 22.x)                                                                                 |
 | Kubernetes audit logs   | Line, stage and verb totals, plus a bounded request sample joined by auditID                                                         | Built-in static JSON-lines reader; no cluster contact; [Kubernetes audit logs](../guides/artifacts/kubernetes-audit-logs.md)                                     |
 | Windows event logs      | Record inventory with chunk, offset, EventRecordID and record-header timestamps                                                      | Built-in static EVTX reader; [Windows event logs](../guides/data/evtx-archives.md)                                                                               |
 | Saved .NET traces       | Recorded event identities, counts by provider, event headers and lost-event counts                                                   | Built-in static reader for NetTrace versions 4 and 5; [saved .NET traces](../guides/data/dotnet-traces.md)                                                       |
 | Recorded Linux crashes  | Raw notes, every recorded thread's registers/signals and optional mapping candidates                                                 | Caller-supplied pwntools on Linux x64; optional GDB/pwndbg; [recorded crashes](../guides/native/recorded-crashes.md)                                             |
-| JavaScript / Electron   | Modules, imports, source maps, routes, IPC, native add-ons, `rea audit-release-exposure`                                             | [Host prerequisites](#host-compatibility) and [application analysis](../guides/javascript/javascript-application-workflows.md)                                   |
+| JavaScript / Electron   | Modules, imports, source maps, routes, IPC, native add-ons, `magnt audit-release-exposure`                                           | [Host prerequisites](#host-compatibility) and [application analysis](../guides/javascript/javascript-application-workflows.md)                                   |
 | Websites                | Page structure, scripts, network observations and requested screenshots                                                              | A Chrome-family browser; [browser analysis](../guides/web/browser-observation.md)                                                                                |
 | Saved network captures  | Requests, responses, exposed payloads and source locations                                                                           | HAR or Fiddler Everywhere SAZ; mitmdump on Linux for native mitmproxy; [capture guide](../guides/web/web-network-captures.md)                                    |
 | .NET assemblies         | Metadata, CIL instructions, declared native dependencies and build comparisons                                                       | None (static only); [managed-code guide](../guides/managed/managed-code-analysis.md)                                                                             |
@@ -178,7 +178,7 @@ damaged or trying a smaller method page.
 | HarmonyOS packages      | Package identification and component inventory for .hap, .hsp and .app packs                                                         | Built-in static ZIP reader; [HarmonyOS packages](../guides/harmony/harmony-analysis.md)                                                                          |
 | APK signatures          | v1/v2/v3/v3.1 signers, certificate fingerprints, key rotation and digest self-consistency                                            | None (static only); `inspect_apk_signature`                                                                                                                      |
 | Android devices         | Devices, packages, processes, logs, dumps, screen captures, and APK/file transfers                                                   | Caller-supplied adb (emulator or hardware); [ADB guide](../guides/android/adb-device-analysis.md)                                                                |
-| JEB projects            | Engine-backed project units, artifact digests and type/method pseudo-code                                                            | A caller-started JEB client serving MCP, selected with REA_JEB_MCP_URL; [JEB guide](../providers/jeb-analysis.md)                                                |
+| JEB projects            | Engine-backed project units, artifact digests and type/method pseudo-code                                                            | A caller-started JEB client serving MCP, selected with MAGNT_JEB_MCP_URL; [JEB guide](../providers/jeb-analysis.md)                                              |
 | Android resources       | Decoded manifest, string tables, locales and version facts                                                                           | Caller-supplied Apktool launcher; [resource guide](../guides/android/apktool-resource-analysis.md)                                                               |
 | Flutter apps            | Dart snapshot hash, per-ABI library digests and engine build provenance                                                              | None (static APK parsing); [Flutter guide](../guides/android/flutter-analysis.md)                                                                                |
 | Firmware                | Regions, extraction results and native-analysis handoffs                                                                             | Bundled UEFI/NVAR; external Binwalk/Unblob on Linux; [firmware guide](../guides/firmware/firmware-analysis.md)                                                   |
@@ -196,9 +196,9 @@ Static JavaScript and .NET inspection read the supplied files without running
 the application. Runtime capture runs or interacts with the selected target
 using your user permissions; each runtime guide describes its effects.
 
-For offline native-binary inspection, REA also supports caller-supplied GNU
+For offline native-binary inspection, magnt also supports caller-supplied GNU
 objdump and Rizin. See the [reverse-engineering tools guide](../reverse-engineering-tools.md)
-for provider setup, CLI commands, and Evidence limitations. REA does not install
+for provider setup, CLI commands, and Evidence limitations. magnt does not install
 or update either provider.
 
 ## Choosing a deep analysis provider
@@ -211,7 +211,7 @@ Native formats and host support vary by provider. See
 [experimental Windows Ghidra support](../providers/windows-ghidra-p0.md).
 Ghidra also supports [16-bit DOS analysis](../providers/ghidra-dos.md).
 For large binaries, raise the provider's startup deadline with
-`REA_GHIDRA_STARTUP_TIMEOUT_MS` or `REA_HOPPER_STARTUP_TIMEOUT_MS`.
+`MAGNT_GHIDRA_STARTUP_TIMEOUT_MS` or `MAGNT_HOPPER_STARTUP_TIMEOUT_MS`.
 For provider selection, see the [CLI guide](../getting-started/cli.md#choose-a-provider).
 Check [release availability](../getting-started/installation.md#released-package-and-main)
 for features added since the latest npm release.

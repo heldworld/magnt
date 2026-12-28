@@ -21,7 +21,7 @@ import { completeEvidenceCliArguments } from "./complete-evidence.mjs";
 
 export async function verifyBrowserModules(
   executable,
-  entrypoint = fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+  entrypoint = fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
 ) {
   let site;
   let root;
@@ -32,8 +32,8 @@ export async function verifyBrowserModules(
     root = await mkdtemp(join(tmpdir(), "rea-browser-modules-"));
     const env = {
       ...process.env,
-      REA_LOG_LEVEL: "silent",
-      REA_BROWSER_EXECUTABLE: executable,
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_BROWSER_EXECUTABLE: executable,
       HOPPER_LAUNCHER_PATH: "/rea-unconfigured-provider/hopper",
     };
     const cli = async (...args) => {
@@ -357,7 +357,7 @@ const loadingOracle = async (executable, site) => {
     timeout: 15000,
     args: [
       "--disable-dev-shm-usage",
-      ...(process.env.REA_BROWSER_NO_SANDBOX === "true"
+      ...(process.env.MAGNT_BROWSER_NO_SANDBOX === "true"
         ? ["--no-sandbox"]
         : []),
     ],

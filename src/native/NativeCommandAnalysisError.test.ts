@@ -93,7 +93,7 @@ describe("translateNativeCommandFailure", () => {
     expect(projected.message).toContain("1 ms");
     const limit = {
       control_kind: "environment",
-      environment: "REA_SWIFTC_COMPILE_TIMEOUT_MS",
+      environment: "MAGNT_SWIFTC_COMPILE_TIMEOUT_MS",
       effective_value: 1,
       unit: "ms",
       minimum: 1,

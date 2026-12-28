@@ -137,11 +137,11 @@ const inputElementRecovery = (
   lookup: McpEvidenceInputLookup,
 ): string => {
   const reduceOrRestart =
-    "Reduce the combined array elements and object members in the arguments, or restart REA with a larger REA_MCP_MAX_INPUT_ELEMENTS allowance for this workload.";
+    "Reduce the combined array elements and object members in the arguments, or restart magnt with a larger MAGNT_MCP_MAX_INPUT_ELEMENTS allowance for this workload.";
   if (tool === INSPECT_ANALYSIS_VIEW_OPERATION) {
     if (maximumInputElements < EVIDENCE_VIEW_REQUEST_ELEMENTS)
       return reduceOrRestart;
-    return 'If using inline Evidence, save the Evidence record as a local JSON file and use source {"kind":"evidence-file","path":"..."}; if it is retained, use its retained-evidence ID. Choose a view that makes the complete retry fit the allowance, or restart REA with a larger REA_MCP_MAX_INPUT_ELEMENTS allowance.';
+    return 'If using inline Evidence, save the Evidence record as a local JSON file and use source {"kind":"evidence-file","path":"..."}; if it is retained, use its retained-evidence ID. Choose a view that makes the complete retry fit the allowance, or restart magnt with a larger MAGNT_MCP_MAX_INPUT_ELEMENTS allowance.';
   }
   if (
     maximumInputElements < RETAINED_EVIDENCE_FIELD_ELEMENTS ||
@@ -157,7 +157,7 @@ const inputElementRecovery = (
       : availability === "unloaded"
         ? ' If you need to retain the source first, call discover_tools with names: ["import_evidence_bundle"] to load it, then import the originating bundle.'
         : "";
-  return `${reference}${alternative} Reduce the arguments, or restart REA with a larger REA_MCP_MAX_INPUT_ELEMENTS allowance.`;
+  return `${reference}${alternative} Reduce the arguments, or restart magnt with a larger MAGNT_MCP_MAX_INPUT_ELEMENTS allowance.`;
 };
 
 export const mcpInputElementRefusal = (

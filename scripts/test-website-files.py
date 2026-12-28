@@ -296,10 +296,10 @@ class WebsiteTemplateStructureChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory)
             (site / "index.html").write_text(
-                '<button data-copy="command">Copy</button><input id="command" value="rea setup">'
-                '<button data-copy="example">Copy</button><template id="example">rea setup</template>'
-                '<img id="picture" alt="rea setup"><button data-copy="picture">Copy</button>'
-                '<button data-copy="valid">Copy</button><code id="valid"><span>rea setup</span></code>'
+                '<button data-copy="command">Copy</button><input id="command" value="magnt setup">'
+                '<button data-copy="example">Copy</button><template id="example">magnt setup</template>'
+                '<img id="picture" alt="magnt setup"><button data-copy="picture">Copy</button>'
+                '<button data-copy="valid">Copy</button><code id="valid"><span>magnt setup</span></code>'
                 '<template><button data-copy="command">Inert</button></template>'
             )
             errors = VERIFY.check_site(site)[3]
@@ -313,7 +313,7 @@ class WebsiteTemplateStructureChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory)
             (site / "index.html").write_text(
-                '<div id=""></div><code id="command">rea setup</code>'
+                '<div id=""></div><code id="command">magnt setup</code>'
                 '<button data-copy>Copy</button><button data-copy="">Copy</button>'
                 '<button data-copy="command">Copy</button><button>Other</button>'
                 '<template><button data-copy="">Inert</button></template>',
@@ -333,15 +333,15 @@ class WebsiteTemplateStructureChecks(unittest.TestCase):
                 '<body><h1>Guide</h1><div id="example"></div>'
                 '<template id="template"><h1>Example</h1><div id="example" data-copy="ghost"></div>'
                 '<template><span id="inert"></span><img src=""></template>'
-                '<a href="missing.html">https://rea.tools/inert-text.html</a></template>'
+                '<a href="missing.html">https://heldworld.github.io/rea/inert-text.html</a></template>'
                 '<a href="#example" data-copy="example">Example</a><a href="#template">Template</a>'
-                '<a href="#inert">Inert</a><p>https://rea.tools/live-text.html</p></body></html>',
+                '<a href="#inert">Inert</a><p>https://heldworld.github.io/rea/live-text.html</p></body></html>',
                 encoding="utf-8",
             )
             errors = [error for error in VERIFY.check_site(site)[3] if error.startswith("index.html:")]
         self.assertEqual(errors, [
             "index.html: missing HTML fragment: #inert",
-            "index.html: missing local target: https://rea.tools/live-text.html",
+            "index.html: missing local target: https://heldworld.github.io/rea/live-text.html",
         ])
 
     def test_foreign_content_templates_do_not_hide_live_references(self):
@@ -372,10 +372,10 @@ class WebsiteTemplateStructureChecks(unittest.TestCase):
 class WebsitePageTextChecks(unittest.TestCase):
     def test_self_closing_script_and_style_in_body_keep_source_out_of_page_text(self):
         raw_text = (
-            '<script/>const docs = "https://rea.tools/api/missing/";</script>'
-            '<style/>.logo{background:url("https://rea.tools/assets/missing.png")}</style>'
+            '<script/>const docs = "https://heldworld.github.io/rea/api/missing/";</script>'
+            '<style/>.logo{background:url("https://heldworld.github.io/rea/assets/missing.png")}</style>'
         )
-        stylesheet_error = "index.html: missing local target: https://rea.tools/assets/missing.png"
+        stylesheet_error = "index.html: missing local target: https://heldworld.github.io/rea/assets/missing.png"
         for content, stylesheet_errors in (
             (raw_text, [stylesheet_error]),
             ('<svg><foreignObject>' + raw_text + '</foreignObject></svg>', [stylesheet_error]),
@@ -388,7 +388,7 @@ class WebsitePageTextChecks(unittest.TestCase):
                     '<html lang="en"><head><title>Guide</title>'
                     '<meta name="robots" content="noindex"></head>'
                     '<body><h1>Guide</h1>' + content +
-                    '<p>https://rea.tools/visible-missing.html</p></body></html>',
+                    '<p>https://heldworld.github.io/rea/visible-missing.html</p></body></html>',
                     encoding="utf-8",
                 )
                 errors = [
@@ -396,7 +396,7 @@ class WebsitePageTextChecks(unittest.TestCase):
                     if error.startswith("index.html:")
                 ]
                 self.assertEqual(errors, [
-                    "index.html: missing local target: https://rea.tools/visible-missing.html",
+                    "index.html: missing local target: https://heldworld.github.io/rea/visible-missing.html",
                     *stylesheet_errors,
                 ])
 
@@ -406,11 +406,11 @@ class WebsitePageTextChecks(unittest.TestCase):
             (site / "index.html").write_text(
                 '<html lang="en"><head><title>Guide</title>'
                 '<meta name="robots" content="noindex">'
-                '<style>.logo{background:url("https://rea.tools/assets/missing.png")}</style>'
+                '<style>.logo{background:url("https://heldworld.github.io/rea/assets/missing.png")}</style>'
                 '</head><body><h1>Guide</h1>'
-                '<script>const docs = "https://rea.tools/api/missing/";</script>'
-                '<script type="application/json">{"url": "https://rea.tools/data/missing/"}</script>'
-                '<p>https://rea.tools/visible-missing.html</p></body></html>',
+                '<script>const docs = "https://heldworld.github.io/rea/api/missing/";</script>'
+                '<script type="application/json">{"url": "https://heldworld.github.io/rea/data/missing/"}</script>'
+                '<p>https://heldworld.github.io/rea/visible-missing.html</p></body></html>',
                 encoding="utf-8",
             )
             errors = [
@@ -418,8 +418,8 @@ class WebsitePageTextChecks(unittest.TestCase):
                 if error.startswith("index.html:")
             ]
         self.assertEqual(errors, [
-            "index.html: missing local target: https://rea.tools/visible-missing.html",
-            "index.html: missing local target: https://rea.tools/assets/missing.png",
+            "index.html: missing local target: https://heldworld.github.io/rea/visible-missing.html",
+            "index.html: missing local target: https://heldworld.github.io/rea/assets/missing.png",
         ])
 
 
@@ -431,15 +431,15 @@ class WebsiteForeignTextModeChecks(unittest.TestCase):
                 '<html lang="en"><head><title>Guide</title>'
                 '<meta name="robots" content="noindex"></head>'
                 '<body><h1>Guide</h1><svg>'
-                '<script>const docs = "https://rea.tools/api/missing/";</script>'
-                '<style>path{fill:url("https://rea.tools/assets/missing.svg");content:"https://rea.tools/css/text-only/"}</style>'
-                '</svg><p>https://rea.tools/visible-missing.html</p></body></html>',
+                '<script>const docs = "https://heldworld.github.io/rea/api/missing/";</script>'
+                '<style>path{fill:url("https://heldworld.github.io/rea/assets/missing.svg");content:"https://heldworld.github.io/rea/css/text-only/"}</style>'
+                '</svg><p>https://heldworld.github.io/rea/visible-missing.html</p></body></html>',
                 encoding="utf-8",
             )
             errors = [error for error in VERIFY.check_site(site)[3] if error.startswith("index.html:")]
         self.assertEqual(errors, [
-            "index.html: missing local target: https://rea.tools/visible-missing.html",
-            "index.html: missing local target: https://rea.tools/assets/missing.svg",
+            "index.html: missing local target: https://heldworld.github.io/rea/visible-missing.html",
+            "index.html: missing local target: https://heldworld.github.io/rea/assets/missing.svg",
         ])
 
     def test_foreign_text_elements_do_not_hide_live_references(self):
@@ -720,9 +720,9 @@ class WebsiteDirectoryReferenceChecks(unittest.TestCase):
                 "[Relative](../docs/guide.md/#guide) [Root](/docs/guide.md/) "
                 "[Dot](../docs/guide.md/.#guide) [Encoded](/docs/guide.md/%2e) "
                 "[Parent](/docs/guide.md/child/..) "
-                "[Blob](https://github.com/morluto/rea/blob/main/docs/guide.md/.) "
-                "[Raw](https://raw.githubusercontent.com/morluto/rea/main/docs/guide.md/.) "
-                "[Encoded directory](https://raw.githubusercontent.com/morluto/rea/main/docs/guide.md%2F.)",
+                "[Blob](https://github.com/heldworld/rea/blob/main/docs/guide.md/.) "
+                "[Raw](https://raw.githubusercontent.com/heldworld/rea/main/docs/guide.md/.) "
+                "[Encoded directory](https://raw.githubusercontent.com/heldworld/rea/main/docs/guide.md%2F.)",
                 encoding="utf-8",
             )
             errors = VERIFY.check_repository_links(root)
@@ -732,9 +732,9 @@ class WebsiteDirectoryReferenceChecks(unittest.TestCase):
             "website/index.md: missing repository directory: ../docs/guide.md/.#guide",
             "website/index.md: missing repository directory: /docs/guide.md/%2e",
             "website/index.md: missing repository directory: /docs/guide.md/child/..",
-            "website/index.md: missing repository file: https://github.com/morluto/rea/blob/main/docs/guide.md/.",
-            "website/index.md: missing repository file: https://raw.githubusercontent.com/morluto/rea/main/docs/guide.md/.",
-            "website/index.md: missing repository file: https://raw.githubusercontent.com/morluto/rea/main/docs/guide.md%2F.",
+            "website/index.md: missing repository file: https://github.com/heldworld/rea/blob/main/docs/guide.md/.",
+            "website/index.md: missing repository file: https://raw.githubusercontent.com/heldworld/rea/main/docs/guide.md/.",
+            "website/index.md: missing repository file: https://raw.githubusercontent.com/heldworld/rea/main/docs/guide.md%2F.",
         ])
 
 
@@ -1114,10 +1114,10 @@ class WebsiteSitemapStructureChecks(unittest.TestCase):
             page = VERIFY.HtmlReferences()
             page.feed('<html lang="en"><head><title>Guide</title></head></html>')
             pages = {site / "index.html": page}
-            location = "<loc>https://rea.tools/</loc>"
+            location = "<loc>https://heldworld.github.io/rea/</loc>"
             for body, valid in (
                 (f"<url>\n  {location}\n</url>\n", True),
-                ("<url><loc>https://rea.tools/<extra/>wrong</loc></url>", False),
+                ("<url><loc>https://heldworld.github.io/rea/<extra/>wrong</loc></url>", False),
                 (f"<url>unexpected{location}</url>", False),
                 (f"<url>{location}unexpected</url>", False),
                 (f"<url>{location}</url>unexpected", False),
@@ -1142,13 +1142,13 @@ class WebsiteAlternateRouteChecks(unittest.TestCase):
                         (site / folder).mkdir(parents=True, exist_ok=True)
                         page = VERIFY.HtmlReferences()
                         page.feed(f'<html lang="{language}"><head>'
-                                  '<link rel="alternate" hreflang="en" href="https://rea.tools/guide/">'
-                                  f'<link rel="alternate" hreflang="fr" href="https://rea.tools/fr/{route}/">'
+                                  '<link rel="alternate" hreflang="en" href="https://heldworld.github.io/rea/guide/">'
+                                  f'<link rel="alternate" hreflang="fr" href="https://heldworld.github.io/rea/fr/{route}/">'
                                   '</head></html>')
                         pages[site / folder / "index.html"] = page
                     _, errors = VERIFY.check_search_metadata(site, pages)
                     self.assertEqual([error for error in errors if "hreflang" in error], [] if route == "guide" else [
-                        "fr/other/index.html: hreflang=en must point to https://rea.tools/other/",
+                        "fr/other/index.html: hreflang=en must point to https://heldworld.github.io/rea/other/",
                     ])
 
 
@@ -1176,7 +1176,7 @@ class WebsiteUnreadableFileChecks(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory).resolve()
-            target = "https://rea.tools/loop/"
+            target = "https://heldworld.github.io/rea/loop/"
             (site / "index.html").write_text(
                 '<html lang="en"><head><title>Guide</title>'
                 '<link rel="alternate" hreflang="fr" href="' + target + '">'
@@ -1249,7 +1249,7 @@ class WebsiteUnreadableFileChecks(unittest.TestCase):
             site.mkdir(parents=True)
             (site / "broken.html").write_bytes(b"<p>\xff</p>")
             (site / "guide.html").write_text(
-                '<a href="https://github.com/morluto/rea/blob/main/missing.md">Missing</a>',
+                '<a href="https://github.com/heldworld/rea/blob/main/missing.md">Missing</a>',
                 encoding="utf-8",
             )
             errors = VERIFY.check_repository_links(root)
@@ -1265,9 +1265,9 @@ class WebsiteUnreadableFileChecks(unittest.TestCase):
             (site / "fr/index.html").write_bytes(b"<p>\xff</p>")
             (site / "index.html").write_text(
                 '<html lang="en"><head><title>Guide</title>'
-                '<link rel="alternate" hreflang="en" href="https://rea.tools/">'
-                '<link rel="alternate" hreflang="fr" href="https://rea.tools/fr/">'
-                '<link rel="alternate" hreflang="de" href="https://rea.tools/de/">'
+                '<link rel="alternate" hreflang="en" href="https://heldworld.github.io/rea/">'
+                '<link rel="alternate" hreflang="fr" href="https://heldworld.github.io/rea/fr/">'
+                '<link rel="alternate" hreflang="de" href="https://heldworld.github.io/rea/de/">'
                 '</head><body><h1>Guide</h1></body></html>',
                 encoding="utf-8",
             )
@@ -1276,7 +1276,7 @@ class WebsiteUnreadableFileChecks(unittest.TestCase):
             def check(routes):
                 sitemap.write_text(
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                    + "".join(f"<url><loc>https://rea.tools/{route}</loc></url>" for route in routes)
+                    + "".join(f"<url><loc>https://heldworld.github.io/rea/{route}</loc></url>" for route in routes)
                     + "</urlset>",
                     encoding="utf-8",
                 )
@@ -1296,7 +1296,7 @@ class WebsiteUnreadableFileChecks(unittest.TestCase):
         prepare = load_script("prepare-website")
         fields = {
             "og:image": "preview.png",
-            "og:url": "https://rea.tools/guides/demo/",
+            "og:url": "https://heldworld.github.io/rea/guides/demo/",
             "og:title": "Guide",
             "og:type": "website",
         }
@@ -1304,7 +1304,7 @@ class WebsiteUnreadableFileChecks(unittest.TestCase):
             ({"og:type": None}, ' lang="en"', "og:type"),
             ({}, "", "<html lang>"),
             ({"og:type": "article"}, ' lang="en"', "og:description"),
-            ({"og:url": "https://rea.tools/"}, ' lang="en"', "og:description"),
+            ({"og:url": "https://heldworld.github.io/rea/"}, ' lang="en"', "og:description"),
             (
                 {"og:image": " ", "og:url": None, "og:title": "", "og:type": "article"},
                 ' lang=" "',
@@ -1342,8 +1342,8 @@ class WebsiteRepositoryFragmentChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "website").mkdir()
-            repo = "https://github.com/Morluto/REA"
-            raw = "https://raw.githubusercontent.com/MORLUTO/Rea"
+            repo = "https://github.com/HeldWorld/Rea"
+            raw = "https://raw.githubusercontent.com/HELDWORLD/REA"
             (root / "website/guide.md").write_text(
                 f"[File]({repo}/blob/main/Absent.md) [Folder]({repo}/tree/main/Absent) "
                 f"[Download]({repo}/raw/main/Absent.txt) [Raw]({raw}/refs/heads/main/Absent.txt) "
@@ -1371,8 +1371,8 @@ class WebsiteRepositoryFragmentChecks(unittest.TestCase):
                 "[Text without an anchor index](../docs/no-anchor-index.md#:~:text=Example) "
                 "[Missing](../docs/guide.md#gone) "
                 "[Missing document](../docs/missing.md#top) "
-                "[GitHub top](https://github.com/morluto/rea/blob/main/docs/guide.md#top) "
-                "[GitHub text](https://github.com/morluto/rea/blob/main/docs/guide.md#:~:text=Guide)\n"
+                "[GitHub top](https://github.com/heldworld/rea/blob/main/docs/guide.md#top) "
+                "[GitHub text](https://github.com/heldworld/rea/blob/main/docs/guide.md#:~:text=Guide)\n"
             )
             self.assertEqual(VERIFY.check_repository_links(root), [
                 "website/index.md: missing Markdown fragment: ../docs/guide.md#gone",
@@ -1495,7 +1495,7 @@ class WebsiteEditionAttributeChecks(unittest.TestCase):
         root = Path("project")
         page = root / "website/public/index.html"
         language = {"code": "fr", "dir": "ltr"}
-        head = '<head><title>Guide</title><meta property="og:title" content="Guide"><meta property="og:url" content="https://rea.tools/"></head>'
+        head = '<head><title>Guide</title><meta property="og:title" content="Guide"><meta property="og:url" content="https://heldworld.github.io/rea/"></head>'
 
         def render(source):
             return I18N.rewrite_edition_tags(root, page, source, language, translated=True)
@@ -1643,8 +1643,8 @@ class WebsiteHeadBoundaryChecks(unittest.TestCase):
         agents = load_script("website_agents")
         head = (
             '<!doctype html><html lang="en"><head><title>Guide</title>'
-            '<meta property="og:image" content="https://rea.tools/assets/preview.png">'
-            '<meta property="og:url" content="https://rea.tools/guides/demo/">'
+            '<meta property="og:image" content="https://heldworld.github.io/rea/assets/preview.png">'
+            '<meta property="og:url" content="https://heldworld.github.io/rea/guides/demo/">'
             '<meta property="og:title" content="Guide">'
             '<meta property="og:type" content="website">'
         )
@@ -1747,8 +1747,8 @@ class WebsiteValuelessReferenceChecks(unittest.TestCase):
                 output = I18N.rewrite_edition_tags(
                     root, page, source, {"code": "fr", "dir": "ltr"},
                 )
-                self.assertIn('<link rel="canonical" href="https://rea.tools/fr/">', output)
-                self.assertIn('<meta property="og:url" content="https://rea.tools/fr/">', output)
+                self.assertIn('<link rel="canonical" href="https://heldworld.github.io/rea/fr/">', output)
+                self.assertIn('<meta property="og:url" content="https://heldworld.github.io/rea/fr/">', output)
                 self.assertIn('<a href="">Current page</a>', output)
 
 

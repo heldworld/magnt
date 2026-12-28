@@ -30,11 +30,11 @@ it.each([undefined, "/caller/tools with spaces/ilspycmd"])(
         ...(selected === undefined ? {} : { configuredIlspyCmdPath: selected }),
         ilspyCmdVersion: async () => "ilspycmd 9.1.0",
       }),
-      selected === undefined ? {} : { REA_ILSPY_CMD_PATH: selected },
+      selected === undefined ? {} : { MAGNT_ILSPY_CMD_PATH: selected },
     );
     try {
       const state = await host.initialSetupState();
-      expect(state.providerEnvironment.REA_ILSPY_CMD_PATH).toBe(selected);
+      expect(state.providerEnvironment.MAGNT_ILSPY_CMD_PATH).toBe(selected);
       if (selected !== undefined)
         expect(state.doctor.checks).toContainEqual(
           expect.objectContaining({ name: "ilspycmd", ok: true }),
@@ -101,10 +101,10 @@ it("plans setup and uninstall against selected home and client overrides", async
 
 it("composes provider diagnostics from selected configuration rather than ambient configuration", async () => {
   vi.stubEnv("GHIDRA_INSTALL_DIR", "/ambient/ghidra");
-  vi.stubEnv("REA_IDA_MCP_CONFIG", "/ambient/ida.json");
+  vi.stubEnv("MAGNT_IDA_MCP_CONFIG", "/ambient/ida.json");
   const host = createSystemDoctorHost({
     GHIDRA_INSTALL_DIR: "/selected/ghidra",
-    REA_IDA_MCP_CONFIG: "/selected/ida.json",
+    MAGNT_IDA_MCP_CONFIG: "/selected/ida.json",
   });
   const inspections = await host.providerInspections?.([]);
   expect(inspections?.find(({ id }) => id === "ghidra")?.configured).toBe(true);
@@ -149,20 +149,20 @@ it("preserves a validated selected JEB endpoint in setup registrations without c
   const root = await createTestTempDirectory("rea-jeb-setup-");
   const endpoint = "http://127.0.0.1:8425/mcp/";
   const ambientEndpoint = "http://127.0.0.1:8426/mcp";
-  vi.stubEnv("REA_JEB_MCP_URL", ambientEndpoint);
+  vi.stubEnv("MAGNT_JEB_MCP_URL", ambientEndpoint);
   try {
     const environment = {
       HOME: root,
       USERPROFILE: root,
       CODEX_HOME: join(root, "codex"),
-      REA_JEB_MCP_URL: endpoint,
+      MAGNT_JEB_MCP_URL: endpoint,
     };
     const doctorHost = createSystemDoctorHost(environment);
     const setupHost = systemSetupHost(doctorHost, environment);
     const state = await setupHost.initialSetupState();
 
     expect(state.providerEnvironment).toHaveProperty(
-      "REA_JEB_MCP_URL",
+      "MAGNT_JEB_MCP_URL",
       endpoint,
     );
     const planned = await runSetup(
@@ -184,24 +184,24 @@ it("preserves a validated selected JEB endpoint in setup registrations without c
   }
 });
 
-it("forwards selected REA_GHIDRA_DIAGNOSTICS_DIR into setup registrations instead of ambient environment", async () => {
+it("forwards selected MAGNT_GHIDRA_DIAGNOSTICS_DIR into setup registrations instead of ambient environment", async () => {
   const root = await createTestTempDirectory("rea-ghidra-diagnostics-setup-");
   const diagnosticsDir = join(root, "diagnostics");
   const ambientDiagnosticsDir = join(root, "ambient-diagnostics");
-  vi.stubEnv("REA_GHIDRA_DIAGNOSTICS_DIR", ambientDiagnosticsDir);
+  vi.stubEnv("MAGNT_GHIDRA_DIAGNOSTICS_DIR", ambientDiagnosticsDir);
   try {
     const environment = {
       HOME: root,
       USERPROFILE: root,
       CODEX_HOME: join(root, "codex"),
-      REA_GHIDRA_DIAGNOSTICS_DIR: diagnosticsDir,
+      MAGNT_GHIDRA_DIAGNOSTICS_DIR: diagnosticsDir,
     };
     const doctorHost = createSystemDoctorHost(environment);
     const setupHost = systemSetupHost(doctorHost, environment);
     try {
       const state = await setupHost.initialSetupState();
       expect(state.providerEnvironment).toHaveProperty(
-        "REA_GHIDRA_DIAGNOSTICS_DIR",
+        "MAGNT_GHIDRA_DIAGNOSTICS_DIR",
         diagnosticsDir,
       );
       const planned = await runSetup(
@@ -231,30 +231,30 @@ it.each([
   {
     name: "registration-only settings",
     environment: {
-      REA_ANALYSIS_PROVIDER: "auto",
-      REA_BRIDGE_MAX_REQUEST_BYTES: "33554432",
-      REA_GHIDRA_STARTUP_TIMEOUT_MS: "2700000",
-      REA_GHIDRA_DIAGNOSTICS_DIR: "/tmp/ghidra-diagnostics",
-      REA_HOPPER_STARTUP_TIMEOUT_MS: "120000",
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-      REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
-      REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "256",
-      REA_REGEX_MATCHING_DEADLINE_MS: "10000",
-      REA_REGEX_WORKER_HEAP_REQUEST_MIB: "256",
-      REA_MCP_INITIALIZE_BUDGET_MS: "16000",
-      REA_MCP_TOOLS_LIST_BUDGET_MS: "6000",
-      REA_MCP_FIRST_CATALOG_BUDGET_MS: "21000",
-      REA_MCP_DOCTOR_DEADLINE_MS: "31000",
-      REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "4000",
-      REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "50",
-      REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "80",
+      MAGNT_ANALYSIS_PROVIDER: "auto",
+      MAGNT_BRIDGE_MAX_REQUEST_BYTES: "33554432",
+      MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "2700000",
+      MAGNT_GHIDRA_DIAGNOSTICS_DIR: "/tmp/ghidra-diagnostics",
+      MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "120000",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+      MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "256",
+      MAGNT_REGEX_MATCHING_DEADLINE_MS: "10000",
+      MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: "256",
+      MAGNT_MCP_INITIALIZE_BUDGET_MS: "16000",
+      MAGNT_MCP_TOOLS_LIST_BUDGET_MS: "6000",
+      MAGNT_MCP_FIRST_CATALOG_BUDGET_MS: "21000",
+      MAGNT_MCP_DOCTOR_DEADLINE_MS: "31000",
+      MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "4000",
+      MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "50",
+      MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "80",
     },
     providerConfigured: false,
     installHopper: true,
   },
   {
     name: "an explicit unready provider selection",
-    environment: { REA_ANALYSIS_PROVIDER: "ghidra" },
+    environment: { MAGNT_ANALYSIS_PROVIDER: "ghidra" },
     providerConfigured: true,
     installHopper: false,
   },
@@ -273,41 +273,41 @@ it.each([
     try {
       const initial = await setupHost.initialSetupState();
       expect(initial.providerConfigured).toBe(providerConfigured);
-      if ("REA_MCP_INPUT_SCHEMA_PROFILE" in environment) {
+      if ("MAGNT_MCP_INPUT_SCHEMA_PROFILE" in environment) {
         expect(initial.providerEnvironment).toMatchObject({
-          REA_ANALYSIS_PROVIDER: "auto",
-          REA_BRIDGE_MAX_REQUEST_BYTES: "33554432",
-          REA_GHIDRA_STARTUP_TIMEOUT_MS: "2700000",
-          REA_GHIDRA_DIAGNOSTICS_DIR: "/tmp/ghidra-diagnostics",
-          REA_HOPPER_STARTUP_TIMEOUT_MS: "120000",
-          REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-          REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
-          REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "256",
-          REA_REGEX_MATCHING_DEADLINE_MS: "10000",
-          REA_REGEX_WORKER_HEAP_REQUEST_MIB: "256",
-          REA_MCP_INITIALIZE_BUDGET_MS: "16000",
-          REA_MCP_TOOLS_LIST_BUDGET_MS: "6000",
-          REA_MCP_FIRST_CATALOG_BUDGET_MS: "21000",
-          REA_MCP_DOCTOR_DEADLINE_MS: "31000",
-          REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "4000",
-          REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "50",
-          REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "80",
+          MAGNT_ANALYSIS_PROVIDER: "auto",
+          MAGNT_BRIDGE_MAX_REQUEST_BYTES: "33554432",
+          MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "2700000",
+          MAGNT_GHIDRA_DIAGNOSTICS_DIR: "/tmp/ghidra-diagnostics",
+          MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "120000",
+          MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+          MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+          MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "256",
+          MAGNT_REGEX_MATCHING_DEADLINE_MS: "10000",
+          MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: "256",
+          MAGNT_MCP_INITIALIZE_BUDGET_MS: "16000",
+          MAGNT_MCP_TOOLS_LIST_BUDGET_MS: "6000",
+          MAGNT_MCP_FIRST_CATALOG_BUDGET_MS: "21000",
+          MAGNT_MCP_DOCTOR_DEADLINE_MS: "31000",
+          MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "4000",
+          MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "50",
+          MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "80",
         });
       } else {
         expect(initial.providerEnvironment).not.toHaveProperty(
-          "REA_BRIDGE_MAX_REQUEST_BYTES",
+          "MAGNT_BRIDGE_MAX_REQUEST_BYTES",
         );
         expect(initial.providerEnvironment).not.toHaveProperty(
-          "REA_REGEX_MATCHING_DEADLINE_MS",
+          "MAGNT_REGEX_MATCHING_DEADLINE_MS",
         );
         expect(initial.providerEnvironment).not.toHaveProperty(
-          "REA_REGEX_WORKER_HEAP_REQUEST_MIB",
+          "MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB",
         );
         expect(initial.providerEnvironment).not.toHaveProperty(
-          "REA_MCP_INITIALIZE_BUDGET_MS",
+          "MAGNT_MCP_INITIALIZE_BUDGET_MS",
         );
         expect(initial.providerEnvironment).not.toHaveProperty(
-          "REA_GHIDRA_DIAGNOSTICS_DIR",
+          "MAGNT_GHIDRA_DIAGNOSTICS_DIR",
         );
       }
       const discovery = await discoverSetupState({
@@ -325,14 +325,14 @@ it.each([
 );
 
 it("passes only selected environment to updater subprocesses and drops npm invocation identity", async () => {
-  vi.stubEnv("REA_UPDATE_MARKER", "ambient");
+  vi.stubEnv("MAGNT_UPDATE_MARKER", "ambient");
   const result = await updateCommands.runProbe(
     [
       process.execPath,
       "-e",
-      "process.stdout.write(JSON.stringify({marker:process.env.REA_UPDATE_MARKER,npm:process.env.npm_command,ambient:process.env.HOME}))",
+      "process.stdout.write(JSON.stringify({marker:process.env.MAGNT_UPDATE_MARKER,npm:process.env.npm_command,ambient:process.env.HOME}))",
     ],
-    { REA_UPDATE_MARKER: "selected", npm_command: "exec" },
+    { MAGNT_UPDATE_MARKER: "selected", npm_command: "exec" },
   );
   expect(result).toEqual({ ok: true, value: '{"marker":"selected"}' });
 });

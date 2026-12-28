@@ -161,7 +161,7 @@ describe("macOS Hopper publisher verification", () => {
     },
   );
 
-  const realApp = process.env.REA_HOPPER_MACOS_APP;
+  const realApp = process.env.MAGNT_HOPPER_MACOS_APP;
   it.skipIf(realApp === undefined)(
     "accepts the officially signed Hopper application",
     async () => {
@@ -181,7 +181,7 @@ describe("macOS Hopper publisher verification", () => {
 
 describe("macOS Hopper installer tools", () => {
   it.skipIf(process.platform === "win32")(
-    "never runs a codesign, hdiutil or open found on REA's PATH",
+    "never runs a codesign, hdiutil or open found on magnt's PATH",
     async () => {
       const root = await createTestTempDirectory("rea-hopper-path-tools-");
       const bin = join(root, "bin");

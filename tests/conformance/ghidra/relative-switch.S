@@ -19,7 +19,7 @@ rea_relative_switch:
   add x9, x9, :lo12:Ltable
 #endif
   adr x10, Lcase0
-#if REA_ENTRY_BYTES == 2
+#if MAGNT_ENTRY_BYTES == 2
   ldrh w11, [x9, x8, lsl #1]
 #else
   ldrb w11, [x9, x8]
@@ -29,7 +29,7 @@ rea_relative_switch:
 Lcase0:
   mov w0, #100
   ret
-#if REA_ENTRY_BYTES == 2
+#if MAGNT_ENTRY_BYTES == 2
   .space 1100
 #endif
 Lcase1:
@@ -51,7 +51,7 @@ Ldefault:
 #endif
 .p2align 1
 Ltable:
-#if REA_ENTRY_BYTES == 2
+#if MAGNT_ENTRY_BYTES == 2
   .short (Lcase0-Lcase0)/4, (Lcase1-Lcase0)/4, (Lcase2-Lcase0)/4, (Lcase3-Lcase0)/4
 #else
   .byte (Lcase0-Lcase0)/4, (Lcase1-Lcase0)/4, (Lcase2-Lcase0)/4, (Lcase3-Lcase0)/4

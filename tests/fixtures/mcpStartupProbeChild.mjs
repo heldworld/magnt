@@ -2,10 +2,10 @@ import { writeFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
 
-const mode = process.env.REA_MCP_PROBE_MODE ?? "serve";
+const mode = process.env.MAGNT_MCP_PROBE_MODE ?? "serve";
 
-if (process.env.REA_MCP_PROBE_SPLIT_DIAGNOSTIC === "1") {
-  const run = process.env.REA_PROCESS_RUN_ID;
+if (process.env.MAGNT_MCP_PROBE_SPLIT_DIAGNOSTIC === "1") {
+  const run = process.env.MAGNT_PROCESS_RUN_ID;
   if (run === undefined || run === "fixture-unowned") {
     throw new Error("Expected an owned MCP probe launch");
   }
@@ -34,7 +34,7 @@ const respond = (id, result) => {
           error: {
             code: -32601,
             message:
-              process.env.REA_MCP_PROBE_ERROR_MESSAGE ??
+              process.env.MAGNT_MCP_PROBE_ERROR_MESSAGE ??
               "unrelated fixture method refusal",
           },
         }
@@ -63,12 +63,12 @@ input.on("line", (line) => {
     mode === "hang" ||
     (mode === "initialize-then-hang" && request.method !== "initialize")
   ) {
-    const readyPath = process.env.REA_MCP_PROBE_READY_PATH;
+    const readyPath = process.env.MAGNT_MCP_PROBE_READY_PATH;
     if (readyPath !== undefined) writeFileSync(readyPath, request.method);
     return;
   }
   if (mode === "hang-on-call" && request.method === "tools/call") {
-    const readyPath = process.env.REA_MCP_PROBE_READY_PATH;
+    const readyPath = process.env.MAGNT_MCP_PROBE_READY_PATH;
     if (readyPath !== undefined) void writeFile(readyPath, "ready");
     return;
   }

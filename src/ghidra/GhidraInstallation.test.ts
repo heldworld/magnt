@@ -358,20 +358,20 @@ it("does not fall back to PATH when an explicit Ghidra installation path is malf
 });
 
 it("probes the selected Java environment without reading conflicting ambient settings", async () => {
-  vi.stubEnv("REA_GHIDRA_CONTEXT", "ambient");
-  vi.stubEnv("REA_GHIDRA_AMBIENT", "ambient-only");
+  vi.stubEnv("MAGNT_GHIDRA_CONTEXT", "ambient");
+  vi.stubEnv("MAGNT_GHIDRA_AMBIENT", "ambient-only");
   const inspection = await inspectGhidraInstallation(
     {
       resourceOwner: inspectionResources.owner,
-      environment: { REA_GHIDRA_CONTEXT: "selected", PATH: "/selected-bin" },
+      environment: { MAGNT_GHIDRA_CONTEXT: "selected", PATH: "/selected-bin" },
       installDir: INSTALL,
       platform: "linux",
       architecture: "x64",
     },
     host({
       probeJava: (_command, environment) =>
-        environment.REA_GHIDRA_CONTEXT === "selected" &&
-        environment.REA_GHIDRA_AMBIENT === undefined &&
+        environment.MAGNT_GHIDRA_CONTEXT === "selected" &&
+        environment.MAGNT_GHIDRA_AMBIENT === undefined &&
         environment.PATH === "/selected-bin"
           ? javaProbeOk<GhidraJavaObservation>(JAVA)
           : missingJavaProbe,
@@ -766,17 +766,17 @@ describe("Ghidra native decompiler remediation", () => {
     [
       "darwin",
       "x64",
-      "https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#missing-macos-native-decompiler",
+      "https://github.com/heldworld/rea/blob/main/docs/getting-started/installation.md#missing-macos-native-decompiler",
     ],
     [
       "darwin",
       "arm64",
-      "https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#macos-arm64-native-decompiler",
+      "https://github.com/heldworld/rea/blob/main/docs/getting-started/installation.md#macos-arm64-native-decompiler",
     ],
     [
       "linux",
       "arm64",
-      "https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#ghidra",
+      "https://github.com/heldworld/rea/blob/main/docs/getting-started/installation.md#ghidra",
     ],
     ["linux", "x64", undefined],
   ] as const)(
@@ -1340,7 +1340,7 @@ describe("Ghidra configuration paths", () => {
       "GHIDRA_INSTALL_DIR and JAVA_HOME must be absolute",
     ],
   ])(
-    "rejects relative paths that REA's configuration parser rejects (%o)",
+    "rejects relative paths that magnt's configuration parser rejects (%o)",
     async (paths, detail) => {
       const result = await inspectGhidraInstallation(
         {

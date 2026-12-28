@@ -39,7 +39,7 @@ const commit = (root: string, message: string) =>
   git(
     root,
     "-c",
-    "user.name=REA fixture",
+    "user.name=magnt fixture",
     "-c",
     "user.email=fixture@example.test",
     "-c",
@@ -95,13 +95,13 @@ const multiProjectFixture = async (shared: string) => {
     `import { inject, it } from "vitest";
 import { writeFileSync } from "node:fs";
 it("records the project and its CLI metadata", () => {
-  writeFileSync("selected-" + process.env.REA_TEST_PROJECT + ".json", JSON.stringify(inject("cliDetailCommands") ?? null));
+  writeFileSync("selected-" + process.env.MAGNT_TEST_PROJECT + ".json", JSON.stringify(inject("cliDetailCommands") ?? null));
 });
 `,
   );
   await writeFile(
     join(root, "vitest.config.mjs"),
-    'export default { test: { fsModuleCache: false, projects: ["domain", "acceptance"].map(name => ({ test: { name, fsModuleCache: false, env: { REA_TEST_PROJECT: name }, include: name === "domain" ? ["src/*.test.ts"] : ["src/shared*.test.ts"] } })) } };\n',
+    'export default { test: { fsModuleCache: false, projects: ["domain", "acceptance"].map(name => ({ test: { name, fsModuleCache: false, env: { MAGNT_TEST_PROJECT: name }, include: name === "domain" ? ["src/*.test.ts"] : ["src/shared*.test.ts"] } })) } };\n',
   );
   return root;
 };

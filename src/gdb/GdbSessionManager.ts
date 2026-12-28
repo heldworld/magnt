@@ -148,7 +148,7 @@ const gdbLaunchUnavailable = (
       userMessage: reason,
       remediationAction: toolSetupRemediation(
         "gdb",
-        "Set REA_GDB_COMMAND to an installed executable GDB command, or make that command available on PATH. Check execute permission on the command and search permission on its parent directories before retrying.",
+        "Set MAGNT_GDB_COMMAND to an installed executable GDB command, or make that command available on PATH. Check execute permission on the command and search permission on its parent directories before retrying.",
       ),
     },
   );
@@ -191,9 +191,9 @@ const gdbRetainedOutputLimitations = (
       case "command_bytes":
         return `Retained MI records reached the ${String(limit.maximum)} byte command-output cap. ${debuggerAdmissionRecovery(output)} Retained output is partial.`;
       case "command_records":
-        return `Retained MI records reached the ${String(limit.maximum)} record cap. This release has no runtime override for that count; REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES does not raise it. Narrow the command's output on the next call. Retained output is partial.`;
+        return `Retained MI records reached the ${String(limit.maximum)} record cap. This release has no runtime override for that count; MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES does not raise it. Narrow the command's output on the next call. Retained output is partial.`;
       case "mi_line_bytes":
-        return `GDB emitted a stream record exceeding the ${String(limit.maximum)} byte MI line limit; that record was dropped. This release has no runtime override for that protocol limit; REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES does not raise it. Select a command that emits smaller records on the next call. Retained output is partial.`;
+        return `GDB emitted a stream record exceeding the ${String(limit.maximum)} byte MI line limit; that record was dropped. This release has no runtime override for that protocol limit; MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES does not raise it. Select a command that emits smaller records on the next call. Retained output is partial.`;
     }
   });
 
@@ -427,7 +427,7 @@ export class GdbSessionManager {
     } = {},
   ) {
     this.#environment = { ...(options.environment ?? process.env) };
-    this.#command = this.#environment.REA_GDB_COMMAND ?? "gdb";
+    this.#command = this.#environment.MAGNT_GDB_COMMAND ?? "gdb";
     const limits = debuggerConstructionLimits(this.#environment);
     this.#launchCommandDeadline = limits.commandDeadline;
     this.#startupTimeoutMs = options.startupTimeoutMs ?? STARTUP_TIMEOUT_MS;
@@ -500,7 +500,7 @@ export class GdbSessionManager {
           "start_gdb_session",
           this.#platform === "win32"
             ? "Persistent Windows GDB sessions are unavailable because owned Job Object cleanup can terminate debugger inferiors."
-            : "Persistent GDB sessions are available only on Linux because REA verifies live inferior output descriptors through /proc.",
+            : "Persistent GDB sessions are available only on Linux because magnt verifies live inferior output descriptors through /proc.",
         ),
       );
     const files = await this.#retryStartupFileCleanup();
@@ -612,7 +612,7 @@ export class GdbSessionManager {
           operation: "start_gdb_session",
           command,
           fixedArguments: true,
-          selection: "REA_GDB_COMMAND",
+          selection: "MAGNT_GDB_COMMAND",
           details: { cause },
           unavailable: (unavailable, details) =>
             gdbLaunchUnavailable(command, unavailable, details),
@@ -1253,7 +1253,7 @@ export class GdbSessionManager {
     if (this.#closing)
       return {
         code: "server-shutdown",
-        reason: "REA is shutting down and closing every GDB session.",
+        reason: "magnt is shutting down and closing every GDB session.",
       };
     if (session.closeRequested)
       return {
@@ -1267,7 +1267,7 @@ export class GdbSessionManager {
         reason: `The GDB process exited (exit code ${String(session.exitCode)}, signal ${String(session.exitSignal)}); a command such as quit, or a crash, can end it.`,
       };
     if (session.cleanupStarted || !session.ready)
-      return { code: "stopped", reason: "REA stopped this GDB session." };
+      return { code: "stopped", reason: "magnt stopped this GDB session." };
     return undefined;
   }
 

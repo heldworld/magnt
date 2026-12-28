@@ -298,7 +298,7 @@ const outsideHost = (injected: unknown, supported: boolean): boolean =>
   injected === undefined && !supported;
 const configuredPwntools = (context: CapabilityHostContext): boolean =>
   pwntoolsHostSupported(context.platform, context.arch) &&
-  isAbsolute(context.environment.REA_PWNTOOLS_PYTHON ?? "");
+  isAbsolute(context.environment.MAGNT_PWNTOOLS_PYTHON ?? "");
 const sharedObservationOwnership = (context: CapabilityHostContext) =>
   context.options.optionalObservationProviderOwner === "caller"
     ? "caller"
@@ -314,7 +314,7 @@ const modules = {
       optionalFeatures: {
         wasmArtifactEnabled:
           options.wasmArtifact !== undefined ||
-          isAbsolute(environment.REA_WABT_BIN_DIRECTORY ?? ""),
+          isAbsolute(environment.MAGNT_WABT_BIN_DIRECTORY ?? ""),
       },
     }),
   ),
@@ -406,7 +406,7 @@ const modules = {
       optionalFeatures: {
         webModuleResolutionEnabled:
           options.webModuleTrace !== undefined ||
-          isAbsolute(environment.REA_BROWSER_EXECUTABLE ?? ""),
+          isAbsolute(environment.MAGNT_BROWSER_EXECUTABLE ?? ""),
       },
     }),
   ),
@@ -542,7 +542,7 @@ const modules = {
         javascriptRecoveryEnabled:
           options.javascriptRecovery !== undefined ||
           (wakaruHostSupported(platform, arch) &&
-            isAbsolute(environment.REA_WAKARU_COMMAND ?? "")),
+            isAbsolute(environment.MAGNT_WAKARU_COMMAND ?? "")),
       },
     }),
   ),
@@ -608,11 +608,11 @@ const modules = {
         firmwareInspectionEnabled:
           options.firmwareAnalysis !== undefined ||
           (firmwareHostSupported(platform) &&
-            isAbsolute(environment.REA_BINWALK_COMMAND ?? "")),
+            isAbsolute(environment.MAGNT_BINWALK_COMMAND ?? "")),
         firmwareExtractionEnabled:
           options.firmwareAnalysis !== undefined ||
           (firmwareHostSupported(platform) &&
-            isAbsolute(environment.REA_UNBLOB_COMMAND ?? "")),
+            isAbsolute(environment.MAGNT_UNBLOB_COMMAND ?? "")),
       },
     }),
   ),
@@ -692,7 +692,7 @@ const modules = {
           }
         | undefined;
       const locatable = (): boolean => {
-        const command = environment.REA_TSHARK_COMMAND;
+        const command = environment.MAGNT_TSHARK_COMMAND;
         const path = environment.PATH;
         const pathExt = environment.PATHEXT;
         const now = performance.now();
@@ -743,7 +743,7 @@ const modules = {
         signalRecordingEnabled:
           options.signalRecording !== undefined ||
           (sigrokHostSupported(platform) &&
-            isAbsolute(environment.REA_SIGROK_COMMAND ?? "")),
+            isAbsolute(environment.MAGNT_SIGROK_COMMAND ?? "")),
       },
     }),
   ),

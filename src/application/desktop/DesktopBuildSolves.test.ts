@@ -114,7 +114,7 @@ describe("measureBuildTask's record of a bundle", () => {
     expect(failure.remediation.action).toContain("9007199254740993 file bytes");
     expect(
       projectAnalysisError(result.error, "invocation").remediation.action,
-    ).toContain("Start the next REA invocation");
+    ).toContain("Start the next magnt invocation");
     expect(calls).toEqual([]);
   });
 

@@ -11,7 +11,7 @@ afterEach(() => {
 });
 
 const useJobCache = async () => {
-  const cache = await createTestTempDirectory("rea-mcp-job-cache-");
+  const cache = await createTestTempDirectory("magnt-mcp-job-cache-");
   vi.stubEnv("GITHUB_ACTIONS", "true");
   vi.stubEnv("NODE_COMPILE_CACHE", cache);
   vi.stubEnv("NODE_V8_COVERAGE", undefined);

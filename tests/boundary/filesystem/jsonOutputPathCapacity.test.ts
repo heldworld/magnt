@@ -134,11 +134,13 @@ it.skipIf(process.platform !== "darwin")(
     expect(result.ok).toBe(true);
     expect(await readFile(destination, "utf8")).toBe(bytes);
     expect(
-      (await readdir(parent)).filter((name) => name.startsWith(".rea-write-")),
+      (await readdir(parent)).filter((name) =>
+        name.startsWith(".magnt-write-"),
+      ),
     ).toEqual([]);
     expect(
       (await readdir(dirname(parent))).filter((name) =>
-        name.startsWith(".rea-write-"),
+        name.startsWith(".magnt-write-"),
       ),
     ).toEqual([]);
   },

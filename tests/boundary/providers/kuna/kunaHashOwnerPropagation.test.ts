@@ -210,8 +210,8 @@ const installedKuna = async (fixture: {
   readonly cacheRoot: string;
 }) => {
   const installed = await inspectKunaInstallationOwned({
-    REA_KUNA_COMMAND: fixture.kuna,
-    REA_KUNA_CACHE_DIR: fixture.cacheRoot,
+    MAGNT_KUNA_COMMAND: fixture.kuna,
+    MAGNT_KUNA_CACHE_DIR: fixture.cacheRoot,
   });
   if (!installed.ok) throw new Error(installed.error.reason);
   return installed.value;
@@ -223,7 +223,7 @@ const listProcedures = (
   operation: "list_procedures" as const,
   arguments: (input: string) => ["functions", input, "--json"],
   deadline: {
-    setting: "REA_KUNA_TIMEOUT_MS" as const,
+    setting: "MAGNT_KUNA_TIMEOUT_MS" as const,
     source: "setting" as const,
     ms: 10_000,
   },
@@ -541,7 +541,7 @@ it.skipIf(process.platform === "win32")(
           operation: "list_procedures",
           arguments: (input) => ["functions", input, "--json"],
           deadline: {
-            setting: "REA_KUNA_TIMEOUT_MS",
+            setting: "MAGNT_KUNA_TIMEOUT_MS",
             source: "setting",
             ms: 10_000,
           },
@@ -727,8 +727,8 @@ it.skipIf(process.platform === "win32")(
     try {
       const inspection = await inspectKunaProvider(
         {
-          REA_KUNA_COMMAND: fixture.kuna,
-          REA_KUNA_CACHE_DIR: fixture.cacheRoot,
+          MAGNT_KUNA_COMMAND: fixture.kuna,
+          MAGNT_KUNA_CACHE_DIR: fixture.cacheRoot,
         },
         process.platform,
         { resourceScope },
@@ -770,8 +770,8 @@ it.skipIf(process.platform === "win32")(
     try {
       const inspection = await inspectKunaProvider(
         {
-          REA_KUNA_COMMAND: fixture.kuna,
-          REA_KUNA_CACHE_DIR: fixture.cacheRoot,
+          MAGNT_KUNA_COMMAND: fixture.kuna,
+          MAGNT_KUNA_CACHE_DIR: fixture.cacheRoot,
         },
         process.platform,
         { resourceScope },
@@ -820,8 +820,8 @@ it.skipIf(process.platform === "win32")(
     try {
       const cause: unknown = await inspectKunaInstallationOwned(
         {
-          REA_KUNA_COMMAND: fixture.kuna,
-          REA_KUNA_CACHE_DIR: fixture.cacheRoot,
+          MAGNT_KUNA_COMMAND: fixture.kuna,
+          MAGNT_KUNA_CACHE_DIR: fixture.cacheRoot,
         },
         { signal: controller.signal },
       ).then(
@@ -869,8 +869,8 @@ it.skipIf(process.platform === "win32")(
     try {
       const result = await inspectKunaInstallationOwned(
         {
-          REA_KUNA_COMMAND: fixture.kuna,
-          REA_KUNA_CACHE_DIR: fixture.cacheRoot,
+          MAGNT_KUNA_COMMAND: fixture.kuna,
+          MAGNT_KUNA_CACHE_DIR: fixture.cacheRoot,
         },
         { signal: controller.signal },
       );
@@ -990,8 +990,8 @@ it.skipIf(process.platform === "win32").each(
       if (consumer === "doctor") {
         await inspectKunaProvider(
           {
-            REA_KUNA_COMMAND: command,
-            REA_KUNA_CACHE_DIR: fixture.cacheRoot,
+            MAGNT_KUNA_COMMAND: command,
+            MAGNT_KUNA_CACHE_DIR: fixture.cacheRoot,
           },
           process.platform,
           { resourceScope, signal: controller.signal },

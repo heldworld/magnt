@@ -5,11 +5,11 @@ file named `lib/modules`. `jlink` and `jpackage` write it. The app's own code
 can be in there too, so check it when a bundled Java app has no JAR.
 
 ```sh
-rea inspect-artifact MyApp/runtime/lib/modules --json
-rea extract-artifact MyApp/runtime/lib/modules --output-root /absolute/output --json
+magnt inspect-artifact MyApp/runtime/lib/modules --json
+magnt extract-artifact MyApp/runtime/lib/modules --output-root /absolute/output --json
 ```
 
-MCP uses `inspect_artifact` and `extract_artifact`. REA reads the file itself,
+MCP uses `inspect_artifact` and `extract_artifact`. magnt reads the file itself,
 so no JDK is needed and no class from the image is loaded or run.
 
 ## What the inventory reports
@@ -38,13 +38,13 @@ start with `java.` or `jdk.`.
 
 ## Versions and compression
 
-REA reads major version 1. JDK 17 and JDK 25 write version 1.0, and JDK 27 writes
+magnt reads major version 1. JDK 17 and JDK 25 write version 1.0, and JDK 27 writes
 version 1.1. The JDK's own `jimage` tool opens only the version of its release;
-REA opens both. Another major version is refused as `unsupported`. If a newer
-minor version adds location attributes that REA does not know, the resources are
+magnt opens both. Another major version is refused as `unsupported`. If a newer
+minor version adds location attributes that magnt does not know, the resources are
 still listed, coverage is `unknown` and a limitation gives the count.
 
-REA reads uncompressed resources and single-stage `zip` resources
+magnt reads uncompressed resources and single-stage `zip` resources
 (`jlink --compress=2` or `--compress=zip-6`). The compressed header must mark
 the stage as final and declare an output size that matches the resource size.
 An intermediate result can be the same size as the final resource.
@@ -60,13 +60,13 @@ from the JDK that made the image.
 Coverage is `complete` when the index, the entries and the lookup records account
 for every byte. `jlink` ends the file with an eight-byte record that has no entry
 of its own. It holds the positions of the `/modules` and `/packages` records, and
-REA accepts it only when both values match. Any other uncovered byte range is
+magnt accepts it only when both values match. Any other uncovered byte range is
 reported with its size and first offset.
 
 ## Limits
 
 `artifact_limits.jimage.index_bytes` (default 64 MiB) bounds the header and tables.
-`artifact_limits.jimage.directory_bytes` (default 256 MiB) bounds what REA keeps of
+`artifact_limits.jimage.directory_bytes` (default 256 MiB) bounds what magnt keeps of
 them in memory. A full JDK has an index of about 1.5 MB. Decompressed bytes count
 toward `artifact_limits.expanded_bytes`. See
 [artifact reader admission](../../reference/limits-and-recovery.md#artifact-reader-admission).

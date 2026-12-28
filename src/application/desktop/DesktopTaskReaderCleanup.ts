@@ -124,7 +124,7 @@ export const retainReaderCleanup = (
       cause,
       ...(original === undefined ? {} : { cleanupPrimary: original }),
       remediationAction:
-        "Retry cleanup in this REA process before starting another reader; if it exits first, inspect the reported local resources.",
+        "Retry cleanup in this magnt process before starting another reader; if it exits first, inspect the reported local resources.",
     },
   );
   processWorkerCleanup.add(new ReaderCleanup(owner, failure));

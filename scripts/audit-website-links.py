@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 
 import idna
 
-from website import authored_markdown, html_documents
+from website import authored_markdown, html_documents, site_url_path
 from website_references import URL_EDGE_SPACE, css_references, html_references, markdown_references, split_reference, svg_css_references, svg_references, url_path_requires_directory
 
 
@@ -184,7 +184,7 @@ def probe_url(value):
             url = url._replace(netloc=f"{userinfo}{at}{hostport}")
     except ValueError as error:
         return dict(result, status="broken", reason=f"Invalid URL: {error}")
-    if host in ("rea.tools", "localhost", "127.0.0.1", "::1"):
+    if site_url_path(url) is not None or host in ("localhost", "127.0.0.1", "::1"):
         return None
 
     try:
@@ -249,7 +249,7 @@ def probe_url(value):
             if empty_query:
                 value += "?"
         request = Request(value, headers={
-            "User-Agent": "REA-Website-Verifier/1.0 (+https://github.com/morluto/rea)",
+            "User-Agent": "magnt-Website-Verifier/1.0 (+https://github.com/heldworld/rea)",
         })
         with urlopen(request, timeout=15) as response:
             return dict(result, status="ok", http_status=response.status, final_url=response.url)

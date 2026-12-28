@@ -140,7 +140,7 @@ export class HopperProvider implements AnalysisProviderCandidate {
         code: "unsupported_host",
         reason: `Hopper integration is not supported on ${this.platform}.`,
         remediation:
-          "Run Hopper analysis on macOS or Linux, or select another analysis provider with REA_ANALYSIS_PROVIDER.",
+          "Run Hopper analysis on macOS or Linux, or select another analysis provider with MAGNT_ANALYSIS_PROVIDER.",
         diagnostics,
       };
     try {
@@ -191,7 +191,7 @@ export class HopperProvider implements AnalysisProviderCandidate {
         status: "unsupported",
         code: "target_kind_unsupported",
         reason:
-          "This Hopper macOS launcher cannot start REA's analysis bridge when opening a saved Hopper database. Open an executable target instead; saved-database analysis is unavailable until Hopper exposes a database launch route that runs the bridge script.",
+          "This Hopper macOS launcher cannot start magnt's analysis bridge when opening a saved Hopper database. Open an executable target instead; saved-database analysis is unavailable until Hopper exposes a database launch route that runs the bridge script.",
         diagnostics,
       };
     if (target.kind === "database")
@@ -470,8 +470,8 @@ export class HopperProvider implements AnalysisProviderCandidate {
             ? []
             : [
                 preparedImage === undefined
-                  ? "REA loaded a digest-verified private executable copy. Evidence identifies the selected original source; Hopper document names describe the private image. The owned image and its Hopper document close together."
-                  : "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+                  ? "magnt loaded a digest-verified private executable copy. Evidence identifies the selected original source; Hopper document names describe the private image. The owned image and its Hopper document close together."
+                  : "magnt loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
               ]),
           ...(encryption?.limitations ?? []),
           ...hopperOperationLimitations(

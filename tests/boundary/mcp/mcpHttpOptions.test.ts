@@ -24,7 +24,7 @@ const httpCommand = (args: readonly string[]) => {
 const parseMcpHttpArguments = (args: readonly string[]) =>
   validateMcpHttpCommand(httpCommand(args));
 
-describe("rea mcp --http arguments", () => {
+describe("magnt mcp --http arguments", () => {
   it("accepts --http with optional host and port in either flag spelling", () => {
     expect(parseMcpHttpArguments(["--http"])).toEqual({ ok: true });
     expect(
@@ -62,7 +62,7 @@ describe("rea mcp --http arguments", () => {
 
   it("renders help from the option schema without Incur global options", () => {
     const help = renderMcpHttpHelp();
-    expect(help).toContain("rea mcp --http");
+    expect(help).toContain("magnt mcp --http");
     expect(help).toContain("--host");
     expect(help).toContain("--port");
     expect(help).toContain("MCP_PORT");
@@ -73,14 +73,19 @@ describe("rea mcp --http arguments", () => {
     const parsed = parseMcpHttpArguments([
       "--http",
       "--allowed-hosts",
-      "REA.LAN,bücher.example",
-      "--allowed-hosts=rea.lan,[::1]",
+      "magnt.LAN,bücher.example",
+      "--allowed-hosts=magnt.lan,[::1]",
       "--allowed-hosts",
       "b.example",
     ]);
     expect(parsed).toEqual({
       ok: true,
-      allowedHosts: ["rea.lan", "xn--bcher-kva.example", "[::1]", "b.example"],
+      allowedHosts: [
+        "magnt.lan",
+        "xn--bcher-kva.example",
+        "[::1]",
+        "b.example",
+      ],
     });
     if (!parsed.ok) throw new Error("Expected valid repeated host lists");
     expect(
@@ -180,7 +185,7 @@ processTest(
   "keeps a flag-shaped output format with the doctor command without starting HTTP",
   async ({ processes }) => {
     const result = await processes.run(process.execPath, [
-      fileURLToPath(new URL("../../../scripts/rea.mjs", import.meta.url)),
+      fileURLToPath(new URL("../../../scripts/magnt.mjs", import.meta.url)),
       "mcp",
       "--format",
       "--http",
@@ -204,7 +209,7 @@ processTest(
       ["--port", "8765"],
     ] as const) {
       const result = await processes.run(process.execPath, [
-        fileURLToPath(new URL("../../../scripts/rea.mjs", import.meta.url)),
+        fileURLToPath(new URL("../../../scripts/magnt.mjs", import.meta.url)),
         "mcp",
         flag,
         value,
@@ -222,7 +227,7 @@ processTest(
   "rejects an invalid earlier host list before the compiled CLI opens a listener",
   async ({ processes }) => {
     const child = processes.spawn(process.execPath, [
-      fileURLToPath(new URL("../../../scripts/rea.mjs", import.meta.url)),
+      fileURLToPath(new URL("../../../scripts/magnt.mjs", import.meta.url)),
       "mcp",
       "--http",
       "--host",
@@ -277,7 +282,7 @@ describe("MCP_HOST and MCP_PORT", () => {
 
   it.each([
     "::1",
-    "REA.LAN",
+    "magnt.LAN",
     "bücher.example",
     "0:0:0:0:0:0:0:1",
     "fe80::1%eth0",
@@ -339,14 +344,14 @@ describe("MCP_ALLOWED_HOSTS", () => {
   it.each([
     "not a host",
     "127.0.0.1@evil.example",
-    "rea.lan/path",
-    "rea.lan\\path",
-    "rea.lan?query",
-    "rea.lan#fragment",
-    "rea.lan:80",
-    "https://rea.lan",
-    "rea.\tlan",
-    "rea.%6Can",
+    "magnt.lan/path",
+    "magnt.lan\\path",
+    "magnt.lan?query",
+    "magnt.lan#fragment",
+    "magnt.lan:80",
+    "https://magnt.lan",
+    "magnt.\tlan",
+    "magnt.%6Can",
   ])(
     "rejects malformed hostname %j at both configuration inputs",
     (invalidHost) => {
@@ -371,27 +376,27 @@ describe("MCP_ALLOWED_HOSTS", () => {
     expect(
       parseMcpHttpEndpoint({
         MCP_ALLOWED_HOSTS:
-          "REA.LAN,rea.lan,[0:0:0:0:0:0:0:1],::1,bücher.example",
+          "magnt.LAN,magnt.lan,[0:0:0:0:0:0:0:1],::1,bücher.example",
       }),
     ).toEqual({
       ok: true,
       value: {
         host: "127.0.0.1",
         port: 0,
-        allowedHosts: ["rea.lan", "[::1]", "xn--bcher-kva.example"],
+        allowedHosts: ["magnt.lan", "[::1]", "xn--bcher-kva.example"],
       },
     });
   });
 
   it("parses comma-separated allowlist text and lets an explicit value win", () => {
     expect(
-      parseMcpHttpEndpoint({ MCP_ALLOWED_HOSTS: "rea.lan, 10.0.0.5" }),
+      parseMcpHttpEndpoint({ MCP_ALLOWED_HOSTS: "magnt.lan, 10.0.0.5" }),
     ).toEqual({
       ok: true,
       value: {
         host: "127.0.0.1",
         port: 0,
-        allowedHosts: ["rea.lan", "10.0.0.5"],
+        allowedHosts: ["magnt.lan", "10.0.0.5"],
       },
     });
     expect(
@@ -406,7 +411,7 @@ describe("MCP_ALLOWED_HOSTS", () => {
   });
 
   it("rejects an empty or blank allowlist by setting name without echoing it", () => {
-    for (const text of ["", "  ", "rea.lan,,10.0.0.5"]) {
+    for (const text of ["", "  ", "magnt.lan,,10.0.0.5"]) {
       const result = parseMcpHttpEndpoint({ MCP_ALLOWED_HOSTS: text });
       expect(result.ok).toBe(false);
       if (result.ok) continue;
@@ -421,12 +426,12 @@ describe("MCP_ALLOWED_HOSTS", () => {
 
   it("accepts --allowed-hosts with either flag spelling and rejects empty entries", () => {
     expect(
-      parseMcpHttpArguments(["--http", "--allowed-hosts=rea.lan, 10.0.0.5"]),
-    ).toEqual({ ok: true, allowedHosts: ["rea.lan", "10.0.0.5"] });
+      parseMcpHttpArguments(["--http", "--allowed-hosts=magnt.lan, 10.0.0.5"]),
+    ).toEqual({ ok: true, allowedHosts: ["magnt.lan", "10.0.0.5"] });
     expect(
-      parseMcpHttpArguments(["--http", "--allowed-hosts", "rea.lan"]),
-    ).toEqual({ ok: true, allowedHosts: ["rea.lan"] });
-    for (const text of ["", " ", "rea.lan,,10.0.0.5"])
+      parseMcpHttpArguments(["--http", "--allowed-hosts", "magnt.lan"]),
+    ).toEqual({ ok: true, allowedHosts: ["magnt.lan"] });
+    for (const text of ["", " ", "magnt.lan,,10.0.0.5"])
       expect(
         parseMcpHttpArguments(["--http", `--allowed-hosts=${text}`]),
       ).toMatchObject({

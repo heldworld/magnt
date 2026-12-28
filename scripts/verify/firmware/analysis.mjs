@@ -26,11 +26,11 @@ const MAX_STDOUT_BYTES = 16 * 1024 * 1024;
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const ENTRYPOINT = resolve(
-  process.env.REA_FIRMWARE_TEST_ENTRYPOINT ??
-    join(REPO_ROOT, "scripts/rea.mjs"),
+  process.env.MAGNT_FIRMWARE_TEST_ENTRYPOINT ??
+    join(REPO_ROOT, "scripts/magnt.mjs"),
 );
 const FIXTURE_ROOT = resolve(
-  process.env.REA_FIRMWARE_FIXTURE_ROOT ??
+  process.env.MAGNT_FIRMWARE_FIXTURE_ROOT ??
     join(REPO_ROOT, "_reference/firmware-integration/generated"),
 );
 
@@ -41,7 +41,7 @@ async function checkPrerequisites() {
     );
   }
 
-  for (const name of ["REA_BINWALK_COMMAND", "REA_UNBLOB_COMMAND"]) {
+  for (const name of ["MAGNT_BINWALK_COMMAND", "MAGNT_UNBLOB_COMMAND"]) {
     const value = process.env[name];
     if (value === undefined) {
       throw new Error(
@@ -371,8 +371,8 @@ await withVerifierFixture(workFixture, async () => {
   await connectMcp();
   const mcpFiles = await stageMcp(cli);
 
-  if (process.env.REA_FIRMWARE_VERIFY_EXT4 === "1") await stageExt4();
-  if (process.env.REA_FIRMWARE_VERIFY_GHIDRA === "1")
+  if (process.env.MAGNT_FIRMWARE_VERIFY_EXT4 === "1") await stageExt4();
+  if (process.env.MAGNT_FIRMWARE_VERIFY_GHIDRA === "1")
     await stageGhidra(mcpFiles);
 
   assert.equal(

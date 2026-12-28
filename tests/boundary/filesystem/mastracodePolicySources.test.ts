@@ -13,7 +13,7 @@ const mastracode = (
   format: "json",
 });
 
-const registration = { url: "node /opt/rea/scripts/rea.mjs mcp" };
+const registration = { url: "node /opt/magnt/scripts/magnt.mjs mcp" };
 
 it.each(["1", "true", "TRUE", "yes", "on", " On "])(
   "reports Mastra Code's MCP as disabled when MASTRACODE_DISABLE_MCP is %j",

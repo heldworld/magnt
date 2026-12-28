@@ -101,7 +101,7 @@ it.each([
     if (address === null || typeof address === "string")
       throw new Error("Missing private socket endpoint");
     await writeDescriptor(root, SESSION, address.port, TOKEN);
-    const client = new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: root });
+    const client = new CutterBridgeClient({ MAGNT_CUTTER_BRIDGE_DIR: root });
     try {
       const pending = client.execute({
         sessionId: SESSION,

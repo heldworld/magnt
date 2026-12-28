@@ -37,8 +37,8 @@ it.each(["initialize", "discovery"])(
       args: [verifierMcpFailure],
       env: {
         PATH: process.env.PATH ?? "",
-        REA_TEST_EXIT_MARKER: marker,
-        REA_TEST_FAILURE_MODE: mode,
+        MAGNT_TEST_EXIT_MARKER: marker,
+        MAGNT_TEST_FAILURE_MODE: mode,
       },
       stderr: "pipe",
     });
@@ -53,9 +53,9 @@ it.each(["initialize", "discovery"])(
 const verifierOptions = (workspace: string, mode: string) => ({
   name: "verifier-owner-test",
   env: {
-    REA_TEST_EXIT_MARKER: join(workspace, "exit.txt"),
-    REA_TEST_FAILURE_MODE: mode,
-    REA_TEST_OWNERSHIP_MARKER: join(workspace, "ownership.txt"),
+    MAGNT_TEST_EXIT_MARKER: join(workspace, "exit.txt"),
+    MAGNT_TEST_FAILURE_MODE: mode,
+    MAGNT_TEST_OWNERSHIP_MARKER: join(workspace, "ownership.txt"),
   },
 });
 
@@ -97,9 +97,9 @@ it.each([
             );
       await expect(verification).rejects.toThrow(`intentional ${mode} failure`);
       expect(
-        await readFile(options.env.REA_TEST_OWNERSHIP_MARKER, "utf8"),
+        await readFile(options.env.MAGNT_TEST_OWNERSHIP_MARKER, "utf8"),
       ).toBe("owned");
-      expect(await readFile(options.env.REA_TEST_EXIT_MARKER, "utf8")).toBe(
+      expect(await readFile(options.env.MAGNT_TEST_EXIT_MARKER, "utf8")).toBe(
         "exited",
       );
     });
@@ -139,7 +139,7 @@ it("keeps the discovery failure and retries only the failed client close", async
     ]);
     expect(clientClose).toHaveBeenCalledTimes(1);
     expect(transportClose).toHaveBeenCalledTimes(1);
-    expect(await readFile(options.env.REA_TEST_EXIT_MARKER, "utf8")).toBe(
+    expect(await readFile(options.env.MAGNT_TEST_EXIT_MARKER, "utf8")).toBe(
       "exited",
     );
   });

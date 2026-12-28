@@ -1,7 +1,7 @@
 # Captured website source locations
 
 Use `trace_web_source_location` to find the original source position for a line
-and column in a captured script. REA checks the saved manifest, script, and map
+and column in a captured script. magnt checks the saved manifest, script, and map
 bytes and reports the matching segments. The trace runs offline using local
 files. A map can identify an original position even when it omits source text.
 
@@ -12,15 +12,15 @@ files. A map can identify an original position even when it omits source text.
    index in its `scripts` array.
 2. Select the local source map for that script. The result records your
    selected pair. Deployment authenticity and execution remain unverified.
-3. Supply the absolute map URL that REA should use to resolve source names.
+3. Supply the absolute map URL that magnt should use to resolve source names.
    You can also use an absolute virtual or file URL.
 
 To reproduce a successful browser map lookup from
 `analyze-web-bundle --fetch-source-maps`, find the map in the complete result's
 `normalized_result.observations.source_maps.items`. Save its `artifact.text`
-as the local map. Choose its URL context by how REA collected the map.
+as the local map. Choose its URL context by how magnt collected the map.
 
-- For a fetched map, use `effective_url`. REA can follow a redirect before it
+- For a fetched map, use `effective_url`. magnt can follow a redirect before it
   receives the map. The earlier `declared_url` can resolve the same source name
   to a different location.
 - For an inline map, `declared_url` is `"data:"` and `effective_url` is `null`.
@@ -44,7 +44,7 @@ Use a one-based generated line and a zero-based column measured in UTF-16 code
 units. This example selects the start of the first line of script `0`.
 
 ```bash
-rea trace-web-source-location \
+magnt trace-web-source-location \
   /analysis/scripts/manifest.json 0 \
   /analysis/app.js.map 'https://example.test/maps/app.js.map?v=7#context' \
   1 0 --json
@@ -75,7 +75,7 @@ edges.
 
 ## Meaning of the evidence
 
-REA checks the requested position against the retained script before looking
+magnt checks the requested position against the retained script before looking
 up a mapping. The end of a line is selectable. For example, a line containing
 `//😀` followed by CRLF ends at column 4. The emoji takes two UTF-16 code
 units and the line break adds no columns. Column 5 returns `invalid_request`
@@ -87,7 +87,7 @@ or equal to the selected point, across lines, and returns **every** segment
 at that position.
 It includes generated-only mappings. This follows
 [ECMA-426 GetOriginalPositions](https://tc39.es/ecma426/#sec-getoriginalpositions),
-with one-based lines in REA's public contract. A point result does not establish
+with one-based lines in magnt's public contract. A point result does not establish
 coverage of a source range, execution or UI causality.
 
 A successful lookup can return no original position. For example, with
@@ -136,7 +136,7 @@ An `ignored: true` match still includes its mapping and any embedded source.
 Check the section-local `source_index` against that map's `ignoreList`.
 For example, with `sources: ["same.ts", "same.ts"]` and `ignoreList: [1]`,
 only the second entry is marked ignored. If the map also declares
-`x_google_ignoreList: [0]`, REA uses that list only when `ignoreList` is
+`x_google_ignoreList: [0]`, magnt uses that list only when `ignoreList` is
 absent. An explicit `ignoreList: []` leaves both entries unmarked.
 
 Embedded content hashes identify the UTF-8 encoding of the decoded
@@ -148,10 +148,10 @@ selected file identities.
 
 ### Compare reported and resolved source names
 
-REA resolves `sources` and `sourceRoot` with the ECMA-426 URL parsing rule.
+magnt resolves `sources` and `sourceRoot` with the ECMA-426 URL parsing rule.
 Repeated path separators remain part of the resolved URL. A non-empty
-`sourceRoot` prefixes each source. REA adds a slash if the root lacks a trailing
-slash. With an empty, null, or omitted root, REA resolves the source against
+`sourceRoot` prefixes each source. magnt adds a slash if the root lacks a trailing
+slash. With an empty, null, or omitted root, magnt resolves the source against
 the map URL. This covers webpack 5 and tsc maps with `"sourceRoot": ""`, as in
 Chrome, Firefox, and the pinned codec.
 
@@ -187,7 +187,7 @@ removed before success is returned. Only this child's inherited `NODE_OPTIONS`
 is removed; explicit V8 flags set a 192 MiB old-generation and 8 MiB semi-space
 budget, one V8 worker and `decode_timeout_ms` (default 20000). These are the defaults: select `source_map_limits.codec_heap_mib` for a different heap request. Reported actual V8 heap limits
 are checked. These are heap limits, not an aggregate process RSS limit. When
-REA runs on Bun, the subprocess is Bun, which ignores these V8 flags: `runtime`
+magnt runs on Bun, the subprocess is Bun, which ignores these V8 flags: `runtime`
 records `id: "bun"`, the Bun version, its Node.js compatibility version and a
 null `v8_heap_limit_bytes`. On Windows, the codec's owned Job Object then
 limits its committed memory to the selected codec heap request plus a 512 MiB
@@ -302,7 +302,7 @@ jq -e '{source: (.details.reported_limits.evidence_reference //
                  {kind:"inline", evidence:.details.partial_observation}),
         view: {kind:"source-location", collection:"matches", max_bytes:65536}}' \
   error.json > retry.json &&
-  rea inspect-analysis-view retry.json --json
+  magnt inspect-analysis-view retry.json --json
 ```
 
 These views read retained facts even after the original map is removed. CLI can read
@@ -317,7 +317,7 @@ response that exceeds transport admission retains its parent and supplies a
 Both `trace_web_source_location` and `analyze_web_bundle` accept an optional
 `source_map_limits` object. Omitted fields retain the defaults above and stay
 omitted in Evidence parameters. An update applies on the next call without a
-REA restart. Failure text names the exact field, effective value, supported
+magnt restart. Failure text names the exact field, effective value, supported
 range and next action; increasing a deadline does not change any of these
 budgets.
 

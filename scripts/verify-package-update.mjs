@@ -9,6 +9,7 @@ import {
   packageInstallEnvironment,
   tarballEnvironment,
 } from "./verify-package-install.mjs";
+import { releasePackageUrls } from "./lib/release-package-url.mjs";
 import { withVerifierCleanup } from "./lib/verifier-cleanup.mjs";
 
 const transientRegistryReply = (error) => {
@@ -50,14 +51,14 @@ export async function verifyPackageUpdate({
 }) {
   const metadataPath = join(packageRoot, "package.json");
   const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
+  const releaseTag = `${metadata.name}-${metadata.version}`;
   const integrity = await archiveIntegrity(tarball);
   let archive;
-  const entry = join(packageRoot, "scripts", "rea.mjs");
+  const entry = join(packageRoot, "scripts", "magnt.mjs");
   const home = join(workspace, "update-home");
   const homeEnvironment = packageVerifierHomeEnvironment(home, environment);
   const codexPath = join(homeEnvironment.CODEX_HOME, "config.toml");
-  const originalConfig =
-    '[mcp_servers.rea]\ncommand = "npx"\nargs = ["-y", "rea-agents@0.0.0", "mcp"]\n';
+  const originalConfig = `[mcp_servers.magnt]\ncommand = "npx"\nargs = ["-y", "${releasePackageUrls({ ...metadata, version: "0.0.0" }).pinned}", "mcp"]\n`;
   await mkdir(dirname(codexPath), { recursive: true });
   await writeFile(codexPath, originalConfig);
   let fixtureFailure;
@@ -86,24 +87,12 @@ export async function verifyPackageUpdate({
       request.url.startsWith("/") ? `${registry}${request.url}` : request.url,
     );
     const { pathname } = requested;
-    if (pathname === "/rea-agents") {
-      response.setHeader("Content-Type", "application/json");
-      response.end(
-        JSON.stringify({
-          name: metadata.name,
-          "dist-tags": { latest: metadata.version },
-          versions: {
-            [metadata.version]: {
-              ...metadata,
-              dist: {
-                tarball: `${registry}/release.tgz`,
-                integrity,
-              },
-            },
-          },
-        }),
-      );
-    } else if (pathname === "/release.tgz") {
+    if (pathname === "/releases/latest") {
+      response.writeHead(302, { Location: `/releases/tag/${releaseTag}` });
+      response.end();
+    } else if (
+      pathname === `/releases/download/${releaseTag}/${metadata.name}.tgz`
+    ) {
       archive ??= readFile(tarball).then((bytes) => {
         if (
           `sha512-${createHash("sha512").update(bytes).digest("base64")}` !==
@@ -162,6 +151,7 @@ export async function verifyPackageUpdate({
         OPENCODE_CONFIG: join(home, ".config", "opencode", "opencode.json"),
         npm_config_prefix: prefix,
         npm_config_registry: registry,
+        MAGNT_RELEASES_URL: `${registry}/releases`,
       };
       const runInstalledCli = async (option) =>
         (
@@ -202,7 +192,8 @@ if (result.status === "failed") process.exitCode = 1;
       if (
         result.status !== "updated" ||
         result.installedVersion !== metadata.version ||
-        result.command.at(-1) !== `${metadata.name}@${metadata.version}` ||
+        result.command.at(-1) !==
+          `${registry}/releases/download/${releaseTag}/${metadata.name}.tgz` ||
         result.maintenance.status !== "planned" ||
         result.maintenance.scope.clients.join(",") !== "codex" ||
         result.maintenance.scope.skill !== false

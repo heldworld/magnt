@@ -98,7 +98,7 @@ it("retries an unconfirmed recorded-crash transport close before removing its ro
 
   try {
     const failure: unknown = await connectRecordedCrash({
-      entrypoint: "rea.mjs",
+      entrypoint: "magnt.mjs",
       environment: {},
       fixture,
     }).catch((cause: unknown) => cause);

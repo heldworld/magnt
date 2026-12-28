@@ -41,7 +41,7 @@ const CHECKOUT_LOCKFILE = fileURLToPath(
 const PROBE = { timeout: 10_000, maxBuffer: 64 * 1024 } as const;
 const PACK = { timeout: 30 * 60_000, maxBuffer: 16 * 1024 * 1024 } as const;
 const INSTALL = { timeout: 10 * 60_000, maxBuffer: 4 * 1024 * 1024 } as const;
-const ARCHIVE = "REA_BUILD_COMPUTER_REA_ARCHIVE";
+const ARCHIVE = "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE";
 
 interface SetupContext {
   readonly environment: Readonly<NodeJS.ProcessEnv>;
@@ -84,7 +84,7 @@ export const systemDesktopBuildSetupHost = (
         clientIds,
       ),
     async packRuntime(archive, signal) {
-      const partial = join(dirname(archive), `.rea-${randomUUID()}.tar.xz`);
+      const partial = join(dirname(archive), `.magnt-${randomUUID()}.tar.xz`);
       let commandFinished = false;
       return resources.run(async () => {
         try {
@@ -197,7 +197,7 @@ const readSetupFacts = async (
     (name) => (environment[name] ?? "") !== "",
   );
   const settings = await absoluteSettings(environment, archive, platform);
-  const agentEnv = settings.REA_AGENT_ENV_COMMAND;
+  const agentEnv = settings.MAGNT_AGENT_ENV_COMMAND;
   const uv = await programOnPath("uv", environment);
   const uvBin =
     uv === undefined
@@ -218,7 +218,7 @@ const readSetupFacts = async (
       ? {}
       : {
           packBlocker:
-            "Packing REA's build-computer runtime needs a REA checkout: run rea setup --desktop-build from one (see docs/getting-started/installation.md#run-rea-from-a-checkout), or pack an archive yourself and set REA_BUILD_COMPUTER_REA_ARCHIVE.",
+            "Packing magnt's build-computer runtime needs a magnt checkout: run magnt setup --desktop-build from one (see docs/getting-started/installation.md#run-magnt-from-a-checkout), or pack an archive yourself and set MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE.",
         }),
     ...(agentEnv === undefined
       ? {}
@@ -242,8 +242,8 @@ const absoluteSettings = async (
 ): Promise<Record<string, string>> => {
   const settings: Record<string, string> = {};
   for (const [name, program] of [
-    ["REA_AGENT_ENV_COMMAND", "agent-env"],
-    ["REA_DOCKER_COMMAND", "docker"],
+    ["MAGNT_AGENT_ENV_COMMAND", "agent-env"],
+    ["MAGNT_DOCKER_COMMAND", "docker"],
   ] as const) {
     const value = environment[name] ?? "";
     const path =

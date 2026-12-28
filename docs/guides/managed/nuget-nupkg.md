@@ -6,7 +6,7 @@ inventory from the `.nuspec` and related package files. It does not restore the
 package, execute anything in it, or contact a NuGet feed.
 
 ```bash
-rea inspect-nuget-nupkg /absolute/path/to/Demo.Package.1.2.3.nupkg --json
+magnt inspect-nuget-nupkg /absolute/path/to/Demo.Package.1.2.3.nupkg --json
 ```
 
 With `--detail summary --evidence_output /absolute/path/nupkg.json`, the CLI
@@ -61,7 +61,7 @@ lone CR to LF. When no `.nuspec` can be selected, `identity` is `null`.
 
 A missing package ID can occur after successful manifest selection.
 For example, inspect a package whose only member is `Demo.nuspec`
-with `rea inspect-nuget-nupkg mixed.nupkg --detail complete --json`.
+with `magnt inspect-nuget-nupkg mixed.nupkg --detail complete --json`.
 
 ```xml
 <package><metadata>
@@ -84,13 +84,13 @@ types. `value` is the element text. `repository` reports `type`, `url`, `commit`
 and `branch` attributes when a repository element is present. Absent elements
 stay `null`.
 
-For a file license, REA compares `license.value` from the package root with
+For a file license, magnt compares `license.value` from the package root with
 the ZIP file inventory. It treats both slash styles alike, removes leading
 `./`, and accepts a leading slash on the declaration. NuGet's ZIP names may
-contain percent escapes, so REA decodes the inventoried path once for
+contain percent escapes, so magnt decodes the inventoried path once for
 comparison. The report preserves the declared and inventoried paths.
 
-REA reports an empty declaration, no matching inventoried path, multiple
+magnt reports an empty declaration, no matching inventoried path, multiple
 matches, or a match that differs only in ASCII case. If it finds no match and
 a ZIP path cannot be decoded, it reports that uncertainty. The check only
 reads the inventory.
@@ -142,7 +142,7 @@ an `encrypted` flag, and a `path`-derived `role` (`lib`, `ref`, `runtimes`,
 OPC packaging parts: `[Content_Types].xml`, `.rels` relationship parts, and
 members under `_rels/` or `package/`, where `nuget pack` writes the core
 properties `.psmdcp`. The `nuspec` role marks a `.nuspec` at the package
-root. A nested `.nuspec` keeps its folder's role even when REA selects
+root. A nested `.nuspec` keeps its folder's role even when magnt selects
 it as the manifest through an OPC relationship. To find the ZIP row
 that supplied the identity, match `contents[].path` to `nuspec.path`.
 Directory markers are omitted. Encrypted members are
@@ -160,7 +160,7 @@ still succeeds with a limitation. OPC part names match without regard to ASCII
 case. Multiple equivalent ZIP member names leave the manifest ambiguous, even
 when the target exactly spells one member name.
 
-REA selects a single ZIP member across eligible OPC relationships with
+magnt selects a single ZIP member across eligible OPC relationships with
 Type `http://schemas.microsoft.com/packaging/2010/07/manifest`. Several
 relationships can resolve to that same member.
 `TargetMode` must be omitted or exactly `Internal` for
@@ -172,7 +172,7 @@ Check `nuspec.path` and `nuspec.source` to identify which member supplied
 the package identity. For example, consider a ZIP containing `Root.nuspec`
 and `content/Other.nuspec` with IDs `Root` and `Demo.Package`, respectively.
 
-- With no eligible target, REA selects `Root.nuspec` with source
+- With no eligible target, magnt selects `Root.nuspec` with source
   `root-nuspec` and reports `identity.id: "Root"`.
 - Targets `/CONTENT/OTHER.nuspec` and `/content/./Other.nuspec` both select
   `content/Other.nuspec` with source `opc-relationship`. The ID changes
@@ -181,7 +181,7 @@ and `content/Other.nuspec` with IDs `Root` and `Demo.Package`, respectively.
   two different members. Both `nuspec` and `identity` become `null` even
   though only one manifest is at the root.
 - A lone target `/content/Other.nuspec/` names a directory. It cannot select
-  the file `content/Other.nuspec`, so REA reports the missing target and
+  the file `content/Other.nuspec`, so magnt reports the missing target and
   uses `Root.nuspec`.
 
 ## Limits and failures
@@ -194,7 +194,7 @@ handle without buffering the entire archive in memory. At most
 fails without a partial inventory.
 
 For `unsupported_target`, check `details.failure_kind`. A file containing
-only the three bytes `50 4B 03` ends inside the ZIP signature. REA reports
+only the three bytes `50 4B 03` ends inside the ZIP signature. magnt reports
 `truncated` at offset 0 with `field: "header"`, `available_bytes: 3` and
 `required_bytes: 4`. A file that holds the whole signature but ends inside
 the fixed ZIP record it opens is also `truncated` at offset 0 with
@@ -205,7 +205,7 @@ containing the text `PK example` instead yields `unrecognized`. Check that you
 selected the intended package.
 
 `max_nuspec_bytes` limits the uncompressed size of each metadata member
-REA reads, separately for the OPC relationships part (`_rels/.rels`) and the
+magnt reads, separately for the OPC relationships part (`_rels/.rels`) and the
 selected `.nuspec`. The default is 1 MiB per member (16 MiB maximum). An
 oversized relationships part stops inspection before manifest selection,
 even when the root `.nuspec` fits. If both members fit within the maximum, retry with

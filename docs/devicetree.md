@@ -1,6 +1,6 @@
 # Flattened devicetree inspection
 
-`inspect_devicetree` / `rea inspect-devicetree` reads a local DTB without an
+`inspect_devicetree` / `magnt inspect-devicetree` reads a local DTB without an
 engine, target execution or external tools. It supports FDT versions 16 and 17.
 As [DTSpec §5.1](https://devicetree-specification.readthedocs.io/en/stable/flattened-format.html#versioning)
 requires, a later version whose `last_comp_version` is 17 or lower is read with
@@ -22,7 +22,7 @@ to distinguish the two size errors.
 [DTSpec §5.4.1](https://devicetree-specification.readthedocs.io/en/stable/flattened-format.html#lexical-structure)
 requires zero padding after structure node names and property values. For
 example, [libfdt's node rename](https://github.com/dgibson/dtc/blob/c954f9dd835764ec69d3d9afb467c4541b47b66d/libfdt/fdt_rw.c#L253-L273)
-can leave bytes from the old name after the new terminator. REA reports the
+can leave bytes from the old name after the new terminator. magnt reports the
 count and first file offset of nonzero padding while retaining the tree's
 observations when all fields fit.
 
@@ -33,8 +33,8 @@ with their count and first file offset in `limitations`. They can be appended
 data, or old bytes that libfdt left behind when it edited the tree in place.
 
 ```bash
-rea inspect-devicetree /artifacts/board.dtb --json
-rea inspect-devicetree /artifacts/board.dtb --detail summary --evidence_output /artifacts/board-evidence.json --json
+magnt inspect-devicetree /artifacts/board.dtb --json
+magnt inspect-devicetree /artifacts/board.dtb --detail summary --evidence_output /artifacts/board-evidence.json --json
 ```
 
 The complete Evidence includes the artifact SHA-256, validated header fields,
@@ -113,7 +113,7 @@ MCP uses the same budget when the session retains Evidence and offers
 `inspect_analysis_view` for paging. Other MCP sessions return complete Evidence
 subject to the transport limit.
 
-Above the budget, REA can return a summary with delivery facts. Follow
+Above the budget, magnt can return a summary with delivery facts. Follow
 `delivery.next` when present to page the complete report. If the summary is
 withheld, the CLI prints the delivery facts and MCP returns
 `resource_constraint` with its paging call at
@@ -197,11 +197,11 @@ node scripts/verify/firmware/devicetree.mjs
 ```
 
 It compiles a DTS with reserved-memory, chosen, aliases and phandles, compares
-REA's node paths against `dtc -I dtb -O dts`, and checks the derived report.
-`REA_DTC_PATH` selects the verification executable; it is not runtime setup.
+magnt's node paths against `dtc -I dtb -O dts`, and checks the derived report.
+`MAGNT_DTC_PATH` selects the verification executable; it is not runtime setup.
 
 The dtc 1.8.1 lane ran on macOS arm64 with Node 26.5.0. Its seven node paths
-matched the decompiled tree. The report included `model: "REA DTB verification"`,
+matched the decompiled tree. The report included `model: "magnt DTB verification"`,
 `bootargs: "console=ttyS0"`, alias `serial0 -> /serial@1000`, reservation
 `0x80000000 + 0x1000`, and a resolved reference from `/consumer` to
 `/serial@1000`. The deliberately minimal remote-endpoint fixture produces dtc
@@ -213,6 +213,6 @@ elapsed, 1.52 s user CPU and 0.27 s system CPU under `/usr/bin/time -l`. This is
 small fixture with warm filesystem caches, not a cold-start or large-board
 benchmark. Peak process-family memory and whole-workflow token usage were not
 measured; the sandbox denied the memory-reporting system query. No pre-feature
-equivalent REA workflow exists for comparison. The pinned Node 24.22.1/npm
+equivalent magnt workflow exists for comparison. The pinned Node 24.22.1/npm
 11.16.0 toolchain was unavailable; dependency installation used the local cache
 with Node 26.5.0/npm 12.2.0 instead.

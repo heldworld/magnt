@@ -40,9 +40,12 @@ const { values } = parseArgs({
     report: { type: "string" },
   },
 });
-if (values.target === undefined || process.env.REA_IDA_MCP_CONFIG === undefined)
+if (
+  values.target === undefined ||
+  process.env.MAGNT_IDA_MCP_CONFIG === undefined
+)
   throw new Error(
-    "IDA verification requires --target and REA_IDA_MCP_CONFIG; see docs/providers/ida-provider.md. No toolchain is installed by this lane.",
+    "IDA verification requires --target and MAGNT_IDA_MCP_CONFIG; see docs/providers/ida-provider.md. No toolchain is installed by this lane.",
   );
 if (
   (values["second-procedure"] === undefined) !==
@@ -58,7 +61,7 @@ const packageRoot = resolve(
   values["package-root"] ?? fileURLToPath(new URL("..", import.meta.url)),
 );
 const target = resolve(values.target);
-const entry = join(packageRoot, "scripts", "rea.mjs");
+const entry = join(packageRoot, "scripts", "magnt.mjs");
 const importBuilt = (path) =>
   import(pathToFileURL(join(packageRoot, "dist", path)).href);
 const [
@@ -86,7 +89,7 @@ const [
 ]);
 const config = await withVerifierResourceOwner(async (resourceScope) => {
   const registration = await readIdaConfiguration(
-    process.env.REA_IDA_MCP_CONFIG,
+    process.env.MAGNT_IDA_MCP_CONFIG,
     { resourceScope },
   );
   if (!registration.ok) throw registration.error;
@@ -116,8 +119,8 @@ if (values["verify-peer-cleanup"] && config.protocol !== "hexrays")
 const environment = Object.fromEntries(
   Object.entries({
     ...process.env,
-    REA_ANALYSIS_PROVIDER: "ida",
-    REA_LOG_LEVEL: "error",
+    MAGNT_ANALYSIS_PROVIDER: "ida",
+    MAGNT_LOG_LEVEL: "error",
   }).filter(([, value]) => value !== undefined),
 );
 const report = {
@@ -285,7 +288,7 @@ const verifyPeerCleanup = async (analysis, closeWithPeer, retryClose) => {
     await retryClose();
     await assert.rejects(access(workspace), { code: "ENOENT" });
     report.checks.push(
-      "a second Hex-Rays client retains the private database until its lease is released and REA retries cleanup",
+      "a second Hex-Rays client retains the private database until its lease is released and magnt retries cleanup",
     );
   }, [releasePeer, () => peer.close()]);
 };

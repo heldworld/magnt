@@ -71,7 +71,7 @@ const hostFor = (
   const host: ProcessOwnershipHost = {
     platform: "linux",
     listProcesses: async () => (launcher.exited ? [] : [row]),
-    environment: async () => ({ REA_PROCESS_RUN_ID: "run-6134" }),
+    environment: async () => ({ MAGNT_PROCESS_RUN_ID: "run-6134" }),
     signalGroup: vi.fn(),
   };
   if (lifecycle === undefined) return host;

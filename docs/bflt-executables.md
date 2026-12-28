@@ -61,7 +61,7 @@ For example, take a file with `bss_end: 96` and 65 relocations. The first
 the 64-byte header is 32, so the count is 1 even though every inline
 value is zero.
 
-Run `rea extract-artifact ./app.bflt --json` and locate
+Run `magnt extract-artifact ./app.bflt --json` and locate
 `relocations.bin` in the output. In this example the file is 260 bytes
 long. The word at byte offset 256 is `00 00 00 24`, or 36 in big-endian
 order. This offset is relative to the extracted table.
@@ -69,7 +69,7 @@ order. This offset is relative to the extracted table.
 ### Account for gaps between segments
 
 All three entries can be present even when their bytes cannot reproduce
-the file. Run `rea inspect-artifact ./app.bflt --detail complete --json`
+the file. Run `magnt inspect-artifact ./app.bflt --detail complete --json`
 and check the inventory substep's `coverage` and `limitations`.
 
 Consider an uncompressed revision 4 file with `data_start: 80`,
@@ -88,11 +88,11 @@ entries alone moves the table four bytes earlier than the header says.
 
 ## Compressed bodies
 
-Read `compression` to identify the stream REA tried to decode.
+Read `compression` to identify the stream magnt tried to decode.
 `flag_names` lists all stored bits. For example, flags `0x0D` at offset
 36 report `ram`, `gzip` and `gzdata` together.
 
-- In revision 4, `gzip` takes precedence. REA starts at byte 64. If that
+- In revision 4, `gzip` takes precedence. magnt starts at byte 64. If that
   stream is unreadable, the reader exposes `compressed-body.gz` without
   retrying at `data_start`. Check `inflated_bytes` and the limitations
   before treating `compression: "gzip"` as a successful decode.
@@ -135,7 +135,7 @@ For revision 4 `gzdata`, check `data_start` before looking for the stored
 stream. For example, with 16 bytes of text after the 64-byte header, the
 stream starts at offset 80. Damage to its gzip magic leaves `text.bin` and
 `compressed-body.gz` available. If the header instead declares
-`data_start: 16`, the offset falls inside the header. REA skips inflation
+`data_start: 16`, the offset falls inside the header. magnt skips inflation
 and lists no segments. Both cases report `inflated_bytes: null` and
 `unknown` coverage, so read the limitations to distinguish them.
 

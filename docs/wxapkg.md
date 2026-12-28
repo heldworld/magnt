@@ -71,13 +71,13 @@ and `pages/home.js` both have the logical path `pages/home.js`. Inventory
 can be complete even though extracting both together fails with a path
 collision.
 
-Run `rea inspect-artifact app.wxapkg --detail complete --json` and compare
+Run `magnt inspect-artifact app.wxapkg --detail complete --json` and compare
 `format_metadata.source_path` and `format_metadata.index` on the two
 occurrences. Set `member_id` to the desired `occurrence_id` and extract it
 into a fresh directory. Use a separate directory for the other occurrence.
 
 ```sh
-rea extract-artifact app.wxapkg --occurrence-id "$member_id" --output-root "$PWD/selected" --json
+magnt extract-artifact app.wxapkg --occurrence-id "$member_id" --output-root "$PWD/selected" --json
 ```
 
 ## Resource bounds
@@ -106,8 +106,8 @@ inventory can have complete coverage. Reading both members still requires
 an eight-byte expansion allowance.
 
 ```sh
-rea inspect-artifact alias.wxapkg --artifact-limits '{"expanded_bytes":7}' --json
-rea inspect-artifact alias.wxapkg --artifact-limits '{"expanded_bytes":8}' --json
+magnt inspect-artifact alias.wxapkg --artifact-limits '{"expanded_bytes":7}' --json
+magnt inspect-artifact alias.wxapkg --artifact-limits '{"expanded_bytes":8}' --json
 ```
 
 The first call returns `resource_constraint` and names
@@ -118,9 +118,9 @@ Changing the delivery detail alone leaves the admission limit in place.
 ## CLI
 
 ```sh
-rea inspect-artifact app.wxapkg --detail summary \
+magnt inspect-artifact app.wxapkg --detail summary \
   --evidence_output evidence/package.json --json
-rea extract-artifact app.wxapkg --json
+magnt extract-artifact app.wxapkg --json
 ```
 
 Detection is byte-based on the `0xBE`/`0xED` marks or the `V1MMWX` magic, so
@@ -135,7 +135,7 @@ requested bundle.
 [agent result budget](reference/limits-and-recovery.md#agent-result-budget)
 and delivery facts for larger results. A summary accompanies those facts when
 it fits. Follow `delivery.next` to page the saved result with
-`rea inspect-analysis-view`. To save an inspection result that has no retained
+`magnt inspect-analysis-view`. To save an inspection result that has no retained
 copy, rerun the inspection with `--evidence_output PATH`. When a completed
 extraction cannot cache its Evidence, it returns the complete Evidence inline.
 `--detail complete` returns the complete result inline

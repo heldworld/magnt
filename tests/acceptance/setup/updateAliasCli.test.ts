@@ -4,6 +4,10 @@ import { expect } from "vitest";
 
 import { PRODUCT_IDENTITY } from "../../../src/identity.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
+import {
+  releaseLocation,
+  startReleaseServer,
+} from "../../support/releaseServer.js";
 import { cliTest } from "../../support/cli/cliFixture.js";
 
 cliTest(
@@ -21,28 +25,26 @@ cliTest(
     import {appendFileSync} from 'node:fs';
     import {join} from 'node:path';
     const args=process.argv.slice(2);
-    appendFileSync(process.env.REA_TEST_NPM_LOG, JSON.stringify(args)+'\\n');
+    appendFileSync(process.env.MAGNT_TEST_NPM_LOG, JSON.stringify(args)+'\\n');
     if(args[0]==='root') console.log(join(process.env.USERPROFILE,'unowned','node_modules'));
     else if(args[0]==='prefix') console.log(join(process.env.USERPROFILE,'unowned'));
-    else if(args[0]==='view') {
-      if(process.env.REA_TEST_NPM_FAILURE==='1') {process.stderr.write('owned fake registry denied');process.exitCode=2;}
-      else if(process.env.REA_TEST_NPM_OVERSIZED==='1') process.stdout.write(JSON.stringify(${JSON.stringify(PRODUCT_IDENTITY.packageVersion)})+' '.repeat(4 * 1024 * 1024));
-      else console.log(JSON.stringify(${JSON.stringify(PRODUCT_IDENTITY.packageVersion)}));
-    } else {process.stderr.write('No installation or unexpected package-manager commands are allowed');process.exitCode=97;}
+    else {process.stderr.write('No installation or unexpected package-manager commands are allowed');process.exitCode=97;}
   `,
     );
     await writeFile(
       join(bin, process.platform === "win32" ? "npm.cmd" : "npm"),
       process.platform === "win32"
-        ? '@echo off\r\n"%REA_TEST_NODE%" "%REA_TEST_NPM_SCRIPT%" %*\r\n'
-        : '#!/bin/sh\nexec "$REA_TEST_NODE" "$REA_TEST_NPM_SCRIPT" "$@"\n',
+        ? '@echo off\r\n"%MAGNT_TEST_NODE%" "%MAGNT_TEST_NPM_SCRIPT%" %*\r\n'
+        : '#!/bin/sh\nexec "$MAGNT_TEST_NODE" "$MAGNT_TEST_NPM_SCRIPT" "$@"\n',
       { mode: 0o700 },
     );
-    const run = (
-      arguments_: readonly string[],
-      failure = false,
-      oversized = false,
-    ) =>
+    let failure = false;
+    const releases = await startReleaseServer(() =>
+      failure
+        ? { status: 503 }
+        : { location: releaseLocation(PRODUCT_IDENTITY.packageVersion) },
+    );
+    const run = (arguments_: readonly string[]) =>
       cli.run({
         arguments: arguments_,
         cwd: home,
@@ -57,11 +59,10 @@ cliTest(
           npm_config_prefix: join(home, "prefix"),
           npm_config_cache: join(home, "cache"),
           npm_config_user_agent: "npm/test",
-          REA_TEST_NODE: process.execPath,
-          REA_TEST_NPM_SCRIPT: script,
-          REA_TEST_NPM_LOG: log,
-          REA_TEST_NPM_FAILURE: failure ? "1" : "0",
-          REA_TEST_NPM_OVERSIZED: oversized ? "1" : "0",
+          MAGNT_TEST_NODE: process.execPath,
+          MAGNT_TEST_NPM_SCRIPT: script,
+          MAGNT_TEST_NPM_LOG: log,
+          MAGNT_RELEASES_URL: releases.url,
           CI: "1",
           NO_UPDATE_NOTIFIER: "1",
         },
@@ -112,7 +113,7 @@ cliTest(
       const result = await run(arguments_);
       expect(result.exitCode, result.stderr).toBe(1);
       expect(JSON.parse(result.stdout)).toMatchObject({
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "error",
         ok: false,
         result: {
@@ -124,26 +125,20 @@ cliTest(
       else expect(result.stdout).toBe(canonicalJsonl);
     }
     expect(await readFile(log, "utf8")).toBe(beforeJsonl);
-    const failed = await run(["--update", "--json"], true);
+    failure = true;
+    const failed = await run(["--update", "--json"]);
     expect(failed.exitCode).toBe(1);
     expect(failed.json).toMatchObject({
       status: "failed",
       reason: "version-check",
-      remediation: expect.stringContaining("owned fake registry denied"),
-    });
-    const oversized = await run(["update", "--json"], false, true);
-    expect(oversized.exitCode).toBe(1);
-    expect(oversized.json).toMatchObject({
-      status: "failed",
-      reason: "version-check",
-      remediation: expect.stringContaining("complete-output retention budget"),
+      remediation: expect.stringContaining("HTTP 503"),
     });
     const before = await readFile(log, "utf8");
     const ambiguous = await run(["providers", "--update", "--json"]);
     expect(ambiguous.exitCode).toBe(1);
     expect(ambiguous.json).toMatchObject({
       code: "UPDATE_FAILED",
-      message: expect.stringContaining("rea update"),
+      message: expect.stringContaining("magnt update"),
     });
     expect(await readFile(log, "utf8")).toBe(before);
     const help = await run(["--update", "--help"]);
@@ -155,8 +150,8 @@ cliTest(
       .split("\n")
       .map((line) => JSON.parse(line));
     expect(commands.length).toBeGreaterThan(0);
-    expect(commands).toEqual(
-      expect.arrayContaining([expect.arrayContaining(["view"])]),
+    expect(new Set(releases.requests)).toEqual(
+      new Set(["HEAD /releases/latest"]),
     );
     for (const command of commands) expect(command).not.toContain("install");
   },

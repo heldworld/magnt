@@ -168,7 +168,7 @@ export const configureClientConfiguration = async (
       status: "failed",
       reason: "registration_ownership",
       detail:
-        "The running REA entrypoint could not be identified; run setup from an installed REA command.",
+        "The running magnt entrypoint could not be identified; run setup from an installed magnt command.",
     };
   if (client.configPathError !== undefined)
     return { status: "failed", reason: "path" };
@@ -475,7 +475,7 @@ const persistClientConfiguration = async ({
       client.privateProfile === undefined
         ? preserveCurrentRecoveryBackup
         : preservePrivateRecoveryBackup
-    )(`${client.configPath}.rea.backup`, transactionPath, original);
+    )(`${client.configPath}.magnt.backup`, transactionPath, original);
     if (!preserved.ok) return { status: "failed", reason: "backup" };
     recoveryBackupPath = preserved.value;
   }
@@ -789,7 +789,7 @@ export const clientRefreshRefusal = async (
     if (discovered !== undefined)
       return {
         alignment: "unknown",
-        remediation: `${discovered.origin} sets ${discovered.settings.join(", ")} in REA's ${PRODUCT_IDENTITY.mcpServerKey} registration for ${client.configPath}; setup discovers ${discovered.settings.length === 1 ? "that setting" : "those settings"} from the installed providers and update does not, so REA cannot tell whether this registration is current. Run ${PRODUCT_IDENTITY.cliBinary} setup to check and refresh it.`,
+        remediation: `${discovered.origin} sets ${discovered.settings.join(", ")} in magnt's ${PRODUCT_IDENTITY.mcpServerKey} registration for ${client.configPath}; setup discovers ${discovered.settings.length === 1 ? "that setting" : "those settings"} from the installed providers and update does not, so magnt cannot tell whether this registration is current. Run ${PRODUCT_IDENTITY.cliBinary} setup to check and refresh it.`,
       };
     return refresh.value.refusal === undefined
       ? undefined
@@ -1050,7 +1050,7 @@ const inspectClientDocument = async (
     };
   }
   const backupSelection = await selectCurrentRecoveryBackup(
-    `${client.configPath}.rea.backup`,
+    `${client.configPath}.magnt.backup`,
     original,
   );
   if (!backupSelection.ok)
@@ -1087,7 +1087,7 @@ const inlineOverrideRemediation = (
   client: SetupClient,
   origin: ClientInlineConfiguration["origin"],
 ): string =>
-  `${origin} overrides REA's ${PRODUCT_IDENTITY.mcpServerKey} registration in ${client.configPath}, and REA does not edit it. Remove the ${PRODUCT_IDENTITY.mcpServerKey} server from ${origin} or make it match, then rerun setup.`;
+  `${origin} overrides magnt's ${PRODUCT_IDENTITY.mcpServerKey} registration in ${client.configPath}, and magnt does not edit it. Remove the ${PRODUCT_IDENTITY.mcpServerKey} server from ${origin} or make it match, then rerun setup.`;
 
 const dshEditabilityBlocker = (
   client: SetupClient,

@@ -420,7 +420,7 @@ captureTest(
     const cli = spawn(
       process.execPath,
       [
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "capture-process",
         cliScenarioPath,
         "--format",

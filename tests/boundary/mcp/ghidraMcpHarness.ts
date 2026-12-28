@@ -93,7 +93,7 @@ export const connectGhidraMcp = async (
       logger: silentLogger,
       environment: {
         ...process.env,
-        REA_MCP_MAX_INPUT_ELEMENTS: process.env.REA_MCP_MAX_INPUT_ELEMENTS,
+        MAGNT_MCP_MAX_INPUT_ELEMENTS: process.env.MAGNT_MCP_MAX_INPUT_ELEMENTS,
         ...fixture.environment,
       },
       ...(fixture.delivery === undefined ? {} : { delivery: fixture.delivery }),
@@ -151,7 +151,7 @@ export const ghidraInstallationHost = (
 });
 
 const sessionInfo = (profileDigest: string, targetSha256: string) => ({
-  name: "REA Ghidra bridge" as const,
+  name: "magnt Ghidra bridge" as const,
   run_id: "11111111-1111-4111-8111-111111111111",
   profile_digest: profileDigest,
   provider: { id: "ghidra" as const, version: SUPPORTED_GHIDRA_VERSION },

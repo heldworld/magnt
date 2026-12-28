@@ -13,7 +13,7 @@ const isolatedEnvironment = (root: string) => ({
   USERPROFILE: root,
   XDG_CONFIG_HOME: root,
   XDG_CACHE_HOME: root,
-  REA_REFERENCE_SECRET_PATTERNS_JSON: '["private.txt"]',
+  MAGNT_REFERENCE_SECRET_PATTERNS_JSON: '["private.txt"]',
 });
 
 const importSource = (

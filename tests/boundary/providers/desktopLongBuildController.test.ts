@@ -18,7 +18,7 @@ const computerWithRea = async () => {
   const bin = join(home, "bin");
   await mkdir(bin);
   await writeFile(
-    join(bin, "rea"),
+    join(bin, "magnt"),
     `#!/usr/bin/env python3
 import os, signal, sys, time
 signal.signal(signal.SIGINT, lambda *_: sys.exit(130))
@@ -67,13 +67,13 @@ it("runs a long-budget export through bounded controller calls and publishes its
   const { computer, home, timeouts } = await computerWithRea();
   const owner = new BuildComputerLongRuns(computer);
   const result = await owner.run(["done"], {
-    work: ".rea-build",
-    stdout: ".rea-build/out.json",
+    work: ".magnt-build",
+    stdout: ".magnt-build/out.json",
     timeoutS: 7080,
     signal: new AbortController().signal,
   });
   expect(result).toMatchObject({ exitCode: 0, stdoutBytes: 9 });
-  expect(await readFile(join(home, ".rea-build/out.json"), "utf8")).toBe(
+  expect(await readFile(join(home, ".magnt-build/out.json"), "utf8")).toBe(
     "no token\n",
   );
   expect(Math.max(...timeouts)).toBeLessThanOrEqual(3600);
@@ -89,8 +89,8 @@ it("stops and joins the real supervised command when the caller cancels", async 
   const owner = new BuildComputerLongRuns(computer);
   const run = owner
     .run(["wait", ready, release], {
-      work: ".rea-build",
-      stdout: ".rea-build/out.json",
+      work: ".magnt-build",
+      stdout: ".magnt-build/out.json",
       timeoutS: Math.floor(testWaitDeadline() / 1000),
       signal: controller.signal,
     })

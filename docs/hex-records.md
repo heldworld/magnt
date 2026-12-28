@@ -1,14 +1,14 @@
 # Intel HEX and S-record images
 
-REA inventories Intel HEX (I8HEX, I16HEX, I32HEX) and Motorola S-record (S19,
+magnt inventories Intel HEX (I8HEX, I16HEX, I32HEX) and Motorola S-record (S19,
 S28, S37) programming files through `inspect-artifact` / `inspect_artifact`, and
 materializes their decoded bytes through `extract-artifact` /
 `extract_artifact`. Decoding is static and needs no external tool.
 
 ```sh
-rea inspect-artifact ./firmware.hex --json
-rea inspect-artifact ./firmware.s37 --detail summary --evidence_output evidence.json --json
-rea extract-artifact ./firmware.hex --json
+magnt inspect-artifact ./firmware.hex --json
+magnt inspect-artifact ./firmware.s37 --detail summary --evidence_output evidence.json --json
+magnt extract-artifact ./firmware.hex --json
 ```
 
 For MCP, open the file with `open_binary`, then call `inspect_artifact`.
@@ -29,7 +29,7 @@ A file is recognized only when its first line, starting at byte 0, is a fully
 valid record: correct start character, hex digits, byte count, checksum, known
 record type and fixed length. The file name does not matter. A byte-order mark,
 a leading blank line or an invalid first record prevents recognition as
-`intel-hex` or `srec`. REA never searches later lines for a valid first record.
+`intel-hex` or `srec`. magnt never searches later lines for a valid first record.
 
 If no other format matches, `inspect-artifact --json` reports
 `code: "target_unavailable"` and `details.constraint: "file_format_rejected"`.
@@ -119,7 +119,7 @@ record uses it to place a byte.
 :00123401B9
 ```
 
-REA lists `0x00001234-0x00001234.bin` and reports `termination: "present"`
+magnt lists `0x00001234-0x00001234.bin` and reports `termination: "present"`
 with `start_address: null`. Replacing the second line with `:00000001FF`
 gives the same result.
 
@@ -132,7 +132,7 @@ address.
 
 Use the root `data_record_count` to count source data records. A single
 I32HEX record can contribute to two regions. Save these lines as `wrap.hex`
-and run `rea inspect-artifact wrap.hex --detail complete --json`.
+and run `magnt inspect-artifact wrap.hex --detail complete --json`.
 
 ```text
 :02000004FFFFFC
@@ -199,13 +199,13 @@ the whole file and return no partial regions.
 
 The termination record ends the image, as it does for GNU `objcopy`. Some
 vendor files keep leftovers of a longer, overwritten export on the lines after
-it. REA does not read those lines as records, whether or not they look like
+it. magnt does not read those lines as records, whether or not they look like
 records. Two joined HEX files therefore return the regions of the first image
 only. If the limitation names a line that starts a second image, split the file
 there and inspect both parts.
 
 If the first of two joined files has no final newline, the second one starts on
-the line of the termination record, and REA refuses the file. Add the missing
+the line of the termination record, and magnt refuses the file. Add the missing
 newline first.
 
 ### Missing termination or a cut record
@@ -268,7 +268,7 @@ as `entry_point` instead.
 
 The proposal for a caller-selected Ghidra language and a separate load base
 outside ARM M-profile images remains open in
-[#4246](https://github.com/morluto/rea/issues/4246).
+#4246.
 
 ## Verification
 

@@ -66,7 +66,7 @@ export const fridaBindingReadiness = async (
     reason: "probe-failed",
     detail,
     remediation:
-      "Frida native module readiness could not be checked. Inspect the diagnostic, then rerun rea update.",
+      "Frida native module readiness could not be checked. Inspect the diagnostic, then rerun magnt update.",
   });
   try {
     const output = await execFileOutput(
@@ -105,7 +105,7 @@ export const fridaBindingReadiness = async (
         reason: "dependency-absent",
         detail,
         remediation:
-          "Frida is not installed. Reinstall REA with its owning package manager, including optional dependencies, to use Frida instrumentation; then rerun rea update.",
+          "Frida is not installed. Reinstall magnt with its owning package manager, including optional dependencies, to use Frida instrumentation; then rerun magnt update.",
       };
     const fridaRoot =
       result.manifest === undefined ? undefined : dirname(result.manifest);
@@ -116,8 +116,8 @@ export const fridaBindingReadiness = async (
       detail,
       remediation:
         fridaRoot === undefined
-          ? "Frida could not load. Inspect the diagnostic and repair this installation, then rerun rea update."
-          : "Frida could not load. Run the recovery command in its working directory to execute Frida's install script (it may download or build its native binding), then rerun rea update. Other dependency install scripts remain disabled during updates.",
+          ? "Frida could not load. Inspect the diagnostic and repair this installation, then rerun magnt update."
+          : "Frida could not load. Run the recovery command in its working directory to execute Frida's install script (it may download or build its native binding), then rerun magnt update. Other dependency install scripts remain disabled during updates.",
       ...(fridaRoot === undefined
         ? {}
         : {

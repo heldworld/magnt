@@ -10,7 +10,7 @@ it("applies the selected input allowance through the public deferred stdio entry
   const root = await createTestTempDirectory("rea-input-capacity-stdio-");
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [resolve("scripts/rea.mjs"), "mcp"],
+    args: [resolve("scripts/magnt.mjs"), "mcp"],
     env: {
       PATH: process.env.PATH ?? "",
       HOME: root,
@@ -20,8 +20,8 @@ it("applies the selected input allowance through the public deferred stdio entry
       XDG_DATA_HOME: join(root, "data"),
       HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
       NODE_OPTIONS: "--max-old-space-size=3072",
-      REA_LOG_LEVEL: "silent",
-      REA_MCP_MAX_INPUT_ELEMENTS: "8192",
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_MCP_MAX_INPUT_ELEMENTS: "8192",
     },
     stderr: "pipe",
   });

@@ -116,7 +116,7 @@ const verifiedExecutable = async (
   } catch (cause: unknown) {
     return unavailable(
       "observer_invalid",
-      `the Linux process observer could not be verified: ${cause instanceof z.ZodError ? "its manifest does not match this REA version" : errorMessage(cause)}.`,
+      `the Linux process observer could not be verified: ${cause instanceof z.ZodError ? "its manifest does not match this magnt version" : errorMessage(cause)}.`,
     );
   }
 };

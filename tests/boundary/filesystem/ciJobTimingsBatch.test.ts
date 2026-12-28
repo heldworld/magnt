@@ -119,13 +119,13 @@ it("collects the latest attempt for recent completed CI and Release runs into a 
     "api",
     "--paginate",
     "--slurp",
-    "repos/example/rea/actions/runs/42/attempts/3/jobs?per_page=100",
+    "repos/example/magnt/actions/runs/42/attempts/3/jobs?per_page=100",
   ]);
   expect(calls).toContainEqual([
     "api",
     "--paginate",
     "--slurp",
-    "repos/example/rea/actions/runs/41/attempts/1/jobs?per_page=100",
+    "repos/example/magnt/actions/runs/41/attempts/1/jobs?per_page=100",
   ]);
   const failedReport = JSON.parse(
     await readFile(
@@ -178,7 +178,7 @@ it("supplements a saturated CI list with scheduled runs and keeps one latest att
   );
   const collected: string[] = [];
   const { manifest } = await collectJobTimingsBatch({
-    repository: "example/rea",
+    repository: "example/magnt",
     outputDirectory: fixture.outputDirectory,
     env: fixtureEnvironment(fixture),
     collect: async ({
@@ -370,7 +370,7 @@ it("settles admitted attempts in manifest order after the shared deadline", asyn
     const started = [];
     const completed = [];
     await collectJobTimingsBatch({
-      repository: "example/rea",
+      repository: "example/magnt",
       outputDirectory: process.env.CI_JOB_TIMINGS_DIRECTORY,
       now: () => clock,
       collect: async ({ runId, timeoutMs }) => {
@@ -459,7 +459,7 @@ it.each([
     const { collectJobTimingsBatch } = await import(${JSON.stringify(pathToFileURL(batchScript).href)});
     const started = [];
     await collectJobTimingsBatch({
-      repository: "example/rea",
+      repository: "example/magnt",
       outputDirectory: process.env.CI_JOB_TIMINGS_DIRECTORY,
       collect: async ({ runId }) => {
         started.push(Number(runId));
@@ -514,7 +514,7 @@ it("keeps oversized collection errors inside the failure report input budget", a
     pathToFileURL(batchScript).href
   );
   const { manifestPath } = await collectJobTimingsBatch({
-    repository: "example/rea",
+    repository: "example/magnt",
     outputDirectory: fixture.outputDirectory,
     env: fixtureEnvironment(fixture),
     collect: async () => {
@@ -654,7 +654,7 @@ function fixtureEnvironment(
   return {
     ...process.env,
     PATH: `${fixture.fakeBin}${delimiter}${process.env.PATH ?? ""}`,
-    CI_REPOSITORY: "example/rea",
+    CI_REPOSITORY: "example/magnt",
     CI_JOB_TIMINGS_DIRECTORY: fixture.outputDirectory,
     CI_GH_CALLS: fixture.calls,
     CI_GH_RESPONSES: fixture.responses,
@@ -848,7 +848,7 @@ it("admits scheduled CI evidence before newer PRs exhaust the deadline", async (
   let clock = start;
   const started: string[] = [];
   await collectJobTimingsBatch({
-    repository: "example/rea",
+    repository: "example/magnt",
     outputDirectory: fixture.outputDirectory,
     env: fixtureEnvironment(fixture),
     now: () => clock,

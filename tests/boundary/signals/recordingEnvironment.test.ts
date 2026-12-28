@@ -16,7 +16,7 @@ it.skipIf(process.platform === "win32")(
     const nextCommand = join(directory, "next-sigrok");
     const nextLimiter = join(directory, "next-limiter");
     const script = (generation: string) => `#!/bin/sh
-if [ "$REA_SIGROK_TEST_GENERATION" != ${generation} ]; then echo 'mixed environment' >&2; exit 27; fi
+if [ "$MAGNT_SIGROK_TEST_GENERATION" != ${generation} ]; then echo 'mixed environment' >&2; exit 27; fi
 if [ "$1" = --version ]; then
   printf 'sigrok-cli 0.7.2\\nlibsigrokdecode 0.5.3\\n'
 else
@@ -28,19 +28,19 @@ fi
       [nextCommand, script("second")],
       [
         limiter,
-        '#!/bin/sh\n[ "$REA_SIGROK_TEST_GENERATION" = first ] || exit 29\ncase "$1" in --version) echo "$(basename "$0") from util-linux 2.39.3"; exit 0 ;; --help) echo " --as --fsize --cpu --core"; exit 0 ;; esac\nwhile [ "$1" != -- ]; do shift; done\nshift\nexec "$@"\n',
+        '#!/bin/sh\n[ "$MAGNT_SIGROK_TEST_GENERATION" = first ] || exit 29\ncase "$1" in --version) echo "$(basename "$0") from util-linux 2.39.3"; exit 0 ;; --help) echo " --as --fsize --cpu --core"; exit 0 ;; esac\nwhile [ "$1" != -- ]; do shift; done\nshift\nexec "$@"\n',
       ],
       [
         nextLimiter,
-        '#!/bin/sh\n[ "$REA_SIGROK_TEST_GENERATION" = second ] || exit 31\ncase "$1" in --version) echo "$(basename "$0") from util-linux 2.39.3"; exit 0 ;; --help) echo " --as --fsize --cpu --core"; exit 0 ;; esac\nwhile [ "$1" != -- ]; do shift; done\nshift\nexec "$@"\n',
+        '#!/bin/sh\n[ "$MAGNT_SIGROK_TEST_GENERATION" = second ] || exit 31\ncase "$1" in --version) echo "$(basename "$0") from util-linux 2.39.3"; exit 0 ;; --help) echo " --as --fsize --cpu --core"; exit 0 ;; esac\nwhile [ "$1" != -- ]; do shift; done\nshift\nexec "$@"\n',
       ],
     ] as const)
       await writeFile(path, source, { mode: 0o700 });
     const environment = {
       ...process.env,
-      REA_SIGROK_COMMAND: command,
-      REA_SIGROK_PRLIMIT_COMMAND: limiter,
-      REA_SIGROK_TEST_GENERATION: "first",
+      MAGNT_SIGROK_COMMAND: command,
+      MAGNT_SIGROK_PRLIMIT_COMMAND: limiter,
+      MAGNT_SIGROK_TEST_GENERATION: "first",
     };
     let reconfigure = true;
     const provider = new SigrokRecordingProvider(
@@ -53,9 +53,9 @@ fi
         const selected = await readStableArtifact(...args);
         if (args[0] === command && reconfigure) {
           reconfigure = false;
-          environment.REA_SIGROK_COMMAND = nextCommand;
-          environment.REA_SIGROK_PRLIMIT_COMMAND = nextLimiter;
-          environment.REA_SIGROK_TEST_GENERATION = "second";
+          environment.MAGNT_SIGROK_COMMAND = nextCommand;
+          environment.MAGNT_SIGROK_PRLIMIT_COMMAND = nextLimiter;
+          environment.MAGNT_SIGROK_TEST_GENERATION = "second";
         }
         return selected;
       },
@@ -78,7 +78,7 @@ fi
         decoders: [{ id: "uart", name: description }],
       });
       expect(JSON.stringify(result.value)).not.toContain(
-        "REA_SIGROK_TEST_GENERATION",
+        "MAGNT_SIGROK_TEST_GENERATION",
       );
       expect(
         (await readdir(directory)).filter((name) =>

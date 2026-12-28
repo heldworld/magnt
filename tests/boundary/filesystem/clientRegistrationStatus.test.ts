@@ -45,7 +45,7 @@ describe("client registration status", () => {
         {
           state: "missing",
           remediation: expect.stringContaining(
-            `rea setup --client ${client} to add the REA registration`,
+            `magnt setup --client ${client} to add the magnt registration`,
           ),
         },
       );
@@ -58,7 +58,7 @@ describe("client registration status", () => {
       join(home, ".claude.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: "npx",
             args: ["-y", PRODUCT_IDENTITY.registrationPackageSpecifier, "mcp"],
           },
@@ -68,7 +68,7 @@ describe("client registration status", () => {
 
     const statuses = await readClientRegistrationStatuses(
       home,
-      "/current/rea",
+      "/current/magnt",
       { platform: HOST_PLATFORM.platform },
     );
 
@@ -84,8 +84,8 @@ describe("client registration status", () => {
 
   it("distinguishes aligned, stale, missing, and invalid registrations", async () => {
     const home = await createTestTempDirectory("rea-registrations-");
-    const currentEntry = join(home, "current-rea.mjs");
-    const foreignEntry = join(home, "foreign-rea.mjs");
+    const currentEntry = join(home, "current-magnt.mjs");
+    const foreignEntry = join(home, "foreign-magnt.mjs");
     await writeFile(currentEntry, "// current dispatcher\n");
     await writeFile(foreignEntry, "// different dispatcher\n");
     const currentCommand = currentClientRegistrationCommand({
@@ -100,13 +100,13 @@ describe("client registration status", () => {
     ]);
     await writeFile(
       join(home, ".codex/config.toml"),
-      `[mcp_servers.rea]\ncommand = ${JSON.stringify(currentCommand[0])}\nargs = ${JSON.stringify(currentCommand.slice(1))}\nstartup_timeout_sec = 30\ntool_timeout_sec = 450\n`,
+      `[mcp_servers.magnt]\ncommand = ${JSON.stringify(currentCommand[0])}\nargs = ${JSON.stringify(currentCommand.slice(1))}\nstartup_timeout_sec = 30\ntool_timeout_sec = 450\n`,
     );
     await writeFile(
       join(home, ".cursor/mcp.json"),
       JSON.stringify({
         mcpServers: {
-          rea: { command: foreignEntry, args: ["mcp"], env: { SECRET: "x" } },
+          magnt: { command: foreignEntry, args: ["mcp"], env: { SECRET: "x" } },
         },
       }),
     );
@@ -139,7 +139,7 @@ describe("client registration status", () => {
           state: "missing",
           command: [],
           remediation: expect.stringContaining(
-            "rea setup --client claude_code to add the REA registration",
+            "magnt setup --client claude_code to add the magnt registration",
           ),
         }),
       ]),
@@ -176,24 +176,24 @@ describe("client registration environment validation", () => {
       join(home, ".lmstudio/mcp.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: "npx",
             args: ["-y", PRODUCT_IDENTITY.registrationPackageSpecifier, "mcp"],
-            env: { REA_MCP_INPUT_SCHEMA_PROFILE: "invalid" },
+            env: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "invalid" },
           },
         },
       }),
     );
     const statuses = await readClientRegistrationStatuses(
       home,
-      "/current/rea",
+      "/current/magnt",
       { platform: HOST_PLATFORM.platform },
     );
     expect(statuses).toContainEqual(
       expect.objectContaining({
         client: "lm_studio",
         state: "invalid",
-        remediation: expect.stringContaining("REA_MCP_INPUT_SCHEMA_PROFILE"),
+        remediation: expect.stringContaining("MAGNT_MCP_INPUT_SCHEMA_PROFILE"),
       }),
     );
   });
@@ -204,10 +204,10 @@ describe("client registration environment validation", () => {
       join(home, ".cursor/mcp.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: "npx",
             args: ["-y", PRODUCT_IDENTITY.registrationPackageSpecifier, "mcp"],
-            env: { REA_MCP_TOOL_FAMILIES: "session,typo" },
+            env: { MAGNT_MCP_TOOL_FAMILIES: "session,typo" },
           },
         },
       }),
@@ -215,7 +215,7 @@ describe("client registration environment validation", () => {
 
     const statuses = await readClientRegistrationStatuses(
       home,
-      "/current/rea",
+      "/current/magnt",
       { platform: HOST_PLATFORM.platform },
     );
 
@@ -224,7 +224,7 @@ describe("client registration environment validation", () => {
         client: "cursor",
         state: "invalid",
         command: [],
-        remediation: expect.stringContaining("REA_MCP_TOOL_FAMILIES"),
+        remediation: expect.stringContaining("MAGNT_MCP_TOOL_FAMILIES"),
       }),
     ]);
   });
@@ -241,23 +241,23 @@ describe("client registration environment validation", () => {
     };
     await writeFile(
       join(home, ".cursor/mcp.json"),
-      JSON.stringify({ mcpServers: { rea: entry } }),
+      JSON.stringify({ mcpServers: { magnt: entry } }),
     );
     for (const path of [".lmstudio/mcp.json", ".kimi-code/mcp.json"])
       await writeFile(
         join(home, path),
-        JSON.stringify({ mcpServers: { rea: entry } }),
+        JSON.stringify({ mcpServers: { magnt: entry } }),
       );
     await writeFile(
       join(home, ".codex/config.toml"),
-      `[mcp_servers.rea]\ncommand = "npx"\nargs = ["-y", "${PRODUCT_IDENTITY.registrationPackageSpecifier}", "mcp"]\n`,
+      `[mcp_servers.magnt]\ncommand = "npx"\nargs = ["-y", "${PRODUCT_IDENTITY.registrationPackageSpecifier}", "mcp"]\n`,
     );
     const resolveProviderRequestBudget = async () =>
       err(new ConfigurationError("budget unavailable"));
 
     const statuses = await readClientRegistrationStatuses(
       home,
-      "/current/rea",
+      "/current/magnt",
       { platform: HOST_PLATFORM.platform, resolveProviderRequestBudget },
     );
 
@@ -280,11 +280,11 @@ describe("client registration launcher identity", () => {
     await mkdir(join(home, ".codex"));
     await writeFile(
       join(home, ".codex", "config.toml"),
-      '[mcp_servers.rea]\ncommand = "npx"\nargs = ["-y", "rea-agents", "mcp"]\nstartup_timeout_sec = 30\ntool_timeout_sec = 450\n',
+      '[mcp_servers.magnt]\ncommand = "npx"\nargs = ["-y", "magnt", "mcp"]\nstartup_timeout_sec = 30\ntool_timeout_sec = 450\n',
     );
     await writeFile(
       join(home, ".claude.json"),
-      '{"mcpServers":{"rea":{"command":"bunx","args":["rea-agents","mcp"]}}}',
+      '{"mcpServers":{"magnt":{"command":"bunx","args":["magnt","mcp"]}}}',
     );
 
     const statuses = await readClientRegistrationStatuses(home, undefined, {
@@ -293,19 +293,19 @@ describe("client registration launcher identity", () => {
     expect(statuses).toEqual([
       expect.objectContaining({
         client: "claude_code",
-        command: ["bunx", "rea-agents", "mcp"],
+        command: ["bunx", "magnt", "mcp"],
         command_identity: "owned",
-        package_reference: "rea-agents",
+        package_reference: "magnt",
         state: "stale",
         remediation: expect.stringContaining(
-          "rea setup to refresh this registration",
+          "magnt setup to refresh this registration",
         ),
       }),
       expect.objectContaining({
         client: "codex",
-        command: ["npx", "-y", "rea-agents", "mcp"],
+        command: ["npx", "-y", "magnt", "mcp"],
         command_identity: "owned",
-        package_reference: "rea-agents",
+        package_reference: "magnt",
         state: "stale",
       }),
     ]);
@@ -314,10 +314,10 @@ describe("client registration launcher identity", () => {
   it("preserves direct command identity as unknown when the current entrypoint is absent", async () => {
     const home = await createTestTempDirectory("rea-registration-unknown-");
     await mkdir(join(home, ".cursor"));
-    const command = ["/opt/rea/bin/rea", "mcp"];
+    const command = ["/opt/magnt/bin/magnt", "mcp"];
     const config = join(home, ".cursor/mcp.json");
     const original = JSON.stringify({
-      mcpServers: { rea: { command: command[0], args: [command[1]] } },
+      mcpServers: { magnt: { command: command[0], args: [command[1]] } },
     });
     await writeFile(config, original);
 
@@ -345,20 +345,20 @@ describe("client registration launcher identity", () => {
     expect(await readFile(config, "utf8")).toBe(original);
   });
 
-  it("does not use the REA process cwd to resolve a client's relative launcher path", async () => {
+  it("does not use the magnt process cwd to resolve a client's relative launcher path", async () => {
     const home = await createTestTempDirectory("rea-registration-relative-");
     await mkdir(join(home, ".cursor"));
-    const currentEntry = resolve("./rea.mjs");
+    const currentEntry = resolve("./magnt.mjs");
     const configPath = join(home, ".cursor/mcp.json");
     const registration = (
       scriptPath: string,
       executable = process.execPath,
     ) => ({
       mcpServers: {
-        rea: { command: executable, args: [scriptPath, "mcp"] },
+        magnt: { command: executable, args: [scriptPath, "mcp"] },
       },
     });
-    await writeFile(configPath, JSON.stringify(registration("./rea.mjs")));
+    await writeFile(configPath, JSON.stringify(registration("./magnt.mjs")));
 
     const [relativeStatus] = await readClientRegistrationStatuses(
       home,
@@ -366,7 +366,7 @@ describe("client registration launcher identity", () => {
       { platform: HOST_PLATFORM.platform },
     );
     expect(relativeStatus).toMatchObject({
-      command: [process.execPath, "./rea.mjs", "mcp"],
+      command: [process.execPath, "./magnt.mjs", "mcp"],
       state: "unknown",
     });
 
@@ -409,11 +409,11 @@ describe("client registration package version identity", () => {
         "rea-registration-version-drift-",
       );
       await mkdir(join(home, ".codex"));
-      const reference = `rea-agents@${version}`;
+      const reference = `magnt@${version}`;
       const command = ["npx", "-y", reference, "mcp"];
       await writeFile(
         join(home, ".codex/config.toml"),
-        `[mcp_servers.rea]\ncommand = "${command[0]}"\nargs = ["${command[1]}", "${command[2]}", "${command[3]}"]\n`,
+        `[mcp_servers.magnt]\ncommand = "${command[0]}"\nargs = ["${command[1]}", "${command[2]}", "${command[3]}"]\n`,
       );
 
       const [status] = await readClientRegistrationStatuses(home, undefined, {
@@ -431,19 +431,19 @@ describe("client registration package version identity", () => {
       });
       if (reportsDrift) {
         expect(status?.remediation).toContain(
-          `current REA CLI package is ${PRODUCT_IDENTITY.packageVersion}`,
+          `current magnt CLI package is ${PRODUCT_IDENTITY.packageVersion}`,
         );
         expect(status?.remediation).toContain(
           "does not resolve package-runner",
         );
-        expect(status?.remediation).toContain("rea setup --client codex");
+        expect(status?.remediation).toContain("magnt setup --client codex");
       } else {
-        expect(status?.remediation).not.toContain("current REA CLI package");
+        expect(status?.remediation).not.toContain("current magnt CLI package");
         expect(status?.remediation).not.toContain(
           "does not resolve package-runner",
         );
       }
-      expect(status?.remediation).toContain("rea setup");
+      expect(status?.remediation).toContain("magnt setup");
     },
   );
 });
@@ -456,11 +456,11 @@ describe("commandcode registration status", () => {
     await mkdir(join(home, ".commandcode"));
     await writeFile(
       join(home, ".commandcode/mcp.json"),
-      JSON.stringify({ mcpServers: { rea: registration } }),
+      JSON.stringify({ mcpServers: { magnt: registration } }),
     );
   };
 
-  const entry = resolve("scripts/rea.mjs");
+  const entry = resolve("scripts/magnt.mjs");
   const ownedArgs = (): readonly string[] => [entry, "mcp"];
 
   it.each([
@@ -537,7 +537,7 @@ describe("commandcode registration status", () => {
 it("reports activation using only the key each client honors", async () => {
   const home = await createTestTempDirectory("rea-registration-activation-");
   const platform = HOST_PLATFORM.platform;
-  const entry = resolve("scripts/rea.mjs");
+  const entry = resolve("scripts/magnt.mjs");
   const launcher = { command: process.execPath, args: [entry, "mcp"] };
   const codex = join(home, ".codex", "config.toml");
   const kimi = join(home, ".kimi-code", "mcp.json");
@@ -556,15 +556,15 @@ it("reports activation using only the key each client honors", async () => {
     const disabled = expected === "disabled";
     await writeFile(
       codex,
-      `[mcp_servers.rea]\ncommand = ${JSON.stringify(launcher.command)}\nargs = ${JSON.stringify(launcher.args)}\nstartup_timeout_sec = 30\ntool_timeout_sec = 450\n${disabled ? "enabled = false" : "disabled = true"}\n`,
+      `[mcp_servers.magnt]\ncommand = ${JSON.stringify(launcher.command)}\nargs = ${JSON.stringify(launcher.args)}\nstartup_timeout_sec = 30\ntool_timeout_sec = 450\n${disabled ? "enabled = false" : "disabled = true"}\n`,
     );
     await writeFile(
       kimi,
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             ...launcher,
-            env: { REA_MCP_INPUT_SCHEMA_PROFILE: "compact" },
+            env: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" },
             startupTimeoutMs: 30_000,
             toolTimeoutMs: 450_000,
             ...(disabled ? { enabled: false } : { disabled: true }),
@@ -576,7 +576,7 @@ it("reports activation using only the key each client honors", async () => {
       devin,
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             ...launcher,
             ...(disabled ? { disabled: true } : { enabled: false }),
           },
@@ -645,7 +645,7 @@ describe("Ghidra multi-function deadline registration advice", () => {
       const entry = CURRENT_ENTRYPOINT_PATH;
       if (entry === undefined) throw new Error("missing current entrypoint");
       const configPath = join(home, ".codex/config.toml");
-      const original = `[mcp_servers.rea]\ncommand = ${JSON.stringify(process.execPath)}\nargs = [${JSON.stringify(entry)}, "mcp"]\nstartup_timeout_sec = 30\ntool_timeout_sec = ${timeout}\n[mcp_servers.rea.env]\nREA_ANALYSIS_PROVIDER = "${provider}"\nREA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS = "600"\n`;
+      const original = `[mcp_servers.magnt]\ncommand = ${JSON.stringify(process.execPath)}\nargs = [${JSON.stringify(entry)}, "mcp"]\nstartup_timeout_sec = 30\ntool_timeout_sec = ${timeout}\n[mcp_servers.magnt.env]\nMAGNT_ANALYSIS_PROVIDER = "${provider}"\nMAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS = "600"\n`;
       await writeFile(configPath, original);
       const [status] = await readClientRegistrationStatuses(home, entry, {
         platform: HOST_PLATFORM.platform,
@@ -657,7 +657,7 @@ describe("Ghidra multi-function deadline registration advice", () => {
       });
       if (raisedTo !== undefined)
         expect(status?.advisory).toContain(
-          `The configured tool_timeout_sec (${String(timeout)} seconds) is shorter than the ${String(raisedTo)} seconds REA recommends: its known provider allowance (930000 ms) plus 120 seconds of operation headroom. Setup writes tool_timeout_sec = ${String(raisedTo)}; it never lowers a longer value.`,
+          `The configured tool_timeout_sec (${String(timeout)} seconds) is shorter than the ${String(raisedTo)} seconds magnt recommends: its known provider allowance (930000 ms) plus 120 seconds of operation headroom. Setup writes tool_timeout_sec = ${String(raisedTo)}; it never lowers a longer value.`,
         );
       if (hasBatchScope) {
         expect(status?.advisory).toContain("single-decompile estimate");
@@ -679,21 +679,21 @@ describe("Ghidra multi-function deadline registration advice", () => {
         expect(configured).toMatchObject({ status: "unchanged" });
         expect(await readFile(configPath, "utf8")).toBe(original);
         await expect(
-          readFile(`${configPath}.rea.backup`),
+          readFile(`${configPath}.magnt.backup`),
         ).rejects.toMatchObject({ code: "ENOENT" });
         return;
       }
       expect(configured).toMatchObject({ status: "configured" });
       expect(parseToml(await readFile(configPath, "utf8")).mcp_servers).toEqual(
         {
-          rea: {
+          magnt: {
             command: process.execPath,
             args: [entry, "mcp"],
             startup_timeout_sec: 30,
             tool_timeout_sec: raisedTo,
             env: {
-              REA_ANALYSIS_PROVIDER: provider,
-              REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "600",
+              MAGNT_ANALYSIS_PROVIDER: provider,
+              MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "600",
             },
           },
         },
@@ -710,13 +710,13 @@ describe("Ghidra multi-function deadline registration advice", () => {
 describe("launcher and timeout policy", () => {
   it("keeps longer caller deadlines aligned and distinguishes direct launch and Grok disablement", async () => {
     const home = await createTestTempDirectory("rea-registration-timeouts-");
-    const entry = resolve("scripts/rea.mjs");
+    const entry = resolve("scripts/magnt.mjs");
     const codex = join(home, ".codex", "config.toml");
     const grok = join(home, ".grok", "config.toml");
     await mkdir(dirname(codex));
     await mkdir(dirname(grok));
     const command = `command = ${JSON.stringify(process.execPath)}\nargs = [${JSON.stringify(entry)}, "mcp"]\n`;
-    const prefix = "[mcp_servers.rea]\n";
+    const prefix = "[mcp_servers.magnt]\n";
     const timeouts = "startup_timeout_sec = 45\ntool_timeout_sec = 4500\n";
     const grokRegistration = `${prefix}${command}startup_timeout_sec = 90\n`;
     const read = () =>
@@ -744,7 +744,7 @@ describe("launcher and timeout policy", () => {
     );
     await writeFile(
       grok,
-      `disabled_mcp_servers = ["rea"]\n${grokRegistration}`,
+      `disabled_mcp_servers = ["magnt"]\n${grokRegistration}`,
     );
     expect(await read()).toMatchObject([
       {
@@ -754,7 +754,7 @@ describe("launcher and timeout policy", () => {
           command: [entry, "mcp"],
           command_identity: "owned",
           state: "stale",
-          remediation: expect.stringContaining("rea setup"),
+          remediation: expect.stringContaining("magnt setup"),
         },
       },
       {
@@ -769,12 +769,12 @@ describe("launcher and timeout policy", () => {
     async ({ tools }) => {
       const home = await createTestTempDirectory("rea-node-copilot-");
       await mkdir(join(home, ".copilot"));
-      const entry = resolve("scripts/rea.mjs");
+      const entry = resolve("scripts/magnt.mjs");
       await writeFile(
         join(home, ".copilot/mcp-config.json"),
         JSON.stringify({
           mcpServers: {
-            rea: {
+            magnt: {
               type: "stdio",
               command: process.execPath,
               args: [entry, "mcp"],
@@ -804,14 +804,18 @@ it("inspects the explicitly selected client even when discovery cannot probe it"
 
   const discovered = await readClientRegistrationStatuses(
     home,
-    "/current/rea",
+    "/current/magnt",
     options,
   );
   expect(discovered.map(({ client }) => client)).not.toContain("freebuff");
-  const selected = await readClientRegistrationStatuses(home, "/current/rea", {
-    ...options,
-    selectedClientIds: ["freebuff"],
-  });
+  const selected = await readClientRegistrationStatuses(
+    home,
+    "/current/magnt",
+    {
+      ...options,
+      selectedClientIds: ["freebuff"],
+    },
+  );
   expect(selected).toEqual([
     expect.objectContaining({
       client: "freebuff",
@@ -839,7 +843,7 @@ it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     await writeFile(
       target,
       JSON.stringify({
-        mcpServers: { rea: { command: "rea", args: ["mcp"] } },
+        mcpServers: { magnt: { command: "magnt", args: ["mcp"] } },
       }),
     );
     const path = join(home, ".claude.json");
@@ -848,7 +852,7 @@ it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     try {
       const statuses = await readClientRegistrationStatuses(
         home,
-        "/current/rea",
+        "/current/magnt",
         { platform: HOST_PLATFORM.platform },
       );
       expect(
@@ -861,7 +865,7 @@ it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
       });
       expect(
         (
-          await existingMaintenanceScope(home, "/current/rea", process.env, {
+          await existingMaintenanceScope(home, "/current/magnt", process.env, {
             platform: HOST_PLATFORM.platform,
           })
         ).clients,
@@ -886,7 +890,7 @@ it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     try {
       const statuses = await readClientRegistrationStatuses(
         home,
-        "/current/rea",
+        "/current/magnt",
         { platform: HOST_PLATFORM.platform },
       );
       expect(
@@ -938,12 +942,18 @@ it("reports an unresolved client location as unknown and still inspects other cl
   const home = await createTestTempDirectory("rea-registration-unknown-path-");
   await writeFile(
     join(home, ".claude.json"),
-    JSON.stringify({ mcpServers: { rea: { command: "/old/rea", args: [] } } }),
+    JSON.stringify({
+      mcpServers: { magnt: { command: "/old/magnt", args: [] } },
+    }),
   );
-  const statuses = await readClientRegistrationStatuses(home, "/current/rea", {
-    platform: HOST_PLATFORM.platform,
-    environment: { MCPORTER_CONFIG: "config/mcporter.json" },
-  });
+  const statuses = await readClientRegistrationStatuses(
+    home,
+    "/current/magnt",
+    {
+      platform: HOST_PLATFORM.platform,
+      environment: { MCPORTER_CONFIG: "config/mcporter.json" },
+    },
+  );
   expect(statuses.find(({ client }) => client === "mcporter")).toEqual({
     client: "mcporter",
     config_path: "config/mcporter.json",

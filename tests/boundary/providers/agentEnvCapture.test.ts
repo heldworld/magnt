@@ -15,8 +15,8 @@ describe("agentenv capture launch", () => {
     const capture = join(root, "capture");
     await mkdir(bin);
     await mkdir(work);
-    await writeFile(join(bin, "rea"), "#!/bin/sh\nexit 0\n");
-    await chmod(join(bin, "rea"), 0o755);
+    await writeFile(join(bin, "magnt"), "#!/bin/sh\nexit 0\n");
+    await chmod(join(bin, "magnt"), 0o755);
     const script = `
 import importlib.util, json, os, sys
 spec = importlib.util.spec_from_file_location("capture", sys.argv[1])

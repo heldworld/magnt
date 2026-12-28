@@ -91,7 +91,7 @@ describe("environment build heap headroom", () => {
     starveHeap();
     let stdout = "";
     try {
-      await createCli({ REA_LOG_LEVEL: "silent" }).serve(
+      await createCli({ MAGNT_LOG_LEVEL: "silent" }).serve(
         ["environment-build", har, join(root, "built"), "--json"],
         {
           env: {},

@@ -111,7 +111,7 @@ cliTest(
   async ({ cli }) => {
     const root = await createTestTempDirectory("rea-android-boot-refusals-");
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
     });
     try {
       for (const fixture of androidBootImageRefusals()) {

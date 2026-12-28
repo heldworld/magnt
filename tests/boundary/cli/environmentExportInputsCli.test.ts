@@ -38,9 +38,9 @@ for (const role of ["manifest", "evidence"] as const) {
         arguments: environmentExportArguments(files, directory),
         environment: {
           NODE_OPTIONS: `--import=${probe} --max-old-space-size=256`,
-          REA_TEST_EXPORT_INPUT: input,
-          REA_TEST_EXPORT_READ_MARKER: marker,
-          REA_TEST_EXPORT_READ_ACTION: "append",
+          MAGNT_TEST_EXPORT_INPUT: input,
+          MAGNT_TEST_EXPORT_READ_MARKER: marker,
+          MAGNT_TEST_EXPORT_READ_ACTION: "append",
         },
       });
       expect(await readFile(marker, "utf8")).toBe("read");
@@ -103,9 +103,9 @@ cliTest(
         arguments: environmentExportArguments(files, directory),
         environment: {
           NODE_OPTIONS: `--import=${probe} --max-old-space-size=256`,
-          REA_TEST_EXPORT_INPUT: files.manifestPath,
-          REA_TEST_EXPORT_READ_MARKER: marker,
-          REA_TEST_EXPORT_READ_ACTION: "record",
+          MAGNT_TEST_EXPORT_INPUT: files.manifestPath,
+          MAGNT_TEST_EXPORT_READ_MARKER: marker,
+          MAGNT_TEST_EXPORT_READ_ACTION: "record",
         },
       });
       expect(result.exitCode, result.stderr).toBe(1);
@@ -154,9 +154,9 @@ cliTest(
       ),
       environment: {
         NODE_OPTIONS: `--import=${probe} --max-old-space-size=256`,
-        REA_TEST_EXPORT_INPUT: tarball,
-        REA_TEST_EXPORT_READ_MARKER: marker,
-        REA_TEST_EXPORT_READ_ACTION: "fail-copy",
+        MAGNT_TEST_EXPORT_INPUT: tarball,
+        MAGNT_TEST_EXPORT_READ_MARKER: marker,
+        MAGNT_TEST_EXPORT_READ_ACTION: "fail-copy",
       },
     });
     expect(await readFile(marker, "utf8")).toBe("copy");

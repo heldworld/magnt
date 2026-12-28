@@ -11,7 +11,7 @@ import {
 } from "./lib/real-hopper-assertions.mjs";
 import { HOPPER_PROVIDER_IDENTITY } from "../dist/hopper/HopperProviderMetadata.js";
 import { HOPPER_TARGET_LEASE_DIRECTORY } from "../dist/process/HopperLease.js";
-import { REA_WORKFLOW_PROVIDER } from "../dist/domain/investigationProviders.js";
+import { MAGNT_WORKFLOW_PROVIDER } from "../dist/domain/investigationProviders.js";
 import { loadRealHopperFixtureTargets } from "./lib/real-hopper-fixture.mjs";
 import { verifyHopperStringObjects } from "./lib/real-hopper-search.mjs";
 import {
@@ -78,7 +78,7 @@ try {
       parsed.some((value) => typeof value !== "string")
     )
       throw new Error(
-        "REA_VERIFY_SERVER_ARGS_JSON must encode string arguments",
+        "MAGNT_VERIFY_SERVER_ARGS_JSON must encode string arguments",
       );
     return parsed;
   };
@@ -252,7 +252,7 @@ try {
   };
 
   const fixtureManifestPath =
-    process.env.REA_HOPPER_CONFORMANCE_MANIFEST_PATH ??
+    process.env.MAGNT_HOPPER_CONFORMANCE_MANIFEST_PATH ??
     "build/conformance/manifest.json";
   const fixtureTargets =
     await loadRealHopperFixtureTargets(fixtureManifestPath);
@@ -262,16 +262,16 @@ try {
   const targetHashA = fixtureTargets.primary.sha256;
   const targetHashB = fixtureTargets.secondary.sha256;
   const serverEnvironment = { ...process.env };
-  serverEnvironment.REA_ANALYSIS_PROVIDER = "auto";
+  serverEnvironment.MAGNT_ANALYSIS_PROVIDER = "auto";
   delete serverEnvironment.HOPPER_TARGET_PATH;
   delete serverEnvironment.HOPPER_SECOND_TARGET_PATH;
-  delete serverEnvironment.REA_VERIFY_SERVER_COMMAND;
-  delete serverEnvironment.REA_VERIFY_SERVER_ARGS_JSON;
+  delete serverEnvironment.MAGNT_VERIFY_SERVER_COMMAND;
+  delete serverEnvironment.MAGNT_VERIFY_SERVER_ARGS_JSON;
 
   const serverCommand =
-    process.env.REA_VERIFY_SERVER_COMMAND ?? process.execPath;
+    process.env.MAGNT_VERIFY_SERVER_COMMAND ?? process.execPath;
   const serverArgs = parseServerArgs(
-    process.env.REA_VERIFY_SERVER_ARGS_JSON ?? '["dist/main.js"]',
+    process.env.MAGNT_VERIFY_SERVER_ARGS_JSON ?? '["dist/main.js"]',
   );
 
   const transport = new StdioClientTransport({
@@ -370,7 +370,7 @@ try {
       HOPPER_PROVIDER_IDENTITY.id,
     );
     requireWorkflowEvidenceProvider(overview, "binary_overview", {
-      workflowProviderId: REA_WORKFLOW_PROVIDER.id,
+      workflowProviderId: MAGNT_WORKFLOW_PROVIDER.id,
       upstreamProviderId: HOPPER_PROVIDER_IDENTITY.id,
     });
     const segments = await client.callTool(
@@ -516,9 +516,9 @@ try {
       await call("open_binary", { path: fixtureTargets.unicode.path });
       terminalInstructions = await verifyHopperTerminalInstructions(call);
       unicodeStrings = await verifyHopperStringObjects(call, [
-        { value: "REA_UTF16_é_😀", encoding: "utf-16-le" },
+        { value: "MAGNT_UTF16_é_😀", encoding: "utf-16-le" },
         {
-          value: 'REA_UTF16_ESCAPED_é_"\\line\nend\t\r',
+          value: 'MAGNT_UTF16_ESCAPED_é_"\\line\nend\t\r',
           encoding: "utf-16-le",
         },
         { value: "\nREA_UTF16_LEADING_é", encoding: "utf-16-le" },

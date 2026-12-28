@@ -295,7 +295,7 @@ const insufficientHeap = (
       path,
       reportedLimitContext: { input_path: path, json_bytes: jsonBytes },
       measuredExhaustion: true,
-      remediationAction: `${NARROW_OUTPUT_SELECTION} Or restart REA with a larger --max-old-space-size and retry.`,
+      remediationAction: `${NARROW_OUTPUT_SELECTION} Or restart magnt with a larger --max-old-space-size and retry.`,
     },
   );
 

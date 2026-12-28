@@ -98,10 +98,12 @@ const missing = (cause: unknown): boolean => {
 };
 const failure = (directory: string, reason: string, cause?: unknown) =>
   new ConfigurationError(
-    `Ghidra checkpoint at ${JSON.stringify(directory)}: ${reason}. Preserve this directory; correct its contents or select a new REA_GHIDRA_CHECKPOINT_DIR, then reopen the target.`,
+    `Ghidra checkpoint at ${JSON.stringify(directory)}: ${reason}. Preserve this directory; correct its contents or select a new MAGNT_GHIDRA_CHECKPOINT_DIR, then reopen the target.`,
     {
       cause,
-      settings: [{ setting: "REA_GHIDRA_CHECKPOINT_DIR", constraint: reason }],
+      settings: [
+        { setting: "MAGNT_GHIDRA_CHECKPOINT_DIR", constraint: reason },
+      ],
     },
   );
 
@@ -116,8 +118,8 @@ export class GhidraCheckpointBusyError extends Error {
   ) {
     const holder =
       owner === undefined
-        ? "another REA session"
-        : `another REA session (run ${owner.runId}, process ${String(owner.processId)})`;
+        ? "another magnt session"
+        : `another magnt session (run ${owner.runId}, process ${String(owner.processId)})`;
     super(
       `Ghidra checkpoint at ${JSON.stringify(directory)} is being saved by ${holder}, and that save did not finish within this session's save wait: ${ghidraCheckpointSaveWaitFacts(wait)}`,
     );
@@ -134,8 +136,8 @@ export class GhidraCheckpointSupersededError extends Error {
   ) {
     super(
       stage === "restore"
-        ? `Ghidra checkpoint at ${JSON.stringify(directory)} changed after this session selected it, normally because another REA session saved Program edits; reopen the target to restore the current checkpoint`
-        : `Ghidra checkpoint at ${JSON.stringify(directory)} changed after this session restored it, normally because another REA session saved Program edits first; this session's Program edits were not saved and the current checkpoint is unchanged. Closing the target again discards them; reopen the target and reapply them to the current checkpoint`,
+        ? `Ghidra checkpoint at ${JSON.stringify(directory)} changed after this session selected it, normally because another magnt session saved Program edits; reopen the target to restore the current checkpoint`
+        : `Ghidra checkpoint at ${JSON.stringify(directory)} changed after this session restored it, normally because another magnt session saved Program edits first; this session's Program edits were not saved and the current checkpoint is unchanged. Closing the target again discards them; reopen the target and reapply them to the current checkpoint`,
     );
     this.name = "GhidraCheckpointSupersededError";
     this.refusesEdits = stage === "save";

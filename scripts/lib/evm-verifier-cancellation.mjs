@@ -55,11 +55,11 @@ export async function createEvmVerifierGate(root, environment) {
   const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'";
   await writeFile(
     limiter,
-    `#!/bin/sh\nexport NODE_OPTIONS=${quote("--import=" + pathToFileURL(preload).href)}\nexec ${quote(environment.REA_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit")} "$@"\n`,
+    `#!/bin/sh\nexport NODE_OPTIONS=${quote("--import=" + pathToFileURL(preload).href)}\nexec ${quote(environment.MAGNT_EVM_PRLIMIT_COMMAND ?? "/usr/bin/prlimit")} "$@"\n`,
     { flag: "wx", mode: 0o700 },
   );
   return {
-    environment: { ...environment, REA_EVM_PRLIMIT_COMMAND: limiter },
+    environment: { ...environment, MAGNT_EVM_PRLIMIT_COMMAND: limiter },
     release: () => rm(armed),
   };
 }
@@ -74,7 +74,7 @@ export async function withEvmVerifierCli(
     command: process.execPath,
     arguments: arguments_,
     hostEnvironment: environment,
-    runId: environment.REA_PROCESS_RUN_ID,
+    runId: environment.MAGNT_PROCESS_RUN_ID,
   });
   const owner = new ProviderProcessSupervisor(
     {

@@ -323,7 +323,7 @@ const emptyReferenceCaveat = (
 };
 
 const GHIDRA_PROFILE_CONFLICT_REMEDIATION =
-  "Reopen the target with open_binary after calling close_binary and resolving any cleanup failure, or rerun the CLI command, so REA resolves a fresh Ghidra analysis profile from the current configuration and target. Repeating the request against the committed profile is not expected to succeed.";
+  "Reopen the target with open_binary after calling close_binary and resolving any cleanup failure, or rerun the CLI command, so magnt resolves a fresh Ghidra analysis profile from the current configuration and target. Repeating the request against the committed profile is not expected to succeed.";
 
 const ghidraProfileConflict = (
   operation: string,
@@ -408,7 +408,7 @@ export const createGhidraProviderClient = (input: {
     return err(
       ghidraProfileConflict(
         "open_binary",
-        "Resolve REA_GHIDRA_CHECKPOINT_DIR into the analysis profile before opening the session.",
+        "Resolve MAGNT_GHIDRA_CHECKPOINT_DIR into the analysis profile before opening the session.",
       ),
     );
   const psp = isGhidraPspTarget(target);
@@ -612,7 +612,7 @@ export const createGhidraProviderClient = (input: {
     return err(
       ghidraProfileConflict(
         "open_binary",
-        "Resolve REA_GHIDRA_SEED_FILE into an analysis profile before opening the session.",
+        "Resolve MAGNT_GHIDRA_SEED_FILE into an analysis profile before opening the session.",
       ),
     );
   const seeds = seedProfile.data;
@@ -637,7 +637,7 @@ export const createGhidraProviderClient = (input: {
     return err(
       ghidraProfileConflict(
         "open_binary",
-        `The committed profile pins its import language, ${pinnedLanguage.languageId}; REA_GHIDRA_LANGUAGE_ID/REA_GHIDRA_COMPILER_SPEC_ID cannot be combined with it. Reopen the target without the override.`,
+        `The committed profile pins its import language, ${pinnedLanguage.languageId}; MAGNT_GHIDRA_LANGUAGE_ID/MAGNT_GHIDRA_COMPILER_SPEC_ID cannot be combined with it. Reopen the target without the override.`,
       ),
     );
   const mipsProfileMismatch = ghidraMipsProfileMismatchReason(
@@ -662,7 +662,7 @@ export const createGhidraProviderClient = (input: {
     return err(
       ghidraProfileConflict(
         "open_binary",
-        "The committed analysis profile and REA_GHIDRA_LANGUAGE_ID/REA_GHIDRA_COMPILER_SPEC_ID differ, or another REA version resolved the profile; reopen the target to resolve a new profile.",
+        "The committed analysis profile and MAGNT_GHIDRA_LANGUAGE_ID/MAGNT_GHIDRA_COMPILER_SPEC_ID differ, or another magnt version resolved the profile; reopen the target to resolve a new profile.",
       ),
     );
   const importLanguage = parameterLanguage;
@@ -678,7 +678,7 @@ export const createGhidraProviderClient = (input: {
     return err(
       ghidraProfileConflict(
         "open_binary",
-        "The committed analysis profile and REA_GHIDRA_DISABLED_ANALYZERS differ; reopen the target to resolve a new profile.",
+        "The committed analysis profile and MAGNT_GHIDRA_DISABLED_ANALYZERS differ; reopen the target to resolve a new profile.",
       ),
     );
   const analyzerOptions = ghidraProfileAnalyzerOptions(
@@ -688,7 +688,7 @@ export const createGhidraProviderClient = (input: {
     return err(
       ghidraProfileConflict(
         "open_binary",
-        "The committed analysis profile and REA_GHIDRA_ANALYZER_OPTIONS differ; reopen the target to resolve a new profile.",
+        "The committed analysis profile and MAGNT_GHIDRA_ANALYZER_OPTIONS differ; reopen the target to resolve a new profile.",
       ),
     );
 
@@ -745,7 +745,7 @@ export const createGhidraProviderClient = (input: {
     ...(target.format === "gamecube-dol"
       ? [
           "GameCube DOL analysis maps the header's text and data sections at their load addresses; file bytes outside those sections (the 256-byte header and any padding) are not mapped.",
-          "The default language is stock Ghidra PowerPC:BE:32:default. Broadway-specific paired-single and Gekko instructions are not decoded unless REA_GHIDRA_LANGUAGE_ID selects an installed variant such as PowerPC:BE:32:Gekko_Broadway.",
+          "The default language is stock Ghidra PowerPC:BE:32:default. Broadway-specific paired-single and Gekko instructions are not decoded unless MAGNT_GHIDRA_LANGUAGE_ID selects an installed variant such as PowerPC:BE:32:Gekko_Broadway.",
           "BSS is mapped uninitialized only outside the data sections it overlaps. The DOL header is not an identification of the producing SDK, and no runtime initialization, OS, or hardware state is modeled.",
         ]
       : []),
@@ -800,7 +800,7 @@ export const createGhidraProviderClient = (input: {
       ? windowsP0Limitations
       : installation.platform === "darwin"
         ? [
-            "macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.",
+            "macOS sessions require a matching executable Ghidra native decompiler; magnt checks for it but does not build native components or change Gatekeeper quarantine state.",
           ]
         : [];
   if (input.signal.aborted)

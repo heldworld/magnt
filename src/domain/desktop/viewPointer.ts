@@ -214,7 +214,7 @@ const countSelectorMatches = (
  * Follow an RFC 6901 pointer through a view, where a segment applied to an
  * array may also be a selector: `[KEY=VALUE]` one or more times, naming the one
  * member whose string field KEY equals VALUE, with `@KEY` whose `attributes`
- * hold it, as REA's XML view keeps them, or with `>PATH` that holds it up to
+ * hold it, as magnt's XML view keeps them, or with `>PATH` that holds it up to
  * three steps inside: a child element KEY of that text, `KEY/SUB` a grandchild,
  * `KEY@ATTR` a child's attribute, or in a JSON record the string at those keys.
  * So `/root/children/[name=Object][@name=Hole]` is the `Object` element named

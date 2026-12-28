@@ -38,13 +38,13 @@ test.each([
         if (text.startsWith("noisy\n"))
           control.output(`too much output\0${marker}\0`);
         else if (text.startsWith("q\n")) setImmediate(() => control.exit());
-        else if (text.startsWith("!echo __REA_CLEANUP_SYNC_"))
+        else if (text.startsWith("!echo __MAGNT_CLEANUP_SYNC_"))
           control.output(`${marker}\0`);
         else if (text.startsWith("olj\n")) control.output(`[]\0${marker}\0`);
       },
     });
     const manager = createRizinTestManager(
-      { REA_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "8" },
+      { MAGNT_DEBUGGER_MAX_COMMAND_OUTPUT_BYTES: "8" },
       {
         spawnProcess: injected.spawnProcess,
         stopProcess: async (session) => {
@@ -137,7 +137,7 @@ test.each([
       ).toMatchObject({
         code: "invalid_request",
         message:
-          "No Rizin debug session has this session_id in this REA server.",
+          "No Rizin debug session has this session_id in this magnt server.",
       });
     } finally {
       await closeVerifierResources([

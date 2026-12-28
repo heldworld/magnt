@@ -93,7 +93,7 @@ export const readJimageHeader = async (
   if (majorVersion !== JIMAGE_MAJOR_VERSION)
     throw unsupportedArtifact(
       FORMAT,
-      `jimage version ${String(majorVersion)}.${String(minorVersion)} is not supported; REA reads major version ${String(JIMAGE_MAJOR_VERSION)}`,
+      `jimage version ${String(majorVersion)}.${String(minorVersion)} is not supported; magnt reads major version ${String(JIMAGE_MAJOR_VERSION)}`,
     );
   const tableLength = reader.u32(16);
   const locationsBytes = reader.u32(20);

@@ -92,7 +92,7 @@ it("checks escaped complete JSON against serialization capacity independently of
 });
 
 it.each(["inspect_analysis_view", "inspect_wasm_artifact"])(
-  "projects REA process heap recovery during %s",
+  "projects magnt process heap recovery during %s",
   (operation) => {
     const result = requireAuthenticationHeadroom(
       { result: "synthetic" },
@@ -111,7 +111,7 @@ it.each(["inspect_analysis_view", "inspect_wasm_artifact"])(
         retry_class: "change_first",
       });
       expect(error.remediation.action).toContain(
-        "heap headroom in the REA process",
+        "heap headroom in the magnt process",
       );
       expect(error.remediation.action).toContain(
         "--max-old-space-size=<MiB> on the Node command",

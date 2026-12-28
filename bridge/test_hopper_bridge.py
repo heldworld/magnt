@@ -446,7 +446,7 @@ class HopperBridgeAuthTest(unittest.TestCase):
 
     def serve(self, frames, *, expect_closed=False):
         bridge = load_bridge()
-        bridge["REA_TOKEN"] = self.TOKEN
+        bridge["MAGNT_TOKEN"] = self.TOKEN
         dispatched = []
         bridge["_dispatch"] = lambda method, params: dispatched.append(method) or {"ok": True}
         server_side, client_side = socket.socketpair()

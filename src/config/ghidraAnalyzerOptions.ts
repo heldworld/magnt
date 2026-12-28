@@ -43,7 +43,7 @@ const ghidraAnalyzerOptionsObjectSchema = z.record(
 );
 
 /**
- * Parse `REA_GHIDRA_ANALYZER_OPTIONS`, a JSON object keyed by exact Ghidra
+ * Parse `MAGNT_GHIDRA_ANALYZER_OPTIONS`, a JSON object keyed by exact Ghidra
  * analyzer name and then exact option name, for example
  * `{"Non-Returning Functions - Discovered":{"Repair Flow Damage":false}}`.
  * An object without options selects no override.

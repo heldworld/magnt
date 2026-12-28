@@ -80,8 +80,8 @@ try {
     "dist/android/JadxWorkspaceRoot.js",
     "dist/main.js",
     "dist/cli.js",
-    "scripts/rea-android-workspace-guardian.mjs",
-    "scripts/rea.mjs",
+    "scripts/magnt-android-workspace-guardian.mjs",
+    "scripts/magnt.mjs",
   ])
     if (!packagedPaths.has(required))
       throw new Error(`Windows package omitted ${required}`);
@@ -108,11 +108,11 @@ try {
     "node_modules",
     packageResult.name,
     "scripts",
-    "rea.mjs",
+    "magnt.mjs",
   );
   const environment = {
     ...process.env,
-    REA_ANALYSIS_PROVIDER: "auto",
+    MAGNT_ANALYSIS_PROVIDER: "auto",
   };
   timings.begin("cli_help");
   const help = await commands.exec(process.execPath, [entry, "--help"], {
@@ -206,10 +206,10 @@ try {
     const config = parseJsonc(text);
     const registration =
       id === "opencode"
-        ? config.mcp?.rea
+        ? config.mcp?.magnt
         : id === "vscode"
-          ? config.servers?.rea
-          : config.mcpServers?.rea;
+          ? config.servers?.magnt
+          : config.mcpServers?.magnt;
     const actualCommand =
       id === "opencode"
         ? registration?.command

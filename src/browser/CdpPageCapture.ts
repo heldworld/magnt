@@ -124,7 +124,7 @@ export const capturePage = async (
     allowedOrigins,
     limitations: [
       ...(context.discovery.limitations ?? []),
-      "Observation starts when REA attaches; prior network and console activity is unavailable.",
+      "Observation starts when magnt attaches; prior network and console activity is unavailable.",
       "Worker attachment flags describe any debugging client. Worker observations require proven page ownership or explicit selection and cover only events after attachment; short-lived workers may be absent from the inventory.",
       "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
       "Source maps are reported only as declarative URLs and are not fetched.",

@@ -25,7 +25,7 @@ it.skipIf(process.platform === "win32")(
     const apk = join(root, "probe.apk");
     await writeFile(apk, "apk-bytes");
     const provider = new ApktoolProvider({
-      environment: { REA_APKTOOL_COMMAND: fixture.command },
+      environment: { MAGNT_APKTOOL_COMMAND: fixture.command },
     });
     const started = performance.now();
     const pending = provider.execute({

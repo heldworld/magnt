@@ -21,7 +21,7 @@ const inspectCapture = async (
       "--json",
       ...extra,
     ],
-    environment: { REA_MITMDUMP_COMMAND: "" },
+    environment: { MAGNT_MITMDUMP_COMMAND: "" },
   });
   return { ok: result.exitCode === 0, stdout: result.stdout };
 };
@@ -467,7 +467,7 @@ cliTest(
     expect(missing.ok).toBe(false);
     expect(JSON.parse(missing.stdout)).toMatchObject({
       category: "unsupported_provider",
-      message: expect.stringContaining("REA_MITMDUMP_COMMAND"),
+      message: expect.stringContaining("MAGNT_MITMDUMP_COMMAND"),
     });
   },
 );

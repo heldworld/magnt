@@ -1,4 +1,4 @@
-# REA website
+# magnt website
 
 > A good website is like a good paper: easy to follow, clear and concise, with a clean, refined presentation.
 >
@@ -26,7 +26,7 @@ visual system and review process. Read it before adding or revising a page.
 
 From the repository root, use the Node.js version pinned in `.nvmrc`.
 Preparing and checking the site uses the repository's locked YAML parser
-without building the REA package.
+without building the magnt package.
 
 ```sh
 python3 -m venv website/.venv
@@ -216,8 +216,8 @@ describe its recorded investigation; update them only when repeating that work.
 - `public/contributors/index.html`: one searchable, commit-ranked grid of GitHub contributors, with profile links and contribution guidance.
 - `public/guides/`: a guide hub and native, JavaScript/Electron and browser examples.
 - `public/guides/what-is-reverse-engineering/index.html`: a plain-English explanation of reverse engineering, its uses, methods and legal caveats.
-- `public/guides/reverse-engineering-with-ai/index.html`: how an AI agent reverse engineers software with REA, how to check its answers, limits and setup.
-- `public/guides/ghidra-ida-ai-agent/index.html`: connecting a coding agent to Ghidra or IDA through REA, with setup commands and safety boundaries.
+- `public/guides/reverse-engineering-with-ai/index.html`: how an AI agent reverse engineers software with magnt, how to check its answers, limits and setup.
+- `public/guides/ghidra-ida-ai-agent/index.html`: connecting a coding agent to Ghidra or IDA through magnt, with setup commands and safety boundaries.
 - `public/guides/rl-environments/index.html`: recording a web app, exporting a runnable environment, and adding tasks and reward checks.
 - `public/examples/`: downloadable Electron source and an interactive Notes browser app.
 - `public/assets/`: shared styles, interactions, favicon and explanatory figures.
@@ -229,7 +229,7 @@ root and a GitHub Pages project path such as `/rea/`.
 
 Add `?contributor=USERNAME` to a Contributors page URL to open the directory
 with that search applied. For example, use
-<https://rea.tools/contributors/?contributor=vincentkoc>. The shared filter is kept when switching the page language.
+<https://heldworld.github.io/rea/contributors/?contributor=vincentkoc>. The shared filter is kept when switching the page language.
 Visitors can edit or clear the filter without changing the link. The query
 works on localized editions and when previewing under `/rea/`.
 
@@ -265,11 +265,11 @@ and open pull requests so CI starts on them. Without it, the workflow uses
 
 ## Search and sharing metadata
 
-`https://rea.tools/` is the preferred public origin. Each content page has one
-absolute canonical URL for its own route, including its trailing slash. The
-same HTML on GitHub Pages points to the corresponding rea.tools page. Ordinary
-navigation and asset references remain relative so both hosts and local previews
-keep working.
+`https://heldworld.github.io/rea/` is the preferred public origin. Each content page has one
+absolute canonical URL for its own route, including its trailing slash. `SITE_ORIGIN` in `scripts/website.py` sets
+that address; after changing it, also change `public/robots.txt`,
+`public/_headers` and run `sync`. Ordinary navigation and asset references remain
+relative so every host and local previews keep working.
 
 Maintain a descriptive `<title>` and a short meta description in each page's
 `<head>`, then run `sync`. The title names the page's subject; visible headings
@@ -280,7 +280,7 @@ writing standard as the page.
 
 `scripts/prepare-website.py` renders `public/` and the PO catalogs into `_site/`,
 then scans `_site/**/*.html` and generates `_site/sitemap.xml` with absolute
-rea.tools URLs. An `index.html` maps to its
+website URLs. An `index.html` maps to its
 directory route; other HTML filenames retain their extension. Pages with
 `noindex` or `none` in a head `robots` or `googlebot` meta directive are excluded.
 The two Notes example applications use `noindex`; their guides and the dinosaur
@@ -290,12 +290,10 @@ It is ignored by Git and regenerated before checks and publication.
 
 `public/robots.txt` allows crawling and names the canonical sitemap. Keep example
 applications crawlable so search engines can read their `noindex` directives.
-Cloudflare may prepend managed rules or comments to the served file; inspect the
-live response after publication. The mirrored `/rea/robots.txt` is not the
-hostname-root robots file for `morluto.github.io`; canonical HTML tags establish
-the mirror's preference.
+On GitHub Pages, `/rea/robots.txt` is not the hostname-root robots file that
+crawlers read; the canonical HTML tags still apply.
 
-The default card uses the original blue REA wordmark and the refined analysis panel. `SOCIAL_FIGURES` in `scripts/website.py` maps
+The default card uses the original blue magnt wordmark and the refined analysis panel. `SOCIAL_FIGURES` in `scripts/website.py` maps
 individual routes to their figures. The build renders 1200 × 630 PNGs for both
 hosts. Each language edition uses its own title and description and shares the
 same artwork for a given route. Open Graph, X Cards and Google structured data
@@ -314,13 +312,12 @@ python3 scripts/website.py check
 
 ### After publishing an SEO change
 
-1. Check the served `robots.txt`, `sitemap.xml`, HTML head and preview PNG at
-   rea.tools. Confirm that both hosts contain the same page-specific canonicals.
-2. In the domain's Google Search Console property, submit
-   `https://rea.tools/sitemap.xml`.
+1. Check the served `robots.txt`, `sitemap.xml`, HTML head and preview PNG on
+   the published site.
+2. In the website's Google Search Console property, submit
+   `https://heldworld.github.io/rea/sitemap.xml`.
 3. Inspect the homepage, a guide and a case study. Check crawl access, indexing
-   and Google's selected canonical; inspect a GitHub Pages URL as well if that
-   property is available. Track indexing and search performance there afterward.
+   and Google's selected canonical. Track indexing and search performance there afterward.
 
 These Search Console checks require the property owner's access. Local checks
 verify the website inputs; Google's indexing reports show how they were used.
@@ -353,7 +350,7 @@ package. Keep the core learning path inside the site. Source, issue and evidence
 reference links may point to the corresponding repositories.
 
 [evidence/guide-examples.md](evidence/guide-examples.md) records the published
-REA package, example digests and observed results behind the guides. The Notes
+magnt package, example digests and observed results behind the guides. The Notes
 Electron fixture is for static analysis; Electron is not a prerequisite for
 following that example. The separate Notes browser app runs in the local preview
 and constructs a CSV download after fetching its JSON data.
@@ -407,7 +404,7 @@ commit `a55dca27ec0a07018c1b2c95ae2be027f7d8c3c4`. Update those links and figure
 together when moving to another checkpoint. Case-study source excerpts come
 from the MIT-licensed DX-Ball reconstruction repository.
 
-The assembly excerpts were transcribed from the project's saved REA/Ghidra
+The assembly excerpts were transcribed from the project's saved magnt/Ghidra
 Evidence. [evidence/dx-ball-sound-pan.md](evidence/dx-ball-sound-pan.md) records
 their provenance and the scope of the validation claims. The original executable
 and complete private Evidence records are not website assets.
@@ -428,9 +425,9 @@ cases. The full Calculator manual/agent comparison is visible by default.
 Each example's supporting investigation flow and verification details are folded. Plain
 paragraphs introduce the cases without repeating goal and purpose panels.
 Three case-study previews lead to further investigations. The closing sections
-offer a guided first task and target-specific guides. FAQ, Discord and issue
+offer a guided first task and target-specific guides. FAQ and issue
 links each have their own line explaining their purpose.
-Every content page's header and footer link GitHub, Discord and X. The main
+Every content page's header and footer link GitHub. The main
 navigation contains Get started, Showcases, Blog, Guides and Contributors. FAQ
 is in the footer, and Contributors is also linked there. Utility controls use
 quiet borders with visible hover and keyboard focus states.
@@ -485,7 +482,7 @@ explanations based on findings.
 The general investigation and DX-Ball overview diagrams are maintained as SVG source. Initial layout references were
 created with the built-in image generation tool; [figures.md](figures.md) retains
 their prompts and the current asset notes. Figures provide an overview;
-REA requests, assembly and C remain selectable HTML text. On narrow
+magnt requests, assembly and C remain selectable HTML text. On narrow
 screens, the diagrams scroll horizontally and can also be opened at full size.
 The worked guides use semantic HTML flows that stack vertically on smaller
 screens. The Electron teaching example uses CommonJS, matching its preload
@@ -498,12 +495,12 @@ collapsed details. Only selected source details and generic
 example data belong on the site. Machine paths, account identifiers, local
 configuration, complete vendor bundles and raw captured results stay outside
 the website.
-[evidence/notion-clipboard.md](evidence/notion-clipboard.md) records the REA
+[evidence/notion-clipboard.md](evidence/notion-clipboard.md) records the magnt
 package version, selected findings, source anchors and module-probe scope.
 
 ## Aegis Android case study
 
-The Aegis case inspects the official 3.4.3 APK through REA 6.1.0. It follows
+The Aegis case inspects the official 3.4.3 APK through magnt 6.1.0. It follows
 the default login-code calculation from class search and display references to
 the time block, keyed hash and six-digit output. Selected decompiled Java is
 paired with a readable summary; the original app and excerpts are credited to
@@ -518,7 +515,7 @@ analysis-provider JAR remain official external downloads.
 
 ## TH04 case study
 
-The TH04 case inspects the original PC-98 DOS angle helper through REA 4.1.0.
+The TH04 case inspects the original PC-98 DOS angle helper through magnt 4.1.0.
 Its selected instructions are paired with readable C++ and a source SVG of
 fixed and aimed rings. [evidence/th04-bullet-ring.md](evidence/th04-bullet-ring.md)
 records the fresh load-image/function evidence and separately credited TH04
@@ -530,9 +527,9 @@ original game assets and executable bytes are not website downloads.
 The DownUnderCTF 2023 case follows the official `ms_flag_checker` handout from
 prompt references to checking functions, compressed masks, equations and an
 accepted flag. [evidence/ctf-masked-squares.md](evidence/ctf-masked-squares.md)
-records the REA analysis, extracted data and positive/negative process captures.
+records the magnt analysis, extracted data and positive/negative process captures.
 The downloadable `public/showcase/ctf/solve.py` uses Python and `z3-solver`;
-its constants come from REA's byte reads. The original executable stays in the
+its constants come from magnt's byte reads. The original executable stays in the
 organizers' repository and is linked from the page.
 
 The mask SVG is drawn from the seventh decoded mask. It selects zero-based
@@ -607,7 +604,7 @@ one small Worker (`worker.mjs`) for Markdown content negotiation and no frontend
 framework. Before a preview or deployment, Wrangler
 runs the Python scripts to build the language editions, prepare the example ZIP and verify the
 website. Node.js and Python 3 must be available; the commands below use a pinned
-Wrangler version without adding it to REA's package dependencies.
+Wrangler version without adding it to magnt's package dependencies.
 
 Cloudflare documents static-asset requests as free and unlimited, with no
 additional storage cost. See [billing and limitations](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
@@ -633,42 +630,21 @@ npx wrangler@4.149.0 deploy --cwd website --env ""
 ```
 
 This creates `rea-website-preview` at the `workers.dev` URL printed by Wrangler.
-It does not attach `rea.tools`. Check the homepage, a nested guide, case studies,
+Check the homepage, a nested guide, case studies,
 the Notes browser example and the Electron ZIP at that URL.
 
-### Connect rea.tools
+### Use your own domain
 
-Serving the custom hostname requires an
-[active Cloudflare zone](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
-When DNS is managed elsewhere:
+GitHub Pages and Cloudflare Workers can each serve a custom domain. For
+Cloudflare, see [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+and add a `routes` entry to the production environment in `wrangler.toml`. Then
+change `SITE_ORIGIN` as described in
+[Search and sharing metadata](#search-and-sharing-metadata).
 
-1. Add `rea.tools` to your Cloudflare account and choose the Free plan.
-2. Export or save the current DNS records. Review Cloudflare's imported records
-   against them, including subdomains, MX and TXT records for email and domain
-   verification; the automatic scan can miss records.
-3. If DNSSEC is enabled, follow Cloudflare's instructions to disable it at the
-   registrar before changing nameservers.
-4. At the domain registrar, replace the current nameservers with the two assigned
-   by Cloudflare. The domain can remain registered with the current registrar.
-5. Wait for Cloudflare to report the zone as Active. Re-enable DNSSEC through
-   Cloudflare afterward if required.
-
-See Cloudflare's [nameserver setup procedure](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/)
-for the complete migration steps. A CNAME to the preview's `workers.dev` hostname
-at the current DNS provider does not configure a Workers Custom Domain.
-
-The production environment creates or updates `rea-website`, attaches `rea.tools`, and lets Cloudflare
-manage its DNS record and HTTPS certificate. Deployment can succeed while the
-zone is pending; verify public HTTPS after activation and certificate issuance.
-An existing CNAME at `rea.tools`
-must be resolved before adding the Custom Domain. The production Worker also
-retains its `workers.dev` address for direct checks. Only `rea.tools` is attached;
-`www.rea.tools` is not configured by this file.
-
-Verify <https://rea.tools/>, <https://rea.tools/guides/javascript/>,
-<https://rea.tools/examples/notes-web/> and the Electron ZIP. Unknown paths return
+Verify <https://heldworld.github.io/rea/>, <https://heldworld.github.io/rea/guides/javascript/>,
+<https://heldworld.github.io/rea/examples/notes-web/> and the Electron ZIP. Unknown paths return
 404, and directory pages retain trailing slashes so relative assets and links
-resolve correctly. The root README and browser guide use `https://rea.tools/`
+resolve correctly. The root README and browser guide use `https://heldworld.github.io/rea/`
 as the public website URL.
 
 The build minifies the shared stylesheet. It also publishes permanent redirects
@@ -681,18 +657,19 @@ Local Wrangler commands above publish only the separate preview Worker.
 ## Synchronized production publishing
 
 `.github/workflows/website-pages.yml` prepares `website/_site` once and deploys
-the same artifact to Cloudflare (`rea.tools`) and GitHub Pages. It is the sole
+the artifact to GitHub Pages, and to Cloudflare when you select `both`. It is the sole
 production publisher, manually triggered and restricted to `main`;
 ordinary pushes and pull requests do not publish the site.
 
-Configure these repository **Actions secrets** before publishing:
+To publish to Cloudflare too, configure these repository **Actions secrets**:
 
 - `CLOUDFLARE_API_TOKEN`: a Cloudflare token using the **Edit Cloudflare Workers**
   template, scoped to the website's account and zone.
 - `CLOUDFLARE_ACCOUNT_ID`: that Cloudflare account's ID.
 
 See Cloudflare's [GitHub Actions authentication instructions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
-The default `both` target checks that both secrets are present before preparing
+Also set the `WEBSITE_CLOUDFLARE_URL` Actions variable to the site's public URL
+there, ending with `/`. The `both` target checks that both secrets are present before preparing
 a release. Cloudflare deploys first; GitHub Pages deploys after that step succeeds.
 
 Preparation adds `deployment.json` with the workflow's commit SHA. Cloudflare
@@ -715,27 +692,23 @@ python3 scripts/website.py check
 
 `.github/workflows/pages.yml` is a separate, manual-only VitePress build. It
 has no Pages artifact upload, deployment job or deployment permissions. This
-prevents documentation updates from replacing the public website. The legacy
-publishing job has been removed, so enabling this build workflow cannot publish
-the old site.
-
+prevents documentation updates from replacing the public website.
 After the site is approved and merged, select **GitHub Actions** under the
-repository's **Settings → Pages → Build and deployment**. Then run **Publish REA
-website** from the Actions tab on `main`. This publishes both production hosts.
+repository's **Settings → Pages → Build and deployment**. Then run **Publish magnt
+website** from the Actions tab on `main`. This publishes to GitHub Pages.
 The workflow uses the `github-pages` environment, the official Pages actions and
 Cloudflare's Wrangler action.
 
-The equivalent CLI command publishes both hosts:
+The equivalent CLI command is:
 
 ```sh
-gh workflow run website-pages.yml --repo morluto/rea --ref main
+gh workflow run website-pages.yml --repo heldworld/rea --ref main
 ```
 
-While Cloudflare credentials are being configured, an explicitly requested
-Pages-only publication uses the same workflow with `target=pages`:
+To publish the same build to Cloudflare as well:
 
 ```sh
-gh workflow run website-pages.yml --repo morluto/rea --ref main -f target=pages
+gh workflow run website-pages.yml --repo heldworld/rea --ref main -f target=both
 ```
 
 This mode verifies the Pages commit marker. The default remains `both` for

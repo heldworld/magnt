@@ -189,7 +189,7 @@ const registerRiscvLanguageCommitmentCases = () => {
       throw new Error("expected a RISC-V profile");
     const profile = resolved.value.profile;
     const overridden = await ghidra({
-      REA_GHIDRA_LANGUAGE_ID: "RISCV:LE:64:default",
+      MAGNT_GHIDRA_LANGUAGE_ID: "RISCV:LE:64:default",
     })
       .createClient(value, profile)
       .execute("health", {});
@@ -215,7 +215,7 @@ const registerRiscvLanguageCommitmentCases = () => {
       );
     }
     expect(overridden.error.diagnostics?.reason).toEqual(
-      expect.stringContaining("REA_GHIDRA_LANGUAGE_ID"),
+      expect.stringContaining("MAGNT_GHIDRA_LANGUAGE_ID"),
     );
   });
 };
@@ -387,32 +387,32 @@ const registerRiscvAdmissionAndCapabilityCases = () => {
 
   it("refuses a caller-selected processor outside the verified generic lane", async () => {
     const resolved = await ghidra({
-      REA_GHIDRA_LANGUAGE_ID: "RISCV:LE:32:AndeStar_v5",
+      MAGNT_GHIDRA_LANGUAGE_ID: "RISCV:LE:32:AndeStar_v5",
     }).resolveAnalysisProfile(target({ elfClass: 32 }));
     if (resolved.ok) throw new Error("expected a refusal");
     expect(resolved.error.message).toContain("generic little-endian RISC-V");
     expect(resolved.error).toMatchObject({
       _tag: "ConfigurationError",
-      settings: [{ setting: "REA_GHIDRA_LANGUAGE_ID" }],
+      settings: [{ setting: "MAGNT_GHIDRA_LANGUAGE_ID" }],
     });
   });
 
   it("attributes a compiler-only pin conflict to its setting", async () => {
     const resolved = await ghidra({
-      REA_GHIDRA_LANGUAGE_ID: "RISCV:LE:64:default",
-      REA_GHIDRA_COMPILER_SPEC_ID: "windows",
+      MAGNT_GHIDRA_LANGUAGE_ID: "RISCV:LE:64:default",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "windows",
     }).resolveAnalysisProfile(target());
     if (resolved.ok) throw new Error("expected a configuration conflict");
     expect(resolved.error).toMatchObject({
       _tag: "ConfigurationError",
-      settings: [{ setting: "REA_GHIDRA_COMPILER_SPEC_ID" }],
+      settings: [{ setting: "MAGNT_GHIDRA_COMPILER_SPEC_ID" }],
     });
   });
 
   it("keeps a caller-selected language that matches the pin as configured", async () => {
     const resolved = await ghidra({
-      REA_GHIDRA_LANGUAGE_ID: "RISCV:LE:64:default",
-      REA_GHIDRA_COMPILER_SPEC_ID: "gcc",
+      MAGNT_GHIDRA_LANGUAGE_ID: "RISCV:LE:64:default",
+      MAGNT_GHIDRA_COMPILER_SPEC_ID: "gcc",
     }).resolveAnalysisProfile(target());
     if (!resolved.ok || resolved.value.profile === null)
       throw new Error("expected a configured profile");
@@ -725,14 +725,14 @@ const refusal: GhidraRiscvCallingConventionReport = {
 const languageRefusal: GhidraRiscvCallingConventionReport = {
   policy: "ilp32-prototype-v1",
   refused:
-    "DWARF compile units define 3 functions in Rust (DW_AT_language 0x1c), such as rea_riscv_entry. Their calling convention is not the C psABI this lane models, so REA cannot verify their storage.",
+    "DWARF compile units define 3 functions in Rust (DW_AT_language 0x1c), such as rea_riscv_entry. Their calling convention is not the C psABI this lane models, so magnt cannot verify their storage.",
 };
 const sessionInfo = (
   value: BinaryTarget,
   reported?: GhidraRiscvCallingConventionReport,
   prepared?: GhidraRiscvLoadPreparationReport,
 ) => ({
-  name: "REA Ghidra bridge" as const,
+  name: "magnt Ghidra bridge" as const,
   run_id: "11111111-1111-4111-8111-111111111111",
   profile_digest: "a".repeat(64),
   provider: { id: "ghidra" as const, version: "12.1.4" },

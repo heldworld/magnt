@@ -68,7 +68,7 @@ it.each([
     undefined,
   ],
   [
-    "a RangeError REA threw itself",
+    "a RangeError magnt threw itself",
     new RangeError("Truncated header"),
     undefined,
   ],

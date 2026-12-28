@@ -43,7 +43,7 @@ import {
 if (process.argv.includes("--help")) {
   process.stdout.write(
     "Usage: npm run verify:jvm\n" +
-      "Requires Vineflower (REA_VINEFLOWER_COMMAND or PATH) and a full JDK\n" +
+      "Requires Vineflower (MAGNT_VINEFLOWER_COMMAND or PATH) and a full JDK\n" +
       "(JAVA_HOME or javac/jar on PATH). Builds an authored Java fixture and\n" +
       "checks the public CLI and stdio MCP; never runs the fixture or installs tools.\n",
   );
@@ -54,11 +54,11 @@ assert.deepEqual(process.argv.slice(2), [], "verify:jvm accepts only --help");
 const windows = process.platform === "win32";
 const run = createVerifierRun();
 const commands = await createVerifierCommands();
-const cli = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const cli = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const environment = {
   ...process.env,
-  REA_LOG_LEVEL: "silent",
-  REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
 };
 const root = await VerifierFixture.open({
   prefix: "rea-jvm-verify-",
@@ -443,7 +443,7 @@ async function verifyConflict(client, fixture) {
   assert.equal(conflictError.code, "invalid_request");
   assert.deepEqual(conflictError.details.issues[0].path, ["output_directory"]);
   assert.match(conflictError.remediation.action, /decompile_jvm_artifact/u);
-  assert.match(cliConflict.remediation.action, /rea decompile-jvm-artifact/u);
+  assert.match(cliConflict.remediation.action, /magnt decompile-jvm-artifact/u);
   assert.deepEqual(cliConflict, {
     ...conflictError,
     details: {

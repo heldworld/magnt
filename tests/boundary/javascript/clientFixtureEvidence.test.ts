@@ -20,7 +20,7 @@ it("checks native client fixture Evidence, provenance, and every result observat
   const target = await createTestTempDirectory("rea-client-evidence-");
   await writeFile(
     join(target, "result.js"),
-    'export function result() { return { count: 7, clientCompatibility: "REA_CLIENT_FIXTURE" }; }',
+    'export function result() { return { count: 7, clientCompatibility: "MAGNT_CLIENT_FIXTURE" }; }',
   );
   const result = await analyzeJavaScriptApplication({
     input_path: target,
@@ -178,6 +178,6 @@ it("uses the selected contract reader for full and scoped client catalogs", () =
     scoped.assertNames(["analyze_javascript_application"]),
   ).not.toThrow();
   expect(() => scoped.assertNames(["binary_session"])).toThrow(
-    "The native client must expose exactly the configured REA catalog",
+    "The native client must expose exactly the configured magnt catalog",
   );
 });

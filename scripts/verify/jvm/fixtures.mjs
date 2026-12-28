@@ -14,9 +14,9 @@ const FIXTURE_SOURCES = {
   "Suffix.java":
     'package dependency; public class Suffix { public static String label() { return "suffix"; } }',
   "Plain.java":
-    'public class Plain { public static String choose(int value) { return value > 0 ? "REA_JVM_FIXTURE-positive" : "REA_JVM_FIXTURE-negative"; } }',
+    'public class Plain { public static String choose(int value) { return value > 0 ? "MAGNT_JVM_FIXTURE-positive" : "MAGNT_JVM_FIXTURE-negative"; } }',
   "Probe.java":
-    'package fixture; import dependency.Helper; import dependency.Suffix; import java.util.function.Supplier; public class Probe implements Helper { public String read(String value) { return value; } public int read(int value) { return value; } public static String choose(int value) { Supplier<String> label = () -> "REA_JVM_FIXTURE:" + Helper.label() + Suffix.label(); return value > 0 ? label.get() : new Nested().label(); } public static class Nested { public String label() { return "nested"; } } }',
+    'package fixture; import dependency.Helper; import dependency.Suffix; import java.util.function.Supplier; public class Probe implements Helper { public String read(String value) { return value; } public int read(int value) { return value; } public static String choose(int value) { Supplier<String> label = () -> "MAGNT_JVM_FIXTURE:" + Helper.label() + Suffix.label(); return value > 0 ? label.get() : new Nested().label(); } public static class Nested { public String label() { return "nested"; } } }',
   "Unselected.java":
     'package fixture; public class Unselected { public static String label() { return "UNSELECTED_FIXTURE"; } }',
 };
@@ -39,7 +39,7 @@ export async function buildJvmFixture(directory, environment, commands) {
     await execute(tool("jar"), ["--version"]);
   } catch (cause) {
     throw new Error(
-      "verify:jvm requires a full JDK: set JAVA_HOME or add javac and jar to PATH; REA does not install it",
+      "verify:jvm requires a full JDK: set JAVA_HOME or add javac and jar to PATH; magnt does not install it",
       { cause },
     );
   }
@@ -202,7 +202,7 @@ async function buildCaseFixture(tool, directory, execute) {
     const source = join(root, `${name}.java`);
     await writeFile(
       source,
-      `package fixture; public class ${name} { public String marker() { return "REA_JVM_FIXTURE_${marker}"; } }`,
+      `package fixture; public class ${name} { public String marker() { return "MAGNT_JVM_FIXTURE_${marker}"; } }`,
     );
     await execute(tool("javac"), [
       "-proc:none",

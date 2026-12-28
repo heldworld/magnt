@@ -21,7 +21,7 @@ const CHILD_PROGRAM = `
   import { mkdir, writeFile, readFile, readdir, realpath, stat, symlink } from 'node:fs/promises';
   const ambient = process.env.HOME;
   if (!ambient || await realpath(ambient) !== await realpath(homedir())) throw Error('Actual temporary HOME was not selected before importing writers.');
-  const root = process.env.REA_REGISTRATION_FIXTURE_ROOT;
+  const root = process.env.MAGNT_REGISTRATION_FIXTURE_ROOT;
   const inside = (parent, path) => { const part = relative(parent, path); if (part.startsWith('..') || isAbsolute(part)) throw Error('Fixture path escaped owned root.'); };
   inside(root, ambient);
   for (const key of ['USERPROFILE','XDG_CONFIG_HOME','XDG_DATA_HOME','XDG_CACHE_HOME','XDG_STATE_HOME','APPDATA','LOCALAPPDATA']) inside(ambient, process.env[key]);
@@ -30,7 +30,7 @@ const CHILD_PROGRAM = `
   const bin = join(root, 'bin'); await mkdir(bin);
   const helperLog = join(root, 'helper-invocations');
   const witness = join(bin, 'acquisition.cjs');
-  await writeFile(witness, "require('node:fs').appendFileSync(process.env.REA_REGISTRATION_HELPER_LOG, 'unexpected acquisition\\n'); process.exit(79);\\n");
+  await writeFile(witness, "require('node:fs').appendFileSync(process.env.MAGNT_REGISTRATION_HELPER_LOG, 'unexpected acquisition\\n'); process.exit(79);\\n");
   for (const runner of ['npx','pnpx','bunx']) {
     if (process.platform === 'win32') await writeFile(join(bin, runner + '.cmd'), '@"' + process.execPath + '" "' + witness + '"\\r\\n');
     else await writeFile(join(bin, runner), '#!' + process.execPath + '\\nrequire(' + JSON.stringify(witness) + ');\\n', { mode: 0o700 });
@@ -45,7 +45,7 @@ const CHILD_PROGRAM = `
   const { parse: parseYaml } = await import(${JSON.stringify(pathToFileURL(require.resolve("yaml")).href)});
   const environmentFor = async (name) => {
     const home = join(root, name); await mkdir(home);
-    const environment = { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: join(home,'config'), XDG_DATA_HOME: join(home,'data'), XDG_CACHE_HOME: join(home,'cache'), XDG_STATE_HOME: join(home,'state'), APPDATA: join(home,'appdata'), LOCALAPPDATA: join(home,'localappdata'), PATH: bin + delimiter + process.env.PATH, REA_REGISTRATION_HELPER_LOG: helperLog, REA_TEST_CALLER_VISIBLE: 'fixture-only' };
+    const environment = { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: join(home,'config'), XDG_DATA_HOME: join(home,'data'), XDG_CACHE_HOME: join(home,'cache'), XDG_STATE_HOME: join(home,'state'), APPDATA: join(home,'appdata'), LOCALAPPDATA: join(home,'localappdata'), PATH: bin + delimiter + process.env.PATH, MAGNT_REGISTRATION_HELPER_LOG: helperLog, MAGNT_TEST_CALLER_VISIBLE: 'fixture-only' };
     for (const key of ['HOME','USERPROFILE','XDG_CONFIG_HOME','XDG_DATA_HOME','XDG_CACHE_HOME','XDG_STATE_HOME','APPDATA','LOCALAPPDATA']) inside(home, environment[key]);
     return environment;
   };
@@ -96,16 +96,16 @@ const CHILD_PROGRAM = `
       const text = await readFile(client.config_path, 'utf8');
       const parsed = ['codex','grok-build'].includes(client.client) ? parseToml(text) : client.client === 'hermes' ? parseYaml(text,{version:'1.1'}) : client.client === 'goose' ? parseYaml(text,{version:'1.2'}) : JSON.parse(text);
       const key = client.client === 'amp' ? 'amp.mcpServers' : ['codex','grok-build','hermes'].includes(client.client) ? 'mcp_servers' : ['kilo-code','opencode'].includes(client.client) ? 'mcp' : client.client === 'goose' ? 'extensions' : client.client === 'zed' ? 'context_servers' : client.client === 'vscode' ? 'servers' : 'mcpServers';
-      const entry = parsed[key]?.rea;
+      const entry = parsed[key]?.magnt;
       const words = client.client === 'goose' ? [entry?.cmd,...entry?.args ?? []] : Array.isArray(entry?.command) ? entry.command : [entry?.command,...entry?.args ?? []];
-      native.push({ client: client.client, command: words[0], args: words.slice(1), ambientPersisted: Object.values(entry ?? {}).some(value => value && typeof value === 'object' && value.REA_TEST_CALLER_VISIBLE !== undefined) });
+      native.push({ client: client.client, command: words[0], args: words.slice(1), ambientPersisted: Object.values(entry ?? {}).some(value => value && typeof value === 'object' && value.MAGNT_TEST_CALLER_VISIBLE !== undefined) });
     }
     const repeatedAll = await invoke(defaultsEnvironment, [], undefined);
     const mixedEnvironment = await environmentFor('mixed');
     const cursorPath = join(mixedEnvironment.HOME,'.cursor','mcp.json');
     const ampPath = join(mixedEnvironment.HOME,'.config','amp','settings.json');
-    const cursorOriginal = JSON.stringify({mcpServers:{rea:{command:'old',args:['old'],env:{KEEP:'fixture'},disabled:true,custom:{policy:'retained'}},peer:{command:'peer'}},theme:'dark'}) + '\\n';
-    const ampOriginal = JSON.stringify({'amp.mcpServers':{rea:{command:'old',args:['old'],env:{KEEP:'amp-fixture'},disabled:false},peer:{command:'peer'}},theme:'dark'}) + '\\n';
+    const cursorOriginal = JSON.stringify({mcpServers:{magnt:{command:'old',args:['old'],env:{KEEP:'fixture'},disabled:true,custom:{policy:'retained'}},peer:{command:'peer'}},theme:'dark'}) + '\\n';
+    const ampOriginal = JSON.stringify({'amp.mcpServers':{magnt:{command:'old',args:['old'],env:{KEEP:'amp-fixture'},disabled:false},peer:{command:'peer'}},theme:'dark'}) + '\\n';
     await mkdir(join(mixedEnvironment.HOME,'.cursor'),{recursive:true}); await writeFile(cursorPath,cursorOriginal);
     await mkdir(join(mixedEnvironment.HOME,'.config','amp'),{recursive:true}); await writeFile(ampPath,ampOriginal);
     const mixed = await invoke(mixedEnvironment,['cursor','amp'],command);
@@ -113,7 +113,7 @@ const CHILD_PROGRAM = `
     const inodeBefore = [(await stat(cursorPath)).ino,(await stat(ampPath)).ino];
     const mixedRepeat = await invoke(mixedEnvironment,['cursor','amp'],command);
     const inodeAfter = [(await stat(cursorPath)).ino,(await stat(ampPath)).ino];
-    const mixedChecks = { cursor:JSON.parse(mixedBytes[0]),amp:JSON.parse(mixedBytes[1]),backupsMatch:(await readFile(cursorPath+'.rea.backup','utf8'))===cursorOriginal && (await readFile(ampPath+'.rea.backup','utf8'))===ampOriginal, inodePreserved:JSON.stringify(inodeBefore)===JSON.stringify(inodeAfter), backupFiles:(await tree(mixedEnvironment.HOME)).filter(path=>path.includes('.rea.backup')) };
+    const mixedChecks = { cursor:JSON.parse(mixedBytes[0]),amp:JSON.parse(mixedBytes[1]),backupsMatch:(await readFile(cursorPath+'.magnt.backup','utf8'))===cursorOriginal && (await readFile(ampPath+'.magnt.backup','utf8'))===ampOriginal, inodePreserved:JSON.stringify(inodeBefore)===JSON.stringify(inodeAfter), backupFiles:(await tree(mixedEnvironment.HOME)).filter(path=>path.includes('.magnt.backup')) };
     const failureEnvironment = await environmentFor('partial');
     const broken = join(failureEnvironment.HOME,'.cursor','mcp.json');
     await mkdir(join(failureEnvironment.HOME,'.cursor')); await writeFile(broken,'{"mcpServers":[]}');
@@ -124,7 +124,7 @@ const CHILD_PROGRAM = `
     const runners = [];
     for (const runner of ['npx','pnpx','bunx']) {
       const invocation = await invoke(runnerEnvironment,['cursor'],runner + ' "" package --mcp');
-      const entry = JSON.parse(await readFile(join(runnerEnvironment.HOME,'.cursor','mcp.json'),'utf8')).mcpServers.rea;
+      const entry = JSON.parse(await readFile(join(runnerEnvironment.HOME,'.cursor','mcp.json'),'utf8')).mcpServers.magnt;
       runners.push({runner,invocation,entry});
     }
     const refusedEnvironment = await environmentFor('refused');
@@ -201,8 +201,8 @@ const captureRegistration = async () => {
         env: {
           ...registrationChildEnvironment(home),
           PATH: join(root, "bin") + delimiter + process.env.PATH,
-          REA_REGISTRATION_FIXTURE_ROOT: root,
-          REA_LOG_LEVEL: "silent",
+          MAGNT_REGISTRATION_FIXTURE_ROOT: root,
+          MAGNT_LOG_LEVEL: "silent",
         },
       },
     );
@@ -296,7 +296,7 @@ it("preserves default and mixed launcher facts, metadata, backups and no-op iden
   ]);
   expect(observed.mixedChecks.cursor).toMatchObject({
     mcpServers: {
-      rea: {
+      magnt: {
         command: "/fixture/server path",
         args: ["", "--mcp"],
         env: { KEEP: "fixture" },
@@ -309,7 +309,7 @@ it("preserves default and mixed launcher facts, metadata, backups and no-op iden
   });
   expect(observed.mixedChecks.amp).toMatchObject({
     "amp.mcpServers": {
-      rea: {
+      magnt: {
         command: "/fixture/server path",
         args: ["", "--mcp"],
         env: { KEEP: "amp-fixture" },

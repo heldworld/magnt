@@ -148,7 +148,7 @@ cliTest.for([
     expect(failure.exitCode).toBe(1);
     expect(lines(failure.stdout)).toMatchObject([
       {
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "error",
         ok: false,
         result: {
@@ -185,7 +185,7 @@ cliTest(
         };
         expect(result.json).toMatchObject(
           controls.includes("jsonl")
-            ? { $rea: "jsonl/v1", type: "error", result: failure }
+            ? { $magnt: "jsonl/v1", type: "error", result: failure }
             : failure,
         );
         expect(lines(result.stdout)).toHaveLength(1);
@@ -284,7 +284,7 @@ cliTest(
       [
         "--max-old-space-size=192",
         "--max-semi-space-size=8",
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "batch",
         "-",
       ],
@@ -620,11 +620,11 @@ cliTest(
       freshProcess: true,
       environment: {
         HOME: root,
-        REA_LOG_LEVEL: "silent",
-        REA_FUSE_PROBE_INPUT: path,
-        REA_FUSE_PROBE_TRACE: trace,
-        REA_FUSE_PROBE_ALLOW: join(root, "allow"),
-        REA_FUSE_PROBE_MODE: "deny-until-allowed",
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_FUSE_PROBE_INPUT: path,
+        MAGNT_FUSE_PROBE_TRACE: trace,
+        MAGNT_FUSE_PROBE_ALLOW: join(root, "allow"),
+        MAGNT_FUSE_PROBE_MODE: "deny-until-allowed",
         NODE_OPTIONS: `--import=${pathToFileURL(resolve("tests/fixtures/electron/fuseCleanupPreload.mjs")).href}`,
       },
     });
@@ -666,10 +666,10 @@ cliTest.for([2, 3])(
       freshProcess: true,
       environment: {
         HOME: root,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
         NODE_OPTIONS: `--import=${pathToFileURL(resolve("tests/fixtures/evidencePublicationPreload.mjs")).href}`,
-        REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
-          prefix: join(out, ".rea-write-"),
+        MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+          prefix: join(out, ".magnt-write-"),
           marker: join(root, "observed"),
           cleanup_failures: failures,
         }),
@@ -695,7 +695,7 @@ cliTest.for([2, 3])(
             published: true,
             published_path: path,
             bytes: written.length,
-            resources: [expect.stringContaining(join(out, ".rea-write-"))],
+            resources: [expect.stringContaining(join(out, ".magnt-write-"))],
             diagnostics: {
               primary_error: { details: { published_path: path } },
               cleanup_error: { code: "cleanup_incomplete" },
@@ -739,17 +739,17 @@ cliTest
       freshProcess: true,
       environment: {
         HOME: root,
-        REA_ANALYSIS_PROVIDER: "auto",
+        MAGNT_ANALYSIS_PROVIDER: "auto",
         HOPPER_LAUNCHER_PATH: join(root, "missing-hopper"),
         GHIDRA_INSTALL_DIR: join(root, "missing-ghidra"),
         JAVA_HOME: join(root, "missing-java"),
-        REA_IDA_MCP_CONFIG: join(root, "missing-ida.json"),
-        REA_KUNA_COMMAND: join(root, "missing-kuna"),
-        REA_KUNA_CACHE_DIR: join(root, "missing-kuna-cache"),
-        REA_LOG_LEVEL: "silent",
+        MAGNT_IDA_MCP_CONFIG: join(root, "missing-ida.json"),
+        MAGNT_KUNA_COMMAND: join(root, "missing-kuna"),
+        MAGNT_KUNA_CACHE_DIR: join(root, "missing-kuna-cache"),
+        MAGNT_LOG_LEVEL: "silent",
         NODE_OPTIONS: `--import=${pathToFileURL(resolve("tests/fixtures/evidencePublicationPreload.mjs")).href}`,
-        REA_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
-          prefix: join(root, ".rea-write-"),
+        MAGNT_TEST_EVIDENCE_PUBLICATION: JSON.stringify({
+          prefix: join(root, ".magnt-write-"),
           marker,
           phase,
           signal: "SIGTERM",
@@ -780,7 +780,7 @@ cliTest
         code: "ENOENT",
       });
       expect(await readdir(root)).not.toContainEqual(
-        expect.stringMatching(/^\.rea-write-/u),
+        expect.stringMatching(/^\.magnt-write-/u),
       );
     }
     expect(lines(result.stderr)).toMatchObject([

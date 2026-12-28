@@ -93,7 +93,7 @@ const connect = async (profile: "compact", maximumResponseBytes?: number) => {
     clientIdentity: { name: "feature-trace-view", version: "1" },
     schemaValidator: schemaValidation,
     serverOptions: {
-      environment: { ...process.env, REA_MCP_INPUT_SCHEMA_PROFILE: profile },
+      environment: { ...process.env, MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile },
       ...(maximumResponseBytes === undefined
         ? {}
         : { delivery: createToolResultDelivery(maximumResponseBytes) }),

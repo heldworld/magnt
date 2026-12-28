@@ -323,7 +323,7 @@ export class JimageArtifactReader implements ArtifactReader {
       ? "the compression stage is not marked as the final stage"
       : !sizeMatches
         ? "the declared output size differs from the resource size"
-        : "REA does not support this decompressor";
+        : "magnt does not support this decompressor";
     const limitation = `Resources stored with the jimage ${JSON.stringify(ellipsisExcerpt(decompressor, MAX_SHOWN_NAME))} decompressor were listed, but ${reason}. Their contents and digests are unknown.`;
     throw new ArtifactEntryContentUnavailable(
       `jimage resource ${resource.path} was not decoded`,

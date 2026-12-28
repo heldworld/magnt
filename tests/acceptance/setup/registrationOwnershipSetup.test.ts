@@ -14,6 +14,7 @@ import { currentClientRegistrationCommand } from "../../../src/application/Clien
 import { ownedPackageCommand } from "../../fixtures/ownedPackageRegistration.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 import { cliTest, type TestCli } from "../../support/cli/cliFixture.js";
+import { PRODUCT_IDENTITY } from "../../../src/identity.js";
 import { setupCliInHome } from "./setupCliInHome.js";
 
 const setup = ["setup", "--client", "claude_code", "--skill=false", "--json"];
@@ -21,7 +22,7 @@ const setup = ["setup", "--client", "claude_code", "--skill=false", "--json"];
 const staleClaudePackageConfig = (command: string, script: string): string =>
   JSON.stringify({
     mcpServers: {
-      rea: { command, args: [script, "mcp"], env: { CUSTOM: "keep" } },
+      magnt: { command, args: [script, "mcp"], env: { CUSTOM: "keep" } },
       peer: { command: "peer" },
     },
   });
@@ -36,7 +37,7 @@ cliTest(
     const run = setupCliInHome(cli, home, "claude");
     expect((await run([...setup, "--yes"])).exitCode).toBe(0);
     const replacement =
-      '{"mcpServers":{"rea":{"command":"peer-owned-server","args":["mcp"]},"peer":{"command":"peer-edited"}},"theme":"edited"}\n';
+      '{"mcpServers":{"magnt":{"command":"peer-owned-server","args":["mcp"]},"peer":{"command":"peer-edited"}},"theme":"edited"}\n';
     await writeFile(config, replacement);
     for (const mode of ["--dry-run", "--yes"]) {
       const result = await run([...setup, mode]);
@@ -48,7 +49,7 @@ cliTest(
         remediation: expect.stringContaining("foreign ownership"),
       });
       expect(await readFile(config, "utf8")).toBe(replacement);
-      expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+      expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
       expect(
         (await readdir(home)).filter((name) => name.includes(".recovery")),
       ).toEqual([]);
@@ -64,7 +65,7 @@ for (const [identity, entry] of [
     "unknown",
     {
       command: process.execPath,
-      args: ["/missing/old-rea/scripts/rea.mjs", "mcp"],
+      args: ["/missing/old-magnt/scripts/magnt.mjs", "mcp"],
     },
   ],
 ] as const)
@@ -73,7 +74,7 @@ for (const [identity, entry] of [
     async ({ cli }) => {
       const home = await createTestTempDirectory("rea-setup-ownership-");
       const config = join(home, ".claude.json");
-      const original = JSON.stringify({ mcpServers: { rea: entry } });
+      const original = JSON.stringify({ mcpServers: { magnt: entry } });
       await writeFile(config, original);
       const run = setupCliInHome(cli, home, "claude");
       const result = await run([
@@ -110,7 +111,7 @@ for (const [identity, entry] of [
           ]),
         },
       });
-      expect(await readdir(home)).not.toContain(".claude.json.rea.backup");
+      expect(await readdir(home)).not.toContain(".claude.json.magnt.backup");
       await expect(
         readFile(
           join(
@@ -132,9 +133,9 @@ cliTest(
     const config = join(home, ".claude.json");
     const original = JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           command: "npx",
-          args: ["-y", "rea-agents@6.6.0", "mcp"],
+          args: ["-y", "magnt@6.6.0", "mcp"],
           env: { CUSTOM: "keep" },
         },
         peer: { command: "peer" },
@@ -146,11 +147,11 @@ cliTest(
     expect(result.exitCode, result.stdout).toBe(0);
     expect(JSON.parse(await readFile(config, "utf8"))).toMatchObject({
       mcpServers: {
-        rea: { command: process.execPath, env: { CUSTOM: "keep" } },
+        magnt: { command: process.execPath, env: { CUSTOM: "keep" } },
         peer: { command: "peer" },
       },
     });
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
@@ -158,7 +159,7 @@ const installPackage = async (
   root: string,
   manifest: Readonly<Record<string, unknown>> | string,
 ): Promise<string> => {
-  const script = join(root, "scripts", "rea.mjs");
+  const script = join(root, "scripts", "magnt.mjs");
   await mkdir(dirname(script), { recursive: true });
   await writeFile(script, "");
   await writeFile(
@@ -168,7 +169,7 @@ const installPackage = async (
   return script;
 };
 
-const reaManifest = { name: "rea-agents", bin: { rea: "scripts/rea.mjs" } };
+const reaManifest = { name: "magnt", bin: { magnt: "scripts/magnt.mjs" } };
 
 const expectOwnedLauncherRefresh = async (
   cli: TestCli,
@@ -218,7 +219,7 @@ const expectOwnedLauncherRefresh = async (
     });
     expect(await readFile(config, "utf8")).toBe(original);
     await expect(
-      readFile(`${config}.rea.backup`, "utf8"),
+      readFile(`${config}.magnt.backup`, "utf8"),
     ).rejects.toMatchObject({
       code: "ENOENT",
     });
@@ -228,28 +229,28 @@ const expectOwnedLauncherRefresh = async (
   const refreshed = JSON.parse(await readFile(config, "utf8"));
   expect(refreshed).toMatchObject({
     mcpServers: {
-      rea: { command: process.execPath, env: { CUSTOM: "keep" } },
+      magnt: { command: process.execPath, env: { CUSTOM: "keep" } },
       peer: { command: "peer" },
     },
   });
-  expect(refreshed.mcpServers.rea.args).not.toContain(script);
-  expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+  expect(refreshed.mcpServers.magnt.args).not.toContain(script);
+  expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
 };
 
 cliTest.skipIf(process.platform === "win32")(
   "setup refreshes the Bunx alias saved by registration after the cache is removed",
   async ({ cli }) => {
     const home = await createTestTempDirectory("rea-setup-bunx-alias-");
-    const cache = join(home, ".bunx-501", "rea-agents@7.1.0");
+    const cache = join(home, ".bunx-501", "magnt@7.1.0");
     const modules = join(cache, "node_modules");
     const entrypoint = await installPackage(
-      join(modules, "rea-agents"),
+      join(modules, "magnt"),
       reaManifest,
     );
     await chmod(entrypoint, 0o755);
     const bin = join(modules, ".bin");
     await mkdir(bin);
-    const alias = join(bin, "rea");
+    const alias = join(bin, "magnt");
     await symlink(entrypoint, alias);
     const [runtime, script, action] = currentClientRegistrationCommand({
       entrypointPath: entrypoint,
@@ -261,8 +262,7 @@ cliTest.skipIf(process.platform === "win32")(
       command: process.execPath,
       script: alias,
       checkPreview: true,
-      remediation:
-        "The saved REA launcher has disappeared from the Bun cache. Run npx rea-agents@latest setup",
+      remediation: `The saved magnt launcher has disappeared from the Bun cache. Run npx ${PRODUCT_IDENTITY.registrationPackageSpecifier} setup`,
     });
   },
 );
@@ -274,8 +274,8 @@ for (const repeated of [false, true])
       const home = await createTestTempDirectory("rea-setup-legacy-ownership-");
       const config = join(home, ".config", "opencode", "opencode.json");
       await mkdir(dirname(config), { recursive: true });
-      const foreign = '"rea":{"type":"local","command":["other"]}';
-      const owned = `"rea":${JSON.stringify({ type: "local", command: ownedPackageCommand })}`;
+      const foreign = '"magnt":{"type":"local","command":["other"]}';
+      const owned = `"magnt":${JSON.stringify({ type: "local", command: ownedPackageCommand })}`;
       const original = `{"mcp":{${foreign},${repeated ? `${owned},` : ""}"servers":{${owned}}}}`;
       await writeFile(config, original);
       const run = setupCliInHome(cli, home, "xdg");
@@ -293,7 +293,7 @@ for (const repeated of [false, true])
         remediation: expect.stringContaining("foreign ownership"),
       });
       expect(await readFile(config, "utf8")).toBe(original);
-      await expect(readFile(`${config}.rea.backup`)).rejects.toMatchObject({
+      await expect(readFile(`${config}.magnt.backup`)).rejects.toMatchObject({
         code: "ENOENT",
       });
     },
@@ -306,7 +306,7 @@ cliTest(
     const fallback = join(home, ".agents", "mcp.json");
     await mkdir(dirname(fallback), { recursive: true });
     const original =
-      '{"mcpServers":{"rea":{"command":"other"},"peer":{"command":"peer"}}}';
+      '{"mcpServers":{"magnt":{"command":"other"},"peer":{"command":"peer"}}}';
     await writeFile(fallback, original);
     const run = setupCliInHome(cli, home);
     const result = await run([
@@ -327,7 +327,7 @@ cliTest(
     await expect(
       readFile(join(home, ".zcode", "cli", "config.json")),
     ).rejects.toMatchObject({ code: "ENOENT" });
-    await expect(readFile(`${fallback}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${fallback}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -342,7 +342,7 @@ cliTest(
     const lower = join(directory, "config.json");
     const upper = join(directory, "opencode.json");
     const originalLower =
-      '{"mcp":{"rea":{"type":"local","command":["other"]}}}';
+      '{"mcp":{"magnt":{"type":"local","command":["other"]}}}';
     const originalUpper = "{}";
     await writeFile(lower, originalLower);
     await writeFile(upper, originalUpper);
@@ -363,7 +363,7 @@ cliTest(
     });
     expect(await readFile(lower, "utf8")).toBe(originalLower);
     expect(await readFile(upper, "utf8")).toBe(originalUpper);
-    await expect(readFile(`${upper}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${upper}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -378,10 +378,10 @@ cliTest(
     const lower = join(directory, "config.json");
     const upper = join(directory, "opencode.json");
     const originalLower = JSON.stringify({
-      mcp: { rea: { type: "local", command: ownedPackageCommand } },
+      mcp: { magnt: { type: "local", command: ownedPackageCommand } },
     });
     const originalUpper = JSON.stringify({
-      mcp: { rea: { environment: { CUSTOM: "keep" } } },
+      mcp: { magnt: { environment: { CUSTOM: "keep" } } },
     });
     await writeFile(lower, originalLower);
     await writeFile(upper, originalUpper);
@@ -396,12 +396,12 @@ cliTest(
     ]);
     expect(result.exitCode, result.stdout).toBe(0);
     expect(await readFile(lower, "utf8")).toBe(originalLower);
-    expect(await readFile(`${upper}.rea.backup`, "utf8")).toBe(originalUpper);
+    expect(await readFile(`${upper}.magnt.backup`, "utf8")).toBe(originalUpper);
     expect(JSON.parse(await readFile(upper, "utf8"))).toMatchObject({
-      mcp: { rea: { type: "local", environment: { CUSTOM: "keep" } } },
+      mcp: { magnt: { type: "local", environment: { CUSTOM: "keep" } } },
     });
     const foreignFragment = JSON.stringify({
-      mcp: { rea: { command: ["other", "mcp"] } },
+      mcp: { magnt: { command: ["other", "mcp"] } },
     });
     await writeFile(upper, foreignFragment);
     const blocked = await run([
@@ -418,6 +418,6 @@ cliTest(
       remediation: expect.stringContaining("foreign ownership"),
     });
     expect(await readFile(upper, "utf8")).toBe(foreignFragment);
-    expect(await readFile(`${upper}.rea.backup`, "utf8")).toBe(originalUpper);
+    expect(await readFile(`${upper}.magnt.backup`, "utf8")).toBe(originalUpper);
   },
 );

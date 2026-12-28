@@ -32,9 +32,9 @@ jobs:
         uses: ./.github/actions/install-verifier-package
       - name: Verify source-owned fixtures with real Hopper
         env:
-          REA_VERIFY_SERVER_COMMAND: ${{ steps.installed.outputs.command }}
-          REA_VERIFY_SERVER_ARGS_JSON: '["mcp"]'
-          REA_HOPPER_CONFORMANCE_MANIFEST_PATH: ${{ github.workspace }}/build/conformance/manifest.json
+          MAGNT_VERIFY_SERVER_COMMAND: ${{ steps.installed.outputs.command }}
+          MAGNT_VERIFY_SERVER_ARGS_JSON: '["mcp"]'
+          MAGNT_HOPPER_CONFORMANCE_MANIFEST_PATH: ${{ github.workspace }}/build/conformance/manifest.json
         run: npm run verify:hopper
       - name: Verify request deadlines with real Hopper
         run: npm run verify:hopper:deadlines

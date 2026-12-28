@@ -7,24 +7,24 @@ import {
   parseNumericLimitRegistry,
   parseRuntimeSettingEnvironments,
   requiredRuntimeLimitFailure,
-} from "../../scripts/verify/rea-numeric-limits.mjs";
+} from "../../scripts/verify/magnt-numeric-limits.mjs";
 
 const discoverSourceLimits = (path: string, source: string) =>
   discoverNumericLimitUses([{ path, source }]);
 
 it.each([
-  String.raw`Number(process.env.REA_SAMPLE_M\u0041X_BYTES)`,
-  String.raw`Number(process.env["\x52EA_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(process.env["\u0052EA_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings["R\EA_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings["R\x45A_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings["R\105A_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings["R\
-EA_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings.R\u0045A_SAMPLE_MAX_BYTES)`,
+  String.raw`Number(process.env.MAGNT_SAMPLE_M\u0041X_BYTES)`,
+  String.raw`Number(process.env["\x4dAGNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(process.env["\u004dAGNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings["M\AGNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings["M\x41GNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings["M\101GNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings["M\
+AGNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings.M\u0041GNT_SAMPLE_MAX_BYTES)`,
 ])("retains the numeric setting in %s", (source) => {
   const discovered = discoverSourceLimits("src/example.ts", source);
-  expect([...discovered.keys()]).toEqual(["REA_SAMPLE_MAX_BYTES"]);
+  expect([...discovered.keys()]).toEqual(["MAGNT_SAMPLE_MAX_BYTES"]);
   expect(discovered.unresolved).toEqual([]);
 });
 
@@ -49,57 +49,57 @@ it.each([
 it("reads only actual settings environment properties", () => {
   expect([
     ...parseRuntimeSettingEnvironments(`
-    // environment: "REA_COMMENT_MAX_BYTES"
-    const text = 'environment: "REA_STRING_MAX_BYTES"';
+    // environment: "MAGNT_COMMENT_MAX_BYTES"
+    const text = 'environment: "MAGNT_STRING_MAX_BYTES"';
     export const ANALYSIS_SETTINGS = {
-      first: { updateMode: "runtime", environment: "REA_REAL_MAX_BYTES" },
+      first: { updateMode: "runtime", environment: "MAGNT_REAL_MAX_BYTES" },
       parameter: { updateMode: "runtime", defaultValue: 1 },
     } as const;
   `),
-  ]).toEqual(["REA_REAL_MAX_BYTES"]);
+  ]).toEqual(["MAGNT_REAL_MAX_BYTES"]);
   expect(() =>
     parseRuntimeSettingEnvironments(
-      'export const ANALYSIS_SETTINGS = { a: { environment: "REA_REAL_MAX_BYTES" } };',
+      'export const ANALYSIS_SETTINGS = { a: { environment: "MAGNT_REAL_MAX_BYTES" } };',
     ),
   ).toThrow(/updateMode/);
   expect(() =>
     parseRuntimeSettingEnvironments(
-      'export const ANALYSIS_SETTINGS = { a: { updateMode: "parameter", environment: "REA_FIRST", environment: "REA_SECOND" } };',
+      'export const ANALYSIS_SETTINGS = { a: { updateMode: "parameter", environment: "MAGNT_FIRST", environment: "MAGNT_SECOND" } };',
     ),
   ).toThrow(/updateMode/);
   expect(() =>
     parseRuntimeSettingEnvironments(
       'export const ANALYSIS_SETTINGS = { a: { updateMode: "runtime", environment: value } };',
     ),
-  ).toThrow(/environment must be a static REA_/u);
+  ).toThrow(/environment must be a static MAGNT_/u);
   expect(() =>
     parseRuntimeSettingEnvironments(
-      'export const ANALYSIS_SETTINGS = { a: { updateMode: "runtime", environment: "REA_OLD_MAX_BYTES", ...other } };',
+      'export const ANALYSIS_SETTINGS = { a: { updateMode: "runtime", environment: "MAGNT_OLD_MAX_BYTES", ...other } };',
     ),
   ).toThrow(/fields must be static named assignments/u);
   expect(() =>
     parseRuntimeSettingEnvironments(
-      'export const ANALYSIS_SETTINGS = { a: { updateMode: "runtime", environment: "REA_OLD_MAX_BYTES", [key]: "REA_NEW_MAX_BYTES" } };',
+      'export const ANALYSIS_SETTINGS = { a: { updateMode: "runtime", environment: "MAGNT_OLD_MAX_BYTES", [key]: "MAGNT_NEW_MAX_BYTES" } };',
     ),
   ).toThrow(/fields must be static named assignments/u);
   expect(() =>
     parseRuntimeSettingEnvironments(`
     const shared = { type: "number" };
-    Object.assign(shared, { environment: "REA_NEW_MAX_BYTES" });
-    export const ANALYSIS_SETTINGS = { a: { updateMode: "runtime", environment: "REA_OLD_MAX_BYTES", ...shared } };
+    Object.assign(shared, { environment: "MAGNT_NEW_MAX_BYTES" });
+    export const ANALYSIS_SETTINGS = { a: { updateMode: "runtime", environment: "MAGNT_OLD_MAX_BYTES", ...shared } };
   `),
   ).toThrow(/fields must be static named assignments/u);
 });
 
 it("parses declared external provenance rather than inferring it from prose", () => {
   const source = `export const NUMERIC_LIMIT_REGISTRY = [{
-    read: "startup", name: "REA_HOPPER_TIMEOUT_MS", reason: "external reader",
+    read: "startup", name: "MAGNT_HOPPER_TIMEOUT_MS", reason: "external reader",
     update_mode: "restart", policy: "restart-only",
     provenance: { kind: "external-reader", source: "scripts/helper.py", witness: "tests/helper.test.ts" },
   }] as const;`;
   expect(parseNumericLimitRegistry(source)).toEqual([
     {
-      name: "REA_HOPPER_TIMEOUT_MS",
+      name: "MAGNT_HOPPER_TIMEOUT_MS",
       update_mode: "restart",
       policy: "restart-only",
       read: "startup",
@@ -135,15 +135,15 @@ it("directs per-call registry declarations to ANALYSIS_SETTINGS", () => {
   expect(() =>
     parseNumericLimitRegistry(`
       export const NUMERIC_LIMIT_REGISTRY = [{
-        name: "REA_NEW_TIMEOUT_MS", update_mode: "restart", policy: "per-call",
+        name: "MAGNT_NEW_TIMEOUT_MS", update_mode: "restart", policy: "per-call",
         read: "per-call", reason: "A deadline selected during each call",
       }];
     `),
-  ).toThrow(/REA_NEW_TIMEOUT_MS.*ANALYSIS_SETTINGS/u);
+  ).toThrow(/MAGNT_NEW_TIMEOUT_MS.*ANALYSIS_SETTINGS/u);
 });
 
 it("does not treat a registry declaration as a producer", () => {
-  const name = "REA_REMOVED_MAX_BYTES";
+  const name = "MAGNT_REMOVED_MAX_BYTES";
   const source = `const value = process.env.${name};`;
   const discovered = discoverNumericLimitUses([
     {
@@ -161,7 +161,7 @@ it("does not treat a registry declaration as a producer", () => {
 });
 
 it("keeps a helper-call argument that is not the first argument", () => {
-  const name = "REA_NEW_MAX_BYTES";
+  const name = "MAGNT_NEW_MAX_BYTES";
   const discovered = discoverNumericLimitUses([
     {
       path: "src/config/newLimit.ts",
@@ -182,20 +182,20 @@ it("distinguishes direct environment reads from unrelated candidate syntax", () 
   const discovered = discoverSourceLimits(
     "src/config/candidates.ts",
     `
-        console.log("REA_LOG_MAX_BYTES");
-        new Error("REA_ERROR_MAX_BYTES");
-        const object = { REA_OBJECT_MAX_BYTES: 1 };
-        const present = "REA_IN_MAX_BYTES" in {};
-        function shadow(process) { return process.env.REA_SHADOW_MAX_BYTES; }
-        const direct = process.env.REA_DIRECT_MAX_BYTES;
+        console.log("MAGNT_LOG_MAX_BYTES");
+        new Error("MAGNT_ERROR_MAX_BYTES");
+        const object = { MAGNT_OBJECT_MAX_BYTES: 1 };
+        const present = "MAGNT_IN_MAX_BYTES" in {};
+        function shadow(process) { return process.env.MAGNT_SHADOW_MAX_BYTES; }
+        const direct = process.env.MAGNT_DIRECT_MAX_BYTES;
       `,
   );
   for (const name of [
-    "REA_LOG_MAX_BYTES",
-    "REA_ERROR_MAX_BYTES",
-    "REA_OBJECT_MAX_BYTES",
-    "REA_IN_MAX_BYTES",
-    "REA_SHADOW_MAX_BYTES",
+    "MAGNT_LOG_MAX_BYTES",
+    "MAGNT_ERROR_MAX_BYTES",
+    "MAGNT_OBJECT_MAX_BYTES",
+    "MAGNT_IN_MAX_BYTES",
+    "MAGNT_SHADOW_MAX_BYTES",
   ])
     expect(
       discovered
@@ -205,7 +205,7 @@ it("distinguishes direct environment reads from unrelated candidate syntax", () 
     ).toBe(true);
   expect(
     discovered
-      .get("REA_DIRECT_MAX_BYTES")
+      .get("MAGNT_DIRECT_MAX_BYTES")
       ?.sites.some((site) => site.evidence === "direct"),
   ).toBe(true);
 });
@@ -214,26 +214,26 @@ it("keeps mutable and shadowed aliases from proving a setting read", () => {
   const discovered = discoverSourceLimits(
     "src/aliases.ts",
     `
-    const key = "REA_OUTER_MAX_BYTES";
+    const key = "MAGNT_OUTER_MAX_BYTES";
     function shadow(key) { return Number(process.env[key]); }
-    let mutable = "REA_MUTABLE_MAX_BYTES";
+    let mutable = "MAGNT_MUTABLE_MAX_BYTES";
     mutable = "OTHER";
     Number(process.env[mutable]);
-    const config = { name: "REA_OBJECT_ALIAS_MAX_BYTES" };
+    const config = { name: "MAGNT_OBJECT_ALIAS_MAX_BYTES" };
     config.name = "OTHER";
     Number(process.env[config.name]);
-    const stable = "REA_STABLE_MAX_BYTES";
+    const stable = "MAGNT_STABLE_MAX_BYTES";
     Number(process.env[stable]);
-        const choice = flag ? "REA_CHOICE_MAX_BYTES" : "REA_OTHER_MAX_BYTES";
+        const choice = flag ? "MAGNT_CHOICE_MAX_BYTES" : "MAGNT_OTHER_MAX_BYTES";
         process.env[choice];
   `,
   );
-  expect(discovered.has("REA_OUTER_MAX_BYTES")).toBe(false);
+  expect(discovered.has("MAGNT_OUTER_MAX_BYTES")).toBe(false);
   for (const name of [
-    "REA_MUTABLE_MAX_BYTES",
-    "REA_OBJECT_ALIAS_MAX_BYTES",
-    "REA_CHOICE_MAX_BYTES",
-    "REA_OTHER_MAX_BYTES",
+    "MAGNT_MUTABLE_MAX_BYTES",
+    "MAGNT_OBJECT_ALIAS_MAX_BYTES",
+    "MAGNT_CHOICE_MAX_BYTES",
+    "MAGNT_OTHER_MAX_BYTES",
   ])
     expect(
       discovered
@@ -243,7 +243,7 @@ it("keeps mutable and shadowed aliases from proving a setting read", () => {
     ).toBe(true);
   expect(
     discovered
-      .get("REA_STABLE_MAX_BYTES")
+      .get("MAGNT_STABLE_MAX_BYTES")
       ?.sites.some((site) => site.evidence === "direct"),
   ).toBe(true);
   expect(discovered.unresolved.map((issue) => issue.reason)).toEqual(
@@ -257,11 +257,11 @@ it("keeps mutable and shadowed aliases from proving a setting read", () => {
 
 it("reports each mutable alias once while keeping dynamic reads unresolved", () => {
   const source = `
-    let key = "REA_SAMPLE_MAX_BYTES";
+    let key = "MAGNT_SAMPLE_MAX_BYTES";
     consume(key);
     consume(key);
     Number(process.env[key]);
-    let other = "REA_OTHER_MAX_BYTES";
+    let other = "MAGNT_OTHER_MAX_BYTES";
     consume(other);
   `;
   const discovered = discoverSourceLimits("src/aliases.ts", source);
@@ -292,7 +292,7 @@ it("retains uncertainty for mutable suffixless settings passed to other function
   const discovered = discoverSourceLimits(
     "src/aliases.ts",
     `
-        let size = process.env.REA_SIZE;
+        let size = process.env.MAGNT_SIZE;
         consume(size);
       `,
   );
@@ -306,7 +306,7 @@ it("does not attribute an unrelated same-named local to a numeric limit", () => 
   const discovered = discoverSourceLimits(
     "src/shadowed-paths.ts",
     `
-        const selectedPath = process.env.REA_SAMPLE_MAX_BYTES;
+        const selectedPath = process.env.MAGNT_SAMPLE_MAX_BYTES;
         Number(selectedPath);
         function inspect(path: string) {
           let selectedPath = path;
@@ -314,14 +314,14 @@ it("does not attribute an unrelated same-named local to a numeric limit", () => 
         }
       `,
   );
-  expect(discovered.get("REA_SAMPLE_MAX_BYTES")?.sites).toEqual(
+  expect(discovered.get("MAGNT_SAMPLE_MAX_BYTES")?.sites).toEqual(
     expect.arrayContaining([expect.objectContaining({ evidence: "direct" })]),
   );
   expect(discovered.unresolved).toEqual([]);
 });
 
 it("keeps a destructured environment key, including a rename and a default", () => {
-  const name = "REA_NEW_MAX_BYTES";
+  const name = "MAGNT_NEW_MAX_BYTES";
   const discovered = discoverSourceLimits(
     "src/config/newLimit.ts",
     `const { ${name}: renamed = 1 } = process.env;`,
@@ -330,7 +330,7 @@ it("keeps a destructured environment key, including a rename and a default", () 
 });
 
 it("classifies a direct constructor read as construction", () => {
-  const name = "REA_NEW_MAX_BYTES";
+  const name = "MAGNT_NEW_MAX_BYTES";
   const discovered = discoverSourceLimits(
     "src/config/constructedLimit.ts",
     `class Session {\n  constructor(environment) {\n    this.limit = environment.${name};\n  }\n}`,
@@ -345,20 +345,20 @@ it("keeps deferred read timing unknown instead of assuming per-call", () => {
   const discovered = discoverSourceLimits(
     "src/config/callbacks.ts",
     `class Session {
-        limit = process.env.REA_FIELD_MAX_BYTES;
+        limit = process.env.MAGNT_FIELD_MAX_BYTES;
         constructor(environment) {
-          this.read = () => environment.REA_DEFERRED_MAX_BYTES;
-          this.snapshot = (() => environment.REA_SNAPSHOT_MAX_BYTES)();
+          this.read = () => environment.MAGNT_DEFERRED_MAX_BYTES;
+          this.snapshot = (() => environment.MAGNT_SNAPSHOT_MAX_BYTES)();
         }
       }`,
   );
-  expect(discovered.get("REA_DEFERRED_MAX_BYTES")?.read).toBe("unknown");
-  expect(discovered.get("REA_SNAPSHOT_MAX_BYTES")?.read).toBe("construction");
-  expect(discovered.get("REA_FIELD_MAX_BYTES")?.read).toBe("construction");
+  expect(discovered.get("MAGNT_DEFERRED_MAX_BYTES")?.read).toBe("unknown");
+  expect(discovered.get("MAGNT_SNAPSHOT_MAX_BYTES")?.read).toBe("construction");
+  expect(discovered.get("MAGNT_FIELD_MAX_BYTES")?.read).toBe("construction");
 });
 
 it("retains distinct syntactic sites without claiming complete lifetime coverage", () => {
-  const name = "REA_MIXED_MAX_BYTES";
+  const name = "MAGNT_MIXED_MAX_BYTES";
   const discovered = discoverNumericLimitUses([
     {
       path: "src/config/start.ts",
@@ -379,16 +379,16 @@ it("retains distinct syntactic sites without claiming complete lifetime coverage
 });
 
 it("treats a count parsed from a property access as numeric without a suffix", () => {
-  const name = "REA_ARCHIVE_ENTRY_LIMIT";
+  const name = "MAGNT_ARCHIVE_ENTRY_LIMIT";
   const discovered = discoverSourceLimits(
     "src/config/archiveLimit.ts",
-    `const limit = Number(process.env.${name}); const unparsed = process.env.REA_ARCHIVE_LABEL;`,
+    `const limit = Number(process.env.${name}); const unparsed = process.env.MAGNT_ARCHIVE_LABEL;`,
   );
   expect(discovered.get(name)).toMatchObject({
     path: "src/config/archiveLimit.ts",
     read: "module",
   });
-  expect(discovered.has("REA_ARCHIVE_LABEL")).toBe(false);
+  expect(discovered.has("MAGNT_ARCHIVE_LABEL")).toBe(false);
   expect(
     discoverSourceLimits(
       "src/config/indexedArchiveLimit.ts",
@@ -407,8 +407,8 @@ it("treats a count parsed from a property access as numeric without a suffix", (
   expect(
     discoverSourceLimits(
       "src/application/SetupHost.ts",
-      "const requested = analysisProviderSelectorSchema.safeParse(environment.REA_ANALYSIS_PROVIDER);",
-    ).has("REA_ANALYSIS_PROVIDER"),
+      "const requested = analysisProviderSelectorSchema.safeParse(environment.MAGNT_ANALYSIS_PROVIDER);",
+    ).has("MAGNT_ANALYSIS_PROVIDER"),
   ).toBe(false);
 });
 
@@ -416,36 +416,36 @@ it("distinguishes numeric values from unrelated reads in numeric expressions", (
   const discovered = discoverSourceLimits(
     "src/config/limits.ts",
     `
-        const flag = Number(process.env.REA_ANALYSIS_PROVIDER === "ghidra");
-        const conditional = Number(process.env.REA_ANALYSIS_PROVIDER ? 1 : 2);
-        const truthy = Number(process.env.REA_ANALYSIS_PROVIDER && 42);
-        const indirect = Number(getValue(process.env.REA_ANALYSIS_PROVIDER));
-        function shadow(Number) { return Number.parseInt(process.env.REA_SHADOWED_ENTRY_LIMIT); }
+        const flag = Number(process.env.MAGNT_ANALYSIS_PROVIDER === "ghidra");
+        const conditional = Number(process.env.MAGNT_ANALYSIS_PROVIDER ? 1 : 2);
+        const truthy = Number(process.env.MAGNT_ANALYSIS_PROVIDER && 42);
+        const indirect = Number(getValue(process.env.MAGNT_ANALYSIS_PROVIDER));
+        function shadow(Number) { return Number.parseInt(process.env.MAGNT_SHADOWED_ENTRY_LIMIT); }
         function shadowParser(parseInt, parseFloat) {
-          return parseInt(process.env.REA_SHADOWED_ONE) + parseFloat(process.env.REA_SHADOWED_TWO);
+          return parseInt(process.env.MAGNT_SHADOWED_ONE) + parseFloat(process.env.MAGNT_SHADOWED_TWO);
         }
-        const direct = Number(process.env.REA_ARCHIVE_ENTRY_LIMIT ?? "8");
-        const unary = +process.env.REA_FIRST_ENTRY_LIMIT;
-        const parsed = Number.parseInt(process.env.REA_SECOND_ENTRY_LIMIT, 10);
-        const adjusted = Number(process.env.REA_THIRD_ENTRY_LIMIT - 1);
-        const scaled = parseInt(process.env.REA_FOURTH_ENTRY_LIMIT * 2);
-        const templated = Number(\`\${process.env.REA_FIFTH_ENTRY_LIMIT}\`);
+        const direct = Number(process.env.MAGNT_ARCHIVE_ENTRY_LIMIT ?? "8");
+        const unary = +process.env.MAGNT_FIRST_ENTRY_LIMIT;
+        const parsed = Number.parseInt(process.env.MAGNT_SECOND_ENTRY_LIMIT, 10);
+        const adjusted = Number(process.env.MAGNT_THIRD_ENTRY_LIMIT - 1);
+        const scaled = parseInt(process.env.MAGNT_FOURTH_ENTRY_LIMIT * 2);
+        const templated = Number(\`\${process.env.MAGNT_FIFTH_ENTRY_LIMIT}\`);
       `,
   );
-  expect(discovered.has("REA_ANALYSIS_PROVIDER")).toBe(false);
-  expect(discovered.has("REA_SHADOWED_ENTRY_LIMIT")).toBe(false);
-  expect(discovered.has("REA_SHADOWED_ONE")).toBe(false);
-  expect(discovered.has("REA_SHADOWED_TWO")).toBe(false);
-  expect(discovered.has("REA_ARCHIVE_ENTRY_LIMIT")).toBe(true);
-  expect(discovered.has("REA_FIRST_ENTRY_LIMIT")).toBe(true);
-  expect(discovered.has("REA_SECOND_ENTRY_LIMIT")).toBe(true);
-  expect(discovered.has("REA_THIRD_ENTRY_LIMIT")).toBe(true);
-  expect(discovered.has("REA_FOURTH_ENTRY_LIMIT")).toBe(true);
-  expect(discovered.has("REA_FIFTH_ENTRY_LIMIT")).toBe(true);
+  expect(discovered.has("MAGNT_ANALYSIS_PROVIDER")).toBe(false);
+  expect(discovered.has("MAGNT_SHADOWED_ENTRY_LIMIT")).toBe(false);
+  expect(discovered.has("MAGNT_SHADOWED_ONE")).toBe(false);
+  expect(discovered.has("MAGNT_SHADOWED_TWO")).toBe(false);
+  expect(discovered.has("MAGNT_ARCHIVE_ENTRY_LIMIT")).toBe(true);
+  expect(discovered.has("MAGNT_FIRST_ENTRY_LIMIT")).toBe(true);
+  expect(discovered.has("MAGNT_SECOND_ENTRY_LIMIT")).toBe(true);
+  expect(discovered.has("MAGNT_THIRD_ENTRY_LIMIT")).toBe(true);
+  expect(discovered.has("MAGNT_FOURTH_ENTRY_LIMIT")).toBe(true);
+  expect(discovered.has("MAGNT_FIFTH_ENTRY_LIMIT")).toBe(true);
 });
 
 it("does not count mentions or generated text as limit readers", () => {
-  const name = "REA_NEW_MAX_BYTES";
+  const name = "MAGNT_NEW_MAX_BYTES";
   const discovered = discoverNumericLimitUses([
     {
       path: "src/config/guidance.ts",
@@ -478,29 +478,29 @@ it("distinguishes a write-only environment property from a read-modify-write", (
   const discovered = discoverSourceLimits(
     "src/config/write.ts",
     `
-        environment.REA_REMOVED_MAX_BYTES = 10;
-        delete environment["REA_DELETED_MAX_BYTES"];
-        environment.REA_COUNT_MAX_BYTES += 1;
+        environment.MAGNT_REMOVED_MAX_BYTES = 10;
+        delete environment["MAGNT_DELETED_MAX_BYTES"];
+        environment.MAGNT_COUNT_MAX_BYTES += 1;
       `,
   );
-  expect(discovered.has("REA_REMOVED_MAX_BYTES")).toBe(false);
-  expect(discovered.has("REA_DELETED_MAX_BYTES")).toBe(false);
-  expect(discovered.has("REA_COUNT_MAX_BYTES")).toBe(true);
+  expect(discovered.has("MAGNT_REMOVED_MAX_BYTES")).toBe(false);
+  expect(discovered.has("MAGNT_DELETED_MAX_BYTES")).toBe(false);
+  expect(discovered.has("MAGNT_COUNT_MAX_BYTES")).toBe(true);
 });
 
 it("keeps ordinary and optional bracket-access reads", () => {
   const discovered = discoverSourceLimits(
     "src/config/newLimit.ts",
-    'const selected = process.env["REA_PRIMARY_MAX_BYTES"] ?? process.env?.["REA_FALLBACK_MAX_BYTES"];',
+    'const selected = process.env["MAGNT_PRIMARY_MAX_BYTES"] ?? process.env?.["MAGNT_FALLBACK_MAX_BYTES"];',
   );
-  for (const name of ["REA_PRIMARY_MAX_BYTES", "REA_FALLBACK_MAX_BYTES"])
+  for (const name of ["MAGNT_PRIMARY_MAX_BYTES", "MAGNT_FALLBACK_MAX_BYTES"])
     expect(discovered.get(name)?.sites, name).toMatchObject([
       { path: "src/config/newLimit.ts", evidence: "direct" },
     ]);
 });
 
 it("reports a required limit absent from src as a typed missing result", () => {
-  const name = "REA_ABSENT_MAX_BYTES";
+  const name = "MAGNT_ABSENT_MAX_BYTES";
   expect(
     requiredRuntimeLimitFailure(name, {
       inSource: false,
@@ -556,20 +556,20 @@ const documentedLimits = `
 
 | Environment | Default | Floor | Maximum |
 | --- | --- | --- | --- |
-| \`REA_SAMPLE_BYTES\` | unset (\`null\`, none) | 1 | \`Number.MAX_SAFE_INTEGER\` |
+| \`MAGNT_SAMPLE_BYTES\` | unset (\`null\`, none) | 1 | \`Number.MAX_SAFE_INTEGER\` |
 
 ## Restart-only numeric limits
 
 | Environment | Default | Floor | Maximum |
 | --- | --- | --- | --- |
-| \`REA_FIXED\` | 30 | 30 | 30 |
+| \`MAGNT_FIXED\` | 30 | 30 | 30 |
 `;
 
 const sampleLimits = (defaultValue: number) => [
   { name: "sample.bytes", defaultValue, minimum: 1, maximum: 20 },
   {
     name: "sample.launch",
-    aliases: ["REA_SAMPLE_BYTES"],
+    aliases: ["MAGNT_SAMPLE_BYTES"],
     defaultValue: null,
     minimum: 1,
     maximum: Number.MAX_SAFE_INTEGER,
@@ -597,7 +597,7 @@ it("rejects a fractional documented cell instead of keeping its leading digits",
     rows,
     [
       ...sampleLimits(5000),
-      { name: "REA_FIXED", defaultValue: 30, minimum: 30, maximum: 30 },
+      { name: "MAGNT_FIXED", defaultValue: 30, minimum: 30, maximum: 30 },
     ],
     { "Number.MAX_SAFE_INTEGER": Number.MAX_SAFE_INTEGER },
   );
@@ -611,7 +611,7 @@ it("names the limit and both values when a documented default drifts", () => {
     parseDocumentedNumericLimits(documentedLimits),
     [
       ...sampleLimits(11),
-      { name: "REA_FIXED", defaultValue: 30, minimum: 30, maximum: 30 },
+      { name: "MAGNT_FIXED", defaultValue: 30, minimum: 30, maximum: 30 },
     ],
     { "Number.MAX_SAFE_INTEGER": Number.MAX_SAFE_INTEGER },
   );
@@ -625,6 +625,6 @@ it("names a documented limit the code does not export", () => {
     { "Number.MAX_SAFE_INTEGER": Number.MAX_SAFE_INTEGER },
   );
   expect(failures).toEqual([
-    'REA_FIXED: documented Restart-only numeric limits default "30", floor "30", maximum "30", but code exports no bound',
+    'MAGNT_FIXED: documented Restart-only numeric limits default "30", floor "30", maximum "30", but code exports no bound',
   ]);
 });

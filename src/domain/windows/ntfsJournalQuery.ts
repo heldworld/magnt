@@ -11,7 +11,7 @@ import { parameterBudgetLimit } from "../parameterBudget.js";
 export const NTFS_JOURNAL_OPERATION = "inspect_ntfs_journal" as const;
 export const NTFS_JOURNAL_PROVIDER = {
   id: "rea-ntfs-journal",
-  name: "REA offline NTFS change journal",
+  name: "magnt offline NTFS change journal",
   version: "1",
 } as const;
 

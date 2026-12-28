@@ -55,7 +55,7 @@ describe.skipIf(process.platform !== "darwin")(
         const inspect = async (path: string) => {
           const result = await cli.run({
             arguments: ["inspect-artifact", path, "--json", "--full-output"],
-            environment: { REA_LOG_LEVEL: "silent" },
+            environment: { MAGNT_LOG_LEVEL: "silent" },
           });
           expect(result.exitCode, result.stdout + result.stderr).toBe(0);
           const inspected = artifactInspectionResultSchema.parse(
@@ -117,7 +117,7 @@ describe.skipIf(process.platform !== "darwin")(
         await writeFile(blob, Buffer.alloc(1024 * 1024));
         const result = await cli.run({
           arguments: ["inspect-artifact", blob, "--json"],
-          environment: { REA_LOG_LEVEL: "silent" },
+          environment: { MAGNT_LOG_LEVEL: "silent" },
         });
         expect(result.exitCode).not.toBe(0);
         expect(result.json).toMatchObject({

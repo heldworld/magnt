@@ -28,7 +28,7 @@ it.skipIf(process.platform === "win32")(
     const old = join(installs, "old");
     const next = join(installs, "next");
     const scriptWithin = (tag: string) =>
-      join("node_modules", ".mise", `rea-agents@${tag}`, "scripts", "rea.mjs");
+      join("node_modules", ".mise", `magnt@${tag}`, "scripts", "magnt.mjs");
     for (const [version, tag] of [
       [old, "old"],
       [next, "next"],
@@ -37,12 +37,12 @@ it.skipIf(process.platform === "win32")(
       const script = join(version, scriptWithin(tag));
       await mkdir(dirname(script), { recursive: true });
       await writeFile(script, "#!/usr/bin/env node\n", { mode: 0o700 });
-      await symlink(script, join(version, "bin", "rea"));
+      await symlink(script, join(version, "bin", "magnt"));
     }
     const latest = join(installs, "latest");
     await symlink(old, latest, "dir");
     const unstable = join(latest, scriptWithin("old"));
-    const alias = join(latest, "bin", "rea");
+    const alias = join(latest, "bin", "magnt");
     const command = currentClientRegistrationCommand({
       platform: "linux",
       entrypointPath: unstable,
@@ -113,9 +113,9 @@ it.skipIf(process.platform === "win32")(
     const root = await createTestTempDirectory("rea-session-entrypoint-");
     const directory = join(root, "custom-session");
     await mkdir(directory);
-    const script = join(root, "rea.mjs");
-    const entrypoint = join(directory, "rea");
-    await writeFile(script, "// installed REA script\n");
+    const script = join(root, "magnt.mjs");
+    const entrypoint = join(directory, "magnt");
+    await writeFile(script, "// installed magnt script\n");
     await symlink(script, entrypoint);
     const command = () =>
       currentClientRegistrationCommand({
@@ -142,8 +142,8 @@ it.skipIf(process.platform === "win32")(
     const missing = join(root, "missing");
     const valid = join(root, "valid");
     const runtime = javaScriptRuntime(process.versions).id;
-    const script = join(root, "rea.mjs");
-    await writeFile(script, "// selected REA script\n");
+    const script = join(root, "magnt.mjs");
+    await writeFile(script, "// selected magnt script\n");
     for (const directory of [foreign, missing, valid]) await mkdir(directory);
     await writeFile(join(foreign, runtime), '#!/bin/sh\nexec node "$@"\n', {
       mode: 0o700,
@@ -213,19 +213,19 @@ it.skipIf(process.platform === "win32")(
 );
 
 it.skipIf(process.platform === "win32")(
-  "retains unknown runtime identity after its executable disappears despite a known REA script",
+  "retains unknown runtime identity after its executable disappears despite a known magnt script",
   async () => {
     const home = await createTestTempDirectory("rea-removed-runtime-");
     const executable = join(home, "node");
-    const script = join(home, "rea.mjs");
+    const script = join(home, "magnt.mjs");
     const config = join(home, ".cursor", "mcp.json");
     await symlink(process.execPath, executable);
-    await writeFile(script, "// selected REA script\n");
+    await writeFile(script, "// selected magnt script\n");
     await mkdir(join(home, ".cursor"));
     const command = [executable, script, "mcp"];
     const original = JSON.stringify({
       mcpServers: {
-        rea: { command: executable, args: [script, "mcp"] },
+        magnt: { command: executable, args: [script, "mcp"] },
       },
     });
     await writeFile(config, original);
@@ -271,11 +271,13 @@ it.skipIf(process.platform === "win32")(
     const missing = join(root, "missing");
     const unexecutable = join(root, "unexecutable");
     for (const path of [foreign, missing, unexecutable]) await mkdir(path);
-    await writeFile(join(foreign, "rea"), "different program", { mode: 0o700 });
-    await symlink(join(root, "absent"), join(missing, "rea"));
+    await writeFile(join(foreign, "magnt"), "different program", {
+      mode: 0o700,
+    });
+    await symlink(join(root, "absent"), join(missing, "magnt"));
     const selected = join(root, "unexecutable.mjs");
     await writeFile(selected, "selected", { mode: 0o600 });
-    await symlink(selected, join(unexecutable, "rea"));
+    await symlink(selected, join(unexecutable, "magnt"));
     expect(
       currentClientRegistrationCommand({
         platform: "linux",

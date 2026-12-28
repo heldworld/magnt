@@ -16,7 +16,7 @@ cliTest
     const marker = join(home, "launched");
     await writeFile(
       launcher,
-      '#!/bin/sh\nprintf launched > "$REA_HOPPER_TEST_MARKER"\nexit 99\n',
+      '#!/bin/sh\nprintf launched > "$MAGNT_HOPPER_TEST_MARKER"\nexit 99\n',
     );
     await chmod(launcher, 0o700);
     await copyFile("/usr/bin/true", target);
@@ -38,8 +38,8 @@ cliTest
         HOME: home,
         TMPDIR: home,
         HOPPER_LAUNCHER_PATH: launcher,
-        REA_HOPPER_TEST_MARKER: marker,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_HOPPER_TEST_MARKER: marker,
+        MAGNT_LOG_LEVEL: "silent",
         ...(pythonHome === "missing-python-home"
           ? { PYTHONHOME: join(home, "missing-python-home") }
           : {}),

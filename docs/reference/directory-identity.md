@@ -1,14 +1,14 @@
 # Directory identity
 
 `inspect_artifact` and `compare_artifacts` accept a directory path, such as a
-build output folder or an installed application, without `open_binary`. REA
+build output folder or an installed application, without `open_binary`. magnt
 inventories the tree in place and names the directory by a content-addressed
 root digest. Nothing in the tree is executed, extracted or modified.
 
 - MCP: `inspect_artifact` with `path`, and `compare_artifacts` with
   `{"kind":"path","path":"/absolute/dir"}` on either side.
-- CLI: `rea inspect-artifact <dir>` and
-  `rea compare-artifacts '{"left":{"kind":"path","path":"a"},"right":{"kind":"path","path":"b"}}'`.
+- CLI: `magnt inspect-artifact <dir>` and
+  `magnt compare-artifacts '{"left":{"kind":"path","path":"a"},"right":{"kind":"path","path":"b"}}'`.
 
 `open_binary` still refuses an ordinary directory with
 `directory_requires_file`; native analysis needs a file or a supported Apple
@@ -49,9 +49,9 @@ second has mode `0755`. Both inspections report the same
 `subject.identity.sha256`.
 
 ```sh
-rea inspect-artifact a --detail complete --json
-rea inspect-artifact b --detail complete --json
-rea compare-artifacts '{"left":{"kind":"path","path":"a"},"right":{"kind":"path","path":"b"}}' --json
+magnt inspect-artifact a --detail complete --json
+magnt inspect-artifact b --detail complete --json
+magnt compare-artifacts '{"left":{"kind":"path","path":"a"},"right":{"kind":"path","path":"b"}}' --json
 ```
 
 The comparison reports `normalized_result.status: "changed"`. Find
@@ -67,7 +67,7 @@ write permissions.
 
 A symlink occurrence can have `hash_status: "not-hashed"` and a null
 `artifact_id` even when `root_digest.status` is `complete`. The directory
-digest includes the stored link target bytes. REA does not follow the
+digest includes the stored link target bytes. magnt does not follow the
 link to hash the destination.
 
 For example, take two otherwise identical build trees with a file named
@@ -127,7 +127,7 @@ field(b) = u64be(byte length of b)  b
 - `path` is relative to the root and joins each name's exact stored bytes
   with `/`. Names are never Unicode-normalized: on a file system that stores
   both a composed and a decomposed `é`, they are two members with two
-  records. REA reads only names that decode as strict UTF-8, which re-encode
+  records. magnt reads only names that decode as strict UTF-8, which re-encode
   to the same bytes; any other name makes the walk partial. The root has no
   record.
 - Records are sorted by the bytes of `path`. For UTF-8 this is Unicode code
@@ -145,7 +145,7 @@ The design follows tools that already content-address trees:
 
 - [Git tree objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects)
   hash a sorted list of `mode name NUL digest` entries. Git keeps the
-  executable bit and drops empty directories; REA keeps empty directories and
+  executable bit and drops empty directories; magnt keeps empty directories and
   drops the executable bit, which some hosts cannot observe. The executable
   marking still appears on each occurrence and in comparisons.
 - The [Nix archive format](https://nix.dev/manual/nix/stable/protocols/nix-archive/)
@@ -172,6 +172,6 @@ The design follows tools that already content-address trees:
   different identity.
 
 The encoding is flat: one hash over every record, rather than a hash per
-subdirectory as Git does. REA's inventory is already a flat list of
+subdirectory as Git does. magnt's inventory is already a flat list of
 occurrences, and no workflow reuses subtree digests yet. A later version that
 adds subtree digests would get a new `version`.

@@ -43,16 +43,16 @@ const listPackagedTools = async (profile, packageRoot) => {
     XDG_CONFIG_HOME: join(home, "config"),
     XDG_CACHE_HOME: join(home, "cache"),
     XDG_STATE_HOME: join(home, "state"),
-    REA_MCP_INPUT_SCHEMA_PROFILE: profile.input,
-    REA_MCP_OUTPUT_SCHEMA_PROFILE: profile.output,
-    REA_MCP_TOOL_CATALOG_PROFILE: profile.catalog,
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile.input,
+    MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile.output,
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: profile.catalog,
   };
   if (process.env.SystemRoot !== undefined)
     environment.SystemRoot = process.env.SystemRoot;
   return withVerifierFixture(fixture, async () => {
     const transport = await createOwnedMcpStdioTransport({
       command: process.execPath,
-      arguments: [join(packageRoot, "scripts/rea.mjs"), "mcp"],
+      arguments: [join(packageRoot, "scripts/magnt.mjs"), "mcp"],
       cwd: home,
       hostEnvironment: environment,
       expectedCommand: null,

@@ -8,12 +8,12 @@ checkpoint, and at least one must fail conclusively on the seed.
 
 Optional [readers](#readers) run commands to interpret files.
 [Screen judges](#screen-judges) can grade changes that leave no file evidence.
-The exported verifier uses the same checks and reader runner as REA.
+The exported verifier uses the same checks and reader runner as magnt.
 
 ```sh
-rea describe-desktop-application-task ./mousepad-capture --format json > draft.json
+magnt describe-desktop-application-task ./mousepad-capture --format json > draft.json
 # Edit normalized_result.task from draft.json and save it as task.json.
-rea export-desktop-application ./mousepad-capture ./mousepad-bundle --task task.json
+magnt export-desktop-application ./mousepad-capture ./mousepad-bundle --task task.json
 agent-env run ./mousepad-bundle --task add-milk --agent claude-code
 ```
 
@@ -21,7 +21,7 @@ Configure a [model endpoint](#solve-rate) before running a solving agent.
 
 ## Describe the change
 
-`rea describe-desktop-application-task <capture-folder>` reads the capture and
+`magnt describe-desktop-application-task <capture-folder>` reads the capture and
 its [state view](desktop-application-state.md) and returns Evidence with
 operation `describe_desktop_application_task` and predicate type
 `rea.desktop-application-task-draft`:
@@ -108,7 +108,7 @@ operation `describe_desktop_application_task` and predicate type
   both be present. When the ten-check limit leaves too little room for
   individual counts, the remaining lines share a presence check.
   A new line holding an XML attribute
-  REA recognizes as generated, such as a named epoch time or `ID_329023692`, gets a
+  magnt recognizes as generated, such as a named epoch time or `ID_329023692`, gets a
   `line_count` of the lines `contains` its text up to that value, as
   `<node TEXT="Water filter" ID="`, at the end's number, where both views
   hold the whole file, instead of a `lines_present` another save would
@@ -512,8 +512,8 @@ operation `describe_desktop_application_task` and predicate type
   database changed, with the database in `files`: no check reads dconf, and
   the export only writes the keys as they were at the seed checkpoint, so
   make the task's change one the app saves in a file; `unreadable_changes`
-  when a dconf database changed but REA could not read it, with the read
-  failure in `error` (install `dconf-cli` or set `REA_DCONF_COMMAND` when it
+  when a dconf database changed but magnt could not read it, with the read
+  failure in `error` (install `dconf-cli` or set `MAGNT_DCONF_COMMAND` when it
   is missing), since whose keys changed is then unknown; and `no_document`
   when no file has the document role, as when no window title shows the
   file's name. A capture again with `--state-path` naming the file, or
@@ -525,7 +525,7 @@ operation `describe_desktop_application_task` and predicate type
   `pointers`; `long_text` when an element's text changed past the 2,000
   characters a text check compares, the elements in `pointers`; `cut_view`
   when the views hold only part of the file; `unreadable_view` when no
-  check can read it, as a document REA reads as binary;
+  check can read it, as a document magnt reads as binary;
   `volatile_lines` when a text file gained lines holding a value the app
   generates with no text before it to count them by; `generated_reference`
   when an array references a newly generated record ID that cannot be checked
@@ -641,7 +641,7 @@ counter the app bumps on every save, is for the author to leave out.
 
 ## Readers
 
-For a file REA cannot interpret itself, such as an app's binary document,
+For a file magnt cannot interpret itself, such as an app's binary document,
 the task can define `readers`: 1 to 8 commands using the app's own reading
 capability. Each reader has a unique `id` of lowercase letters, digits and
 hyphens, a home-relative `file`, an `argv` array and `output`, either `json`
@@ -650,7 +650,7 @@ the runner replaces it with the path of a private copy of that file.
 The command must be installed where the export runs and in the exported
 computer where the task will be graded.
 
-The command prints its answer in lines starting with `REA `; other stdout
+The command prints its answer in lines starting with `magnt `; other stdout
 is ignored. With `output: "json"`, those marked lines join into one JSON
 value for `value_equals`, `value_absent` and `member_count`. With
 `output: "lines"`, they supply the lines for `lines_present`, `lines_absent`
@@ -935,7 +935,7 @@ that may hold only part of the array.
 
 ## Validation and export
 
-`rea export-desktop-application <capture> <directory> --task <task.json>`
+`magnt export-desktop-application <capture> <directory> --task <task.json>`
 evaluates file checks on the capture's state view: on each file as it was at
 the seed checkpoint, which is the seed, as the bundle ships it with the
 [supported capture identity rewrites](desktop-application-export.md#host-name-and-user)
@@ -980,7 +980,7 @@ plausible wrong edit on top of its change, such as a typo. The export refuses
 the task unless one of its checks fails on what the near miss's views show.
 
 ```sh
-rea export-desktop-application ./notes-capture ./notes-bundle \
+magnt export-desktop-application ./notes-capture ./notes-bundle \
   --seed-checkpoint seed --end-checkpoint end \
   --task add-eggs.json --task add-bread.json --task-end add-bread=end-add-bread
 ```
@@ -1001,7 +1001,7 @@ the witness, so its `near_checkpoint` is null.
 
 ## Solve rate
 
-REA's CLI runs no agent. On a build host, the MCP tool `measure_build_task`
+magnt's CLI runs no agent. On a build host, the MCP tool `measure_build_task`
 measures a bundle's task for a model, records it in the bundle's
 `difficulty.json`, and keeps the task in the band when it passes 1 to 3 of 5;
 see [measuring a task](desktop-build-witness.md#measure). By hand, run the task

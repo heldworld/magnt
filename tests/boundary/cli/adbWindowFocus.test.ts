@@ -61,11 +61,11 @@ exit 1
       );
       const output = await cli.run({
         arguments: ["inspect-adb-window", serial, "--json"],
-        environment: { REA_ADB_PATH: binary },
+        environment: { MAGNT_ADB_PATH: binary },
       });
       expect(output.exitCode).toBe(0);
       const provider = new AdbProvider({
-        environment: { REA_ADB_PATH: binary },
+        environment: { MAGNT_ADB_PATH: binary },
       });
       const harness = await createApplicationMcpHarness({
         serverOptions: { adbDeviceAnalysis: provider },

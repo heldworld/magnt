@@ -330,7 +330,7 @@ export const runKunaCommand = async (
       return {
         kind: "failed",
         error: new ProviderAdapterError(KUNA_PROVIDER_ID, request.operation, {
-          userMessage: `${installation.executable} changed after this target was opened; reopen the target so REA probes the current Kuna executable.`,
+          userMessage: `${installation.executable} changed after this target was opened; reopen the target so magnt probes the current Kuna executable.`,
           diagnostics: {
             expected_sha256: installation.sha256,
             observed_sha256: changed,

@@ -26,7 +26,7 @@ async function runPortableVerifier() {
   const directory = join(parent, "portable");
   await mkdir(join(directory, "runtime"), { recursive: true });
   await Promise.all([
-    copyFile("scripts/lib/portable-launcher.ps1", join(directory, "rea.ps1")),
+    copyFile("scripts/lib/portable-launcher.ps1", join(directory, "magnt.ps1")),
     copyFile(
       "scripts/lib/portable-node-bootstrap.mjs",
       join(directory, "runtime/launch.mjs"),

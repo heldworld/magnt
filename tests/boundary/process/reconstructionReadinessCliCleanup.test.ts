@@ -21,7 +21,7 @@ processTest.skipIf(process.platform === "win32")(
     await mkdir(join(root, "scripts"), { recursive: true });
     await mkdir(join(root, "build/conformance/c"), { recursive: true });
     await writeFile(
-      join(root, "scripts/rea.mjs"),
+      join(root, "scripts/magnt.mjs"),
       `
 import { writeFile } from "node:fs/promises";
 import { setTimeout } from "node:timers/promises";
@@ -70,7 +70,10 @@ registerHooks({
     const result = await processes.run(
       process.execPath,
       ["--import", hook, script],
-      { cwd: root, env: { ...process.env, REA_READINESS_REPORT_PATH: report } },
+      {
+        cwd: root,
+        env: { ...process.env, MAGNT_READINESS_REPORT_PATH: report },
+      },
     );
 
     expect(result.exitCode, result.stderr).toBe(1);

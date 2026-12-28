@@ -304,7 +304,7 @@ describe("release exposure ASAR header admission", () => {
     await createPackageWithOptions(source, archive, {});
     await prependAsarJsonWhitespace(archive, " ".repeat(20 * 1024 * 1024));
     const environment = {
-      REA_ASAR_MAX_HEADER_BYTES: String(32 * 1024 * 1024),
+      MAGNT_ASAR_MAX_HEADER_BYTES: String(32 * 1024 * 1024),
     };
 
     const admitted = createReleaseExposureService(environment);

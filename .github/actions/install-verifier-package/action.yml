@@ -1,4 +1,4 @@
-name: Install the locked REA verifier package
+name: Install the locked magnt verifier package
 description: Pack the checkout and install its frozen runtime dependency tree in runner storage.
 inputs:
   pack-scripts:
@@ -9,7 +9,7 @@ inputs:
     default: "false"
 outputs:
   command:
-    description: The executable REA entrypoint in the installed package.
+    description: The executable magnt entrypoint in the installed package.
     value: ${{ steps.install.outputs.command }}
 runs:
   using: composite
@@ -28,12 +28,12 @@ runs:
 
         tarball=$(npm pack --silent --pack-destination "$work" "${pack_flags[@]}")
         tar -xzf "$work/$tarball" -C "$work"
-        # Registration verifies the package manifest under node_modules/rea-agents.
-        package="$work/node_modules/rea-agents"
+        # Registration verifies the package manifest under node_modules/magnt.
+        package="$work/node_modules/magnt"
         mkdir -p "$work/node_modules" "$work/bin"
         mv "$work/package" "$package"
         cp package-lock.json "$package/"
         npm ci --prefix "$package" --omit=dev --no-audit --no-fund "${install_flags[@]}"
-        ln -s ../node_modules/rea-agents/scripts/rea.mjs "$work/bin/rea"
-        test -x "$work/bin/rea"
-        printf 'command=%s\n' "$work/bin/rea" >> "$GITHUB_OUTPUT"
+        ln -s ../node_modules/magnt/scripts/magnt.mjs "$work/bin/magnt"
+        test -x "$work/bin/magnt"
+        printf 'command=%s\n' "$work/bin/magnt" >> "$GITHUB_OUTPUT"

@@ -453,7 +453,7 @@ it.each(["search_strings", "search_procedures"] as const)(
 );
 
 it("reports invalid regex configuration honestly without blocking capability discovery", () => {
-  const environment = { REA_REGEX_MATCHING_DEADLINE_MS: "invalid" };
+  const environment = { MAGNT_REGEX_MATCHING_DEADLINE_MS: "invalid" };
   const parsed = parseConfig(environment);
   if (!parsed.ok) throw parsed.error;
   const settings = new AnalysisSettings(environment);
@@ -488,7 +488,7 @@ it("reports invalid regex configuration honestly without blocking capability dis
 });
 
 it("preserves pre-abort with invalid startup seed", async () => {
-  const environment = { REA_HOPPER_STARTUP_TIMEOUT_MS: "invalid" };
+  const environment = { MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "invalid" };
   const parsed = parseConfig(environment);
   if (!parsed.ok) throw parsed.error;
   const settings = new AnalysisSettings(environment);
@@ -604,14 +604,14 @@ describe("Hopper results on an encrypted Mach-O slice", () => {
     }
   };
 
-  it("states ciphertext offsets but not addresses for REA's own image, whose load base is unverified", async () => {
+  it("states ciphertext offsets but not addresses for magnt's own image, whose load base is unverified", async () => {
     const notes = await encryptionNotes(encryptedMacho(1));
     expect(notes).toContain(
       "Bytes 16384-32768 (input file offsets, end exclusive) of the slice at offset 0 are ciphertext (cryptid 1);",
     );
     expect(notes).not.toContain("0x100004000");
     expect(notes).toContain(
-      "Hopper loaded REA's thin image of this slice, but REA has not verified that Hopper maps it at the slice's declared addresses; whether its program memory still holds this ciphertext, and at which addresses, is unknown.",
+      "Hopper loaded magnt's thin image of this slice, but magnt has not verified that Hopper maps it at the slice's declared addresses; whether its program memory still holds this ciphertext, and at which addresses, is unknown.",
     );
   });
 
@@ -641,7 +641,7 @@ describe("Hopper results on an encrypted Mach-O slice", () => {
     expect(notes).not.toMatch(/ciphertext|Encryption status/u);
   });
 
-  it("states container offsets but not addresses for the thin slice REA prepared from a universal file", async () => {
+  it("states container offsets but not addresses for the thin slice magnt prepared from a universal file", async () => {
     const notes = await encryptionNotes(encryptedUniversalMacho(1), {
       universal: { prepared: true },
     });
@@ -650,7 +650,7 @@ describe("Hopper results on an encrypted Mach-O slice", () => {
     );
     expect(notes).not.toContain("0x100004000");
     expect(notes).toContain(
-      "Hopper loaded REA's thin image of this slice, but REA has not verified that Hopper maps it at the slice's declared addresses; whether its program memory still holds this ciphertext, and at which addresses, is unknown.",
+      "Hopper loaded magnt's thin image of this slice, but magnt has not verified that Hopper maps it at the slice's declared addresses; whether its program memory still holds this ciphertext, and at which addresses, is unknown.",
     );
   });
 

@@ -75,9 +75,9 @@ const options = (launcherPath: string): HopperApplicationLauncherOptions => ({
   targetPath: "/target",
   targetKind: "executable",
   loaderArgs: [],
-  bridgeScriptPath: "/rea/hopper_bridge.py",
+  bridgeScriptPath: "/magnt/hopper_bridge.py",
   launchMode: "verified_linux_demo",
-  demoHelperPath: "/rea/hopper-demo-x11.py",
+  demoHelperPath: "/magnt/hopper-demo-x11.py",
 });
 
 const bridgeSession = (directory: string) => ({
@@ -120,7 +120,7 @@ const launchLockHelper = async (
       {
         ...options(process.execPath),
         launchMode: "verified_linux_demo",
-        environment: { REA_FIXTURE_LOCK_DIR: directory, ...environment },
+        environment: { MAGNT_FIXTURE_LOCK_DIR: directory, ...environment },
         demoHelperPath: fileURLToPath(
           new URL(
             "../../../fixtures/hopperOrderlyShutdown.py",
@@ -458,7 +458,7 @@ describe("Hopper bridge launcher selection", () => {
         targetPath: "/target",
         targetKind: "executable",
         loaderArgs: [],
-        bridgeScriptPath: "/rea/hopper_bridge.py",
+        bridgeScriptPath: "/magnt/hopper_bridge.py",
         launchMode: "native",
       }),
     ).toBe(false);
@@ -483,7 +483,7 @@ describe("Hopper bridge launcher selection", () => {
         "--propagation",
         "private",
         "/usr/bin/python3",
-        "/rea/hopper-demo-x11.py",
+        "/magnt/hopper-demo-x11.py",
         "--owner-stdin",
         "--strategy",
         "user-mount-namespace",
@@ -515,7 +515,7 @@ describe("Hopper bridge launcher selection", () => {
     ).toMatchObject({
       command: "/usr/bin/python3",
       args: [
-        "/rea/hopper-demo-x11.py",
+        "/magnt/hopper-demo-x11.py",
         "--owner-stdin",
         "--strategy",
         "direct",
@@ -567,16 +567,16 @@ it("launches Hopper helpers with the caller-selected environment without restori
   const { directory, targetPath } = await targetFile();
   const { supervisor } = await launchSupervised(
     new HopperApplicationLauncher({
-      environment: { REA_SELECTED_VALUE: "caller-value" },
+      environment: { MAGNT_SELECTED_VALUE: "caller-value" },
       launcherPath: process.execPath,
       targetPath,
       targetKind: "executable",
       loaderArgs: [
         "-e",
-        "process.stdout.write(JSON.stringify({ selected: process.env.REA_SELECTED_VALUE ?? null, home: process.env.HOME ?? null }))",
+        "process.stdout.write(JSON.stringify({ selected: process.env.MAGNT_SELECTED_VALUE ?? null, home: process.env.HOME ?? null }))",
         "--",
       ],
-      bridgeScriptPath: "/rea/unused-bridge.py",
+      bridgeScriptPath: "/magnt/unused-bridge.py",
       launchMode: "native",
     }),
     directory,
@@ -684,7 +684,7 @@ describe.skipIf(process.platform !== "linux")("demo helper shutdown", () => {
 
   it("still cleans up when the demo helper ignores the orderly shutdown request", async () => {
     const { launch, supervisor, lockPath } = await launchLockHelper(
-      { REA_FIXTURE_IGNORE_SHUTDOWN: "1" },
+      { MAGNT_FIXTURE_IGNORE_SHUTDOWN: "1" },
       500,
     );
     const started = Date.now();
@@ -698,7 +698,7 @@ describe.skipIf(process.platform !== "linux")("demo helper shutdown", () => {
 
   it("does not wait out the orderly grace when the demo helper already died from a signal", async () => {
     const { launch, supervisor } = await launchLockHelper({
-      REA_FIXTURE_SIGNAL_DEATH: "1",
+      MAGNT_FIXTURE_SIGNAL_DEATH: "1",
     });
     await expect.poll(() => launch.process.signalCode).toBe("SIGKILL");
     const started = Date.now();
@@ -719,7 +719,7 @@ it("ordinary executable launches pass a verified private image with configured l
     targetKind: "executable",
     targetSha256: createHash("sha256").update(selected).digest("hex"),
     loaderArgs: ["-e", "process.stdout.write(process.argv.at(-1))", "--"],
-    bridgeScriptPath: "/rea/unused-bridge.py",
+    bridgeScriptPath: "/magnt/unused-bridge.py",
     launchMode: "native",
   });
   const { launch, supervisor } = await launchSupervised(launcher, directory);

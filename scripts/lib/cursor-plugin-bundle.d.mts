@@ -17,13 +17,17 @@ export interface CursorPluginBundleInput {
   };
   readonly mcp: {
     readonly mcpServers?: {
-      readonly rea?: {
+      readonly magnt?: {
         readonly command?: string;
         readonly args?: readonly string[];
       };
     };
   };
-  readonly packageVersion: string;
+  readonly packageJson: {
+    readonly name: string;
+    readonly version: string;
+    readonly repository: { readonly url: string };
+  };
   readonly skillContent?: string;
   readonly logoExists: boolean;
   readonly skillNames: readonly string[];
@@ -39,7 +43,7 @@ export interface CursorPluginInspection {
   };
   readonly mcp: {
     readonly mcpServers: {
-      readonly rea: {
+      readonly magnt: {
         readonly command: string;
         readonly args: readonly string[];
       };

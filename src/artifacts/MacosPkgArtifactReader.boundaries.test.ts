@@ -39,7 +39,7 @@ it("reopens a payload member after a cancelled stream", async () => {
   const reader = closedAfterTest(new MacosPkgArtifactReader(path));
   const listed = await collectEntries(reader);
   const hello = listed.find(
-    (entry) => entry.path === "Component.pkg/Payload/usr/local/rea/hello.txt",
+    (entry) => entry.path === "Component.pkg/Payload/usr/local/magnt/hello.txt",
   );
   const controller = new AbortController();
   const reason = new Error("cancel member bytes");

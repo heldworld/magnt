@@ -55,7 +55,9 @@ it.each([
     {
       binary: process.execPath,
       pathSource: "environment",
-      environment: { REA_TEST_PRIVATE: "ambient-value-must-not-be-persisted" },
+      environment: {
+        MAGNT_TEST_PRIVATE: "ambient-value-must-not-be-persisted",
+      },
       resources,
     },
     ["-e", testCase.source],

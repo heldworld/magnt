@@ -15,8 +15,8 @@ it.each([
   ["inspect-pcap-capture", "nonexistent/capture.pcap"],
 ])("%s reports the first unmet prerequisite", async (...argv) => {
   const result = await serveCli([...argv, "--json"], {
-    REA_TSHARK_COMMAND: "/nonexistent/tshark",
-    REA_CAPINFOS_COMMAND: "/nonexistent/capinfos",
+    MAGNT_TSHARK_COMMAND: "/nonexistent/tshark",
+    MAGNT_CAPINFOS_COMMAND: "/nonexistent/capinfos",
   });
   if (
     argv[0] === "inspect-pcap-capture" &&
@@ -37,17 +37,17 @@ it.each([
   expectConfigurationRefusal(
     result,
     "The selected tshark executable /nonexistent/tshark could not be found",
-    "through absolute REA_TSHARK_COMMAND",
+    "through absolute MAGNT_TSHARK_COMMAND",
   );
 });
 
 it("names a relative tool selection as configuration to fix", async () => {
   const result = await serveCli(["inspect-pcap-client", "--json"], {
-    REA_TSHARK_COMMAND: "tshark",
+    MAGNT_TSHARK_COMMAND: "tshark",
   });
   expectConfigurationRefusal(
     result,
-    "REA_TSHARK_COMMAND must be an absolute path to the tshark binary",
+    "MAGNT_TSHARK_COMMAND must be an absolute path to the tshark binary",
     PCAP_TOOL_REMEDIATION,
   );
 });

@@ -226,11 +226,11 @@ await withVerifierCleanup(async () => {
     specVersion: Version.v1dot6,
   };
 
-  const goCompiler = process.env.REA_VERIFY_GO_COMMAND ?? "go";
+  const goCompiler = process.env.MAGNT_VERIFY_GO_COMMAND ?? "go";
   const goVersion = await commandVersion(goCompiler, ["version"]);
   if (goVersion === null)
     throw new Error(
-      "verify:cyclonedx:view requires Go on PATH, or an absolute REA_VERIFY_GO_COMMAND. Go only builds the fixture.",
+      "verify:cyclonedx:view requires Go on PATH, or an absolute MAGNT_VERIFY_GO_COMMAND. Go only builds the fixture.",
     );
   const goDir = join(root.path, "go");
   const depDir = join(goDir, "dep");

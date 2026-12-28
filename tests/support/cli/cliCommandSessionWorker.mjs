@@ -22,7 +22,7 @@ const { default: packageJson } = await import(
   { with: { type: "json" } }
 );
 
-process.argv[1] = resolve(packageRoot, "scripts/rea.mjs");
+process.argv[1] = resolve(packageRoot, "scripts/magnt.mjs");
 
 const runtimeFiles = [
   "dist/cli-runtime/cli.js",

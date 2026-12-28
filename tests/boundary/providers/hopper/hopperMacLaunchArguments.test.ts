@@ -53,7 +53,7 @@ const fixture = async (
       targetPath: "/selected/target.hop",
       targetKind: "database",
       loaderArgs: [],
-      bridgeScriptPath: "/rea/hopper_bridge.py",
+      bridgeScriptPath: "/magnt/hopper_bridge.py",
       launchMode: "native",
       ...overrides,
     },

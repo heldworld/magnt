@@ -96,11 +96,11 @@ export const ghidraAnalyzerOptionFailure = (
   if (committed === undefined && report === undefined) return undefined;
   const reason =
     committed === undefined
-      ? "The Ghidra session reported REA_GHIDRA_ANALYZER_OPTIONS outcomes that the profile did not commit."
+      ? "The Ghidra session reported MAGNT_GHIDRA_ANALYZER_OPTIONS outcomes that the profile did not commit."
       : report === undefined
-        ? "The Ghidra session did not report the outcome of the committed REA_GHIDRA_ANALYZER_OPTIONS."
+        ? "The Ghidra session did not report the outcome of the committed MAGNT_GHIDRA_ANALYZER_OPTIONS."
         : !sameGhidraAnalyzerOptions(committed, report.options)
-          ? "The Ghidra session reported REA_GHIDRA_ANALYZER_OPTIONS outcomes that differ from the committed profile."
+          ? "The Ghidra session reported MAGNT_GHIDRA_ANALYZER_OPTIONS outcomes that differ from the committed profile."
           : undefined;
   return reason === undefined
     ? undefined
@@ -121,7 +121,7 @@ export const ghidraAnalyzerOptionLimitations = (
           ...new Set(skipped.map(({ analyzer }) => analyzer)),
         ].join(
           ", ",
-        )} for this program, so REA_GHIDRA_ANALYZER_OPTIONS set nothing for ${skipped
+        )} for this program, so MAGNT_GHIDRA_ANALYZER_OPTIONS set nothing for ${skipped
           .map(({ analyzer, option }) => `${analyzer}.${option}`)
           .join(
             ", ",

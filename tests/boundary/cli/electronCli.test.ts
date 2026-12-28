@@ -147,7 +147,7 @@ it.skipIf(process.platform === "win32")(
     const child = spawn(
       process.execPath,
       [
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "inspect-electron-page",
         browser.endpoint,
         "electron-page",

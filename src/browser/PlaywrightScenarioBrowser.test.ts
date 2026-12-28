@@ -113,7 +113,7 @@ it.each([
         LANG: "selected-language",
         PATH: "/selected/bin",
         SystemRoot: "C:/WINDOWS",
-        REA_PRIVATE_VALUE: "not-a-launch-setting",
+        MAGNT_PRIVATE_VALUE: "not-a-launch-setting",
       },
       platform,
     );
@@ -434,9 +434,9 @@ it.each([false, true])(
 
 it.each([
   { environment: {}, sandbox: true },
-  { environment: { REA_BROWSER_NO_SANDBOX: "false" }, sandbox: true },
-  { environment: { REA_BROWSER_NO_SANDBOX: "1" }, sandbox: true },
-  { environment: { REA_BROWSER_NO_SANDBOX: "true" }, sandbox: false },
+  { environment: { MAGNT_BROWSER_NO_SANDBOX: "false" }, sandbox: true },
+  { environment: { MAGNT_BROWSER_NO_SANDBOX: "1" }, sandbox: true },
+  { environment: { MAGNT_BROWSER_NO_SANDBOX: "true" }, sandbox: false },
 ])(
   "launches Chromium with sandbox $sandbox for $environment",
   async ({ environment, sandbox }) => {
@@ -447,7 +447,7 @@ it.each([
     expect(failure).toMatchObject({
       diagnostics: { startup_error: "launch boundary reached" },
       remediationAction: sandbox
-        ? expect.stringContaining("REA_BROWSER_NO_SANDBOX=true")
+        ? expect.stringContaining("MAGNT_BROWSER_NO_SANDBOX=true")
         : "Review the selected executable and startup diagnostics, then correct the launch configuration before retrying.",
     });
     expect(options?.chromiumSandbox).toBe(sandbox);

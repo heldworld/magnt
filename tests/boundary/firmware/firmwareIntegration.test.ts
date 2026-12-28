@@ -422,7 +422,7 @@ it("routes a nested unknown chunk through its published child", async () => {
     ]),
   );
   expect(stageGapsWithContinuations(normalized)[0]?.continuation).toContain(
-    "only if Binwalk is configured with REA_BINWALK_COMMAND",
+    "only if Binwalk is configured with MAGNT_BINWALK_COMMAND",
   );
   expect(stageGapsWithContinuations(normalized)[0]?.continuation).toContain(
     "unavailable without configured Binwalk",
@@ -878,7 +878,7 @@ it.each([
     };
     expect(projectAnalysisError(result.error)).toMatchObject(error);
     expect(projectAnalysisError(result.error).message).not.toContain(
-      "rea doctor",
+      "magnt doctor",
     );
     expect(
       (await delivery.toCallToolResult(result, toolContract(operation)))
@@ -1032,7 +1032,7 @@ test.skipIf(process.platform !== "linux")(
       mode: 0o700,
     });
     const fixture = await firmwareFixture("normal", undefined, {
-      REA_FIRMWARE_PRLIMIT_COMMAND: limiter,
+      MAGNT_FIRMWARE_PRLIMIT_COMMAND: limiter,
     });
     const result = await fixture.service.execute("inspect_firmware_regions", {
       path: fixture.path,
@@ -1041,7 +1041,7 @@ test.skipIf(process.platform !== "linux")(
     expect(result.error).toMatchObject({
       _tag: "AnalysisCapabilityUnavailableError",
       diagnostics: {
-        configuration_key: "REA_FIRMWARE_PRLIMIT_COMMAND",
+        configuration_key: "MAGNT_FIRMWARE_PRLIMIT_COMMAND",
         configured: limiter,
       },
     });
@@ -1061,7 +1061,7 @@ it("retains the failed limiter help probe output after a successful version prob
     { mode: 0o700 },
   );
   const fixture = await firmwareFixture("normal", undefined, {
-    REA_FIRMWARE_PRLIMIT_COMMAND: limiter,
+    MAGNT_FIRMWARE_PRLIMIT_COMMAND: limiter,
   });
   const result = await fixture.service.execute("inspect_firmware_regions", {
     path: fixture.path,
@@ -1074,7 +1074,7 @@ it("retains the failed limiter help probe output after a successful version prob
         stderr: "help probe stderr\n",
         exit_code: 7,
       },
-      diagnostics: { configuration_key: "REA_FIRMWARE_PRLIMIT_COMMAND" },
+      diagnostics: { configuration_key: "MAGNT_FIRMWARE_PRLIMIT_COMMAND" },
     },
   });
   expect(fixture.launches.map((launch) => launch.args)).toEqual([

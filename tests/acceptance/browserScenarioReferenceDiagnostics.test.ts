@@ -39,7 +39,7 @@ cliTest.for([
       await writeFile(path, JSON.stringify(input));
       const result = await cli.run({
         arguments: ["capture-browser-scenario", path, "--json"],
-        environment: { HOME: home, REA_LOG_LEVEL: "silent" },
+        environment: { HOME: home, MAGNT_LOG_LEVEL: "silent" },
       });
       expect(result.exitCode).toBe(1);
       expect(result.json).toMatchObject(expected);
@@ -54,13 +54,13 @@ cliTest.for([
     );
     const transport = new StdioClientTransport({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
       cwd: process.cwd(),
       env: {
         PATH: process.env.PATH ?? "",
         HOME: home,
-        REA_LOG_LEVEL: "silent",
-        REA_MCP_MAX_INPUT_ELEMENTS: "1000000",
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_MCP_MAX_INPUT_ELEMENTS: "1000000",
       },
       stderr: "pipe",
     });

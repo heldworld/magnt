@@ -6,9 +6,9 @@ contract investigation, compatibility, audit and CTF showcases use the same
 portable primitive. It does not require an active native binary target.
 
 ```sh
-rea inspect-evm-interface ./runtime.hex hex --json
-rea inspect-evm-interface ./runtime.bin raw --json
-rea inspect-evm-interface ./compiler-output.json solc-json --source-unit contracts/Example.sol --contract-name Example --bytecode-kind deployed --json
+magnt inspect-evm-interface ./runtime.hex hex --json
+magnt inspect-evm-interface ./runtime.bin raw --json
+magnt inspect-evm-interface ./compiler-output.json solc-json --source-unit contracts/Example.sol --contract-name Example --bytecode-kind deployed --json
 ```
 
 ```json
@@ -26,21 +26,21 @@ with the selected path and format reason. Selected-path resolution errors
 issues. Permission, resource, cancellation, provider, and cleanup failures retain
 their distinct classifications.
 The host must already provide util-linux `prlimit`, normally `/usr/bin/prlimit`;
-`REA_EVM_PRLIMIT_COMMAND` can select another absolute executable. REA installs
+`MAGNT_EVM_PRLIMIT_COMMAND` can select another absolute executable. magnt installs
 no system tools and changes no user configuration. [Upstream provenance and
-license](https://github.com/morluto/rea/blob/main/third_party/evmole/README.md) are packaged.
+license](https://github.com/heldworld/rea/blob/main/third_party/evmole/README.md) are packaged.
 
 Limiter discovery validates the selected path without launching it. A relative
 path or directory is reported as `not_configured`, a missing file as
 `executable_missing`, and denied access or another filesystem-probe failure as
 `runtime_unavailable`. Recovery names the selected path and
-`REA_EVM_PRLIMIT_COMMAND`; denied access asks for execute permission and
+`MAGNT_EVM_PRLIMIT_COMMAND`; denied access asks for execute permission and
 filesystem access. The original admission or system code stays in diagnostics.
 An available filesystem probe does not verify the selected tool's version or
 util-linux compatibility. Each `inspect_evm_interface` request does: it admits
 the limiter only when its `--version` reports `<name> from util-linux <version>`
 and its `--help` lists `--as`, `--fsize`, `--cpu` and `--core`, and otherwise
-refuses the request as a capability gap before the worker runs. REA does not
+refuses the request as a capability gap before the worker runs. magnt does not
 substitute another command.
 
 ## Evidence semantics
@@ -99,7 +99,7 @@ Select an existing solc Standard JSON output with:
 
 All three selection identities are required within `compiler_selection`;
 use `creation` to select `evm.bytecode`, or `deployed` for `evm.deployedBytecode`.
-Source-unit keys are exact compiler identities, not filesystem paths. REA does
+Source-unit keys are exact compiler identities, not filesystem paths. magnt does
 not match basenames, choose another contract or run a compiler. Selection is
 invalid with raw/hex encoding. The CLI uses positional `solc-json` with
 `--source-unit`, `--contract-name` and `--bytecode-kind` as shown above.
@@ -119,10 +119,10 @@ that cannot contain the recorded values; these consistency checks do not authent
 Concrete selected hex enters the existing EVMole inference engine. Missing
 objects and unresolved library placeholders retain compiler evidence with
 `inference_status: "unavailable"`, null decoded hex/digest and an unknown byte
-count when absent. REA does not substitute library addresses. Compiler errors
+count when absent. magnt does not substitute library addresses. Compiler errors
 and warnings remain visible alongside selected bytecode or unavailable inference.
 Legacy fixed-width placeholders retain opaque source-qualified names, including
-absolute, relative and package source prefixes; REA does not resolve those names.
+absolute, relative and package source prefixes; magnt does not resolve those names.
 Their width and bytecode offsets use UTF-8 bytes; JSON source coordinates remain
 UTF-16 code units, including when source names contain Unicode.
 
@@ -221,11 +221,11 @@ Omission keeps 4 MiB input, 16 MiB reply/file, 1 MiB diagnostics, 3 GiB address
 space and 30 CPU seconds. Omitted `file_bytes` follows the selected
 `output_bytes`, so raising the reply allowance does not silently meet the old
 file-write allowance. Explicit file limits remain independent. These fields
-accept positive safe integers; changes apply to the next call without a REA
+accept positive safe integers; changes apply to the next call without a magnt
 restart. The CLI accepts the same exact policy as JSON, for example:
 
 ```sh
-rea inspect-evm-interface ./runtime.hex hex --producer-limits '{"input_bytes":8388608,"output_bytes":33554432}'
+magnt inspect-evm-interface ./runtime.hex hex --producer-limits '{"input_bytes":8388608,"output_bytes":33554432}'
 ```
 
 The owned worker's 256 MiB JavaScript heap remains separate. The worker command
@@ -272,7 +272,7 @@ For the independent metadata parser, `npm run verify:solidity:metadata` uses an
 existing caller-selected solc 0.8.30 module:
 
 ```sh
-REA_VERIFY_SOLC_MODULE=/absolute/path/to/solc/index.js npm run verify:solidity:metadata
+MAGNT_VERIFY_SOLC_MODULE=/absolute/path/to/solc/index.js npm run verify:solidity:metadata
 ```
 
 It compiles the owned fixture with unoptimized, viaIR, content-hash-free and
@@ -283,7 +283,7 @@ Verify compiler-artifact selection through actual CLI and stdio MCP with an
 owned solc 0.8.30 fixture:
 
 ```bash
-REA_VERIFY_SOLC_MODULE=/absolute/path/to/solc/index.js npm run verify:solc:artifacts
+MAGNT_VERIFY_SOLC_MODULE=/absolute/path/to/solc/index.js npm run verify:solc:artifacts
 ```
 
 The verifier compiles its source-owned fixture only; the inspection operation

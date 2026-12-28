@@ -11,7 +11,7 @@ cliTest(
     const root = await createTestTempDirectory("rea-packed-project-doctor-");
     const result = await cli.run({
       arguments: ["--json", "doctor", "--provider", "ghidra"],
-      environment: { REA_GHIDRA_PROJECT_PATH: join(root, "program.gzf") },
+      environment: { MAGNT_GHIDRA_PROJECT_PATH: join(root, "program.gzf") },
     });
     expect(result.exitCode).toBe(1);
     const report = z
@@ -29,17 +29,17 @@ cliTest(
       .parse(result.json);
     expect(report.healthy).toBe(false);
     const check = report.scope_checks.find(
-      ({ name }) => name === "runtime-configuration:REA_GHIDRA_PROJECT_PATH",
+      ({ name }) => name === "runtime-configuration:MAGNT_GHIDRA_PROJECT_PATH",
     );
     expect(check).toMatchObject({ ok: false, classification: "config_drift" });
     for (const fact of [
-      "REA_GHIDRA_PROJECT_PATH",
+      "MAGNT_GHIDRA_PROJECT_PATH",
       ".gzf",
       ".gpr",
       "analyzeHeadless",
       "-import",
       "-noanalysis",
-      "REA_GHIDRA_PROGRAM_NAME",
+      "MAGNT_GHIDRA_PROGRAM_NAME",
     ])
       expect(check?.detail).toContain(fact);
   },

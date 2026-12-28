@@ -56,8 +56,8 @@ const fixture = async (behavior: FakeKunaBehavior = {}) => {
   const kuna = await writeFakeKuna(root, behavior);
   const cacheRoot = join(root, "cache");
   const installed = await inspectKunaInstallationOwned({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: cacheRoot,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: cacheRoot,
   });
   if (!installed.ok) throw new Error(installed.error.reason);
   const targetPath = join(root, "program");

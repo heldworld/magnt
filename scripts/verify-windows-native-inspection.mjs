@@ -124,10 +124,10 @@ console.log(JSON.stringify({mode,firstFailed:true,retainedOwner:true,name,rename
         HOME: home,
         USERPROFILE: home,
         ...(mode.startsWith("create-")
-          ? { REA_NATIVE_CREATION_FAILURE: "1" }
+          ? { MAGNT_NATIVE_CREATION_FAILURE: "1" }
           : {}),
         ...(mode === "write-denied"
-          ? { REA_NATIVE_INSPECTION_WRITE_FAILURE: "1" }
+          ? { MAGNT_NATIVE_INSPECTION_WRITE_FAILURE: "1" }
           : {}),
       },
     });

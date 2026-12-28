@@ -32,7 +32,7 @@ const createContextRecoverySession = () => {
             operation,
             "configuration unavailable",
             {
-              remediationAction: "Restart REA.",
+              remediationAction: "Restart magnt.",
               continuingCallerGuidance: {
                 remediationAction: "Refresh the current session.",
               },
@@ -117,8 +117,8 @@ it.each(["compact"] as const)(
         {
           environment: {
             ...process.env,
-            REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
-            REA_MCP_TOOL_FAMILIES: "session",
+            MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+            MAGNT_MCP_TOOL_FAMILIES: "session",
           },
         },
       ),
@@ -295,8 +295,8 @@ it.each([
         {
           environment: {
             ...process.env,
-            REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
-            REA_MCP_TOOL_FAMILIES: "session",
+            MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+            MAGNT_MCP_TOOL_FAMILIES: "session",
           },
         },
       ),

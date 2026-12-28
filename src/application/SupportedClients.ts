@@ -1,3 +1,4 @@
+import { PRODUCT_IDENTITY } from "../identity.js";
 import type { ArtifactResourceScope } from "../resources/index.js";
 import { openCodeLayeredLocation } from "./OpenCodeSystemLocation.js";
 import type { ClaudeCodeManagedPaths } from "./ClaudeCodeMcpPolicy.js";
@@ -352,7 +353,7 @@ const lmStudioLocation = ({
   } catch (cause: unknown) {
     return err({
       path: pointerPath,
-      message: `${pointerPath} could not be read, so REA cannot establish which LM Studio home holds mcp.json: ${errorMessage(cause)}. Repair access to that file, then rerun.`,
+      message: `${pointerPath} could not be read, so magnt cannot establish which LM Studio home holds mcp.json: ${errorMessage(cause)}. Repair access to that file, then rerun.`,
     });
   }
   if (directory === undefined) {
@@ -461,8 +462,7 @@ const grokBotDirectory = ({ home, env }: ClientPathContext): string => {
     : join(home, ".grokbot");
 };
 
-export const GROK_BOT_MANUAL_REGISTRATION_REMEDIATION =
-  "Grok Bot keeps connectors in the signed-in account and runs them on its hosted computer. Setup does not write that account store, and a data-directory mcp.json is not a registration. In the Grok Bot chat, add a custom MCP server named rea that runs on the Bot's computer with `npx -y rea-agents@<version> mcp`. Do not put credentials in the command or arguments. A stdio server on this machine is not attached.";
+export const GROK_BOT_MANUAL_REGISTRATION_REMEDIATION = `Grok Bot keeps connectors in the signed-in account and runs them on its hosted computer. Setup does not write that account store, and a data-directory mcp.json is not a registration. In the Grok Bot chat, add a custom MCP server named magnt that runs on the Bot's computer with \`${PRODUCT_IDENTITY.mcpCommand}\`. Do not put credentials in the command or arguments. A stdio server on this machine is not attached.`;
 
 export const manualRegistrationRemediation = (
   clientName: string,
@@ -507,7 +507,7 @@ export const runningClientRewriteNotice = (
 ): string | undefined => {
   if (client.quitBeforeSetup !== true) return undefined;
   const name = client.displayName ?? client.name;
-  return `A running ${name} can rewrite its configuration from memory and drop the registration. If ${name} was running, quit it fully (closing its window is not enough), rerun rea mcp add, then start ${name} again.`;
+  return `A running ${name} can rewrite its configuration from memory and drop the registration. If ${name} was running, quit it fully (closing its window is not enough), rerun magnt mcp add, then start ${name} again.`;
 };
 
 /**
@@ -531,9 +531,9 @@ export const registrationWriteBlocker = (
   ];
   const manualEdit =
     operation !== "uninstall"
-      ? `Add REA's entry to ${client.configPath} by hand`
-      : `Remove REA's entry by hand from each of ${readable.slice(0, -1).join(", ")} and ${readable.at(-1) ?? ""} that has one`;
-  return `REA cannot tell whether ${name}'s MSIX package ${msix.packageFamilyName} started this process, because no private file under ${dirname(dirname(msix.privateConfigPath))} could be compared with ${dirname(dirname(msix.appDataConfigPath))}, and a ${name} that started it would overwrite the change from memory. ${manualEdit} while ${name} is fully quit, or rerun ${operation} from a terminal that ${name} did not start once REA can compare a private file there.`;
+      ? `Add magnt's entry to ${client.configPath} by hand`
+      : `Remove magnt's entry by hand from each of ${readable.slice(0, -1).join(", ")} and ${readable.at(-1) ?? ""} that has one`;
+  return `magnt cannot tell whether ${name}'s MSIX package ${msix.packageFamilyName} started this process, because no private file under ${dirname(dirname(msix.privateConfigPath))} could be compared with ${dirname(dirname(msix.appDataConfigPath))}, and a ${name} that started it would overwrite the change from memory. ${manualEdit} while ${name} is fully quit, or rerun ${operation} from a terminal that ${name} did not start once magnt can compare a private file there.`;
 };
 
 export const appDataRedirection = (

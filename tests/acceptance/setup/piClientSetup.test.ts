@@ -19,11 +19,11 @@ cliTest(
     const config = join(agent, "mcp.json");
     const original = JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           type: "stdio",
-          command: "rea",
+          command: "magnt",
           args: ["mcp"],
-          env: { REA_MCP_INPUT_SCHEMA_PROFILE: "" },
+          env: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "" },
         },
       },
     });
@@ -51,7 +51,7 @@ cliTest(
       status: "needs_human",
       plannedActions: [],
       appliedActions: [],
-      remediation: expect.stringContaining("REA_MCP_INPUT_SCHEMA_PROFILE"),
+      remediation: expect.stringContaining("MAGNT_MCP_INPUT_SCHEMA_PROFILE"),
     });
     const doctor = await cli.run({
       arguments: ["doctor", "--client", "pi", "--json"],
@@ -68,7 +68,7 @@ cliTest(
       },
     });
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(readFile(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
   },
@@ -81,16 +81,16 @@ cliTest(
     const agent = join(home, ".pi", "agent");
     const config = join(agent, "mcp.json");
     const custom = {
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "off",
-      REA_LOG_LEVEL: "silent",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "off",
+      MAGNT_LOG_LEVEL: "silent",
     };
     const original = JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           type: "stdio",
           command: "npx",
-          args: ["-y", "rea-agents@1.0.0", "mcp"],
+          args: ["-y", "magnt@1.0.0", "mcp"],
           env: custom,
         },
       },
@@ -142,14 +142,14 @@ cliTest(
     const registration = z
       .object({
         mcpServers: z.object({
-          rea: z.object({
+          magnt: z.object({
             command: z.string(),
             args: z.array(z.string()),
             env: z.record(z.string(), z.string()).optional(),
           }),
         }),
       })
-      .parse(JSON.parse(configured)).mcpServers.rea;
+      .parse(JSON.parse(configured)).mcpServers.magnt;
     const transport = new StdioClientTransport({
       command: registration.command,
       args: registration.args,
@@ -184,7 +184,7 @@ cliTest(
       await transport.close();
     }
     expect(registration.env).toMatchObject(custom);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     const repeated = await cli.run({
       arguments: arguments_,
       cwd: home,
@@ -213,7 +213,7 @@ cliTest(
       '{ "mcpServers": { "other": { "command": "other-server" } }, "autoEnableCodemode": false }\n';
     await mkdir(agent);
     await writeFile(config, original);
-    const cliPath = resolve("scripts/rea.mjs");
+    const cliPath = resolve("scripts/magnt.mjs");
     const run = (arguments_: readonly string[]) =>
       cli.run({
         arguments: arguments_,
@@ -254,7 +254,7 @@ cliTest(
       appliedActions: [],
     });
     expect(await readFile(config, "utf8")).toBe(original);
-    await expect(readFile(`${config}.rea.backup`)).rejects.toMatchObject({
+    await expect(readFile(`${config}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
     await expect(readFile(skill)).rejects.toMatchObject({ code: "ENOENT" });
@@ -277,7 +277,7 @@ cliTest(
     expect(JSON.parse(configured)).toMatchObject({
       mcpServers: {
         other: { command: "other-server" },
-        rea: {
+        magnt: {
           type: "stdio",
           command: process.execPath,
           args: [cliPath, "mcp"],
@@ -285,7 +285,7 @@ cliTest(
       },
       autoEnableCodemode: false,
     });
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     expect(await readFile(skill, "utf8")).toContain(
       "reverse-engineer-anything",
     );
@@ -309,7 +309,7 @@ cliTest(
       appliedActions: [],
     });
     expect(await readFile(config, "utf8")).toBe(configured);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
 
     const help = await run(["uninstall", "--help"]);
     expect(help.exitCode).toBe(0);
@@ -319,7 +319,7 @@ cliTest(
     expect(JSON.parse(await readFile(config, "utf8"))).toEqual(
       JSON.parse(original),
     );
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     await expect(readFile(skill)).rejects.toMatchObject({ code: "ENOENT" });
   },
 );
@@ -352,7 +352,7 @@ cliTest(
     const text = await readFile(config, "utf8");
     expect(() => JSON.parse(text)).not.toThrow();
     expect(JSON.parse(text)).toMatchObject({
-      mcpServers: { rea: { type: "stdio" } },
+      mcpServers: { magnt: { type: "stdio" } },
     });
     const doctor = await run(["doctor", "--client", "pi", "--json"]);
     expect(doctor.exitCode).toBe(0);
@@ -366,7 +366,7 @@ cliTest(
     });
     await run(["uninstall", "--json"]);
     expect(
-      JSON.parse(await readFile(config, "utf8")).mcpServers.rea,
+      JSON.parse(await readFile(config, "utf8")).mcpServers.magnt,
     ).toBeUndefined();
 
     const blocked = await createTestTempDirectory("rea-pi-cli-malformed-");
@@ -403,11 +403,11 @@ cliTest(
       appliedActions: [],
     });
     expect(await readFile(malformedPath, "utf8")).toBe(malformed);
-    await expect(readFile(`${malformedPath}.rea.backup`)).rejects.toMatchObject(
-      {
-        code: "ENOENT",
-      },
-    );
+    await expect(
+      readFile(`${malformedPath}.magnt.backup`),
+    ).rejects.toMatchObject({
+      code: "ENOENT",
+    });
     const doctorMalformed = await runMalformed([
       "doctor",
       "--client",
@@ -449,7 +449,7 @@ cliTest(
           USERPROFILE: home,
           HOPPER_LAUNCHER_PATH: join(home, "unconfigured-hopper"),
           PI_CODING_AGENT_DIR: "file:///agent%2fdir",
-          REA_DARWIN_MODULE_CACHE_PATH: moduleCache,
+          MAGNT_DARWIN_MODULE_CACHE_PATH: moduleCache,
         },
       });
     const plan = await run([

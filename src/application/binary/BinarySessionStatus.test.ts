@@ -839,10 +839,10 @@ it("groups readiness repairs exactly and drops one replaced by a runtime observa
   };
   const status = await project(
     [
-      unavailable("procedure_info", "Correct REA_FIXTURE_CONFIG."),
-      unavailable("read_bytes", "Correct REA_FIXTURE_CONFIG."),
-      unavailable("list_names", "Unset REA_FIXTURE_CACHE."),
-      unavailable("xrefs", "Correct REA_FIXTURE_CONFIG."),
+      unavailable("procedure_info", "Correct MAGNT_FIXTURE_CONFIG."),
+      unavailable("read_bytes", "Correct MAGNT_FIXTURE_CONFIG."),
+      unavailable("list_names", "Unset MAGNT_FIXTURE_CACHE."),
+      unavailable("xrefs", "Correct MAGNT_FIXTURE_CONFIG."),
     ],
     [],
     new Map([["xrefs", { reason: "Runtime operation failure" }]]),
@@ -851,12 +851,12 @@ it("groups readiness repairs exactly and drops one replaced by a runtime observa
   expect(groups).toEqual([
     expect.objectContaining({
       operations: ["list_names"],
-      remediation: "Unset REA_FIXTURE_CACHE.",
+      remediation: "Unset MAGNT_FIXTURE_CACHE.",
     }),
     expect.objectContaining({
       operations: ["procedure_info", "read_bytes"],
       reason: "Configured registration is invalid.",
-      remediation: "Correct REA_FIXTURE_CONFIG.",
+      remediation: "Correct MAGNT_FIXTURE_CONFIG.",
     }),
     expect.not.objectContaining({ remediation: expect.anything() }),
   ]);
@@ -871,7 +871,7 @@ it("groups readiness repairs exactly and drops one replaced by a runtime observa
     ).map((entry) => [entry.name, entry]),
   );
   expect(inventory.get("procedure_info")?.remediation).toBe(
-    "Correct REA_FIXTURE_CONFIG.",
+    "Correct MAGNT_FIXTURE_CONFIG.",
   );
   expect(inventory.get("xrefs")?.remediation).toBe("Runtime operation failure");
   const scoped = projectedStatusSchema.parse(
@@ -883,7 +883,7 @@ it("groups readiness repairs exactly and drops one replaced by a runtime observa
   expect(scoped.capabilities.flatMap(({ groups }) => groups)).toEqual([
     expect.objectContaining({
       operations: ["procedure_info"],
-      remediation: "Correct REA_FIXTURE_CONFIG.",
+      remediation: "Correct MAGNT_FIXTURE_CONFIG.",
     }),
   ]);
 });

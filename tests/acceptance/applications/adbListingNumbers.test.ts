@@ -208,8 +208,8 @@ process.stdout.write(require('node:fs').readFileSync(path));
     const environment = {
       HOME: root,
       USERPROFILE: root,
-      REA_ADB_PATH: binary,
-      REA_LOG_LEVEL: "silent",
+      MAGNT_ADB_PATH: binary,
+      MAGNT_LOG_LEVEL: "silent",
     };
     const { call } = await connectLocalToolsMcp(environment);
     for (const variant of ["safe", "mixed", "capped"] as const) {

@@ -46,7 +46,7 @@ const reportPath = path.join(workspace, "report.json");
 await fs.writeFile(target, "inert verifier input");
 idaCleanupState.target = target;
 idaCleanupState.report = reportPath;
-process.env.REA_IDA_MCP_CONFIG = "/inert/config";
+process.env.MAGNT_IDA_MCP_CONFIG = "/inert/config";
 const write = console.log.bind(console);
 try {
   for (const failClose of [false, true]) {

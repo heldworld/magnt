@@ -92,7 +92,7 @@ const closeOwnedCommands = async (owner) => {
 const environment = () => {
   const compileCache =
     process.env.NODE_COMPILE_CACHE ??
-    process.env.REA_ARTIFACT_NODE_COMPILE_CACHE;
+    process.env.MAGNT_ARTIFACT_NODE_COMPILE_CACHE;
   return {
     PATH: process.env.PATH ?? "/usr/bin:/bin",
     ...(compileCache &&
@@ -100,8 +100,8 @@ const environment = () => {
     process.env.NODE_DISABLE_COMPILE_CACHE !== "1"
       ? { NODE_COMPILE_CACHE: compileCache }
       : {}),
-    REA_LOG_LEVEL: "silent",
-    REA_ANALYSIS_PROVIDER: "auto",
+    MAGNT_LOG_LEVEL: "silent",
+    MAGNT_ANALYSIS_PROVIDER: "auto",
     HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
   };
 };
@@ -126,7 +126,7 @@ const executeArtifactCli = async (
   owner.exec(
     process.execPath,
     [
-      fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+      fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
       ...(await completeEvidenceCliArguments([
         command,
         target,
@@ -210,7 +210,7 @@ const withOpenedArtifactMcp = async (
   const owner = options.commands ?? (await createVerifierCommands());
   const transport = await createOwnedMcpStdioTransport({
     command: process.execPath,
-    arguments: [fileURLToPath(new URL("../rea.mjs", import.meta.url)), "mcp"],
+    arguments: [fileURLToPath(new URL("../magnt.mjs", import.meta.url)), "mcp"],
     hostEnvironment: { ...environment(), ...INLINE_EVIDENCE_MCP_ENVIRONMENT },
     cwd: process.cwd(),
     expectedCommand: null,

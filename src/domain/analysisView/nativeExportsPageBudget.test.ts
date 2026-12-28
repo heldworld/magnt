@@ -44,17 +44,15 @@ it.each([false, true])(
         {
           evidenceId: `ev_${digest}`,
           operation: "inspect_native_exports",
-          predicateType: "https://morluto.com/rea/analysis/v1",
+          predicateType: "https://example.com/magnt/analysis/v1",
           normalizedResult: report,
           limitations: [],
         },
         analysisViewRequestSchema.parse({
-          ...{
-            kind: "native-exports",
-            collection: "exports",
-            fields: ["name"],
-            name_prefixes: ["long"],
-          },
+          kind: "native-exports",
+          collection: "exports",
+          fields: ["name"],
+          name_prefixes: ["long"],
           offset,
           limit: count,
         }),

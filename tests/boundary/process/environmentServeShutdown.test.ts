@@ -49,7 +49,7 @@ const MODES = [
   },
 ] as const;
 
-describe("rea environment-serve shutdown", () => {
+describe("magnt environment-serve shutdown", () => {
   for (const { mode, fixture, flags, environment, tools, state } of MODES)
     processTest.skipIf(process.platform === "win32")(
       `closes the listener on SIGTERM, prints one stopped document and exits 143 when serving ${mode}`,
@@ -122,7 +122,7 @@ describe.skipIf(process.platform === "win32")(
           );
           const files = await writeEnvironmentServeFiles(root);
           const preload = join(root, "pause-read.mjs");
-          const marker = "REA_STARTUP_PAUSED";
+          const marker = "MAGNT_STARTUP_PAUSED";
           const pause = `
 const interrupted = new Promise(resolve => process.once("SIGTERM", resolve));
 const keepAlive = setInterval(() => undefined, 1000);
@@ -169,7 +169,7 @@ syncBuiltinESMExports();
             [
               "--import",
               preload,
-              "scripts/rea.mjs",
+              "scripts/magnt.mjs",
               "environment-serve",
               files.manifestPath,
               "--evidence",
@@ -184,7 +184,7 @@ syncBuiltinESMExports();
               env: {
                 PATH: process.env.PATH ?? "",
                 NODE_OPTIONS: "--max-old-space-size=768",
-                REA_LOG_LEVEL: "info",
+                MAGNT_LOG_LEVEL: "info",
               },
             },
           );

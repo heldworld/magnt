@@ -11,7 +11,7 @@ import {
   type FailureReportApi,
 } from "../../../scripts/ci/failure-report.mjs";
 
-const repository = "owner/rea";
+const repository = "owner/magnt";
 const mainSha = "c".repeat(40);
 const prSha = "a".repeat(40);
 const diagnostic: StaticDiagnostic = {

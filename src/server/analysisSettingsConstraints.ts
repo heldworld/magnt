@@ -4,13 +4,13 @@ import type { ToolResultDelivery } from "./ToolResultDelivery.js";
 
 export const analysisSettingsConstraints = (delivery: ToolResultDelivery) => [
   {
-    control: "REA_MCP_MAX_RESPONSE_BYTES",
+    control: "MAGNT_MCP_MAX_RESPONSE_BYTES",
     authority: "operator" as const,
     value: delivery.maximumResponseBytes,
     unit: "bytes",
     observation: "known" as const,
     recovery:
-      "Change the launch environment and restart REA with a matching client receive buffer. Prefer retained Evidence, paging or export for completed results.",
+      "Change the launch environment and restart magnt with a matching client receive buffer. Prefer retained Evidence, paging or export for completed results.",
   },
   {
     control: "mcp.client_deadline",
@@ -19,7 +19,7 @@ export const analysisSettingsConstraints = (delivery: ToolResultDelivery) => [
     unit: "ms",
     observation: "unknown" as const,
     recovery:
-      "The MCP host owns its tool-call deadline. REA cannot observe or raise it. Allow execution, cleanup and delivery headroom.",
+      "The MCP host owns its tool-call deadline. magnt cannot observe or raise it. Allow execution, cleanup and delivery headroom.",
   },
   {
     control: "mcp.client_receive_buffer",
@@ -28,7 +28,7 @@ export const analysisSettingsConstraints = (delivery: ToolResultDelivery) => [
     unit: "bytes",
     observation: "unknown" as const,
     recovery:
-      "The MCP host owns its receive buffer; raising a REA output budget alone does not raise it.",
+      "The MCP host owns its receive buffer; raising a magnt output budget alone does not raise it.",
   },
   {
     control: "node.parent_heap",
@@ -37,7 +37,7 @@ export const analysisSettingsConstraints = (delivery: ToolResultDelivery) => [
     unit: "bytes",
     observation: "known" as const,
     recovery:
-      "This is the current process heap ceiling, not available memory. On Node, change --max-old-space-size at launch and restart REA. Worker heap settings do not raise it.",
+      "This is the current process heap ceiling, not available memory. On Node, change --max-old-space-size at launch and restart magnt. Worker heap settings do not raise it.",
   },
   {
     control: "json.maximum_depth",
@@ -46,6 +46,6 @@ export const analysisSettingsConstraints = (delivery: ToolResultDelivery) => [
     unit: "levels",
     observation: "known" as const,
     recovery:
-      "REA's JSON representation has this fixed nesting policy. This release has no runtime override; increasing byte or worker budgets does not change it.",
+      "magnt's JSON representation has this fixed nesting policy. This release has no runtime override; increasing byte or worker budgets does not change it.",
   },
 ];

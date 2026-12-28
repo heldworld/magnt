@@ -44,7 +44,7 @@ cliTest(
         "directory",
         "--json",
       ],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(cliResponse.exitCode, cliResponse.stderr).toBe(0);
     const cliEvidence = parseEvidence(cliResponse.json);
@@ -87,7 +87,7 @@ cliTest(
       const relativeResponse = await cli.run({
         arguments: [command, "./selected-app", "--json"],
         cwd: root,
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(relativeResponse.exitCode, relativeResponse.stderr).toBe(0);
       const relativeEvidence = parseEvidence(relativeResponse.json);
@@ -100,7 +100,7 @@ cliTest(
       );
     }
 
-    const { call } = await connectLocalToolsMcp({ REA_LOG_LEVEL: "silent" });
+    const { call } = await connectLocalToolsMcp({ MAGNT_LOG_LEVEL: "silent" });
     const aliasResponse = await call("analyze_javascript_application", {
       input_path: selectedPath,
       format: "directory",
@@ -186,7 +186,7 @@ cliTest.for(["analyze-javascript-application", "analyze"])(
     const response = await cli.run({
       arguments: [command, "", "--json"],
       cwd: root,
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(response.exitCode, response.stderr).toBe(1);
     expect(response.json).toMatchObject({

@@ -314,7 +314,8 @@ class CdpTransportCore {
             finish(
               gracefulFailure ??
                 new BrowserObservationError(operation, "cleanup_failed", {
-                  detail: "REA could not confirm release of its CDP WebSocket.",
+                  detail:
+                    "magnt could not confirm release of its CDP WebSocket.",
                 }),
             );
           }, 1_000);
@@ -669,7 +670,7 @@ export class CdpConnection {
     return admitCdpReply(method, reply, this.operation);
   }
 
-  /** Close only REA's socket; never close the browser or selected page. */
+  /** Close only magnt's socket; never close the browser or selected page. */
   close(): Promise<void> {
     return this.core.close(this.operation);
   }

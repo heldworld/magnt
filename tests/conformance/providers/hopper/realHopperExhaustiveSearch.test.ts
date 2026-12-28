@@ -16,7 +16,7 @@ describe("Hopper search verifier rejection", () => {
           path: "/fixture",
           expectedCount: 3,
           symbolPrefix: "_rea_fixture_",
-          stringPrefix: "REA_FIXTURE_",
+          stringPrefix: "MAGNT_FIXTURE_",
         }),
       ).rejects.toThrow(
         fault === "duplicate"
@@ -36,7 +36,7 @@ it("accepts the complete fixture before testing rejection", async () => {
       path: "/fixture",
       expectedCount: 3,
       symbolPrefix: "_rea_fixture_",
-      stringPrefix: "REA_FIXTURE_",
+      stringPrefix: "MAGNT_FIXTURE_",
     }),
   ).resolves.toEqual({
     procedures: { count: 3, calls: 1 },
@@ -66,7 +66,7 @@ const fixtureClient = (
         const duplicateIndex = fault === "duplicate" && index === 1 ? 0 : index;
         return {
           address: `0x${(0x1000 + index).toString(16)}`,
-          value: `${procedures ? "_rea_fixture_" : "REA_FIXTURE_"}${String(duplicateIndex).padStart(4, "0")}`,
+          value: `${procedures ? "_rea_fixture_" : "MAGNT_FIXTURE_"}${String(duplicateIndex).padStart(4, "0")}`,
         };
       });
       if (fault === "missing") items.pop();

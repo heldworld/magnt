@@ -112,7 +112,7 @@ export const decodeHarCapture = (
           : []),
         ...(emptyExpiryAdaptation !== null && emptyExpiryEntries.has(ordinal)
           ? [
-              `This capture declares ${emptyExpiryAdaptation.producer} and reports a response cookie with an empty expires, which its HAR writer emits when it has no expiry date for the cookie. The empty value is retained; only the validation copy omits the optional field. Whether the cookie ends with the session is unknown: some WebKit versions also write an empty value for Max-Age, and REA excludes the Set-Cookie value that would tell. Producer declarations are not authenticated.`,
+              `This capture declares ${emptyExpiryAdaptation.producer} and reports a response cookie with an empty expires, which its HAR writer emits when it has no expiry date for the cookie. The empty value is retained; only the validation copy omits the optional field. Whether the cookie ends with the session is unknown: some WebKit versions also write an empty value for Max-Age, and magnt excludes the Set-Cookie value that would tell. Producer declarations are not authenticated.`,
             ]
           : []),
         ...(nullStringAdaptation !== undefined && nullStringEntries.has(ordinal)
@@ -173,7 +173,7 @@ export const decodeHarCapture = (
       ? {}
       : {
           limitations: [
-            `This capture declares ${adaptations.nullPageTimings.producer} and reports null for onContentLoad or onLoad of one or more pages, which its HAR writer does when it recorded no such event for the page before the export. REA omits those optional fields only from its validation copy. A null page time is unknown, and requests that had not finished may be missing. Producer declarations are not authenticated.`,
+            `This capture declares ${adaptations.nullPageTimings.producer} and reports null for onContentLoad or onLoad of one or more pages, which its HAR writer does when it recorded no such event for the page before the export. magnt omits those optional fields only from its validation copy. A null page time is unknown, and requests that had not finished may be missing. Producer declarations are not authenticated.`,
           ],
         }),
     total_records: records.length,

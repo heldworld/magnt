@@ -45,7 +45,7 @@ const installation = async (
     javac,
     [
       "#!/bin/sh",
-      'printf "invoked\\n" >> "$REA_JAVAC_MARKER"',
+      'printf "invoked\\n" >> "$MAGNT_JAVAC_MARKER"',
       'if [ "$1" = "-version" ]; then echo "javac 25.0.5"; exit 0; fi',
       ...(compilerStatus === 0
         ? ["exit 0"]
@@ -63,7 +63,7 @@ const installation = async (
     javacMarker: join(root, "javac-invocations"),
     environment: {
       ...process.env,
-      REA_JAVAC_MARKER: join(root, "javac-invocations"),
+      MAGNT_JAVAC_MARKER: join(root, "javac-invocations"),
       GHIDRA_INSTALL_DIR: install,
       JAVA_HOME: javaHome,
       TMPDIR: scratchParent,

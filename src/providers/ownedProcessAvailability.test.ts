@@ -52,7 +52,7 @@ describe("Linux process table prerequisite discovery", () => {
       };
       expect(failure).toMatchObject({
         cause,
-        message: expect.stringMatching(/\(ran ps (?:at \/|from REA's PATH)/u),
+        message: expect.stringMatching(/\(ran ps (?:at \/|from magnt's PATH)/u),
         diagnostics,
       });
       const availability = ownedProcessPrerequisiteAvailability(failure);

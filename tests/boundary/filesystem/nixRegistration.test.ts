@@ -59,27 +59,27 @@ vi.mock("node:fs", async (importOriginal) => {
 
 const store = "/nix/store/0123456789abcdfghijklmnpqrsvwxyz";
 const node = store + "-rea-nodejs-24.24.0/bin/node";
-const app = store + "-rea-agents-7.1.0/bin/rea";
-const prerelease = store + "-rea-agents-7.2.0-rc.1/bin/rea";
+const app = store + "-magnt-7.1.0/bin/magnt";
+const prerelease = store + "-magnt-7.2.0-rc.1/bin/magnt";
 
 const addScript = (version: string) => {
-  const root = `${store}-rea-agents-${version}`;
-  const script = root + "/lib/node_modules/rea-agents/scripts/rea.mjs";
+  const root = `${store}-magnt-${version}`;
+  const script = root + "/lib/node_modules/magnt/scripts/magnt.mjs";
   fixture.files.set(script, `#!${node}\n`);
   return { root, script };
 };
 
-const installRea = (version: string, bin = "rea") => {
+const installRea = (version: string, bin = "magnt") => {
   const { root, script } = addScript(version);
   fixture.links.set(root + "/bin/" + bin, script);
   fixture.files.set(
-    root + "/lib/node_modules/rea-agents/package.json",
-    JSON.stringify({ name: "rea-agents", bin: { rea: "scripts/rea.mjs" } }),
+    root + "/lib/node_modules/magnt/package.json",
+    JSON.stringify({ name: "magnt", bin: { magnt: "scripts/magnt.mjs" } }),
   );
   return script;
 };
-it.each([app, app + "-agents", prerelease, prerelease + "-agents"])(
-  "recognizes a collected REA launcher %s",
+it.each([app, prerelease])(
+  "recognizes a collected magnt launcher %s",
   (script) => {
     expect(removedReaInstallation(node, script, "linux")).toBe("nix");
   },
@@ -87,14 +87,14 @@ it.each([app, app + "-agents", prerelease, prerelease + "-agents"])(
 it.each([
   ["/usr/bin/node", app],
   [node.replace("rea-nodejs", "nodejs"), app],
-  [node, app.replace("rea-agents", "other")],
+  [node, app.replace("magnt", "other")],
   [node, app.replace("7.1.0", "7")],
   [node, app.replace("7.1.0", "7.1.0-01")],
   [node, app.replace("abc", "abc\\")],
   [node, app.replace("123", "1234")],
   [node, app.replace("abc", "abe")],
-  [node, app.replace("bin/rea", "bin/other")],
-  [node, app.replace("bin/rea", "lib/../bin/rea")],
+  [node, app.replace("bin/magnt", "bin/other")],
+  [node, app.replace("bin/magnt", "lib/../bin/magnt")],
   [node, "/elsewhere" + app],
 ] as const)("leaves lookalike launcher %# unclaimed", (runtime, script) => {
   expect(removedReaInstallation(runtime, script, "linux")).toBeUndefined();
@@ -106,7 +106,7 @@ it.each(["7.1.0", "7.2.0-rc.1"])(
   "recognizes a Home Manager profile launcher for %s",
   (version) => {
     const script = installRea(version);
-    const launcher = "/profiles/home/.nix-profile/bin/rea";
+    const launcher = "/profiles/home/.nix-profile/bin/magnt";
     fixture.links.set(
       "/profiles/home/.nix-profile",
       store + "-home-manager-path",
@@ -121,7 +121,7 @@ it.each(["7.1.0", "7.2.0-rc.1"])(
 
 it("declines a profile launcher without a package manifest", () => {
   const profile = "/profiles/no-manifest";
-  const launcher = profile + "/bin/rea";
+  const launcher = profile + "/bin/magnt";
   const { script } = addScript("7.1.0");
   fixture.links.set(profile, store + "-profile");
   fixture.links.set(launcher, script);
@@ -130,8 +130,8 @@ it("declines a profile launcher without a package manifest", () => {
 
 it("follows a symlinked launcher to the Nix profile it selects", () => {
   const script = installRea("7.1.0");
-  const profileLauncher = "/profiles/home/.nix-profile/bin/rea";
-  const alias = "/profiles/home/.local/bin/rea";
+  const profileLauncher = "/profiles/home/.nix-profile/bin/magnt";
+  const alias = "/profiles/home/.local/bin/magnt";
   fixture.links.set(
     "/profiles/home/.nix-profile",
     store + "-home-manager-path",
@@ -149,13 +149,16 @@ it("follows a symlinked launcher to the Nix profile it selects", () => {
 it("follows a relative launcher link from its real directory", () => {
   const script = installRea("7.1.0");
   const home = "/profiles/relative";
-  const profileLauncher = join(home, ".nix-profile/bin/rea");
-  const alias = join(home, ".local/bin/rea");
+  const profileLauncher = join(home, ".nix-profile/bin/magnt");
+  const alias = join(home, ".local/bin/magnt");
   const physicalBin = join(home, "dotfiles/tools/bin");
   fixture.links.set(join(home, ".nix-profile"), store + "-home-manager-path");
   fixture.links.set(profileLauncher, script);
   fixture.links.set(dirname(alias), physicalBin);
-  fixture.links.set(join(physicalBin, "rea"), "../../../.nix-profile/bin/rea");
+  fixture.links.set(
+    join(physicalBin, "magnt"),
+    "../../../.nix-profile/bin/magnt",
+  );
   fixture.scripts.set(alias, script);
   expect(nixRegistrationLauncher(alias, node, "linux")).toEqual({
     kind: "profile",
@@ -163,7 +166,7 @@ it("follows a relative launcher link from its real directory", () => {
   });
 });
 
-it.each(["rea", "rea-agents"])(
+it.each(["magnt"])(
   "follows a directory link to the selected profile's %s",
   (bin) => {
     const root = "/profiles/example";
@@ -190,7 +193,7 @@ it.each(["rea", "rea-agents"])(
         "linux",
       ),
     ).toBeUndefined();
-    fixture.links.set(alias, store + "-other/bin/rea");
+    fixture.links.set(alias, store + "-other/bin/magnt");
     expect(nixRegistrationLauncher(alias, node, "linux")).toBeUndefined();
   },
 );
@@ -202,13 +205,13 @@ it("stops a directory link cycle before reaching an unrelated launcher", () => {
   fixture.links.set(root + "/more", root + "/links");
   const script = installRea("7.3.0");
   for (const dir of ["links", "more"])
-    fixture.links.set(root + "/" + dir + "/rea", script);
+    fixture.links.set(root + "/" + dir + "/magnt", script);
   expect(
-    nixRegistrationLauncher(root + "/links/rea", node, "linux"),
+    nixRegistrationLauncher(root + "/links/magnt", node, "linux"),
   ).toBeUndefined();
 });
 
-it("does not read links for a non-REA command in a Nix runtime", () => {
+it("does not read links for a non-magnt command in a Nix runtime", () => {
   const path = "/profiles/other/tool";
   fixture.scripts.set(path, store + "-other/bin/tool");
   fixture.links.set(dirname(path), "/profiles/other");
@@ -216,10 +219,10 @@ it("does not read links for a non-REA command in a Nix runtime", () => {
   expect([...fixture.reads]).toEqual([]);
 });
 
-it("declines a file alias if its target selects a different REA installation", () => {
+it("declines a file alias if its target selects a different magnt installation", () => {
   const profile = "/profiles/alternate";
   const path = "/profiles/shared/selected";
-  const command = profile + "/bin/rea";
+  const command = profile + "/bin/magnt";
   const selected = installRea("7.2.1");
   const other = installRea("7.2.2");
   fixture.links.set(dirname(path), dirname(path));

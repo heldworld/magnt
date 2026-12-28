@@ -246,7 +246,7 @@ it("explains the gzip limit and closed containers separately", () => {
       [],
     ),
   ).toBe(
-    "REA could not check inside large.txt.gz: each is a gzip file that expands past 64 MiB, the most REA decompresses to look for known secrets, so REA wrote none of the bundle to /tmp/bundle.",
+    "magnt could not check inside large.txt.gz: each is a gzip file that expands past 64 MiB, the most magnt decompresses to look for known secrets, so magnt wrote none of the bundle to /tmp/bundle.",
   );
   expect(
     uncheckedSeedText(
@@ -264,7 +264,7 @@ it("explains the gzip limit and closed containers separately", () => {
       [],
     ),
   ).toBe(
-    "REA could not check inside profile.xz (the file is an xz file, which the secret scan does not open). REA wrote none of the bundle to /tmp/bundle.",
+    "magnt could not check inside profile.xz (the file is an xz file, which the secret scan does not open). magnt wrote none of the bundle to /tmp/bundle.",
   );
 });
 

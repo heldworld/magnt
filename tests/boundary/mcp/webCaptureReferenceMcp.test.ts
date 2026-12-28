@@ -114,7 +114,7 @@ it("refuses a reference to other Evidence or to nothing retained", async () => {
 it("names retained references when inline captures exceed the input allowance", async () => {
   const { call, reply, page } = await connect({
     ...process.env,
-    REA_MCP_MAX_INPUT_ELEMENTS: "1024",
+    MAGNT_MCP_MAX_INPUT_ELEMENTS: "1024",
   });
   const capture = await call("inspect_web_page", {
     ...page,

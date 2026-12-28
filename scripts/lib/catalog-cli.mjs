@@ -6,12 +6,12 @@ const INPUT_GROUPS = /** @type {const} */ (["args", "options"]);
 
 /**
  * Read primary names from the command owner's records. Command aliases are
- * not part of the REA registration contract; option aliases remain on definitions.
+ * not part of the magnt registration contract; option aliases remain on definitions.
  * @param {readonly CliCommandEntry[]} entries
  */
 export const createCliInventory = (entries) => {
   if (entries.length === 0)
-    throw new Error("REA exposed no primary CLI commands");
+    throw new Error("magnt exposed no primary CLI commands");
   return {
     primary: entries.map(({ name }) => name).sort(),
     aliases:

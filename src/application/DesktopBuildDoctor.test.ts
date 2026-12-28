@@ -18,7 +18,7 @@ const ready: DesktopBuildFacts = {
     version: "0.9.1485",
   },
   archive: {
-    path: "/home/ada/.cache/rea/build-computer/rea-6.8.0.tar.xz",
+    path: "/home/ada/.cache/magnt/build-computer/rea-6.8.0.tar.xz",
     source: "cache",
     status: "current",
   },
@@ -59,7 +59,7 @@ const failed = async (
   return check as DoctorCheck & { readonly remediation: string };
 };
 
-describe("rea doctor --provider desktop_build", () => {
+describe("magnt doctor --provider desktop_build", () => {
   it("requires the build checks in order and reports the rest", async () => {
     const report = await diagnose(buildHost());
 
@@ -214,18 +214,18 @@ describe("desktop build tool checks", () => {
       "desktop_build-archive",
     );
     expect(check.classification).toBe("config_drift");
-    expect(check.remediation).toContain("rea setup");
+    expect(check.remediation).toContain("magnt setup");
     expect(check.remediation).toContain("--desktop-build");
   });
 
-  it("repacks a selected archive another REA version built", async () => {
+  it("repacks a selected archive another magnt version built", async () => {
     const check = await failed(
       buildHost({
         archive: {
           path: "/home/ada/rea-prod.tar.xz",
           source: "environment",
           status: "stale",
-          detail: "/home/ada/rea-prod.tar.xz holds REA 6.7.0.",
+          detail: "/home/ada/rea-prod.tar.xz holds magnt 6.7.0.",
         },
       }),
       "desktop_build-archive",
@@ -274,7 +274,7 @@ describe("desktop build registration checks", () => {
             client: "claude_code",
             registered: true,
             unrecorded: [],
-            unresolved: ["REA_AGENT_ENV_COMMAND"],
+            unresolved: ["MAGNT_AGENT_ENV_COMMAND"],
           },
         ],
       }),
@@ -298,7 +298,7 @@ describe("desktop build registration checks", () => {
             registered: true,
             unrecorded: [],
             unresolved: [],
-            differing: ["REA_AGENT_ENV_COMMAND"],
+            differing: ["MAGNT_AGENT_ENV_COMMAND"],
             runner: { status: "current" },
           },
         ],
@@ -310,7 +310,7 @@ describe("desktop build registration checks", () => {
       ),
     ).toMatchObject({
       ok: true,
-      detail: expect.stringContaining("REA_AGENT_ENV_COMMAND"),
+      detail: expect.stringContaining("MAGNT_AGENT_ENV_COMMAND"),
     });
   });
 });
@@ -318,8 +318,8 @@ describe("desktop build registration checks", () => {
 describe("desktop build registration settings", () => {
   it("reports differing or unchecked recorded paths instead of healthy", async () => {
     for (const fact of [
-      { differing: ["REA_AGENT_ENV_COMMAND"] },
-      { unchecked: ["REA_BUILD_COMPUTER_REA_ARCHIVE"] },
+      { differing: ["MAGNT_AGENT_ENV_COMMAND"] },
+      { unchecked: ["MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE"] },
     ]) {
       const check = await failed(
         buildHost({
@@ -337,7 +337,7 @@ describe("desktop build registration settings", () => {
       );
       expect(check.detail).toContain(Object.values(fact)[0]![0]);
       expect(check.details).toMatchObject({ registrations: [fact] });
-      expect(check.remediation).toContain("client's REA registration");
+      expect(check.remediation).toContain("client's magnt registration");
     }
   });
   it("names the registration's missing settings, never their values", async () => {
@@ -348,13 +348,13 @@ describe("desktop build registration settings", () => {
             client: "claude_code",
             registered: true,
             unrecorded: [
-              "REA_DOCKER_COMMAND",
-              "REA_BUILD_COMPUTER_REA_ARCHIVE",
+              "MAGNT_DOCKER_COMMAND",
+              "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
             ],
             unresolved: [],
           },
         ],
-        environmentSettings: ["REA_DOCKER_COMMAND"],
+        environmentSettings: ["MAGNT_DOCKER_COMMAND"],
       }),
       "desktop_build-registration",
     );
@@ -364,13 +364,13 @@ describe("desktop build registration settings", () => {
         {
           client: "claude_code",
           registered: true,
-          missing: ["REA_BUILD_COMPUTER_REA_ARCHIVE"],
+          missing: ["MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE"],
           unresolved: [],
         },
       ],
     });
     expect(check.remediation).toContain(
-      "rea setup --client claude_code --desktop-build",
+      "magnt setup --client claude_code --desktop-build",
     );
   });
 
@@ -381,11 +381,11 @@ describe("desktop build registration settings", () => {
           {
             client: "claude_code",
             registered: true,
-            unrecorded: ["REA_AGENT_ENV_COMMAND"],
+            unrecorded: ["MAGNT_AGENT_ENV_COMMAND"],
             unresolved: [],
           },
         ],
-        environmentSettings: ["REA_AGENT_ENV_COMMAND"],
+        environmentSettings: ["MAGNT_AGENT_ENV_COMMAND"],
       }),
     );
     expect(scopeChecksOf(report)).toContainEqual(
@@ -393,7 +393,7 @@ describe("desktop build registration settings", () => {
     );
   });
 
-  it("refreshes a skill that does not match this REA", async () => {
+  it("refreshes a skill that does not match this magnt", async () => {
     const check = await failed(
       buildHost(
         {},
@@ -405,7 +405,7 @@ describe("desktop build registration settings", () => {
       "desktop_build-skill",
     );
     expect(check.classification).toBe("config_drift");
-    expect(check.remediation).toContain("rea setup");
+    expect(check.remediation).toContain("magnt setup");
   });
 });
 

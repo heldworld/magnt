@@ -12,8 +12,8 @@ archive with unknown executable architecture. Major version 1 is supported; a
 readable major version other than 1 is refused.
 
 ```sh
-rea inspect-artifact ./system.img --json
-rea extract-artifact ./system.img --json
+magnt inspect-artifact ./system.img --json
+magnt extract-artifact ./system.img --json
 ```
 
 With MCP, `open_binary` then `inspect_artifact`, and `extract_artifact` to
@@ -31,8 +31,8 @@ directly to get the sparse header and expanded size. For a ZIP with
 `system.img` at its root, run these commands.
 
 ```sh
-rea extract-artifact ./factory.zip --output-root "$PWD/factory" --json
-rea inspect-artifact ./factory/system.img --detail complete --json
+magnt extract-artifact ./factory.zip --output-root "$PWD/factory" --json
+magnt inspect-artifact ./factory/system.img --detail complete --json
 ```
 
 For example, a 44-byte sparse image with one 4,096-byte FILL block has
@@ -100,7 +100,7 @@ original blocks, check `covered_bytes.dont_care` in each root's
 `00000000` and `skip.img` contain one DONT_CARE chunk.
 
 ```sh
-rea compare-artifacts '{"left":{"kind":"path","path":"fill.img"},"right":{"kind":"path","path":"skip.img"}}' --json
+magnt compare-artifacts '{"left":{"kind":"path","path":"fill.img"},"right":{"kind":"path","path":"skip.img"}}' --json
 ```
 
 Both children contain 4,096 zero bytes. The comparison counts one
@@ -112,7 +112,7 @@ distinction.
 
 ## Failures and bounded work
 
-If the entire file is the three bytes `3a ff 26`, REA recognizes a sparse
+If the entire file is the three bytes `3a ff 26`, magnt recognizes a sparse
 image even though the final magic byte (`ed`) is missing. A three-byte
 sample from a longer file is insufficient. For the short file,
 `inspect-artifact --json` reports `unsupported_target` with
@@ -121,7 +121,7 @@ sample from a longer file is insufficient. For the short file,
 header. Retrieve the complete image before attempting expansion.
 
 For a `total_sz` error, check `details.failure_kind` before interpreting
-`details.offset`. REA checks whether the declared chunk fits in the file
+`details.offset`. magnt checks whether the declared chunk fits in the file
 before comparing its size with the size required by the chunk type.
 
 For example, take a 28-byte sparse header followed by one RAW chunk with
@@ -131,7 +131,7 @@ a 12-byte header and one 8-byte block. The chunk needs 20 bytes but its
 - With 20 bytes after the sparse header, `inspect-artifact --json` reports
   `truncated` at offset 28, the start of the chunk. The 20 available and
   21 required bytes include the chunk header.
-- With 21 bytes after the sparse header, REA reports `malformed` at
+- With 21 bytes after the sparse header, magnt reports `malformed` at
   offset 36, the location of the inconsistent `total_sz` field.
 
 An unknown chunk type, a zero block size, a block size that is not a
@@ -155,7 +155,7 @@ fields are independent, so raising `expanded_bytes` does not admit a larger
 chunk table:
 
 ```sh
-rea inspect-artifact ./system.img --json \
+magnt inspect-artifact ./system.img --json \
   --artifact-limits '{"android_sparse_image":{"chunk_count":2097152},"expanded_bytes":68719476736}'
 ```
 

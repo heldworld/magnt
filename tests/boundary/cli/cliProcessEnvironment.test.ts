@@ -39,7 +39,7 @@ describe("CLI process environment preparation", () => {
       expect(environment.PLAYWRIGHT_BROWSERS_PATH).toBe(
         join(home, ".cache", "ms-playwright"),
       );
-      expect(environment.REA_PACKAGE_VERSION).toBe("test-version");
+      expect(environment.MAGNT_PACKAGE_VERSION).toBe("test-version");
     },
   );
 
@@ -95,7 +95,7 @@ describe("Android Playwright environment preparation", () => {
       {
         HOME: home,
         XDG_CACHE_HOME: "",
-        REA_PACKAGE_VERSION: "selected-version",
+        MAGNT_PACKAGE_VERSION: "selected-version",
         USERPROFILE: "",
       },
       "android",
@@ -104,7 +104,7 @@ describe("Android Playwright environment preparation", () => {
     expect(environment).toEqual({
       HOME: home,
       XDG_CACHE_HOME: "",
-      REA_PACKAGE_VERSION: "selected-version",
+      MAGNT_PACKAGE_VERSION: "selected-version",
       USERPROFILE: "",
       PLAYWRIGHT_BROWSERS_PATH: join(home, ".cache", "ms-playwright"),
     });

@@ -1,5 +1,5 @@
-#ifndef REA_SELECTOR_BIAS
-#define REA_SELECTOR_BIAS 0
+#ifndef MAGNT_SELECTOR_BIAS
+#define MAGNT_SELECTOR_BIAS 0
 #endif
 #if defined(__APPLE__)
 .section __TEXT,__text,regular,pure_instructions
@@ -20,8 +20,8 @@ rea_relative_switch_signed:
   adrp x5, Lsigned_table
   add x5, x5, :lo12:Lsigned_table
 #endif
-#if REA_SELECTOR_BIAS != 0
-  sub w8, w0, #REA_SELECTOR_BIAS
+#if MAGNT_SELECTOR_BIAS != 0
+  sub w8, w0, #MAGNT_SELECTOR_BIAS
   cmp w8, #5
   b.cs Lsigned_default
   ldrsh x6, [x5, w8, uxtw #1]

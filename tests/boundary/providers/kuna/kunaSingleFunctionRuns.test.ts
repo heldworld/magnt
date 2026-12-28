@@ -170,7 +170,7 @@ it("keeps the slot of a run whose stop is unproven until close proves it", async
   const { kuna, open } = await session(
     "rea-kuna-single-retained-slot-",
     { project: "hang", decompile: "hang" },
-    { REA_KUNA_TIMEOUT_MS: "10000" },
+    { MAGNT_KUNA_TIMEOUT_MS: "10000" },
     unproven.launcher,
     1,
   );
@@ -332,7 +332,7 @@ it("does not keep a failed run, so a repeat runs again", async () => {
   const { kuna, open } = await session(
     "rea-kuna-single-failed-not-kept-",
     { project: "hang", decompile: "hang" },
-    { REA_KUNA_TIMEOUT_MS: "10000" },
+    { MAGNT_KUNA_TIMEOUT_MS: "10000" },
   );
   const client = open();
   expect((await client.execute("list_procedures", {})).ok).toBe(true);
@@ -366,7 +366,7 @@ it("names the setting that owns a single-function deadline", async () => {
   const { open } = await session(
     "rea-kuna-function-deadline-",
     { project: "hang", decompile: "hang" },
-    { REA_KUNA_TIMEOUT_MS: "10000" },
+    { MAGNT_KUNA_TIMEOUT_MS: "10000" },
   );
   const client = open();
   expect((await client.execute("list_procedures", {})).ok).toBe(true);

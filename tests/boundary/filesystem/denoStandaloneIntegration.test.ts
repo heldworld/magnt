@@ -85,7 +85,7 @@ it("does not write embedded environment values or certificate bytes as files", a
       buildDenoSection({
         metadata: {
           ...defaultDenoMetadata(),
-          env_vars_from_env_file: { REA_DENO_TOKEN: secret },
+          env_vars_from_env_file: { MAGNT_DENO_TOKEN: secret },
           ca_data: [...Buffer.from(certificate)],
         },
         vfs: [{ File: { n: "main.ts", o: [0, source.length], u: true } }],

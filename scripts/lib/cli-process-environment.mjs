@@ -16,7 +16,7 @@ export const prepareCliProcessEnvironment = (
   platform,
   packageVersion,
 ) => {
-  environment.REA_PACKAGE_VERSION = packageVersion;
+  environment.MAGNT_PACKAGE_VERSION = packageVersion;
   if (platform === "win32" && environment.USERPROFILE === "") {
     delete environment.USERPROFILE;
   }

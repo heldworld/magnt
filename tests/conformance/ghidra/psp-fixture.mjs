@@ -30,7 +30,7 @@ export async function buildPspFixture(directory, globalValue = 7) {
   }
   const build = await execute(
     "make",
-    [`REA_PSP_GLOBAL=${globalValue}`, "rea_psp_fixture.elf"],
+    [`MAGNT_PSP_GLOBAL=${globalValue}`, "rea_psp_fixture.elf"],
     { ...options, timeout: 60000 },
   );
   const path = join(directory, "rea_psp_fixture.elf");

@@ -47,8 +47,8 @@ assert.ok(
 const inspectExisting = options.includes("--inspect-existing");
 const withOriginReset = options.includes("--with-origin-reset");
 const withPartialReset = options.includes("--with-partial-reset");
-const mitmdump = process.env.REA_MITMDUMP_COMMAND;
-const python = process.env.REA_HTTP3_PYTHON_COMMAND;
+const mitmdump = process.env.MAGNT_MITMDUMP_COMMAND;
+const python = process.env.MAGNT_HTTP3_PYTHON_COMMAND;
 assert.equal(
   process.platform,
   "linux",
@@ -69,7 +69,7 @@ if (!inspectExisting)
   );
 const run = createVerifierRun();
 const cwd = fileURLToPath(new URL("..", import.meta.url));
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const environment = Object.fromEntries(
   Object.entries(process.env).filter(([, value]) => typeof value === "string"),
 );

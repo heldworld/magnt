@@ -42,7 +42,7 @@ it("discovers current JEB operation support and recovery through binary_session"
     status: "unavailable",
     code: "not_configured",
     reason: "The JEB MCP endpoint did not respond.",
-    remediation: "Start JEB at REA_JEB_MCP_URL",
+    remediation: "Start JEB at MAGNT_JEB_MCP_URL",
     diagnostics: {},
   };
   let probes = 0;
@@ -158,7 +158,7 @@ it("preserves the JEB discovery timeout when availability cleanup is incomplete"
           primary_error: {
             code: "provider_timeout",
             remediation: {
-              action: expect.stringContaining("REA_JEB_MCP_TIMEOUT_MS"),
+              action: expect.stringContaining("MAGNT_JEB_MCP_TIMEOUT_MS"),
             },
           },
         },
@@ -289,7 +289,7 @@ it("preserves JEB provider failure reasons through the MCP boundary", async () =
           "connect ECONNREFUSED 127.0.0.1:8425",
           {
             userMessage:
-              "Start a JEB client serving MCP (default http://127.0.0.1:8425/mcp) or set REA_JEB_MCP_URL to the running endpoint.",
+              "Start a JEB client serving MCP (default http://127.0.0.1:8425/mcp) or set MAGNT_JEB_MCP_URL to the running endpoint.",
           },
         ),
       };
@@ -313,17 +313,17 @@ it("preserves JEB provider failure reasons through the MCP boundary", async () =
     .map((block) => (block.type === "text" ? block.text : ""))
     .join("");
   expect(text).toContain("ECONNREFUSED");
-  expect(text).toContain("REA_JEB_MCP_URL");
+  expect(text).toContain("MAGNT_JEB_MCP_URL");
 });
 
-it("keeps the MCP server usable when REA_JEB_MCP_URL is invalid", async () => {
+it("keeps the MCP server usable when MAGNT_JEB_MCP_URL is invalid", async () => {
   const session = createTestBinarySession(() => {
     throw new Error("deep provider must not start");
   });
   const { client } = await createApplicationMcpHarness({
     session,
     serverOptions: {
-      environment: { REA_JEB_MCP_URL: "http://localhost:8425/mcp" },
+      environment: { MAGNT_JEB_MCP_URL: "http://localhost:8425/mcp" },
     },
     clientIdentity: { name: "jeb-invalid-endpoint", version: "1" },
     schemaValidator: schemaValidation,
@@ -343,7 +343,7 @@ it("keeps the MCP server usable when REA_JEB_MCP_URL is invalid", async () => {
       details: {
         settings: [
           {
-            setting: "REA_JEB_MCP_URL",
+            setting: "MAGNT_JEB_MCP_URL",
             constraint: expect.stringContaining("loopback"),
           },
         ],
@@ -400,7 +400,7 @@ it.each(
     });
     onTestFinished(() => fixture.close());
     const provider = new JebProvider({
-      environment: { REA_JEB_MCP_URL: fixture.endpoint },
+      environment: { MAGNT_JEB_MCP_URL: fixture.endpoint },
     });
     const session = createTestBinarySession(() => {
       throw new Error("JEB must not start a deep provider");

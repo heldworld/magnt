@@ -121,8 +121,8 @@ const settingRoute = (
     };
   const seed = environment ?? setting;
   return {
-    alone: `Set ${seed} in the environment that starts REA, then restart REA`,
-    after: `To raise it for later calls, set ${seed} in the environment that starts REA, then restart REA.`,
+    alone: `Set ${seed} in the environment that starts magnt, then restart magnt`,
+    after: `To raise it for later calls, set ${seed} in the environment that starts magnt, then restart magnt.`,
   };
 };
 
@@ -232,8 +232,8 @@ export const analysisRefusalRemediation = (
         currentAnalysisRefusalSpelling().callerLifetime ?? callerLifetime;
       const route =
         lifetime === "invocation"
-          ? "Start the next REA invocation"
-          : "Restart REA";
+          ? "Start the next magnt invocation"
+          : "Restart magnt";
       const allowance = `${refusal.operation} needs ${String(capacity.requiredBytes)} ${capacity.representation} bytes, above the host allowance of ${String(capacity.effectiveBytes)} bytes (source ${capacity.derivation.source}: ${String(capacity.derivation.observedBytes)} bytes divided among ${String(capacity.derivation.simultaneousCopies)} simultaneous copies).`;
       const restart = `${route} with a larger Node --max-old-space-size`;
       const next =

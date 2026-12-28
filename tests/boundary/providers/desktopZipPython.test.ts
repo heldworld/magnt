@@ -357,7 +357,7 @@ it("excludes a final Unicode directory without consuming a retained file slot", 
 });
 
 describe("zip views in the exported module", () => {
-  it("lists entries in archive order with the formats and views REA reads", async () => {
+  it("lists entries in archive order with the formats and views magnt reads", async () => {
     const members: ZipMember[] = [
       { name: "settings.json", data: '{"zoom": 1.5, "tags": ["a"]}' },
       { name: "app.ini", data: "[ui]\nwrap=false\n" },
@@ -782,7 +782,7 @@ describe("zip entries the exported module cannot fully read", () => {
     expect(peak).toBeLessThan(4 * MIB);
   });
 
-  it("refuses JSON and key file entries over 4 MiB before building their values, as REA does", async () => {
+  it("refuses JSON and key file entries over 4 MiB before building their values, as magnt does", async () => {
     const objects = `[{}${",{}".repeat(1_400_000)}]`;
     const archive = zipArchive([
       { name: "objects.json", data: objects, method: 0 },
@@ -808,7 +808,7 @@ describe("zip entries the exported module cannot fully read", () => {
     expect(peak).toBeLessThan(4 * objects.length);
   });
 
-  it("keeps a JSON entry nested too deeply on that entry and reads its siblings, as REA does", async () => {
+  it("keeps a JSON entry nested too deeply on that entry and reads its siblings, as magnt does", async () => {
     const nested = (levels: number) =>
       `${"[".repeat(levels)}${"]".repeat(levels)}`;
     const archive = zipArchive([
@@ -906,7 +906,7 @@ describe("FreeCAD documents", () => {
 });
 
 describe("OpenDocument text", () => {
-  it("reads content.xml from an .odt as REA does, its namespaced names included", async () => {
+  it("reads content.xml from an .odt as magnt does, its namespaced names included", async () => {
     const odt = odtArchive("Buy milk");
     const read = await readZipView(odt);
     const [python] = await pythonFileViews([{ name: "list.odt", bytes: odt }]);

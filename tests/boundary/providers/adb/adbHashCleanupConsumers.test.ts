@@ -56,7 +56,7 @@ const fixture = async () => {
     }
     return { stdout: Buffer.alloc(0), stderr: Buffer.alloc(0) };
   });
-  const provider = new AdbProvider({ environment: { REA_ADB_PATH: binary } });
+  const provider = new AdbProvider({ environment: { MAGNT_ADB_PATH: binary } });
   onTestFinished(() => provider.close());
   const failFirstClose = () => {
     const originalClose = OwnedFileHandle.prototype.close;

@@ -18,10 +18,10 @@ records:
 - `format`: `nso` or `nro`.
 - `version` and `flags`. For NSO, bits 0–2 mark compressed segments and
   bits 3–5 select hash checks. Bit 7 selects ZBIC for every compressed
-  segment. REA reports bit 6 and any higher bits beyond bit 7 in
+  segment. magnt reports bit 6 and any higher bits beyond bit 7 in
   `unknown_flags` and adds a limitation when any of them are set.
   For NRO, bits 0 and 1 indicate an aligned header and compression,
-  respectively. REA reports any higher bits in `unknown_flags` and marks
+  respectively. magnt reports any higher bits in `unknown_flags` and marks
   coverage `unknown` while keeping the readable segments and assets.
 - `module_id`: the 32-byte build id, as lowercase hex.
 - `bss_size`, and the `embedded`, `dynstr` and `dynsym` offset and size pairs
@@ -81,19 +81,19 @@ contribute nothing to that total. Raising the budget cannot repair bad data.
 Pass that total as `artifact_limits.expanded_bytes` on the next
 `inspect_artifact` or `extract_artifact` call. This is a per-call parameter,
 so `update_analysis_settings` does not accept it. For a total of 213 bytes,
-run `rea inspect-artifact main.nso --artifact-limits '{"expanded_bytes":213}' --json`.
+run `magnt inspect-artifact main.nso --artifact-limits '{"expanded_bytes":213}' --json`.
 
-With NSO flag bit 7 (`0x80`) set, compressed segments use ZBIC. REA cannot
+With NSO flag bit 7 (`0x80`) set, compressed segments use ZBIC. magnt cannot
 decode them. Raising `artifact_limits.expanded_bytes` will not help. They cost
 nothing against that allowance. The inventory keeps their declared offsets
 and sizes, sets `hash_status` to `unavailable` and `observed_sha256` to `null`,
 and explains why. Opening a complete ZBIC segment returns `unsupported`.
 A segment with missing stored bytes still returns `truncated`. If the text
-segment uses ZBIC, `mod0_offset` is `null`. REA can still read, hash and
+segment uses ZBIC, `mod0_offset` is `null`. magnt can still read, hash and
 extract uncompressed segments in the same file.
 
 For NSO, `declared_sha256` is the header's SHA-256 of the loaded segment and
-`observed_sha256` is the digest REA computed. `format_metadata.hash_status` is:
+`observed_sha256` is the digest magnt computed. `format_metadata.hash_status` is:
 
 - `match` or `mismatch` when the header's flag asks for a check;
 - `not-checked` when it does not (both digests are still reported);
@@ -107,7 +107,7 @@ Bytes after the fixed NSO header and the last non-empty stored segment leave
 coverage `unknown`, including NUL bytes. The limitation gives their count and
 starting file offset; segments remain available. [`elf2nso`](https://github.com/switchbrew/switch-tools/blob/16fcc678e27208ec631c9a95e85466a243cc47ae/src/elf2nso.c) writes its header
 and three compressed segments without final padding. Qualifying unexplained
-bytes is REA's coverage policy, not a rule enforced by that producer. `elf2nso`
+bytes is magnt's coverage policy, not a rule enforced by that producer. `elf2nso`
 also writes the segments back to back after the header, so bytes between the
 header, the module name and the stored segments leave coverage `unknown` too;
 the limitation gives their count, the number of ranges and the first file
@@ -120,7 +120,7 @@ word of an NRO and the 8 bytes at `0x08` are not checked, because homebrew
 stores its entry branch and the text `HOMEBREW` there.
 
 From system version 23.0.0, an NRO can record an additional header at the
-offset stored in `0x3c`. REA does not read that header or decompress segments
+offset stored in `0x3c`. magnt does not read that header or decompress segments
 that it describes, so coverage is `unknown` and the limitation gives the offset.
 
 ## Truncated and malformed files
@@ -133,7 +133,7 @@ smaller than its header, and an NRO segment that ends past the declared image
 size are refused as malformed.
 
 NRO text can start at offset zero and include the entire `0x80`-byte header.
-In that layout, `text.bin` includes the header bytes. REA refuses other
+In that layout, `text.bin` includes the header bytes. magnt refuses other
 nonempty NRO segments that start inside the header.
 
 A segment or asset whose stored range ends past the end of the file is listed
@@ -166,10 +166,10 @@ truncated segment.
 
 ## Extract an intact segment from a short NRO
 
-Run `rea inspect-artifact main.nro --detail complete --json` and check the
+Run `magnt inspect-artifact main.nro --detail complete --json` and check the
 occurrences in the `inventory_artifact` step. A truncated `assets/icon.jpg`
 can have `hash_status: "unavailable"` while `text.bin` has
-`hash_status: "verified"`. The latter means REA hashed the available text.
+`hash_status: "verified"`. The latter means magnt hashed the available text.
 Its `format_metadata.hash_status` remains `not-checked` because the NRO
 supplies no segment digest to compare.
 
@@ -179,14 +179,14 @@ icon fails with `details.reason: "unavailable"`. Obtain the complete file
 if you need that asset.
 
 ```sh
-rea extract-artifact main.nro --occurrence-id occ_EXAMPLE --output-root /absolute/nro-text --json
+magnt extract-artifact main.nro --occurrence-id occ_EXAMPLE --output-root /absolute/nro-text --json
 ```
 
 ## CLI
 
 ```sh
-rea inspect-artifact main.nso --json
-rea extract-artifact main.nso --json
+magnt inspect-artifact main.nso --json
+magnt extract-artifact main.nso --json
 ```
 
 The extracted `text.bin` holds the decompressed code that a disassembler can

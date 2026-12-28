@@ -150,7 +150,7 @@ async def verify(mcp_url, env_url):
 
 
 if __name__ == "__main__":
-    # REA's witness runs the judge on a screenshot it took: judge <check as JSON> <JPEG file>.
+    # magnt's witness runs the judge on a screenshot it took: judge <check as JSON> <JPEG file>.
     with open(sys.argv[3], "rb") as handle:
         shot = base64.b64encode(handle.read()).decode()
     print(json.dumps(asyncio.run(judge_screen(json.loads(sys.argv[2]), shot))))
@@ -161,7 +161,7 @@ export const renderScreenVerifier = (
   app: string,
   examples: ScreenExamples,
 ): string =>
-  `"""Checks of the task ${task.name} against the ${app} app's screen, exported by REA from a desktop application capture.
+  `"""Checks of the task ${task.name} against the ${app} app's screen, exported by magnt from a desktop application capture.
 
 It takes a screenshot of the computer's display through its MCP tools and asks a model, the judge, each check's
 yes-or-no question about it VOTES times, after two labelled examples from the build: the screen at the seed, where the

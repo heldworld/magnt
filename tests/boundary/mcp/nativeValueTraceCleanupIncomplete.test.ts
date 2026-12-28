@@ -306,7 +306,7 @@ it("keeps the stopped trace and source-publication failure together", async () =
       expect.objectContaining({
         code: "capability_unavailable",
         details: expect.objectContaining({
-          provider_id: "rea",
+          provider_id: "magnt",
           operation: "trace_native_values",
         }),
       }),

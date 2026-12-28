@@ -109,7 +109,7 @@ it("uses the configured drift window, poll, and poll budget", async () => {
   const settled = await settleChangeTimeBaseline(established.read, {
     platform: "win32",
     now: () => 1_500,
-    environment: { REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "100" },
+    environment: { MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "100" },
   });
   expect(settled.ctimeMs).toBe(1_000);
   expect(established.reads()).toBe(1);
@@ -123,8 +123,8 @@ it("uses the configured drift window, poll, and poll budget", async () => {
       sleeps.push(delayMs);
     },
     environment: {
-      REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "7",
-      REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "2",
+      MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "7",
+      MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "2",
     },
   });
   expect(sleeps).toEqual([7, 7]);
@@ -136,11 +136,11 @@ it("refuses an invalid drift setting instead of using the default", async () => 
   await expect(
     settleChangeTimeBaseline(read, {
       platform: "win32",
-      environment: { REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "1e3" },
+      environment: { MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "1e3" },
     }),
   ).rejects.toMatchObject({
     _tag: "ConfigurationError",
-    settings: [{ setting: "REA_WINDOWS_CHANGE_TIME_DRIFT_MS" }],
+    settings: [{ setting: "MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS" }],
   });
   expect(reads()).toBe(0);
 });
@@ -158,7 +158,7 @@ it("reads the settle limits from the selected runtime environment", async () => 
   };
 
   expect(
-    await observeWith({ REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "50000" }),
+    await observeWith({ MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "50000" }),
   ).toBeGreaterThan(1);
 });
 
@@ -168,14 +168,14 @@ it("refuses an invalid value from the selected environment", async () => {
     settleChangeTimeBaseline(read, {
       platform: "win32",
       now: () => 1_001,
-      environment: { REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "nonsense" },
+      environment: { MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "nonsense" },
     }),
-  ).rejects.toThrow(/REA_WINDOWS_CHANGE_TIME_DRIFT_MS/);
+  ).rejects.toThrow(/MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS/);
 });
 
 it("stops settling as soon as the owning operation is cancelled", async () => {
   // A cancelled scope must not sit out the whole drift window; the previous
-  // fixed budget bounded that at about one second (greptile review on rea#8979).
+  // fixed budget bounded that at about one second (greptile review on magnt#8979).
   const controller = new AbortController();
   const { read, reads } = scriptedRead([1_000, 1_000, 1_000]);
   const seams = advancingSeams(1_001, 25);
@@ -234,9 +234,9 @@ it("uses a Windows settle override before rejecting an invalid launch seed", asy
             delays.push(delay);
           },
           environment: {
-            REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "nope",
-            REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "0",
-            REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1001",
+            MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "nope",
+            MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "0",
+            MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1001",
           },
           platform: "win32",
         },
@@ -258,7 +258,7 @@ it("does not consume Windows limits on other hosts and preserves cancellation du
       },
       {
         platform: "linux",
-        environment: { REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "invalid" },
+        environment: { MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "invalid" },
         signal: controller.signal,
       },
     ),

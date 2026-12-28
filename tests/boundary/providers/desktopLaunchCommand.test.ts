@@ -30,7 +30,7 @@ it.skipIf(process.platform === "win32").each([
           `/home/ada/${selected}`,
           process.execPath,
           "-e",
-          "console.log(process.cwd()); console.log(process.env.REA_REPLAY_MARKER)",
+          "console.log(process.cwd()); console.log(process.env.MAGNT_REPLAY_MARKER)",
         ],
         working_directory: "/home/ada/ambient",
         application_working_directory: `/home/ada/${selected}`,
@@ -47,7 +47,7 @@ it.skipIf(process.platform === "win32").each([
     });
     const result = spawnSync(program!, args, {
       encoding: "utf8",
-      env: { ...process.env, HOME: home, REA_REPLAY_MARKER: "inherited" },
+      env: { ...process.env, HOME: home, MAGNT_REPLAY_MARKER: "inherited" },
     });
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout.trimEnd().split("\n")).toEqual([

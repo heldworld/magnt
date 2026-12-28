@@ -62,7 +62,7 @@ const complete = (words: string[], index = words.length - 1) => {
 };
 
 const completeInstructions = (...words: string[]) =>
-  complete(["rea", "instructions", ...words]);
+  complete(["magnt", "instructions", ...words]);
 
 const completeBash = (
   line: string,
@@ -70,21 +70,25 @@ const completeBash = (
   words: readonly string[],
   index = words.length,
 ) =>
-  completionOutput("bash", ["rea", ...words], index, {
-    _COMPLETE_BASH_LINE: `rea ${line}`,
+  completionOutput("bash", ["magnt", ...words], index, {
+    _COMPLETE_BASH_LINE: `magnt ${line}`,
     _COMPLETE_BASH_FRAGMENT: fragment,
   });
 
 it("resolves enabled builtin scopes in the same tree as registered commands", () => {
-  expect(complete(["rea", "mcp", "d"])).toEqual(["doctor"]);
-  expect(complete(["rea", "mcp"], 2)).toEqual(["add", "doctor"]);
-  expect(complete(["rea", ""])).toEqual(["instructions", "mcp", "completions"]);
-  expect(complete(["rea", "completions", "b"])).toEqual(["bash"]);
-  expect(complete(["rea", "mcp", "add", "--c"])).toEqual(["--command"]);
+  expect(complete(["magnt", "mcp", "d"])).toEqual(["doctor"]);
+  expect(complete(["magnt", "mcp"], 2)).toEqual(["add", "doctor"]);
+  expect(complete(["magnt", ""])).toEqual([
+    "instructions",
+    "mcp",
+    "completions",
+  ]);
+  expect(complete(["magnt", "completions", "b"])).toEqual(["bash"]);
+  expect(complete(["magnt", "mcp", "add", "--c"])).toEqual(["--command"]);
 });
 
 it("offers only document formats for mcp add", () => {
-  const add = ["rea", "mcp", "add"];
+  const add = ["magnt", "mcp", "add"];
   const formats = ["toon", "json", "yaml", "md"];
   expect(complete([...add, "--format", ""])).toEqual(formats);
   expect(complete([...add, "--format="])).toEqual(
@@ -117,7 +121,7 @@ it.for([
   { args: ["mcp", "add", "--schema", "--help"] },
   { args: ["mcp", "add", "--version"] },
 ])("completes only document formats for $args", ({ args }) => {
-  const before = ["rea", ...args];
+  const before = ["magnt", ...args];
   const formats = ["toon", "json", "yaml", "md", "jsonl"];
   expect(complete([...before, "--format", ""])).toEqual(formats);
   expect(complete([...before, "--format="])).toEqual(
@@ -133,9 +137,9 @@ it("distinguishes discovery flags from values and registration reports", () => {
   expect(
     completeInstructions("--filter-output", "--llms", "--format=c"),
   ).toEqual(["--format=csv"]);
-  expect(complete(["rea", "mcp", "add", "--schema", "--format=jsonl"])).toEqual(
-    [],
-  );
+  expect(
+    complete(["magnt", "mcp", "add", "--schema", "--format=jsonl"]),
+  ).toEqual([]);
 });
 
 it("uses canonical global flag metadata and retains command options and enum hints", () => {
@@ -155,16 +159,16 @@ it("uses canonical global flag metadata and retains command options and enum hin
     "dos-com",
     "raw-binary",
   ]);
-  expect(complete(["rea", "mcp", "doctor", "--format", ""])).toEqual([
+  expect(complete(["magnt", "mcp", "doctor", "--format", ""])).toEqual([
     "toon",
     "json",
     "yaml",
     "md",
     "jsonl",
   ]);
-  expect(complete(["rea", "mcp", "doctor", "--t"])).toEqual(["--timings"]);
-  expect(complete(["rea", "mcp", "doctor", "-h"])).toEqual(["-h"]);
-  expect(complete(["rea", "--filter-output", "mcp", ""])).toEqual([
+  expect(complete(["magnt", "mcp", "doctor", "--t"])).toEqual(["--timings"]);
+  expect(complete(["magnt", "mcp", "doctor", "-h"])).toEqual(["-h"]);
+  expect(complete(["magnt", "--filter-output", "mcp", ""])).toEqual([
     "instructions",
     "mcp",
     "completions",
@@ -174,7 +178,7 @@ it("uses canonical global flag metadata and retains command options and enum hin
 });
 
 it("completes canonical and legacy underscore-key options", () => {
-  const command = ["rea", "instructions"];
+  const command = ["magnt", "instructions"];
   for (const flag of ["--fail-on", "--fail_on"]) {
     expect(complete([...command, flag, "w"])).toEqual(["warning"]);
     expect(complete([...command, `${flag}=w`])).toEqual([`${flag}=warning`]);
@@ -233,7 +237,7 @@ it("does not offer output formats after --format was consumed as text", () => {
 it("still removes actual global options before resolving the pending flag", () => {
   expect(
     complete([
-      "rea",
+      "magnt",
       "--format",
       "json",
       "instructions",
@@ -256,7 +260,7 @@ it("still removes actual global options before resolving the pending flag", () =
 it.for(["zsh", "fish"] as const)(
   "signals %s filename fallback only after a terminator",
   (shell) => {
-    const words = ["rea", "instructions", "--", "--nonexistent"];
+    const words = ["magnt", "instructions", "--", "--nonexistent"];
     const transport = {
       [`_COMPLETE_${shell.toUpperCase()}_FILE_FALLBACK`]: "1",
     };
@@ -267,7 +271,7 @@ it.for(["zsh", "fish"] as const)(
     expect(
       completionOutput(
         shell,
-        ["rea", "instructions", "--procedure", "--", "--format=j"],
+        ["magnt", "instructions", "--procedure", "--", "--format=j"],
         4,
         transport,
       ),
@@ -278,7 +282,7 @@ it.for(["zsh", "fish"] as const)(
 it("completes whole-word inline values with their option spelling", () => {
   expect(
     JSON.parse(
-      completionOutput("nushell", ["rea", "instructions", "--format=j"]),
+      completionOutput("nushell", ["magnt", "instructions", "--format=j"]),
     ),
   ).toEqual([{ value: "--format=json" }, { value: "--format=jsonl" }]);
   expect(completeInstructions("--target-format=")).toEqual([
@@ -311,7 +315,7 @@ it("completes whole-word inline values with their option spelling", () => {
   expect(
     JSON.parse(
       completionOutput("nushell", [
-        "rea",
+        "magnt",
         "instructions",
         "--filter-output",
         "--format=j",
@@ -322,12 +326,12 @@ it("completes whole-word inline values with their option spelling", () => {
 
 it("signals native Nushell fallback after the end-of-options marker", () => {
   expect(
-    completionOutput("nushell", ["rea", "instructions", "--", "sam"]),
+    completionOutput("nushell", ["magnt", "instructions", "--", "sam"]),
   ).toBe("null");
   expect(
     JSON.parse(
       completionOutput("nushell", [
-        "rea",
+        "magnt",
         "instructions",
         "--procedure",
         "--",
@@ -519,7 +523,7 @@ it("serves the Bash script through both public generation routes", async () => {
     "--help",
   ]);
   expect(help.exitCode).toBe(0);
-  expect(help.stdout).toContain("Usage: rea completions");
+  expect(help.stdout).toContain("Usage: magnt completions");
   expect(help.stdout).not.toContain('export COMPLETE="bash"');
 });
 
@@ -537,7 +541,7 @@ workspaceCliTest(
   "honors structured output for completion argument errors",
   async ({ processes, workspace }) => {
     const run = (args: string[]) =>
-      processes.run(process.execPath, [resolve("scripts/rea.mjs"), ...args], {
+      processes.run(process.execPath, [resolve("scripts/magnt.mjs"), ...args], {
         env: { ...process.env, ...workspace.environment },
       });
 
@@ -558,11 +562,11 @@ workspaceCliTest(
     expect(missing.exitCode, missing.stderr).toBe(1);
     const failure = {
       code: "PARSE_ERROR",
-      message: expect.stringContaining("rea completions --help"),
+      message: expect.stringContaining("magnt completions --help"),
     };
     expect(JSON.parse(missing.stdout)).toMatchObject(failure);
     const prefixed = await run([
-      "rea",
+      "magnt",
       "completions",
       "--schema",
       "--json",
@@ -572,7 +576,7 @@ workspaceCliTest(
     expect(JSON.parse(prefixed.stdout)).toMatchObject({
       ok: false,
       error: failure,
-      meta: { command: "rea completions" },
+      meta: { command: "magnt completions" },
     });
 
     const extraShell = await run(["completions", "bash", "fish", "--json"]);
@@ -604,9 +608,9 @@ workspaceCliTest(
     const environment = {
       ...process.env,
       ...workspace.environment,
-      REA_LOG_LEVEL: "silent",
-      REA_TEST_NODE: process.execPath,
-      REA_TEST_DISPATCHER: resolve("scripts/rea.mjs"),
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_TEST_NODE: process.execPath,
+      MAGNT_TEST_DISPATCHER: resolve("scripts/magnt.mjs"),
     };
     for (const arguments_ of [
       ["completions", "--help"],
@@ -615,7 +619,7 @@ workspaceCliTest(
     ]) {
       const help = await processes.run(
         process.execPath,
-        [resolve("scripts/rea.mjs"), ...arguments_],
+        [resolve("scripts/magnt.mjs"), ...arguments_],
         { env: environment },
       );
       expect(help.exitCode, help.stderr).toBe(0);
@@ -632,9 +636,9 @@ workspaceCliTest.skipIf(process.platform !== "darwin")(
     const environment = {
       ...process.env,
       ...workspace.environment,
-      REA_LOG_LEVEL: "silent",
-      REA_TEST_NODE: process.execPath,
-      REA_TEST_DISPATCHER: resolve("scripts/rea.mjs"),
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_TEST_NODE: process.execPath,
+      MAGNT_TEST_DISPATCHER: resolve("scripts/magnt.mjs"),
     };
     const result = await processes.run(
       "zsh",
@@ -642,11 +646,11 @@ workspaceCliTest.skipIf(process.platform !== "darwin")(
         "-f",
         "-c",
         `
-rea() { "$REA_TEST_NODE" "$REA_TEST_DISPATCHER" "$@"; }
+magnt() { "$MAGNT_TEST_NODE" "$MAGNT_TEST_DISPATCHER" "$@"; }
 autoload -Uz compinit
 compinit -i -D
-eval "$(rea completions zsh)" || exit
-print -r -- "association=\${+_comps[rea]}"
+eval "$(magnt completions zsh)" || exit
+print -r -- "association=\${+_comps[magnt]}"
 `,
       ],
       { env: environment },
@@ -658,7 +662,7 @@ print -r -- "association=\${+_comps[rea]}"
 );
 
 workspaceCliTest.skipIf(process.platform === "win32")(
-  "uses native Zsh filename completion only when no REA suggestion matches",
+  "uses native Zsh filename completion only when no magnt suggestion matches",
   async ({ processes, workspace, skip }) => {
     try {
       const version = await processes.run("zsh", ["--version"]);
@@ -677,13 +681,13 @@ workspaceCliTest.skipIf(process.platform === "win32")(
       workspace.write(
         "completion.zsh",
         `
-rea() { "$REA_TEST_NODE" "$REA_TEST_DISPATCHER" "$@"; }
+magnt() { "$MAGNT_TEST_NODE" "$MAGNT_TEST_DISPATCHER" "$@"; }
 autoload -Uz compinit
 compinit -i -D
-hook=$(rea completions zsh) && eval "$hook" || exit 1
+hook=$(magnt completions zsh) && eval "$hook" || exit 1
 report_completion() {
   local -a tokens=( "\${(@Q)\${(z)BUFFER}}" )
-  print -r -- "REA_TAB:\${(j:|:)tokens}:END"
+  print -r -- "MAGNT_TAB:\${(j:|:)tokens}:END"
   BUFFER=''
   zle accept-line
 }
@@ -710,18 +714,18 @@ zpty -r rea_session output '*rea-test-ready> ' || exit 1
 for input in "$@"; do
   # Tab completes, then Ctrl-X reports the parsed line without running it.
   zpty -w -n rea_session "$input"$'\\t\\x18'
-  zpty -r rea_session output '*REA_TAB:*:END' || exit 1
-  print -r -- "\${\${output##*REA_TAB:}%:END}"
+  zpty -r rea_session output '*MAGNT_TAB:*:END' || exit 1
+  print -r -- "\${\${output##*MAGNT_TAB:}%:END}"
 done
 `,
         "zsh",
-        "rea inspect-byte-entropy sam",
-        "rea inspect-byte-entropy --format y",
-        "rea inspect-byte-entropy --for\ty",
-        "rea inspect-byte-ent",
-        "rea inspect-byte-entropy --nonexistent",
-        "rea instructions --procedure -- --nonexistent",
-        "rea inspect-byte-entropy -- --nonexistent",
+        "magnt inspect-byte-entropy sam",
+        "magnt inspect-byte-entropy --format y",
+        "magnt inspect-byte-entropy --for\ty",
+        "magnt inspect-byte-ent",
+        "magnt inspect-byte-entropy --nonexistent",
+        "magnt instructions --procedure -- --nonexistent",
+        "magnt inspect-byte-entropy -- --nonexistent",
       ],
       {
         cwd: workspace.root,
@@ -729,22 +733,22 @@ done
           ...process.env,
           ...workspace.environment,
           TERM: "xterm",
-          REA_LOG_LEVEL: "silent",
-          REA_TEST_NODE: process.execPath,
-          REA_TEST_DISPATCHER: resolve("scripts/rea.mjs"),
+          MAGNT_LOG_LEVEL: "silent",
+          MAGNT_TEST_NODE: process.execPath,
+          MAGNT_TEST_DISPATCHER: resolve("scripts/magnt.mjs"),
         },
       },
     );
     expect(result.exitCode, result.stderr).toBe(0);
     expect(result.stderr).toBe("");
     expect(result.stdout.trimEnd().split("\n")).toEqual([
-      "rea|inspect-byte-entropy|sample file.txt",
-      "rea|inspect-byte-entropy|--format|yaml",
-      "rea|inspect-byte-entropy|--format|yaml",
-      "rea|inspect-byte-entropy",
-      "rea|inspect-byte-entropy|--nonexistent",
-      "rea|instructions|--procedure|--|--nonexistent",
-      "rea|inspect-byte-entropy|--|--nonexistent-file.txt",
+      "magnt|inspect-byte-entropy|sample file.txt",
+      "magnt|inspect-byte-entropy|--format|yaml",
+      "magnt|inspect-byte-entropy|--format|yaml",
+      "magnt|inspect-byte-entropy",
+      "magnt|inspect-byte-entropy|--nonexistent",
+      "magnt|instructions|--procedure|--|--nonexistent",
+      "magnt|inspect-byte-entropy|--|--nonexistent-file.txt",
     ]);
   },
 );
@@ -759,39 +763,39 @@ workspaceCliTest.skipIf(process.platform === "win32")(
         "--norc",
         "-c",
         `
-rea() { "$REA_TEST_NODE" "$REA_TEST_DISPATCHER" "$@"; }
-eval "$(rea completions bash)" || exit
-COMP_WORDS=(rea mcp "")
+magnt() { "$MAGNT_TEST_NODE" "$MAGNT_TEST_DISPATCHER" "$@"; }
+eval "$(magnt completions bash)" || exit
+COMP_WORDS=(magnt mcp "")
 COMP_CWORD=2
-_incur_complete_rea || exit
+_incur_complete_magnt || exit
 printf 'mcp=%s\\n' "\${COMPREPLY[*]}"
-COMP_WORDS=(rea instructions --format "")
+COMP_WORDS=(magnt instructions --format "")
 COMP_CWORD=3
-_incur_complete_rea || exit
+_incur_complete_magnt || exit
 printf 'format=%s\\n' "\${COMPREPLY[*]}"
-COMP_LINE='rea instructions --format=j'
+COMP_LINE='magnt instructions --format=j'
 COMP_POINT=\${#COMP_LINE}
-COMP_WORDS=(rea instructions --format = j)
+COMP_WORDS=(magnt instructions --format = j)
 COMP_CWORD=4
-_incur_complete_rea rea j = || exit
+_incur_complete_magnt magnt j = || exit
 printf 'inline=%s\\n' "\${COMPREPLY[*]}"
-COMP_LINE='rea instructions --format='
+COMP_LINE='magnt instructions --format='
 COMP_POINT=\${#COMP_LINE}
-COMP_WORDS=(rea instructions --format =)
+COMP_WORDS=(magnt instructions --format =)
 COMP_CWORD=3
-_incur_complete_rea rea '' --format || exit
+_incur_complete_magnt magnt '' --format || exit
 printf 'empty-inline=%s\\n' "\${COMPREPLY[*]}"
-COMP_LINE='rea instructions --format = j'
+COMP_LINE='magnt instructions --format = j'
 COMP_POINT=\${#COMP_LINE}
-COMP_WORDS=(rea instructions --format = j)
+COMP_WORDS=(magnt instructions --format = j)
 COMP_CWORD=4
-_incur_complete_rea rea j = || exit
+_incur_complete_magnt magnt j = || exit
 printf 'separate-equals=%s\\n' "\${COMPREPLY[*]}"
-COMP_LINE='rea mcp doctor --'
+COMP_LINE='magnt mcp doctor --'
 COMP_POINT=\${#COMP_LINE}
-COMP_WORDS=(rea mcp doctor --)
+COMP_WORDS=(magnt mcp doctor --)
 COMP_CWORD=3
-_incur_complete_rea || exit
+_incur_complete_magnt || exit
 printf 'doctor=%s\\n' "\${COMPREPLY[*]}"
 `,
       ],
@@ -799,9 +803,9 @@ printf 'doctor=%s\\n' "\${COMPREPLY[*]}"
         env: {
           ...process.env,
           ...workspace.environment,
-          REA_LOG_LEVEL: "silent",
-          REA_TEST_NODE: process.execPath,
-          REA_TEST_DISPATCHER: resolve("scripts/rea.mjs"),
+          MAGNT_LOG_LEVEL: "silent",
+          MAGNT_TEST_NODE: process.execPath,
+          MAGNT_TEST_DISPATCHER: resolve("scripts/magnt.mjs"),
         },
       },
     );
@@ -848,17 +852,17 @@ workspaceCliTest.skipIf(process.platform === "win32")(
         "--no-config",
         "-c",
         `
-function rea
-    "$REA_TEST_NODE" "$REA_TEST_DISPATCHER" $argv
+function magnt
+    "$MAGNT_TEST_NODE" "$MAGNT_TEST_DISPATCHER" $argv
 end
-rea completions fish | source; or exit 1
-printf 'path=%s\n' (complete -C 'rea inspect-byte-entropy sam')
-printf 'format=%s\n' (complete -C 'rea inspect-byte-entropy --format y')
-printf 'unmatched=%s\n' (complete -C 'rea inspect-byte-entropy --nonexistent')
-printf 'value=%s\n' (complete -C 'rea instructions --procedure -- --nonexistent')
-printf 'terminated=%s\n' (complete -C 'rea inspect-byte-entropy -- --nonexistent')
-printf 'empty=%s\n' (complete -C 'rea inspect-byte-entropy -- ' | string match -- '--help')
-complete -C 'rea inspect-byte-ent'
+magnt completions fish | source; or exit 1
+printf 'path=%s\n' (complete -C 'magnt inspect-byte-entropy sam')
+printf 'format=%s\n' (complete -C 'magnt inspect-byte-entropy --format y')
+printf 'unmatched=%s\n' (complete -C 'magnt inspect-byte-entropy --nonexistent')
+printf 'value=%s\n' (complete -C 'magnt instructions --procedure -- --nonexistent')
+printf 'terminated=%s\n' (complete -C 'magnt inspect-byte-entropy -- --nonexistent')
+printf 'empty=%s\n' (complete -C 'magnt inspect-byte-entropy -- ' | string match -- '--help')
+complete -C 'magnt inspect-byte-ent'
 `,
       ],
       {
@@ -866,9 +870,9 @@ complete -C 'rea inspect-byte-ent'
         env: {
           ...process.env,
           ...workspace.environment,
-          REA_LOG_LEVEL: "silent",
-          REA_TEST_NODE: process.execPath,
-          REA_TEST_DISPATCHER: resolve("scripts/rea.mjs"),
+          MAGNT_LOG_LEVEL: "silent",
+          MAGNT_TEST_NODE: process.execPath,
+          MAGNT_TEST_DISPATCHER: resolve("scripts/magnt.mjs"),
         },
       },
     );
@@ -903,7 +907,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
       throw cause;
     }
 
-    const launcher = resolve("scripts/rea.mjs");
+    const launcher = resolve("scripts/magnt.mjs");
     const hook = await processes.run(process.execPath, [
       launcher,
       "completions",
@@ -911,8 +915,8 @@ workspaceCliTest.skipIf(process.platform === "win32")(
     ]);
     expect(hook.exitCode, hook.stderr).toBe(0);
     await writeCommandStub(
-      workspace.path("rea"),
-      '#!/bin/sh\nexec "$REA_TEST_NODE" "$REA_TEST_DISPATCHER" "$@"\n',
+      workspace.path("magnt"),
+      '#!/bin/sh\nexec "$MAGNT_TEST_NODE" "$MAGNT_TEST_DISPATCHER" "$@"\n',
     );
     for (const path of [
       "sample file.txt",
@@ -929,14 +933,14 @@ workspaceCliTest.skipIf(process.platform === "win32")(
         "-c",
         `${hook.stdout}
 $env.config.completions.external.enable = true
-$env.config.completions.external.completer = $_incur_complete_rea
+$env.config.completions.external.completer = $_incur_complete_magnt
 {
-  path: ('rea inspect-byte-entropy sam' | commandline complete),
-  after_options: ('rea inspect-byte-entropy -- sam' | commandline complete),
-  dash_after_options: ('rea inspect-byte-entropy -- --nonexistent' | commandline complete),
-  command: ('rea inspect-byte-ent' | commandline complete),
-  format: ('rea inspect-byte-entropy --format=y' | commandline complete),
-  flag: ('rea inspect-byte-entropy --nonexistent' | commandline complete)
+  path: ('magnt inspect-byte-entropy sam' | commandline complete),
+  after_options: ('magnt inspect-byte-entropy -- sam' | commandline complete),
+  dash_after_options: ('magnt inspect-byte-entropy -- --nonexistent' | commandline complete),
+  command: ('magnt inspect-byte-ent' | commandline complete),
+  format: ('magnt inspect-byte-entropy --format=y' | commandline complete),
+  flag: ('magnt inspect-byte-entropy --nonexistent' | commandline complete)
 } | to json --raw
 `,
       ],
@@ -946,9 +950,9 @@ $env.config.completions.external.completer = $_incur_complete_rea
           ...process.env,
           ...workspace.environment,
           PATH: [workspace.root, process.env.PATH].join(delimiter),
-          REA_LOG_LEVEL: "silent",
-          REA_TEST_NODE: process.execPath,
-          REA_TEST_DISPATCHER: launcher,
+          MAGNT_LOG_LEVEL: "silent",
+          MAGNT_TEST_NODE: process.execPath,
+          MAGNT_TEST_DISPATCHER: launcher,
         },
       },
     );
@@ -965,7 +969,7 @@ $env.config.completions.external.completer = $_incur_complete_rea
 );
 
 it("defaults an omitted cursor to the last word and rejects malformed indices", () => {
-  const words = ["rea", "mcp", "d"];
+  const words = ["magnt", "mcp", "d"];
   const invoke = (input: string[], cursor?: string) => {
     const callback = createCliCompletions(registry(), {
       COMPLETE: "bash",

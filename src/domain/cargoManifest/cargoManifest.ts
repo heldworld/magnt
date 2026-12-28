@@ -29,7 +29,7 @@ export const cargoManifestBudgetLimit =
 export const CARGO_MANIFEST_OPERATION = "inspect_cargo_manifest" as const;
 export const CARGO_MANIFEST_PROVIDER = {
   id: "rea-cargo-manifest",
-  name: "REA offline Cargo manifest inventory",
+  name: "magnt offline Cargo manifest inventory",
   version: "1",
 } as const;
 

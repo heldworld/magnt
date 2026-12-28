@@ -46,7 +46,7 @@ cliTest(
     const discovery = join(home, ".codeium", "windsurf", "mcp_config.json");
     const legacy = {
       mcpServers: {
-        rea: {
+        magnt: {
           command: "npx",
           args: ["-y", `${PRODUCT_IDENTITY.packageName}@1.0.0`, "mcp"],
         },
@@ -105,7 +105,7 @@ cliTest(
     });
     const native = await readFile(config, "utf8");
     expect(JSON.parse(native)).toMatchObject({
-      mcpServers: { rea: { command: expect.any(String) } },
+      mcpServers: { magnt: { command: expect.any(String) } },
     });
     expect(await readFile(discovery, "utf8")).toBe(original);
     const doctor = await run([
@@ -155,8 +155,8 @@ cliTest(
     expect(JSON.parse(await readFile(discovery, "utf8"))).toEqual({
       mcpServers: { other: legacy.mcpServers.other },
     });
-    expect(await readFile(`${discovery}.rea.backup`, "utf8")).toBe(original);
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(native);
+    expect(await readFile(`${discovery}.magnt.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(native);
     expect((await run(["doctor", "--client", "windsurf"])).json).toMatchObject({
       checks: expect.not.arrayContaining([
         expect.objectContaining({ name: "registration_migration:windsurf" }),
@@ -178,13 +178,13 @@ cliTest(
     const claude = join(home, ".claude.json");
     const legacy = JSON.stringify({
       mcp: {
-        rea: { type: "local", command: ["/usr/bin/false"], enabled: true },
+        magnt: { type: "local", command: ["/usr/bin/false"], enabled: true },
       },
     });
     const native = JSON.stringify({
       mcp: {
         servers: {
-          rea: {
+          magnt: {
             type: "local",
             command: ownedPackageCommand,
             disabled: false,
@@ -196,7 +196,7 @@ cliTest(
     await writeFile(upper, native);
     const claudeOriginal = JSON.stringify({
       mcpServers: {
-        rea: ownedPackageRegistration,
+        magnt: ownedPackageRegistration,
       },
     });
     await writeFile(claude, claudeOriginal);
@@ -216,15 +216,15 @@ cliTest(
     expect(await readFile(lower, "utf8")).toBe(legacy);
     expect(await readFile(upper, "utf8")).toBe(native);
     expect(await readFile(claude, "utf8")).toBe(claudeOriginal);
-    await expect(access(`${claude}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${claude}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
-    await expect(access(`${upper}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${upper}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
     const ownedLegacy = JSON.stringify({
       mcp: {
-        rea: {
+        magnt: {
           type: "local",
           command: ownedPackageCommand,
           enabled: true,
@@ -232,7 +232,7 @@ cliTest(
       },
     });
     const foreignPartial = JSON.stringify({
-      mcp: { rea: { command: ["/usr/bin/false"] } },
+      mcp: { magnt: { command: ["/usr/bin/false"] } },
     });
     await writeFile(lower, ownedLegacy);
     await writeFile(upper, foreignPartial);
@@ -242,7 +242,7 @@ cliTest(
     expect(await readFile(lower, "utf8")).toBe(ownedLegacy);
     expect(await readFile(upper, "utf8")).toBe(foreignPartial);
     expect(await readFile(claude, "utf8")).toBe(claudeOriginal);
-    await expect(access(`${lower}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${lower}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
 
@@ -251,7 +251,7 @@ cliTest(
     const removed = await run();
     expect(removed.exitCode, removed.stderr).toBe(0);
     expect(removed.json).toMatchObject({ status: "complete" });
-    expect(await readFile(upper, "utf8")).not.toContain('"rea"');
+    expect(await readFile(upper, "utf8")).not.toContain('"magnt"');
   },
 );
 
@@ -267,16 +267,16 @@ cliTest(
     const second = join(directory, "opencode.jsonc");
     const original = JSON.stringify({
       mcp: {
-        rea: {
+        magnt: {
           type: "local",
-          command: ["npx", "-y", "rea-agents@6.7.0", "mcp"],
+          command: ["npx", "-y", "magnt@6.7.0", "mcp"],
         },
       },
       unrelated: "keep",
     });
     await writeFile(first, original);
     await writeFile(second, original);
-    await mkdir(`${second}.rea.backup`);
+    await mkdir(`${second}.magnt.backup`);
     const run = () => cli.run(openCodeUninstallOptions(home, directory));
 
     const failed = await run();
@@ -313,10 +313,10 @@ cliTest(
       mcp: {},
       unrelated: "keep",
     });
-    expect(await readFile(`${first}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${first}.magnt.backup`, "utf8")).toBe(original);
     expect(await readFile(second, "utf8")).toBe(original);
 
-    await rm(`${second}.rea.backup`, { recursive: true });
+    await rm(`${second}.magnt.backup`, { recursive: true });
     const recovered = await run();
     expect(recovered.exitCode, recovered.stderr).toBe(0);
     expect(recovered.json).toMatchObject({ status: "complete" });
@@ -324,8 +324,8 @@ cliTest(
       mcp: {},
       unrelated: "keep",
     });
-    expect(await readFile(`${first}.rea.backup`, "utf8")).toBe(original);
-    expect(await readFile(`${second}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${first}.magnt.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${second}.magnt.backup`, "utf8")).toBe(original);
   },
 );
 
@@ -417,7 +417,7 @@ cliTest(
       await mkdir(join(unrelated, name), { recursive: true });
       await writeFile(join(unrelated, name, "keep.txt"), `unrelated ${name}`);
     }
-    const managedRoot = join(home, ".rea");
+    const managedRoot = join(home, ".magnt");
     await symlink(
       unrelated,
       managedRoot,
@@ -543,8 +543,8 @@ for (const group of groups) {
         if (client === "grok_build") {
           const original = await readFile(config, "utf8");
           const disabled = original.replace(
-            "[mcp_servers.rea]",
-            "[mcp_servers.rea]\ndisabled = true",
+            "[mcp_servers.magnt]",
+            "[mcp_servers.magnt]\ndisabled = true",
           );
           expect(disabled).not.toBe(original);
           await writeFile(config, disabled);
@@ -607,7 +607,7 @@ cliTest("uninstall names each retained skill directory", async ({ cli }) => {
     ["claude_code", claude],
   ] as const) {
     expect(skill?.detail).toContain(
-      `${client} (${directory}): retained (Skill manifest is not REA-owned.)`,
+      `${client} (${directory}): retained (Skill manifest is not magnt-owned.)`,
     );
     expect(await readFile(join(directory, "SKILL.md"), "utf8")).toBe(
       "---\nname: unrelated\n---\n",

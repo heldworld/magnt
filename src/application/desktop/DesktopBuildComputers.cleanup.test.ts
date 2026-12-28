@@ -38,8 +38,8 @@ beforeEach(({ onTestFinished }) => {
 const buildComputers = (environment: Readonly<Record<string, string>> = {}) => {
   const computers = new DesktopBuildComputers(
     {
-      REA_AGENT_ENV_COMMAND: "/runner",
-      REA_DOCKER_COMMAND: "/docker",
+      MAGNT_AGENT_ENV_COMMAND: "/runner",
+      MAGNT_DOCKER_COMMAND: "/docker",
       ...environment,
     },
     readHostFile,
@@ -131,7 +131,9 @@ it("retains a failed bundle workspace and its write error until shutdown retries
     );
     return workspace;
   });
-  const computers = buildComputers({ REA_BUILD_COMPUTER_REA_ARCHIVE: payload });
+  const computers = buildComputers({
+    MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: payload,
+  });
   const error = expectResultError(
     await computers.start(
       {

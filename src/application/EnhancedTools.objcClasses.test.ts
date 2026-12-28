@@ -534,7 +534,7 @@ describe("Objective-C classes when the class-list read is refused", () => {
       {
         retryable: false,
         remediationAction:
-          "Retry with max_input_bytes of at least 70000000, at most 1073741824 bytes (1 GiB); REA holds that many bytes in memory for the read.",
+          "Retry with max_input_bytes of at least 70000000, at most 1073741824 bytes (1 GiB); magnt holds that many bytes in memory for the read.",
         ...(cleanupIncomplete
           ? { cleanup: { reason: "close failed", resources: ["target"] } }
           : {}),

@@ -19,8 +19,7 @@ it("rejects incomplete artifacts when repacking without source", async () => {
     await mkdir(join(root, dir), { recursive: true });
   await copyFile(script, join(root, script));
   for (const file of [
-    "scripts/rea.mjs",
-    "scripts/plugin-mcp-launcher.mjs",
+    "scripts/magnt.mjs",
     "scripts/lib/cli-compiled-runtime.mjs",
     "scripts/lib/cli-process-environment.mjs",
     "scripts/lib/runtime-admission.mjs",
@@ -45,10 +44,10 @@ it("rejects incomplete artifacts when repacking without source", async () => {
   expect(emptyArtifact.status).toBe(1);
   expect(emptyArtifact.stderr).toContain("dist/main.js");
   await writeFile(join(root, "dist/main.js"), "restored");
-  await rm(join(root, "scripts/rea.mjs"));
+  await rm(join(root, "scripts/magnt.mjs"));
   const missingLauncher = pack();
   expect(missingLauncher.status).toBe(1);
-  expect(missingLauncher.stderr).toContain("rea.mjs");
+  expect(missingLauncher.stderr).toContain("magnt.mjs");
 });
 
 it("uses the compiled version only for an unqualified bare version request", async () => {
@@ -57,7 +56,7 @@ it("uses the compiled version only for an unqualified bare version request", asy
   const runtime = join(root, "dist/cli-runtime");
   await mkdir(runtime, { recursive: true });
   for (const file of [
-    "scripts/rea.mjs",
+    "scripts/magnt.mjs",
     "scripts/lib/cli-compiled-runtime.mjs",
     "scripts/lib/cli-process-environment.mjs",
     "scripts/lib/runtime-admission.mjs",
@@ -79,11 +78,11 @@ it("uses the compiled version only for an unqualified bare version request", asy
     await writeFile(join(runtime, file), 'throw new Error("loaded");');
   const env = { ...process.env };
   delete env.COMPLETE;
-  delete env.REA_LOG_LEVEL;
+  delete env.MAGNT_LOG_LEVEL;
   const version = (extra: Record<string, string> = {}) => {
     const result = spawnSync(
       process.execPath,
-      ["scripts/rea.mjs", "--version"],
+      ["scripts/magnt.mjs", "--version"],
       {
         cwd: root,
         encoding: "utf8",
@@ -100,7 +99,7 @@ it("uses the compiled version only for an unqualified bare version request", asy
     'export const runOneShotCli = () => process.stdout.write("one-shot\\n");',
   );
   expect(version({ COMPLETE: "bash" })).toBe("one-shot\n");
-  expect(version({ REA_LOG_LEVEL: "invalid" })).toBe("one-shot\n");
+  expect(version({ MAGNT_LOG_LEVEL: "invalid" })).toBe("one-shot\n");
   await rm(join(root, "dist/generatedPackageMetadata.js"));
   expect(version()).toBe("one-shot\n");
 });

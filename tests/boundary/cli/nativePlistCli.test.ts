@@ -19,8 +19,8 @@ const inspectPlist = (cli: TestCli, target: string, relativePath?: string) =>
       "--json",
     ],
     environment: {
-      REA_LOG_LEVEL: "silent",
-      REA_ANALYSIS_PROVIDER: "auto",
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_ANALYSIS_PROVIDER: "auto",
     },
   });
 

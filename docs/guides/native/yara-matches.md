@@ -4,11 +4,11 @@
 with YARA rule files that the caller supplies, using the `yara` command
 (YARA 4.x) or the `yr` command (YARA-X) installed on the host. It reports the
 matching rules with their tags, metadata, and string match offsets, bound to
-the SHA-256 of the scanned file and of each rule file. The file is read, never executed. REA ships no rules,
+the SHA-256 of the scanned file and of each rule file. The file is read, never executed. magnt ships no rules,
 installs nothing, and downloads nothing.
 
 ```bash
-rea inspect-yara-matches /absolute/path/to/sample.bin \
+magnt inspect-yara-matches /absolute/path/to/sample.bin \
   --rule-paths /absolute/path/to/packers.yar --json
 ```
 
@@ -39,73 +39,73 @@ brew install yara-x
 Elsewhere, use your package manager, the
 [YARA-X releases](https://github.com/VirusTotal/yara-x/releases), or the
 [YARA releases](https://github.com/VirusTotal/yara/releases). With YARA-X's
-`yr` on `PATH`, nothing needs to be configured. REA selects the command in
+`yr` on `PATH`, nothing needs to be configured. magnt selects the command in
 this order:
 
-1. `REA_YARA_COMMAND`, when set, names the executable.
+1. `MAGNT_YARA_COMMAND`, when set, names the executable.
 2. Otherwise `yara` on `PATH`.
 3. Otherwise `yr` on `PATH`.
 
-`PATH` is the one REA was started with. Use absolute directories on
-POSIX systems. REA resolves relative `PATH` entries from `/`, so a shell
-can find `./tools/yr` through `PATH=tools:$PATH` while REA cannot find that
+`PATH` is the one magnt was started with. Use absolute directories on
+POSIX systems. magnt resolves relative `PATH` entries from `/`, so a shell
+can find `./tools/yr` through `PATH=tools:$PATH` while magnt cannot find that
 copy. An explicit relative command containing a slash resolves from the
 caller's working directory instead.
 
 ```sh
-REA_YARA_COMMAND=./tools/yr rea inspect-yara-matches ./sample.bin --rule-paths ./packers.yar --json
+MAGNT_YARA_COMMAND=./tools/yr magnt inspect-yara-matches ./sample.bin --rule-paths ./packers.yar --json
 ```
 
-For an MCP client that may start elsewhere, set `REA_YARA_COMMAND` to
+For an MCP client that may start elsewhere, set `MAGNT_YARA_COMMAND` to
 an absolute path such as `/opt/homebrew/bin/yr`. To restore discovery,
 unset the variable. An empty value returns `capability_unavailable`.
 
-REA chooses the implementation from the executable's file name: a file named
+magnt chooses the implementation from the executable's file name: a file named
 `yr` (on Windows, `yr` with any extension, in any case) runs as YARA-X, and any
 other name runs as YARA 4.x. A YARA-X executable renamed to something else, or
 a YARA 4.x executable named `yr`, fails with a usage or provider output error
-rather than producing a result. REA does not probe the command's version. The
+rather than producing a result. magnt does not probe the command's version. The
 Evidence records the provider as `yara.command` named `yara command` or
 `YARA-X yr command`, with no version, and the report's `implementation` field
 is `yara` or `yara-x`.
 
 When the command cannot be found or started, the call fails with
 `capability_unavailable` and the remediation names `brew install yara-x` and
-`REA_YARA_COMMAND`. Other tools are unaffected.
+`MAGNT_YARA_COMMAND`. Other tools are unaffected.
 
 ## How the scan runs
 
-REA streams each rule file and the scanned file into an owned private temporary
+magnt streams each rule file and the scanned file into an owned private temporary
 snapshot directory while computing each file's SHA-256 digest and verifying that
 the source file did not change during acquisition. A rule file with an
 `include` directive is refused before yara starts (see [Errors](#errors)), so
 yara compiles only the hashed snapshot files. It then runs, for YARA 4.x:
 
 ```text
-yara -s -L -m -g -q [-f] rea:<snapshot_rule_path>... <snapshot_target_path>
+yara -s -L -m -g -q [-f] magnt:<snapshot_rule_path>... <snapshot_target_path>
 ```
 
 and for YARA-X:
 
 ```text
 yr scan --output-format=ndjson --print-strings=512 --print-meta --print-tags \
-  --disable-console-logs [--fast-scan] rea:<snapshot_rule_path>... <snapshot_target_path>
+  --disable-console-logs [--fast-scan] magnt:<snapshot_rule_path>... <snapshot_target_path>
 ```
 
 The command is started directly with an argument list, never through a shell,
 with its working directory at the root of the snapshot's filesystem. `-f` (or
 `--fast-scan`) is added when `fast_scan` is true. The child runs with
 `LC_ALL=C` and `LANG=C`.
-Each rule argument carries a `rea:` namespace prefix so yara never splits a path
+Each rule argument carries a `magnt:` namespace prefix so yara never splits a path
 containing `:` into `NAMESPACE:FILE`. Match output names rules without the
-namespace, and REA maps compile diagnostics and warnings back to the caller's
+namespace, and magnt maps compile diagnostics and warnings back to the caller's
 selected paths. Paths that contain a line break are refused, because yara's
 output is line oriented.
 
 Because yara reads only the owned snapshot files bound to the computed SHA-256
 digests, concurrent renames or replacements of the caller's files or parent
 directories after acquisition cannot attribute matches from different bytes to
-the reported digests. Before reporting, REA verifies that none of the snapshot
+the reported digests. Before reporting, magnt verifies that none of the snapshot
 files changed during the scan (failing with `artifact_changed` if one did) and
 removes the snapshot directory. Cleanup that cannot be proven is retained and
 retried before the next scan and on close.
@@ -117,7 +117,7 @@ pattern-match fields `yr` 1.25 emits. Anything else fails with a
 provider output error instead of a partial result.
 
 YARA-X reports an error while scanning the file (for example when it cannot
-read it) on stderr and still exits 0. REA treats any error yr reports as a
+read it) on stderr and still exits 0. magnt treats any error yr reports as a
 failed scan: the call fails with a provider error that lists yr's messages,
 because the matches would be incomplete.
 
@@ -140,7 +140,7 @@ Each entry in `matches` has:
   the first 512 matched bytes. YARA 4.x prints printable ASCII with `\xNN`
   escapes for text and regex strings, and spaced hex for hex strings. YARA-X
   prints printable ASCII with backslash escapes for every kind of pattern,
-  followed by ` ... N more bytes` when it shortened the match; REA derives
+  followed by ` ... N more bytes` when it shortened the match; magnt derives
   `length` from that text, because YARA-X's JSON output carries no length.
   YARA-X's `length` is the full match length. YARA 4.x reports a match longer
   than 512 bytes as 512 long (yara 4.6.0 reported a 600-byte match as 512).
@@ -150,25 +150,25 @@ Rules that did not match are absent. `warnings` holds the warning lines yara
 printed, such as slow-string warnings, verbatim, followed by any other stderr
 line that matches none of yara's documented diagnostic forms. For YARA-X each
 warning is yr's whole multi-line warning block. YARA-X reads
-`~/.yara-x.toml`, which can disable warnings; REA does not override it.
+`~/.yara-x.toml`, which can disable warnings; magnt does not override it.
 
 ## Limits
 
-| Control              | Setting                   | Launch seed                   | Default  | Range              |
-| -------------------- | ------------------------- | ----------------------------- | -------- | ------------------ |
-| `command_timeout_ms` | `yara.command_timeout_ms` | `REA_YARA_COMMAND_TIMEOUT_MS` | 60000    | 1 to 2147483647    |
-| `max_output_bytes`   | `yara.max_output_bytes`   | `REA_YARA_MAX_OUTPUT_BYTES`   | 67108864 | 4096 to 1073741824 |
-| `max_matches`        | `yara.max_matches`        | `REA_YARA_MAX_MATCHES`        | 256      | 1 to 100000        |
-| `max_file_bytes`     | none (per call only)      | none                          | 2 GiB    | 1 byte to 64 GiB   |
+| Control              | Setting                   | Launch seed                     | Default  | Range              |
+| -------------------- | ------------------------- | ------------------------------- | -------- | ------------------ |
+| `command_timeout_ms` | `yara.command_timeout_ms` | `MAGNT_YARA_COMMAND_TIMEOUT_MS` | 60000    | 1 to 2147483647    |
+| `max_output_bytes`   | `yara.max_output_bytes`   | `MAGNT_YARA_MAX_OUTPUT_BYTES`   | 67108864 | 4096 to 1073741824 |
+| `max_matches`        | `yara.max_matches`        | `MAGNT_YARA_MAX_MATCHES`        | 256      | 1 to 100000        |
+| `max_file_bytes`     | none (per call only)      | none                            | 2 GiB    | 1 byte to 64 GiB   |
 
 A call argument wins over a runtime override from `update_analysis_settings`,
 which wins over the launch seed, which wins over the default. `limits` in the
 result reports each value and its source. An invalid launch seed is refused
 rather than replaced by the default.
 
-- `command_timeout_ms` bounds the yara process. When it elapses, REA stops the
+- `command_timeout_ms` bounds the yara process. When it elapses, magnt stops the
   process group and the call fails with a timeout that names the setting.
-- `max_output_bytes` bounds the stdout REA parses and the stderr it keeps.
+- `max_output_bytes` bounds the stdout magnt parses and the stderr it keeps.
   Output beyond it stops the scan with a resource error that names the
   setting. YARA-X's JSON output spends more bytes per match than YARA 4.x's
   text, so the same limit admits fewer YARA-X matches.
@@ -204,7 +204,7 @@ already found. Treat reported string match counts as lower bounds.
   or when no path follows (reported with a `null` path). The YARA-X detection
   agrees with `yr` on every rule file that compiles. `yr` keeps reading after
   a syntax error, so in a rule file that does not compile it can open an
-  include that REA did not detect; the call still fails as a compile error
+  include that magnt did not detect; the call still fails as a compile error
   with no matches, and the diagnostics may quote the included file.
 - A rule file that yara cannot compile fails with `invalid_request`. Each issue
   names the rule file (`rule_paths[i]` when it is one of the selected files, or
@@ -226,7 +226,7 @@ already found. Treat reported string match counts as lower bounds.
 
 ## YARA 4.x and YARA-X compared
 
-Running the same rule files and target through REA with yara 4.6.0 and yr
+Running the same rule files and target through magnt with yara 4.6.0 and yr
 1.25.0 gives the same matching rules in the same order, the same tags,
 metadata, string match counts, string identifiers and offsets, and the same
 `data` for text and regex patterns. Private rules are absent from both, and

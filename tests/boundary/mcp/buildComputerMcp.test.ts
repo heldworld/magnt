@@ -136,18 +136,18 @@ it("keeps a computer up, forwards actions with their images and tears it down on
   const after = await act("screenshot");
   expect(parseMcpToolError(after).error).toMatchObject({
     code: "invalid_request",
-    message: "No build computer has this id in this REA server.",
+    message: "No build computer has this id in this magnt server.",
     remediation: { action: "Start one with start_build_computer." },
   });
 });
 
-it("renders a build bundle from a request with REA's payload and starts it", async () => {
+it("renders a build bundle from a request with magnt's payload and starts it", async () => {
   const { computer, runner } = await fakes();
   const payload = join(runner.state, "rea-prod.tar.xz");
-  await writeFile(payload, "a packed REA build");
+  await writeFile(payload, "a packed magnt build");
   const client = await connect({
     ...runner.environment,
-    REA_BUILD_COMPUTER_REA_ARCHIVE: payload,
+    MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: payload,
   });
   const started = await client.callTool({
     name: "start_build_computer",
@@ -170,7 +170,7 @@ it("renders a build bundle from a request with REA's payload and starts it", asy
   });
   const env = join(runner.state, "bundle", "envs", "mousepad");
   expect(await readFile(join(env, "rea-payload.tar"), "utf8")).toBe(
-    "a packed REA build",
+    "a packed magnt build",
   );
   const module = await readFile(join(env, "mousepad_app.py"), "utf8");
   expect(module).toContain('Launch(at="demand"');
@@ -195,10 +195,10 @@ it.each([
   async (entry, environment) => {
     const { runner } = await fakes();
     const payload = join(runner.state, "rea-prod.tar.xz");
-    await writeFile(payload, "a packed REA build");
+    await writeFile(payload, "a packed magnt build");
     const client = await connect({
       ...runner.environment,
-      REA_BUILD_COMPUTER_REA_ARCHIVE: payload,
+      MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: payload,
     });
 
     const started = await callOk(client, "start_build_computer", {
@@ -216,7 +216,7 @@ it.each([
   },
 );
 
-it("names what a request needs when REA's payload is not configured", async () => {
+it("names what a request needs when magnt's payload is not configured", async () => {
   const { runner } = await fakes();
   const client = await connect(runner.environment);
   const refused = await client.callTool({
@@ -230,7 +230,7 @@ it("names what a request needs when REA's payload is not configured", async () =
     },
   });
   expect(JSON.stringify(parseMcpToolError(refused))).toContain(
-    "REA_BUILD_COMPUTER_REA_ARCHIVE",
+    "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
   );
   expect(await runner.notes("runs.jsonl")).toEqual([]);
 });
@@ -385,7 +385,7 @@ it("keeps the computer's id when its first screenshot does not fit the response"
   });
   const client = await connect({
     ...runner.environment,
-    REA_MCP_MAX_RESPONSE_BYTES: String(10 * 1024 * 1024),
+    MAGNT_MCP_MAX_RESPONSE_BYTES: String(10 * 1024 * 1024),
   });
   const refused = parseMcpToolError(
     await client.callTool({
@@ -521,14 +521,14 @@ it("leaves the bundle folder's files as they were when it starts a computer from
 });
 
 it("refuses to start without an absolute agentenv runner", async () => {
-  const client = await connect({ REA_AGENT_ENV_COMMAND: "agent-env" });
+  const client = await connect({ MAGNT_AGENT_ENV_COMMAND: "agent-env" });
   const refused = await client.callTool({
     name: "start_build_computer",
     arguments: { source: { kind: "bundle", path: await bundleFolder() } },
   });
   const { error } = parseMcpToolError(refused);
   expect(error.code).toBe("capability_unavailable");
-  expect(JSON.stringify(error)).toContain("REA_AGENT_ENV_COMMAND");
+  expect(JSON.stringify(error)).toContain("MAGNT_AGENT_ENV_COMMAND");
 });
 
 it("removes the sandbox's containers by name and label when agentenv's teardown leaves it up", async () => {
@@ -542,7 +542,7 @@ it("removes the sandbox's containers by name and label when agentenv's teardown 
   const client = await connect({
     ...runner.environment,
     FAKE_TEARDOWN_FAILS: "1",
-    REA_DOCKER_COMMAND: docker,
+    MAGNT_DOCKER_COMMAND: docker,
   });
   const { value } = await startFromBundle(client, computer);
   const closed = await client.callTool({
@@ -576,7 +576,7 @@ it("keeps a computer whose teardown is unconfirmed so close can be retried", asy
   const client = await connect({
     ...runner.environment,
     FAKE_TEARDOWN_FAILS: "1",
-    REA_DOCKER_COMMAND: docker,
+    MAGNT_DOCKER_COMMAND: docker,
   });
   const { value } = await startFromBundle(client, computer);
   const close = () =>
@@ -780,7 +780,7 @@ it("cancels a computer's call in progress on close and refuses the calls waiting
       .error,
   ).toMatchObject({
     code: "invalid_request",
-    message: "No build computer has this id in this REA server.",
+    message: "No build computer has this id in this magnt server.",
     remediation: { action: "Start one with start_build_computer." },
   });
 });

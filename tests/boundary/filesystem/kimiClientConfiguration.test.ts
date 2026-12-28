@@ -37,7 +37,7 @@ const expectedRegistration = (
   args: launcher.slice(1),
   ...(profile === undefined
     ? {}
-    : { env: { REA_MCP_INPUT_SCHEMA_PROFILE: profile } }),
+    : { env: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile } }),
   startupTimeoutMs: MCP_STARTUP_POLICY.clientStartupTimeoutMs,
   toolTimeoutMs,
 });
@@ -79,9 +79,9 @@ const kimiClient = async () => {
   const file = clientConfigurationFile(home, client, command);
   return {
     ...file,
-    registration: async () => JSON.parse(await file.read()).mcpServers.rea,
-    writeRegistration: (rea: object) =>
-      file.write(JSON.stringify({ mcpServers: { rea } })),
+    registration: async () => JSON.parse(await file.read()).mcpServers.magnt,
+    writeRegistration: (magnt: object) =>
+      file.write(JSON.stringify({ mcpServers: { magnt } })),
   };
 };
 
@@ -91,7 +91,7 @@ describe("Kimi Code registration lifecycle", () => {
     const enabledTools = ["binary_session", "analyze_javascript_application"];
     await file.writeRegistration({
       command: "npx",
-      args: ["-y", "rea-agents@6.6.0", "mcp"],
+      args: ["-y", "magnt@6.6.0", "mcp"],
       enabledTools,
     });
     expect((await file.setup()).status).toBe("configured");
@@ -106,8 +106,8 @@ describe("Kimi Code registration lifecycle", () => {
     const file = await kimiClient();
     const original = JSON.stringify({
       mcpServers: {
-        rea: {
-          ...expectedRegistration(["npx", "-y", "rea-agents@6.6.0", "mcp"]),
+        magnt: {
+          ...expectedRegistration(["npx", "-y", "magnt@6.6.0", "mcp"]),
           startupTimeoutMs: 90_000,
           toolTimeoutMs: 300_000,
         },
@@ -117,7 +117,7 @@ describe("Kimi Code registration lifecycle", () => {
 
     expect(await file.setup()).toMatchObject({
       status: "configured",
-      backupPath: `${file.client.configPath}.rea.backup`,
+      backupPath: `${file.client.configPath}.magnt.backup`,
     });
     expect(await file.registration()).toEqual({
       ...expectedRegistration(command),
@@ -138,8 +138,8 @@ describe("Kimi Code registration lifecycle", () => {
     const file = await kimiClient();
     expect(
       await file.setup({
-        REA_ANALYSIS_PROVIDER: "ida",
-        REA_GHIDRA_STARTUP_TIMEOUT_MS: "2147483647",
+        MAGNT_ANALYSIS_PROVIDER: "ida",
+        MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "2147483647",
       }),
     ).toMatchObject({ status: "configured" });
     expect((await file.registration()).toolTimeoutMs).toBe(2_147_603_647);
@@ -158,14 +158,14 @@ describe("Kimi Code registration lifecycle", () => {
 
     expect(await file.setup()).toEqual({
       status: "configured",
-      backupPath: `${file.client.configPath}.rea.backup`,
+      backupPath: `${file.client.configPath}.magnt.backup`,
     });
     const text = await file.read();
     expect(JSON.parse(text)).toEqual({
       customSetting: { enabled: true },
       mcpServers: {
         other: { command: "other-server", startupTimeoutMs: 5000 },
-        rea: expectedRegistration(command),
+        magnt: expectedRegistration(command),
       },
     });
     expect(text).not.toContain('"type"');
@@ -195,10 +195,10 @@ describe("Kimi Code input-schema profile selection", () => {
     const file = await kimiClient();
     const stored = JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           command: "npx",
-          args: ["-y", "rea-agents@6.6.0", "mcp"],
-          env: { REA_MCP_INPUT_SCHEMA_PROFILE: "full" },
+          args: ["-y", "magnt@6.6.0", "mcp"],
+          env: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: "full" },
         },
       },
     });
@@ -211,7 +211,7 @@ describe("Kimi Code input-schema profile selection", () => {
   it("uses the caller's explicit compact profile", async () => {
     const file = await kimiClient();
     expect(
-      (await file.setup({ REA_MCP_INPUT_SCHEMA_PROFILE: "compact" })).status,
+      (await file.setup({ MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact" })).status,
     ).toBe("configured");
     expect(await file.registration()).toEqual(
       expectedRegistration(command, "compact"),
@@ -228,12 +228,12 @@ describe("Kimi Code input-schema profile selection", () => {
       const file = await kimiClient();
       await file.writeRegistration({
         command: "npx",
-        args: ["-y", "rea-agents@6.6.0", "mcp"],
-        env: { REA_MCP_INPUT_SCHEMA_PROFILE: storedProfile },
+        args: ["-y", "magnt@6.6.0", "mcp"],
+        env: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: storedProfile },
       });
 
       expect(
-        (await file.setup({ REA_MCP_INPUT_SCHEMA_PROFILE: overrideProfile }))
+        (await file.setup({ MAGNT_MCP_INPUT_SCHEMA_PROFILE: overrideProfile }))
           .status,
       ).toBe("configured");
       expect(await file.registration()).toEqual(
@@ -399,9 +399,9 @@ describe("Kimi Code timeout alignment", () => {
     expect(await file.status()).toMatchObject({ state });
   });
 
-  it("uses a direct installed REA command without requiring a package runner", async () => {
+  it("uses a direct installed magnt command without requiring a package runner", async () => {
     const file = await kimiClient();
-    const entry = join(file.home, "scripts", "rea.mjs");
+    const entry = join(file.home, "scripts", "magnt.mjs");
     const launcher = [process.execPath, entry, "mcp"];
     expect(
       (await configureClientConfiguration(file.client, {}, launcher)).status,

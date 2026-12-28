@@ -1,6 +1,6 @@
 # Apple Application Inventory Projection
 
-REA can project one or more authenticated inventory records from
+magnt can project one or more authenticated inventory records from
 `inspect_artifact` for the same IPA, macOS `.app` directory, ZIP, or DMG into
 an Apple application inventory. The projection reports exact paths, content
 hashes, detected formats, bundle anatomy, runtime-family hints, and path-based
@@ -21,9 +21,9 @@ For example, use the CLI and `jq` to place the complete inspection Evidence
 object in the `inventory_evidence` array:
 
 ```sh
-rea inspect-artifact Example.ipa --detail complete --json > inspection.json
+magnt inspect-artifact Example.ipa --detail complete --json > inspection.json
 jq -s '{inventory_evidence: .}' inspection.json > projection-input.json
-rea project-apple-application-graph projection-input.json --json
+magnt project-apple-application-graph projection-input.json --json
 ```
 
 If you saved the inventory with `--detail summary`, use the parent Evidence
@@ -32,9 +32,9 @@ summary's own `summary.evidence_id` instead gives `invalid_request`.
 The projection can run after the IPA has moved:
 
 ```sh
-rea inspect-artifact Example.ipa --detail summary --evidence_output inventory.json --json > summary.json
+magnt inspect-artifact Example.ipa --detail summary --evidence_output inventory.json --json > summary.json
 jq '{inventory_evidence: [{kind: "retained-evidence", evidence_id: .summary.normalized_result.parent_evidence_id}]}' summary.json > projection-input.json
-rea project-apple-application-graph projection-input.json --evidence-bundle inventory.json --json
+magnt project-apple-application-graph projection-input.json --evidence-bundle inventory.json --json
 ```
 
 For MCP, call `inspect_artifact` with the package's absolute `path` and
@@ -112,7 +112,7 @@ macOS mounting adapter. When a DMG has only its root identity, the projection is
 as APK or ASAR, are rejected as input errors.
 
 A raw disk image can fail before child inventory starts. If
-`rea inspect-artifact ./capture.dmg --json` reports `target_unavailable`
+`magnt inspect-artifact ./capture.dmg --json` reports `target_unavailable`
 with `details.constraint` set to `file_format_rejected`, check
 `details.reason`. The byte counts describe the incomplete field. Check
 where the capture ends to identify which structure was cut short.
@@ -205,7 +205,7 @@ Use `inspect_plist` on a bundle's `info_plist_path` to read
 declaration (see [CarPlay detection](#carplay-detection)).
 MCP calls require an existing `open_binary` or `open_bundle_resources` session,
 including when `inspect_plist.path` is explicit. For a bundle without a resolved
-executable, open its resource session first. The CLI `rea inspect-plist <path>`
+executable, open its resource session first. The CLI `magnt inspect-plist <path>`
 opens the selected artifact for its one invocation.
 Use `inspect_signature` on an executable candidate for code-signing claims.
 Its identity, hashes, designated requirement, entitlements and runtime state
@@ -222,13 +222,13 @@ To see what a macOS app runs in the background and who may talk to what, pass
 the inventoried application as `artifact_path`:
 
 ```sh
-rea inspect-artifact /Applications/Example.app --detail complete --json > inspection.json
+magnt inspect-artifact /Applications/Example.app --detail complete --json > inspection.json
 jq -s '{inventory_evidence: ., artifact_path: "/Applications/Example.app"}' inspection.json > projection-input.json
-rea project-apple-application-graph projection-input.json --json
+magnt project-apple-application-graph projection-input.json --json
 ```
 
 `artifact_path` is the `.app` directory, IPA or ZIP that was inventoried. MCP
-needs an absolute path; the CLI also accepts a relative one. For a DMG, mount it and inspect the `.app` directory inside. REA
+needs an absolute path; the CLI also accepts a relative one. For a DMG, mount it and inspect the `.app` directory inside. magnt
 reads only the property lists and helper files it needs and checks each one
 against the inventoried SHA-256. Nothing is launched or registered. One file is
 read up to `max_declaration_bytes` (default 256 MiB, at most 1 GiB); a larger
@@ -275,7 +275,7 @@ architectures if any, and the key path behind each reported field. `status` is:
 - `declared`: every value was read. `problems` may still note a missing section.
 - `malformed`: a property list does not decode, or a key has the wrong type. The
   raw value is in `malformed_values`.
-- `unknown`: a file could not be read or no longer matches the inventory. REA
+- `unknown`: a file could not be read or no longer matches the inventory. magnt
   reads property lists up to 16 MiB and helpers up to 256 MiB.
 
 Any edge that is not `declared` makes the overall coverage `partial` and adds a
@@ -284,7 +284,7 @@ what launchd has loaded, what the user approved, or which clients connected.
 
 ## CarPlay detection
 
-An app declares CarPlay support in two places, and REA reads both without
+An app declares CarPlay support in two places, and magnt reads both without
 launching anything. Neither declaration establishes a runtime CarPlay session,
 the templates the app presents, or support in a particular vehicle.
 
@@ -324,7 +324,7 @@ the templates the app presents, or support in a particular vehicle.
 | `com.apple.developer.playable-content` (deprecated)    | audio                    |
 
 `video_supported: true` means the signed binary declares Apple's CarPlay
-video app category. That is detection of the declaration only: REA does not
+video app category. That is detection of the declaration only: magnt does not
 decode or play a CarPlay video stream, and media asset payloads in artifacts
 are [not decoded](../../media-asset-headers.md).
 
@@ -351,8 +351,8 @@ privileged helpers, and helper tools) is a separate process root with its own
 `@executable_path`.
 
 ```sh
-rea trace-dylib-resolution MyApp.app --json
-rea trace-dylib-resolution MyApp.app --root Contents/MacOS/MyApp --architecture arm64 --json
+magnt trace-dylib-resolution MyApp.app --json
+magnt trace-dylib-resolution MyApp.app --root Contents/MacOS/MyApp --architecture arm64 --json
 ```
 
 ```json
@@ -454,7 +454,7 @@ Absolute install names that name a path beneath the analyzed root are checked
 within that root, with symlinks and `..` resolved by the same bounded tree
 resolver. Absolute paths outside the root, such as
 `/usr/lib/libSystem.B.dylib`, are `outside-target`; on macOS 11 and later most
-system libraries live in the dyld shared cache rather than on disk, so REA does
+system libraries live in the dyld shared cache rather than on disk, so magnt does
 not check them against the host. Mach-O path strings are not converted from
 `file:` URLs or looked up through unrelated host paths.
 
@@ -478,7 +478,7 @@ not check them against the host. Mach-O path strings are not converted from
 
 Empty dyld settings have different consumers. Modern dyld appends a slash and
 image name to ordinary and fallback directory entries, so an empty entry can
-search `/child.dylib` or `/Foo.framework/Foo`. REA retains uncertainty for those
+search `/child.dylib` or `/Foo.framework/Foo`. magnt retains uncertainty for those
 unchecked paths; an empty fallback does not preempt an ordinary-search hit.
 Empty versioned-directory lists do not scan a directory, and empty suffixes
 only repeat the original candidate, so they do not add search uncertainty.

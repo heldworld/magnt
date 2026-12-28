@@ -218,7 +218,7 @@ export const projectFailure = (
           cause.message,
           toolSetupRemediation(
             "xprop",
-            "Install x11-utils, or set REA_XPROP_COMMAND to an xprop executable.",
+            "Install x11-utils, or set MAGNT_XPROP_COMMAND to an xprop executable.",
           ),
         )
       : cause,

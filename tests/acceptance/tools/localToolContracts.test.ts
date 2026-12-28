@@ -476,7 +476,7 @@ captureTest(
     const { call } = await sharedMcp();
     const invalid = [
       ...ignoredOptions,
-      ...["", "KEY=VALUE", "KEY\0VALUE", "REA_PROCESS_RUN_ID"].map((key) => ({
+      ...["", "KEY=VALUE", "KEY\0VALUE", "MAGNT_PROCESS_RUN_ID"].map((key) => ({
         environment: { [key]: "value" },
       })),
       { executable: `node\0` },
@@ -605,14 +605,14 @@ captureTest.each(["untruncated", "truncated"] as const)(
       executable: process.execPath,
       arguments: [
         "-e",
-        `require('node:fs').writeFileSync('state','selected');console.log(process.env['app.setting'],process.env.MY_PASSWORD,process.env['REA_PROCESS_RUN_ID'+String.fromCharCode(10)]);${captureState === "truncated" ? "console.log('x'.repeat(5000))" : ""}`,
+        `require('node:fs').writeFileSync('state','selected');console.log(process.env['app.setting'],process.env.MY_PASSWORD,process.env['MAGNT_PROCESS_RUN_ID'+String.fromCharCode(10)]);${captureState === "truncated" ? "console.log('x'.repeat(5000))" : ""}`,
       ],
       working_directory: root,
       environment: {
         "app.setting": "value",
         "1": "numbered",
         MY_PASSWORD: "ordinary-evidence",
-        "REA_PROCESS_RUN_ID\n": "caller-value",
+        "MAGNT_PROCESS_RUN_ID\n": "caller-value",
       },
       filesystem_observation_paths: [root],
       limits: captureState === "truncated" ? { output_bytes: 128 } : {},

@@ -61,7 +61,7 @@ export const COMPLETIONS_DESCRIPTION = "Generate shell completion script";
 export const CLI_UPDATE_REFUSAL = {
   code: "UPDATE_FAILED",
   message:
-    "Use 'rea update' to update the identified installation. The '--update' alias accepts only global output flags.",
+    "Use 'magnt update' to update the identified installation. The '--update' alias accepts only global output flags.",
 } as const;
 
 const HELP_SHELLS = [...CLI_COMPLETION_SHELLS].sort();
@@ -391,7 +391,7 @@ const retiredMcpAnswer = (
     {
       code: "MCP_MODE_REMOVED",
       message: text(
-        `Per-command --mcp has been removed. Use '${cli.name} mcp' to start REA's MCP server.`,
+        `Per-command --mcp has been removed. Use '${cli.name} mcp' to start magnt's MCP server.`,
       ),
     },
     {

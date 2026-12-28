@@ -108,10 +108,10 @@ describe("GameCube DOL Ghidra profile", () => {
     expect(left.value.profile?.digest).not.toBe(right.value.profile?.digest);
   });
 
-  it("lets REA_GHIDRA_LANGUAGE_ID select a Broadway variant with the language-default spec", async () => {
+  it("lets MAGNT_GHIDRA_LANGUAGE_ID select a Broadway variant with the language-default spec", async () => {
     const ghidra = new GhidraProvider(
       await installedConfig({
-        REA_GHIDRA_LANGUAGE_ID: "PowerPC:BE:32:Gekko_Broadway",
+        MAGNT_GHIDRA_LANGUAGE_ID: "PowerPC:BE:32:Gekko_Broadway",
       }),
       silentLogger,
       {},
@@ -130,11 +130,11 @@ describe("GameCube DOL Ghidra profile", () => {
     });
   });
 
-  it("commits an override compiler spec when REA_GHIDRA_COMPILER_SPEC_ID is set", async () => {
+  it("commits an override compiler spec when MAGNT_GHIDRA_COMPILER_SPEC_ID is set", async () => {
     const ghidra = new GhidraProvider(
       await installedConfig({
-        REA_GHIDRA_LANGUAGE_ID: "PowerPC:BE:32:Gekko_Broadway",
-        REA_GHIDRA_COMPILER_SPEC_ID: "default",
+        MAGNT_GHIDRA_LANGUAGE_ID: "PowerPC:BE:32:Gekko_Broadway",
+        MAGNT_GHIDRA_COMPILER_SPEC_ID: "default",
       }),
       silentLogger,
       {},
@@ -151,7 +151,7 @@ describe("GameCube DOL Ghidra profile", () => {
 
   it("refuses an installed override that is not big-endian 32-bit PowerPC", async () => {
     const ghidra = new GhidraProvider(
-      await installedConfig({ REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default" }),
+      await installedConfig({ MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default" }),
       silentLogger,
       {},
       host,
@@ -165,7 +165,7 @@ describe("GameCube DOL Ghidra profile", () => {
       code: "configuration_invalid",
       details: {
         settings: [
-          expect.objectContaining({ setting: "REA_GHIDRA_LANGUAGE_ID" }),
+          expect.objectContaining({ setting: "MAGNT_GHIDRA_LANGUAGE_ID" }),
         ],
       },
     });
@@ -174,8 +174,8 @@ describe("GameCube DOL Ghidra profile", () => {
   it("names only the language when a compiler spec accompanies a conflicting language", async () => {
     const ghidra = new GhidraProvider(
       await installedConfig({
-        REA_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
-        REA_GHIDRA_COMPILER_SPEC_ID: "gcc",
+        MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:32:default",
+        MAGNT_GHIDRA_COMPILER_SPEC_ID: "gcc",
       }),
       silentLogger,
       {},
@@ -187,7 +187,7 @@ describe("GameCube DOL Ghidra profile", () => {
       code: "configuration_invalid",
       details: {
         settings: [
-          expect.objectContaining({ setting: "REA_GHIDRA_LANGUAGE_ID" }),
+          expect.objectContaining({ setting: "MAGNT_GHIDRA_LANGUAGE_ID" }),
         ],
       },
     });

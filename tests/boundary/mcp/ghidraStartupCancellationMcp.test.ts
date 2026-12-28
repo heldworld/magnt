@@ -82,7 +82,7 @@ it.each([0, 1])(
         process.platform === "win32"
           ? "C:\\fixture\\ghidra"
           : "/fixture/ghidra",
-      REA_GHIDRA_STARTUP_TIMEOUT_MS: "10000",
+      MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "10000",
     });
     if (!config.ok) throw config.error;
     const provider = new GhidraProvider(

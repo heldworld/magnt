@@ -77,8 +77,8 @@ it("keeps an admission lease until retained native cleanup is proven", async () 
     { inventory: "hang" },
   );
   const installed = await inspectKunaInstallation({
-    REA_KUNA_COMMAND: kuna,
-    REA_KUNA_CACHE_DIR: cacheRoot,
+    MAGNT_KUNA_COMMAND: kuna,
+    MAGNT_KUNA_CACHE_DIR: cacheRoot,
   });
   if (!installed.ok) throw new Error(installed.error.reason);
   const caller = new AbortController();
@@ -94,7 +94,11 @@ it("keeps an admission lease until retained native cleanup is proven", async () 
     installation: installed.value,
     operation: "lease-probe",
     arguments: (input) => ["functions", input, "--json"],
-    deadline: { setting: "REA_KUNA_TIMEOUT_MS", source: "setting", ms: 10_000 },
+    deadline: {
+      setting: "MAGNT_KUNA_TIMEOUT_MS",
+      source: "setting",
+      ms: 10_000,
+    },
     outputBytes: 16384,
     signal: caller.signal,
     releaseRun: lease!,

@@ -32,7 +32,7 @@ it("returns a large requested text artifact complete", async () => {
 });
 
 it("redacts declared secrets from current and historical URL artifacts", async () => {
-  const secretValue = "rea browser+verifier";
+  const secretValue = "magnt browser+verifier";
   const scenarioWithSecretUrl = browserScenarioSchema.parse({
     ...scenario,
     start_url: {
@@ -47,13 +47,13 @@ it("redacts declared secrets from current and historical URL artifacts", async (
     secrets: [
       {
         secret_id: "url_token",
-        environment_variable: "REA_URL_TOKEN",
+        environment_variable: "MAGNT_URL_TOKEN",
       },
     ],
     capture: { at_end: ["url", "history"] },
   });
   const scenarioSecrets = resolveScenarioSecrets(scenarioWithSecretUrl, {
-    REA_URL_TOKEN: secretValue,
+    MAGNT_URL_TOKEN: secretValue,
   });
   const query = new URLSearchParams([["token", secretValue]]).toString();
   const url = `https://app.example.test/?${query}#${encodeURIComponent(secretValue)}`;
@@ -95,11 +95,11 @@ it("redacts a declared secret used as a cookie or storage name", async () => {
   const scenarioWithSecret = browserScenarioSchema.parse({
     ...scenario,
     secrets: [
-      { secret_id: "storage_key", environment_variable: "REA_STORAGE_KEY" },
+      { secret_id: "storage_key", environment_variable: "MAGNT_STORAGE_KEY" },
     ],
   });
   const scenarioSecrets = resolveScenarioSecrets(scenarioWithSecret, {
-    REA_STORAGE_KEY: secretValue,
+    MAGNT_STORAGE_KEY: secretValue,
   });
   const page = {
     url: () => "https://app.example.test/",

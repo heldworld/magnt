@@ -7,7 +7,7 @@ import { createTestTempDirectory } from "./temporaryDirectory.js";
 export const createOwnedPackageBin = async (prefix: string) => {
   const root = await createTestTempDirectory(prefix);
   const packageRoot = join(root, "node_modules", PRODUCT_IDENTITY.packageName);
-  const script = join(packageRoot, "scripts", "rea.mjs");
+  const script = join(packageRoot, "scripts", "magnt.mjs");
   await mkdir(dirname(script), { recursive: true });
   await writeFile(
     join(packageRoot, "package.json"),
@@ -23,7 +23,7 @@ export const createOwnedPackageBin = async (prefix: string) => {
     await writeFile(
       join(bin, `${PRODUCT_IDENTITY.cliBinary}.cmd`),
       npmCmdShim(
-        `..\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\rea.mjs`,
+        `..\\node_modules\\${PRODUCT_IDENTITY.packageName}\\scripts\\magnt.mjs`,
       ),
     );
   } else {

@@ -97,7 +97,7 @@ const resolveAuthority = (
         userMessage:
           "Windows native UI observation is unavailable in the loaded Windows native controls.",
         remediationAction:
-          "Install or build the matching Windows x64 REA native controls with nativeUi support on a host where UI Automation and WIC are available.",
+          "Install or build the matching Windows x64 magnt native controls with nativeUi support on a host where UI Automation and WIC are available.",
       },
     );
   if (authority.inspection.protocolStdin !== true)
@@ -109,7 +109,7 @@ const resolveAuthority = (
         userMessage:
           "Windows native UI observation requires protocolStdin support in the bundled Windows native controls.",
         remediationAction:
-          "Install or build the matching current Windows x64 REA native controls.",
+          "Install or build the matching current Windows x64 magnt native controls.",
       },
     );
   return authority;

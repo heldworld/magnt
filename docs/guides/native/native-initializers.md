@@ -6,8 +6,8 @@ at exit. It reads the file without executing it and does not need a
 disassembler provider.
 
 ```bash
-rea inspect-native-initializers /absolute/path/to/program --json
-rea inspect-native-initializers ./Universal.app/Contents/MacOS/App --architecture arm64 --json
+magnt inspect-native-initializers /absolute/path/to/program --json
+magnt inspect-native-initializers ./Universal.app/Contents/MacOS/App --architecture arm64 --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -28,7 +28,7 @@ as the `arm64` and `arm64e` slices of stock macOS tools or the `arm64e` and
 `arm64e.x1` slices of `/bin/ls` on macOS 27, the value must name the slice's
 subtype: `arm64` reads the `arm64` (or `arm64v8`) slice, `arm64e` the `arm64e`
 slice, `arm64e.x1` the `arm64e.x1` slice, and `x86_64` the canonical `x86_64`
-slice. REA does not choose a slice by preference. When no slice or several
+slice. magnt does not choose a slice by preference. When no slice or several
 slices carry the named subtype (capability bits are ignored when comparing), the
 request fails on `architecture`. `slice` reports the selected
 subtype, and `limitations` lists the same-family slices that were not read and
@@ -94,7 +94,7 @@ Each `entries[]` item reports:
 
 Keep `slot_va` when matching ELF entries to relocations. Two load
 segments can map the same file bytes to different virtual addresses.
-For example, run `rea inspect-native-initializers program --json` on
+For example, run `magnt inspect-native-initializers program --json` on
 an image where both arrays start at file offset 512 and only the first
 virtual slot has a relative relocation.
 
@@ -160,9 +160,9 @@ kind with a fixed width, or a sized `COPY`. A record of any other kind there
 leaves its table not fully read. In a relocatable object a
 table reaches only the section named by its `sh_info`. The relocation offsets for
 a compressed section, such as `.debug_info` from `gcc -g -gz`, refer to its
-uncompressed data, so REA skips that relocation table. Coverage can still be
+uncompressed data, so magnt skips that relocation table. Coverage can still be
 complete when the compressed section has no initializer slots. If it contains
-initializer slots, REA omits them and reports incomplete coverage. In a linked
+initializer slots, magnt omits them and reports incomplete coverage. In a linked
 image, a relocation section without `SHF_ALLOC`
 (such as one kept by `--emit-relocs`) was already applied by the static
 linker, so the slot's stored word is used rather than applying the record
@@ -195,7 +195,7 @@ pointer selects Thumb state. `value_va` keeps the pointer as stored, while
 cleared. A Mach-O symbol is matched at either address.
 
 ARM compilers store constructor addresses in object files through
-`R_ARM_TARGET1`, whose meaning the linker chooses. REA reads it as
+`R_ARM_TARGET1`, whose meaning the linker chooses. magnt reads it as
 `R_ARM_ABS32`, the usual linker default, and `limitations` says so when it set
 a listed address. A link with `--target1-rel` stores a relative offset instead.
 
@@ -216,7 +216,7 @@ defined symbol gives `symbol_addend`, one against an undefined symbol gives
 other entry leaves the slot `unresolved`. An `arm64_32` image that declares a
 64-bit header is rejected as malformed, since its pointers are four bytes.
 
-REA omits `0` and `-1` as `.ctors` and `.dtors` list sentinels only when
+magnt omits `0` and `-1` as `.ctors` and `.dtors` list sentinels only when
 the slot resolves as `raw`.
 `-1` means all ones at the image's pointer width: `0xffffffff` in ELF32 and
 `0xffffffffffffffff` in ELF64. A 64-bit slot holding `0xffffffff` is listed.
@@ -226,7 +226,7 @@ visible.
 Check `resolution` before filtering out zero addresses. In an ELF relocatable
 object, a `.ctors` entry with `resolution: "symbol_addend"`, `section.name`
 equal to `.text` and `value_va: "0x0"` points to the start of that section.
-REA keeps this entry even when the same list contains raw zero sentinels.
+magnt keeps this entry even when the same list contains raw zero sentinels.
 
 ## Paging and limits
 

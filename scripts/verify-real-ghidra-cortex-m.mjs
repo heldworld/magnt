@@ -61,21 +61,21 @@ const workspaceFixture = await VerifierFixture.open({
 });
 const workspace = workspaceFixture.path;
 const llvm = {
-  clang: process.env.REA_CLANG ?? "clang",
-  objdump: process.env.REA_LLVM_OBJDUMP ?? "llvm-objdump",
+  clang: process.env.MAGNT_CLANG ?? "clang",
+  objdump: process.env.MAGNT_LLVM_OBJDUMP ?? "llvm-objdump",
   commands,
   workspace,
 };
 const oracle = new Map();
 const runtime = join(workspace, "runtime");
 await mkdir(runtime);
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const env = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   TMPDIR: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
-  REA_PROCESS_RUN_ID: run.run_id,
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_PROCESS_RUN_ID: run.run_id,
   GHIDRA_INSTALL_DIR: process.env.GHIDRA_INSTALL_DIR,
   ...(process.env.JAVA_HOME === undefined
     ? {}

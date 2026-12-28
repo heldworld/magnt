@@ -40,8 +40,8 @@ const inspectWith = async (allocate: Allocate, path: string) => {
   });
   const provider = new PcapProvider({
     environment: {
-      REA_TSHARK_COMMAND: join(stubs, "tshark-stub.sh"),
-      REA_CAPINFOS_COMMAND: join(stubs, "capinfos-stub.sh"),
+      MAGNT_TSHARK_COMMAND: join(stubs, "tshark-stub.sh"),
+      MAGNT_CAPINFOS_COMMAND: join(stubs, "capinfos-stub.sh"),
     },
   });
   const session = createTestBinarySession(() => {

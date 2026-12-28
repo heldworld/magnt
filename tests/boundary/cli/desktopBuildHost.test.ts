@@ -11,7 +11,7 @@ import { DESKTOP_EXPORT_FRAMEWORK_VERSION } from "../../../src/domain/desktop/ap
 
 const checkSchema = z.object({ name: z.string(), ok: z.boolean() }).loose();
 
-const buildHost = async (launcher = "/opt/rea/scripts/rea.mjs") => {
+const buildHost = async (launcher = "/opt/magnt/scripts/magnt.mjs") => {
   const root = await createTestTempDirectory("rea-desktop-build-cli-");
   const bin = join(root, "bin");
   const home = join(root, "home");
@@ -26,10 +26,10 @@ const buildHost = async (launcher = "/opt/rea/scripts/rea.mjs") => {
     join(home, ".claude.json"),
     JSON.stringify({
       mcpServers: {
-        rea: {
+        magnt: {
           command: process.execPath,
           args: [launcher, "mcp"],
-          env: { REA_DOCKER_COMMAND: "/private/value/docker" },
+          env: { MAGNT_DOCKER_COMMAND: "/private/value/docker" },
         },
       },
     }),
@@ -43,7 +43,7 @@ const buildHost = async (launcher = "/opt/rea/scripts/rea.mjs") => {
       XDG_CACHE_HOME: join(root, "cache"),
       PATH: `${bin}:/usr/bin:/bin`,
       HOPPER_LAUNCHER_PATH: join(root, "missing-hopper"),
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
     },
   };
 };
@@ -65,13 +65,13 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       join(home, ".claude.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: process.execPath,
-            args: ["/opt/rea/scripts/rea.mjs", "mcp"],
+            args: ["/opt/magnt/scripts/magnt.mjs", "mcp"],
             env: {
-              REA_DOCKER_COMMAND: join(bin, "docker"),
-              REA_AGENT_ENV_COMMAND: runner,
-              REA_BUILD_COMPUTER_REA_ARCHIVE: defaultBuildComputerArchive(
+              MAGNT_DOCKER_COMMAND: join(bin, "docker"),
+              MAGNT_AGENT_ENV_COMMAND: runner,
+              MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: defaultBuildComputerArchive(
                 environment,
                 process.platform,
               ),
@@ -125,13 +125,13 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       join(home, ".claude.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: process.execPath,
-            args: ["/opt/rea/scripts/rea.mjs", "mcp"],
+            args: ["/opt/magnt/scripts/magnt.mjs", "mcp"],
             env: {
-              REA_DOCKER_COMMAND: join(bin, "docker"),
-              REA_AGENT_ENV_COMMAND: join(bin, "agent-env"),
-              REA_BUILD_COMPUTER_REA_ARCHIVE: defaultBuildComputerArchive(
+              MAGNT_DOCKER_COMMAND: join(bin, "docker"),
+              MAGNT_AGENT_ENV_COMMAND: join(bin, "agent-env"),
+              MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: defaultBuildComputerArchive(
                 environment,
                 process.platform,
               ),
@@ -178,7 +178,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       ],
       environment: {
         ...environment,
-        REA_DOCKER_COMMAND: join(environment.HOME, "..", "bin", "docker"),
+        MAGNT_DOCKER_COMMAND: join(environment.HOME, "..", "bin", "docker"),
       },
     });
 
@@ -201,16 +201,16 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
     });
     expect(checks.get("desktop_build-registration")).toMatchObject({
       ok: false,
-      detail: expect.stringContaining("REA_DOCKER_COMMAND"),
+      detail: expect.stringContaining("MAGNT_DOCKER_COMMAND"),
       details: {
         registrations: [
           {
             client: "claude_code",
             missing: [
-              "REA_AGENT_ENV_COMMAND",
-              "REA_BUILD_COMPUTER_REA_ARCHIVE",
+              "MAGNT_AGENT_ENV_COMMAND",
+              "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
             ],
-            differing: ["REA_DOCKER_COMMAND"],
+            differing: ["MAGNT_DOCKER_COMMAND"],
           },
         ],
       },
@@ -225,7 +225,7 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
 cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
   "setup plans the runtime archive and the build settings for a client",
   async ({ cli }) => {
-    const { environment } = await buildHost(resolve("scripts/rea.mjs"));
+    const { environment } = await buildHost(resolve("scripts/magnt.mjs"));
 
     const result = await cli.run({
       arguments: [
@@ -259,8 +259,8 @@ cliTest.skipIf(!["darwin", "linux"].includes(process.platform))(
       ({ id }) => id === "configure_client:claude_code",
     );
     expect(configure?.detail).toContain(
-      `REA_BUILD_COMPUTER_REA_ARCHIVE=${pack?.target ?? ""}`,
+      `MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE=${pack?.target ?? ""}`,
     );
-    expect(configure?.detail).not.toContain("REA_DOCKER_COMMAND");
+    expect(configure?.detail).not.toContain("MAGNT_DOCKER_COMMAND");
   },
 );

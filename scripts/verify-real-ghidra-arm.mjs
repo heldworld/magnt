@@ -63,12 +63,12 @@ if (installation.status !== "available")
   throw new Error(
     `Ghidra prerequisite unavailable: ${JSON.stringify(installation)}`,
   );
-const selectedObjcopy = process.env.REA_ARM_OBJCOPY;
+const selectedObjcopy = process.env.MAGNT_ARM_OBJCOPY;
 const objcopyCandidates =
   selectedObjcopy === undefined
     ? ["llvm-objcopy", "llvm-objcopy-21", "objcopy"]
     : [selectedObjcopy];
-const entrypoint = fileURLToPath(new URL("./rea.mjs", import.meta.url));
+const entrypoint = fileURLToPath(new URL("./magnt.mjs", import.meta.url));
 const run = createVerifierRun();
 const workspaceFixture = await VerifierFixture.open({
   prefix: "rea-arm-proof-",
@@ -88,9 +88,9 @@ try {
     const env = {
       PATH: process.env.PATH ?? "/usr/bin:/bin",
       TMPDIR: runtime,
-      REA_LOG_LEVEL: "silent",
-      REA_ANALYSIS_PROVIDER: "ghidra",
-      REA_PROCESS_RUN_ID: run.run_id,
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_ANALYSIS_PROVIDER: "ghidra",
+      MAGNT_PROCESS_RUN_ID: run.run_id,
       GHIDRA_INSTALL_DIR: installation.installDir,
       JAVA_HOME: installation.javaHome,
       HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
@@ -127,9 +127,9 @@ try {
         cpuArch: 10,
         cpuArchProfile: "A",
       },
-      "REA ELF interpretation disagrees with GNU readelf or the declared ISA",
+      "magnt ELF interpretation disagrees with GNU readelf or the declared ISA",
     );
-    const readelfCommand = process.env.REA_ARM_READELF ?? "readelf";
+    const readelfCommand = process.env.MAGNT_ARM_READELF ?? "readelf";
     const readelfAttributes = await execute(
       readelfCommand,
       ["-A", fixture.path],
@@ -332,7 +332,7 @@ try {
       }
     }
 
-    const compiler = process.env.REA_ARM_CLANG ?? "clang";
+    const compiler = process.env.MAGNT_ARM_CLANG ?? "clang";
     const v8Path = join(workspace, "arm-v8a.elf");
     await execute(
       compiler,

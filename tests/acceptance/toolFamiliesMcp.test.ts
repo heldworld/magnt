@@ -33,7 +33,7 @@ it.each(MCP_TOOL_PACKS.filter(({ id }) => id !== "all"))(
   async ({ families }) => {
     const tools = await listServedTools({
       ...defaultMcpEnvironment(),
-      REA_MCP_TOOL_FAMILIES: families.join(","),
+      MAGNT_MCP_TOOL_FAMILIES: families.join(","),
     });
     const expected = contractsForToolFamilies(new Set(families)).map(
       ({ name }) => name,
@@ -71,9 +71,9 @@ it.each([
     nativeOption,
   }) => {
     const { client, call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: scope,
+      MAGNT_MCP_TOOL_FAMILIES: scope,
       ...(outputProfile === "compact"
-        ? { REA_MCP_OUTPUT_SCHEMA_PROFILE: outputProfile }
+        ? { MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: outputProfile }
         : {}),
     });
     const tools = (await client.listTools()).tools;
@@ -112,8 +112,8 @@ it("adds only the view reader and pages a budgeted managed summary without the a
   const families = "managed,session";
   const { client, call } = await connectLocalToolsMcp(
     {
-      REA_MCP_TOOL_FAMILIES: families + ",views",
-      REA_AGENT_RESULT_BUDGET_BYTES: "16384",
+      MAGNT_MCP_TOOL_FAMILIES: families + ",views",
+      MAGNT_AGENT_RESULT_BUDGET_BYTES: "16384",
     },
     undefined,
     {},
@@ -129,7 +129,7 @@ it("adds only the view reader and pages a budgeted managed summary without the a
   );
   const application = await listServedTools({
     ...defaultMcpEnvironment(),
-    REA_MCP_TOOL_FAMILIES: "application",
+    MAGNT_MCP_TOOL_FAMILIES: "application",
   });
   const isView = ({ name }: { name: string }) =>
     name === "inspect_analysis_view";
@@ -182,8 +182,8 @@ it("adds only the view reader and pages a budgeted managed summary without the a
 
 it("loads a view on its own without exposing the rest of the application family", async () => {
   const { client, call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "views",
-    REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+    MAGNT_MCP_TOOL_FAMILIES: "views",
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
   });
   const view = "inspect_analysis_view";
   const discovery = (names: string[]) => call("discover_tools", { names });
@@ -201,8 +201,8 @@ it("loads a view on its own without exposing the rest of the application family"
 
 it("finds native tools by compiler, section and stream names without loading them", async () => {
   const { client, call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "native,session",
-    REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+    MAGNT_MCP_TOOL_FAMILIES: "native,session",
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
   });
   const before = await client.listTools();
   for (const [query, name] of [
@@ -227,8 +227,8 @@ it("finds native tools by compiler, section and stream names without loading the
 
 it("keeps the selected family when recommending a pack for a session tool", async () => {
   const { client, call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "javascript-runtime",
-    REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+    MAGNT_MCP_TOOL_FAMILIES: "javascript-runtime",
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
   });
   const before = await client.listTools();
   const unrelated = parseMcpToolError(
@@ -253,8 +253,8 @@ it("keeps the selected family when recommending a pack for a session tool", asyn
 
 it("distinguishes excluded families from unknown names without loading part of a discovery request", async () => {
   const { client, call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "session",
-    REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+    MAGNT_MCP_TOOL_FAMILIES: "session",
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
   });
   const before = await client.listTools();
   const refused = async (names: string[]) =>
@@ -312,13 +312,13 @@ it("distinguishes excluded families from unknown names without loading part of a
 it.each([
   {
     provider: "ghidra",
-    setting: "REA_GHIDRA_PROJECT_PATH",
+    setting: "MAGNT_GHIDRA_PROJECT_PATH",
     value: "/projects/packed.gzf",
   },
-  { provider: "ida", setting: "REA_IDA_MCP_CONFIG", value: "relative.json" },
+  { provider: "ida", setting: "MAGNT_IDA_MCP_CONFIG", value: "relative.json" },
   {
     provider: "binary-ninja",
-    setting: "REA_BINARY_NINJA_MCP_CONFIG",
+    setting: "MAGNT_BINARY_NINJA_MCP_CONFIG",
     value: "relative.json",
   },
 ])(
@@ -334,7 +334,7 @@ it.each([
     elf.writeUInt16LE(64, 52);
     await writeFile(path, elf);
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "session",
+      MAGNT_MCP_TOOL_FAMILIES: "session",
       [setting]: value,
     });
 
@@ -372,9 +372,9 @@ it.each([
 
 const connectWithInputLimit = async (families: string, maximum: number) => {
   const { client, call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: families,
-    REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
-    REA_MCP_MAX_INPUT_ELEMENTS: String(maximum),
+    MAGNT_MCP_TOOL_FAMILIES: families,
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+    MAGNT_MCP_MAX_INPUT_ELEMENTS: String(maximum),
   });
   const discover = async (query: string) =>
     expect((await call("discover_tools", { query })).isError).not.toBe(true);
@@ -493,7 +493,7 @@ it("recommends restarting when the input allowance cannot fit a comparison with 
   expect(await client.listTools()).toEqual(initial);
 
   await discover(importTool);
-  const directory = await createTestTempDirectory("rea-mcp-minimum-input-");
+  const directory = await createTestTempDirectory("magnt-mcp-minimum-input-");
   const path = join(directory, "evidence.json");
   await writeFile(path, serializeEvidenceBundle(createEvidenceBundle([])));
   expect((await call(importTool, { path })).isError).not.toBe(true);
@@ -503,7 +503,7 @@ it("recommends restarting when the input allowance cannot fit a comparison with 
     expect(action).not.toMatch(
       /retained-evidence|import_evidence_bundle|discover_tools/u,
     );
-    expect(action).toContain("REA_MCP_MAX_INPUT_ELEMENTS");
+    expect(action).toContain("MAGNT_MCP_MAX_INPUT_ELEMENTS");
   }
 });
 
@@ -516,7 +516,7 @@ it.each([2, 3])(
     );
     await discover(comparison);
     const action = await recovery(comparison, captureComparison);
-    expect(action).toContain("REA_MCP_MAX_INPUT_ELEMENTS");
+    expect(action).toContain("MAGNT_MCP_MAX_INPUT_ELEMENTS");
     if (maximum === 2) {
       expect(action).not.toMatch(
         /retained-evidence|import_evidence_bundle|discover_tools/u,
@@ -537,7 +537,7 @@ it.each([1, 4, 5])(
     );
     const viewTool = "inspect_analysis_view";
     await discover(viewTool);
-    const directory = await createTestTempDirectory("rea-mcp-minimum-view-");
+    const directory = await createTestTempDirectory("magnt-mcp-minimum-view-");
     const path = join(directory, "evidence.json");
     const parent = analysisViewNativeEvidence();
     await writeFile(path, JSON.stringify(parent));
@@ -556,7 +556,7 @@ it.each([1, 4, 5])(
       source,
       view: { kind: "evidence-json", ...(maximum === 5 ? { limit: 1 } : {}) },
     });
-    expect(action).toContain("REA_MCP_MAX_INPUT_ELEMENTS");
+    expect(action).toContain("MAGNT_MCP_MAX_INPUT_ELEMENTS");
     if (maximum < 5)
       expect(action).not.toMatch(/evidence-file|retained-evidence/u);
     else expect(action).toContain("evidence-file");
@@ -565,8 +565,8 @@ it.each([1, 4, 5])(
 
 it("recommends views alone, or application once when settings are also excluded", async () => {
   const { call } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: "managed,session",
-    REA_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
+    MAGNT_MCP_TOOL_FAMILIES: "managed,session",
+    MAGNT_MCP_TOOL_CATALOG_PROFILE: "hot-cold",
   });
   for (const [names, families] of [
     [["inspect_analysis_view"], "managed,session,views"],

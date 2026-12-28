@@ -1,13 +1,13 @@
 {
-  "name": "rea",
-  "version": "7.1.0",
+  "name": "magnt",
+  "version": "8.0.0",
   "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
   "author": {
-    "name": "morluto",
-    "url": "https://github.com/morluto"
+    "name": "heldworld",
+    "url": "https://github.com/heldworld"
   },
-  "homepage": "https://rea.tools/",
-  "repository": "https://github.com/morluto/rea",
+  "homepage": "https://github.com/heldworld/rea",
+  "repository": "https://github.com/heldworld/rea",
   "license": "MIT",
   "keywords": [
     "reverse-engineering",
@@ -15,15 +15,16 @@
     "decompiler",
     "mcp-server"
   ],
-  "skills": "./skills",
+  "skills": "./.cursor-plugin/skills",
   "mcpServers": {
-    "rea": {
-      "command": "node",
+    "magnt": {
+      "command": "npx",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-mcp-launcher.mjs",
-        "7.1.0"
+        "-y",
+        "https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz",
+        "mcp"
       ]
     }
   },
-  "icon": "./assets/rea-plugin.png"
+  "icon": "./assets/magnt-plugin.png"
 }

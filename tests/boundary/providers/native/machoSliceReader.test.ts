@@ -38,7 +38,7 @@ const arm64Header = () =>
 describe("Mach-O slice reader with system lipo", () => {
   it("names the process ownership helper prerequisite when lipo cannot be supervised", async () => {
     const prerequisite =
-      "Direct Darwin helper compilation requires absolute REA_DARWIN_SWIFTC_PATH and SDKROOT paths.";
+      "Direct Darwin helper compilation requires absolute MAGNT_DARWIN_SWIFTC_PATH and SDKROOT paths.";
     const reader = new MachOSliceArtifactReader(
       process.execPath,
       {},

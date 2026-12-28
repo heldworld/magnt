@@ -213,21 +213,21 @@ def prepare_discovery(root, site):
         }],
     })
     entry = {
-        "identifier": f"urn:air:rea.tools:skill:{name}",
-        "displayName": "REA reverse engineering skill",
+        "identifier": f"urn:air:heldworld.github.io:skill:{name}",
+        "displayName": "magnt reverse engineering skill",
         "description": description,
         "type": "application/zip",
         "url": artifact_url,
     }
     pending[site / AI_CATALOG_PATH] = json_bytes({
         "specVersion": "1.0",
-        "host": {"displayName": "REA", "documentationUrl": f"{SITE_ORIGIN}/get-started/"},
+        "host": {"displayName": "magnt", "documentationUrl": f"{SITE_ORIGIN}/get-started/"},
         "entries": [entry],
     })
     pending[site / ARD_PATH] = json_bytes({"entries": [{
         **entry,
         "representativeQueries": [
-            "Explain how a feature works in a shipped executable using REA.",
+            "Explain how a feature works in a shipped executable using magnt.",
             "Trace an Electron application's behavior back to its packaged JavaScript.",
             "Build an AgentEnv bundle from a web application capture.",
         ],
@@ -394,7 +394,7 @@ def prepare_markdown(site):
                     node[attribute] = destination.replace("(", r"\(").replace(")", r"\)")
             if node.name in {"a", "img"} and node.get("title"):
                 node["title"] = escape_entity_prefixes(resource_label(node["title"]).replace("\\", "\\\\"))
-        title = metadata.titles[0] if metadata.titles else "REA"
+        title = metadata.titles[0] if metadata.titles else "magnt"
         header = yaml.safe_dump({"title": title, "url": canonical}, allow_unicode=True, sort_keys=False)
         markdown = converter.convert_soup(main).strip()
         alternate = page_url(site, sidecar)

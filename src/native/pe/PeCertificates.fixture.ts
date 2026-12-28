@@ -69,8 +69,8 @@ const name = (commonName: string, organization: string): Buffer =>
 const algorithm = (identifier: Buffer): Buffer => seq(identifier, nul());
 
 export const pkcs7SignedDataFixture = (
-  commonName = "REA Fixture",
-  organization = "REA Tests",
+  commonName = "magnt Fixture",
+  organization = "magnt Tests",
   signature = octet(Buffer.from("sig")),
   unsignedAttributes?: readonly (readonly number[] | Buffer)[],
   fields: Partial<
@@ -165,7 +165,7 @@ const SIGNING_CERTIFICATE_V2 = oid([1, 2, 840, 113549, 1, 9, 16, 2, 47]);
  */
 export const pkcs7DualSignedTimestampedFixture = (): Buffer => {
   const issuerSerial = seq(
-    seq(context(4, name("REA Timestamp CA", "REA Tests"))),
+    seq(context(4, name("magnt Timestamp CA", "magnt Tests"))),
     integer(Buffer.from([0x11, 0x22, 0x33, 0x44])),
   );
   const signingCertificate = attribute(
@@ -173,15 +173,18 @@ export const pkcs7DualSignedTimestampedFixture = (): Buffer => {
     set(seq(seq(seq(octet(Buffer.alloc(32)), issuerSerial)))),
   );
   const timestamp = pkcs7SignedDataFixture(
-    "REA Timestamp",
-    "REA Tests",
+    "magnt Timestamp",
+    "magnt Tests",
     undefined,
     undefined,
     { signedAttributes: signingCertificate },
   );
-  const nested = pkcs7SignedDataFixture("REA Nested", "REA Tests", undefined, [
-    attribute(RFC3161_TIMESTAMP, set(timestamp)),
-  ]);
+  const nested = pkcs7SignedDataFixture(
+    "magnt Nested",
+    "magnt Tests",
+    undefined,
+    [attribute(RFC3161_TIMESTAMP, set(timestamp))],
+  );
   return pkcs7SignedDataFixture(undefined, undefined, undefined, [
     attribute(NESTED_SIGNATURE, set(nested)),
   ]);

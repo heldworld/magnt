@@ -32,7 +32,7 @@ const connect = async () => {
     {
       androidAnalysis: fixture.provider,
       environment: {
-        REA_MCP_TOOL_FAMILIES: "android,application,session",
+        MAGNT_MCP_TOOL_FAMILIES: "android,application,session",
       },
     },
   );

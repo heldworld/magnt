@@ -70,7 +70,7 @@ it.each(["UTF-8", "utf-8"])(
   },
 );
 
-it.each(["REA-UNSUPPORTED", "ISO-8859-1"])(
+it.each(["magnt-UNSUPPORTED", "ISO-8859-1"])(
   "reports unsupported keyed archive encoding %s instead of substituting UTF-8 text",
   async (declaration) => {
     const input = await fixture(declaration);
@@ -86,7 +86,7 @@ it.each(["REA-UNSUPPORTED", "ISO-8859-1"])(
   },
 );
 
-it.each(["REA-UNSUPPORTED", "ISO-8859-1"])(
+it.each(["magnt-UNSUPPORTED", "ISO-8859-1"])(
   "reports unsupported Interface Builder encoding %s without graph substitution",
   async (declaration) => {
     const result = await analyzeInterfaceBuilderBundle(
@@ -121,7 +121,7 @@ it("reports a dictionary key an Interface Builder archive declares twice", async
   expect(result.documents).toHaveLength(1);
   expect(result.limitations).toContainEqual(
     expect.stringMatching(
-      /^Panel\.nib: 1 dictionary\(ies\) declare a key more than once \("\$archiver"\)\. REA kept the last value/u,
+      /^Panel\.nib: 1 dictionary\(ies\) declare a key more than once \("\$archiver"\)\. magnt kept the last value/u,
     ),
   );
 });

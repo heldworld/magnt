@@ -2355,7 +2355,7 @@ describe.skipIf(process.platform === "win32")(
           javaHome: join(root, "jdk"),
           analyzeHeadlessPath: "/unused/ghidra/support/analyzeHeadless",
           configurationDirectoryName: "ghidra_12.1.4_PUBLIC",
-          bridgeScriptPath: "/unused/rea/ReaGhidraBridge.java",
+          bridgeScriptPath: "/unused/magnt/ReaGhidraBridge.java",
           spawnProcess: async ({ runId }) => {
             const spawned = spawn(
               process.execPath,
@@ -2523,7 +2523,7 @@ it.each([null, "caller stopped", new Error("caller stopped")])(
       error: {
         kind: "process",
         message: expect.stringContaining(
-          "REA_GHIDRA_CANCEL_GRACE_MS is 100 ms (source launch environment",
+          "MAGNT_GHIDRA_CANCEL_GRACE_MS is 100 ms (source launch environment",
         ),
       },
     });

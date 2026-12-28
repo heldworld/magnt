@@ -8,7 +8,7 @@ match. It reads the file without executing a target and does not require Xcode,
 atos, a disassembler, or pwntools.
 
 ```bash
-rea inspect-apple-ips /absolute/path/to/report.ips --json
+magnt inspect-apple-ips /absolute/path/to/report.ips --json
 ```
 
 The CLI resolves relative paths against the caller's working directory. MCP
@@ -139,7 +139,7 @@ commands are compared in hexadecimal, so an uppercase `dwarfdump --uuid` value
 and a lowercase report `uuid` match.
 
 ```bash
-rea inspect-apple-ips /absolute/path/to/report.ips \
+magnt inspect-apple-ips /absolute/path/to/report.ips \
   --join-path /absolute/path/to/App.app/Contents/MacOS/App --json
 ```
 
@@ -166,7 +166,7 @@ a reason instead; an unknown image UUID, an absent `imageIndex` row, and a
 frame without `imageOffset` all stay unjoined rather than treated as aligned.
 
 Check `join.frames[].status` before using a static address.
-For example, run `rea inspect-apple-ips report.ips --join-path App --json`
+For example, run `magnt inspect-apple-ips report.ips --join-path App --json`
 with a matching armv7 UUID, an image base of `0x8000`, a Mach-O
 `__TEXT` vmaddr of `0x1000` and a frame at `imageOffset: 96`.
 Changing only the image source gives these results.
@@ -208,7 +208,7 @@ of these counts, check `details.limit.cli_flag` and `details.limit.maximum`
 in the JSON reply. Retry with a larger value for that flag, for example:
 
 ```bash
-rea inspect-apple-ips /absolute/path/to/report.ips --max-frames 16384 --json
+magnt inspect-apple-ips /absolute/path/to/report.ips --max-frames 16384 --json
 ```
 
 `max_integer_text_bytes` (`--max-integer-text-bytes` in the CLI) separately
@@ -227,7 +227,7 @@ buffer. An exhausted allowance reports a typed resource error without partial
 success or truncated integer facts.
 
 ```bash
-rea inspect-apple-ips /absolute/path/to/report.ips --max-integer-text-bytes 16777216 --json
+magnt inspect-apple-ips /absolute/path/to/report.ips --max-integer-text-bytes 16777216 --json
 ```
 
 `max_join_bytes` (`--max-join-bytes`) independently bounds the join artifact

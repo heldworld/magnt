@@ -8,7 +8,7 @@ const parseSetting = (setting?: string) =>
     GHIDRA_INSTALL_DIR: INSTALL,
     ...(setting === undefined
       ? {}
-      : { REA_GHIDRA_DISABLED_ANALYZERS: setting }),
+      : { MAGNT_GHIDRA_DISABLED_ANALYZERS: setting }),
   });
 
 const configured = (setting?: string) => {
@@ -17,7 +17,7 @@ const configured = (setting?: string) => {
   return config.value.ghidraDisabledAnalyzers;
 };
 
-describe("REA_GHIDRA_DISABLED_ANALYZERS", () => {
+describe("MAGNT_GHIDRA_DISABLED_ANALYZERS", () => {
   it("leaves absent, empty, and whitespace-only settings unset", () => {
     for (const setting of [undefined, "", " , "])
       expect(configured(setting)).toBeUndefined();
@@ -73,7 +73,7 @@ describe("REA_GHIDRA_DISABLED_ANALYZERS", () => {
         ghidraConfigurationFailure: {
           settings: [
             expect.objectContaining({
-              setting: "REA_GHIDRA_DISABLED_ANALYZERS",
+              setting: "MAGNT_GHIDRA_DISABLED_ANALYZERS",
             }),
           ],
         },
@@ -88,7 +88,7 @@ describe("REA_GHIDRA_DISABLED_ANALYZERS", () => {
         ghidraConfigurationFailure: {
           settings: [
             expect.objectContaining({
-              setting: "REA_GHIDRA_DISABLED_ANALYZERS",
+              setting: "MAGNT_GHIDRA_DISABLED_ANALYZERS",
               constraint: expect.stringContaining(
                 "must be Ghidra analyzer names starting with a letter or digit and containing only letters, digits, spaces, periods, underscores, hyphens, and parentheses",
               ),

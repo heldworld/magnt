@@ -23,7 +23,7 @@ root.releaseAfter(async () => {
 await withVerifierFixture(root, async () => {
   commands = await createVerifierCommands();
   const source = join(root.path, "hello.ts");
-  await writeFile(source, 'console.log("REA_BUN_VERIFICATION");\n');
+  await writeFile(source, 'console.log("MAGNT_BUN_VERIFICATION");\n');
   const docker = process.argv.includes("--docker");
   const binary = join(root.path, "hello");
   const compiler = docker
@@ -53,7 +53,7 @@ await withVerifierFixture(root, async () => {
       (
         await run(
           process.execPath,
-          ["scripts/rea.mjs", command, binary, "--json"],
+          ["scripts/magnt.mjs", command, binary, "--json"],
           {
             env: {
               ...process.env,
@@ -85,7 +85,7 @@ await withVerifierFixture(root, async () => {
   assert.equal(extracted.containment_verified, true);
   assert.match(
     await readFile(join(extracted.output_root, module.logical_path), "utf8"),
-    /REA_BUN_VERIFICATION/u,
+    /MAGNT_BUN_VERIFICATION/u,
   );
   console.log(
     JSON.stringify(

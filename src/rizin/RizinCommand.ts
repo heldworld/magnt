@@ -28,7 +28,7 @@ export const identifyRizinTool = (
   return {
     identity: { id: RIZIN_PROVIDER_IDENTITY.id, name: tool, version },
     limitations: [
-      `REA_RIZIN_COMMAND selected ${tool} ${version}, not Rizin. REA ran it with Rizin's arguments; the output follows ${tool}'s command semantics, which REA has not verified.`,
+      `MAGNT_RIZIN_COMMAND selected ${tool} ${version}, not Rizin. magnt ran it with Rizin's arguments; the output follows ${tool}'s command semantics, which magnt has not verified.`,
     ],
   };
 };
@@ -37,7 +37,7 @@ export const RIZIN_VERSION_PROBE: ProviderVersionProbe = {
   arguments: ["-v"],
   identify: identifyRizinTool,
   assumedIdentity:
-    "No -v banner identified the tool that REA_RIZIN_COMMAND selected; the provider name Rizin is assumed from that setting, not observed.",
+    "No -v banner identified the tool that MAGNT_RIZIN_COMMAND selected; the provider name Rizin is assumed from that setting, not observed.",
 };
 
 export const rizinCommand = (input: RizinInput): readonly string[] => [
@@ -64,12 +64,12 @@ export const rizinCommandLimitations = (
   input.asm_cpu === undefined
     ? []
     : [
-        "REA does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
+        "magnt does not confirm that Rizin applied the selected asm_* values. Rizin uses another arch or bits value when it cannot apply one, at most reporting it on stderr, and e asm.cpu echoes any value, so compare it with e asm.cpu=?.",
       ]),
   ...(input.base_address === undefined
     ? []
     : [
-        "With base_address, REA passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; REA does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
+        "With base_address, magnt passed -n and -m so that Rizin maps file offset 0 at that address as a raw image; magnt does not confirm the map, which oml shows. -n skips Rizin's format loaders, so expect no sections, symbols or entry point, and arch, bits and byte order stay at Rizin's defaults unless the call selects them.",
       ]),
 ];
 

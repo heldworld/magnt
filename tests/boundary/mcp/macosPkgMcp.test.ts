@@ -20,9 +20,9 @@ it("retains macOS product metadata and extracts the inspected payload through co
     TMPDIR: root,
     TMP: root,
     TEMP: root,
-    REA_MCP_TOOL_FAMILIES: "session,artifact",
-    REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-    REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_TOOL_FAMILIES: "session,artifact",
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+    MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
   });
   const opened = await callOk(call, "open_binary", { path });
   onTestFinished(async () => {
@@ -49,7 +49,7 @@ it("retains macOS product metadata and extracts the inspected payload through co
     scripts: { preinstall: true, postinstall: true },
     signature: { verification: "not_verified" },
   });
-  const member = "Component.pkg/Payload/usr/local/rea/hello.txt";
+  const member = "Component.pkg/Payload/usr/local/magnt/hello.txt";
   const payload = Buffer.from("hello from payload\n");
   const digest = sha256(payload);
   const hello = inventory.occurrences.find(

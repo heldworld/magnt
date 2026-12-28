@@ -275,7 +275,7 @@ it.each(["objdump", "gdb"] as const)(
       },
     });
     expect(await readdir(f.directory)).not.toContainEqual(
-      expect.stringMatching(/^\.rea-write-/u),
+      expect.stringMatching(/^\.magnt-write-/u),
     );
   },
 );

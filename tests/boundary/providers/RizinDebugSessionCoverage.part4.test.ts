@@ -35,7 +35,7 @@ it.skipIf(process.platform === "win32")(
     const { manager, started } = await startInjected(
       injected.spawnProcess,
       {},
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
     );
     expect(started.ok).toBe(true);
     if (!started.ok) return;
@@ -74,7 +74,7 @@ it.skipIf(process.platform === "win32")(
           inferior: { state: "none_observed" },
         }),
       },
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
     );
     expect(started.ok).toBe(true);
     if (!started.ok) return;
@@ -302,7 +302,7 @@ else if (line.startsWith("!echo ")) process.stdout.write(line.slice(6) + "\\0");
       {
         stopProcess: incompleteStop,
       },
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "1000" },
     );
     const result = await manager.execute(sessionId, "many");
     expect(result.ok).toBe(false);
@@ -381,7 +381,7 @@ process.stdin.on("data", (chunk) => {
     const { manager, sessionId } = await start(
       provider,
       {},
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "5000" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "5000" },
     );
     const first = manager.execute(sessionId, "first");
     await expect

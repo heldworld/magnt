@@ -690,7 +690,7 @@ it.runIf(process.platform !== "win32")(
           NODE_OPTIONS: [process.env.NODE_OPTIONS, `--import=${preload}`]
             .filter(Boolean)
             .join(" "),
-          REA_TEST_RUNNER_READY_PATH: readyPath,
+          MAGNT_TEST_RUNNER_READY_PATH: readyPath,
         },
       },
     );

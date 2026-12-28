@@ -92,7 +92,7 @@ cliTest(
     expect(first.exitCode, first.stdout).toBe(0);
     const configured = await readFile(config, "utf8");
     expect(configured).toContain("# Disposable Vibe profile");
-    expect(await readFile(`${config}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${config}.magnt.backup`, "utf8")).toBe(original);
     expect(parseToml(configured)).toMatchObject({
       active_model: "devstral-2",
       mcp_servers: [
@@ -103,7 +103,7 @@ cliTest(
           args: ["mcp-server-fetch"],
         },
         {
-          name: "rea",
+          name: "magnt",
           transport: "stdio",
           args: expect.arrayContaining(["mcp"]),
         },

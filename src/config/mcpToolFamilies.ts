@@ -6,7 +6,7 @@ import {
 } from "../contracts/toolFamilyIds.js";
 import { optionalSettingParser } from "./optionalSetting.js";
 
-export const toolFamiliesConstraint = `REA_MCP_TOOL_FAMILIES must be a non-empty comma-separated list. Choose from ${TOOL_SELECTION_IDS.join(", ")}.`;
+export const toolFamiliesConstraint = `MAGNT_MCP_TOOL_FAMILIES must be a non-empty comma-separated list. Choose from ${TOOL_SELECTION_IDS.join(", ")}.`;
 export const mcpToolFamiliesSchema = z.string().transform((value, context) => {
   const ids = [
     ...new Set(
@@ -23,7 +23,7 @@ export const mcpToolFamiliesSchema = z.string().transform((value, context) => {
 export type McpToolFamilies = z.infer<typeof mcpToolFamiliesSchema>;
 
 export const parseMcpToolFamilies = optionalSettingParser(
-  "REA_MCP_TOOL_FAMILIES",
+  "MAGNT_MCP_TOOL_FAMILIES",
   mcpToolFamiliesSchema,
   toolFamiliesConstraint,
 );

@@ -6,8 +6,8 @@ the compiler's record of a function range that needs unwind data. No disassemble
 Windows host, or target execution is required.
 
 ```sh
-rea inspect-pe-unwind-ranges /absolute/path/to/application.exe --limit 0 --json
-rea inspect-pe-unwind-ranges /absolute/path/to/application.exe --kind chained --json
+magnt inspect-pe-unwind-ranges /absolute/path/to/application.exe --limit 0 --json
+magnt inspect-pe-unwind-ranges /absolute/path/to/application.exe --kind chained --json
 ```
 
 MCP accepts `{ "path": "/absolute/path/to/application.exe" }`. CLI paths may be
@@ -59,8 +59,8 @@ For example, suppose two primary ranges overlap and both have readable
 unwind information. Inspect the counts, then request the flagged row.
 
 ```sh
-rea inspect-pe-unwind-ranges application.exe --limit 0 --json
-rea inspect-pe-unwind-ranges application.exe --kind issues --limit 1 --json
+magnt inspect-pe-unwind-ranges application.exe --limit 0 --json
+magnt inspect-pe-unwind-ranges application.exe --kind issues --limit 1 --json
 ```
 
 The first page has `total: 2`, `returned: 0` and `next_offset: 0`.
@@ -92,7 +92,7 @@ review those fragments before grouping provider procedures.
 ## ARM64 entries
 
 An ARM64 entry holds a begin RVA and one 32-bit word. The low two bits of the
-word say what the rest means. REA keeps the word in `arm64.unwind_word` and
+word say what the rest means. magnt keeps the word in `arm64.unwind_word` and
 reports its meaning in `arm64.form`:
 
 | `form`      | Low bits | What the entry carries                                                                                           |
@@ -116,7 +116,7 @@ the header and `packed_epilog_code_index` is its first unwind code.
 language-specific data starts; that data is not decoded.
 
 The issue `unwind_form_unknown` marks a `.pdata` link record (low bits 3).
-REA keeps the raw word and reports `arm64.form` as `undecoded`.
+magnt keeps the raw word and reports `arm64.form` as `undecoded`.
 [Microsoft's ARM64 format reference](https://learn.microsoft.com/en-us/cpp/build/arm64-exception-handling#pdata-record-links)
 
 The issue `range_overflow` marks an entry whose length runs past the 32-bit RVA space.

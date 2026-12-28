@@ -15,13 +15,16 @@ const secretsFor = (order: readonly string[]): BrowserScenarioSecrets => {
     actions: [{ step_id: "pause", action: "wait_for_timeout", duration_ms: 1 }],
     secrets: order.map((_, index) => ({
       secret_id: `secret_${String(index)}`,
-      environment_variable: `REA_TEST_SECRET_${String(index)}`,
+      environment_variable: `MAGNT_TEST_SECRET_${String(index)}`,
     })),
   });
   const resolved = BrowserScenarioSecrets.resolve(
     scenario,
     Object.fromEntries(
-      order.map((value, index) => [`REA_TEST_SECRET_${String(index)}`, value]),
+      order.map((value, index) => [
+        `MAGNT_TEST_SECRET_${String(index)}`,
+        value,
+      ]),
     ),
   );
   if (!resolved.ok) throw resolved.error;

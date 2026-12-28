@@ -73,29 +73,29 @@ it("rejects a copy whose last block differs from the committed project", async (
 
 it("parses an opt-in project once for shared CLI/MCP configuration and rejects import overrides", () => {
   const environment = {
-    REA_GHIDRA_PROJECT_PATH: join(process.cwd(), "existing.gpr"),
-    REA_GHIDRA_PROGRAM_NAME: "program.elf",
-    REA_GHIDRA_DISABLED_ANALYZERS: ", ,",
+    MAGNT_GHIDRA_PROJECT_PATH: join(process.cwd(), "existing.gpr"),
+    MAGNT_GHIDRA_PROGRAM_NAME: "program.elf",
+    MAGNT_GHIDRA_DISABLED_ANALYZERS: ", ,",
   };
   expect(parseConfig(environment)).toMatchObject({
     ok: true,
     value: {
       ghidraExistingProject: {
-        path: environment.REA_GHIDRA_PROJECT_PATH,
+        path: environment.MAGNT_GHIDRA_PROJECT_PATH,
         programName: "program.elf",
       },
     },
   });
   for (const extra of [
-    { REA_GHIDRA_DISABLED_ANALYZERS: "Decompiler Parameter ID" },
-    { REA_GHIDRA_LANGUAGE_ID: "x86:LE:64:default" },
-    { REA_GHIDRA_SEED_FILE: join(process.cwd(), "seeds") },
-    { REA_GHIDRA_PROGRAM_NAME: "*" },
+    { MAGNT_GHIDRA_DISABLED_ANALYZERS: "Decompiler Parameter ID" },
+    { MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:64:default" },
+    { MAGNT_GHIDRA_SEED_FILE: join(process.cwd(), "seeds") },
+    { MAGNT_GHIDRA_PROGRAM_NAME: "*" },
   ])
     expect(parseEnvironment({ ...environment, ...extra }).ok).toBe(false);
-  expect(parseEnvironment({ REA_GHIDRA_PROGRAM_NAME: "program.elf" }).ok).toBe(
-    false,
-  );
+  expect(
+    parseEnvironment({ MAGNT_GHIDRA_PROGRAM_NAME: "program.elf" }).ok,
+  ).toBe(false);
 });
 
 it("reports an invalid derived program name at its selection boundary", async () => {
@@ -108,7 +108,7 @@ it("reports an invalid derived program name at its selection boundary", async ()
     ),
   ).rejects.toMatchObject({
     _tag: "ConfigurationError",
-    settings: [{ setting: "REA_GHIDRA_PROGRAM_NAME" }],
+    settings: [{ setting: "MAGNT_GHIDRA_PROGRAM_NAME" }],
   });
 });
 
@@ -164,7 +164,7 @@ it.skipIf(process.platform === "win32")(
   },
 );
 
-it("reports a missing project marker as an invalid REA_GHIDRA_PROJECT_PATH selection", async () => {
+it("reports a missing project marker as an invalid MAGNT_GHIDRA_PROJECT_PATH selection", async () => {
   const root = await createTestTempDirectory("rea-ghidra-project-missing-");
   await expect(
     resolveGhidraProject(
@@ -174,7 +174,7 @@ it("reports a missing project marker as an invalid REA_GHIDRA_PROJECT_PATH selec
     ),
   ).rejects.toMatchObject({
     _tag: "ConfigurationError",
-    settings: [{ setting: "REA_GHIDRA_PROJECT_PATH" }],
+    settings: [{ setting: "MAGNT_GHIDRA_PROJECT_PATH" }],
     diagnostics: { system_code: "ENOENT" },
   });
 });

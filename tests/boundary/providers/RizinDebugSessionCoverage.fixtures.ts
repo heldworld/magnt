@@ -255,7 +255,7 @@ export const createRizinCoverageHarness = (
     environment: Readonly<NodeJS.ProcessEnv> = {},
   ): Promise<{ manager: RizinDebugSessionManager; sessionId: string }> => {
     const manager = createManager(
-      { REA_RIZIN_COMMAND: provider, ...environment },
+      { MAGNT_RIZIN_COMMAND: provider, ...environment },
       options,
     );
     const result = await manager.start({
@@ -271,7 +271,7 @@ export const createRizinCoverageHarness = (
     environment: Readonly<NodeJS.ProcessEnv> = {},
   ) => {
     const manager = createManager(
-      { REA_RIZIN_COMMAND: "injected-rizin", ...environment },
+      { MAGNT_RIZIN_COMMAND: "injected-rizin", ...environment },
       { ...options, spawnProcess },
     );
     const started = await manager.start({

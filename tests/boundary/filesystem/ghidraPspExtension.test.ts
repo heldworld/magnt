@@ -162,7 +162,7 @@ describe.skipIf(process.platform === "win32")(
           ok: false,
           error: {
             _tag: "ConfigurationError",
-            settings: [{ setting: "REA_GHIDRA_CHECKPOINT_DIR" }],
+            settings: [{ setting: "MAGNT_GHIDRA_CHECKPOINT_DIR" }],
           },
         });
       } finally {
@@ -609,7 +609,7 @@ describe.skipIf(process.platform === "win32")(
       const { directory } = await installation();
       const config = parseConfig({
         GHIDRA_INSTALL_DIR: directory,
-        REA_GHIDRA_LANGUAGE_ID: "x86:LE:64:default",
+        MAGNT_GHIDRA_LANGUAGE_ID: "x86:LE:64:default",
       });
       if (!config.ok) throw config.error;
       const provider = new GhidraProvider(config.value, silentLogger, {}, host);
@@ -621,7 +621,7 @@ describe.skipIf(process.platform === "win32")(
         _tag: "ConfigurationError",
         settings: [
           {
-            setting: "REA_GHIDRA_LANGUAGE_ID",
+            setting: "MAGNT_GHIDRA_LANGUAGE_ID",
             constraint:
               "The bounded PSP Allegrex profile does not accept processor or compiler specification overrides.",
           },

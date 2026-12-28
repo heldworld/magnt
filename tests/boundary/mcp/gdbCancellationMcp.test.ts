@@ -68,7 +68,7 @@ process.stdin.on("data", (chunk) => {
     let exitedDuringRetry = false;
     const manager = new GdbSessionManager({
       platform: "linux",
-      environment: { REA_GDB_COMMAND: provider },
+      environment: { MAGNT_GDB_COMMAND: provider },
       stopProcess: async (session, name) => {
         stopCalls += 1;
         if (stopCalls === 1)
@@ -167,7 +167,7 @@ process.stdin.on("data", async (chunk) => {
     const stopResults: string[] = [];
     const manager = new GdbSessionManager({
       platform: "linux",
-      environment: { REA_GDB_COMMAND: provider },
+      environment: { MAGNT_GDB_COMMAND: provider },
       stopProcess: async (session, name) => {
         let owner = fixtureOwners.get(session);
         if (owner === undefined) {
@@ -277,7 +277,7 @@ process.stdin.on("data", (chunk) => {
     await chmod(provider, 0o700);
     const manager = new GdbSessionManager({
       platform: "linux",
-      environment: { REA_GDB_COMMAND: provider },
+      environment: { MAGNT_GDB_COMMAND: provider },
     });
     const server = gdbMcpServer("gdb-inferior-tty", manager);
     const client = await linkFixtureClient(server, {
@@ -359,7 +359,7 @@ process.stdin.on("data", (chunk) => {
     await chmod(provider, 0o700);
     const manager = new GdbSessionManager({
       platform: "linux",
-      environment: { REA_GDB_COMMAND: provider },
+      environment: { MAGNT_GDB_COMMAND: provider },
     });
     const server = gdbMcpServer("gdb-mi-utf8", manager);
     const client = await linkFixtureClient(server, {

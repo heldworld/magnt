@@ -51,13 +51,13 @@ const verifierFixture = async (provider: Provider) => {
       join(root, "scripts", "lib", library),
     );
   const closeBody = `
-    await appendFile(process.env.REA_TEST_VERIFIER_CLOSE_LOG, "${provider}\\n");
-    if (process.env.REA_TEST_VERIFIER_CLOSE_FAIL === "1")
+    await appendFile(process.env.MAGNT_TEST_VERIFIER_CLOSE_LOG, "${provider}\\n");
+    if (process.env.MAGNT_TEST_VERIFIER_CLOSE_FAIL === "1")
       throw new Error("controlled ${provider} cleanup denial");
   `;
   const primaryBody = `
-    if (process.env.REA_TEST_VERIFIER_PRIMARY === "undefined") throw undefined;
-    if (process.env.REA_TEST_VERIFIER_PRIMARY === "null") throw null;
+    if (process.env.MAGNT_TEST_VERIFIER_PRIMARY === "undefined") throw undefined;
+    if (process.env.MAGNT_TEST_VERIFIER_PRIMARY === "null") throw null;
   `;
 
   if (provider === "frida") {
@@ -148,9 +148,9 @@ processTest.for(cases)(
           TMPDIR: fixture.temporary,
           TEMP: fixture.temporary,
           TMP: fixture.temporary,
-          REA_TEST_VERIFIER_PRIMARY: primary,
-          REA_TEST_VERIFIER_CLOSE_FAIL: closeFails ? "1" : "0",
-          REA_TEST_VERIFIER_CLOSE_LOG: fixture.closeLog,
+          MAGNT_TEST_VERIFIER_PRIMARY: primary,
+          MAGNT_TEST_VERIFIER_CLOSE_FAIL: closeFails ? "1" : "0",
+          MAGNT_TEST_VERIFIER_CLOSE_LOG: fixture.closeLog,
         },
       },
     );

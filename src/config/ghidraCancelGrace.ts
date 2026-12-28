@@ -2,7 +2,7 @@ import { createLaunchDurationParser } from "./launchDuration.js";
 
 import type { ConfigurationSettingIssue } from "../domain/configurationErrors.js";
 
-export const GHIDRA_CANCEL_GRACE_SETTING = "REA_GHIDRA_CANCEL_GRACE_MS";
+export const GHIDRA_CANCEL_GRACE_SETTING = "MAGNT_GHIDRA_CANCEL_GRACE_MS";
 
 export const DEFAULT_GHIDRA_CANCEL_GRACE_MS = 2_000;
 
@@ -35,7 +35,9 @@ export const inspectGhidraCancelGrace = (
   unresolvedSettings: ReadonlySet<string> = new Set(),
 ): readonly ConfigurationSettingIssue[] => {
   if (unresolvedSettings.has(GHIDRA_CANCEL_GRACE_SETTING)) return [];
-  const parsed = parseGhidraCancelGrace(environment.REA_GHIDRA_CANCEL_GRACE_MS);
+  const parsed = parseGhidraCancelGrace(
+    environment.MAGNT_GHIDRA_CANCEL_GRACE_MS,
+  );
   return parsed.ok ? [] : parsed.error.settings;
 };
 

@@ -23,7 +23,7 @@ processTest.for([
     const npmEntry = join(root, "selected npm entry.mjs");
     await writeFile(
       npmEntry,
-      `process.stdout.write(JSON.stringify({ arguments: process.argv.slice(2), cwd: process.cwd(), marker: process.env.REA_NPM_TEST_MARKER, policy: process.env.npm_config_allow_scripts, ambient: process.env.REA_NPM_TEST_AMBIENT ?? null }));\n`,
+      `process.stdout.write(JSON.stringify({ arguments: process.argv.slice(2), cwd: process.cwd(), marker: process.env.MAGNT_NPM_TEST_MARKER, policy: process.env.npm_config_allow_scripts, ambient: process.env.MAGNT_NPM_TEST_AMBIENT ?? null }));\n`,
     );
     const helper = pathToFileURL(
       resolve("scripts/lib/verify-package-commands.mjs"),
@@ -37,14 +37,14 @@ processTest.for([
       const commands = await createPackageVerifierCommands({
         workspace: { path: ${JSON.stringify(root)}, close: async () => {} },
       });
-      process.env.REA_NPM_TEST_AMBIENT = "ambient-only";
+      process.env.MAGNT_NPM_TEST_AMBIENT = "ambient-only";
       const result = await withVerifierCleanup(
         () => commands.execNpm(${JSON.stringify(arguments_)}, {
           cwd: ${JSON.stringify(root)},
           env: {
             ...(process.platform === "win32" ? { SystemRoot: process.env.SystemRoot } : {}),
             npm_execpath: ${JSON.stringify(npmEntry)},
-            REA_NPM_TEST_MARKER: "caller-selected",
+            MAGNT_NPM_TEST_MARKER: "caller-selected",
             npm_config_allow_scripts: "caller-selected-package",
           },
         }),

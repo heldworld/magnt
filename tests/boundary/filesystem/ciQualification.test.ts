@@ -23,7 +23,7 @@ const requiredScript = fileURLToPath(
 );
 const now = Date.now();
 const validSha = "a".repeat(40);
-const repository = "example/rea";
+const repository = "example/magnt";
 
 function artifact(overrides: Record<string, unknown> = {}) {
   return {
@@ -167,7 +167,7 @@ it("reuses only a recent trusted full qualification for the exact default-branch
   const { decision, outputText } = await decide(
     undefined,
     run({
-      repository: { id: 1, full_name: "Example/REA" },
+      repository: { id: 1, full_name: "Example/magnt" },
       head_repository: { id: 1, full_name: repository },
     }),
   );
@@ -208,7 +208,7 @@ it("reuses a verified qualification beyond the first artifact page", async () =>
     (await readFile(join(directory, "requests.log"), "utf8"))
       .trim()
       .split("\n")
-      .filter((line) => line === "repos/example/rea/actions/artifacts"),
+      .filter((line) => line === "repos/example/magnt/actions/artifacts"),
   ).toHaveLength(2);
 });
 
@@ -228,8 +228,8 @@ it("reuses a trusted receipt before requesting a later page", async () => {
       .trim()
       .split("\n"),
   ).toEqual([
-    "repos/example/rea/actions/artifacts",
-    "repos/example/rea/actions/runs/7",
+    "repos/example/magnt/actions/artifacts",
+    "repos/example/magnt/actions/runs/7",
   ]);
 });
 
@@ -259,8 +259,8 @@ it.each([
         .trim()
         .split("\n"),
     ).toEqual([
-      "repos/example/rea/actions/artifacts",
-      "repos/example/rea/actions/runs/8",
+      "repos/example/magnt/actions/artifacts",
+      "repos/example/magnt/actions/runs/8",
     ]);
     expect(JSON.parse(result.stdout)).toMatchObject({
       run_full: true,
@@ -294,7 +294,7 @@ const rejectedCandidates: Array<
   [
     "foreign run repository name",
     artifact,
-    () => run({ repository: { id: 1, full_name: "other/rea" } }),
+    () => run({ repository: { id: 1, full_name: "other/magnt" } }),
   ],
   [
     "foreign run head repository ID",
@@ -765,7 +765,7 @@ it("plans scheduled fast sweeps with code always enabled and all lanes on missin
 it("reuses verified qualification when the run reports different repository casing", async () => {
   const { decision } = await decide(
     artifact(),
-    run({ head_repository: { full_name: "Example/REA" } }),
+    run({ head_repository: { full_name: "Example/magnt" } }),
   );
   expect(decision).toMatchObject({ run_full: false, run_id: 7 });
 });

@@ -843,7 +843,7 @@ it("flags the first repeated JSON key once when main points back to the extensio
   expect(
     report.limitations.filter((line) => line.includes("repeated JSON key")),
   ).toEqual([
-    `Member "extension/package.json" has a repeated JSON key at UTF-16 offset ${String(packageJson.indexOf('"ma\\u0069n"'))}. REA uses the last value of each repeated key.`,
+    `Member "extension/package.json" has a repeated JSON key at UTF-16 offset ${String(packageJson.indexOf('"ma\\u0069n"'))}. magnt uses the last value of each repeated key.`,
   ]);
 });
 
@@ -855,7 +855,7 @@ it("reports repeated JSON keys inside contributions and keeps the last commands"
     { command: "new", title: null },
   ]);
   expect(report.limitations).toContain(
-    `Member "extension/package.json" has a repeated JSON key at UTF-16 offset ${String(packageJson.lastIndexOf('"commands"'))}. REA uses the last value of each repeated key.`,
+    `Member "extension/package.json" has a repeated JSON key at UTF-16 offset ${String(packageJson.lastIndexOf('"commands"'))}. magnt uses the last value of each repeated key.`,
   );
 });
 
@@ -1521,7 +1521,7 @@ const mainCases: readonly MainCase[] = [
     manifest: '{"main":"./old.js","main":"./start.js"}',
     scripts: ["out/old.js", "out/start.js", "out/index.js"],
     resolved: "out/start.js",
-    limitation: `Member "${DIRECTORY_MANIFEST}" has a repeated JSON key at UTF-16 offset 19. REA uses the last value of each repeated key.`,
+    limitation: `Member "${DIRECTORY_MANIFEST}" has a repeated JSON key at UTF-16 offset 19. magnt uses the last value of each repeated key.`,
   },
   {
     name: "a directory through its package.json",

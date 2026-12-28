@@ -10,7 +10,7 @@ workspaceCliTest(
   async ({ cli, workspace }) => {
     const registration = workspace.path("missing-ida.json");
     const target = await workspace.write("target.elf", elf(2, 1, 62));
-    const config = parseConfig({ REA_IDA_MCP_CONFIG: registration });
+    const config = parseConfig({ MAGNT_IDA_MCP_CONFIG: registration });
     if (!config.ok) throw config.error;
     const ida = new IdaProvider(config.value, {}, () => {
       throw new Error("Readiness must not connect to IDA");
@@ -25,8 +25,8 @@ workspaceCliTest(
       arguments: ["decompile", target, "main", "--provider", "ida", "--json"],
       environment: {
         ...workspace.environment,
-        REA_IDA_MCP_CONFIG: registration,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_IDA_MCP_CONFIG: registration,
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.exitCode, result.stderr).toBe(1);
@@ -49,6 +49,6 @@ workspaceCliTest(
     expect(result.json).not.toHaveProperty(
       "details.provider_id_at_open_completion",
     );
-    expect(owner.remediation).toContain("REA_IDA_MCP_CONFIG");
+    expect(owner.remediation).toContain("MAGNT_IDA_MCP_CONFIG");
   },
 );

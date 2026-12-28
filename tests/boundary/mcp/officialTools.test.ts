@@ -127,7 +127,7 @@ describe("read_bytes contract", () => {
       },
       close: () => Promise.resolve(resultOk(null)),
     }));
-    const { REA_AGENT_RESULT_BUDGET_BYTES: _seed, ...environment } =
+    const { MAGNT_AGENT_RESULT_BUDGET_BYTES: _seed, ...environment } =
       process.env;
     const { client } = await createApplicationMcpHarness({
       session,
@@ -155,7 +155,7 @@ describe("read_bytes contract", () => {
         complete: true,
       },
     });
-    expect(small._meta?.["rea/agent-budget-delivery"]).toBeUndefined();
+    expect(small._meta?.["magnt/agent-budget-delivery"]).toBeUndefined();
 
     const largeLength = 100_000;
     const oversized = await client.callTool({
@@ -252,7 +252,7 @@ describe("read_bytes contract", () => {
     });
     expect(explicitComplete.isError).not.toBe(true);
     expect(
-      explicitComplete._meta?.["rea/agent-budget-delivery"],
+      explicitComplete._meta?.["magnt/agent-budget-delivery"],
     ).toBeUndefined();
     expect(explicitComplete.structuredContent).toMatchObject({
       normalized_result: {

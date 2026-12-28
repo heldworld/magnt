@@ -48,7 +48,7 @@ export async function verifyGhidraRelocationSymbols({ clang, lld, env }) {
 
     const before = await sha256File(target);
     const { stdout } = await run(process.execPath, [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       ...(await completeEvidenceCliArguments([
         "inspect-native-load-image",
         target,

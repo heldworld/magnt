@@ -1,4 +1,4 @@
-//@category REA Verification
+//@category magnt Verification
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -469,7 +469,7 @@ public class ReaDecompilerFailureProbe extends GhidraScript {
                 usable &= each.decompileFunction(own, 30, TaskMonitor.DUMMY).decompileCompleted();
                 each.dispose();
             }
-            println("REA_DECOMPILER_FAILURE_PROBE_OPEN_MILLIS " + openMillis);
+            println("MAGNT_DECOMPILER_FAILURE_PROBE_OPEN_MILLIS " + openMillis);
             require("read_ahead_concurrent_open_program", usable);
             require("read_ahead_private_thread_pool",
                 threads.get(bridge) instanceof java.util.concurrent.ExecutorService);
@@ -719,7 +719,7 @@ public class ReaDecompilerFailureProbe extends GhidraScript {
             limit.setAccessible(true);
             limit.setInt(bridge, 5);
             String limitText = "exceeded the 5-second configured decompilation limit " +
-                "(ghidra.decompile_timeout_seconds; launch seed REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)";
+                "(ghidra.decompile_timeout_seconds; launch seed MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)";
             ((Map<?, ?>) completed.get(bridge)).clear();
             decompiler.set(bridge, failing(target, DisposeState.DISPOSED_ON_TIMEOUT));
             JsonObject timedOut = (JsonObject) analyze.invoke(bridge, request, null);
@@ -770,6 +770,6 @@ public class ReaDecompilerFailureProbe extends GhidraScript {
         report.add("checks", checks);
         report.add("baseline", baseline);
         report.add("degraded", degraded);
-        println("REA_DECOMPILER_FAILURE_PROBE_JSON " + report);
+        println("MAGNT_DECOMPILER_FAILURE_PROBE_JSON " + report);
     }
 }

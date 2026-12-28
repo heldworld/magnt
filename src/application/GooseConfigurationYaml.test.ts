@@ -10,7 +10,7 @@ import {
 import { editYamlConfigurationMember } from "./YamlConfigurationSource.js";
 
 const extension = {
-  name: "rea",
+  name: "magnt",
   cmd: "/fixture/server path",
   args: ["", "--mcp", "a'b"],
   envs: { MODE: "off" },
@@ -22,13 +22,13 @@ const extension = {
 const editReaExtension = (
   source: string,
   value: Parameters<typeof editGooseConfigurationYaml>[2],
-) => editGooseConfigurationYaml(source, ["extensions", "rea"], value);
+) => editGooseConfigurationYaml(source, ["extensions", "magnt"], value);
 
 const readReaExtension = (source: string) => {
   const parsed = parseGooseConfigurationYaml(source) as {
-    extensions: { rea: Record<string, unknown> };
+    extensions: { magnt: Record<string, unknown> };
   };
-  return parsed.extensions.rea;
+  return parsed.extensions.magnt;
 };
 
 const setReaExtensionCommand = (source: string, cmd: string) =>
@@ -46,14 +46,14 @@ describe("Goose YAML source key retention", () => {
     const fields = Array.from({ length: 128 }, (_, i) => `field_${i}`);
     const source = [
       "extensions:",
-      "  rea:",
+      "  magnt:",
       "    cmd: old",
       ...lines,
       ...fields.map((key) => `    ${key}: "value" # ${key}`),
       "",
     ].join("\n");
     const document = parseDocument(source);
-    const path = ["extensions", "rea"];
+    const path = ["extensions", "magnt"];
     const launcher = document.getIn(path, true);
     if (!isMap(launcher)) throw new Error("Missing launcher mapping");
 
@@ -66,25 +66,25 @@ describe("Goose YAML source key retention", () => {
       },
     });
     editYamlConfigurationMember(document, path, {
-      cmd: "rea",
+      cmd: "magnt",
       ...values,
       ...Object.fromEntries(fields.map((key) => [key, "value"])),
     });
-    expect(document.toString()).toBe(source.replace("cmd: old", "cmd: rea"));
+    expect(document.toString()).toBe(source.replace("cmd: old", "cmd: magnt"));
     expect(reads).toBeLessThan(32 * launcher.items.length);
   });
 
   it("updates and removes an extension selected through aliased path keys", () => {
     const source =
-      "table: &table extensions\nname: &name rea\n? *table\n:\n  ? *name\n  : {cmd: old, type: stdio}\n";
+      "table: &table extensions\nname: &name magnt\n? *table\n:\n  ? *name\n  : {cmd: old, type: stdio}\n";
     const updated = editReaExtension(source, {
-      cmd: "rea",
+      cmd: "magnt",
       type: "stdio",
     });
     expect(updated).toContain("*table");
     expect(updated).toContain("*name");
     expect(parseGooseConfigurationYaml(updated)).toMatchObject({
-      extensions: { rea: { cmd: "rea", type: "stdio" } },
+      extensions: { magnt: { cmd: "magnt", type: "stdio" } },
     });
     const removed = editReaExtension(updated, undefined);
     expect(removed).not.toContain("*name");
@@ -92,31 +92,31 @@ describe("Goose YAML source key retention", () => {
       extensions: {},
     });
     const ambiguous =
-      "name: &name rea\nextensions:\n  ? *name\n  : {cmd: first}\n  rea: {cmd: second}\n";
+      "name: &name magnt\nextensions:\n  ? *name\n  : {cmd: first}\n  magnt: {cmd: second}\n";
     expect(() =>
       editReaExtension(ambiguous, {
-        cmd: "rea",
+        cmd: "magnt",
       }),
-    ).toThrow(/more than one key resolving to "rea"/);
+    ).toThrow(/more than one key resolving to "magnt"/);
   });
 
   it("retains a collection mapping key when an adjacent field changes", () => {
     const source =
-      "extensions:\n  rea:\n    cmd: old\n    ? [one, two]\n    : retained\n";
-    const updated = setReaExtensionCommand(source, "rea");
+      "extensions:\n  magnt:\n    cmd: old\n    ? [one, two]\n    : retained\n";
+    const updated = setReaExtensionCommand(source, "magnt");
     const document = parseDocument(updated);
     expect(document.errors).toEqual([]);
     const native = document.toJS({ mapAsMap: true }) as Map<string, unknown>;
     const extensions = native.get("extensions") as Map<string, unknown>;
-    const entry = extensions.get("rea") as Map<unknown, unknown>;
+    const entry = extensions.get("magnt") as Map<unknown, unknown>;
     expect([...entry.entries()]).toContainEqual([["one", "two"], "retained"]);
-    expect(entry.get("cmd")).toBe("rea");
+    expect(entry.get("cmd")).toBe("magnt");
   });
 
   it("retains an aliased mapping key when an adjacent launcher field changes", () => {
     const source =
-      'label: &label 1\nextensions:\n  rea:\n    cmd: old\n    ? *label\n    : numeric\n    "1": string\n';
-    const updated = setReaExtensionCommand(source, "rea");
+      'label: &label 1\nextensions:\n  magnt:\n    cmd: old\n    ? *label\n    : numeric\n    "1": string\n';
+    const updated = setReaExtensionCommand(source, "magnt");
     expect(updated).toContain("*label");
     expect(updated).toContain("numeric");
     expect(updated).toContain('"1": string');
@@ -124,24 +124,24 @@ describe("Goose YAML source key retention", () => {
 
   it("preserves the order of an anchor and a retained non-string key alias", () => {
     const source =
-      'extensions:\n  rea:\n    cmd: old\n    shared: &seed value\n    1: *seed\n    "1": string\n';
-    const updated = setReaExtensionCommand(source, "rea");
+      'extensions:\n  magnt:\n    cmd: old\n    shared: &seed value\n    1: *seed\n    "1": string\n';
+    const updated = setReaExtensionCommand(source, "magnt");
     expect(updated.indexOf("&seed")).toBeLessThan(updated.indexOf("*seed"));
     expect(parseGooseConfigurationYaml(updated)).toMatchObject({
-      extensions: { rea: { shared: "value", cmd: "rea" } },
+      extensions: { magnt: { shared: "value", cmd: "magnt" } },
     });
   });
 
   it("retains distinct keys beside an edited field and rejects an ambiguous edit", () => {
     const source =
-      'extensions:\n  rea:\n    cmd: old\n    1: numeric\n    "1": string\n';
+      'extensions:\n  magnt:\n    cmd: old\n    1: numeric\n    "1": string\n';
     const entry = readReaExtension(source);
     const updated = editReaExtension(source, {
       ...entry,
-      cmd: "rea",
+      cmd: "magnt",
     });
     expect(updated).toContain('    1: numeric\n    "1": string');
-    expect(updated).toContain("cmd: rea");
+    expect(updated).toContain("cmd: magnt");
     expect(() =>
       editReaExtension(source, {
         ...entry,
@@ -152,10 +152,10 @@ describe("Goose YAML source key retention", () => {
 
   it("keeps distinct native mapping keys in unchanged extension settings", () => {
     const source =
-      'extensions:\n  rea:\n    cmd: old\n    metadata:\n      1: numeric\n      "1": string\n';
-    const updated = setReaExtensionCommand(source, "rea");
+      'extensions:\n  magnt:\n    cmd: old\n    metadata:\n      1: numeric\n      "1": string\n';
+    const updated = setReaExtensionCommand(source, "magnt");
     expect(updated).toContain('      1: numeric\n      "1": string');
-    expect(updated).toContain("cmd: rea");
+    expect(updated).toContain("cmd: magnt");
   });
 });
 
@@ -191,7 +191,7 @@ describe("Goose YAML 1.2 source facts", () => {
     expect(parseGooseConfigurationYaml(source)).toEqual(original);
     expect(
       parseGooseConfigurationYaml(editReaExtension(source, extension)),
-    ).toEqual({ ...original, extensions: { rea: extension } });
+    ).toEqual({ ...original, extensions: { magnt: extension } });
   });
 
   it.each(["", "# settings note\n", "---\n# settings note\n"])(
@@ -200,7 +200,7 @@ describe("Goose YAML 1.2 source facts", () => {
       expect(parseGooseConfigurationYaml(source)).toEqual({});
       const updated = editReaExtension(source, extension);
       expect(parseGooseConfigurationYaml(updated)).toEqual({
-        extensions: { rea: extension },
+        extensions: { magnt: extension },
       });
       if (source.includes("settings note"))
         expect(updated).toContain("# settings note");
@@ -224,13 +224,13 @@ describe("Goose YAML 1.2 source facts", () => {
 
   it.each([
     [
-      "extensions:\n  rea: {cmd: first}\n  rea: {cmd: second}\n",
-      ["extensions", "rea"],
+      "extensions:\n  magnt: {cmd: first}\n  magnt: {cmd: second}\n",
+      ["extensions", "magnt"],
     ],
     ["extensions: {}\nextensions: {}\n", ["extensions"]],
     [
-      "extensions:\n  rea:\n    cmd: first\n    cmd: second\n",
-      ["extensions", "rea", "cmd"],
+      "extensions:\n  magnt:\n    cmd: first\n    cmd: second\n",
+      ["extensions", "magnt", "cmd"],
     ],
   ] as const)(
     "reports duplicate source members with their owned key path",
@@ -270,7 +270,7 @@ describe("Goose YAML 1.2 source facts", () => {
   );
   it.each([
     "value: &loop {self: *loop}\n",
-    "extensions: &loop {rea: {args: [*loop]}}\n",
+    "extensions: &loop {magnt: {args: [*loop]}}\n",
   ])(
     "refuses cyclic source aliases before producing a recursive configuration value",
     (source) => {
@@ -287,12 +287,12 @@ describe("Goose YAML 1.2 source facts", () => {
 describe("Goose extension edits", () => {
   it("retains comments, unrelated settings and exact cmd/args/envs", () => {
     const source =
-      "# config note\nprovider: fixture # provider note\nprompt: |\n  keep this long prompt and formatting\nextensions:\n  other: {cmd: peer, args: [off]} # peer note\n  rea: # registration note\n    cmd: old # executable note\n    args: # arguments note\n      - old # argument note\n    envs: # environment note\n      MODE: old # mode note\n";
+      "# config note\nprovider: fixture # provider note\nprompt: |\n  keep this long prompt and formatting\nextensions:\n  other: {cmd: peer, args: [off]} # peer note\n  magnt: # registration note\n    cmd: old # executable note\n    args: # arguments note\n      - old # argument note\n    envs: # environment note\n      MODE: old # mode note\n";
     const updated = editReaExtension(source, extension);
     expect(parseGooseConfigurationYaml(updated)).toEqual({
       provider: "fixture",
       prompt: "keep this long prompt and formatting\n",
-      extensions: { other: { cmd: "peer", args: ["off"] }, rea: extension },
+      extensions: { other: { cmd: "peer", args: ["off"] }, magnt: extension },
     });
     for (const note of [
       "config note",
@@ -314,7 +314,7 @@ describe("Goose extension edits", () => {
 
   it("moves a unique argument's comment with its value without duplicating removed annotations", () => {
     const source =
-      "extensions:\n  rea:\n    cmd: old\n    args:\n      - --mcp # protocol\n      - dropped # removed\n";
+      "extensions:\n  magnt:\n    cmd: old\n    args:\n      - --mcp # protocol\n      - dropped # removed\n";
     const updated = editReaExtension(source, {
       cmd: "new",
       args: ["", "--mcp"],
@@ -322,7 +322,7 @@ describe("Goose extension edits", () => {
     expect(updated).toMatch(/- --mcp # protocol/);
     expect(updated.split("# removed")).toHaveLength(2);
     expect(parseGooseConfigurationYaml(updated)).toEqual({
-      extensions: { rea: { cmd: "new", args: ["", "--mcp"] } },
+      extensions: { magnt: { cmd: "new", args: ["", "--mcp"] } },
     });
   });
 
@@ -330,12 +330,12 @@ describe("Goose extension edits", () => {
     "preserves surviving consumers of a replaced anchored entry: %j",
     (value) => {
       const source =
-        "defaults: &defaults {MODE: off}\nextensions:\n  rea: &server\n    cmd: old\n    args: [--old]\n    envs: *defaults\n  other: *server # independent peer\nobserver: *defaults\n";
+        "defaults: &defaults {MODE: off}\nextensions:\n  magnt: &server\n    cmd: old\n    args: [--old]\n    envs: *defaults\n  other: *server # independent peer\nobserver: *defaults\n";
       const updated = editReaExtension(source, value);
       expect(parseGooseConfigurationYaml(updated)).toEqual({
         defaults: { MODE: "off" },
         extensions: {
-          ...(value === undefined ? {} : { rea: value }),
+          ...(value === undefined ? {} : { magnt: value }),
           other: { cmd: "old", args: ["--old"], envs: { MODE: "off" } },
         },
         observer: { MODE: "off" },
@@ -350,7 +350,7 @@ describe("Goose extension edits", () => {
     const updated = editReaExtension(source, extension);
     expect(parseGooseConfigurationYaml(updated)).toEqual({
       defaults: { peer: { cmd: "old" } },
-      extensions: { peer: { cmd: "old" }, rea: extension },
+      extensions: { peer: { cmd: "old" }, magnt: extension },
     });
     expect(updated).toContain("# extension table");
   });
@@ -363,7 +363,7 @@ describe("Goose extension edits", () => {
   it("serializes fresh values with a YAML 1.2 scalar round trip", () => {
     const document = {
       provider: "off",
-      extensions: { rea: extension },
+      extensions: { magnt: extension },
       date: "2026-11-11",
       large: 9007199254740993n,
     };
@@ -466,35 +466,35 @@ describe("pinned Goose serde_yaml scalar resolution", () => {
 
 it("materializes an alias whose sibling anchor the refresh replaces", () => {
   const source =
-    "extensions:\n  rea:\n    cmd: &launcher /old/rea\n    envs: {REA_LAUNCHER: *launcher}\n";
+    "extensions:\n  magnt:\n    cmd: &launcher /old/magnt\n    envs: {MAGNT_LAUNCHER: *launcher}\n";
   const out = editReaExtension(source, {
-    cmd: "/new/rea",
-    envs: { REA_LAUNCHER: "/old/rea" },
+    cmd: "/new/magnt",
+    envs: { MAGNT_LAUNCHER: "/old/magnt" },
   });
   expect(parseGooseConfigurationYaml(out)).toMatchObject({
     extensions: {
-      rea: { cmd: "/new/rea", envs: { REA_LAUNCHER: "/old/rea" } },
+      magnt: { cmd: "/new/magnt", envs: { MAGNT_LAUNCHER: "/old/magnt" } },
     },
   });
 });
 
 it("edits a field whose key is an alias to a shared string, keeping the alias", () => {
   const source =
-    "field: &field envs\nextensions:\n  rea:\n    cmd: rea\n    *field : {A: '1'}\n";
+    "field: &field envs\nextensions:\n  magnt:\n    cmd: magnt\n    *field : {A: '1'}\n";
   const out = editReaExtension(source, {
-    cmd: "rea",
+    cmd: "magnt",
     envs: { A: "2" },
   });
   expect(out).toContain("*field");
   expect(parseGooseConfigurationYaml(out)).toMatchObject({
     field: "envs",
-    extensions: { rea: { cmd: "rea", envs: { A: "2" } } },
+    extensions: { magnt: { cmd: "magnt", envs: { A: "2" } } },
   });
 });
 
 it("keeps an anchored value with an aliased key ahead of its later aliases", () => {
   const source =
-    "field: &field envs\nextensions:\n  rea:\n    cmd: old\n    *field : &settings {A: '1'}\n    1: *settings\n    \"1\": string\n";
+    "field: &field envs\nextensions:\n  magnt:\n    cmd: old\n    *field : &settings {A: '1'}\n    1: *settings\n    \"1\": string\n";
   const out = editReaExtension(source, {
     cmd: "new",
     envs: { A: "1" },
@@ -502,6 +502,6 @@ it("keeps an anchored value with an aliased key ahead of its later aliases", () 
   });
   expect(out.indexOf("&settings")).toBeLessThan(out.indexOf("*settings"));
   expect(parseGooseConfigurationYaml(out)).toMatchObject({
-    extensions: { rea: { cmd: "new", envs: { A: "1" } } },
+    extensions: { magnt: { cmd: "new", envs: { A: "1" } } },
   });
 });

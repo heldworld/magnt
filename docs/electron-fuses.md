@@ -7,7 +7,7 @@ embedded ASAR integrity validation, and loading application code only from
 launch the app, modify fuse bytes, or use the network.
 
 ```bash
-rea inspect-electron-fuses /Applications/Example.app --json
+magnt inspect-electron-fuses /Applications/Example.app --json
 ```
 
 The CLI resolves a relative path against the caller's working directory. MCP
@@ -47,7 +47,7 @@ The inline Evidence result contains:
 - one slice entry for a thin Mach-O, PE, or ELF file, and one entry per slice of
   a universal Mach-O, with file-absolute `sentinel_offset` values. A 32-bit
   universal Mach-O can carry Apple's hidden ARM64 row immediately after the
-  declared fat-architecture table. REA reports that row as an additional slice
+  declared fat-architecture table. magnt reports that row as an additional slice
   with `hidden: true`, after the declared slices, and scans it like any other
   slice; a wide 64-bit header has no hidden row;
 - `wire_version`, `declared_length`, and ordered fuses `{ index, name, state, raw_byte }`;
@@ -65,7 +65,7 @@ version, keeps `name: null` and the raw byte.
 Check `wire_version` before using a fuse state to predict Inspector behavior.
 For example, a complete wire with fuse bytes `31 30 30 31` in hex reports
 `state: "enabled"` at index 3 for both versions 1 and 2. With version 1,
-REA names the fuse `EnableNodeCliInspectArguments` and reports the
+magnt names the fuse `EnableNodeCliInspectArguments` and reports the
 `node_cli_inspect_arguments` outcome as `honored`. With version 2, the name
 is `null` and that wire contributes no rows to `runtime_implications`.
 The `complete` flag only tells you whether the declared wire was fully read.
@@ -91,7 +91,7 @@ interior slice does not count.
 
 A wire that continues past the slice is reported as truncated, with
 only the fuse bytes that were present. Two or more sentinels in one slice are
-all reported. REA does not pick one.
+all reported. magnt does not pick one.
 
 Fuse bytes do not prove that the application enables Inspector some other way,
 for example through `app.commandLine` or a remote-debugging switch in

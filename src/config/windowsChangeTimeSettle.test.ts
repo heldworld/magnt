@@ -52,9 +52,9 @@ it("keeps today's settle defaults when the settings are unset", () => {
 it("uses valid settle overrides", () => {
   expect(
     resolveWindowsChangeTimeSettle({
-      REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "60",
-      REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "1000",
-      REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1",
+      MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "60",
+      MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "1000",
+      MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1",
     }),
   ).toEqual({
     ok: true,
@@ -68,9 +68,9 @@ it("uses valid settle overrides", () => {
     },
   });
   const startup = parseEnvironment({
-    REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "60000",
-    REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "1",
-    REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1000",
+    MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "60000",
+    MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "1",
+    MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1000",
   });
   if (!startup.ok) throw new Error("valid settle settings were rejected");
   expect(startup.ok).toBe(true);
@@ -123,9 +123,9 @@ it("applies a Windows settle override before rejecting the launch value", () => 
     },
     () => {
       const resolved = resolveWindowsChangeTimeSettle({
-        REA_WINDOWS_CHANGE_TIME_DRIFT_MS: "nope",
-        REA_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "0",
-        REA_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1001",
+        MAGNT_WINDOWS_CHANGE_TIME_DRIFT_MS: "nope",
+        MAGNT_WINDOWS_CHANGE_TIME_SETTLE_POLL_MS: "0",
+        MAGNT_WINDOWS_CHANGE_TIME_SETTLE_MAX_POLLS: "1001",
       });
       if (!resolved.ok) throw resolved.error;
       return applyWindowsChangeTimeSnapshot(resolved.value);

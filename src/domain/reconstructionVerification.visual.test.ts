@@ -19,7 +19,7 @@ import { reconstructionVerificationResultSchema } from "./reconstructionVerifica
 
 const browserProvider = {
   id: "rea-cdp-browser",
-  name: "REA Chrome DevTools Protocol observation provider",
+  name: "magnt Chrome DevTools Protocol observation provider",
   version: "2",
 } as const;
 
@@ -137,7 +137,7 @@ const comparison = (
               maximum_channel_delta: null,
               mean_absolute_channel_delta: null,
             }),
-      ...(spatial?.result ?? {}),
+      ...spatial?.result,
     },
     confidence: "derived",
     authority: "analyst-inference",

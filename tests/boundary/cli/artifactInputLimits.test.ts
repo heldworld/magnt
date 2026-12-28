@@ -55,7 +55,7 @@ exit 1
         );
       const output = await cli.run({
         arguments: [command, selected, "--json"],
-        environment: { REA_WABT_BIN_DIRECTORY: tools },
+        environment: { MAGNT_WABT_BIN_DIRECTORY: tools },
       });
       expect(output.exitCode).toBe(1);
       const refusal = z
@@ -96,7 +96,7 @@ exit 1
         });
         expect(refusal.remediation.action).toContain(adjustable.parameter);
         expect(refusal.remediation.action).toContain(adjustable.cliFlag);
-        expect(refusal.remediation.action).toContain(`rea ${command}`);
+        expect(refusal.remediation.action).toContain(`magnt ${command}`);
       }
       expect(refusal.remediation.action).not.toMatch(
         /allowance for the evidence reply/u,

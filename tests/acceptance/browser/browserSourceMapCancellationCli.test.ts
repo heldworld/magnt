@@ -25,7 +25,7 @@ processTest.skipIf(process.platform === "win32")(
     const child = processes.spawn(
       process.execPath,
       [
-        resolve("scripts/rea.mjs"),
+        resolve("scripts/magnt.mjs"),
         "analyze-web-bundle",
         browser.endpoint,
         "allowed-page",

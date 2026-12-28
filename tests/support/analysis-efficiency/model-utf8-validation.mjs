@@ -93,13 +93,13 @@ async function runMcpTask() {
   const client = new Client({ name: "model-utf8-validation", version: "1" });
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [join(values.runtime, "scripts/rea.mjs"), "mcp"],
+    args: [join(values.runtime, "scripts/magnt.mjs"), "mcp"],
     env: {
       HOME: account,
       PATH: process.env.PATH,
       NODE_OPTIONS: "--max-old-space-size=2048",
       UV_THREADPOOL_SIZE: "1",
-      REA_LOG_LEVEL: "silent",
+      MAGNT_LOG_LEVEL: "silent",
       TMPDIR: account,
     },
     stderr: "pipe",

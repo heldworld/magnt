@@ -329,7 +329,7 @@ it("checks out test sources only for fast PRs and history only for revision comp
     const context = {
       env: { ...changes.env, CI_FULL: String(full) },
       github: { event_name: event, event: { schedule } },
-      vars: { REA_CI_FULL_ON_PUSH: String(fullOnPush) },
+      vars: { MAGNT_CI_FULL_ON_PUSH: String(fullOnPush) },
     };
     const expand = (value: string) =>
       value.replace(/\$\{\{([^}]+)\}\}/gu, (_match, expression: string) =>
@@ -343,18 +343,4 @@ it("checks out test sources only for fast PRs and history only for revision comp
     expect(patterns.includes("/scripts/")).toBe(traceTests);
     expect(patterns.includes("/tests/")).toBe(traceTests);
   }
-});
-
-it("includes release PR qualification in the ordinary required CI gate", async () => {
-  const ci = await workflow("ci.yml");
-  const full = ci.jobs.changes?.env?.CI_FULL;
-  expect(full).toContain("github.event_name == 'pull_request'");
-  expect(full).toContain(
-    "github.event.pull_request.head.repo.full_name == github.repository",
-  );
-  expect(full).toContain(
-    "startsWith(github.event.pull_request.head.ref, format('release-please--branches--{0}--', github.event.pull_request.base.ref))",
-  );
-  expect(ci.jobs.required?.name).toBe("CI required");
-  expect(ci.jobs.required?.needs).toContain("static-deep");
 });

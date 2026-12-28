@@ -72,22 +72,22 @@ export const installedReaPackageEvidence = (
   return evidence.every((value) => value === "absent") ? "absent" : "unknown";
 };
 
-const REA_PACKAGE_SCRIPT = [
+const MAGNT_PACKAGE_SCRIPT = [
   PRODUCT_IDENTITY.packageName,
   "scripts",
-  "rea.mjs",
+  "magnt.mjs",
 ] as const;
-const REA_BIN_ALIAS = [".bin", PRODUCT_IDENTITY.cliBinary] as const;
+const MAGNT_BIN_ALIAS = [".bin", PRODUCT_IDENTITY.cliBinary] as const;
 
 const NPX_LAUNCHER_LAYOUTS = [
-  REA_BIN_ALIAS,
+  MAGNT_BIN_ALIAS,
   [".bin", PRODUCT_IDENTITY.packageName],
-  REA_PACKAGE_SCRIPT,
+  MAGNT_PACKAGE_SCRIPT,
 ] as const;
 
 const BUNX_POSIX_LAUNCHER_LAYOUTS = [
-  REA_PACKAGE_SCRIPT,
-  REA_BIN_ALIAS,
+  MAGNT_PACKAGE_SCRIPT,
+  MAGNT_BIN_ALIAS,
 ] as const;
 
 const launcherModules = (
@@ -119,7 +119,7 @@ const bunxReaScript = (path: string, platform: NodeJS.Platform): boolean => {
   const segments = packageRunnerSegments(path, platform);
   const modules = launcherModules(
     segments,
-    platform === "win32" ? [REA_PACKAGE_SCRIPT] : BUNX_POSIX_LAUNCHER_LAYOUTS,
+    platform === "win32" ? [MAGNT_PACKAGE_SCRIPT] : BUNX_POSIX_LAUNCHER_LAYOUTS,
   );
   if (modules === undefined) return false;
   const reference = bunxCachePackageReference(segments, modules);
@@ -142,7 +142,7 @@ const absent = (path: string): boolean => {
 };
 
 const nixBin =
-  /^(\/nix\/store\/[0-9abcdfghijklmnpqrsvwxyz]{32}-(rea-nodejs|rea-agents)-(\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?))\/bin\/(node|rea|rea-agents)$/u;
+  /^(\/nix\/store\/[0-9abcdfghijklmnpqrsvwxyz]{32}-(rea-nodejs|magnt)-(\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?))\/bin\/(node|magnt)$/u;
 
 const nixBinPath = (path: string) => {
   const match = nixBin.exec(path);
@@ -156,7 +156,7 @@ const nixProfile =
 const verifiedNixScript = (path: string, interpreter: string) => {
   const script = resolvedScript(path);
   const suffix =
-    "/lib/node_modules/" + PRODUCT_IDENTITY.packageName + "/scripts/rea.mjs";
+    "/lib/node_modules/" + PRODUCT_IDENTITY.packageName + "/scripts/magnt.mjs";
   if (!script?.endsWith(suffix)) return undefined;
   const root = script.slice(0, -suffix.length);
   const launcher = nixBinPath(join(root, "bin", PRODUCT_IDENTITY.cliBinary));

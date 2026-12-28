@@ -9,7 +9,7 @@ PHDRS
 SECTIONS
 {
   .iram0.text 0x40800000 : { *(.iram0.text) } :iram
-  .flash.text.rea.1 0x40808000 : { LONG(0x00000013) } :iram
+  .flash.text.magnt.1 0x40808000 : { LONG(0x00000013) } :iram
   .dram0.data 0x40810000 : { *(.sdata .sdata.* .data .data.* .sbss .sbss.* .bss .bss.*) } :dram
   .flash.text 0x42000020 :
   {
@@ -18,7 +18,7 @@ SECTIONS
     _text_end = ABSOLUTE(.);
     _etext = .;
   } :irom
-  .flash.text.rea 0x42000020 (NOLOAD) :
+  .flash.text.magnt 0x42000020 (NOLOAD) :
   {
     _flash_rodata_dummy_start = .;
     . = ALIGN(ALIGNOF(.flash.text)) + SIZEOF(.flash.text);

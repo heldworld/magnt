@@ -81,8 +81,8 @@ for (const scenario of ${JSON.stringify(cases)}) {
   assert.equal(text, scenario.success);
   assert.equal(errors.length, 1);
   if (deepLink) {
-    deepLink({}, "rea://selected/link");
-    assert.equal(text, "rea://selected/link");
+    deepLink({}, "magnt://selected/link");
+    assert.equal(text, "magnt://selected/link");
   }
 }
 `;

@@ -28,7 +28,7 @@ import { analysisViewResultSchema } from "../../../src/domain/analysisView/analy
 
 it("retains complete load-image facts and pages selected relocations through the advertised SDK contracts", async () => {
   const fixture = fixtureDosOverlapLoadImage();
-  const directory = await createTestTempDirectory("rea-mcp-load-summary-");
+  const directory = await createTestTempDirectory("magnt-mcp-load-summary-");
   const targetPath = join(directory, "inert.exe");
   await writeFile(targetPath, fixture.bytes);
   const harness = closedAfterTest(
@@ -139,7 +139,7 @@ it.each([
       fixture.observation.relocations.push(structuredClone(first));
     if (state === "bad-source") source.modified_sha256 = "f".repeat(64);
     if (state === "bad-mapping") mapping.sha256 = "f".repeat(64);
-    const directory = await createTestTempDirectory("rea-mcp-mz-overlap-");
+    const directory = await createTestTempDirectory("magnt-mcp-mz-overlap-");
     const targetPath = join(directory, "inert.exe");
     await writeFile(targetPath, fixture.bytes);
     const harness = closedAfterTest(

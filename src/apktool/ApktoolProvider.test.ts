@@ -49,7 +49,7 @@ const REAL_YML = [
 
 const REAL_MANIFEST = [
   '<?xml version="1.0" encoding="utf-8" standalone="no"?>',
-  '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.rea.apktool.probe">',
+  '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.magnt.apktool.probe">',
   '    <application android:label="@string/app_name" android:debuggable="true"/>',
   "</manifest>",
   "",
@@ -85,7 +85,7 @@ const writeApktoolStub = async (
 
 const providerOver = (command: string): ApktoolProvider =>
   new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: command },
+    environment: { MAGNT_APKTOOL_COMMAND: command },
   });
 
 const evidenceResult = async (
@@ -324,7 +324,7 @@ const interruptRemoval = (
   interrupt: () => void,
 ) => {
   const provider = new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: command },
+    environment: { MAGNT_APKTOOL_COMMAND: command },
     removeWorkspace: async () => {
       interrupt();
       if (denied) throw new Error("authored removal denial");
@@ -374,7 +374,7 @@ it.each([
       parameters: { path: apk.path, locales: ["de"] },
       subject: { local_path: apk.path, identity: { sha256: apk.sha256 } },
       normalized_result: {
-        metadata: { package_name: "com.rea.apktool.probe" },
+        metadata: { package_name: "com.magnt.apktool.probe" },
         manifest: `${REAL_MANIFEST}\n`,
         strings: [
           { name: "api_endpoint", value: "https://api.example.com/v1" },
@@ -485,7 +485,7 @@ it.each(
     if (stage === "inventory")
       expect(observation.normalized_result).toMatchObject({
         decoded_file_count: 1,
-        metadata: { package_name: "com.rea.apktool.probe" },
+        metadata: { package_name: "com.magnt.apktool.probe" },
       });
     await recover();
     expect(result.error.cleanupIncomplete).toBe(false);
@@ -525,9 +525,9 @@ it("decodes resources with target identity, metadata, and strings", async () => 
     version_code: "7",
     min_sdk_version: "24",
     target_sdk_version: "34",
-    package_name: "com.rea.apktool.probe",
+    package_name: "com.magnt.apktool.probe",
   });
-  expect(result.manifest).toContain('package="com.rea.apktool.probe"');
+  expect(result.manifest).toContain('package="com.magnt.apktool.probe"');
   expect(result.strings).toEqual([
     { name: "api_endpoint", value: "https://api.example.com/v1" },
     { name: "app_name", value: "ApktoolProbe" },
@@ -776,7 +776,7 @@ it("preserves literal U+FFFD in decoded XML with complete coverage", async () =>
   });
   expect(result).toMatchObject({
     manifest,
-    metadata: { package_name: "com.rea.apktool.probe" },
+    metadata: { package_name: "com.magnt.apktool.probe" },
     strings: [
       { name: "good", value: "Hello" },
       { name: "edge", value: "\uFFFD" },
@@ -880,7 +880,7 @@ it("notes a missing default strings table without strings", async () => {
 
 it("reports a missing launcher as a capability gap with recovery", async () => {
   const provider = new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: "/nonexistent/apktool" },
+    environment: { MAGNT_APKTOOL_COMMAND: "/nonexistent/apktool" },
   });
   const availability = await provider.inspectAvailability();
   expect(availability).toMatchObject({
@@ -897,7 +897,7 @@ it("reports a missing launcher as a capability gap with recovery", async () => {
     reason: "The selected apktool launcher was not found: /nonexistent/apktool",
   });
   expect(projected.remediation).toMatchObject({
-    action: expect.stringContaining("REA_APKTOOL_COMMAND") as unknown,
+    action: expect.stringContaining("MAGNT_APKTOOL_COMMAND") as unknown,
   });
 });
 
@@ -1291,43 +1291,43 @@ describe("decoded manifest package fallback", () => {
     [
       "Apktool 2 current name",
       "<manifest/>",
-      "version: 2.7.0\npackageInfo: {cur_package: com.rea.current, orig_package: com.rea.original}\n",
-      "com.rea.current",
+      "version: 2.7.0\npackageInfo: {cur_package: com.magnt.current, orig_package: com.magnt.original}\n",
+      "com.magnt.current",
     ],
     [
       "Apktool 2 original name",
       "<manifest/>",
-      "version: 2.7.0\npackageInfo: {cur_package: null, orig_package: com.rea.original}\n",
-      "com.rea.original",
+      "version: 2.7.0\npackageInfo: {cur_package: null, orig_package: com.magnt.original}\n",
+      "com.magnt.original",
     ],
     [
       "Apktool 2 quoted string",
       "<manifest/>",
-      "version: 2.7.0\npackageInfo: {cur_package: 'null', orig_package: com.rea.original}\n",
+      "version: 2.7.0\npackageInfo: {cur_package: 'null', orig_package: com.magnt.original}\n",
       "null",
     ],
     [
       "Apktool 3 resource metadata",
       "<manifest/>",
-      "version: 3.0.3\nresourcesInfo:\n  packageName: com.rea.resources\n",
-      "com.rea.resources",
+      "version: 3.0.3\nresourcesInfo:\n  packageName: com.magnt.resources\n",
+      "com.magnt.resources",
     ],
     [
       "manifest precedence",
-      '<manifest package="com.rea.manifest"/>',
-      "version: 3.0.3\nresourcesInfo:\n  packageName: com.rea.resources\n",
-      "com.rea.manifest",
+      '<manifest package="com.magnt.manifest"/>',
+      "version: 3.0.3\nresourcesInfo:\n  packageName: com.magnt.resources\n",
+      "com.magnt.manifest",
     ],
     [
       "explicitly empty manifest package",
       '<manifest package=""/>',
-      "version: 3.0.3\nresourcesInfo:\n  packageName: com.rea.resources\n",
+      "version: 3.0.3\nresourcesInfo:\n  packageName: com.magnt.resources\n",
       null,
     ],
     [
       "truncated manifest",
       "<manifest/>" + " ".repeat(512 * 1024),
-      "version: 3.0.3\nresourcesInfo:\n  packageName: com.rea.resources\n",
+      "version: 3.0.3\nresourcesInfo:\n  packageName: com.magnt.resources\n",
       null,
     ],
   ] as const)(
@@ -1358,11 +1358,11 @@ describe("truncated manifest prefixes", () => {
   it.each([
     {
       name: "a retained prefix ending after the root element",
-      manifest: `<manifest package="com.rea.large"></manifest>${" ".repeat(512 * 1024 + 1)}`,
+      manifest: `<manifest package="com.magnt.large"></manifest>${" ".repeat(512 * 1024 + 1)}`,
     },
     {
       name: "a retained prefix ending before the root element closes",
-      manifest: `<manifest package="com.rea.large">${" ".repeat(512 * 1024 + 1)}</manifest>`,
+      manifest: `<manifest package="com.magnt.large">${" ".repeat(512 * 1024 + 1)}</manifest>`,
     },
   ])("retains $name without parsing its package", async ({ manifest }) => {
     const { command, root } = await writeApktoolStub((root) =>
@@ -1395,7 +1395,7 @@ it("retains failed workspace cleanup and retries it on close", async () => {
   let attempts = 0;
   let owned: string | undefined;
   const provider = new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: command },
+    environment: { MAGNT_APKTOOL_COMMAND: command },
     removeWorkspace: async (path) => {
       owned = path;
       if (++attempts === 1) throw new Error("busy");
@@ -1434,7 +1434,7 @@ it("retains completed Evidence and live cleanup until a denied workspace removal
   let denied = true;
   let owned: string | undefined;
   const provider = new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: command },
+    environment: { MAGNT_APKTOOL_COMMAND: command },
     removeWorkspace: async (path) => {
       owned = path;
       if (denied) throw new Error("authored removal denial");
@@ -1452,7 +1452,7 @@ it("retains completed Evidence and live cleanup until a denied workspace removal
       operation: "decode_android_resources",
       subject: { local_path: apk.path, identity: { sha256: apk.sha256 } },
       normalized_result: {
-        metadata: { package_name: "com.rea.apktool.probe" },
+        metadata: { package_name: "com.magnt.apktool.probe" },
         strings: [
           { name: "api_endpoint", value: "https://api.example.com/v1" },
           { name: "app_name", value: "ApktoolProbe" },
@@ -1576,7 +1576,7 @@ it.each(["decode", "projection"] as const)(
     const controller = new AbortController();
     const provider = closedAfterTest(
       new ApktoolProvider({
-        environment: { REA_APKTOOL_COMMAND: command },
+        environment: { MAGNT_APKTOOL_COMMAND: command },
         removeWorkspace: async (path) => {
           controller.abort({ caller: "after decode refusal" });
           await rm(path, { recursive: true, force: true });
@@ -1616,7 +1616,7 @@ it.each(["decode", "projection"] as const)(
             },
             normalized_result: {
               coverage: "partial",
-              metadata: { package_name: "com.rea.apktool.probe" },
+              metadata: { package_name: "com.magnt.apktool.probe" },
               strings: [],
             },
           },
@@ -1631,7 +1631,7 @@ it("releases successful workspace peers once while retaining a denied peer for r
   let denied = true;
   const attempts = new Map<string, number>();
   const provider = new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: command },
+    environment: { MAGNT_APKTOOL_COMMAND: command },
     removeWorkspace: async (path) => {
       attempts.set(path, (attempts.get(path) ?? 0) + 1);
       deniedRoot ??= path;
@@ -1983,7 +1983,7 @@ it("reports the owned-process prerequisite as Apktool unavailability, not a prob
 it("matches the launcher variable by the selected host's environment rules", async () => {
   const stub = await writeApktoolStub(() => VERSION_BLOCK);
   const command = `/${stub.command}`;
-  const environment = { rea_apktool_command: command, PATH: "" };
+  const environment = { magnt_apktool_command: command, PATH: "" };
   const windows = new ApktoolProvider({ environment, platform: "win32" });
   onTestFinished(() => windows.close());
   expect(await windows.inspectAvailability()).toMatchObject({
@@ -2005,7 +2005,7 @@ test("reports a Windows batch launcher refusal as invalid configuration when dec
     new ApktoolProvider({
       platform: "win32",
       environment: {
-        REA_APKTOOL_COMMAND: "C:\\tools\\apk%tool%.cmd",
+        MAGNT_APKTOOL_COMMAND: "C:\\tools\\apk%tool%.cmd",
         COMSPEC: "C:\\Windows\\System32\\cmd.exe",
         SYSTEMROOT: "C:\\Windows",
       },
@@ -2025,6 +2025,6 @@ test("reports a Windows batch launcher refusal as invalid configuration when dec
   const projected = projectAnalysisError(result.error);
   expect(projected.code).toBe("configuration_invalid");
   expect(projected.message).toContain("apk%tool%");
-  expect(projected.message).toContain("REA_APKTOOL_COMMAND");
-  expect(projected.message).not.toContain("rea doctor");
+  expect(projected.message).toContain("MAGNT_APKTOOL_COMMAND");
+  expect(projected.message).not.toContain("magnt doctor");
 });

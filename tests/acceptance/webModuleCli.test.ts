@@ -33,8 +33,8 @@ cliTest(
       manifestPath = `${root}/lexical/link/../manifest.json`;
     }
     const environment = {
-      REA_LOG_LEVEL: "silent",
-      REA_BROWSER_EXECUTABLE: "relative-missing-browser",
+      MAGNT_LOG_LEVEL: "silent",
+      MAGNT_BROWSER_EXECUTABLE: "relative-missing-browser",
     };
     const cliResponse = await cli.run({
       arguments: [
@@ -178,7 +178,7 @@ cliTest(
     );
     const result = await cli.run({
       arguments: ["trace-web-module-imports", manifest, "0", "--json"],
-      environment: { REA_BROWSER_EXECUTABLE: "relative/chromium" },
+      environment: { MAGNT_BROWSER_EXECUTABLE: "relative/chromium" },
     });
     expect(result.exitCode).toBe(1);
     expect(result.json).toMatchObject({

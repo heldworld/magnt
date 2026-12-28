@@ -37,8 +37,8 @@ const admit = (
   },
 ) =>
   prepareLinuxLimiter({
-    environment: { REA_TSHARK_PRLIMIT_COMMAND: limiter },
-    configurationKey: "REA_TSHARK_PRLIMIT_COMMAND",
+    environment: { MAGNT_TSHARK_PRLIMIT_COMMAND: limiter },
+    configurationKey: "MAGNT_TSHARK_PRLIMIT_COMMAND",
     subject: "processing capture bytes",
     resources,
     probe,
@@ -98,7 +98,7 @@ it("attributes malformed limiter version output while retaining producer evidenc
     capturedOutput,
     diagnostics: {
       invalid_utf8_streams: ["stdout"],
-      configuration_key: "REA_TSHARK_PRLIMIT_COMMAND",
+      configuration_key: "MAGNT_TSHARK_PRLIMIT_COMMAND",
       configured: selected,
     },
     userMessage: expect.stringContaining("unreadable version output"),
@@ -117,7 +117,7 @@ it("pins capture ceilings through the shared prlimit prefix and keeps 300 CPU se
   };
   const prepared = await preparePcapNativeBound(
     "linux",
-    { REA_TSHARK_PRLIMIT_COMMAND: limiter },
+    { MAGNT_TSHARK_PRLIMIT_COMMAND: limiter },
     resources,
     async (_selection, args) =>
       probeResult(
@@ -149,14 +149,14 @@ it("rejects a directory before probing the selected limiter", async () => {
   await expect(
     preparePcapNativeBound(
       "linux",
-      { REA_TSHARK_PRLIMIT_COMMAND: root },
+      { MAGNT_TSHARK_PRLIMIT_COMMAND: root },
       resources,
       probe,
     ),
   ).rejects.toMatchObject({
     _tag: "AnalysisCapabilityUnavailableError",
     diagnostics: {
-      configuration_key: "REA_TSHARK_PRLIMIT_COMMAND",
+      configuration_key: "MAGNT_TSHARK_PRLIMIT_COMMAND",
       configured: root,
     },
   });
@@ -195,8 +195,8 @@ it("leaves an unclosed kernel-limit descriptor to the caller's cleanup owner", a
   });
   await expect(
     prepareLinuxLimiter({
-      environment: { REA_TSHARK_PRLIMIT_COMMAND: limiter },
-      configurationKey: "REA_TSHARK_PRLIMIT_COMMAND",
+      environment: { MAGNT_TSHARK_PRLIMIT_COMMAND: limiter },
+      configurationKey: "MAGNT_TSHARK_PRLIMIT_COMMAND",
       subject: "processing capture bytes",
       resources: {
         readLimits: () => Promise.reject(failure),
@@ -245,10 +245,10 @@ it("rejects the wrong limiter banner and retains its output", async () => {
     _tag: "AnalysisCapabilityUnavailableError",
     capturedOutput: output.capturedOutput,
     remediationAction: expect.stringMatching(
-      /REA_TSHARK_PRLIMIT_COMMAND.*\/usr\/bin\/prlimit.*absolute.*executable.*util-linux prlimit/iu,
+      /MAGNT_TSHARK_PRLIMIT_COMMAND.*\/usr\/bin\/prlimit.*absolute.*executable.*util-linux prlimit/iu,
     ) as unknown,
     diagnostics: {
-      configuration_key: "REA_TSHARK_PRLIMIT_COMMAND",
+      configuration_key: "MAGNT_TSHARK_PRLIMIT_COMMAND",
       configured: selected,
     },
   });

@@ -51,7 +51,7 @@ export async function verifyGhidraProjectIdentity({ target, entrypoint, env }) {
 public class ClearImportDigest extends GhidraScript {
   @Override public void run() {
     currentProgram.setExecutableSHA256(null);
-    println("REA_DIGEST_AFTER=" + currentProgram.getExecutableSHA256());
+    println("MAGNT_DIGEST_AFTER=" + currentProgram.getExecutableSHA256());
   }
 }\n`,
     );
@@ -75,7 +75,7 @@ public class ClearImportDigest extends GhidraScript {
       ],
       { env: fixtureEnv, timeout: 180000, maxBuffer: 8 * 1024 * 1024 },
     );
-    assert.match(cleared.stdout, /REA_DIGEST_AFTER=unknown/u);
+    assert.match(cleared.stdout, /MAGNT_DIGEST_AFTER=unknown/u);
     const before = await snapshotGhidraProjectFiles([
       known,
       unknown,
@@ -85,13 +85,13 @@ public class ClearImportDigest extends GhidraScript {
 
     const knownEnv = {
       ...env,
-      REA_GHIDRA_PROJECT_PATH: known,
-      REA_GHIDRA_PROGRAM_NAME: program,
+      MAGNT_GHIDRA_PROJECT_PATH: known,
+      MAGNT_GHIDRA_PROGRAM_NAME: program,
     };
     const unknownEnv = {
       ...env,
-      REA_GHIDRA_PROJECT_PATH: unknown,
-      REA_GHIDRA_PROGRAM_NAME: program,
+      MAGNT_GHIDRA_PROJECT_PATH: unknown,
+      MAGNT_GHIDRA_PROGRAM_NAME: program,
     };
     const mismatch = await selectedProjectMcp({
       entrypoint,

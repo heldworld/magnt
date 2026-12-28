@@ -132,9 +132,9 @@ const projects = TEST_PROJECTS.map((project) => {
 });
 
 const sequencer =
-  process.env.REA_CI_WINDOWS_CURATED === "1"
+  process.env.MAGNT_CI_WINDOWS_CURATED === "1"
     ? WindowsCuratedSequencer
-    : process.env.REA_CI_TEST_HISTORY_DIRECTORY
+    : process.env.MAGNT_CI_TEST_HISTORY_DIRECTORY
       ? CiTestSequencer
       : undefined;
 
@@ -143,8 +143,8 @@ export default defineConfig({
     fsModuleCachePath: join(import.meta.dirname, ".cache", "vitest"),
     env: {
       TMPDIR: CANONICAL_TEMPORARY_DIRECTORY,
-      REA_AGENT_RESULT_BUDGET_BYTES: String(10 * 1024 * 1024),
-      REA_CLI_RETAINED_EVIDENCE_BYTES: "0",
+      MAGNT_AGENT_RESULT_BUDGET_BYTES: String(10 * 1024 * 1024),
+      MAGNT_CLI_RETAINED_EVIDENCE_BYTES: "0",
     },
     maxWorkers: MAX_TEST_WORKERS,
     projects,

@@ -51,7 +51,7 @@ const parent = (): AnalysisViewParent => {
       sha256: report.artifact.sha256,
       format: "file",
     },
-    { id: "rea-nuget-nupkg", name: "REA NuGet package reader", version: "1" },
+    { id: "rea-nuget-nupkg", name: "magnt NuGet package reader", version: "1" },
     {
       operation: "inspect_nuget_nupkg",
       parameters: {},

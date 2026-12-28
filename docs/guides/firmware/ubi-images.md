@@ -15,9 +15,9 @@ not match, or whose version is not 1, is refused rather than read as a
 container.
 
 ```sh
-rea inspect-artifact ./nand.ubi --detail summary \
+magnt inspect-artifact ./nand.ubi --detail summary \
   --evidence_output nand.evidence.json --json
-rea extract-artifact ./nand.ubi --json
+magnt extract-artifact ./nand.ubi --json
 ```
 
 With MCP, `open_binary` then `inspect_artifact` with `detail: "summary"`
@@ -62,13 +62,13 @@ only the VID header is corrupt, the valid EC header still counts toward the
 erase counter range and the `image_seq` agreement check.
 
 A free PEB should be erased from its VID header to its end. When one holds
-other bytes after the erased VID header, REA still counts it as free, as Linux
+other bytes after the erased VID header, magnt still counts it as free, as Linux
 UBI does. The limitations then name how many free PEBs hold such bytes and the
 offset of the first of these PEBs, and inventory and extraction coverage are
 unknown. In a raw NAND dump read without error correction, a few flipped bits
 can cause this.
 
-After a static payload, REA accepts zero padding followed by erased bytes
+After a static payload, magnt accepts zero padding followed by erased bytes
 (`0xFF`). Either part can be empty. The reserved alignment padding
 (`data_pad`) at the end of a static or dynamic block must be erased.
 Unexpected bytes make inventory and extraction coverage unknown. The
@@ -126,7 +126,7 @@ copies are counted as stale. Two copies with the same `sqnum` refuse the
 image, as in Linux UBI, since neither is newer. A newer wear-leveling
 copy (`copy_flag` set) wins only when its data matches its VID `data_crc`.
 If it fails that check and the older block is also a wear-leveling copy,
-the older copy must pass its own check before REA can use it.
+the older copy must pass its own check before magnt can use it.
 
 A static volume holds LEBs `0` to
 `used_ebs - 1`, each contributing its VID `data_size` bytes, so the last LEB
@@ -172,7 +172,7 @@ Sorting by physical offset would reverse the two blocks.
 ### Missing or inconsistent blocks
 
 A missing LEB inside that range refuses the volume with a named limitation
-and `hash_status: unavailable`; REA does not fill the gap with `0xFF` or
+and `hash_status: unavailable`; magnt does not fill the gap with `0xFF` or
 zero bytes. A static volume whose LEBs disagree on `used_ebs`, declare a
 `used_ebs` of 0 while mapped, declare more
 data than a LEB holds, or hold less than a full usable LEB before the last
@@ -187,13 +187,13 @@ a volume table record, and LEB numbers outside their volume, are counted in
 
 For example, if `volumes/rootfs` is missing LEB 1 between LEBs 0 and 2,
 a full extraction reports `details.reason: "unavailable"`. To recover an
-intact `volumes/config`, run `rea inspect-artifact ./nand.ubi --detail complete --json`.
+intact `volumes/config`, run `magnt inspect-artifact ./nand.ubi --detail complete --json`.
 In the `inventory_artifact` substep, find the occurrence with that logical
 path and `hash_status: "verified"`. Substitute its `occurrence_id` below
 and choose a fresh output directory.
 
 ```sh
-rea extract-artifact ./nand.ubi --occurrence-id occ_EXAMPLE --output-root /absolute/config-only --json
+magnt extract-artifact ./nand.ubi --occurrence-id occ_EXAMPLE --output-root /absolute/config-only --json
 ```
 
 Other VID `data_crc` values are not verified (`data_crc_verified: false`).
@@ -212,7 +212,7 @@ with another copy, then the two volume table copies. It admits at most
 1,048,576) and 128 volumes. Exceeding either `artifact_limits.ubi_image`
 allowance refuses the image with `details.reader_limit` naming that parameter;
 within its maximum (`can_increase: true`), raise it on the next call to retry
-without restarting REA. Volume bytes are
+without restarting magnt. Volume bytes are
 streamed from their LEB ranges when a member is opened, not buffered during
 inventory.
 

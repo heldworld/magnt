@@ -23,7 +23,7 @@ export const recoveryFixture = async (
     args: readonly string[];
   }[] = [];
   const provider = createJavaScriptRecoveryProvider(
-    { ...process.env, ...environment, REA_WAKARU_COMMAND: command },
+    { ...process.env, ...environment, MAGNT_WAKARU_COMMAND: command },
     async (options) => {
       if (!options.arguments.includes("--")) {
         const probe = await spawnOwnedProviderProcess(options);
@@ -45,10 +45,10 @@ export const recoveryFixture = async (
         ],
         env: {
           ...options.env,
-          REA_RECOVERY_FIXTURE_MODE: mode,
-          REA_RECOVERY_ORIGINAL_PATH: path,
-          REA_RECOVERY_ADDITIONAL_PATH: join(root, "chunk.js"),
-          REA_RECOVERY_ENGINE_PATH: command,
+          MAGNT_RECOVERY_FIXTURE_MODE: mode,
+          MAGNT_RECOVERY_ORIGINAL_PATH: path,
+          MAGNT_RECOVERY_ADDITIONAL_PATH: join(root, "chunk.js"),
+          MAGNT_RECOVERY_ENGINE_PATH: command,
         },
       });
       launches.push({

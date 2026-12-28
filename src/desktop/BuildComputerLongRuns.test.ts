@@ -5,7 +5,7 @@ import { ProviderCleanupError } from "../domain/providerCleanupError.js";
 import { BuildComputerLongRuns } from "./BuildComputerLongRuns.js";
 
 const RETAINED_JOB = expect.stringMatching(
-  /^\.rea-build\/jobs\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u,
+  /^\.magnt-build\/jobs\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u,
 );
 const STOPPED = { finished: true, exit_code: 130, stdout_bytes: 0 };
 const HELD_STDERR =
@@ -51,8 +51,8 @@ const supervisedRuns = (replies: {
   });
   const run = (signal = new AbortController().signal, timeoutS = 7080) =>
     owner.run(["export-desktop-application"], {
-      work: ".rea-build",
-      stdout: ".rea-build/output.json",
+      work: ".magnt-build",
+      stdout: ".magnt-build/output.json",
       files: {},
       timeoutS,
       signal,

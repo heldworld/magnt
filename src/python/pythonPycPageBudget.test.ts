@@ -35,17 +35,15 @@ it("continues filtered pythonPyc rows within the retained view byte budget", () 
       {
         evidenceId: `ev_${digest}`,
         operation: "inspect_python_pyc",
-        predicateType: "https://morluto.com/rea/analysis/v1",
+        predicateType: "https://example.com/magnt/analysis/v1",
         normalizedResult: report,
         limitations: [],
       },
       analysisViewRequestSchema.parse({
-        ...{
-          kind: "python-pyc",
-          collection: "code_objects",
-          fields: ["name"],
-          names: [name],
-        },
+        kind: "python-pyc",
+        collection: "code_objects",
+        fields: ["name"],
+        names: [name],
         offset,
         limit: count,
       }),
@@ -101,7 +99,7 @@ it("preserves an oversized parsed code object and continues in source order", ()
   const parent = {
     evidenceId: `ev_${digest}`,
     operation: "inspect_python_pyc",
-    predicateType: "https://morluto.com/rea/analysis/v1",
+    predicateType: "https://example.com/magnt/analysis/v1",
     normalizedResult: report,
     limitations: [],
   };

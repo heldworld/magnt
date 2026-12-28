@@ -61,11 +61,11 @@ export const createVerifierRun = (options = {}) => {
       parent_pid: process.ppid,
     });
     const inherited = options.inheritProcessRunId
-      ? process.env.REA_PROCESS_RUN_ID
+      ? process.env.MAGNT_PROCESS_RUN_ID
       : undefined;
     activeVerifierRun = { report, processRunId: inherited || report.run_id };
   }
-  process.env.REA_PROCESS_RUN_ID = activeVerifierRun.processRunId;
+  process.env.MAGNT_PROCESS_RUN_ID = activeVerifierRun.processRunId;
   return activeVerifierRun.report;
 };
 
@@ -475,8 +475,8 @@ const processRunId = async (pid) => {
     const environment = await readFile(`/proc/${String(pid)}/environ`, "utf8");
     return environment
       .split("\0")
-      .find((entry) => entry.startsWith("REA_PROCESS_RUN_ID="))
-      ?.slice("REA_PROCESS_RUN_ID=".length);
+      .find((entry) => entry.startsWith("MAGNT_PROCESS_RUN_ID="))
+      ?.slice("MAGNT_PROCESS_RUN_ID=".length);
   }
   const child = spawn("ps", ["eww", "-p", String(pid)], {
     stdio: ["ignore", "pipe", "ignore"],
@@ -489,7 +489,7 @@ const processRunId = async (pid) => {
     child.once("close", resolve);
   });
   if (code !== 0) throw new Error("process environment unavailable");
-  return /(?:^|\s)REA_PROCESS_RUN_ID=([^\s]*)/u.exec(
+  return /(?:^|\s)MAGNT_PROCESS_RUN_ID=([^\s]*)/u.exec(
     Buffer.concat(stdout).toString("utf8"),
   )?.[1];
 };

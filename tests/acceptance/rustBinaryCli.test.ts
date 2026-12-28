@@ -204,7 +204,7 @@ cliTest(
     let opened = 0;
     fs.promises.open = async (...args) => {
       const file = await open(...args);
-      if (String(args[0]) !== process.env.REA_TEST_SELECTED_FILE) return file;
+      if (String(args[0]) !== process.env.MAGNT_TEST_SELECTED_FILE) return file;
       const handleId = opened++;
       events.push({ stage: 'opened', handleId });
       const close = file.close.bind(file);
@@ -213,7 +213,7 @@ cliTest(
         if (!denied) {
           denied = true;
           events.push({ stage: 'denied', handleId, open: file.fd >= 0 });
-          fs.writeFileSync(process.env.REA_TEST_CLOSE_EVENTS, JSON.stringify(events));
+          fs.writeFileSync(process.env.MAGNT_TEST_CLOSE_EVENTS, JSON.stringify(events));
           throw new Error('controlled Rust descriptor close failure');
         }
         await close();
@@ -222,7 +222,7 @@ cliTest(
         if (!releaseObserved) {
           releaseObserved = true;
           events.push({ stage: 'released', handleId, fd: file.fd });
-          fs.writeFileSync(process.env.REA_TEST_CLOSE_EVENTS, JSON.stringify(events));
+          fs.writeFileSync(process.env.MAGNT_TEST_CLOSE_EVENTS, JSON.stringify(events));
         }
       };
       return file;
@@ -234,8 +234,8 @@ cliTest(
       arguments: ["inspect-rust-binary", path, "--json"],
       environment: {
         NODE_OPTIONS: `--import=${pathToFileURL(preload).href}`,
-        REA_TEST_SELECTED_FILE: path,
-        REA_TEST_CLOSE_EVENTS: marker,
+        MAGNT_TEST_SELECTED_FILE: path,
+        MAGNT_TEST_CLOSE_EVENTS: marker,
       },
     });
     expect(result.exitCode, result.stdout + result.stderr).toBe(1);
@@ -463,7 +463,7 @@ cliTest(
     const cliRecovery = (result.json as { remediation?: { action?: string } })
       .remediation?.action;
     expect(cliRecovery).toContain("--max-wasm-sections");
-    expect(cliRecovery).toContain("rea inspect-rust-binary");
+    expect(cliRecovery).toContain("magnt inspect-rust-binary");
     const admitted = await cli.run({
       arguments: [
         "inspect-rust-binary",

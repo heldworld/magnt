@@ -18,11 +18,11 @@ import { unknownTarget } from "./targetIdentity.js";
 const FAILURE_EVIDENCE = {
   mcp: {
     operation: "mcp_tool_error",
-    provider: { id: "rea-mcp", name: "REA MCP delivery", version: "1" },
+    provider: { id: "magnt-mcp", name: "magnt MCP delivery", version: "1" },
   },
   cli: {
     operation: "cli_command_error",
-    provider: { id: "rea-cli", name: "REA CLI delivery", version: "1" },
+    provider: { id: "rea-cli", name: "magnt CLI delivery", version: "1" },
   },
 } as const;
 

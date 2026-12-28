@@ -37,14 +37,14 @@ export async function verifyAndroidFailureRecovery({
   const jlinkName = process.platform === "win32" ? "jlink.exe" : "jlink";
   await withVerifierFixture(rootFixture, async () => {
     const withoutJar = { ...environment };
-    delete withoutJar.REA_JADX_MCP_JAR;
+    delete withoutJar.MAGNT_JADX_MCP_JAR;
     await verifyAndroidReadiness({
       fixture: rootFixture,
       entrypoint,
       environment: withoutJar,
       repository,
       available: false,
-      remediation: /REA_JADX_MCP_JAR/u,
+      remediation: /MAGNT_JADX_MCP_JAR/u,
     });
     let jlink;
     for (const candidate of isAbsolute(java)
@@ -128,13 +128,13 @@ export async function verifyAndroidFailureRecovery({
       },
       {
         label: "invalid engine archive with a working JDK",
-        env: { ...environment, REA_JADX_MCP_JAR: invalidJar },
-        observation: "Cannot inspect REA_JADX_MCP_JAR",
+        env: { ...environment, MAGNT_JADX_MCP_JAR: invalidJar },
+        observation: "Cannot inspect MAGNT_JADX_MCP_JAR",
         diagnostics: {
           failure_kind: "jar",
           failure_code: "version_unresolved",
         },
-        message: /REA_JADX_MCP_JAR/u,
+        message: /MAGNT_JADX_MCP_JAR/u,
         remediation: /jadx-headless-mcp/u,
         forbiddenGuidance: /Select a full JDK/u,
       },
@@ -195,7 +195,7 @@ export async function verifyAndroidFailureRecovery({
       assert.match(failure.remediation.action, scenario.remediation);
       if (scenario.forbiddenGuidance)
         assert.doesNotMatch(failure.message, scenario.forbiddenGuidance);
-      assert.doesNotMatch(JSON.stringify(failure), /rea doctor/u);
+      assert.doesNotMatch(JSON.stringify(failure), /magnt doctor/u);
       await verifyAndroidReadiness({
         fixture: rootFixture,
         entrypoint,
@@ -258,7 +258,7 @@ export async function verifyAndroidFailureRecovery({
           requireMcpToolError(response).details.issues[0].message,
           /search_android_classes/u,
         );
-        assert.doesNotMatch(JSON.stringify(response), /rea doctor/u);
+        assert.doesNotMatch(JSON.stringify(response), /magnt doctor/u);
         console.log(`PASS MCP selector correction: ${name}`);
       }
       const method = await client.callTool(

@@ -62,25 +62,25 @@ const nested = (facts) => ({
   segments: facts.segments.map((segment) => ({ format_metadata: segment })),
 });
 
-const appFacts = (rea, label) => {
-  const row = rea.inventory.occurrences.find(
+const appFacts = (magnt, label) => {
+  const row = magnt.inventory.occurrences.find(
     ({ format_metadata: metadata }) =>
       metadata?.kind === "esp-flash-partition" && metadata.label === label,
   );
-  return rea.root.apps.find(
+  return magnt.root.apps.find(
     ({ partition_index: index }) => index === row?.format_metadata.index,
   )?.facts;
 };
 
-const assertTableAgrees = async (name, rea, extraction) => {
+const assertTableAgrees = async (name, magnt, extraction) => {
   const decoded = await decodeTable(
     join(extraction.output_root, "partition-table.bin"),
   );
   const declared = [
-    ...rea.inventory.occurrences
+    ...magnt.inventory.occurrences
       .filter(({ format_metadata: m }) => m?.kind === "esp-flash-partition")
       .map(({ format_metadata: m }) => m),
-    ...rea.root.partitions_outside_dump,
+    ...magnt.root.partitions_outside_dump,
   ].sort((left, right) => left.index - right.index);
   assert.deepEqual(
     declared.map((p) => ({
@@ -97,7 +97,7 @@ const assertTableAgrees = async (name, rea, extraction) => {
   );
 };
 
-const assertExtraction = async (name, file, rea, flags = []) => {
+const assertExtraction = async (name, file, magnt, flags = []) => {
   const bytes = await readFile(file);
   const extraction = await extract(file, workspace, flags);
   assert.equal(extraction.containment_verified, true, name);
@@ -106,7 +106,7 @@ const assertExtraction = async (name, file, rea, flags = []) => {
     sha256(bytes),
     `${name} source`,
   );
-  const rows = rea.inventory.occurrences.filter(
+  const rows = magnt.inventory.occurrences.filter(
     ({ logical_path }) => logical_path !== ".",
   );
   assert.equal(extraction.artifacts.length, rows.length, `${name} entries`);
@@ -157,10 +157,10 @@ const build = async () => {
   ]);
 };
 
-const assertOtaAgrees = async (name, file, rea) => {
+const assertOtaAgrees = async (name, file, magnt) => {
   const records = await readOtadata(file, 0, 0x8000);
   assert.deepEqual(
-    rea.root.otadata.records.map(({ ota_seq: seq, crc }) => ({ seq, crc })),
+    magnt.root.otadata.records.map(({ ota_seq: seq, crc }) => ({ seq, crc })),
     records,
     `${name} otadata`,
   );
@@ -180,28 +180,28 @@ const defaultLayout = async (report) => {
     padTo("1MB"),
   );
   await otatool(file, 0, ["switch_ota_partition", "--slot", "0"]);
-  const rea = await inspect(file);
-  assert.equal(rea.inventory.manifest.root_format, "esp-flash-image");
-  assert.equal(rea.inventory.coverage.status, "complete");
-  assert.deepEqual(rea.root.undescribed, []);
-  assert.equal(rea.root.partition_table.method, "default");
-  assert.equal(rea.root.partition_table.md5.status, "valid");
+  const magnt = await inspect(file);
+  assert.equal(magnt.inventory.manifest.root_format, "esp-flash-image");
+  assert.equal(magnt.inventory.coverage.status, "complete");
+  assert.deepEqual(magnt.root.undescribed, []);
+  assert.equal(magnt.root.partition_table.method, "default");
+  assert.equal(magnt.root.partition_table.md5.status, "valid");
   assertAgrees(
     "c3 bootloader",
     await imageInfo(path("boot.bin")),
-    nested(rea.root.bootloader.facts),
+    nested(magnt.root.bootloader.facts),
   );
   const appOracle = await imageInfo(path("app.bin"));
   for (const label of ["factory", "ota_0"])
-    assertAgrees(`c3 ${label}`, appOracle, nested(appFacts(rea, label)));
-  assert.equal(appFacts(rea, "ota_1").status, "erased");
-  await assertOtaAgrees("c3 slot 0", file, rea);
+    assertAgrees(`c3 ${label}`, appOracle, nested(appFacts(magnt, label)));
+  assert.equal(appFacts(magnt, "ota_1").status, "erased");
+  await assertOtaAgrees("c3 slot 0", file, magnt);
   assert.deepEqual(
-    [rea.root.boot_selection.slot, rea.root.boot_selection.basis],
+    [magnt.root.boot_selection.slot, magnt.root.boot_selection.basis],
     [0, "otadata"],
   );
-  const extraction = await assertExtraction("c3", file, rea);
-  await assertTableAgrees("c3", rea, extraction);
+  const extraction = await assertExtraction("c3", file, magnt);
+  await assertTableAgrees("c3", magnt, extraction);
   await otatool(file, 0, ["switch_ota_partition", "--slot", "1"]);
   const switched = await inspect(file);
   await assertOtaAgrees("c3 slot 1", file, switched);
@@ -239,25 +239,25 @@ const primaryEntries = async (report) => {
     ],
     padTo("1MB"),
   );
-  const rea = await inspect(file);
-  assert.equal(rea.inventory.coverage.status, "complete");
+  const magnt = await inspect(file);
+  assert.equal(magnt.inventory.coverage.status, "complete");
   assert.deepEqual(
-    rea.inventory.limitations.filter((text) =>
+    magnt.inventory.limitations.filter((text) =>
       /overlaps|before the end of the partition table/u.test(text),
     ),
     [],
     "primary entries are not misplaced",
   );
-  const extraction = await assertExtraction("primary", file, rea);
-  await assertTableAgrees("primary", rea, extraction);
-  const factory = rea.inventory.occurrences.find(
+  const extraction = await assertExtraction("primary", file, magnt);
+  await assertTableAgrees("primary", magnt, extraction);
+  const factory = magnt.inventory.occurrences.find(
     ({ format_metadata: m }) => m?.label === "factory",
   );
   assert.deepEqual(
     [
-      rea.root.otadata,
-      rea.root.boot_selection.basis,
-      rea.root.boot_selection.partition_index,
+      magnt.root.otadata,
+      magnt.root.boot_selection.basis,
+      magnt.root.boot_selection.partition_index,
     ],
     [null, "no-otadata", factory?.format_metadata.index],
   );
@@ -316,15 +316,15 @@ const esp32Origin = async (report) => {
   ];
   const whole = path("esp32.bin");
   await mergeBin("esp32", whole, parts, padTo("1MB"));
-  const rea = await inspect(whole);
+  const magnt = await inspect(whole);
   assert.deepEqual(
-    [rea.root.chip.target, rea.root.bootloader.flash_address],
+    [magnt.root.chip.target, magnt.root.bootloader.flash_address],
     ["esp32", 0x1000],
   );
   assertAgrees(
     "esp32 factory",
     await imageInfo(path("app32.bin")),
-    nested(appFacts(rea, "factory")),
+    nested(appFacts(magnt, "factory")),
   );
   const partial = path("esp32-from-0x1000.bin");
   await mergeBin("esp32", partial, parts, ["--target-offset", "0x1000"]);
@@ -362,9 +362,9 @@ const damaged = async (report) => {
   const corrupt = Buffer.from(bytes);
   corrupt[0x1_0000 + 0x18 + 8] ^= 0x01;
   await writeFile(path("corrupt.bin"), corrupt);
-  const rea = await inspect(path("corrupt.bin"));
-  assert.equal(appFacts(rea, "factory").image.checksum.status, "invalid");
-  assert.equal(appFacts(rea, "ota_0").image.checksum.status, "valid");
+  const magnt = await inspect(path("corrupt.bin"));
+  assert.equal(appFacts(magnt, "factory").image.checksum.status, "invalid");
+  assert.equal(appFacts(magnt, "ota_0").image.checksum.status, "valid");
   await writeFile(path("truncated.bin"), bytes.subarray(0, 0x4_0000));
   const cut = await inspect(path("truncated.bin"));
   assert.equal(cut.inventory.coverage.status, "complete");

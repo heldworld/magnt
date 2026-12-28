@@ -130,7 +130,7 @@ it("detects key files by the state view's rule rather than a name or any group h
   );
 });
 
-it("keeps JSON Lines holding a number it cannot read exactly as text, as REA does", async () => {
+it("keeps JSON Lines holding a number it cannot read exactly as text, as magnt does", async () => {
   const lines = '{"id":9007199254740993}\n{"id":2}\n';
   const files = [
     ["events.jsonl", lines],
@@ -583,7 +583,7 @@ for text in json.load(sys.stdin):
     .map((line) => JSON.parse(line) as { view: unknown; error?: string });
 };
 
-it("refuses the JSON numbers REA's state view refuses, as JSON with an error rather than an infinity", async () => {
+it("refuses the JSON numbers magnt's state view refuses, as JSON with an error rather than an infinity", async () => {
   const texts = [
     '{"a": 1e999}',
     '{"a": -1e999}',
@@ -629,7 +629,7 @@ for name, text in json.load(sys.stdin):
     .trim()
     .split("\n")
     .map((line) => JSON.parse(line) as unknown);
-  const rea = files.map(([name, text]) => {
+  const magnt = files.map(([name, text]) => {
     const bytes = new TextEncoder().encode(text);
     const format = detectStateFormat(name, bytes, policy);
     if (format !== "text" && format !== "json" && format !== "keyfile")
@@ -639,7 +639,7 @@ for name, text in json.load(sys.stdin):
       ? { format, view: read.value, error: null }
       : { format, view: null, error: read.error };
   });
-  return { python, rea };
+  return { python, magnt };
 };
 
 it("retains the same bounded text prefix and complete count in both readers", async () => {
@@ -651,8 +651,8 @@ it("retains the same bounded text prefix and complete count in both readers", as
     ["many.txt", "event\r\n".repeat(20_000) + "last\r"],
   ] as const;
   const views = await textViews(files, desktopViewPolicy({ text_lines: 2 }));
-  expect(views.python).toEqual(views.rea);
-  expect(views.rea.map((view) => view.view)).toEqual([
+  expect(views.python).toEqual(views.magnt);
+  expect(views.magnt.map((view) => view.view)).toEqual([
     { lines: [], line_count: 0, truncated: false },
     { lines: [""], line_count: 1, truncated: false },
     { lines: ["one", "two"], line_count: 3, truncated: true },
@@ -674,23 +674,23 @@ it("applies the selected desktop view budgets equally in TypeScript and emitted 
     files,
     desktopViewPolicy({ text_lines: 2, parsed_bytes: 4 }),
   );
-  expect(limited.python).toEqual(limited.rea);
-  expect(limited.rea[0]?.view).toMatchObject({
+  expect(limited.python).toEqual(limited.magnt);
+  expect(limited.magnt[0]?.view).toMatchObject({
     lines: ["one", "two"],
     truncated: true,
     line_count: 3,
   });
-  expect(limited.rea[1]?.error).toContain("limit for JSON");
+  expect(limited.magnt[1]?.error).toContain("limit for JSON");
   const recovered = await textViews(
     files,
     desktopViewPolicy({ text_lines: 3, parsed_bytes: 64 }),
   );
-  expect(recovered.python).toEqual(recovered.rea);
-  expect(recovered.rea[0]?.view).toMatchObject({
+  expect(recovered.python).toEqual(recovered.magnt);
+  expect(recovered.magnt[0]?.view).toMatchObject({
     lines: ["one", "two", "three"],
     truncated: false,
   });
-  expect(recovered.rea[1]).toEqual({
+  expect(recovered.magnt[1]).toEqual({
     format: "json",
     view: { key: "value" },
     error: null,
@@ -747,7 +747,7 @@ with tempfile.TemporaryDirectory() as root:
   expect(result.grown_bytes).toBe(20000);
 });
 
-it("reads text nested past Python's recursion limit as JSON only when all of it is, as REA does", async () => {
+it("reads text nested past Python's recursion limit as JSON only when all of it is, as magnt does", async () => {
   const brackets = (open: number, close: number) =>
     `${"[".repeat(open)}${"]".repeat(close)}`;
   const files = [
@@ -757,10 +757,10 @@ it("reads text nested past Python's recursion limit as JSON only when all of it 
     ["deep.json", `${brackets(1100, 1100)} x`],
   ] as const;
 
-  const { python, rea } = await textViews(files);
+  const { python, magnt } = await textViews(files);
 
-  expect(python).toEqual(rea);
-  expect(rea.map(({ format, error }) => [format, error])).toEqual([
+  expect(python).toEqual(magnt);
+  expect(magnt.map(({ format, error }) => [format, error])).toEqual([
     ["text", null],
     ["text", null],
     ["json", "nested deeper than the 500 levels a JSON view keeps"],
@@ -768,7 +768,7 @@ it("reads text nested past Python's recursion limit as JSON only when all of it 
   ]);
 });
 
-it("refuses JSON and key files over 4 MiB as REA does, telling JSON apart from text without parsing it", async () => {
+it("refuses JSON and key files over 4 MiB as magnt does, telling JSON apart from text without parsing it", async () => {
   const objects = `[{}${",{}".repeat(1_400_000)}]`;
   const files = [
     ["objects.json", objects],
@@ -777,11 +777,11 @@ it("refuses JSON and key files over 4 MiB as REA does, telling JSON apart from t
     ["log", `[0] ${"x".repeat(4_200_000)}`],
   ] as const;
 
-  const { python, rea } = await textViews(files);
+  const { python, magnt } = await textViews(files);
 
-  expect(python).toEqual(rea);
+  expect(python).toEqual(magnt);
   const refused = "larger than the 4 MiB limit for JSON and key file views";
-  expect(rea.map(({ format, error }) => [format, error])).toEqual([
+  expect(magnt.map(({ format, error }) => [format, error])).toEqual([
     ["json", refused],
     ["text", null],
     ["keyfile", refused],
@@ -789,7 +789,7 @@ it("refuses JSON and key files over 4 MiB as REA does, telling JSON apart from t
   ]);
 });
 
-it("checks text for JSON the way REA does, token by token, without parsing it", async () => {
+it("checks text for JSON the way magnt does, token by token, without parsing it", async () => {
   const [bom, nbsp, lineSeparator] = [0xfeff, 0xa0, 0x2028].map((code) =>
     String.fromCharCode(code),
   );
@@ -924,8 +924,8 @@ it("agrees on keyfile whitespace in both state readers", async () => {
       error: null,
     },
   ];
-  const { python, rea } = await textViews(files);
-  expect(rea).toEqual(expected);
+  const { python, magnt } = await textViews(files);
+  expect(magnt).toEqual(expected);
   expect(python).toEqual(expected);
 });
 

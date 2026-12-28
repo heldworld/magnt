@@ -83,7 +83,7 @@ const registerSetupCommand = (
         .boolean()
         .default(false)
         .describe(
-          "Prepare this host for desktop builds: pack REA's build-computer runtime and record the build settings in the selected registrations",
+          "Prepare this host for desktop builds: pack magnt's build-computer runtime and record the build settings in the selected registrations",
         ),
       installAgentenv: z
         .boolean()
@@ -169,7 +169,7 @@ const registerDoctorCommand = (
   savedDefaults: ReadonlySet<string> | undefined,
 ): void => {
   registerCliCommand(cli, CLI_COMMANDS.doctor, {
-    description: "Check whether REA is ready",
+    description: "Check whether magnt is ready",
     options: z.object({
       target: localPathStringSchema
         .optional()
@@ -187,7 +187,7 @@ const registerDoctorCommand = (
       skill: z
         .boolean()
         .optional()
-        .describe("Require the installed REA skill identity to be aligned"),
+        .describe("Require the installed magnt skill identity to be aligned"),
     }),
     run: ({ options }) =>
       withCommandCancellation((signal) =>
@@ -223,7 +223,7 @@ const registerMaintenanceCommands = (
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
   registerCliCommand(cli, CLI_COMMANDS.uninstall, {
-    description: "Remove REA-owned agent configuration and skill files",
+    description: "Remove magnt-owned agent configuration and skill files",
     options: z.object({
       project: localPathStringSchema
         .optional()
@@ -233,7 +233,7 @@ const registerMaintenanceCommands = (
       purgeData: z
         .boolean()
         .default(false)
-        .describe("Also remove REA caches and state"),
+        .describe("Also remove magnt caches and state"),
     }),
     run: ({ options }) =>
       logCliCommand(
@@ -263,7 +263,7 @@ const registerMaintenanceCommands = (
   });
   registerCliCommand(cli, CLI_COMMANDS.update, {
     description:
-      "Update this REA installation and verify the installed release",
+      "Update this magnt installation and verify the installed release",
     reportFormats: CLI_REPORT_WITH_TABLES_FORMATS,
     run: ({ structuredOutput }) =>
       logCliCommand(

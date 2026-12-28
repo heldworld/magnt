@@ -274,7 +274,7 @@ describe("the reader runner's command and answer", () => {
 
   it("refuses an answer that is not the runner's", () => {
     expect(() => readerAnswerView("Traceback (most recent call last)")).toThrow(
-      "REA's reader runner",
+      "magnt's reader runner",
     );
   });
 });

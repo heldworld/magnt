@@ -351,7 +351,7 @@ it("keeps index and open-ended selections consistent in JSON Lines", async () =>
   const records = parseJsonLines(output);
   expect(records.slice(0, -1)).toEqual([{ name: "first" }, { name: "third" }]);
   expect(records.at(-1)).toMatchObject({
-    $rea: "jsonl/v1",
+    $magnt: "jsonl/v1",
     type: "metadata",
     records: { emitted: 2, source: 3 },
   });
@@ -727,7 +727,7 @@ it.each(
       const records = parseJsonLines(text);
       expect(records.slice(0, -1)).toEqual([1, null, null]);
       expect(records.at(-1)).toMatchObject({
-        $rea: "jsonl/v1",
+        $magnt: "jsonl/v1",
         type: "metadata",
         records: { path: ["data"], emitted: 3, source: 3, filter: "selected" },
         context: { ok: true, meta: { command: "rows" } },

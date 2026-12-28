@@ -97,8 +97,8 @@ it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
         environment: {
           HOME: root,
           PATH: "",
-          REA_DOCKER_COMMAND: docker,
-          REA_BUILD_COMPUTER_REA_ARCHIVE: selectedArchive,
+          MAGNT_DOCKER_COMMAND: docker,
+          MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: selectedArchive,
         },
         platform: process.platform,
         resources,
@@ -159,7 +159,7 @@ it.skipIf(process.platform === "win32")(
         HOME: root,
         PATH: "",
         AGENT_ENV_CONFIG: fifo,
-        REA_AGENT_ENV_COMMAND: runner,
+        MAGNT_AGENT_ENV_COMMAND: runner,
       },
       platform: process.platform,
       resources,
@@ -277,8 +277,8 @@ it.skipIf(process.platform === "win32").each([false, true])(
           HOME: root,
           PATH: "",
           AGENT_ENV_CONFIG: config,
-          REA_AGENT_ENV_COMMAND: runner,
-          REA_BUILD_COMPUTER_REA_ARCHIVE: join(root, "missing.tar.gz"),
+          MAGNT_AGENT_ENV_COMMAND: runner,
+          MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: join(root, "missing.tar.gz"),
         },
         platform: process.platform,
         resources,
@@ -334,7 +334,7 @@ it.skipIf(process.platform === "win32")(
         HOME: root,
         PATH: "",
         AGENT_ENV_CONFIG: link,
-        REA_AGENT_ENV_COMMAND: runner,
+        MAGNT_AGENT_ENV_COMMAND: runner,
         FAKE_EXPLANATION: JSON.stringify({
           path: "model.base_url",
           value: "http://example.test",
@@ -359,7 +359,7 @@ it.skipIf(process.platform === "win32")(
       HOME: root,
       PATH: "",
       AGENT_ENV_CONFIG: config,
-      REA_AGENT_ENV_COMMAND: runner,
+      MAGNT_AGENT_ENV_COMMAND: runner,
     };
     const explain = (value: unknown) =>
       JSON.stringify({ path: "model.base_url", value, error: null });
@@ -411,7 +411,7 @@ it.skipIf(process.platform === "win32")(
     let deadline: number | undefined;
     let stopSignal: NodeJS.Signals | undefined;
     const host = systemDoctorHost({
-      environment: { HOME: root, PATH: "", REA_AGENT_ENV_COMMAND: runner },
+      environment: { HOME: root, PATH: "", MAGNT_AGENT_ENV_COMMAND: runner },
       platform: "linux",
       architecture: "x64",
       desktopBuildFacts: readDesktopBuildFacts,
@@ -455,10 +455,10 @@ it.skipIf(process.platform === "win32")(
       join(home, ".claude.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: process.execPath,
-            args: ["/opt/rea/scripts/rea.mjs", "mcp"],
-            env: { REA_AGENT_ENV_COMMAND: "" },
+            args: ["/opt/magnt/scripts/magnt.mjs", "mcp"],
+            env: { MAGNT_AGENT_ENV_COMMAND: "" },
           },
         },
       }),
@@ -466,26 +466,26 @@ it.skipIf(process.platform === "win32")(
     expect(
       (
         await resolveBuildComputerEnvironment(
-          { ...environment, REA_AGENT_ENV_COMMAND: "" },
+          { ...environment, MAGNT_AGENT_ENV_COMMAND: "" },
           "linux",
         )
-      ).REA_AGENT_ENV_COMMAND,
+      ).MAGNT_AGENT_ENV_COMMAND,
     ).toBe(runner);
     const facts = await readFacts(environment, ["claude_code"]);
     expect(facts.registrations[0]).toMatchObject({
       runner: { status: "current", version: "0.9.1485" },
     });
     expect(facts.registrations[0]?.differing ?? []).not.toContain(
-      "REA_AGENT_ENV_COMMAND",
+      "MAGNT_AGENT_ENV_COMMAND",
     );
     expect(
       (
         await readFacts(
-          { ...environment, REA_AGENT_ENV_COMMAND: "/different/agent-env" },
+          { ...environment, MAGNT_AGENT_ENV_COMMAND: "/different/agent-env" },
           ["claude_code"],
         )
       ).registrations[0]?.differing,
-    ).toContain("REA_AGENT_ENV_COMMAND");
+    ).toContain("MAGNT_AGENT_ENV_COMMAND");
     const host = systemDoctorHost({
       environment,
       platform: "linux",
@@ -523,26 +523,26 @@ it.skipIf(process.platform === "win32")(
     await program(join(bin, "docker"), "exit 1");
     await program(
       join(bin, "agent-env"),
-      'if [ "$1" = "--version" ]; then printf x >> "$REA_TEST_RUNNER_LOG"; fi; echo "agent-env 0.9.1485"',
+      'if [ "$1" = "--version" ]; then printf x >> "$MAGNT_TEST_RUNNER_LOG"; fi; echo "agent-env 0.9.1485"',
     );
     const environment = {
       HOME: home,
       USERPROFILE: home,
       PATH: `${bin}:/usr/bin:/bin`,
       XDG_CACHE_HOME: join(root, "cache"),
-      REA_TEST_RUNNER_LOG: join(root, "runner-log"),
+      MAGNT_TEST_RUNNER_LOG: join(root, "runner-log"),
     };
     await writeFile(
       join(home, ".claude.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: process.execPath,
-            args: ["/opt/rea/scripts/rea.mjs", "mcp"],
+            args: ["/opt/magnt/scripts/magnt.mjs", "mcp"],
             env: {
-              REA_DOCKER_COMMAND: join(bin, "docker"),
-              REA_AGENT_ENV_COMMAND: join(bin, "agent-env"),
-              REA_BUILD_COMPUTER_REA_ARCHIVE: defaultBuildComputerArchive(
+              MAGNT_DOCKER_COMMAND: join(bin, "docker"),
+              MAGNT_AGENT_ENV_COMMAND: join(bin, "agent-env"),
+              MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: defaultBuildComputerArchive(
                 environment,
                 "linux",
               ),
@@ -552,7 +552,7 @@ it.skipIf(process.platform === "win32")(
       }),
     );
     const facts = await readFacts(environment, ["claude_code"]);
-    expect(await readFile(environment.REA_TEST_RUNNER_LOG, "utf8")).toBe("x");
+    expect(await readFile(environment.MAGNT_TEST_RUNNER_LOG, "utf8")).toBe("x");
     expect(facts.registrations).toMatchObject([
       {
         client: "claude_code",
@@ -579,13 +579,13 @@ it.skipIf(process.platform === "win32")(
     const file = join(project, "opencode.json");
     const row = {
       type: "local",
-      command: [process.execPath, "/opt/rea/scripts/rea.mjs", "mcp"],
+      command: [process.execPath, "/opt/magnt/scripts/magnt.mjs", "mcp"],
       environment: {
-        REA_AGENT_ENV_COMMAND: runner,
-        REA_DOCKER_COMMAND: docker,
+        MAGNT_AGENT_ENV_COMMAND: runner,
+        MAGNT_DOCKER_COMMAND: docker,
       },
     };
-    await writeFile(file, JSON.stringify({ mcp: { servers: { rea: row } } }));
+    await writeFile(file, JSON.stringify({ mcp: { servers: { magnt: row } } }));
     const cwd = vi.spyOn(process, "cwd").mockReturnValue(project);
     const probe = vi.fn(async (path: string) => {
       const stdout = path === runner ? "agent-env 0.9.1485" : root;
@@ -603,7 +603,7 @@ it.skipIf(process.platform === "win32")(
       expect.soft(projectFacts?.registrations[0]).toMatchObject({
         client: "opencode",
         registered: true,
-        unchecked: ["REA_AGENT_ENV_COMMAND", "REA_DOCKER_COMMAND"],
+        unchecked: ["MAGNT_AGENT_ENV_COMMAND", "MAGNT_DOCKER_COMMAND"],
       });
       expect.soft(probe.mock.calls.map(([path]) => path)).not.toContain(runner);
       expect.soft(probe.mock.calls.map(([path]) => path)).not.toContain(docker);
@@ -611,7 +611,7 @@ it.skipIf(process.platform === "win32")(
       await rm(file);
       await writeFile(
         join(user, "opencode.json"),
-        JSON.stringify({ mcp: { servers: { rea: row } } }),
+        JSON.stringify({ mcp: { servers: { magnt: row } } }),
       );
       probe.mockClear();
       await host.desktopBuildFacts?.(["opencode"]);
@@ -635,13 +635,13 @@ it.skipIf(process.platform === "win32")(
       join(home, ".claude.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: process.execPath,
-            args: ["/opt/rea/scripts/rea.mjs", "mcp"],
+            args: ["/opt/magnt/scripts/magnt.mjs", "mcp"],
             env: {
-              REA_AGENT_ENV_COMMAND: "/private/old-agent-env",
-              REA_DOCKER_COMMAND: "/private/docker",
-              REA_BUILD_COMPUTER_REA_ARCHIVE: "/private/old-archive",
+              MAGNT_AGENT_ENV_COMMAND: "/private/old-agent-env",
+              MAGNT_DOCKER_COMMAND: "/private/docker",
+              MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: "/private/old-archive",
             },
           },
         },
@@ -653,8 +653,8 @@ it.skipIf(process.platform === "win32")(
         USERPROFILE: home,
         PATH: `${bin}:/usr/bin:/bin`,
         XDG_CACHE_HOME: join(root, "cache"),
-        REA_AGENT_ENV_COMMAND: "/private/current-agent-env",
-        REA_DOCKER_COMMAND: "/private/docker",
+        MAGNT_AGENT_ENV_COMMAND: "/private/current-agent-env",
+        MAGNT_DOCKER_COMMAND: "/private/docker",
       },
       ["claude_code"],
     );
@@ -662,7 +662,10 @@ it.skipIf(process.platform === "win32")(
       {
         client: "claude_code",
         registered: true,
-        differing: ["REA_AGENT_ENV_COMMAND", "REA_BUILD_COMPUTER_REA_ARCHIVE"],
+        differing: [
+          "MAGNT_AGENT_ENV_COMMAND",
+          "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
+        ],
         runner: { status: "invalid" },
       },
     ]);
@@ -697,7 +700,7 @@ it.skipIf(process.platform === "win32")(
     );
     const packed = join(root, "packed");
     await mkdir(join(packed, "runtime", "scripts"), { recursive: true });
-    await writeFile(join(packed, "runtime", "scripts", "rea.mjs"), "");
+    await writeFile(join(packed, "runtime", "scripts", "magnt.mjs"), "");
     await writeFile(
       join(packed, "runtime", "package.json"),
       JSON.stringify({ version: PRODUCT_IDENTITY.packageVersion }),
@@ -709,13 +712,13 @@ it.skipIf(process.platform === "win32")(
         join(home, ".claude.json"),
         JSON.stringify({
           mcpServers: {
-            rea: {
+            magnt: {
               command: process.execPath,
-              args: ["/opt/rea/scripts/rea.mjs", "mcp"],
+              args: ["/opt/magnt/scripts/magnt.mjs", "mcp"],
               env: {
-                REA_DOCKER_COMMAND: docker,
-                REA_BUILD_COMPUTER_REA_ARCHIVE: archive,
-                REA_AGENT_ENV_COMMAND: runner,
+                MAGNT_DOCKER_COMMAND: docker,
+                MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: archive,
+                MAGNT_AGENT_ENV_COMMAND: runner,
               },
             },
           },
@@ -744,18 +747,18 @@ it.skipIf(process.platform === "win32")(
     expect(JSON.stringify(facts.registrations)).not.toContain(root);
     await writeRegistration(join(root, "missing-runner"));
     expect((await clientFacts()).registrations[0]?.unchecked).toContain(
-      "REA_BUILD_COMPUTER_REA_ARCHIVE",
+      "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
     );
     const wrapper = join(root, "wrapper");
     await program(wrapper, 'echo "agent-env 0.9.1431"');
     await writeRegistration(wrapper);
     expect((await clientFacts()).registrations[0]?.unchecked).toContain(
-      "REA_BUILD_COMPUTER_REA_ARCHIVE",
+      "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
     );
     await writeRegistration(join(bin, "agent-env"));
     await rm(archive);
     expect((await clientFacts()).registrations[0]?.differing).toContain(
-      "REA_BUILD_COMPUTER_REA_ARCHIVE",
+      "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
     );
   },
 );
@@ -773,10 +776,10 @@ it.skipIf(process.platform === "win32")(
       join(home, ".claude.json"),
       JSON.stringify({
         mcpServers: {
-          rea: {
+          magnt: {
             command: process.execPath,
-            args: ["/opt/rea/scripts/rea.mjs", "mcp"],
-            env: { REA_AGENT_ENV_COMMAND: "/private/value/agent-env" },
+            args: ["/opt/magnt/scripts/magnt.mjs", "mcp"],
+            env: { MAGNT_AGENT_ENV_COMMAND: "/private/value/agent-env" },
           },
         },
       }),
@@ -802,7 +805,10 @@ it.skipIf(process.platform === "win32")(
         {
           client: "claude_code",
           registered: true,
-          unrecorded: ["REA_BUILD_COMPUTER_REA_ARCHIVE", "REA_DOCKER_COMMAND"],
+          unrecorded: [
+            "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
+            "MAGNT_DOCKER_COMMAND",
+          ],
           unresolved: [],
         },
       ],
@@ -813,7 +819,7 @@ it.skipIf(process.platform === "win32")(
 );
 
 it.skipIf(process.platform === "win32")(
-  "reads a selected archive's REA version and the sandboxes Docker still holds",
+  "reads a selected archive's magnt version and the sandboxes Docker still holds",
   async () => {
     const { root, bin, home } = await buildHost("rea-desktop-doctor-archive-");
     await program(
@@ -826,10 +832,10 @@ it.skipIf(process.platform === "win32")(
     const packed = join(root, "packed");
     await mkdir(join(packed, "rea-prod"), { recursive: true });
     await mkdir(join(packed, "rea-prod", "scripts"));
-    await writeFile(join(packed, "rea-prod", "scripts", "rea.mjs"), "");
+    await writeFile(join(packed, "rea-prod", "scripts", "magnt.mjs"), "");
     await writeFile(
       join(packed, "rea-prod/package.json"),
-      JSON.stringify({ name: "rea-agents", version: "6.7.0" }),
+      JSON.stringify({ name: "magnt", version: "6.7.0" }),
     );
     const archive = join(root, "rea-prod.tar.xz");
     await execute("tar", ["-cJf", archive, "-C", packed, "rea-prod"]);
@@ -839,8 +845,8 @@ it.skipIf(process.platform === "win32")(
         HOME: home,
         USERPROFILE: home,
         PATH: `${bin}:/usr/bin:/bin`,
-        REA_AGENT_ENV_COMMAND: "agent-env",
-        REA_BUILD_COMPUTER_REA_ARCHIVE: archive,
+        MAGNT_AGENT_ENV_COMMAND: "agent-env",
+        MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: archive,
       },
       [],
     );
@@ -850,8 +856,8 @@ it.skipIf(process.platform === "win32")(
       agentEnv: { status: "invalid", value: "agent-env" },
       archive: { path: archive, source: "environment", status: "stale" },
       environmentSettings: [
-        "REA_AGENT_ENV_COMMAND",
-        "REA_BUILD_COMPUTER_REA_ARCHIVE",
+        "MAGNT_AGENT_ENV_COMMAND",
+        "MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE",
       ],
       leftoverContainers: ["agent-0f3a", "relay-0f3a"],
     });
@@ -865,7 +871,7 @@ it("recognizes a gzip runtime archive with a different top folder", async () => 
   );
   const packed = join(root, "packed");
   await mkdir(join(packed, "package", "scripts"), { recursive: true });
-  await writeFile(join(packed, "package", "scripts", "rea.mjs"), "");
+  await writeFile(join(packed, "package", "scripts", "magnt.mjs"), "");
   await writeFile(
     join(packed, "package", "package.json"),
     JSON.stringify({ version: PRODUCT_IDENTITY.packageVersion }),
@@ -877,7 +883,7 @@ it("recognizes a gzip runtime archive with a different top folder", async () => 
       HOME: home,
       USERPROFILE: home,
       PATH: `${bin}:/usr/bin:/bin`,
-      REA_BUILD_COMPUTER_REA_ARCHIVE: archive,
+      MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: archive,
     },
     [],
   );
@@ -893,8 +899,8 @@ it("recognizes a gzip runtime archive with a different top folder", async () => 
       HOME: home,
       USERPROFILE: home,
       PATH: bin,
-      REA_AGENT_ENV_COMMAND: runner,
-      REA_BUILD_COMPUTER_REA_ARCHIVE: archive,
+      MAGNT_AGENT_ENV_COMMAND: runner,
+      MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: archive,
     },
     [],
   );
@@ -935,15 +941,15 @@ it.skipIf(process.platform === "win32")(
       });
     const recorded: Record<string, Record<string, string>> = {
       a: {
-        REA_AGENT_ENV_COMMAND: failing,
-        REA_BUILD_COMPUTER_REA_ARCHIVE: archive,
+        MAGNT_AGENT_ENV_COMMAND: failing,
+        MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: archive,
       },
-      b: { REA_AGENT_ENV_COMMAND: slow },
+      b: { MAGNT_AGENT_ENV_COMMAND: slow },
     };
     const status = (client: string, differing: readonly string[]) =>
       ({
         client,
-        command: [process.execPath, "rea.mjs", "mcp"],
+        command: [process.execPath, "magnt.mjs", "mcp"],
         provider_settings: { differing, unrecorded: [], unresolved: [] },
       }) as unknown as ClientRegistrationStatus;
     let outcome: Promise<unknown> = Promise.resolve();
@@ -968,7 +974,7 @@ it.skipIf(process.platform === "win32")(
             for (const [name, value] of Object.entries(values))
               observe?.(client, name, value);
           return [
-            status("a", ["REA_BUILD_COMPUTER_REA_ARCHIVE"]),
+            status("a", ["MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE"]),
             status("b", []),
           ];
         },

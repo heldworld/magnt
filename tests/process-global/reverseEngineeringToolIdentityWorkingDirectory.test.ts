@@ -25,7 +25,7 @@ posix(
     const service = new TestReverseEngineeringService({
       run,
       lookup: lookupExecutable,
-      environment: { REA_RIZIN_COMMAND: executable, PATH: "bin" },
+      environment: { MAGNT_RIZIN_COMMAND: executable, PATH: "bin" },
     });
     const cwd = unreadableWorkingDirectory();
     try {
@@ -54,7 +54,7 @@ posix(
     const service = new TestReverseEngineeringService({
       run,
       lookup: lookupExecutable,
-      environment: { REA_RIZIN_COMMAND: "rizin", PATH: reachable },
+      environment: { MAGNT_RIZIN_COMMAND: "rizin", PATH: reachable },
     });
     const cwd = unreadableWorkingDirectory();
     try {
@@ -83,7 +83,7 @@ posix.each([
       run,
       lookup: lookupExecutable,
       environment: {
-        REA_RIZIN_COMMAND: "rizin",
+        MAGNT_RIZIN_COMMAND: "rizin",
         PATH: relativeFirst
           ? `.${delimiter}${dirname(executable)}`
           : `${dirname(executable)}${delimiter}.`,
@@ -115,7 +115,7 @@ posix(
       run,
       lookup: lookupExecutable,
       environment: {
-        REA_RIZIN_COMMAND: "rizin",
+        MAGNT_RIZIN_COMMAND: "rizin",
         PATH: `${relative(process.cwd(), dirname(earlier.executable))}${delimiter}${dirname(executable)}`,
       },
     });
@@ -136,8 +136,8 @@ posix(
 );
 
 posix.each([
-  ["a relative command", { REA_RIZIN_COMMAND: "bin/rizin" }],
-  ["a relative PATH entry", { REA_RIZIN_COMMAND: "rizin", PATH: "bin" }],
+  ["a relative command", { MAGNT_RIZIN_COMMAND: "bin/rizin" }],
+  ["a relative PATH entry", { MAGNT_RIZIN_COMMAND: "rizin", PATH: "bin" }],
 ] as const)(
   "returns a result when %s needs a working directory that cannot be read",
   async (_case, environment) => {

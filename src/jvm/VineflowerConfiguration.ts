@@ -13,7 +13,7 @@ import {
   cancelledBy,
 } from "../domain/analysisErrorCore.js";
 
-export const VINEFLOWER_COMMAND_ENV = "REA_VINEFLOWER_COMMAND";
+export const VINEFLOWER_COMMAND_ENV = "MAGNT_VINEFLOWER_COMMAND";
 export type VineflowerCommand = {
   readonly command: string;
   readonly commandSource: "environment" | "path";
@@ -127,7 +127,7 @@ export const inspectVineflowerAvailability = async ({
         ? "Provider is closed"
         : "Provider resource cleanup remains pending",
       remediation: closing
-        ? "Start a new REA session."
+        ? "Start a new magnt session."
         : "Retry provider cleanup before another JVM analysis.",
       diagnostics: { cleanup_pending: pending },
     };
@@ -146,7 +146,7 @@ export const inspectVineflowerAvailability = async ({
     };
   } catch (cause: unknown) {
     if (cause instanceof AnalysisCancelledError) throw cause;
-    const configured = environment.REA_VINEFLOWER_COMMAND;
+    const configured = environment.MAGNT_VINEFLOWER_COMMAND;
     const reason =
       cause instanceof AnalysisCapabilityUnavailableError
         ? cause.reason
@@ -160,7 +160,7 @@ export const inspectVineflowerAvailability = async ({
           ? "not_configured"
           : "executable_missing",
       reason,
-      remediation: `${reason}. Select an absolute Vineflower executable with REA_VINEFLOWER_COMMAND or put vineflower on PATH, then run inspect_jvm_decompiler.`,
+      remediation: `${reason}. Select an absolute Vineflower executable with MAGNT_VINEFLOWER_COMMAND or put vineflower on PATH, then run inspect_jvm_decompiler.`,
       diagnostics: {},
     };
   }

@@ -67,7 +67,7 @@ const managedGdb = (
 ): GdbSessionManager => {
   const manager = createGdbManagerForInjectedPlatform({
     ...options,
-    environment: { REA_GDB_COMMAND: provider, ...options.environment },
+    environment: { MAGNT_GDB_COMMAND: provider, ...options.environment },
   });
   managers.push(manager);
   return manager;
@@ -244,7 +244,7 @@ posixIt(
         `fs.appendFileSync(${JSON.stringify(join(path, "spawns"))}, "spawn ");`,
     );
     const manager = managedGdb(provider, {
-      environment: { REA_DEBUGGER_MAX_SESSIONS: "1" },
+      environment: { MAGNT_DEBUGGER_MAX_SESSIONS: "1" },
     });
     await expectGdbSessionStarted(manager);
     expect(await manager.start()).toMatchObject({
@@ -277,7 +277,7 @@ posixIt(
       releaseSecondSpawn = resolve;
     });
     const manager = managedGdb(provider, {
-      environment: { REA_DEBUGGER_MAX_SESSIONS: "2" },
+      environment: { MAGNT_DEBUGGER_MAX_SESSIONS: "2" },
       spawnProcess: async (options) => {
         spawnCalls += 1;
         if (spawnCalls === 2) {
@@ -354,7 +354,7 @@ process.stdin.resume();
     releaseStop = resolve;
   });
   const manager = createGdbManagerForInjectedPlatform({
-    environment: { REA_GDB_COMMAND: provider },
+    environment: { MAGNT_GDB_COMMAND: provider },
     startupTimeoutMs: 30_000,
     stopProcess: async (session, name, options) => {
       enterStop();
@@ -427,7 +427,7 @@ posixIt(
         `fs.writeFileSync(${JSON.stringify(join(path, "pid"))}, String(process.pid));`,
     );
     const manager = managedGdb(provider, {
-      environment: { REA_DEBUGGER_COMMAND_DEADLINE_MS: "40" },
+      environment: { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "40" },
     });
     const startup = new AnalysisSettings({});
     expect(
@@ -474,7 +474,7 @@ posixIt(
       () => "setTimeout(() => process.exit(0), 250);",
     );
     const manager = managedGdb(provider, {
-      environment: { REA_DEBUGGER_COMMAND_DEADLINE_MS: "40" },
+      environment: { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "40" },
       stopProcess: incompleteStop("simulated incomplete stop"),
     });
     const started = await expectGdbSessionStarted(manager);

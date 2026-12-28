@@ -105,7 +105,7 @@ it("reads the matches the installed yr reports", async (context) => {
   const { sample, rule } = await sampleFile();
   const service = createYaraMatchesService({
     ...process.env,
-    REA_YARA_COMMAND: command,
+    MAGNT_YARA_COMMAND: command,
   });
   const result = await service.inspect({ path: sample, rule_paths: [rule] });
   expect(result.ok, JSON.stringify(result)).toBe(true);

@@ -357,7 +357,7 @@ public class ReaJadxMetadataRegression {
       throws Exception {
     int pages = 0;
     boolean nonzeroOffset = false;
-    for (String query : List.of("", ".", "ApiDemos", "REA_ABSENT_83f1e89d")) {
+    for (String query : List.of("", ".", "ApiDemos", "MAGNT_ABSENT_83f1e89d")) {
       int limit = query.equals("ApiDemos") ? 1 : 17;
       List<String> expected = inventory.stream().filter(name -> name.contains(query)).toList();
       List<String> actual = new ArrayList<>();

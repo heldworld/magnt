@@ -30,7 +30,7 @@ export const acquireHopperTargetLease = async (input: {
   } catch (cause: unknown) {
     throw new HopperStartError({
       cause,
-      userMessage: `REA could not resolve Hopper target ${JSON.stringify(input.targetPath)} to a canonical path before reserving the document. Confirm that the target exists and its path is accessible.`,
+      userMessage: `magnt could not resolve Hopper target ${JSON.stringify(input.targetPath)} to a canonical path before reserving the document. Confirm that the target exists and its path is accessible.`,
     });
   }
   return acquireHopperLease({

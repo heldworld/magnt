@@ -79,7 +79,7 @@ cliTest(
     await writeFile(leftPath, leftBytes);
     await writeFile(rightPath, rightBytes);
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "session,artifact,application",
+      MAGNT_MCP_TOOL_FAMILIES: "session,artifact,application",
     });
     const left = await inspect(call, leftPath),
       right = await inspect(call, rightPath);

@@ -136,7 +136,7 @@ export const nativeFixture = (name: string): Promise<string> =>
 
 export const signatureInspectionFixture = (): InspectSignature => ({
   signed: true,
-  identifier: "rea.lifecycle-fixture",
+  identifier: "magnt.lifecycle-fixture",
   team_identifier: null,
   format: "Mach-O thin (arm64)",
   cdhashes: ["0123456789abcdef"],

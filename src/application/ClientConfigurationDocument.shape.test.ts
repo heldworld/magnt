@@ -63,23 +63,23 @@ describe("parseClientConfiguration shape diagnostics", () => {
   });
 
   it("reports only duplicates in the effective server object", () => {
-    const owned = '{"command":"rea","args":["mcp"]}';
-    const activeTable = `{"mcpServers":{"rea":null,"rea":${owned}}}`;
+    const owned = '{"command":"magnt","args":["mcp"]}';
+    const activeTable = `{"mcpServers":{"magnt":null,"magnt":${owned}}}`;
     const active = expectResultValue(
       parseClientConfiguration(activeTable, "json"),
     );
-    expect(shadowedClientServers(activeTable, active, "rea")).toEqual({
+    expect(shadowedClientServers(activeTable, active, "magnt")).toEqual({
       servers: [null],
       legacyServers: [],
     });
 
     const inactiveParent =
-      `{"mcpServers":{"rea":{"command":"/usr/bin/false"}},` +
-      `"mcpServers":{"rea":${owned}}}`;
+      `{"mcpServers":{"magnt":{"command":"/usr/bin/false"}},` +
+      `"mcpServers":{"magnt":${owned}}}`;
     const parsed = expectResultValue(
       parseClientConfiguration(inactiveParent, "json"),
     );
-    expect(shadowedClientServers(inactiveParent, parsed, "rea")).toEqual({
+    expect(shadowedClientServers(inactiveParent, parsed, "magnt")).toEqual({
       servers: [],
       legacyServers: [],
     });

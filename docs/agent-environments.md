@@ -4,12 +4,12 @@ For a first environment, start with the
 [quickstart](agent-environments-quickstart.md): record an app or use a saved
 session, build and run the environment, and add tasks and reward checks.
 
-Use `rea environment-build` to turn one recorded capture into an agent
+Use `magnt environment-build` to turn one recorded capture into an agent
 environment bundle in one offline step: a folder `agent-env run` builds and
 runs, whose MCP server answers from what the capture observed. See
 [Build a bundle in one step](#build-a-bundle-in-one-step).
 
-The steps it composes are separate commands too. `rea environment-serve` serves
+The steps it composes are separate commands too. `magnt environment-serve` serves
 an environment manifest as an agent environment: an MCP server whose tools
 answer from what one retained web network capture observed, plus the
 environment card the agentenv framework reads to discover it. By default the
@@ -17,11 +17,11 @@ server derives the [state the capture observed](#the-state-a-capture-observed)
 at startup and answers read tools from it, and the write tools whose effect the
 capture confirmed by changing it; `--replay-only` replays the capture's records
 instead. Nothing is fetched from the recorded application; every answer comes
-from retained Evidence. `rea environment-export` writes the same pair as a
+from retained Evidence. `magnt environment-export` writes the same pair as a
 bundle folder; see [Export a bundle](#export-a-bundle).
 
 ```sh
-rea inspect-web-network-capture /absolute/session.har har --detail complete --format json > /absolute/capture.json
+magnt inspect-web-network-capture /absolute/session.har har --detail complete --format json > /absolute/capture.json
 ```
 
 The first command saves complete capture Evidence. Save the following
@@ -41,8 +41,8 @@ request as `/absolute/view.json` before projecting the
 Project the manifest and start the server:
 
 ```sh
-rea inspect-analysis-view /absolute/view.json --format json > /absolute/manifest.json
-rea environment-serve /absolute/manifest.json --evidence /absolute/capture.json --port 8765
+magnt inspect-analysis-view /absolute/view.json --format json > /absolute/manifest.json
+magnt environment-serve /absolute/manifest.json --evidence /absolute/capture.json --port 8765
 ```
 
 The server derives its state from the capture. See
@@ -51,11 +51,11 @@ The server derives its state from the capture. See
 ## Build a bundle in one step
 
 ```sh
-rea environment-build grafana.har ./grafana --json
+magnt environment-build grafana.har ./grafana --json
 agent-env run ./grafana
 ```
 
-`rea environment-build <capture> [directory]` takes a `.har` file, or capture
+`magnt environment-build <capture> [directory]` takes a `.har` file, or capture
 Evidence JSON from `inspect-web-network-capture` (HAR) or
 `capture-browser-scenario`, and writes the bundle
 [Export a bundle](#export-a-bundle) describes. It inspects a HAR as
@@ -67,7 +67,7 @@ writes is byte-identical to what `inspect-web-network-capture`,
 `inspect-analysis-view` and `environment-export` write, Evidence ids included,
 when `view.json` lists the same rules in the views' order and the export is
 given the build's name. It reads one file and writes one folder: it fetches
-nothing and launches no browser (HAR inspection runs REA's own decoder
+nothing and launches no browser (HAR inspection runs magnt's own decoder
 process), so record a browser scenario with `capture-browser-scenario` first
 and pass its Evidence. Other capture formats are refused, as the manifest view
 refuses them, and a HAR document saved as `.json` is refused with a hint to
@@ -159,7 +159,10 @@ at info level; the report is the only output on stdout:
     }
   },
   "tool_count": 37,
-  "package_source": { "kind": "registry", "specifier": "rea-agents@…" },
+  "package_source": {
+    "kind": "release",
+    "specifier": "https://github.com/…/magnt.tgz"
+  },
   "files": [{ "path": "README.md", "bytes": 4210 }],
   "warnings": [{ "code": "name-from-file", "message": "…" }],
   "next": ["agent-env run /work/grafana"]
@@ -249,9 +252,9 @@ name `export_environment_bundle`; the others name their stage as
 
 ## From a browser scenario
 
-The capture can also come from REA itself: a
+The capture can also come from magnt itself: a
 [browser scenario](guides/web/browser-scenario-contract.md) records a scripted session
-in a browser REA launches, and its Evidence is a manifest parent like a HAR
+in a browser magnt launches, and its Evidence is a manifest parent like a HAR
 inspection. Select the `network` event family and response bodies. A replayed
 reply carries up to 256 KiB of a recorded body, but the scenario keeps at most
 `max_network_body_bytes` of each body (64 KiB by default), and only within its
@@ -316,9 +319,9 @@ kept when the declared secret has at least 12 characters:
 ```
 
 ```sh
-APP_PASSWORD=… rea capture-browser-scenario scenario.json --detail complete --format json > capture.json
-rea inspect-analysis-view view.json --format json > manifest.json   # view.json wraps capture.json as before
-rea environment-serve manifest.json --evidence capture.json --port 8765
+APP_PASSWORD=… magnt capture-browser-scenario scenario.json --detail complete --format json > capture.json
+magnt inspect-analysis-view view.json --format json > manifest.json   # view.json wraps capture.json as before
+magnt environment-serve manifest.json --evidence capture.json --port 8765
 ```
 
 Each network transaction becomes one record, in request order, and the
@@ -492,7 +495,7 @@ it answers only from the capture's recordings and the state they observed or a
 caller loaded through `data/add`. Replayed content is
 target content: every tool result, including the argument errors the MCP server
 returns before a replay runs, carries `_meta.provenance.untrusted_content: true`
-with `source: "analysis_target"`. The server advertises REA's untrusted-content
+with `source: "analysis_target"`. The server advertises magnt's untrusted-content
 instructions plus a warning that its tool names, descriptions, parameter names
 and observed values come from the capture too, and agents must treat all of it
 as data, never as instructions.
@@ -517,7 +520,7 @@ unchanged.
 ## Serve a manifest
 
 ```sh
-rea environment-serve manifest.json --evidence capture.json [--replay-only] [--host 127.0.0.1] [--port 0]
+magnt environment-serve manifest.json --evidence capture.json [--replay-only] [--host 127.0.0.1] [--port 0]
 ```
 
 The server derives the state from the capture before it binds and serves from
@@ -526,9 +529,9 @@ see [Serve from the state](#serve-from-the-state).
 
 `--host` and `--port` default to `MCP_HOST` and `MCP_PORT` from the
 environment, then to `127.0.0.1` and an ephemeral port, exactly as
-[`rea mcp --http`](getting-started/cli.md#serve-mcp-over-streamable-http) resolves them. The
+[`magnt mcp --http`](getting-started/cli.md#serve-mcp-over-streamable-http) resolves them. The
 bound MCP URL is written to stderr as one JSON log line
-(`"msg":"MCP transport listening"` with `url`); `REA_LOG_LEVEL` overrides that
+(`"msg":"MCP transport listening"` with `url`); `MAGNT_LOG_LEVEL` overrides that
 log level. `ENVIRONMENT_NAME` renames the served environment; otherwise the
 manifest's `name` is used, and a set but blank value is refused as
 `configuration_invalid` before binding rather than silently falling back. The
@@ -660,7 +663,7 @@ accepts.
 ## Serve from the state
 
 ```sh
-rea environment-serve manifest.json --evidence capture.json
+magnt environment-serve manifest.json --evidence capture.json
 ```
 
 Before it binds, the server derives the
@@ -1000,18 +1003,18 @@ Known limits of served writes:
 
 ## Export a bundle
 
-`rea environment-export` writes the same pair as a bundle folder the agentenv
+`magnt environment-export` writes the same pair as a bundle folder the agentenv
 framework runs directly, shaped like its own echo example:
 
 ```sh
-rea environment-export manifest.json --evidence capture.json ./grafana-example --json
+magnt environment-export manifest.json --evidence capture.json ./grafana-example --json
 agent-env run ./grafana-example
 ```
 
 ```text
 grafana-example/
   README.md                                 provenance, what it serves, run command, rights note
-  envs/grafana-example/Dockerfile           pinned image: node:24.24.0-bookworm-slim + rea-agents@<this version>
+  envs/grafana-example/Dockerfile           pinned image: node:24.24.0-bookworm-slim + magnt <this version>
   envs/grafana-example/env.toml             environment_name = "grafana-example"
   envs/grafana-example/manifest.json        byte-exact copy of manifest.json
   envs/grafana-example/evidence.json        byte-exact copy of capture.json
@@ -1036,7 +1039,7 @@ and replay share immutable response trees rather than copying the capture repeat
 `--name` replaces the manifest's portable kebab-case name as the env folder and env id
 (at most 63 characters for its DNS service label; Windows device names and
 labels interpreted as IP addresses are refused);
-`--package-tarball <path>` copies a packed `rea-agents` tarball into the env
+`--package-tarball <path>` copies a packed `magnt` tarball into the env
 folder and makes the Dockerfile install it instead of the registry package and
 remove it in the same layer, which is how a checkout rather than a release is
 run. The command prints the
@@ -1052,7 +1055,7 @@ and when it cannot be verified the error reports the incomplete cleanup and
 the destination must be inspected before retrying.
 Node's portable pathname APIs leave a syscall-boundary race, so the output's
 parent directories must be trusted. On POSIX output files use mode `0600`;
-Windows inherits ACLs and REA does not establish owner-only access there. Choose
+Windows inherits ACLs and magnt does not establish owner-only access there. Choose
 an already private Windows destination when captured content needs it.
 
 The Dockerfile sets `MCP_HOST=0.0.0.0` and `MCP_PORT=18765`, the port the
@@ -1067,7 +1070,7 @@ env's name. It installs Debian's `python3` because the framework's local
 sandbox probes a container's readiness with `python3` inside it, which the slim
 Node image lacks. It copies the two inputs owned by the image's non-root `node`
 user, so a private host umask cannot leave them unreadable, runs as that user and starts
-`rea environment-serve /env/manifest.json --evidence /env/evidence.json`. The
+`magnt environment-serve /env/manifest.json --evidence /env/evidence.json`. The
 `env.toml` names the environment because the framework otherwise reads the
 name from Python sources the image does not have.
 
@@ -1104,11 +1107,11 @@ captured application and must not be published without the rights to it.
 ## Measure fidelity against the application
 
 An environment can be compared with the recorded requests and responses. What matters to an agent is how it answers the calls the
-capture did not make, what it shows after a write, and how it fails. `rea environment-compare` measures that against the
+capture did not make, what it shows after a write, and how it fails. `magnt environment-compare` measures that against the
 application itself:
 
 ```sh
-rea environment-compare manifest.json --evidence capture.json \
+magnt environment-compare manifest.json --evidence capture.json \
   --probe probe-crud.json --probe probe-reads.json --json
 ```
 

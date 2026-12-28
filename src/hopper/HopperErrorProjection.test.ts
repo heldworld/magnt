@@ -65,11 +65,11 @@ describe("analysis error projection: Hopper provider failures", () => {
     expect(analysisErrorProjectionSchema.parse(invocation)).toEqual(invocation);
   });
 
-  it("identifies the REA session that already owns a Hopper target", () => {
+  it("identifies the magnt session that already owns a Hopper target", () => {
     const error = new HopperStartError({
       ownerRunId: "session-owner",
       userMessage:
-        "This Hopper target is already open in REA session session-owner. Use that REA session or close it before opening this target again.",
+        "This Hopper target is already open in magnt session session-owner. Use that magnt session or close it before opening this target again.",
     });
     expect(projectAnalysisError(error)).toMatchObject({
       category: "unavailable",
@@ -259,7 +259,7 @@ describe("analysis error projection: Hopper startup failures", () => {
     const projected = projectAnalysisError(new HopperProcessError(72));
     expect(projected.message).toContain("retained authenticated package");
     expect(projected.message).toContain("Unset or update HOPPER_LAUNCHER_PATH");
-    expect(projected.message).toContain("rea setup --yes --install-hopper");
+    expect(projected.message).toContain("magnt setup --yes --install-hopper");
   });
 
   it("does not attribute an absent post-authentication dialog to publisher verification", () => {
@@ -273,7 +273,7 @@ describe("analysis error projection: Hopper startup failures", () => {
       },
     });
     expect(projected.details).not.toHaveProperty("launch_rejection");
-    expect(projected.message).toContain("REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS");
+    expect(projected.message).toContain("MAGNT_HOPPER_DEMO_DIALOG_TIMEOUT_MS");
   });
 
   it("reports a rejected demo dialog timeout through its setting fields", () => {
@@ -564,7 +564,7 @@ describe("analysis error projection: caller lifetime", () => {
     );
     for (const projected of [continuing, invocation]) {
       expect(projected.remediation.action).toContain(
-        "rea doctor --provider hopper",
+        "magnt doctor --provider hopper",
       );
       expect(projected.remediation.action).toContain(
         "A script can fail even after Python loads.",
@@ -578,7 +578,7 @@ describe("analysis error projection: caller lifetime", () => {
       effective_value: 30_000,
       scope: "rea-invocation",
       applies_at: "next_invocation",
-      environment: "REA_HOPPER_STARTUP_TIMEOUT_MS",
+      environment: "MAGNT_HOPPER_STARTUP_TIMEOUT_MS",
     });
   });
 });
@@ -751,13 +751,13 @@ describe("Hopper error catalogue", () => {
     ["", new HopperProcessError(7, { operation: "search_strings" })],
     ["", new HopperStartError()],
     [
-      "Apple Events authorization denied, launch arguments not encodable, or another REA session owns the target",
+      "Apple Events authorization denied, launch arguments not encodable, or another magnt session owns the target",
       new HopperStartError({
         launchRejection: hopperAppleEventsAuthorizationRejection,
       }),
     ],
     [
-      "Apple Events authorization denied, launch arguments not encodable, or another REA session owns the target",
+      "Apple Events authorization denied, launch arguments not encodable, or another magnt session owns the target",
       new HopperStartError({
         launchRejection: {
           boundary: "argument_encoding",

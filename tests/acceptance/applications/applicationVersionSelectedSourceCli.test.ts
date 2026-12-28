@@ -19,7 +19,7 @@ cliTest(
     const run = async (args: string[]) => {
       const result = await cli.run({
         arguments: args,
-        environment: { REA_LOG_LEVEL: "silent" },
+        environment: { MAGNT_LOG_LEVEL: "silent" },
       });
       expect(result.exitCode, result.stderr).toBe(0);
       return parseEvidence(result.json);

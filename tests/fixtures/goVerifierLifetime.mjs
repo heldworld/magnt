@@ -22,7 +22,7 @@ await writeFile(
   '#!/bin/sh\ncase "$1" in\nversion) echo "go version fixture";;\nenv) printf "linux\\namd64\\n";;\nesac\n',
 );
 await chmod(compiler, 0o755);
-process.env.REA_VERIFY_GO_COMMAND = compiler;
+process.env.MAGNT_VERIFY_GO_COMMAND = compiler;
 const events = [];
 let retrying = false;
 let transport;

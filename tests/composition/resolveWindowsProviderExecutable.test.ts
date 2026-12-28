@@ -21,12 +21,12 @@ const windowsLookup = (cwd: string, files: readonly string[]) => {
 describe("resolveWindowsProviderExecutable", () => {
   it("resolves a bare name from quoted and relative Windows PATH entries", () => {
     const cwd = "C:\\work";
-    const expected = "C:\\work\\Program Files\\REA Tools\\objdump.EXE";
+    const expected = "C:\\work\\Program Files\\magnt Tools\\objdump.EXE";
     expect(
       resolveWindowsProviderExecutable(
         "objdump",
         {
-          PATH: `.;".\\Program Files\\REA Tools";D:\\unused`,
+          PATH: `.;".\\Program Files\\magnt Tools";D:\\unused`,
           PATHEXT: ".COM;.EXE;.BAT",
         },
         windowsLookup(cwd, [expected]),
@@ -93,7 +93,7 @@ describe("resolveWindowsProviderExecutable", () => {
 
   it("passes an absolute selected command through provider composition", () => {
     const commands = createReverseEngineeringCommandPort(
-      { REA_OBJDUMP_COMMAND: "C:\\tools\\objdump.exe" },
+      { MAGNT_OBJDUMP_COMMAND: "C:\\tools\\objdump.exe" },
       "win32",
     );
     expect(
@@ -106,7 +106,7 @@ describe("resolveWindowsProviderExecutable", () => {
 
   it("reports a bare command missing from PATH as unavailable before launch", () => {
     const commands = createReverseEngineeringCommandPort(
-      { PATH: "", REA_RIZIN_COMMAND: "rea-missing-rizin" },
+      { PATH: "", MAGNT_RIZIN_COMMAND: "rea-missing-rizin" },
       "win32",
     );
     expect(commands.rizin({ path: "artifact", command: "i" })).toMatchObject({

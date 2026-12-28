@@ -14,7 +14,7 @@ const contracts = new URL(
   "../../../dist/contracts/toolContracts.js",
   import.meta.url,
 ).href;
-const marker = "REA_CLIENT_COMPATIBILITY_OK";
+const marker = "MAGNT_CLIENT_COMPATIBILITY_OK";
 const final = JSON.stringify({ type: "final", text: marker }) + "\n";
 const preview = JSON.stringify({ type: "text", text: marker }) + "\n";
 
@@ -51,7 +51,7 @@ if (process.argv.includes("--version")) {
       tools: TOOL_CONTRACTS.map(({ name }) => ({
         type: "function",
         function: {
-          name: "mcp__rea__" + name,
+          name: "mcp__magnt__" + name,
           parameters: { type: "string", pattern: "^fixture$" },
         },
       })),
@@ -69,7 +69,7 @@ if (process.argv.includes("--version")) {
     const result = await processes.run(process.execPath, [verifier, "chat"], {
       env: {
         ...process.env,
-        REA_VERIFY_DEEPSEEK_COMMAND: client,
+        MAGNT_VERIFY_DEEPSEEK_COMMAND: client,
         TMPDIR: state,
       },
     });

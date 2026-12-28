@@ -428,7 +428,7 @@ export class AgentEnvComputer implements ControlledComputer {
       if (isAborted(signal)) throw signal.reason;
       if (cause instanceof ComputerStartFailure) throw cause;
       throw new ComputerStartFailure(
-        `The computer came up but REA could not use it: ${errorMessage(cause)}`,
+        `The computer came up but magnt could not use it: ${errorMessage(cause)}`,
         undefined,
         { cause, reason: stage === "readiness" ? "not_ready" : "unusable" },
       );
@@ -490,7 +490,7 @@ export class AgentEnvComputer implements ControlledComputer {
     );
     if (total > maxBytes)
       throw new Error(
-        `Recording ${manifest.recording_id} holds ${String(total)} bytes, more than the ${String(maxBytes)} REA reads into memory for one recording; end recordings sooner so each stays smaller.`,
+        `Recording ${manifest.recording_id} holds ${String(total)} bytes, more than the ${String(maxBytes)} magnt reads into memory for one recording; end recordings sooner so each stays smaller.`,
       );
     const segments: { readonly path: string; readonly bytes: Buffer }[] = [];
     for (const segment of manifest.segments)
@@ -617,7 +617,7 @@ export class AgentEnvComputer implements ControlledComputer {
     const [app, ...others] = card.children_environments ?? [];
     if (app === undefined || others.length > 0)
       throw new Error(
-        `The computer lists ${String(card.children_environments?.length ?? 0)} apps; REA reads a computer with one app.`,
+        `The computer lists ${String(card.children_environments?.length ?? 0)} apps; magnt reads a computer with one app.`,
       );
     const path = new URL(app.url ?? `/svc/${app.name}/agentenv`, this.#baseUrl)
       .pathname;

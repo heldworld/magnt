@@ -7,8 +7,8 @@ to find the code that defines a program's document file format. The program is n
 run, and no Windows computer or disassembler is needed.
 
 ```sh
-rea inspect-mfc-classes ./app.exe --kind serializable
-rea inspect-mfc-classes ./app.exe --limit 0 --json
+magnt inspect-mfc-classes ./app.exe --kind serializable
+magnt inspect-mfc-classes ./app.exe --limit 0 --json
 ```
 
 MCP accepts `{ "path": "/absolute/path/to/app.exe" }`. x86, x64 and ARM64 images

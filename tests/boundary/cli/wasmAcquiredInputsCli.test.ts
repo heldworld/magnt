@@ -54,7 +54,7 @@ ${body}
       HOME: directory,
       XDG_CONFIG_HOME: directory,
       XDG_CACHE_HOME: directory,
-      REA_WABT_BIN_DIRECTORY: tools,
+      MAGNT_WABT_BIN_DIRECTORY: tools,
     };
     await Promise.all([
       writeFile(selected, selectedBytes),
@@ -262,7 +262,7 @@ cliTest(
       },
     });
     expect(cliError.remediation.action).toMatch(
-      /^inspect_wasm_artifact reached its max_artifact_paths budget of 1\. Pass a larger --max-artifact-paths on the next rea \S.* run \(at least 2; range 1\.\.\d+\), then retry\.$/u,
+      /^inspect_wasm_artifact reached its max_artifact_paths budget of 1\. Pass a larger --max-artifact-paths on the next magnt \S.* run \(at least 2; range 1\.\.\d+\), then retry\.$/u,
     );
 
     const { client, call } = await connectLocalToolsMcp(environment);

@@ -1,5 +1,9 @@
-const cliText =
-  /\(CLI\b[^)\n]*|\bon the CLI\b|\bor (?:use|pass) (?:(?:\\?["'`])?--[a-z]|rea [a-z][a-z-]*)|\bcli(?:Flag|Total|PerFile)?:\s*["'`]--[a-z]|(?:message|userMessage):\s*["'`]--[a-z]|`rea [a-z][a-z-]*/gu;
+const COMMAND_RATHER_THAN_PROSE = String.raw`(?:[a-z]+-[a-z-]+|(?:analyze|batch|capabilities|compare|completions|config(?!uration)|decompile|doctor|function|guidance|inspect|instructions|mcp|providers|search|setup|skills|trace|uninstall|update|xrefs)[a-z]*)`;
+
+const cliText = new RegExp(
+  String.raw`\(CLI\b[^)\n]*|\bon the CLI\b|\bor (?:use|pass) (?:(?:\\?["'\x60])?--[a-z]|magnt ${COMMAND_RATHER_THAN_PROSE})|\bcli(?:Flag|Total|PerFile)?:\s*["'\x60]--[a-z]|(?:message|userMessage):\s*["'\x60]--[a-z]|\x60magnt ${COMMAND_RATHER_THAN_PROSE}`,
+  "gu",
+);
 
 /**
  * Host commands with no MCP operation. Telling an operator to run one is an
@@ -40,8 +44,11 @@ export const cliTextGuardSelects = (path) =>
   !/^src\/cli[^/]*\.ts$/u.test(path) &&
   !CLI_ONLY_FILES.has(path);
 
-const reaCommand = /\brea ([a-z][a-z-]*)(?:(?!\brea [a-z])[^`)\n,;])*/gu;
-const remainingCliText = /--[a-z]|\brea [a-z]|\bon the CLI\b/u;
+const magntCommand = /\bmagnt ([a-z][a-z-]*)(?:(?!\bmagnt [a-z])[^`)\n,;])*/gu;
+const remainingCliText = new RegExp(
+  String.raw`--[a-z]|\bmagnt ${COMMAND_RATHER_THAN_PROSE}|\bon the CLI\b`,
+  "u",
+);
 
 /**
  * Whether a matched phrase still names CLI text once each host-only command
@@ -52,7 +59,7 @@ const remainingCliText = /--[a-z]|\brea [a-z]|\bon the CLI\b/u;
  */
 const namesCliText = (text) => {
   let hostOnly = false;
-  const rest = text.replace(reaCommand, (command, name) => {
+  const rest = text.replace(magntCommand, (command, name) => {
     if (!HOST_ONLY_COMMANDS.has(name)) return command;
     hostOnly = true;
     return "";
@@ -65,7 +72,7 @@ export const cliTextOutsideCliCount = (content) => {
   if (
     !content.includes("CLI") &&
     !content.includes("--") &&
-    !content.includes("rea ")
+    !content.includes("magnt ")
   )
     return 0;
   let count = 0;

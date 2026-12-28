@@ -20,7 +20,7 @@ export const createJebAnalysisService = () => ({
     if (name === 'inspect_jeb_client') return { ok: true, value: { normalized_result: { engine: { version: 'fixture', gui_client: false, endpoint: 'fixture' } } } };
     if (name === 'open_jeb_project') return { ok: false, error: { message: 'not available' } };
     if (name === 'list_jeb_units') return { ok: true, value: { normalized_result: { units: [{}] } } };
-    if (name === 'decompile_jeb_item') return { ok: true, value: { normalized_result: { text: process.env.REA_JEB_PROBE_TEXT ?? '' } } };
+    if (name === 'decompile_jeb_item') return { ok: true, value: { normalized_result: { text: process.env.MAGNT_JEB_PROBE_TEXT ?? '' } } };
     throw new Error('unexpected operation');
   }
 });\`;
@@ -45,7 +45,7 @@ registerHooks({ resolve(specifier, context, next) {
         "Lx;->x()V",
         ...(marker === undefined ? [] : ["--marker", marker]),
       ],
-      { env: { ...process.env, REA_JEB_PROBE_TEXT: text }, timeout: 10_000 },
+      { env: { ...process.env, MAGNT_JEB_PROBE_TEXT: text }, timeout: 10_000 },
     );
   await expect(invoke("", undefined)).rejects.toMatchObject({
     stderr: expect.stringContaining("Decompiled pseudo-code was empty"),

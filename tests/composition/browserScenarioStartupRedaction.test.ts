@@ -31,7 +31,7 @@ it.each([
   "excludes declared startup secrets across opening cleanup and retries: %j",
   async ({ late, secret }) => {
     const scenario = startupScenario([
-      { secret_id: "credential", environment_variable: "REA_STARTUP_SECRET" },
+      { secret_id: "credential", environment_variable: "MAGNT_STARTUP_SECRET" },
     ]);
     const diagnosticSecret = encodeURIComponent(secret).replace(
       /%[0-9A-F]{2}/gu,
@@ -51,7 +51,7 @@ it.each([
       .spyOn(chromium, "launchPersistentContext")
       .mockImplementation(() => opening.hold());
     const provider = createBrowserScenarioProvider({
-      REA_STARTUP_SECRET: secret,
+      MAGNT_STARTUP_SECRET: secret,
     });
     if (provider.close === undefined)
       throw new Error("Production scenario provider must expose cleanup");
@@ -128,7 +128,7 @@ it.each([false, true])(
   async (emptyDeclaration) => {
     const scenario = startupScenario(
       emptyDeclaration
-        ? [{ secret_id: "empty", environment_variable: "REA_EMPTY_SECRET" }]
+        ? [{ secret_id: "empty", environment_variable: "MAGNT_EMPTY_SECRET" }]
         : [],
     );
     const original = new BrowserObservationError(
@@ -147,7 +147,11 @@ it.each([false, true])(
       } as unknown as BrowserContext);
     try {
       await expect(
-        PlaywrightScenarioSession.open(scenario, { REA_EMPTY_SECRET: "" }, {}),
+        PlaywrightScenarioSession.open(
+          scenario,
+          { MAGNT_EMPTY_SECRET: "" },
+          {},
+        ),
       ).rejects.toBe(original);
       expect(close).toHaveBeenCalledOnce();
       expect(original.cleanupIncomplete).toBe(false);

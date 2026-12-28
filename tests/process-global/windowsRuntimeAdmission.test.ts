@@ -56,7 +56,7 @@ it.each([
   "retains $label without guessing runtime ownership",
   ({ retryable, label: _label, ...facts }) => {
     const cause = Object.assign(new Error("Selected native diagnostic"), {
-      code: "ERR_REA_WINDOWS_NATIVE",
+      code: "ERR_MAGNT_WINDOWS_NATIVE",
       ...facts,
     });
     nativeCall.mockImplementation(() => {

@@ -71,7 +71,7 @@ it.skipIf(process.platform === "win32")(
       "--literal=$HOME",
       "quote'and\"double",
     ];
-    const sentinel = "REA_VERIFIER_AMBIENT_SENTINEL";
+    const sentinel = "MAGNT_VERIFIER_AMBIENT_SENTINEL";
     const previous = process.env[sentinel];
     const source = `
 const fs = require("node:fs");
@@ -84,8 +84,8 @@ process.stdin.on("end", () => {
   process.stdout.write(JSON.stringify({
     args: process.argv.slice(1), cwd: process.cwd(), received, eof: true,
     pipe: input.isFIFO() || input.isSocket(), character: input.isCharacterDevice(),
-    regular: input.isFile(), selected: process.env.REA_VERIFIER_SELECTED,
-    ambient: process.env.${sentinel} ?? null, omitted: process.env.REA_VERIFIER_OMITTED ?? null
+    regular: input.isFile(), selected: process.env.MAGNT_VERIFIER_SELECTED,
+    ambient: process.env.${sentinel} ?? null, omitted: process.env.MAGNT_VERIFIER_OMITTED ?? null
   }));
 });
 process.stdin.resume();
@@ -100,8 +100,8 @@ process.stdin.resume();
         {
           cwd: directory,
           env: {
-            REA_VERIFIER_SELECTED: "caller-selected",
-            REA_VERIFIER_OMITTED: undefined,
+            MAGNT_VERIFIER_SELECTED: "caller-selected",
+            MAGNT_VERIFIER_OMITTED: undefined,
           },
           stdin: "closed-pipe",
           timeout: 2_000,

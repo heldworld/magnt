@@ -114,10 +114,10 @@ it.skipIf(process.platform !== "win32")(
   "finds batch help outside the package cwd and preserves literal path markers",
   async () => {
     const cwd = await createTestTempDirectory("rea-portable-batch-");
-    const directory = join(cwd, "package %REA_PORTABLE_PROBE% & !NAME! 中文");
+    const directory = join(cwd, "package %MAGNT_PORTABLE_PROBE% & !NAME! 中文");
     await mkdir(directory);
     await writeFile(
-      join(directory, "rea.cmd"),
+      join(directory, "magnt.cmd"),
       "@echo off\r\necho portable-batch-ok\r\ncd\r\n",
       "utf8",
     );
@@ -127,7 +127,7 @@ it.skipIf(process.platform !== "win32")(
         cwd,
         env: {
           ...process.env,
-          REA_PORTABLE_PROBE: "expanded",
+          MAGNT_PORTABLE_PROBE: "expanded",
           NAME: "expanded",
         },
         timeout: 5_000,
@@ -199,7 +199,7 @@ it
     const activity = join(root, "activity");
     const stop = join(root, "stop");
     await writeFile(
-      join(root, "rea.cmd"),
+      join(root, "magnt.cmd"),
       '@echo off\r\n"%~dp0runtime\\node.exe" "%~dp0runtime\\launch.mjs"\r\nexit /b %errorlevel%\r\n',
       "utf8",
     );
@@ -234,10 +234,10 @@ it
         : powershell;
     const args =
       mode === "batch"
-        ? ["/d", "/v:on", "/s", "/c", '""rea.cmd""']
+        ? ["/d", "/v:on", "/s", "/c", '""magnt.cmd""']
         : mode === "session"
-          ? [...arguments_, session, join(root, "rea.ps1")]
-          : [...arguments_, join(root, "rea.ps1")];
+          ? [...arguments_, session, join(root, "magnt.ps1")]
+          : [...arguments_, join(root, "magnt.ps1")];
     const commands = await createVerifierCommands();
     try {
       await expect(
@@ -317,9 +317,9 @@ it.skipIf(process.platform !== "win32").for([
               (shell === "powershell.exe" && mode === "-")
                 ? [
                     "-Command",
-                    `${shell === "powershell-utf8" ? "[Console]::InputEncoding = [Text.UTF8Encoding]::new($true); " : ""}& '${join(root, "rea.ps1").replaceAll("'", "''")}' '${mode}'; exit $LASTEXITCODE`,
+                    `${shell === "powershell-utf8" ? "[Console]::InputEncoding = [Text.UTF8Encoding]::new($true); " : ""}& '${join(root, "magnt.ps1").replaceAll("'", "''")}' '${mode}'; exit $LASTEXITCODE`,
                   ]
-                : ["-File", join(root, "rea.ps1"), mode]),
+                : ["-File", join(root, "magnt.ps1"), mode]),
             ],
       cwd: root,
       environment: process.env,
@@ -398,7 +398,7 @@ it.skipIf(process.platform !== "win32").for([
       shell === "pwsh.exe" ? requirePowerShell7(context) : undefined;
     const root = await createTestTempDirectory("rea-portable-caller-");
     await prepareLauncherProbe(root, "process.exitCode = 17;\n");
-    const script = join(root, "rea.ps1").replaceAll("'", "''");
+    const script = join(root, "magnt.ps1").replaceAll("'", "''");
     const child = createWindowsOwnedCommand({
       WindowsOwnedProcess: await loadWindowsOwnedProcessClass(),
       command:
@@ -462,7 +462,7 @@ it.skipIf(process.platform !== "win32").each(["powershell.exe", "pwsh.exe"])(
       root,
       "if (process.stdin.isTTY !== true || process.stdout.isTTY !== true) throw new Error('Expected inherited console handles'); process.exitCode = 17;\n",
     );
-    const launcher = join(root, "rea.ps1").replaceAll("'", "''");
+    const launcher = join(root, "magnt.ps1").replaceAll("'", "''");
     const caller = `& '${launcher}' '-'; if ($LASTEXITCODE -ne 17) { throw 'Expected probe child exit 17' }; [Console]::Out.WriteLine('launcher-returned'); $line = [Console]::ReadLine(); [Console]::Out.WriteLine('caller:' + $line); exit 0`;
     const probe = `
       import { spawn } from "@lydell/node-pty";

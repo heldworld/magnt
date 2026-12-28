@@ -30,7 +30,7 @@ class HeadlessProbeTest(unittest.TestCase):
                 SimpleNamespace(name=name)
                 for name in ("_rea_entry", "rea_branch", "rea_leaf")
             ],
-            strings=[SimpleNamespace(value="REA_C_ENTRY")],
+            strings=[SimpleNamespace(value="MAGNT_C_ENTRY")],
             file=SimpleNamespace(close=Mock()),
             update_analysis_and_wait=Mock(),
         )
@@ -93,7 +93,7 @@ class HeadlessProbeTest(unittest.TestCase):
 
     def test_rejects_missing_string(self):
         self.view.strings = []
-        with self.assertRaisesRegex(ValueError, "REA_C_ENTRY"):
+        with self.assertRaisesRegex(ValueError, "MAGNT_C_ENTRY"):
             verify(self.api, self.target, "ELF")
         self.view.file.close.assert_called_once_with()
 

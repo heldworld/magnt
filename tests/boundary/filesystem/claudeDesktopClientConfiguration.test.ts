@@ -153,7 +153,7 @@ describe("Windows Claude Desktop configuration location", () => {
     const inspection = await inspectClientConfiguration(client, {}, command);
     expect(inspection.status).toBe("invalid");
     expect(inspection.status === "invalid" && inspection.remediation).toContain(
-      `Add REA's entry to ${appDataConfig} by hand while Claude Desktop is fully quit`,
+      `Add magnt's entry to ${appDataConfig} by hand while Claude Desktop is fully quit`,
     );
   });
 
@@ -177,7 +177,7 @@ describe("Windows Claude Desktop configuration location", () => {
       expect(selected.ok).toBe(false);
       if (selected.ok) throw new Error("expected an MSIX write refusal");
       expect(selected.error.message).toContain(
-        `Add REA's entry to ${appDataConfig} by hand while Claude Desktop is fully quit, or rerun mcp add`,
+        `Add magnt's entry to ${appDataConfig} by hand while Claude Desktop is fully quit, or rerun mcp add`,
       );
     } finally {
       await resources.close();
@@ -199,7 +199,7 @@ describe("Windows Claude Desktop configuration location", () => {
       configureClientConfiguration(client, {}, command),
     ).resolves.toEqual({ status: "configured" });
     expect(await readJson(privateConfig)).toEqual({
-      mcpServers: { rea: reaEntry },
+      mcpServers: { magnt: reaEntry },
     });
   });
 
@@ -213,7 +213,7 @@ describe("Windows Claude Desktop configuration location", () => {
       const { home, env, appDataConfig } = await windowsProfile();
       const foreign = join(env.LOCALAPPDATA, "Packages", family);
       await mkdir(foreign, { recursive: true });
-      const appDataOriginal = { mcpServers: { rea: reaEntry } };
+      const appDataOriginal = { mcpServers: { magnt: reaEntry } };
       const deploymentConfig = join(env.LOCALAPPDATA, "Claude-3p", CONFIG);
       const deploymentOriginal = {
         deploymentMode: "3p",
@@ -226,7 +226,7 @@ describe("Windows Claude Desktop configuration location", () => {
 
       expect(client.configPath).toBe(foreign);
       expect(client.configPathError).toContain(
-        `REA cannot establish which ${CONFIG} that package reads`,
+        `magnt cannot establish which ${CONFIG} that package reads`,
       );
       expect(client.configPathError).toContain(
         `does not fall back to ${appDataConfig}`,
@@ -281,7 +281,7 @@ describe("Claude Desktop MSIX process view without its own private folder (#4278
     ).resolves.toMatchObject({ status: "configured" });
     expect(await readJson(appDataConfig)).toMatchObject({
       preferences: {},
-      mcpServers: { rea: reaEntry },
+      mcpServers: { magnt: reaEntry },
     });
   });
 
@@ -319,7 +319,7 @@ it("preserves explicit AppData root whitespace throughout setup, doctor and unin
   );
   const original = { mcpServers: { other: { command: "other-server" } } };
   const otherOriginal = {
-    mcpServers: { rea: reaEntry },
+    mcpServers: { magnt: reaEntry },
     preferences: { preserve: true },
   };
   await writeJson(otherConfig, otherOriginal);
@@ -330,7 +330,7 @@ it("preserves explicit AppData root whitespace throughout setup, doctor and unin
     configureClientConfiguration(client, {}, command),
   ).resolves.toEqual({
     status: "configured",
-    backupPath: `${appDataConfig}.rea.backup`,
+    backupPath: `${appDataConfig}.magnt.backup`,
   });
   await writeJson(privateConfig, original);
   client = claudeDesktop(home, selected);
@@ -343,7 +343,7 @@ it("preserves explicit AppData root whitespace throughout setup, doctor and unin
     configureClientConfiguration(client, {}, command),
   ).resolves.toEqual({
     status: "configured",
-    backupPath: `${privateConfig}.rea.backup`,
+    backupPath: `${privateConfig}.magnt.backup`,
   });
   const status = (
     await readClientRegistrationStatuses(home, command[1], {
@@ -363,8 +363,8 @@ it("preserves explicit AppData root whitespace throughout setup, doctor and unin
   expect(await readJson(appDataConfig)).toEqual(original);
   expect(await readJson(privateConfig)).toEqual(original);
   expect(await readJson(otherConfig)).toEqual(otherOriginal);
-  expect(await readJson(`${appDataConfig}.rea.backup`)).toEqual(original);
-  expect(await readJson(`${privateConfig}.rea.backup`)).toEqual(original);
+  expect(await readJson(`${appDataConfig}.magnt.backup`)).toEqual(original);
+  expect(await readJson(`${privateConfig}.magnt.backup`)).toEqual(original);
 });
 
 describe("MSIX Claude Desktop registration lifecycle", () => {
@@ -376,7 +376,7 @@ describe("MSIX Claude Desktop registration lifecycle", () => {
       mcpServers: { other: { command: "other", args: ["serve"] } },
     };
     await writeJson(privateConfig, privateOriginal);
-    await writeJson(appDataConfig, { mcpServers: { rea: reaEntry } });
+    await writeJson(appDataConfig, { mcpServers: { magnt: reaEntry } });
     const appDataOriginal = await readFile(appDataConfig, "utf8");
     const status = async () =>
       (
@@ -391,7 +391,7 @@ describe("MSIX Claude Desktop registration lifecycle", () => {
       config_path: privateConfig,
     });
     expect((await status())?.remediation).toContain(
-      "Quit Claude Desktop fully, run rea setup --client claude_desktop",
+      "Quit Claude Desktop fully, run magnt setup --client claude_desktop",
     );
 
     const client = claudeDesktop(home, env);
@@ -399,23 +399,23 @@ describe("MSIX Claude Desktop registration lifecycle", () => {
       inspectClientConfiguration(client, {}, command),
     ).resolves.toEqual({
       status: "update",
-      backupPath: `${privateConfig}.rea.backup`,
+      backupPath: `${privateConfig}.magnt.backup`,
     });
     await expect(
       configureClientConfiguration(client, {}, command),
     ).resolves.toEqual({
       status: "configured",
-      backupPath: `${privateConfig}.rea.backup`,
+      backupPath: `${privateConfig}.magnt.backup`,
     });
 
     expect(await readJson(privateConfig)).toEqual({
       ...privateOriginal,
       mcpServers: {
         ...privateOriginal.mcpServers,
-        rea: reaEntry,
+        magnt: reaEntry,
       },
     });
-    expect(await readJson(`${privateConfig}.rea.backup`)).toEqual(
+    expect(await readJson(`${privateConfig}.magnt.backup`)).toEqual(
       privateOriginal,
     );
     expect(await readFile(appDataConfig, "utf8")).toBe(appDataOriginal);
@@ -482,7 +482,7 @@ describe("MSIX Claude Desktop registration lifecycle", () => {
 
     expect(await readJson(appDataConfig)).toEqual({
       preferences: { theme: "light" },
-      mcpServers: { rea: reaEntry },
+      mcpServers: { magnt: reaEntry },
     });
     await expect(access(privateConfig)).rejects.toMatchObject({
       code: "ENOENT",
@@ -532,7 +532,7 @@ describe("MSIX Claude Desktop registration lifecycle", () => {
 
 describe("MSIX Claude Desktop after it moved its data to Claude-Data (#8968)", () => {
   it.each([CLAUDE_DESKTOP_PACKAGE_FAMILY, CLAUDE_DESKTOP_STORE_PACKAGE_FAMILY])(
-    "registers, reports and removes REA in the Claude-Data configuration of %s",
+    "registers, reports and removes magnt in the Claude-Data configuration of %s",
     async (family) => {
       const { home, env, appDataConfig, privateConfig } =
         await windowsProfile(family);
@@ -581,13 +581,13 @@ describe("MSIX Claude Desktop after it moved its data to Claude-Data (#8968)", (
         configureClientConfiguration(client, {}, command),
       ).resolves.toEqual({
         status: "configured",
-        backupPath: `${dataConfig}.rea.backup`,
+        backupPath: `${dataConfig}.magnt.backup`,
       });
       expect(await readJson(dataConfig)).toEqual({
         ...original,
-        mcpServers: { ...original.mcpServers, rea: reaEntry },
+        mcpServers: { ...original.mcpServers, magnt: reaEntry },
       });
-      expect(await readJson(`${dataConfig}.rea.backup`)).toEqual(original);
+      expect(await readJson(`${dataConfig}.magnt.backup`)).toEqual(original);
       await expect(access(privateConfig)).rejects.toMatchObject({
         code: "ENOENT",
       });
@@ -615,7 +615,7 @@ describe("MSIX Claude Desktop uninstall", () => {
     const { home, env, appDataConfig, container, privateConfig } =
       await windowsProfile();
     await mkdir(container, { recursive: true });
-    await writeJson(appDataConfig, { mcpServers: { rea: reaEntry } });
+    await writeJson(appDataConfig, { mcpServers: { magnt: reaEntry } });
 
     const result = await runUninstall(
       false,
@@ -628,19 +628,21 @@ describe("MSIX Claude Desktop uninstall", () => {
         name: "claude_desktop",
         status: "failed",
         detail: expect.stringContaining(
-          `Remove REA's entry by hand from each of ${privateConfig} and ${appDataConfig} that has one`,
+          `Remove magnt's entry by hand from each of ${privateConfig} and ${appDataConfig} that has one`,
         ),
       }),
     );
     expect(await readJson(appDataConfig)).toEqual({
-      mcpServers: { rea: reaEntry },
+      mcpServers: { magnt: reaEntry },
     });
   });
 
   it("retains an unrelated rea-named entry when the package view is unknown", async () => {
     const { home, env, appDataConfig, container } = await windowsProfile();
     await mkdir(container, { recursive: true });
-    const unrelated = { mcpServers: { rea: { command: "unrelated-server" } } };
+    const unrelated = {
+      mcpServers: { magnt: { command: "unrelated-server" } },
+    };
     await writeJson(appDataConfig, unrelated);
     const result = await runUninstall(
       false,
@@ -650,13 +652,13 @@ describe("MSIX Claude Desktop uninstall", () => {
     expect(await readJson(appDataConfig)).toEqual(unrelated);
   });
 
-  it("removes REA from both the private copy and AppData on uninstall", async () => {
+  it("removes magnt from both the private copy and AppData on uninstall", async () => {
     const { home, env, appDataConfig, privateConfig } = await windowsProfile();
     await writeJson(privateConfig, {
       preferences: {},
-      mcpServers: { other: { command: "other" }, rea: reaEntry },
+      mcpServers: { other: { command: "other" }, magnt: reaEntry },
     });
-    await writeJson(appDataConfig, { mcpServers: { rea: reaEntry } });
+    await writeJson(appDataConfig, { mcpServers: { magnt: reaEntry } });
 
     const result = await runUninstall(
       false,

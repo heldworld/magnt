@@ -26,7 +26,7 @@ export const analysisErrorWithCleanupFailure = (
   new ProviderAdapterError(
     cleanupPresentation instanceof ProviderAdapterError
       ? cleanupPresentation.providerId
-      : "rea",
+      : "magnt",
     operation,
     {
       cleanupPrimary: primary,

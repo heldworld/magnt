@@ -3,7 +3,7 @@ import { delimiter, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const REGISTRATION_GUARD_NODE_OPTIONS_ENV =
-  "REA_TEST_REGISTRATION_GUARD_NODE_OPTIONS";
+  "MAGNT_TEST_REGISTRATION_GUARD_NODE_OPTIONS";
 
 export const registrationChildEnvironment = (
   home: string,
@@ -53,7 +53,7 @@ for (const key of ['USERPROFILE','XDG_CONFIG_HOME','XDG_DATA_HOME','XDG_CACHE_HO
   await writeFile(log, "");
   await writeFile(
     witness,
-    `require('node:fs').appendFileSync(process.env.REA_TEST_REGISTRATION_ACQUISITION_LOG, 'unexpected acquisition\\n'); process.exit(79);\n`,
+    `require('node:fs').appendFileSync(process.env.MAGNT_TEST_REGISTRATION_ACQUISITION_LOG, 'unexpected acquisition\\n'); process.exit(79);\n`,
   );
   for (const name of ["npx", "pnpx", "bunx"]) {
     await writeFile(
@@ -68,7 +68,7 @@ for (const key of ['USERPROFILE','XDG_CONFIG_HOME','XDG_DATA_HOME','XDG_CACHE_HO
   return {
     ...additional,
     PATH: additional.PATH ?? [bin, process.env.PATH ?? ""].join(delimiter),
-    REA_TEST_REGISTRATION_ACQUISITION_LOG: log,
+    MAGNT_TEST_REGISTRATION_ACQUISITION_LOG: log,
     HOME: home,
     USERPROFILE: home,
     XDG_CONFIG_HOME: join(home, ".config"),

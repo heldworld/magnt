@@ -33,7 +33,7 @@ const hopper = "package/bridge/hopper_bridge.py";
 const hexRays = "package/bridge/ida/hexrays_queries.py";
 const packedFiles = [
   hopper,
-  "package/bridge/cutter/rea_bridge.py",
+  "package/bridge/cutter/magnt_bridge.py",
   hexRays,
   "package/bridge/agentenv/capture.py",
   "package/bridge/agentenv/computer.py",
@@ -113,7 +113,7 @@ it.each(["cwd", "pythonpath", "sitecustomize"] as const)(
     const moduleSource = [
       "import os",
       "from pathlib import Path",
-      "Path(os.environ['REA_PACKED_IMPORT_MARKER']).write_text('executed')",
+      "Path(os.environ['MAGNT_PACKED_IMPORT_MARKER']).write_text('executed')",
       ...(kind === "sitecustomize"
         ? ["import ast", "ast.parse = lambda *args, **kwargs: None"]
         : ["def parse(*args, **kwargs): return None"]),
@@ -140,7 +140,7 @@ let commands;
 await withVerifierCleanup(async () => {
 commands = await createPackageVerifierCommands({ workspace: root });
 try {
-  await verifyPackedBridge({ ...JSON.parse(process.env.REA_PACKED_VERIFY_INPUT), commands });
+  await verifyPackedBridge({ ...JSON.parse(process.env.MAGNT_PACKED_VERIFY_INPUT), commands });
   console.log(JSON.stringify({ accepted: true }));
 } catch (error) {
   console.log(JSON.stringify({ accepted: false, name: error.name, code: error.code, stderr: error.snapshot?.stderr?.text }));
@@ -156,8 +156,8 @@ try {
             ),
           ),
           PYTHONPATH: kind === "cwd" ? "" : modules,
-          REA_PACKED_IMPORT_MARKER: marker,
-          REA_PACKED_VERIFY_INPUT: JSON.stringify({
+          MAGNT_PACKED_IMPORT_MARKER: marker,
+          MAGNT_PACKED_VERIFY_INPUT: JSON.stringify({
             tarball: input.tarball,
             packedFiles: input.packedFiles,
           }),

@@ -301,7 +301,7 @@ cliTest.for([{ profile: "compact" }] as const)(
     const fixture = await createMatchingFixture();
     const { left, right, leftDetails, rightDetails, importedPath } = fixture;
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_INPUT_SCHEMA_PROFILE: profile,
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
     });
     const imported = await call("import_evidence_bundle", {
       path: importedPath,
@@ -850,7 +850,7 @@ cliTest(
   "native matching admits the request representation before authenticating observation carriers",
   async () => {
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_MAX_INPUT_ELEMENTS: "1048576",
+      MAGNT_MCP_MAX_INPUT_ELEMENTS: "1048576",
     });
     const left = nativeMatchingInventory("1", [
       { address: "0x10", value: "main" },
@@ -908,8 +908,8 @@ cliTest.for([{ profile: "compact" }] as const)(
     const unused = read("1", "0x99", "Unused source limitation");
     const other = read("2", "0x20", "Right source limitation");
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
     });
     const execute = async (
       firstRead: typeof first,
@@ -996,8 +996,8 @@ cliTest.for([{ profile: "compact" }] as const)(
     const exported = await call("export_evidence_bundle", { path });
     expect(exported.isError, JSON.stringify(exported)).not.toBe(true);
     const offline = await connectLocalToolsMcp({
-      REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
     });
     const imported = await offline.call("import_evidence_bundle", { path });
     expect(imported.isError, JSON.stringify(imported)).not.toBe(true);

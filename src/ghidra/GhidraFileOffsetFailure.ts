@@ -27,8 +27,8 @@ const REMEDIATION: Readonly<Record<GhidraFileOffsetOutcome, string>> = {
   unmapped: SELECT_MAPPED,
   uninitialized: SELECT_MAPPED,
   absent: SELECT_MAPPED,
-  ambiguous: `Review the candidate source-file mappings with ${LOAD_IMAGE} and keep each candidate offset distinct; REA does not choose one. ${UNCHANGED}`,
-  unrepresentable: `Review Ghidra's source-file mappings with ${LOAD_IMAGE}; REA reports offsets only within the exact JSON integer range. ${UNCHANGED}`,
+  ambiguous: `Review the candidate source-file mappings with ${LOAD_IMAGE} and keep each candidate offset distinct; magnt does not choose one. ${UNCHANGED}`,
+  unrepresentable: `Review Ghidra's source-file mappings with ${LOAD_IMAGE}; magnt reports offsets only within the exact JSON integer range. ${UNCHANGED}`,
 };
 
 export const ghidraFileOffsetUnavailable = (
@@ -51,7 +51,7 @@ export const ghidraFileOffsetUnavailable = (
           ]),
         ],
       },
-      userMessage: `${reason.trim().replace(/\.$/u, "")}. REA establishes no single exact original-file offset for this well-formed address and does not derive or choose one.`,
+      userMessage: `${reason.trim().replace(/\.$/u, "")}. magnt establishes no single exact original-file offset for this well-formed address and does not derive or choose one.`,
       remediationAction: REMEDIATION[outcome],
       conformsToInputContract: true,
     },

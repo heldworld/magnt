@@ -359,7 +359,7 @@ func parseProcessEnvironment(
     throw RunTokenReadError.invalidBufferAt(.pathPadding)
   }
   offset += padding
-  let tokenPrefix = Array("REA_PROCESS_RUN_ID=".utf8)
+  let tokenPrefix = Array("MAGNT_PROCESS_RUN_ID=".utf8)
   var tokenInArgument = false
   for _ in 0..<argc {
     guard let argument = readString(in: bytes, offset: &offset, allowEmpty: true) else {

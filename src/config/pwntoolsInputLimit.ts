@@ -11,8 +11,8 @@ export const pwntoolsInputBytesSchema = positiveDecimalIntegerSchema(
 );
 
 const CONSTRAINT =
-  `REA_PWNTOOLS_MAX_INPUT_BYTES must be a decimal integer from 1 to ` +
-  `${String(MAXIMUM_PWNTOOLS_MAX_INPUT_BYTES)} bytes, and REA never installs Python or packages.`;
+  `MAGNT_PWNTOOLS_MAX_INPUT_BYTES must be a decimal integer from 1 to ` +
+  `${String(MAXIMUM_PWNTOOLS_MAX_INPUT_BYTES)} bytes, and magnt never installs Python or packages.`;
 
 export type PwntoolsInputBytes =
   | {
@@ -29,7 +29,7 @@ export const pwntoolsInputBytes = (
     currentAnalysisOperationSnapshot()?.overrides["pwntools.max_input_bytes"];
   if (override !== undefined)
     return { configured: true, bytes: override, source: "runtime" };
-  const value = environment.REA_PWNTOOLS_MAX_INPUT_BYTES;
+  const value = environment.MAGNT_PWNTOOLS_MAX_INPUT_BYTES;
   if (value === undefined)
     return {
       configured: true,

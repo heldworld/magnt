@@ -90,7 +90,7 @@ itWithCaptureCapability.each([
         const { stdout } = await exec(
           process.execPath,
           [
-            "scripts/rea.mjs",
+            "scripts/magnt.mjs",
             "capture-process",
             scenarioPath,
             "--format",

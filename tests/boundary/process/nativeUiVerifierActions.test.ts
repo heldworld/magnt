@@ -17,7 +17,7 @@ it.each(["complete", "drop CLI", "drop MCP"])(
       `
 import {EventEmitter} from 'node:events';import {writeFile} from 'node:fs/promises';import {promisify} from 'node:util';
 let count=0;
-const nodes=()=>[{role:'AXButton',path:[0],title:count===0?'Increment REA fixture':'REA fixture incremented '+count}];
+const nodes=()=>[{role:'AXButton',path:[0],title:count===0?'Increment magnt fixture':'magnt fixture incremented '+count}];
 const captured=()=>({steps:[{outcome:'completed'},{outcome:'completed',after:{nodes:nodes()}}]});
 export const execFile=Object.assign(()=>{}, {[promisify.custom]:async (file,args)=>{
  if(args?.includes('capture-native-ui-scenario')){if(process.env.MODE!=='drop CLI')count++;return {stdout:JSON.stringify({normalized_result:captured()})};}

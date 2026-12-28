@@ -16,7 +16,7 @@ processTest
       [
         "--import",
         resolve("tests/fixtures/browserScenarioCancellation.mjs"),
-        resolve("scripts/rea.mjs"),
+        resolve("scripts/magnt.mjs"),
         "capture-browser-scenario",
         JSON.stringify({
           browser: { mode: "launch", executable_path: "/controlled/chromium" },
@@ -44,7 +44,7 @@ processTest
     });
     child.stderr.setEncoding("utf8").on("data", (chunk: string) => {
       stderr += chunk;
-      if (stderr.includes("REA_CONTROLLED_BROWSER_READY signal_present=1\n"))
+      if (stderr.includes("MAGNT_CONTROLLED_BROWSER_READY signal_present=1\n"))
         ready.arrive();
     });
     const closed = new Promise<{
@@ -67,8 +67,8 @@ processTest
         code: signal === "SIGINT" ? 130 : 143,
         signal: null,
       });
-      expect(stderr).toContain("REA_CONTROLLED_CLOSE_CALLBACK");
-      expect(stderr).toContain("REA_CONTROLLED_PROFILE_CALLBACK");
+      expect(stderr).toContain("MAGNT_CONTROLLED_CLOSE_CALLBACK");
+      expect(stderr).toContain("MAGNT_CONTROLLED_PROFILE_CALLBACK");
       const document: unknown = JSON.parse(stdout);
       const cancellation = z
         .object({

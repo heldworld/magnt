@@ -39,7 +39,7 @@ it("names the Wakaru configuration requirement when it is not configured", async
 
   if (!(refusal instanceof AnalysisCapabilityUnavailableError))
     throw new Error("Expected a capability refusal");
-  expect(refusal.reason).toContain("REA_WAKARU_COMMAND");
+  expect(refusal.reason).toContain("MAGNT_WAKARU_COMMAND");
   expect(projectAnalysisError(refusal)).toMatchObject({
     code: "capability_unavailable",
     message: refusal.reason,
@@ -49,7 +49,7 @@ it("names the Wakaru configuration requirement when it is not configured", async
 
 it("refuses an unsupported host before reading the Wakaru configuration", async () => {
   const refusal: unknown = await resolveWakaruCommand(
-    { REA_WAKARU_COMMAND: "/opt/wakaru" },
+    { MAGNT_WAKARU_COMMAND: "/opt/wakaru" },
     { platform: "darwin", architecture: "arm64" },
   ).catch((cause: unknown) => cause);
 
@@ -61,7 +61,7 @@ it("refuses an unsupported host before reading the Wakaru configuration", async 
       "Wakaru recovery runs only on Linux x64; this host is darwin arm64.",
     remediation: {
       action:
-        "Run recover_javascript_sources on Linux x64 with REA_WAKARU_COMMAND set, or analyze an externally recovered modules directory on this host with analyze_javascript_application. See docs/guides/javascript/javascript-recovery.md#unsupported-hosts-and-manual-recovery-example-windows.",
+        "Run recover_javascript_sources on Linux x64 with MAGNT_WAKARU_COMMAND set, or analyze an externally recovered modules directory on this host with analyze_javascript_application. See docs/guides/javascript/javascript-recovery.md#unsupported-hosts-and-manual-recovery-example-windows.",
     },
   });
 });

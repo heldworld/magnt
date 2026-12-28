@@ -142,7 +142,7 @@ itPosix(
     const binary = await makeFakeAdb(root, bin, calls, linkCalls);
 
     const execution = await new AdbProvider({
-      environment: { REA_ADB_PATH: binary },
+      environment: { MAGNT_ADB_PATH: binary },
     }).execute({
       operation: "list_adb_directory",
       input: { serial: "test-device", device_path: deviceDirectory },
@@ -249,7 +249,7 @@ itPosix(
     const rawOutput = Buffer.concat(records);
     const binary = await makeRawOutputFakeAdb(root, rawOutput);
     const execution = await new AdbProvider({
-      environment: { REA_ADB_PATH: binary },
+      environment: { MAGNT_ADB_PATH: binary },
     }).execute({
       operation: "list_adb_directory",
       input: { serial: "test-device", device_path: deviceDirectory },

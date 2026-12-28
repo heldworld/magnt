@@ -3,7 +3,7 @@
 #include <delayimp.h>
 #include <cstdio>
 
-namespace rea {
+namespace magnt {
 
 static const napi_type_tag RESOURCE_TAG = {0x45fcbf0b49e84fe3ULL, 0x9e3e5074130de843ULL};
 
@@ -70,7 +70,7 @@ void publishRuntimeHandle(napi_env env, napi_value observation, std::unique_ptr<
 Resource& resource(napi_env env, napi_value value, Kind kind) {
   bool tagged = false;
   check(napi_check_object_type_tag(env, value, &RESOURCE_TAG, &tagged));
-  require(tagged, "Native handle does not belong to REA", L"", ERROR_INVALID_HANDLE);
+  require(tagged, "Native handle does not belong to magnt", L"", ERROR_INVALID_HANDLE);
   void* pointer = nullptr; check(napi_unwrap(env, value, &pointer));
   auto& result = *static_cast<Resource*>(pointer);
   require(result.kind == kind && !result.closed, "Native handle is closed or has the wrong kind", L"", ERROR_INVALID_HANDLE);
@@ -96,7 +96,7 @@ napi_value failureValue(napi_env env, const Failure& failure) {
     napi_value error;
     check(napi_create_error(env, nullptr, text, &error));
     const char* code = failure.win32 == ERROR_FILE_NOT_FOUND || failure.win32 == ERROR_PATH_NOT_FOUND ? "ENOENT"
-                     : failure.win32 == ERROR_ACCESS_DENIED ? "EACCES" : "ERR_REA_WINDOWS_NATIVE";
+                     : failure.win32 == ERROR_ACCESS_DENIED ? "EACCES" : "ERR_MAGNT_WINDOWS_NATIVE";
     set(env, error, "code", string(env, std::string(code)));
     set(env, error, "constraint", string(env, failure.constraint));
     set(env, error, "requestedPath", string(env, failure.path));
@@ -140,7 +140,7 @@ static void cleanupRuntimeContext(void* data) noexcept {
   if (!context->pending) return;
   try { closeRuntime(*context->pending); }
   catch (const Failure& failure) {
-    std::fprintf(stderr, "REA Windows runtime cleanup failed (Win32 %lu) path=\"",
+    std::fprintf(stderr, "magnt Windows runtime cleanup failed (Win32 %lu) path=\"",
                  static_cast<unsigned long>(failure.win32));
     for (wchar_t unit : failure.path) {
       if (unit == L'"' || unit == L'\\') std::fputc('\\', stderr);
@@ -150,10 +150,10 @@ static void cleanupRuntimeContext(void* data) noexcept {
     std::fprintf(stderr, "\"\n");
   }
   catch (const std::exception& failure) {
-    std::fprintf(stderr, "REA Windows runtime cleanup failed: %s\n", failure.what());
+    std::fprintf(stderr, "magnt Windows runtime cleanup failed: %s\n", failure.what());
   }
   catch (...) {
-    std::fprintf(stderr, "REA Windows runtime cleanup failed: unknown native exception\n");
+    std::fprintf(stderr, "magnt Windows runtime cleanup failed: unknown native exception\n");
   }
 }
 
@@ -181,11 +181,11 @@ static napi_value call(napi_env env, napi_callback_info info) {
     return nullptr;
   } catch (const std::exception& failure) {
     if (!exceptionPending(env))
-      napi_throw_error(env, "ERR_REA_WINDOWS_NATIVE", failure.what());
+      napi_throw_error(env, "ERR_MAGNT_WINDOWS_NATIVE", failure.what());
     return nullptr;
   } catch (...) {
     if (!exceptionPending(env))
-      napi_throw_error(env, "ERR_REA_WINDOWS_NATIVE", "Unknown native failure");
+      napi_throw_error(env, "ERR_MAGNT_WINDOWS_NATIVE", "Unknown native failure");
     return nullptr;
   }
 }
@@ -202,7 +202,7 @@ static napi_value initialize(napi_env env, napi_value exports) {
 
 }
 
-NAPI_MODULE(NODE_GYP_MODULE_NAME, rea::initialize)
+NAPI_MODULE(NODE_GYP_MODULE_NAME, magnt::initialize)
 
 static FARPROC WINAPI reaHostHook(unsigned event, PDelayLoadInfo info) {
   if (event != dliNotePreLoadLibrary || _stricmp(info->szDll, "node.exe") != 0) return nullptr;

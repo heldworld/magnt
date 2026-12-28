@@ -216,7 +216,7 @@ it("keeps the client's own close advice and limit on the retained close failure"
   const advice = "Close again to discard the unsaved edits.";
   const limit = {
     control_kind: "environment",
-    environment: "REA_FIXTURE_WAIT_MS",
+    environment: "MAGNT_FIXTURE_WAIT_MS",
     effective_value: 100,
     unit: "ms",
     minimum: 50,

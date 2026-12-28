@@ -21,7 +21,7 @@ git submodule update --init third_party/jadx-headless-mcp
 ```
 
 Normal REA builds and installed npm packages do not require this submodule or a
-Gradle build. Supply a separately obtained JAR with `REA_JADX_MCP_JAR`; REA never
+Gradle build. Supply a separately obtained JAR with `MAGNT_JADX_MCP_JAR`; REA never
 downloads engines during an analysis operation. Use the release JAR pinned in
 [`JadxRelease.ts`](../src/android/JadxRelease.ts). An unrelated npm package uses
 the same name. A caller-supplied build that reports the supported protocol

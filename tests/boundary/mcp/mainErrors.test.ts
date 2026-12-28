@@ -77,12 +77,12 @@ const dependencies = ({
 
 describe("MCP runtime errors", () => {
   it.each([
-    [undefined, "REA_GHIDRA_PROJECT_PATH", resolve("packed.gzf")],
-    ["http", "REA_GHIDRA_PROJECT_PATH", resolve("packed.gzf")],
-    [undefined, "REA_IDA_MCP_CONFIG", "relative.json"],
-    ["http", "REA_IDA_MCP_CONFIG", "relative.json"],
-    [undefined, "REA_BINARY_NINJA_MCP_CONFIG", "relative.json"],
-    ["http", "REA_BINARY_NINJA_MCP_CONFIG", "relative.json"],
+    [undefined, "MAGNT_GHIDRA_PROJECT_PATH", resolve("packed.gzf")],
+    ["http", "MAGNT_GHIDRA_PROJECT_PATH", resolve("packed.gzf")],
+    [undefined, "MAGNT_IDA_MCP_CONFIG", "relative.json"],
+    ["http", "MAGNT_IDA_MCP_CONFIG", "relative.json"],
+    [undefined, "MAGNT_BINARY_NINJA_MCP_CONFIG", "relative.json"],
+    ["http", "MAGNT_BINARY_NINJA_MCP_CONFIG", "relative.json"],
   ] as const)(
     "starts with a warning over %s transport when only %s is invalid",
     async (transport, setting, value) => {
@@ -333,7 +333,7 @@ describe("MCP runtime HTTP transport errors", () => {
     ).toBe(1);
     expect(output).toHaveLength(1);
     expect(output[0]).toMatch(
-      /^REA could not listen for MCP HTTP connections\./u,
+      /^magnt could not listen for MCP HTTP connections\./u,
     );
     expect(output[0]).not.toContain("SECRET");
   });

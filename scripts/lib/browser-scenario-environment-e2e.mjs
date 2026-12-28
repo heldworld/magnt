@@ -225,7 +225,7 @@ export async function verifyScenarioEnvironment(
     assertCallerLanguage(cliCapture, callerLanguage);
     await assertRestored();
     const transport = browserVerifierMcpTransport(
-      fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+      fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
       process.env,
     );
     const client = browserVerifierMcpClient("browser-environment-e2e");
@@ -261,7 +261,7 @@ export async function verifyScenarioEnvironment(
     await assertRestored();
     const initializationFailure = await provider.captureScenario({
       ...scenario,
-      environment: { ...scenario.environment, timezone: "REA/Invalid" },
+      environment: { ...scenario.environment, timezone: "magnt/Invalid" },
     });
     assert.equal(initializationFailure.ok, false);
     await assertRestored();

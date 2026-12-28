@@ -40,8 +40,8 @@ it.each(["search_strings", "search_procedures"])(
   "exposes shared regex controls when filtering for Binary Ninja %s",
   (operation) => {
     const store = new AnalysisSettings({
-      REA_REGEX_MATCHING_DEADLINE_MS: "9000",
-      REA_REGEX_WORKER_HEAP_REQUEST_MIB: "80",
+      MAGNT_REGEX_MATCHING_DEADLINE_MS: "9000",
+      MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: "80",
     });
     expect(
       inspected(store, { provider: "binary-ninja", operation }).settings,
@@ -59,8 +59,8 @@ it.each([
   "reports the decompiler budgets consumed by %s",
   (operation, values) => {
     const store = new AnalysisSettings({
-      REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "7",
-      REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB: "64",
+      MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "7",
+      MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB: "64",
     });
     expect(
       inspected(store, {
@@ -76,7 +76,9 @@ it.each([
 );
 
 it("updates atomically, restores launch values, and refuses stale or invalid writes", () => {
-  const store = new AnalysisSettings({ REA_ASAR_MAX_HEADER_BYTES: "20000000" });
+  const store = new AnalysisSettings({
+    MAGNT_ASAR_MAX_HEADER_BYTES: "20000000",
+  });
   const inspect = () =>
     inspected(store, { settings: ["asar.max_header_bytes"] });
   expect(inspect().settings[0]).toMatchObject({
@@ -282,8 +284,8 @@ it("lists zstd.max_frames for every operation that enforces the cap", () => {
 
 it("exposes shared provider controls and preserves the explicit unbounded decompile value", () => {
   const environment = {
-    REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "7",
-    REA_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB: "64",
+    MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "7",
+    MAGNT_GHIDRA_DECOMPILE_MAX_PAYLOAD_MIB: "64",
   };
   const store = new AnalysisSettings(environment);
   for (const provider of ["ghidra", "hopper"] as const)
@@ -506,17 +508,17 @@ it("reads an accepted override before an invalid launch seed", () => {
     },
     () => ({
       capture: resolveCaptureDecoderHeap({
-        REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "0",
+        MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "0",
       }),
       deadline: resolveRegexMatchingDeadline({
-        REA_REGEX_MATCHING_DEADLINE_MS: "nope",
+        MAGNT_REGEX_MATCHING_DEADLINE_MS: "nope",
       }),
       heap: resolveRegexWorkerHeapRequest({
-        REA_REGEX_WORKER_HEAP_REQUEST_MIB: "1",
+        MAGNT_REGEX_WORKER_HEAP_REQUEST_MIB: "1",
       }),
       asar: runtimeAsarHeaderAdmission({
-        REA_ASAR_MAX_HEADER_BYTES: "nope",
-        REA_ASAR_MAX_LISTING_BYTES: "0",
+        MAGNT_ASAR_MAX_HEADER_BYTES: "nope",
+        MAGNT_ASAR_MAX_LISTING_BYTES: "0",
       }),
     }),
   );
@@ -537,7 +539,7 @@ it("reads an accepted override before an invalid launch seed", () => {
 });
 
 it("keeps the Hopper startup deadline source through a runtime override", () => {
-  const parsed = parseConfig({ REA_HOPPER_STARTUP_TIMEOUT_MS: "45000" });
+  const parsed = parseConfig({ MAGNT_HOPPER_STARTUP_TIMEOUT_MS: "45000" });
   if (!parsed.ok) throw parsed.error;
   const store = new AnalysisSettings({});
   const live = runtimeAnalysisConfig(parsed.value, store.read);
@@ -557,13 +559,15 @@ it("keeps the Hopper startup deadline source through a runtime override", () => 
 
 it("retains invalid ASAR seeds across long-lived views and override resets", async () => {
   const environment = {
-    REA_ASAR_MAX_HEADER_BYTES: "invalid",
-    REA_ASAR_MAX_LISTING_BYTES: "invalid",
+    MAGNT_ASAR_MAX_HEADER_BYTES: "invalid",
+    MAGNT_ASAR_MAX_LISTING_BYTES: "invalid",
   };
   const store = new AnalysisSettings(environment);
   const admission = runtimeAsarHeaderAdmission(environment, store.read);
-  expect(() => admission.maximumBytes).toThrow("REA_ASAR_MAX_HEADER_BYTES");
-  expect(() => admission.listing?.source).toThrow("REA_ASAR_MAX_LISTING_BYTES");
+  expect(() => admission.maximumBytes).toThrow("MAGNT_ASAR_MAX_HEADER_BYTES");
+  expect(() => admission.listing?.source).toThrow(
+    "MAGNT_ASAR_MAX_LISTING_BYTES",
+  );
   store.update({
     changes: [
       { setting: "asar.max_header_bytes", action: "set", value: 8192 },
@@ -591,20 +595,20 @@ it("retains invalid ASAR seeds across long-lived views and override resets", asy
   release();
   await accepted;
   for (const read of [() => admission.maximumBytes, () => admission.source])
-    expect(read).toThrow("REA_ASAR_MAX_HEADER_BYTES");
+    expect(read).toThrow("MAGNT_ASAR_MAX_HEADER_BYTES");
   for (const read of [
     () => admission.listing?.maximumBytes,
     () => admission.listing?.source,
   ])
-    expect(read).toThrow("REA_ASAR_MAX_LISTING_BYTES");
+    expect(read).toThrow("MAGNT_ASAR_MAX_LISTING_BYTES");
 });
 
 it("retains an invalid capture heap seed through override and reset", () => {
-  const environment = { REA_CAPTURE_DECODER_OLD_GENERATION_MIB: "invalid" };
+  const environment = { MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB: "invalid" };
   const store = new AnalysisSettings(environment);
   const heap = runtimeCaptureDecoderHeap(environment, store.read);
   expect(() => heap.oldGenerationMiB).toThrow(
-    "REA_CAPTURE_DECODER_OLD_GENERATION_MIB",
+    "MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB",
   );
   store.update({
     changes: [
@@ -622,9 +626,9 @@ it("retains an invalid capture heap seed through override and reset", () => {
     ],
   });
   expect(() => heap.oldGenerationMiB).toThrow(
-    "REA_CAPTURE_DECODER_OLD_GENERATION_MIB",
+    "MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB",
   );
-  expect(() => heap.source).toThrow("REA_CAPTURE_DECODER_OLD_GENERATION_MIB");
+  expect(() => heap.source).toThrow("MAGNT_CAPTURE_DECODER_OLD_GENERATION_MIB");
 });
 
 it("includes producer.output_bytes when filtering inspect_analysis_settings by sigrok-recording", () => {

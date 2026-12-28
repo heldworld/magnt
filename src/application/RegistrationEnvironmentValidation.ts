@@ -43,7 +43,7 @@ export const validateRegistrationEnvironment = (
   ];
   if (seedIssues.length > 0)
     return err(
-      new ConfigurationError("Invalid REA environment configuration", {
+      new ConfigurationError("Invalid magnt environment configuration", {
         settings: seedIssues,
       }),
     );

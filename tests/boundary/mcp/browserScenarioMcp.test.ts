@@ -97,7 +97,7 @@ const scenario = (origin = "https://app.example.test") => ({
   secrets: [
     {
       secret_id: "login_input",
-      environment_variable: "REA_TEST_PASSWORD",
+      environment_variable: "MAGNT_TEST_PASSWORD",
     },
   ],
 });
@@ -114,7 +114,7 @@ test.each(["compact"] as const)(
       clientIdentity: { name: "browser-action-patterns", version: "1" },
       serverOptions: {
         browserScenarioCapture: provider,
-        environment: { REA_MCP_INPUT_SCHEMA_PROFILE: profile },
+        environment: { MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile },
       },
     });
     const tool = (await client.listTools()).tools.find(

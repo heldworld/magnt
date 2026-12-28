@@ -14,7 +14,7 @@ cliTest.for(["promise", "awaited", "reassigned", "opaque"] as const)(
   "distinguishes the FileHandle carrier %s through CLI and MCP",
   async (mode, { cli }) => {
     const { client, call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "electron",
+      MAGNT_MCP_TOOL_FAMILIES: "electron",
     });
     const definition = (await client.listTools()).tools.find(
       ({ name }) => name === "analyze_javascript_application",

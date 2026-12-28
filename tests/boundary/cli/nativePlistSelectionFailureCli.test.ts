@@ -19,8 +19,8 @@ const fixedCeilingRemediation = (name: string, kind: FixedAllowanceKind) =>
   });
 
 const environment = {
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "auto",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "auto",
 } as const;
 
 const capturedDiagnostic = (value: unknown): string => {

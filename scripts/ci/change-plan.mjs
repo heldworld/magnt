@@ -24,8 +24,6 @@ const GUARDED_WORKFLOWS = new Set([
   ".github/workflows/pr-title.yml",
   ".github/workflows/ci-full-pr.yml",
   ".github/workflows/release.yml",
-  ".github/workflows/release-recovery.yml",
-  ".github/workflows/release-abandon.yml",
   ".github/workflows/real-ghidra-windows.yml",
   ".github/workflows/sqlite-runtime.yml",
   ".github/workflows/ci-timings.yml",
@@ -74,7 +72,7 @@ const STATIC_CODE_ONLY_INPUTS = [
   "scripts/verify-module-boundaries.mjs",
   "scripts/verify/architecture-guards.mjs",
   "scripts/verify/*-guard.*",
-  "scripts/verify/rea-numeric-limits.mjs",
+  "scripts/verify/magnt-numeric-limits.mjs",
   "scripts/verify/source-tokens.*",
   "scripts/verify/keyed-first-match.*",
   "scripts/verify/reason-marker.*",
@@ -483,17 +481,21 @@ export function planChanges(request, repository) {
   }
   selected.runtime ||= selected.package;
   const linux = { os: "ubuntu-latest", platform: "linux", architecture: "x64" };
-  const intel =
-    tier === "full"
-      ? [{ os: "macos-15-intel", platform: "darwin", architecture: "x64" }]
-      : [];
+  const macos = [];
+  if (event !== "pull_request" || tier === "full")
+    macos.push({ os: "macos-15", platform: "darwin", architecture: "arm64" });
+  if (tier === "full")
+    macos.push({
+      os: "macos-15-intel",
+      platform: "darwin",
+      architecture: "x64",
+    });
   const matrix = {
     include: selected.package
       ? [
           linux,
           { os: "ubuntu-24.04-arm", platform: "linux", architecture: "arm64" },
-          { os: "macos-15", platform: "darwin", architecture: "arm64" },
-          ...intel,
+          ...macos,
         ]
       : [linux],
   };

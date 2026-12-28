@@ -176,14 +176,14 @@ export const runUninstall = async (
             item(
               "uninstall",
               "skipped",
-              "No REA registration, skill, or data was removed. Repair each failed configuration, then rerun uninstall.",
+              "No magnt registration, skill, or data was removed. Repair each failed configuration, then rerun uninstall.",
             ),
           ]
         : await removeAll(clients, purgeData, host);
     items.push({
       name: "analysis_engine",
       status: "retained",
-      detail: "Hopper is not owned by REA uninstall.",
+      detail: "Hopper is not owned by magnt uninstall.",
     });
     const reported = collapseUninstallItems(
       projectSharedRegistrations(items, clients),
@@ -302,7 +302,7 @@ const projectSharedRegistrations = (
 };
 
 /**
- * Ownership is a readable, recognizable REA-owned row, never the shared
+ * Ownership is a readable, recognizable magnt-owned row, never the shared
  * file's existence. An unrelated malformed file must not establish ownership;
  * it stays retained without blocking other removals.
  */
@@ -523,7 +523,7 @@ export const systemUninstallHost = (
           item(
             client.name,
             "failed",
-            `${inline.origin} sets REA's enabled ${name} registration, and REA does not edit it, so the registration stays in effect after uninstall. Remove the ${PRODUCT_IDENTITY.mcpServerKey} entry from ${inline.origin}, then restart ${name}.${inlineCaution(client)}`,
+            `${inline.origin} sets magnt's enabled ${name} registration, and magnt does not edit it, so the registration stays in effect after uninstall. Remove the ${PRODUCT_IDENTITY.mcpServerKey} entry from ${inline.origin}, then restart ${name}.${inlineCaution(client)}`,
           ),
         );
       }
@@ -545,7 +545,7 @@ export const systemUninstallHost = (
         item(
           client.name,
           "failed",
-          "REA's enabled registration is defined in a read-only configuration layer REA does not change, so it stays in effect after uninstall. Remove it with that layer's owner.",
+          "magnt's enabled registration is defined in a read-only configuration layer magnt does not change, so it stays in effect after uninstall. Remove it with that layer's owner.",
         ),
       );
     return undefined;
@@ -617,7 +617,7 @@ export const systemUninstallHost = (
                 unresolved: false,
               },
           );
-          // Only definitive absence may soften failures for storage REA does
+          // Only definitive absence may soften failures for storage magnt does
           // not own: a denied or failed probe leaves applicability unresolved,
           // and unresolved applicability must not downgrade shared-config
           // failures to retained. A denied product-local path means an unknown
@@ -724,7 +724,7 @@ export const systemUninstallHost = (
               return item(
                 client.name,
                 "failed",
-                "Removing REA's last native ZCode server would activate retained fallback servers; no change was made. Review the fallback configuration, then rerun uninstall.",
+                "Removing magnt's last native ZCode server would activate retained fallback servers; no change was made. Review the fallback configuration, then rerun uninstall.",
               );
           }
         }
@@ -796,10 +796,10 @@ export const systemUninstallHost = (
               client.name,
               "failed",
               overriding !== undefined
-                ? `${overriding} sets REA's ${PRODUCT_IDENTITY.mcpServerKey} registration and REA does not edit it, so it stays in effect; no change was made. Remove the ${PRODUCT_IDENTITY.mcpServerKey} server from ${overriding}, then rerun uninstall.${inlineCaution(client)}`
+                ? `${overriding} sets magnt's ${PRODUCT_IDENTITY.mcpServerKey} registration and magnt does not edit it, so it stays in effect; no change was made. Remove the ${PRODUCT_IDENTITY.mcpServerKey} server from ${overriding}, then rerun uninstall.${inlineCaution(client)}`
                 : client.format === "opencode"
-                  ? "Removing REA's registration would activate or change an unowned OpenCode registration in another configuration layer, including a possible V1 fallback; no change was made. Remove or replace that registration manually, then rerun uninstall."
-                  : `Removing REA's registration would activate or change a registration that another Kilo configuration layer${inline === undefined ? "" : ` or ${inline.origin}, which REA does not edit,`} keeps in effect; no change was made. Remove or replace that registration manually, then rerun uninstall.`,
+                  ? "Removing magnt's registration would activate or change an unowned OpenCode registration in another configuration layer, including a possible V1 fallback; no change was made. Remove or replace that registration manually, then rerun uninstall."
+                  : `Removing magnt's registration would activate or change a registration that another Kilo configuration layer${inline === undefined ? "" : ` or ${inline.origin}, which magnt does not edit,`} keeps in effect; no change was made. Remove or replace that registration manually, then rerun uninstall.`,
             );
         }
         if (client.readOnlyLowerLayers === true && removal.value.removeNative) {
@@ -812,7 +812,7 @@ export const systemUninstallHost = (
             return item(
               client.name,
               "failed",
-              "A read-only configuration layer REA does not change also defines an enabled REA registration, which would stay in effect after removal; no change was made. Remove that registration with its owner, then rerun uninstall.",
+              "A read-only configuration layer magnt does not change also defines an enabled magnt registration, which would stay in effect after removal; no change was made. Remove that registration with its owner, then rerun uninstall.",
             );
         }
         if (
@@ -952,7 +952,7 @@ const readClientConfiguration = async (
         client.name,
         applicabilityUnverified ? "retained" : "failed",
         applicabilityUnverified
-          ? `Product applicability could not be established. Shared configuration was retained without blocking other REA removals. ${detail}`
+          ? `Product applicability could not be established. Shared configuration was retained without blocking other magnt removals. ${detail}`
           : detail,
       ),
     );
@@ -1306,7 +1306,7 @@ const verifyProjectFallback = async (
   if (environmentError !== undefined) return failed(environmentError.detail);
   if (remaining === undefined) return undefined;
   return failed(
-    `Removing this registration would leave another or unresolved REA registration at ${configPath}. No change was made. Review that registration, then rerun uninstall.`,
+    `Removing this registration would leave another or unresolved magnt registration at ${configPath}. No change was made. Review that registration, then rerun uninstall.`,
   );
 };
 
@@ -1365,13 +1365,13 @@ const backupClientConfiguration = async (
     const preserved =
       client.privateProfile === undefined
         ? await preserveCurrentRecoveryBackup(
-            `${client.configPath}.rea.backup`,
+            `${client.configPath}.magnt.backup`,
             transactionPath,
             original,
             options,
           )
         : await preservePrivateRecoveryBackup(
-            `${client.configPath}.rea.backup`,
+            `${client.configPath}.magnt.backup`,
             transactionPath,
             original,
             options.resources,
@@ -1433,7 +1433,7 @@ const removeClient = async (
       "A Cordis expression may produce registration rows, so the patch was retained without changes.",
     );
   if (!registrationPresent(parsed))
-    return item(client.name, "skipped", "REA registration is absent.");
+    return item(client.name, "skipped", "magnt registration is absent.");
   const removal = clientRegistrationRemoval(parsed, original, client);
   if (!removal.ok) return item(client.name, "failed", removal.error.detail);
   const { removeNative, legacyPath } = removal.value;

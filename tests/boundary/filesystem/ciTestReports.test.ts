@@ -744,7 +744,7 @@ it("accepts an entirely skipped selection only when the macOS lane runs every mo
   for (const gate of ["", "true"]) {
     const covered = await run(["tests/macos.test.ts"], "true", gate);
     expect(covered.summary).toContain(
-      "Every selected module is gated to macOS; the selected macOS lane runs them.",
+      "Every selected module is gated to macOS; full qualification runs them.",
     );
   }
   for (const [names, apple, gate] of [
@@ -1053,7 +1053,7 @@ it("requires Windows execution evidence for an entirely skipped portable PR sele
   await expect(verify()).rejects.toMatchObject({
     stderr: expect.stringContaining("ENOENT"),
   });
-  const windowsRoot = "D:\\a\\rea\\rea";
+  const windowsRoot = "D:\\a\\magnt\\magnt";
   for (const conflict of [
     { reason: "interrupted" },
     { unhandledErrors: 1 },

@@ -254,7 +254,7 @@ it("offers a close retry after a saved snapshot but not after a failed save", as
     },
     failedSave,
   );
-  const saveFailure = new ProviderCleanupError("rea", [failedSave], {
+  const saveFailure = new ProviderCleanupError("magnt", [failedSave], {
     reason: "snapshot descriptor close denied",
   });
   const write = vi

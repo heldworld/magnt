@@ -232,8 +232,8 @@ class LongRunTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.bin = self.root / "bin"
         self.bin.mkdir()
-        rea = self.bin / "rea"
-        rea.write_text(
+        magnt = self.bin / "magnt"
+        magnt.write_text(
             f"#!{sys.executable}\n"
             "import hashlib, json, os, signal, subprocess, sys, time\n"
             "signal.signal(signal.SIGINT, lambda *_: sys.exit(130))\n"
@@ -273,7 +273,7 @@ class LongRunTest(unittest.TestCase):
             "    while not os.path.exists(sys.argv[2]): time.sleep(0.02)\n"
             "print(os.environ.get('AGENTENV_CONTROL_TOKEN', 'no token'))\n"
         )
-        rea.chmod(0o755)
+        magnt.chmod(0o755)
         self.environment = {**os.environ, "HOME": str(self.root), "PATH": f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}",
                             "AGENTENV_CONTROL_TOKEN": "not-for-the-child"}
         self.job = self.root / "job"

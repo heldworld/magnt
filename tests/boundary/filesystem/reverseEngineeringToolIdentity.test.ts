@@ -80,14 +80,14 @@ type Processes = Extract<
 const selecting = (executable: string, processes: Processes) =>
   new TestReverseEngineeringService({
     lookup: lookupExecutable,
-    environment: { REA_RIZIN_COMMAND: executable },
+    environment: { MAGNT_RIZIN_COMMAND: executable },
     ...processes,
   });
 
 const searching = (executable: string, processes: Processes) =>
   new TestReverseEngineeringService({
     lookup: lookupExecutable,
-    environment: { REA_RIZIN_COMMAND: "rizin", PATH: dirname(executable) },
+    environment: { MAGNT_RIZIN_COMMAND: "rizin", PATH: dirname(executable) },
     ...processes,
   });
 
@@ -578,7 +578,7 @@ posix.each(["cancellation", "deadline"] as const)(
             return check;
           },
         }),
-      environment: { REA_RIZIN_COMMAND: "rizin", PATH: dirname(executable) },
+      environment: { MAGNT_RIZIN_COMMAND: "rizin", PATH: dirname(executable) },
     });
     const caller = new AbortController();
     const pending: Promise<unknown>[] = [];
@@ -653,7 +653,7 @@ posix.each([
     const service = closedAfterTest(
       new TestReverseEngineeringService({
         environment: {
-          REA_RIZIN_COMMAND: "rizin",
+          MAGNT_RIZIN_COMMAND: "rizin",
           PATH: [broken, working].join(delimiter),
         },
       }),
@@ -699,7 +699,7 @@ posix(
       run,
       lookup: lookupExecutable,
       environment: {
-        REA_RIZIN_COMMAND: "rizin",
+        MAGNT_RIZIN_COMMAND: "rizin",
         PATH: `${looped}${delimiter}${dirname(executable)}`,
       },
     });
@@ -818,7 +818,7 @@ posix.each(["ENOENT", "EACCES"] as const)(
           searchPath,
           bounds,
         ),
-      environment: { REA_RIZIN_COMMAND: "./rizin" },
+      environment: { MAGNT_RIZIN_COMMAND: "./rizin" },
     });
     const result = await service.executeRizinCommand({ path, command: "iI" });
     if (result.ok) throw new Error("Expected the launch to fail");
@@ -862,7 +862,7 @@ posix.each([
             return stat(target);
           },
         }),
-      environment: { REA_RIZIN_COMMAND: "./rizin" },
+      environment: { MAGNT_RIZIN_COMMAND: "./rizin" },
     });
     const result = await service.executeRizinCommand({ path, command: "iI" });
     if (result.ok) throw new Error("Expected the launch to fail");
@@ -1026,7 +1026,7 @@ posix.each(["EAGAIN", "EMFILE", "ENFILE", "ENOMEM"] as const)(
         });
       },
       lookup: lookupExecutable,
-      environment: { REA_RIZIN_COMMAND: executable },
+      environment: { MAGNT_RIZIN_COMMAND: executable },
     });
     const failed = await service.executeRizinCommand({ path, command: "iI" });
     if (failed.ok) throw new Error("Expected a capacity failure");
@@ -1057,7 +1057,7 @@ posix(
         );
       },
       lookup: lookupExecutable,
-      environment: { REA_RIZIN_COMMAND: executable },
+      environment: { MAGNT_RIZIN_COMMAND: executable },
     });
     const failed = await service.executeRizinCommand({ path, command: "iI" });
     if (failed.ok) throw new Error("Expected preparation timeout");
@@ -1173,7 +1173,7 @@ posix.each(["deadline", "cancellation"] as const)(
     const service = new TestReverseEngineeringService({
       run,
       lookup: lookupExecutable,
-      environment: { REA_RIZIN_COMMAND: "rizin", PATH: dirname(executable) },
+      environment: { MAGNT_RIZIN_COMMAND: "rizin", PATH: dirname(executable) },
       stat: (target) => {
         if (target !== executable) return stat(target);
         digestStarted.open();
@@ -1235,7 +1235,7 @@ posix(
     const service = new TestReverseEngineeringService({
       run,
       lookup: lookupExecutable,
-      environment: { REA_RIZIN_COMMAND: "rizin", PATH: dirname(executable) },
+      environment: { MAGNT_RIZIN_COMMAND: "rizin", PATH: dirname(executable) },
       digest: async (target, ...rest) =>
         target === executable
           ? Promise.reject(

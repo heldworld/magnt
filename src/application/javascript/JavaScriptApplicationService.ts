@@ -76,7 +76,7 @@ export const analyzeJavaScriptApplicationValidated = async (
   );
   if (!asarHeaderAdmission.ok) return asarHeaderAdmission;
   const listingAdmission = parseAsarListingAdmission(
-    options.environment?.REA_ASAR_MAX_LISTING_BYTES,
+    options.environment?.MAGNT_ASAR_MAX_LISTING_BYTES,
   );
   if (!listingAdmission.ok) return listingAdmission;
   const overrides = options.settings?.().overrides;

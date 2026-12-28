@@ -63,17 +63,15 @@ it("continues filtered endpointComparison rows within the retained view byte bud
       {
         evidenceId: `ev_${digest}`,
         operation: "compare_static_and_observed_endpoints",
-        predicateType: "https://morluto.com/rea/analysis/v1",
+        predicateType: "https://example.com/magnt/analysis/v1",
         normalizedResult: source,
         limitations: [],
       },
       analysisViewRequestSchema.parse({
-        ...{
-          kind: "endpoint-comparison",
-          collection: "static-endpoints",
-          fields: ["path"],
-          statuses: ["unknown"],
-        },
+        kind: "endpoint-comparison",
+        collection: "static-endpoints",
+        fields: ["path"],
+        statuses: ["unknown"],
         offset,
         limit: count,
       }),

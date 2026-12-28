@@ -16,10 +16,10 @@ import {
 } from "./lib/verifier-fixture.mjs";
 import { verifyElectronToolContracts } from "./verify/electron/tool-contracts.mjs";
 
-const executable = process.env.REA_ELECTRON_EXECUTABLE;
+const executable = process.env.MAGNT_ELECTRON_EXECUTABLE;
 if (executable === undefined || executable.length === 0)
   throw new Error(
-    "REA_ELECTRON_EXECUTABLE must identify the Electron executable for this verification lane",
+    "MAGNT_ELECTRON_EXECUTABLE must identify the Electron executable for this verification lane",
   );
 
 const repositoryRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -29,9 +29,10 @@ const fixtureApplicationRoot = join(
   "tests/conformance/readiness/electron",
 );
 const applicationRoot =
-  process.env.REA_ELECTRON_APPLICATION_ROOT ?? fixtureApplicationRoot;
+  process.env.MAGNT_ELECTRON_APPLICATION_ROOT ?? fixtureApplicationRoot;
 const applicationPath =
-  process.env.REA_ELECTRON_APPLICATION_PATH ?? join(applicationRoot, "main.js");
+  process.env.MAGNT_ELECTRON_APPLICATION_PATH ??
+  join(applicationRoot, "main.js");
 const isReadinessFixture =
   applicationRoot === fixtureApplicationRoot &&
   applicationPath === join(fixtureApplicationRoot, "main.js");

@@ -1,10 +1,10 @@
 # Offline Windows event log inventory
 
-`inspect_evtx_archive` / `rea inspect-evtx-archive` reads one local Windows
+`inspect_evtx_archive` / `magnt inspect-evtx-archive` reads one local Windows
 Event Log (`.evtx`) file and lists its records. It never contacts a live Event
 Log service, boots the source system, or executes event-provided content.
 
-`rea inspect-artifact ./capture.data` recognizes the complete `ElfFile` signature
+`magnt inspect-artifact ./capture.data` recognizes the complete `ElfFile` signature
 and recommends `inspect_evtx_archive`, regardless of the filename. A file of 4 to
 7 bytes that ends inside the signature, starting `ElfF`, is also recognized.
 Recognition names the format; the dedicated reader reports malformed or
@@ -17,14 +17,14 @@ once. It names the reader to run, not a file count. Directory inspection
 has not read either log's records.
 
 ```sh
-rea inspect-artifact ./logs --detail complete --json |
+magnt inspect-artifact ./logs --detail complete --json |
   jq -r '.normalized_result.substeps[] | select(.operation == "inventory_artifact")
     | .evidence.normalized_result.occurrences[]
     | select(.artifact_format == "evtx") | .logical_path'
 ```
 
 For example, if this prints `application.data` and `system.data`, run
-`rea inspect-evtx-archive ./logs/application.data --json` and repeat with
+`magnt inspect-evtx-archive ./logs/application.data --json` and repeat with
 `./logs/system.data`. Each result counts events in that file alone.
 
 ## What this version reads
@@ -41,9 +41,9 @@ the walk inside a chunk, the records after that point were never examined, so
 the chunk's `last_event_record_id` and `last_timestamp_ms` are `null` rather
 than the last record that was listed.
 
-REA inventories record headers and decodes embedded XML when the record
+magnt inventories record headers and decodes embedded XML when the record
 contains serialized text. Ordinary Windows records contain BinXML token
-streams, which REA reports as `xml_problem: "binary-xml"`. For decoded text,
+streams, which magnt reports as `xml_problem: "binary-xml"`. For decoded text,
 each event reports `channel`, `provider_name`, `provider_guid`,
 `xml_event_id`, `version`, `level`, `task`, `opcode`, `keywords`,
 `event_timestamp` (`TimeCreated/@SystemTime`), `computer`, `xml_record_id`,
@@ -60,11 +60,11 @@ DOCTYPE, or has no `Event`/`System` element keeps its header facts and reports
 the reason in `xml_problem`; its XML-derived fields stay `null`. One such
 record does not end the walk or discard its neighbours. `summary.events_without_xml`
 counts them, and `source_coverage.event_xml` is `decoded` only when every
-listed record's document was read. REA reads `EventData` values as text.
+listed record's document was read. magnt reads `EventData` values as text.
 It does not resolve event templates, substitution arrays or per-record
 checksums.
 
-`xml_problem: "not-utf8"` identifies a payload that REA cannot decode as text
+`xml_problem: "not-utf8"` identifies a payload that magnt cannot decode as text
 or recognize as BinXML. The XML projection allows up to 8,192 document nodes per
 record. A record above that limit reports `xml_problem: "node-limit"` and
 `xml_node_limit: { maximum, required }`. Check
@@ -91,7 +91,7 @@ If `data` is empty, also check `user_data_element`. For example,
 ## Match a record across pages and copies
 
 Use `event_id` to match the same record in overlapping pages of one
-snapshot. REA derives this identifier from the archive digest and record
+snapshot. magnt derives this identifier from the archive digest and record
 location. Copying the same bytes to another path preserves it. Adding a
 record changes the archive digest, so a record at the same location in the
 new snapshot can have a different `event_id` even if its own bytes match.
@@ -99,7 +99,7 @@ new snapshot can have a different `event_id` even if its own bytes match.
 For example, a one-record log and a two-record log can both begin with
 `event_record_id: "1"`. Keep the snapshot identity with that header number.
 For the provider's event type, look for `xml_event_id` and `provider_name`.
-Both can be `null` even when REA assigned an `event_id`.
+Both can be `null` even when magnt assigned an `event_id`.
 
 ## Page through the records
 
@@ -121,7 +121,7 @@ When records remain, a `record-limit-reached` diagnostic names the
 `page.total` minus `max_records`. For a 33,227-record log:
 
 ```sh
-rea inspect-evtx-archive ./Application.evtx --offset 13227 --max-records 20000 --json
+magnt inspect-evtx-archive ./Application.evtx --offset 13227 --max-records 20000 --json
 ```
 
 File order is oldest first only in a log that has not wrapped. A wrapped log
@@ -159,7 +159,7 @@ identifier disagrees with the identifier in that record makes it `partial`, and
 each cause appears in `diagnostics`. Records left out by `offset` or
 `max_records` were examined and do not make it `partial`.
 
-File and chunk header checksums are checked when enabled. REA also compares the
+File and chunk header checksums are checked when enabled. magnt also compares the
 CRC32 of each chunk’s declared record-data region with the value in its header
 when the check is enabled and the stated bounds are valid. A mismatch reports
 `record-data-checksum-mismatch` for that chunk and leaves readable records
@@ -175,7 +175,7 @@ overwritten and file order may not be oldest first.
 
 A missing `next-record-id-mismatch` does not establish that the counter
 agrees with the records. For example, run
-`rea inspect-evtx-archive capture.evtx --detail complete --json` on a
+`magnt inspect-evtx-archive capture.evtx --detail complete --json` on a
 one-record log with record identifier `1` and next identifier `99`. A
 bad file header checksum allows both `file-header-checksum-mismatch`
 and `next-record-id-mismatch` to appear. If only the chunk header
@@ -200,11 +200,11 @@ the source digest, so identical paths or positions do not conflate different log
 
 The chunk's last-record offset bounds the last record's start. The free-space
 offset marks the end of the used region. Stale bytes at or beyond that
-boundary can remain after a log wraps. REA skips those bytes.
+boundary can remain after a log wraps. magnt skips those bytes.
 
-If the last declared record ends before the free-space offset, REA accepts
+If the last declared record ends before the free-space offset, magnt accepts
 zero padding in the gap. Nonzero bytes there trigger `invalid-chunk` and
-partial coverage even when the chunk checksum matches. REA keeps the records
+partial coverage even when the chunk checksum matches. magnt keeps the records
 it read, leaves `last_event_record_id` and `last_timestamp_ms` null and
 does not count another record in the gap. Check the byte range in the
 diagnostic before treating the last listed event as the chunk's final event.
@@ -248,8 +248,8 @@ the agent result budget. The MCP transport limit still applies.
 Evidence. On the CLI, pass `--evidence_output` to save the complete bundle:
 
 ```sh
-rea inspect-evtx-archive /absolute/path/to/Application.evtx --json
-rea inspect-evtx-archive /absolute/path/to/Application.evtx --detail summary \
+magnt inspect-evtx-archive /absolute/path/to/Application.evtx --json
+magnt inspect-evtx-archive /absolute/path/to/Application.evtx --detail summary \
   --evidence_output /absolute/path/to/page-0.json --json
 ```
 
@@ -260,7 +260,7 @@ offset 0 and write a **new bundle for each page**. For the 33,227-record
 log above, run this command to save the first page.
 
 ```sh
-rea inspect-evtx-archive ./Application.evtx --offset 0 --max-records 20000 \
+magnt inspect-evtx-archive ./Application.evtx --offset 0 --max-records 20000 \
   --detail summary --evidence_output "$PWD/page-0.json" --json
 ```
 

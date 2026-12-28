@@ -62,12 +62,12 @@ const targetHash = await withVerifierFixture(workspace, async () => {
 import ghidra.program.model.listing.Program;
 public class SetHistory extends GhidraScript {
   public void run() throws Exception {
-    currentProgram.getOptions(Program.PROGRAM_INFO).setString("REA disabled analyzers", "{\\"format\\":\\"rea-ghidra-disabled-analyzers-v1\\",\\"analyzers\\":[{\\"name\\":\\"Synthetic historical control\\",\\"status\\":\\"disabled\\"}]}");
+    currentProgram.getOptions(Program.PROGRAM_INFO).setString("magnt disabled analyzers", "{\\"format\\":\\"rea-ghidra-disabled-analyzers-v1\\",\\"analyzers\\":[{\\"name\\":\\"Synthetic historical control\\",\\"status\\":\\"disabled\\"}]}");
   }
 }
 `,
   );
-  await run(process.env.REA_CC ?? "cc", ["-O0", "-g", source, "-o", target]);
+  await run(process.env.MAGNT_CC ?? "cc", ["-O0", "-g", source, "-o", target]);
   await run(
     join(installation, "support", "analyzeHeadless"),
     [
@@ -91,10 +91,10 @@ public class SetHistory extends GhidraScript {
   const targetHash = hash(await readFile(target));
   const env = {
     ...process.env,
-    REA_GHIDRA_PROJECT_PATH: project,
-    REA_GHIDRA_PROGRAM_NAME: "fixture",
+    MAGNT_GHIDRA_PROJECT_PATH: project,
+    MAGNT_GHIDRA_PROGRAM_NAME: "fixture",
   };
-  const cli = join(repo, "scripts", "rea.mjs");
+  const cli = join(repo, "scripts", "magnt.mjs");
   for (const detail of ["complete", "summary"]) {
     const output = join(root, `${detail}.json`);
     const { stdout } = await run(

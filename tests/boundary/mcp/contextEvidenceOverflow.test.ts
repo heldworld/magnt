@@ -107,8 +107,8 @@ mcpTest.for([
       mcp,
       onTestFinished,
       {
-        REA_MCP_TOOL_FAMILIES: "session",
-        REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+        MAGNT_MCP_TOOL_FAMILIES: "session",
+        MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
       },
       {
         procedureName: "f".repeat(6 * 1024 * 1024),
@@ -172,7 +172,7 @@ it.each([true, false])(
     const server = closedAfterTest(
       createServer(
         { kind: "session", session },
-        { environment: { ...process.env, REA_MCP_TOOL_FAMILIES: "session" } },
+        { environment: { ...process.env, MAGNT_MCP_TOOL_FAMILIES: "session" } },
       ),
     );
     const client = closedAfterTest(

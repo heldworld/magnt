@@ -236,7 +236,7 @@ export function* requireAuthenticationHeadroomSteps(
       {
         measuredExhaustion: true,
         remediationAction:
-          "Insufficient heap headroom in the REA process. Free memory in the REA process or restart REA and retry. For a Node.js launch, increase --max-old-space-size=<MiB> on the Node command. If the command does not set a heap flag, you can set it through NODE_OPTIONS.",
+          "Insufficient heap headroom in the magnt process. Free memory in the magnt process or restart magnt and retry. For a Node.js launch, increase --max-old-space-size=<MiB> on the Node command. If the command does not set a heap flag, you can set it through NODE_OPTIONS.",
       },
     ),
   );

@@ -34,7 +34,7 @@ it("settles both failed discovery commands before returning their errors", async
   const doctor = new Error("doctor failed");
   const started: string[] = [];
   const result = verifyPackageDiscovery({
-    cli: "rea",
+    cli: "magnt",
     environment: {},
     commands: {
       async run(_cli, args) {

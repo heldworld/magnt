@@ -29,8 +29,8 @@ const isolatedEnvironment = (workspace: TestWorkspace) => ({
     ? { SystemRoot: process.env.SystemRoot ?? "" }
     : {}),
   HOPPER_LAUNCHER_PATH: workspace.path("missing-hopper"),
-  REA_LOG_LEVEL: "silent",
-  REA_JEB_MCP_TIMEOUT_MS: "1.5",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_JEB_MCP_TIMEOUT_MS: "1.5",
 });
 
 test("retains the selected endpoint when a direct JEB connection fails", async ({
@@ -52,8 +52,8 @@ test("retains the selected endpoint when a direct JEB connection fails", async (
       arguments: ["inspect-jeb-client", "--json"],
       environment: {
         ...isolatedEnvironment(workspace),
-        REA_JEB_MCP_TIMEOUT_MS: "3000",
-        REA_JEB_MCP_URL: endpoint,
+        MAGNT_JEB_MCP_TIMEOUT_MS: "3000",
+        MAGNT_JEB_MCP_URL: endpoint,
       },
     });
     expect(result.exitCode, result.stderr).toBe(1);
@@ -66,12 +66,12 @@ test("retains the selected endpoint when a direct JEB connection fails", async (
     });
     const transport = new StdioClientTransport({
       command: process.execPath,
-      args: [resolve("scripts/rea.mjs"), "mcp"],
+      args: [resolve("scripts/magnt.mjs"), "mcp"],
       cwd: workspace.root,
       env: {
         ...isolatedEnvironment(workspace),
-        REA_JEB_MCP_TIMEOUT_MS: "3000",
-        REA_JEB_MCP_URL: endpoint,
+        MAGNT_JEB_MCP_TIMEOUT_MS: "3000",
+        MAGNT_JEB_MCP_URL: endpoint,
       },
       stderr: "pipe",
     });
@@ -135,7 +135,7 @@ test("keeps compiled CLI discovery usable while JEB rejects its malformed timeou
   expect(refusal.exitCode, refusal.stderr).toBe(1);
   expect(refusal.json).toMatchObject({
     code: "configuration_invalid",
-    details: { settings: [{ setting: "REA_JEB_MCP_TIMEOUT_MS" }] },
+    details: { settings: [{ setting: "MAGNT_JEB_MCP_TIMEOUT_MS" }] },
   });
 });
 
@@ -144,7 +144,7 @@ test("starts production stdio MCP and retains peer requests around a JEB configu
 }) => {
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [resolve("scripts/rea.mjs"), "mcp"],
+    args: [resolve("scripts/magnt.mjs"), "mcp"],
     cwd: workspace.root,
     env: isolatedEnvironment(workspace),
     stderr: "pipe",
@@ -173,7 +173,7 @@ test("starts production stdio MCP and retains peer requests around a JEB configu
     );
     expect(refusal.error).toMatchObject({
       code: "configuration_invalid",
-      details: { settings: [{ setting: "REA_JEB_MCP_TIMEOUT_MS" }] },
+      details: { settings: [{ setting: "MAGNT_JEB_MCP_TIMEOUT_MS" }] },
     });
     await client.ping();
   }, [() => client.close(), () => transport.close()]);

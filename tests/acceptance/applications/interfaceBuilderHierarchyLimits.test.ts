@@ -186,7 +186,10 @@ cliTest(
         "2",
         "--json",
       ],
-      environment: { REA_LOG_LEVEL: "silent", REA_ANALYSIS_PROVIDER: "auto" },
+      environment: {
+        MAGNT_LOG_LEVEL: "silent",
+        MAGNT_ANALYSIS_PROVIDER: "auto",
+      },
     });
     expect(output.exitCode, output.stdout + output.stderr).toBe(0);
     const evidence = parseEvidence(output.json);
@@ -206,7 +209,7 @@ cliTest(
     );
     const summaryOutput = await cli.run({
       arguments: ["inspect-analysis-view", viewPath, "--json"],
-      environment: { REA_LOG_LEVEL: "silent" },
+      environment: { MAGNT_LOG_LEVEL: "silent" },
     });
     expect(
       summaryOutput.exitCode,

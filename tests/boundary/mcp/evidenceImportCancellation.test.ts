@@ -52,7 +52,7 @@ it.each([
   "retains abort reason (queued: $queued, snapshot: $snapshot)",
   async ({ queued, snapshot }) => {
     const root = await createTestTempDirectory(
-      "rea-mcp-import-post-read-cancel-",
+      "magnt-mcp-import-post-read-cancel-",
     );
     const path = join(root, "bundle.json");
     const session = createTestBinarySession(() => {
@@ -124,7 +124,7 @@ it.each([
 );
 
 it("keeps the complete session unchanged after SDK import cancellation and permits a retry", async () => {
-  const root = await createTestTempDirectory("rea-mcp-import-cancel-");
+  const root = await createTestTempDirectory("magnt-mcp-import-cancel-");
   const path = join(root, "bundle.json");
   const session = createTestBinarySession(() => {
     throw new Error("Evidence import must not start a binary provider");
@@ -250,7 +250,9 @@ it("keeps the complete session unchanged after SDK import cancellation and permi
 });
 
 it("interrupts heap admission of a plain Evidence bundle before committing", async () => {
-  const root = await createTestTempDirectory("rea-mcp-import-headroom-cancel-");
+  const root = await createTestTempDirectory(
+    "magnt-mcp-import-headroom-cancel-",
+  );
   const path = join(root, "bundle.json");
   const session = createTestBinarySession(() => {
     throw new Error("Evidence import must not start a binary provider");
@@ -325,7 +327,7 @@ it("interrupts heap admission of a plain Evidence bundle before committing", asy
 
 it("interrupts authentication of a plain bundle before committing imported Evidence", async () => {
   const root = await createTestTempDirectory(
-    "rea-mcp-import-authentication-cancel-",
+    "magnt-mcp-import-authentication-cancel-",
   );
   const path = join(root, "bundle.json");
   const session = createTestBinarySession(() => {
@@ -410,7 +412,9 @@ it.each([
 ] as const)(
   "keeps Evidence import atomic when callers $mode",
   async ({ mode, count }) => {
-    const directory = await createTestTempDirectory("rea-mcp-import-staging-");
+    const directory = await createTestTempDirectory(
+      "magnt-mcp-import-staging-",
+    );
     const path = join(directory, "bundle.json");
     const session = createTestBinarySession(() => {
       throw new Error("Evidence import must not start a binary provider");
@@ -525,7 +529,7 @@ it.each([
 it.each([false, true])(
   "retains a failed import close through SDK error projection (snapshot: %s)",
   async (snapshot) => {
-    const root = await createTestTempDirectory("rea-mcp-import-close-");
+    const root = await createTestTempDirectory("magnt-mcp-import-close-");
     const path = join(root, "bundle.json");
     const session = createTestBinarySession(() => {
       throw new Error("Evidence import must not start a binary provider");
@@ -587,7 +591,9 @@ it.each([false, true])(
     expect(retainedOwner?.handle.fd).toBeGreaterThanOrEqual(0);
 
     await client.close();
-    await expect(server.close()).rejects.toThrow("REA session cleanup failed");
+    await expect(server.close()).rejects.toThrow(
+      "magnt session cleanup failed",
+    );
     expect(retainedOwner?.handle.fd).toBeGreaterThanOrEqual(0);
     allowClose = true;
     close.mockRestore();
@@ -598,7 +604,7 @@ it.each([false, true])(
 );
 
 it("retries a transient import close failure before admitting the bundle", async () => {
-  const root = await createTestTempDirectory("rea-mcp-import-close-retry-");
+  const root = await createTestTempDirectory("magnt-mcp-import-close-retry-");
   const path = join(root, "bundle.json");
   const session = createTestBinarySession(() => {
     throw new Error("Evidence import must not start a binary provider");

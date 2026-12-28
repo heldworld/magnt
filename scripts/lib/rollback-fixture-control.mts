@@ -130,7 +130,7 @@ export const runRollbackFixtureControl = async () => {
   const collect = async (fixture: VerifierFixture) => {
     interruption.throwIfInterrupted();
     const marker = join(fixture.path, markerName);
-    await writeFile(marker, "REA rollback control\n", { flag: "wx" });
+    await writeFile(marker, "magnt rollback control\n", { flag: "wx" });
     const completion = commands.exec(
       process.execPath,
       ["--eval", "process.stdin.resume()"],

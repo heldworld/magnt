@@ -108,7 +108,7 @@ it.skipIf(process.platform === "win32")(
     const launcher = makeLauncher();
     const scope = closedAfterTest(new ArtifactResourceScope());
     const result = await inspectKunaInstallation(
-      { REA_KUNA_COMMAND: executable },
+      { MAGNT_KUNA_COMMAND: executable },
       {
         platform: HOST_PLATFORM.platform,
         resourceScope: resourceScopeFor(scope),
@@ -170,7 +170,10 @@ it.skipIf(process.platform === "win32")(
     });
     const scope = new ArtifactResourceScope();
     const provider = new KunaProvider(
-      { REA_KUNA_COMMAND: executable, REA_KUNA_CACHE_DIR: join(root, "cache") },
+      {
+        MAGNT_KUNA_COMMAND: executable,
+        MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+      },
       { launcher: launcher.launcher },
     );
     const input = target(join(root, "target"));
@@ -239,7 +242,7 @@ it.skipIf(process.platform === "win32")(
     });
     try {
       const pending = inspectKunaInstallation(
-        { REA_KUNA_COMMAND: executable },
+        { MAGNT_KUNA_COMMAND: executable },
         {
           platform: HOST_PLATFORM.platform,
           resourceScope: resourceScopeFor(scope),
@@ -315,7 +318,10 @@ it.skipIf(process.platform === "win32")(
       unrelated.once("error", reject);
     });
     const provider = new KunaProvider(
-      { REA_KUNA_COMMAND: executable, REA_KUNA_CACHE_DIR: join(root, "cache") },
+      {
+        MAGNT_KUNA_COMMAND: executable,
+        MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
+      },
       { launcher: launcher.launcher },
     );
     const input = target(join(root, "target"));
@@ -463,7 +469,7 @@ it.skipIf(process.platform === "win32")(
     });
     try {
       const pending = inspectKunaInstallation(
-        { REA_KUNA_COMMAND: executable },
+        { MAGNT_KUNA_COMMAND: executable },
         {
           platform: HOST_PLATFORM.platform,
           resourceScope: resourceScopeFor(scope),

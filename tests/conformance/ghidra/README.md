@@ -26,8 +26,8 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
   decompilation, argument storage, terminal calls, output schemas, profile and
   snapshot identity, admission and refusal diagnostics, immutable source bytes,
   and owned cleanup. It requires BYO Ghidra 12.2/JDK 25+ and RISC-V
-  Clang/LLD/LLVM readelf/LLVM objdump; `REA_RISCV_CLANG`, `REA_RISCV_LLD`,
-  `REA_RISCV_READELF` and `REA_RISCV_OBJDUMP` select existing tool commands.
+  Clang/LLD/LLVM readelf/LLVM objdump; `MAGNT_RISCV_CLANG`, `MAGNT_RISCV_LLD`,
+  `MAGNT_RISCV_READELF` and `MAGNT_RISCV_OBJDUMP` select existing tool commands.
 
 - `../c/ppc64.c` and `ppc64-probe.S` produce source-owned ELFv2 PPC64
   executables in both byte orders, with TOC-using functions that have separate
@@ -36,7 +36,7 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
   decompilation, the bound language, instruction bytes in file byte order,
   ELFv2 entry thunks, snapshot identity and shared-object refusal. It requires
   BYO Ghidra 12.2/JDK 25+, PowerPC Clang/LLD and GNU readelf;
-  `REA_PPC_CLANG` and `REA_PPC_READELF` select existing tool commands.
+  `MAGNT_PPC_CLANG` and `MAGNT_PPC_READELF` select existing tool commands.
 
 - `ReaInstructionContextProbe.java` inspects source-owned ARM, Thumb, MIPS32
   and MIPS16 instructions through the production bridge in an ephemeral,
@@ -52,13 +52,13 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
 - `xtensa-fixture.mjs` writes windowed and call0 Xtensa ELF from annotated
   instruction bytes (`entry`, `l32r`, `call8`, `retw.n`; `call0`, `callx0`,
   `ret.n`), so the base lane needs no Xtensa compiler. `npm run
-  verify:ghidra:xtensa` compares REA with GNU or LLVM readelf and exercises
+  verify:ghidra:xtensa` compares magnt with GNU or LLVM readelf and exercises
   real CLI/MCP decoding, decompilation, output schemas, the header-selected
   language, the call0 `__call0` prototype, snapshots, `.xtensa.info`
-  refusals, immutable source bytes and owned cleanup. `REA_XTENSA_CC` (for
+  refusals, immutable source bytes and owned cleanup. `MAGNT_XTENSA_CC` (for
   example `xtensa-esp32-elf-gcc`) also builds `../c/xtensa.c` and, with
-  `-mabi=call0`, `../c/xtensa-call0.c`; `REA_XTENSA_LX106_CC` builds the call0
-  source with an ESP8266 compiler; `REA_XTENSA_READELF` selects the reader. It
+  `-mabi=call0`, `../c/xtensa-call0.c`; `MAGNT_XTENSA_LX106_CC` builds the call0
+  source with an ESP8266 compiler; `MAGNT_XTENSA_READELF` selects the reader. It
   requires BYO Ghidra 12.2/JDK 25+.
 
 - `ReaComputedCallCoverageProbe.java` decodes source-owned x86-64 calls
@@ -109,7 +109,7 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
   and pseudocode; the last two have one injected candidate. Run
   `npm run build:cached`, then `node scripts/verify-real-ghidra-noreturn.mjs`
   with the Ghidra/JDK environment below on Linux or macOS x64/arm64. On Linux,
-  use a procps-compatible process table that exposes REA's current process for
+  use a procps-compatible process table that exposes magnt's current process for
   owned cleanup. It also checks named limitations through the real read-only TCP
   bridge and provider Evidence projection; default Unix-socket transport,
   Windows, and the reported Amethyst artifact need separate verification.
@@ -129,14 +129,14 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
   a finished or running worker result, including a timeout, is reported without
   decompiling again; that cancelling a waiting request cancels the running
   worker; that workers still opening are closed when read-ahead is disposed; that
-  four real decompilers open the Program concurrently; that REA's own thread
+  four real decompilers open the Program concurrently; that magnt's own thread
   pool is used; and that a longer hint is clamped to one window. It
   checks that a read without decompiler options keeps the configured payload
   limit and completed decompiles while an explicit `null` restores the Ghidra
   default, and that a repeated decompile of code outside every function keeps
   the body Ghidra widened. Run `npm run build:cached`, then
   `node scripts/verify-real-ghidra-decompiler-failure.mjs` on Linux or macOS
-  x64/arm64. The lane also parses the degraded dossier with REA's Ghidra output
+  x64/arm64. The lane also parses the degraded dossier with magnt's Ghidra output
   contract and checks the healthy provider path through the real read-only TCP bridge.
   Decompiler failure marks only that observation as live: retain its Evidence,
   retry after backend recovery, and keep healthy dossier snapshot reuse.
@@ -146,7 +146,7 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
   `npm run build:cached`, Linux or macOS x64/arm64) compiles a generated shared
   library whose `rea_slow` function has 5,400 straight-line volatile statements
   and analyzes it through the real read-only TCP provider. The verifier starts
-  the session with `REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS=20`, overriding any
+  the session with `MAGNT_GHIDRA_DECOMPILE_TIMEOUT_SECONDS=20`, overriding any
   value in the caller's environment, and lowers the runtime setting
   `ghidra.decompile_timeout_seconds` to 1 within the session. The bridge still
   returns a decompile it completed under the same payload limit, so the verifier
@@ -157,8 +157,8 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
   the limit is restored to 20 the same session decompiles `rea_slow` and
   `rea_small`. Before that, the same Program covers the native value-flow
   limits and a 1 MiB `ghidra.decompile_max_payload_mib` refusal, each followed
-  by recovery. Set `REA_DECOMPILE_TIMEOUT_STATEMENTS` to change the fixture
-  size, and `REA_CC` to select the compiler. The verifier budgets 1 MiB for
+  by recovery. Set `MAGNT_DECOMPILE_TIMEOUT_STATEMENTS` to change the fixture
+  size, and `MAGNT_CC` to select the compiler. The verifier budgets 1 MiB for
   generated C source and derives the maximum statement count from the
   worst-case line size before allocating the source. Larger or invalid counts
   are rejected before installation inspection or compilation.
@@ -187,7 +187,7 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
   never executed.
 
 `scripts/verify-real-ghidra.mjs` uses `cc`, `clang`, and `lld-link` by default;
-`REA_CC`, `REA_CLANG`, and `REA_LLD_LINK` can select alternate commands. The
+`MAGNT_CC`, `MAGNT_CLANG`, and `MAGNT_LLD_LINK` can select alternate commands. The
 verifier requires the verified bring-your-own Ghidra 12.2 installation through
 `GHIDRA_INSTALL_DIR` and validates header classification before starting the
 provider. Provider admission accepts other 12.x (>=12.2) builds with an unverified-build limitation; this lane does
@@ -202,10 +202,10 @@ promoted to a direct callee. Every target runs in a separate owned project and
 must leave no process, socket, project, or runtime root after close.
 
 `relative-switch-signed.S` models the AOSP RenderScript dispatch reported in
-[issue #487](https://github.com/morluto/rea/issues/487#issuecomment-6087737312).
+issue #487.
 The AArch64 jump-table lane checks signed halfword offsets, the CBZ zero-entry
 route, and selector biases of 0, 2 and 10. The nonzero biases exercise
-overlapping and disjoint typed label/index ranges. REA
+overlapping and disjoint typed label/index ranges. magnt
 retains Ghidra's typed labels when the compared selector has an earlier register
 definition; additional labels remain unknown until their relationship to the
 typed switch selector can be proved. The oracle rejects extra numeric labels

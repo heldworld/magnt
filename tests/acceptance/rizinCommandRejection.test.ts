@@ -156,7 +156,7 @@ cliTest.skipIf(process.platform === "win32")(
         "process.stdout.write(selected.stdout);process.stderr.write(selected.stderr);\n",
     );
     await chmod(provider, 0o755);
-    const environment = { REA_RIZIN_COMMAND: provider };
+    const environment = { MAGNT_RIZIN_COMMAND: provider };
     const { call } = await connectLocalToolsMcp(environment);
     for (const outcome of [outcomes[0]!, outcomes[5]!]) {
       const response = await cli.run({
@@ -199,7 +199,9 @@ cliTest.skipIf(rizin === undefined)(
     const root = await createTestTempDirectory("rea-real-rizin-rejection-");
     const artifact = join(root, "artifact.bin");
     await writeFile(artifact, Buffer.from([0x90, 0xc3]));
-    const { call } = await connectLocalToolsMcp({ REA_RIZIN_COMMAND: rizin! });
+    const { call } = await connectLocalToolsMcp({
+      MAGNT_RIZIN_COMMAND: rizin!,
+    });
     const expected = [
       ["axffj", "rejected"],
       ["%v 1; zz; %v 2", "rejected"],

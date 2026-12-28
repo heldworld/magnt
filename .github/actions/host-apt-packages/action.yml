@@ -18,18 +18,18 @@ runs:
   steps:
     - shell: bash
       env:
-        REA_APT_PACKAGES: ${{ inputs.packages }}
-        REA_APT_DOWNLOAD_TIMEOUT: ${{ inputs.download-timeout-seconds }}
-        REA_APT_INSTALL_RECOMMENDS: ${{ inputs.install-recommends }}
-        REA_APT_RETRY_CANONICAL_ARCHIVE: ${{ inputs.retry-canonical-archive }}
+        MAGNT_APT_PACKAGES: ${{ inputs.packages }}
+        MAGNT_APT_DOWNLOAD_TIMEOUT: ${{ inputs.download-timeout-seconds }}
+        MAGNT_APT_INSTALL_RECOMMENDS: ${{ inputs.install-recommends }}
+        MAGNT_APT_RETRY_CANONICAL_ARCHIVE: ${{ inputs.retry-canonical-archive }}
       run: |
-        read -r -a packages <<< "$REA_APT_PACKAGES"
+        read -r -a packages <<< "$MAGNT_APT_PACKAGES"
         if (( ${#packages[@]} == 0 )); then
           echo '::error::No hosted Ubuntu packages were supplied'
           exit 1
         fi
         options=(--yes)
-        if [[ "$REA_APT_INSTALL_RECOMMENDS" == 'false' ]]; then
+        if [[ "$MAGNT_APT_INSTALL_RECOMMENDS" == 'false' ]]; then
           options+=(--no-install-recommends)
         fi
         # A slow archive connection can outlast one deadline while still
@@ -38,14 +38,14 @@ runs:
         mirror_list=/etc/apt/apt-mirrors.txt
         azure_archive='^([[:blank:]]*)https://azure[.]archive[.]ubuntu[.]com/ubuntu([/[:space:]]|$)'
         for attempt in 1 2 3; do
-          if sudo timeout --kill-after=5s "${REA_APT_DOWNLOAD_TIMEOUT}s" \
+          if sudo timeout --kill-after=5s "${MAGNT_APT_DOWNLOAD_TIMEOUT}s" \
             apt-get -o Acquire::Retries=2 --download-only install "${options[@]}" -- "${packages[@]}"; then
             sudo DEBIAN_FRONTEND=noninteractive apt-get --no-download install "${options[@]}" -- "${packages[@]}"
             exit 0
           else
             status=$?
             echo "APT package download attempt ${attempt} failed (exit ${status})" >&2
-            if [[ "$REA_APT_RETRY_CANONICAL_ARCHIVE" == 'true' && "$status" -eq 124 && "$attempt" -lt 3 && -s "$mirror_list" ]] &&
+            if [[ "$MAGNT_APT_RETRY_CANONICAL_ARCHIVE" == 'true' && "$status" -eq 124 && "$attempt" -lt 3 && -s "$mirror_list" ]] &&
               grep -Eq "$azure_archive" "$mirror_list"; then
               # Keep the signed source stanzas and the local mirror URI used by APT's indexes.
               sudo sed -E -i.canonical.bak "s@${azure_archive}@\\1https://archive.ubuntu.com/ubuntu\\2@" "$mirror_list"

@@ -19,7 +19,7 @@ import html5lib
 import yaml
 
 from website_references import HTML_IDREF_TOKENS, html_named_anchors, render_markdown, valid_html_id
-from website import PageMetadata, NOTES_FIXTURES, SITE_ORIGIN, authored_markdown, guide_edition, html_documents, link_relations, page_url, ranked_contributors, read_contributors, reject_json_constant, social_image_path, sync_pages
+from website import PageMetadata, NOTES_FIXTURES, SITE_BASE_PATH, SITE_HOST, SITE_ORIGIN, authored_markdown, guide_edition, html_documents, link_relations, page_url, ranked_contributors, read_contributors, reject_json_constant, site_url_path, social_image_path, sync_pages
 from website_i18n import is_language_code, languages
 from website_references import (
     css_references,
@@ -44,14 +44,13 @@ from website_references import (
 
 INLINE_FRAGMENT_TAGS = frozenset(tag.lower() for tag in SVG_FRAGMENT_ELEMENTS)
 INLINE_FILE_TAGS = frozenset(tag.lower() for tag in SVG_FILE_ELEMENTS)
-LEGACY_ORIGIN = "morluto.github.io"
 RAW_REPOSITORY_ROUTES = {
-    "raw.githubusercontent.com": "/morluto/rea/",
-    "github.com": "/morluto/rea/raw/",
+    "raw.githubusercontent.com": "/heldworld/rea/",
+    "github.com": "/heldworld/rea/raw/",
 }
 PNG_END_CHUNK = b"\x00\x00\x00\x00IEND\xae\x42\x60\x82"
 SITE_TEXT_URL = re.compile(
-    r"https?://(?:rea\.tools|morluto\.github\.io)/[^\s<>\"'`]+", re.IGNORECASE
+    rf"https?://{re.escape(SITE_HOST + SITE_BASE_PATH)}/[^\s<>\"'`]+", re.IGNORECASE
 )
 
 
@@ -112,22 +111,19 @@ def read_utf8(path, label, errors):
         return None
 
 
-def checked_reference(reference, label, errors, *, obsolete_hint=""):
+def checked_reference(reference, label, errors):
     try:
         url = split_reference(reference)
     except ValueError as error:
         errors.append(f"{label}: invalid URL {reference!r}: {error}")
         return None
-    if url.hostname == LEGACY_ORIGIN and (url.path == "/rea" or url.path.startswith("/rea/")):
-        errors.append(f"{label}: obsolete website URL: {reference}{obsolete_hint}")
-        return None
     return reference, url, url_path_requires_directory(url.path)
 
 
-def checked_references(references, label, errors, *, obsolete_hint=""):
+def checked_references(references, label, errors):
     """Yield parsed references while recording rejected URLs in encounter order."""
     for reference in references:
-        checked = checked_reference(reference, label, errors, obsolete_hint=obsolete_hint)
+        checked = checked_reference(reference, label, errors)
         if checked is not None:
             yield checked
 
@@ -196,7 +192,7 @@ def check_repository_links(root):
         for reference, url, requires_directory in checked_references(references, label, errors):
             raw_prefix = RAW_REPOSITORY_ROUTES.get(url.hostname)
             if raw_prefix is not None:
-                url = url._replace(path=re.sub(r"^/(?ai:morluto/rea)/", "/morluto/rea/", url.path))
+                url = url._replace(path=re.sub(r"^/(?ai:heldworld/rea)/", "/heldworld/rea/", url.path))
             if raw_prefix is not None and url.path.startswith(raw_prefix):
                 match = re.fullmatch(r"(?:refs/heads/)?main(?:/(.*))?", url.path.removeprefix(raw_prefix))
                 if match:
@@ -210,7 +206,7 @@ def check_repository_links(root):
             repository_kind = None
             if url.hostname == "github.com":
                 match = re.fullmatch(
-                    r"/morluto/rea/(?P<kind>blob|tree)/(?P<qualifier>refs/heads/)?main(?:/(?P<path>.*))?",
+                    r"/heldworld/rea/(?P<kind>blob|tree)/(?P<qualifier>refs/heads/)?main(?:/(?P<path>.*))?",
                     url.path,
                 )
                 if not match:
@@ -581,7 +577,7 @@ def check_search_metadata(site, pages, unreadable=(), *, resolve_target=None, ed
         previews.add(preview)
         expected_og = {
             "og:type": "article" if route.startswith("blog/") and route != "blog/" else "website",
-            "og:site_name": "REA",
+            "og:site_name": "magnt",
             "og:title": title,
             "og:description": description,
             "og:url": url,
@@ -626,10 +622,11 @@ def check_search_metadata(site, pages, unreadable=(), *, resolve_target=None, ed
                 except ValueError as error:
                     errors.append(f"{label}: invalid hreflang URL {target!r}: {error}")
                     continue
-                if parsed.scheme != "https" or parsed.netloc != "rea.tools":
-                    errors.append(f"{label}: hreflang needs absolute rea.tools URLs")
+                route = site_url_path(parsed)
+                if parsed.scheme != "https" or parsed.netloc != SITE_HOST or route is None:
+                    errors.append(f"{label}: hreflang needs absolute website URLs")
                     continue
-                target_path = resolve_target(site / unquote(parsed.path).lstrip("/"), label, target)
+                target_path = resolve_target(site / unquote(route).lstrip("/"), label, target)
                 if target_path is None:
                     continue
                 if target_path.is_dir():
@@ -659,7 +656,7 @@ def check_search_metadata(site, pages, unreadable=(), *, resolve_target=None, ed
         listed = set(urls)
         if len(urls) != len(listed) or not indexable <= listed <= (indexable | unreadable_urls):
             errors.append(
-                "sitemap.xml: must contain each indexable page once, using its rea.tools URL"
+                "sitemap.xml: must contain each indexable page once, using its website URL"
             )
         if (sitemap.text or "").strip() or any(
             (entry.text or "").strip() or (entry.tail or "").strip()
@@ -693,7 +690,7 @@ def check_search_metadata(site, pages, unreadable=(), *, resolve_target=None, ed
         ]
         if directives != expected:
             errors.append(
-                "robots.txt: expected crawl access and one absolute rea.tools sitemap directive"
+                "robots.txt: expected crawl access and one absolute website sitemap directive"
             )
 
     for preview in sorted(previews):
@@ -798,11 +795,12 @@ def check_site(site, *, edition_codes=None, rtl_codes=None):
     resolve_target = checked_path_resolver(errors)
 
     def local_target(path, label, reference, url):
-        if url.hostname == "rea.tools":
-            if url.scheme != "https" or url.netloc != "rea.tools":
+        route = site_url_path(url)
+        if route is not None:
+            if url.scheme != "https" or url.netloc != SITE_HOST:
                 errors.append(f"{label}: website URL must use {SITE_ORIGIN}: {reference}")
                 return None
-            return resolve_target(site / unquote(url.path).lstrip("/"), label, reference)
+            return resolve_target(site / unquote(route).lstrip("/"), label, reference)
         if url.scheme or url.netloc:
             return None
         if url.path.startswith("/"):
@@ -858,9 +856,9 @@ def check_site(site, *, edition_codes=None, rtl_codes=None):
         sprite_links.append((label, reference, target, fragment))
 
     def check_reference(path, label, reference, checks_svg_fragment, *, document_links=True,
-                        stylesheet=False, in_stylesheet=False, obsolete_hint=""):
+                        stylesheet=False, in_stylesheet=False):
         nonlocal references
-        checked = checked_reference(reference, label, errors, obsolete_hint=obsolete_hint)
+        checked = checked_reference(reference, label, errors)
         if checked is None:
             return
         _, url, _ = checked
@@ -983,8 +981,7 @@ def check_site(site, *, edition_codes=None, rtl_codes=None):
         text_urls = [match.group().rstrip(".,;)") for match in SITE_TEXT_URL.finditer(" ".join(page.text))]
         for reference, checks_svg_fragment, document_links in page.references + [(url, False, True) for url in text_urls]:
             check_reference(path, label, reference, checks_svg_fragment, document_links=document_links,
-                            stylesheet=reference in page.stylesheets,
-                            obsolete_hint="; use rea.tools")
+                            stylesheet=reference in page.stylesheets)
         for reference, checks_fragment in page.presentation_targets:
             check_reference(path, label, reference, checks_fragment, document_links=False,
                             stylesheet=reference in page.stylesheets)

@@ -399,7 +399,7 @@ it.each(["compact"] as const)(
   async (profile) => {
     const path = await fixture(),
       { call } = await connectLocalToolsMcp({
-        REA_MCP_INPUT_SCHEMA_PROFILE: profile,
+        MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
       });
     for (const source_paths of [[], [""], [1]]) {
       const invalid = await call("analyze_javascript_application", {

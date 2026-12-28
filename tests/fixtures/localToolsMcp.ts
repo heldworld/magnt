@@ -33,7 +33,7 @@ export const localToolsMcpEnvironment = (
   const cache = actionsCompileCache(process.env, environment);
   return {
     PATH: process.env.PATH ?? "/usr/bin:/bin",
-    REA_LOG_LEVEL: "silent",
+    MAGNT_LOG_LEVEL: "silent",
     HOPPER_LAUNCHER_PATH: "/rea-unconfigured-deep-provider/hopper",
     GHIDRA_INSTALL_DIR: process.execPath,
     ...(cache === undefined ? {} : { NODE_COMPILE_CACHE: cache }),
@@ -50,12 +50,12 @@ export async function connectLocalToolsMcp(
 ) {
   const ownedHome = selectsChildHome(environment)
     ? undefined
-    : await createTestWorkspace("rea-mcp-home-");
+    : await createTestWorkspace("magnt-mcp-home-");
   const transport = new StdioClientTransport({
     ...transportOptions,
     command: process.execPath,
     args: [
-      fileURLToPath(new URL("../../scripts/rea.mjs", import.meta.url)),
+      fileURLToPath(new URL("../../scripts/magnt.mjs", import.meta.url)),
       "mcp",
     ],
     env: localToolsMcpEnvironment({

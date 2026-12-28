@@ -125,7 +125,7 @@ export const electronRuntimeEvidence = (
     { source: jsonValueSchema.parse(report), facts: report },
     {
       id: "rea-cdp-electron",
-      name: "REA Electron file-page CDP observation provider",
+      name: "magnt Electron file-page CDP observation provider",
       version: "1",
     },
   );

@@ -41,7 +41,7 @@ it
       child.emit("close", null, "SIGTERM");
     });
     const provider = new PwntoolsLayoutProvider(
-      { REA_PWNTOOLS_PYTHON: process.execPath },
+      { MAGNT_PWNTOOLS_PYTHON: process.execPath },
       async (spawn) => {
         const ownership = {
           runId: spawn.runId,
@@ -75,7 +75,7 @@ it
                     ]
                   : [],
               environment: async () => ({
-                REA_PROCESS_RUN_ID:
+                MAGNT_PROCESS_RUN_ID:
                   identity === "wrong-token" ? "another-run" : spawn.runId,
               }),
               signalGroup,

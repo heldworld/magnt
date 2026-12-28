@@ -15,9 +15,9 @@ describe("Linux Hopper application leases in the launcher", () => {
           targetPath,
           targetKind: "executable",
           loaderArgs: [],
-          bridgeScriptPath: "/rea/hopper_bridge.py",
+          bridgeScriptPath: "/magnt/hopper_bridge.py",
           launchMode: "verified_linux_demo",
-          demoHelperPath: "/rea/hopper-demo-x11.py",
+          demoHelperPath: "/magnt/hopper-demo-x11.py",
         },
         {
           platform: "linux",
@@ -61,9 +61,9 @@ describe("Linux Hopper application leases in the launcher", () => {
         targetPath: "/target",
         targetKind: "executable",
         loaderArgs: [],
-        bridgeScriptPath: "/rea/hopper_bridge.py",
+        bridgeScriptPath: "/magnt/hopper_bridge.py",
         launchMode: "verified_linux_demo",
-        demoHelperPath: "/rea/helper.py",
+        demoHelperPath: "/magnt/helper.py",
       },
       {
         platform: "linux",
@@ -94,7 +94,7 @@ describe("Hopper launch leases", () => {
         targetPath: "/target",
         targetKind: "executable",
         loaderArgs: [],
-        bridgeScriptPath: "/rea/hopper_bridge.py",
+        bridgeScriptPath: "/magnt/hopper_bridge.py",
         launchMode: "native",
       },
       {
@@ -138,7 +138,7 @@ describe("Hopper launch leases", () => {
           targetPath: "/target",
           targetKind: "executable",
           loaderArgs: [],
-          bridgeScriptPath: "/rea/hopper_bridge.py",
+          bridgeScriptPath: "/magnt/hopper_bridge.py",
           ...(platform === "linux"
             ? {
                 launchMode: "verified_linux_demo" as const,

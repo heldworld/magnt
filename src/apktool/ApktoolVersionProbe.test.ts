@@ -156,7 +156,7 @@ it("keeps unresolved probe cleanup typed when the launcher overflows its output"
       ? "C:\\opt\\apktool\\apktool"
       : "/opt/apktool/apktool";
   const provider = new ApktoolProvider({
-    environment: { REA_APKTOOL_COMMAND: command },
+    environment: { MAGNT_APKTOOL_COMMAND: command },
   });
   vi.mocked(runOwnedCommand).mockRejectedValueOnce(overflow());
   await expect(provider.inspectAvailability()).rejects.toMatchObject({

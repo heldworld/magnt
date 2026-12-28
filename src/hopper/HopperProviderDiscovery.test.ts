@@ -51,7 +51,7 @@ describe("Hopper provider discovery", () => {
     "discovers the launcher from the provider's host and home when none is configured",
     async () => {
       const home = await createTestTempDirectory("rea-hopper-discovery-");
-      const launcher = join(home, ".local/share/rea/hopper/bin/Hopper");
+      const launcher = join(home, ".local/share/magnt/hopper/bin/Hopper");
       await mkdir(dirname(launcher), { recursive: true });
       await symlink(process.execPath, launcher);
       const config = parseConfig({});
@@ -93,7 +93,7 @@ describe("Hopper provider discovery", () => {
       status: "unavailable",
       code: "unsupported_host",
       diagnostics: { platform: "win32", launcher_path: process.execPath },
-      remediation: expect.stringContaining("REA_ANALYSIS_PROVIDER"),
+      remediation: expect.stringContaining("MAGNT_ANALYSIS_PROVIDER"),
     });
   });
 
@@ -131,7 +131,7 @@ describe("Hopper provider discovery", () => {
     ).toMatchObject({
       status: "unsupported",
       code: "target_kind_unsupported",
-      reason: expect.stringContaining("cannot start REA's analysis bridge"),
+      reason: expect.stringContaining("cannot start magnt's analysis bridge"),
       diagnostics: {
         target_kind: "database",
         target_format: "analysis-database",

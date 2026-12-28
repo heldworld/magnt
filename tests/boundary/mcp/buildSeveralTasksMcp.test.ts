@@ -51,7 +51,7 @@ const stoppedSeveral = async () => {
 };
 
 it("drafts each later task from the end before it, and exports every task checked at its own end", async () => {
-  const { rea, client, id, stopped } = await stoppedSeveral();
+  const { magnt, client, id, stopped } = await stoppedSeveral();
 
   expect(stopped.draft).toMatchObject({
     seed_checkpoint: "seed",
@@ -84,8 +84,8 @@ it("drafts each later task from the end before it, and exports every task checke
       end_checkpoint: "end-add-bread",
     }),
   ]);
-  expect(await rea.notes("tasks.jsonl")).toEqual([ADD_EGGS, ADD_BREAD]);
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  expect(await magnt.notes("tasks.jsonl")).toEqual([ADD_EGGS, ADD_BREAD]);
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(calls.map(({ argv }) => argv[0])).toEqual([
     "export-desktop-application",
     "capture-desktop-application",
@@ -112,7 +112,7 @@ it("drafts each later task from the end before it, and exports every task checke
 });
 
 it("refuses an export naming an end checkpoint the capture did not take, before running the export", async () => {
-  const { rea, client, id } = await stoppedSeveral();
+  const { magnt, client, id } = await stoppedSeveral();
 
   const refused = parseMcpToolError(
     await client.callTool({
@@ -127,7 +127,7 @@ it("refuses an export naming an end checkpoint the capture did not take, before 
 
   expect(refused.error.code).toBe("invalid_request");
   expect(refused.error.message).toContain("end-bread");
-  const calls = (await rea.notes("calls.jsonl")) as { argv: string[] }[];
+  const calls = (await magnt.notes("calls.jsonl")) as { argv: string[] }[];
   expect(
     calls.some(
       ({ argv }) =>

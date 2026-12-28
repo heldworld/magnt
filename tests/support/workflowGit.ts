@@ -30,7 +30,7 @@ export async function workflowGit(
     "git",
     [
       "-c",
-      "user.name=REA fixture",
+      "user.name=magnt fixture",
       "-c",
       "user.email=fixture@example.invalid",
       "-c",

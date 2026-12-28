@@ -19,9 +19,9 @@ const parsed = (text: string) => {
 describe("Muse Code settings", () => {
   it("reads servers from the canonical table", () => {
     const document = parsed(
-      '{"schema_version":1,"mcpServers":{"rea":{"type":"stdio","command":"rea"}}}',
+      '{"schema_version":1,"mcpServers":{"magnt":{"type":"stdio","command":"magnt"}}}',
     );
-    expect(Object.keys(document.servers)).toEqual(["rea"]);
+    expect(Object.keys(document.servers)).toEqual(["magnt"]);
   });
 
   it("refuses a document that holds both spellings", () => {
@@ -37,9 +37,9 @@ describe("Muse Code settings", () => {
 
   it("keeps a document on its legacy table instead of adding the canonical one", () => {
     const document = parsed(
-      '{"schema_version":1,"mcp_servers":{"rea":{"type":"stdio","command":"rea"}}}',
+      '{"schema_version":1,"mcp_servers":{"magnt":{"type":"stdio","command":"magnt"}}}',
     );
-    expect(Object.keys(document.servers)).toEqual(["rea"]);
+    expect(Object.keys(document.servers)).toEqual(["magnt"]);
     expect(document.serversPath[0]).toBe("mcp_servers");
   });
 
@@ -54,9 +54,9 @@ describe("Muse Code settings", () => {
 
 describe("Muse Code registration launcher entry", () => {
   it("carries the stdio type a fresh row needs", () => {
-    expect(clientRegistrationLauncherEntry("muse", ["rea", "mcp"])).toEqual({
+    expect(clientRegistrationLauncherEntry("muse", ["magnt", "mcp"])).toEqual({
       type: "stdio",
-      command: "rea",
+      command: "magnt",
       args: ["mcp"],
     });
   });
@@ -94,7 +94,7 @@ describe("Muse Code write fragment", () => {
 
 describe("Muse Code dual-table documents", () => {
   const dual =
-    '{"schema_version":1,"mcpServers":{"rea":{"type":"stdio","command":"rea"}},"mcp_servers":{}}';
+    '{"schema_version":1,"mcpServers":{"magnt":{"type":"stdio","command":"magnt"}},"mcp_servers":{}}';
 
   it("refuses a write that would have to choose a table", () => {
     const refused = parseClientConfiguration(dual, "muse");
@@ -107,20 +107,20 @@ describe("Muse Code dual-table documents", () => {
     const preserved = parseClientConfiguration(dual, "muse", "preserve");
     expect(preserved.ok).toBe(true);
     if (!preserved.ok) return;
-    expect(Object.keys(preserved.value.servers)).toEqual(["rea"]);
+    expect(Object.keys(preserved.value.servers)).toEqual(["magnt"]);
     expect(preserved.value.document.mcp_servers).toEqual({});
   });
 });
 
 it("exposes a legacy-only row to a removal read", () => {
   const preserved = parseClientConfiguration(
-    '{"schema_version":1,"mcpServers":{},"mcp_servers":{"rea":{"type":"stdio","command":"rea"}}}',
+    '{"schema_version":1,"mcpServers":{},"mcp_servers":{"magnt":{"type":"stdio","command":"magnt"}}}',
     "muse",
     "preserve",
   );
   expect(preserved.ok).toBe(true);
   if (!preserved.ok) return;
-  expect(Object.keys(preserved.value.legacyServers)).toEqual(["rea"]);
+  expect(Object.keys(preserved.value.legacyServers)).toEqual(["magnt"]);
 });
 
 describe("Muse Code schema version type", () => {
@@ -147,7 +147,10 @@ it("removes a legacy row from its own table while preserving both tables", () =>
   const input = {
     schema_version: "1",
     mcpServers: { canonicalPeer: { command: "peer-a" } },
-    mcp_servers: { rea: { command: "rea" }, legacyPeer: { command: "peer-b" } },
+    mcp_servers: {
+      magnt: { command: "magnt" },
+      legacyPeer: { command: "peer-b" },
+    },
   };
   const result = parseClientConfiguration(
     JSON.stringify(input),
@@ -155,16 +158,16 @@ it("removes a legacy row from its own table while preserving both tables", () =>
     "preserve",
   );
   if (!result.ok) throw result.error;
-  expect(legacyClientServerPath(result.value, "rea")).toEqual([
+  expect(legacyClientServerPath(result.value, "magnt")).toEqual([
     "mcp_servers",
-    "rea",
+    "magnt",
   ]);
   expect(
     withClientServers(
       result.value,
       result.value.servers,
       process.platform,
-      "rea",
+      "magnt",
     ),
   ).toEqual({
     ...input,
@@ -174,19 +177,19 @@ it("removes a legacy row from its own table while preserving both tables", () =>
 
 it("does not present one legacy-spelled table as two physical tables", () => {
   const result = parseClientConfiguration(
-    '{"schema_version":1,"mcp_servers":{"rea":{"command":"rea"}}}',
+    '{"schema_version":1,"mcp_servers":{"magnt":{"command":"magnt"}}}',
     "muse",
     "preserve",
   );
   if (!result.ok) throw result.error;
   expect(result.value.serversPath).toEqual(["mcp_servers"]);
   expect(result.value.legacyServers).toEqual({});
-  expect(legacyClientServerPath(result.value, "rea")).toBeUndefined();
+  expect(legacyClientServerPath(result.value, "magnt")).toBeUndefined();
 });
 
 it("retains the legacy path when another OpenCode layer selects V2", () => {
   const legacy = parseClientConfiguration(
-    '{"mcp":{"rea":{"type":"local","command":["rea","mcp"]}}}',
+    '{"mcp":{"magnt":{"type":"local","command":["magnt","mcp"]}}}',
     "opencode",
   );
   const native = parseClientConfiguration('{"mcp":{"servers":{}}}', "opencode");
@@ -197,15 +200,18 @@ it("retains the legacy path when another OpenCode layer selects V2", () => {
     native.value,
   ]);
   if (!promoted.ok) throw promoted.error;
-  expect(legacyClientServerPath(promoted.value, "rea")).toEqual(["mcp", "rea"]);
+  expect(legacyClientServerPath(promoted.value, "magnt")).toEqual([
+    "mcp",
+    "magnt",
+  ]);
 });
 
 it("exposes shadowed Muse legacy rows to the ownership check", () => {
   const raw =
-    '{"schema_version":1,"mcpServers":{},"mcp_servers":{"rea":{"command":"foreign"},"rea":{"command":"rea","args":["mcp"]}}}';
+    '{"schema_version":1,"mcpServers":{},"mcp_servers":{"magnt":{"command":"foreign"},"magnt":{"command":"magnt","args":["mcp"]}}}';
   const result = parseClientConfiguration(raw, "muse", "preserve");
   if (!result.ok) throw result.error;
-  expect(shadowedClientServers(raw, result.value, "rea").legacyServers).toEqual(
-    [{ command: "foreign" }],
-  );
+  expect(
+    shadowedClientServers(raw, result.value, "magnt").legacyServers,
+  ).toEqual([{ command: "foreign" }]);
 });

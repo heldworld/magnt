@@ -139,7 +139,7 @@ it.each(["bin", "hop"])(
     });
     expect(failure.error.details).not.toHaveProperty("related_cli_commands");
     expect(failure.error.remediation.action).not.toContain(
-      "rea inspect-wasm-artifact",
+      "magnt inspect-wasm-artifact",
     );
     const [, recoveryName, serializedInput] =
       failure.error.remediation.action.match(/call (\w+) with (\{[^}]*\})\./) ??
@@ -162,7 +162,7 @@ it.each(["bin", "hop"])(
           reason: "directory_not_absolute",
           diagnostics: {
             code: "directory_not_absolute",
-            setting: "REA_WABT_BIN_DIRECTORY",
+            setting: "MAGNT_WABT_BIN_DIRECTORY",
           },
         },
       },
@@ -178,7 +178,7 @@ it.each(["bin", "hop"])(
           reason: "directory_not_absolute",
           diagnostics: {
             code: "directory_not_absolute",
-            setting: "REA_WABT_BIN_DIRECTORY",
+            setting: "MAGNT_WABT_BIN_DIRECTORY",
           },
         },
       },
@@ -998,7 +998,7 @@ it("retries cleanup of the injected WASM module after server shutdown fails", as
       version: "1",
     }),
   );
-  await expect(server.close()).rejects.toThrow("REA session cleanup failed");
+  await expect(server.close()).rejects.toThrow("magnt session cleanup failed");
   await server.close();
   expect(close).toHaveBeenCalledTimes(2);
 });

@@ -95,7 +95,7 @@ interface FailureContext {
 }
 
 const RECOVERY =
-  "Open the selected target in the Binary Ninja GUI, start Plugins > MCP > Start Server, and check REA_BINARY_NINJA_MCP_CONFIG; see docs/providers/binary-ninja.md.";
+  "Open the selected target in the Binary Ninja GUI, start Plugins > MCP > Start Server, and check MAGNT_BINARY_NINJA_MCP_CONFIG; see docs/providers/binary-ninja.md.";
 
 export class BinaryNinjaSessionClient implements AnalysisClient {
   #tail: Promise<void> = Promise.resolve();
@@ -496,7 +496,7 @@ export class BinaryNinjaSessionClient implements AnalysisClient {
       (name) => !tools.has(name),
     );
     if (missing.length > 0) {
-      const summary = `The Binary Ninja MCP server is missing built-in tools: ${missing.join(", ")}. REA requires the built-in GUI MCP server of Binary Ninja 6.0 or later; see docs/providers/binary-ninja.md.`;
+      const summary = `The Binary Ninja MCP server is missing built-in tools: ${missing.join(", ")}. magnt requires the built-in GUI MCP server of Binary Ninja 6.0 or later; see docs/providers/binary-ninja.md.`;
       throw new ProviderAdapterError(
         BINARY_NINJA_PROVIDER_IDENTITY.id,
         "initialize",
@@ -641,11 +641,11 @@ export class BinaryNinjaSessionClient implements AnalysisClient {
       throw measuredResourceConstraint(
         "binary_ninja_identity",
         "file-size",
-        `The attached input has ${length.toString()} bytes, above maxInputBytes ${String(this.config.maxInputBytes)}; REA cannot verify its identity within that bound.`,
+        `The attached input has ${length.toString()} bytes, above maxInputBytes ${String(this.config.maxInputBytes)}; magnt cannot verify its identity within that bound.`,
         { max_input_bytes: this.config.maxInputBytes },
         {
           remediationAction:
-            "Raise maxInputBytes in REA_BINARY_NINJA_MCP_CONFIG to admit larger targets.",
+            "Raise maxInputBytes in MAGNT_BINARY_NINJA_MCP_CONFIG to admit larger targets.",
         },
       );
     const hash = createHash("sha256");
@@ -705,7 +705,7 @@ export class BinaryNinjaSessionClient implements AnalysisClient {
       view.entryPoint !== bound.entryPoint
     )
       throw new AnalysisProtocolError(
-        "The Binary Ninja view bound to this target changed during the REA session; reopen the target.",
+        "The Binary Ninja view bound to this target changed during the magnt session; reopen the target.",
       );
   }
 

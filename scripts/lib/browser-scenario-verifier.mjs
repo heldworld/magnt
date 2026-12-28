@@ -88,11 +88,11 @@ export function browserScenarioInput(browser, origin) {
     secrets: [
       {
         secret_id: "verifier_url",
-        environment_variable: "REA_BROWSER_VERIFIER_URL",
+        environment_variable: "MAGNT_BROWSER_VERIFIER_URL",
       },
       {
         secret_id: "verifier_storage",
-        environment_variable: "REA_BROWSER_VERIFIER_SECRET",
+        environment_variable: "MAGNT_BROWSER_VERIFIER_SECRET",
       },
     ],
     capture: {
@@ -134,7 +134,7 @@ export async function runScenarioCli(scenario, commands) {
   const { stdout } = await commands.exec(
     process.execPath,
     [
-      "scripts/rea.mjs",
+      "scripts/magnt.mjs",
       ...(await completeEvidenceCliArguments([
         "capture-browser-scenario",
         JSON.stringify(scenario),
@@ -174,7 +174,7 @@ export async function verifyScenarioFailureEvidence(
   }
   assertFailedNavigation(cliFailure, scenario.start_url.url);
   const transport = browserVerifierMcpTransport(
-    fileURLToPath(new URL("../rea.mjs", import.meta.url)),
+    fileURLToPath(new URL("../magnt.mjs", import.meta.url)),
     process.env,
   );
   const client = browserVerifierMcpClient("browser-scenario-failure-e2e");

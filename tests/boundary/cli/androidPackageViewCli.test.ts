@@ -16,8 +16,8 @@ cliTest.for(["parameter", "return"])(
         "--json",
       ],
       environment: {
-        REA_JADX_MCP_JAR: "/nonexistent/engine.jar",
-        REA_LOG_LEVEL: "silent",
+        MAGNT_JADX_MCP_JAR: "/nonexistent/engine.jar",
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.exitCode).toBe(1);
@@ -50,8 +50,8 @@ cliTest.for([
         "--json",
       ],
       environment: {
-        REA_JADX_MCP_JAR: "/nonexistent/engine.jar",
-        REA_LOG_LEVEL: "silent",
+        MAGNT_JADX_MCP_JAR: "/nonexistent/engine.jar",
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.exitCode).toBe(1);
@@ -89,8 +89,8 @@ cliTest.for([
         "--json",
       ],
       environment: {
-        REA_JADX_MCP_JAR: "/nonexistent/selected-engine.jar",
-        REA_LOG_LEVEL: "silent",
+        MAGNT_JADX_MCP_JAR: "/nonexistent/selected-engine.jar",
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.exitCode).toBe(1);
@@ -117,8 +117,8 @@ cliTest(
         "--json",
       ],
       environment: {
-        REA_JADX_MCP_JAR: "/nonexistent/engine.jar",
-        REA_LOG_LEVEL: "silent",
+        MAGNT_JADX_MCP_JAR: "/nonexistent/engine.jar",
+        MAGNT_LOG_LEVEL: "silent",
       },
     });
     expect(result.exitCode).toBe(1);

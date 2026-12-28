@@ -617,7 +617,7 @@ goViewTest(
       },
       {
         id: "go-build-info",
-        name: "REA Go build-information reader",
+        name: "magnt Go build-information reader",
         version: "1",
       },
       {
@@ -697,7 +697,7 @@ goViewTest(
       },
       {
         id: "go-build-info",
-        name: "REA Go build-information reader",
+        name: "magnt Go build-information reader",
         version: "1",
       },
       {

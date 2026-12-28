@@ -16,16 +16,24 @@ import { promisify } from "node:util";
 import { spawn as spawnPty } from "@lydell/node-pty";
 import { describe, expect, it } from "vitest";
 
+import { releasePackageUrls } from "../../../scripts/lib/release-package-url.mjs";
 import { runSettledConcurrent } from "../../../scripts/lib/verify-package-core.mjs";
 import { writeCommandStub, writeExecutable } from "../../fixtures/shellStub.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
 const execFileAsync = promisify(execFile);
 
+const releasePackage = (version: string): string =>
+  releasePackageUrls({
+    name: "magnt",
+    version,
+    repository: { url: "https://github.com/heldworld/rea" },
+  }).pinned;
+
 const UNSUPPORTED_NODE_RECOVERY_LINUX_X64 =
-  "REA installation failed: Node.js 20.0.0 is unsupported.\n" +
+  "magnt installation failed: Node.js 20.0.0 is unsupported.\n" +
   "\n" +
-  "REA requires Node.js 22.x (>=22.23.4), 24.x (>=24.22.1), or 26.12.1+. Install one via:\n" +
+  "magnt requires Node.js 22.x (>=22.23.4), 24.x (>=24.22.1), or 26.12.1+. Install one via:\n" +
   "  nvm:  nvm install 24 && nvm use 24      (https://github.com/nvm-sh/nvm)\n" +
   "  fnm:  fnm install 24 && fnm use 24      (https://github.com/Schniz/fnm)\n" +
   "  Direct download for linux/x64:\n" +
@@ -73,17 +81,17 @@ describe("installer Node.js admission", () => {
 });
 
 describe("curl installer scenarios", () => {
-  it("installs the environment-selected REA CLI without curl or a terminal", async () => {
+  it("installs the environment-selected magnt CLI without curl or a terminal", async () => {
     const fixture = await createFixture();
     await rm(join(fixture.bin, "curl"));
     const result = await runInstaller(fixture, [], {
-      REA_VERSION: "0.3.0",
+      MAGNT_VERSION: "0.3.0",
       PATH: fixture.bin,
     });
-    expect(result.stdout).toContain("REA 0.3.0 is installed");
+    expect(result.stdout).toContain("magnt 0.3.0 is installed");
     expect(result.stdout).toContain("Run ");
     expect(await readFile(fixture.npmLog, "utf8")).toBe(
-      `install --global --prefix ${join(fixture.home, ".local")} rea-agents@0.3.0\n`,
+      `install --global --prefix ${join(fixture.home, ".local")} ${releasePackage("0.3.0")}\n`,
     );
     expect(await readFile(fixture.reaLog, "utf8")).toBe("--version\n");
     expect(await readdir(fixture.temporary)).toEqual([]);
@@ -97,20 +105,20 @@ describe("curl installer scenarios", () => {
       ["--version", "0.3.0", "--dry-run"],
       { PATH: fixture.bin },
     );
-    expect(result.stdout).toContain("rea-agents@0.3.0");
+    expect(result.stdout).toContain(releasePackage("0.3.0"));
     expect(result.stdout).toContain("no changes made");
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
     });
   });
 
-  it("plans the latest REA release without invoking npm", async () => {
+  it("plans the latest magnt release without invoking npm", async () => {
     const fixture = await createFixture();
     const result = await runInstaller(fixture, ["--dry-run"], {
-      FAKE_CURL_BODY: '{"tag_name":"rea-agents-0.4.1"}',
+      FAKE_CURL_BODY: '{"tag_name":"magnt-0.4.1"}',
     });
     expect(result.stdout).toContain("Version: 0.4.1");
-    expect(result.stdout).toContain("rea-agents@0.4.1");
+    expect(result.stdout).toContain(releasePackage("0.4.1"));
     expect(result.stdout).toContain("no changes made");
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
@@ -128,55 +136,55 @@ describe("curl installer scenarios", () => {
       "unreadable Node version",
       ["--version", "0.3.0"],
       { FAKE_NODE_VERSION: "invalid" },
-      "REA installation failed: the active Node.js version could not be read. Check that node works and is on PATH, then retry.\n",
+      "magnt installation failed: the active Node.js version could not be read. Check that node works and is on PATH, then retry.\n",
     ],
     [
       "release lookup",
       [],
       { FAKE_CURL_FAIL: "1" },
-      "REA installation failed: the latest REA release could not be resolved. Check network access or pass --version VERSION, then retry.\n",
+      "magnt installation failed: the latest magnt release could not be resolved. Check network access or pass --version VERSION, then retry.\n",
     ],
     [
       "release response",
       [],
       { FAKE_CURL_BODY: "not-json" },
-      "REA installation failed: the release response was invalid. Retry later or pass --version VERSION.\n",
+      "magnt installation failed: the release response was invalid. Retry later or pass --version VERSION.\n",
     ],
     [
       "release tag",
       [],
       { FAKE_CURL_BODY: '{"tag_name":"unrelated-1.0.0"}' },
-      "REA installation failed: the latest release tag was invalid. Retry later or pass --version VERSION.\n",
+      "magnt installation failed: the latest release tag was invalid. Retry later or pass --version VERSION.\n",
     ],
     [
       "npm failure",
       ["--version", "0.3.0"],
       { FAKE_NPM_FAIL: "1" },
-      "REA installation failed: npm could not install REA. Check registry access and npm permissions, then retry.\n",
+      "magnt installation failed: npm could not install magnt. Check that release 0.3.0 exists, network access and npm permissions, then retry.\n",
     ],
     [
       "npm prefix",
       ["--version", "0.3.0"],
       { FAKE_PLATFORM: "Darwin", FAKE_NPM_PREFIX_FAIL: "1" },
-      "REA installation failed: the npm global prefix could not be read. Repair the npm configuration, then retry.\n",
+      "magnt installation failed: the npm global prefix could not be read. Repair the npm configuration, then retry.\n",
     ],
     [
       "missing installed command",
       ["--version", "0.3.0"],
       { FAKE_NPM_SKIP_BINARY: "1" },
-      "REA installation failed: npm completed without installing the rea command. Check the npm global bin directory and PATH, then retry.\n",
+      "magnt installation failed: npm completed without installing the magnt command. Check the npm global bin directory and PATH, then retry.\n",
     ],
     [
       "unreadable installed version",
       ["--version", "0.3.0"],
-      { FAKE_REA_VERSION_FAIL: "1" },
-      "REA installation failed: the installed REA version could not be read. Reinstall the requested version, then retry.\n",
+      { FAKE_MAGNT_VERSION_FAIL: "1" },
+      "magnt installation failed: the installed magnt version could not be read. Reinstall the requested version, then retry.\n",
     ],
     [
       "version mismatch",
       ["--version", "0.3.0"],
-      { FAKE_REA_VERSION: "9.9.9" },
-      "REA installation failed: installed version 9.9.9 does not match 0.3.0. Reinstall the requested version, then retry.\n",
+      { FAKE_MAGNT_VERSION: "9.9.9" },
+      "magnt installation failed: installed version 9.9.9 does not match 0.3.0. Reinstall the requested version, then retry.\n",
     ],
   ] as const)(
     "fails closed with actionable recovery for %s",
@@ -200,7 +208,7 @@ describe("curl installer scenarios", () => {
       runInstaller(fixture, [], { PATH: fixture.bin }),
     ).rejects.toMatchObject({
       stderr:
-        "REA installation failed: curl is required to look up the latest REA release. Install curl or pass --version VERSION, then retry.\n",
+        "magnt installation failed: curl is required to look up the latest magnt release. Install curl or pass --version VERSION, then retry.\n",
     });
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
@@ -215,11 +223,11 @@ describe("installer reported version", () => {
       const fixture = await createFixture();
       await expect(
         runInstaller(fixture, ["--version", "0.3.0"], {
-          FAKE_REA_VERSION: version,
+          FAKE_MAGNT_VERSION: version,
         }),
       ).rejects.toMatchObject({
         stderr: expect.stringContaining(
-          "installed REA version could not be read",
+          "installed magnt version could not be read",
         ),
       });
     },
@@ -228,10 +236,10 @@ describe("installer reported version", () => {
   it("rejects an empty version from a successful installed command", async () => {
     const fixture = await createFixture();
     await expect(
-      runInstaller(fixture, ["--version", "0.3.0"], { FAKE_REA_VERSION: "" }),
+      runInstaller(fixture, ["--version", "0.3.0"], { FAKE_MAGNT_VERSION: "" }),
     ).rejects.toMatchObject({
       stderr:
-        "REA installation failed: the installed REA version could not be read. Reinstall the requested version, then retry.\n",
+        "magnt installation failed: the installed magnt version could not be read. Reinstall the requested version, then retry.\n",
     });
   });
 });
@@ -244,12 +252,12 @@ describe("installer PATH report", () => {
       ["--version", "0.3.0", "--no-setup"],
       { PATH: fixture.bin },
     );
-    expect(result.stdout).toContain("REA 0.3.0 is installed");
+    expect(result.stdout).toContain("magnt 0.3.0 is installed");
     expect(result.stdout).toContain(
-      `NOTE: the installed command is not on PATH: ${join(fixture.home, ".local/bin/rea")}\n`,
+      `NOTE: the installed command is not on PATH: ${join(fixture.home, ".local/bin/magnt")}\n`,
     );
     expect(result.stdout).toContain(
-      `Add ${join(fixture.home, ".local/bin")} to PATH to run rea without a path.\n`,
+      `Add ${join(fixture.home, ".local/bin")} to PATH to run magnt without a path.\n`,
     );
     expect(result.stderr).toBe("");
   });
@@ -263,16 +271,16 @@ describe("installer PATH report", () => {
         PATH: `${join(fixture.home, ".local/bin")}:${fixture.bin}`,
       },
     );
-    expect(result.stdout).toContain("REA 0.3.0 is installed");
+    expect(result.stdout).toContain("magnt 0.3.0 is installed");
     expect(result.stdout).not.toContain(
       "NOTE: the installed command is not on PATH:",
     );
     expect(result.stderr).toBe("");
   });
 
-  it("reports an earlier rea installation that shadows the new command", async () => {
+  it("reports an earlier magnt installation that shadows the new command", async () => {
     const fixture = await createFixture();
-    const oldRea = join(fixture.bin, "rea");
+    const oldRea = join(fixture.bin, "magnt");
     await writeExecutable(oldRea, "printf '0.2.0\\n'");
     const installDirectory = join(fixture.home, ".local/bin");
     const result = await runInstaller(
@@ -280,8 +288,8 @@ describe("installer PATH report", () => {
       ["--version", "0.3.0", "--no-setup"],
       { PATH: [fixture.bin, installDirectory].join(delimiter) },
     );
-    expect(result.stdout).toContain("REA 0.3.0 is installed");
-    expect(result.stdout).toContain("NOTE: bare rea resolves to " + oldRea);
+    expect(result.stdout).toContain("magnt 0.3.0 is installed");
+    expect(result.stdout).toContain("NOTE: bare magnt resolves to " + oldRea);
     expect(result.stderr).toBe("");
   });
 });
@@ -327,7 +335,7 @@ describe("installer TTY fallback", () => {
           env: {
             ...installerEnvironment(fixture),
             TERM: "xterm-256color",
-            FAKE_REA_SETUP_STATUS: String(expectedExit),
+            FAKE_MAGNT_SETUP_STATUS: String(expectedExit),
           },
           name: "xterm-256color",
           cols: 120,
@@ -356,13 +364,13 @@ describe("installer TTY fallback", () => {
       expect(exitCode, output).toBe(expectedExit);
       expect(output).toContain(
         startsSetup
-          ? "Starting REA setup..."
-          : `Run ${join(fixture.home, ".local/bin/rea")} setup to configure Hopper and agents.`,
+          ? "Starting magnt setup..."
+          : `Run ${join(fixture.home, ".local/bin/magnt")} setup to configure Hopper and agents.`,
       );
       expect(await readFile(fixture.reaLog, "utf8")).toBe(
         startsSetup ? "--version\nsetup\n" : "--version\n",
       );
-      if (!startsSetup) expect(output).not.toContain("Starting REA setup...");
+      if (!startsSetup) expect(output).not.toContain("Starting magnt setup...");
       expect(output).not.toContain("/dev/tty");
       if (mode === "redirect")
         expect(await readFile(fixture.installerStderrLog, "utf8")).toBe("");
@@ -524,7 +532,7 @@ describe("Linux user-prefix installer", () => {
       "--global",
       "--prefix",
       join(home, ".local"),
-      "rea-agents@0.3.0",
+      releasePackage("0.3.0"),
       "",
     ]);
     expect((await readFile(argvLog)).toString()).toBe(printed.stdout);
@@ -555,11 +563,11 @@ describe("native macOS installer", () => {
       FAKE_NPM_PREFIX: join(fixture.home, "npm global prefix"),
     });
     expect(result.stdout).toContain(
-      "  Command: npm install --global rea-agents@0.3.0\n",
+      `  Command: npm install --global ${releasePackage("0.3.0")}\n`,
     );
-    expect(result.stdout).toContain("REA 0.3.0 is installed");
+    expect(result.stdout).toContain("magnt 0.3.0 is installed");
     expect(await readFile(fixture.npmLog, "utf8")).toBe(
-      "prefix --global\ninstall --global rea-agents@0.3.0\n",
+      `prefix --global\ninstall --global ${releasePackage("0.3.0")}\n`,
     );
     expect(await readFile(fixture.reaLog, "utf8")).toBe("--version\n");
     expect(await readdir(fixture.temporary)).toEqual([]);
@@ -574,7 +582,7 @@ describe("installer semantic version parsing", () => {
     ).rejects.toMatchObject({
       stdout: "",
       stderr:
-        "REA installation failed: version must be an exact semantic version.\n",
+        "magnt installation failed: version must be an exact semantic version.\n",
     });
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
@@ -594,7 +602,7 @@ describe("installer semantic version parsing", () => {
       ).rejects.toMatchObject({
         stdout: "",
         stderr:
-          "REA installation failed: version must be an exact semantic version.\n",
+          "magnt installation failed: version must be an exact semantic version.\n",
       });
       await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
         code: "ENOENT",
@@ -615,10 +623,10 @@ describe("installer semantic version parsing", () => {
     expect(failure).toBeInstanceOf(Error);
     const stderr = getProcessOutput(failure, "stderr");
     expect(stderr).toBe(
-      "REA installation failed: npm cannot install an exact version with build metadata. Pass a version without build metadata, then retry.\n",
+      "magnt installation failed: releases do not use build metadata. Pass a version without build metadata, then retry.\n",
     );
     expect(getProcessOutput(failure, "stdout")).not.toContain(
-      "REA install plan",
+      "magnt install plan",
     );
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
@@ -641,17 +649,17 @@ describe("installer semantic version parsing", () => {
   it("rejects build metadata in the latest release tag before printing a plan", async () => {
     const fixture = await createFixture();
     const failure = await runInstaller(fixture, [], {
-      FAKE_CURL_BODY: '{"tag_name":"rea-agents-1.2.3+build.01"}',
+      FAKE_CURL_BODY: '{"tag_name":"magnt-1.2.3+build.01"}',
     }).then(
       () => undefined,
       (cause: unknown) => cause,
     );
     expect(failure).toBeInstanceOf(Error);
     expect(getProcessOutput(failure, "stderr")).toBe(
-      "REA installation failed: npm cannot install an exact version with build metadata. Pass a version without build metadata, then retry.\n",
+      "magnt installation failed: releases do not use build metadata. Pass a version without build metadata, then retry.\n",
     );
     expect(getProcessOutput(failure, "stdout")).not.toContain(
-      "REA install plan",
+      "magnt install plan",
     );
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
@@ -662,11 +670,11 @@ describe("installer semantic version parsing", () => {
     const fixture = await createFixture();
     await expect(
       runInstaller(fixture, [], {
-        FAKE_CURL_BODY: '{"tag_name":"rea-agents-1.2.3-01"}',
+        FAKE_CURL_BODY: '{"tag_name":"magnt-1.2.3-01"}',
       }),
     ).rejects.toMatchObject({
       stderr:
-        "REA installation failed: the latest release tag was invalid. Retry later or pass --version VERSION.\n",
+        "magnt installation failed: the latest release tag was invalid. Retry later or pass --version VERSION.\n",
     });
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
@@ -732,24 +740,24 @@ while [ "$#" -gt 0 ]; do
 done
 [ "\${FAKE_NPM_SKIP_BINARY:-}" = "1" ] && exit 0
 mkdir -p "$prefix/bin"
-cp "$FAKE_REA_SOURCE" "$prefix/bin/rea"
-chmod +x "$prefix/bin/rea"
+cp "$FAKE_MAGNT_SOURCE" "$prefix/bin/magnt"
+chmod +x "$prefix/bin/magnt"
 `,
     ),
     writeCommandStub(
       join(bin, "curl"),
       `#!/bin/sh
 [ "\${FAKE_CURL_FAIL:-}" = "1" ] && exit 1
-if [ -n "\${FAKE_CURL_BODY:-}" ]; then printf '%s' "$FAKE_CURL_BODY"; else printf '%s' '{"tag_name":"rea-agents-0.3.0"}'; fi
+if [ -n "\${FAKE_CURL_BODY:-}" ]; then printf '%s' "$FAKE_CURL_BODY"; else printf '%s' '{"tag_name":"magnt-0.3.0"}'; fi
 `,
     ),
     writeExecutable(
       join(bin, "rea-source"),
       `#!/bin/sh
-printf '%s\n' "$*" >> "$FAKE_REA_LOG"
-[ "\${FAKE_REA_VERSION_FAIL:-}" = "1" ] && exit 1
-[ "$1" = "--version" ] && printf '%s\n' "\${FAKE_REA_VERSION-0.3.0}"
-[ "$1" = "setup" ] && exit "\${FAKE_REA_SETUP_STATUS:-0}"
+printf '%s\n' "$*" >> "$FAKE_MAGNT_LOG"
+[ "\${FAKE_MAGNT_VERSION_FAIL:-}" = "1" ] && exit 1
+[ "$1" = "--version" ] && printf '%s\n' "\${FAKE_MAGNT_VERSION-0.3.0}"
+[ "$1" = "setup" ] && exit "\${FAKE_MAGNT_SETUP_STATUS:-0}"
 exit 0
 `,
     ),
@@ -792,8 +800,8 @@ const installerEnvironment = (
   TMPDIR: fixture.temporary,
   PATH: `${fixture.bin}:/usr/bin:/bin`,
   FAKE_NPM_LOG: fixture.npmLog,
-  FAKE_REA_LOG: fixture.reaLog,
-  FAKE_REA_SOURCE: join(fixture.bin, "rea-source"),
+  FAKE_MAGNT_LOG: fixture.reaLog,
+  FAKE_MAGNT_SOURCE: join(fixture.bin, "rea-source"),
   FAKE_NPM_PREFIX: join(fixture.home, ".npm-global"),
 });
 

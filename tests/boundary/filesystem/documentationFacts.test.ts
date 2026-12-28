@@ -20,11 +20,11 @@ describe("literal tool counts", () => {
   it("refuses catalog-size restatements in living prose only", async () => {
     const directory = await createTestTempDirectory("rea-tool-count-facts-");
     await writeFixtureFiles(directory, {
-      "README.md": "REA exposes 255 tools.\n",
+      "README.md": "magnt exposes 255 tools.\n",
       "docs/guides/a.md":
         "One line.\nThe client saw all 1,024 MCP tools.\nIt registered 0 tools.\n",
       "website/public/index.html": "<p>240 public tools</p>",
-      "docs/guides/rea.md": "The client saw 207 REA tools.\n",
+      "docs/guides/magnt.md": "The client saw 207 magnt tools.\n",
       "docs/.vitepress/dist/verification/run.html": "<p>234 tools</p>",
       "docs/verification/run.md": "The catalog had 240 tools.\n",
       "docs/releases/1.0.md": "Adds 12 tools.\n",
@@ -33,7 +33,7 @@ describe("literal tool counts", () => {
     await expect(literalToolCountIssues(directory)).resolves.toEqual([
       'README.md:1: literal tool count "255 tools"; link the generated catalog instead',
       'docs/guides/a.md:2: literal tool count "1,024 MCP tools"; link the generated catalog instead',
-      'docs/guides/rea.md:1: literal tool count "207 REA tools"; link the generated catalog instead',
+      'docs/guides/magnt.md:1: literal tool count "207 magnt tools"; link the generated catalog instead',
       'website/public/index.html:1: literal tool count "240 public tools"; link the generated catalog instead',
     ]);
   });
@@ -78,26 +78,17 @@ describe("translated README facts", () => {
       "[Agents](docs/getting-started/installation.md#supported-agents)",
       "[MCP](docs/getting-started/installation.md#mcp-registry)",
       "[Tools](docs/reference/mcp-contracts.md#generated-catalog)",
-      "[Guide](https://rea.tools/guides/)",
       '<img src="docs/figure.svg">',
       '<a href="https://example.org/community">Community</a>',
     ].join("\n");
-    const translated = links
-      .replaceAll("docs/", "../")
-      .replace("rea.tools/guides/", "rea.tools/zh-CN/guides/");
+    const translated = links.replaceAll("docs/", "../");
     await writeFixtureFiles(directory, {
       "README.md": links,
       [readme]: translated,
-      "website/locales/languages.json": JSON.stringify([
-        { code: "zh-CN", readme },
-      ]),
     });
     await expect(readmeFactIssues(directory)).resolves.toEqual([]);
     for (const [original, changed] of [
       ["#supported-agents", "#missing-agents"],
-      ["/zh-CN/guides/", "/zh-CN/missing/"],
-      ["/zh-CN/guides/", "/zh-TW/guides/"],
-      ["/zh-CN/guides/", "/zh-CN/guides/?other=1"],
       ["figure.svg", "missing.svg"],
       ["example.org/community", "example.org/missing"],
     ] as const) {

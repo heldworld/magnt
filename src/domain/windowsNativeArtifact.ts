@@ -86,7 +86,7 @@ export const parseWindowsNativeManifest = (
   if (manifest.packageVersion !== packageVersion)
     return err(
       new WindowsNativeArtifactError(
-        `Windows native artifact belongs to another REA version: its manifest declares packageVersion ${JSON.stringify(manifest.packageVersion)} and this REA package is ${JSON.stringify(packageVersion)}`,
+        `Windows native artifact belongs to another magnt version: its manifest declares packageVersion ${JSON.stringify(manifest.packageVersion)} and this magnt package is ${JSON.stringify(packageVersion)}`,
       ),
     );
   return ok({

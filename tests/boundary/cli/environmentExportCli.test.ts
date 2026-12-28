@@ -130,8 +130,8 @@ cliTest(
       manifest_evidence_id: manifest.evidence_id,
       state: { served: true, evidence_id: expect.stringMatching(/^ev_/u) },
       package_source: {
-        kind: "registry",
-        specifier: `${packageManifest.name}@${packageManifest.version}`,
+        kind: "release",
+        specifier: `https://github.com/heldworld/rea/releases/download/${packageManifest.name}-${packageManifest.version}/magnt.tgz`,
       },
     });
     const document = result.json as {
@@ -190,7 +190,7 @@ cliTest(
     expect(lines).toContain(
       "RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*",
     );
-    const install = `RUN npm install -g --ignore-scripts --no-fund --no-audit ${packageManifest.name}@${packageManifest.version}`;
+    const install = `RUN npm install -g --ignore-scripts --no-fund --no-audit https://github.com/heldworld/rea/releases/download/${packageManifest.name}-${packageManifest.version}/magnt.tgz`;
     expect(
       lines.filter((line) => line.startsWith("RUN npm install -g")),
     ).toEqual([install]);
@@ -198,9 +198,9 @@ cliTest(
       "COPY --chown=node:node manifest.json evidence.json /env/",
     );
     expect(lines.indexOf("USER node")).toBeGreaterThan(lines.indexOf(install));
-    expect(dockerfile).not.toContain("rea-agents.tgz");
+    expect(dockerfile).not.toContain("COPY magnt.tgz");
     expect(lines.at(-1)).toBe(
-      'CMD ["rea","environment-serve","/env/manifest.json","--evidence","/env/evidence.json"]',
+      'CMD ["magnt","environment-serve","/env/manifest.json","--evidence","/env/evidence.json"]',
     );
     const verifier = await readFile(
       join(directory, "artifacts/check_grafana-example/verify.py"),
@@ -336,9 +336,7 @@ cliTest.skipIf(process.platform === "win32")(
     });
     expect(
       Buffer.compare(
-        await readFile(
-          join(physical, "bundle/envs/grafana-example/rea-agents.tgz"),
-        ),
+        await readFile(join(physical, "bundle/envs/grafana-example/magnt.tgz")),
         bytes,
       ),
     ).toBe(0);

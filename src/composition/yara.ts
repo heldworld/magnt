@@ -92,7 +92,7 @@ const resolveYaraCommand = (
  * missing command never costs a private copy of the target. Relative paths
  * are resolved against the caller's working directory before the provider
  * switches the child to the filesystem root; bare names are resolved on PATH.
- * Without REA_YARA_COMMAND, `yara` is searched first and then YARA-X's `yr`,
+ * Without MAGNT_YARA_COMMAND, `yara` is searched first and then YARA-X's `yr`,
  * so a host with only YARA-X needs no setting.
  */
 const selectYaraCommand =

@@ -120,7 +120,7 @@ const nativeUiLimitations = (
   deadlineMs: number,
 ): readonly string[] => {
   const shared = [
-    "Only the explicitly selected already-running process/window is admitted. REA starts no target process and does not change permissions, foreground applications, or restore application data.",
+    "Only the explicitly selected already-running process/window is admitted. magnt starts no target process and does not change permissions, foreground applications, or restore application data.",
     backend === "windows"
       ? "Click uses UI Automation Invoke/Toggle/SelectionItem/ExpandCollapse patterns; scroll uses Scroll/RangeValue patterns; key-entry uses Value.SetValue. Unsupported elements fail without global event injection."
       : "Click uses AXPress; scroll uses AXIncrement/AXDecrement; key-entry sets the selected element's AXValue. Unsupported elements fail without global event fallback.",

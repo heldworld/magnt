@@ -8,7 +8,7 @@ public class ReaCrossBlockFixture extends GhidraScript {
     public void run() throws Exception {
         Memory memory = currentProgram.getMemory();
         Address base = toAddr("60000000");
-        int transaction = currentProgram.startTransaction("REA search-boundary fixture");
+        int transaction = currentProgram.startTransaction("magnt search-boundary fixture");
         try {
             memory.createInitializedBlock("cross_first", base,
                 new ByteArrayInputStream(new byte[] {(byte) 0xde, (byte) 0xad}), 2, monitor, false);

@@ -81,7 +81,7 @@ it
       {
         HOME: home,
         HOPPER_LAUNCHER_PATH: process.execPath,
-        REA_LOG_LEVEL: "silent",
+        MAGNT_LOG_LEVEL: "silent",
       },
     );
     const operation = `search_${kind}`;

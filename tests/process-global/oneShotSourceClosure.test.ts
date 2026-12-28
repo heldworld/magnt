@@ -305,7 +305,7 @@ it("keeps cancellation typed for a captured source with a data-sized link set", 
   );
   const { stdout } = await runMatching(input, "interrupt", {
     environment: {
-      REA_NATIVE_MATCHING_REPRESENTATION_BYTES: String(1024 ** 3),
+      MAGNT_NATIVE_MATCHING_REPRESENTATION_BYTES: String(1024 ** 3),
     },
   });
   const { failure, closure } = closureOf(stdout);

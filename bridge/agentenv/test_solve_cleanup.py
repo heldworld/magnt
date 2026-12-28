@@ -100,7 +100,7 @@ class DockerTimeoutTest(unittest.TestCase):
             docker = Path(folder) / "docker"
             docker.write_text("#!/bin/sh\nexec sleep 30\n", encoding="utf-8")
             docker.chmod(docker.stat().st_mode | stat.S_IXUSR)
-            with patch.dict(os.environ, {"REA_DOCKER_COMMAND": str(docker)}), \
+            with patch.dict(os.environ, {"MAGNT_DOCKER_COMMAND": str(docker)}), \
                     patch.object(solve_cleanup, "DOCKER_TIMEOUT_S", 0.5):
                 started = time.monotonic()
                 with self.assertRaisesRegex(RuntimeError, r"^Docker ps -aq did not finish within 0\.5 seconds$"):

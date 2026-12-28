@@ -11,7 +11,7 @@ import {
 } from "../../fixtures/jebMcp.js";
 
 const jebEnvironment = {
-  REA_JEB_MCP_URL: "http://127.0.0.1:1/mcp",
+  MAGNT_JEB_MCP_URL: "http://127.0.0.1:1/mcp",
 };
 
 const serve = async (
@@ -22,7 +22,7 @@ const serve = async (
 it("reports an unreachable engine endpoint with recovery guidance", async () => {
   const result = await serve(["inspect-jeb-client", "--json"]);
   expect(result.stdout).toContain("capability_unavailable");
-  expect(result.stdout).toContain("REA_JEB_MCP_URL");
+  expect(result.stdout).toContain("MAGNT_JEB_MCP_URL");
 });
 
 it("validates decompile item input before contacting the engine", async () => {
@@ -40,11 +40,11 @@ it("validates decompile item input before contacting the engine", async () => {
 });
 
 it("reports an invalid JEB endpoint without breaking other commands", async () => {
-  const environment = { REA_JEB_MCP_URL: "http://localhost:8425/mcp" };
+  const environment = { MAGNT_JEB_MCP_URL: "http://localhost:8425/mcp" };
   const jeb = await serveCli(["inspect-jeb-client", "--json"], environment);
   expect(JSON.parse(jeb.stdout)).toMatchObject({
     code: "configuration_invalid",
-    details: { settings: [{ setting: "REA_JEB_MCP_URL" }] },
+    details: { settings: [{ setting: "MAGNT_JEB_MCP_URL" }] },
   });
   const capabilities = await serveCli(["capabilities", "--json"], environment);
   expect(capabilities.exitCode).toBe(0);
@@ -115,7 +115,7 @@ it.each(
       const home = await createTestTempDirectory("rea-jeb-attribution-cli-");
       const result = await cli.run({
         arguments: argv,
-        environment: { HOME: home, REA_JEB_MCP_URL: fixture.endpoint },
+        environment: { HOME: home, MAGNT_JEB_MCP_URL: fixture.endpoint },
       });
       const output = JSON.parse(result.stdout);
       if (stage === "success") {

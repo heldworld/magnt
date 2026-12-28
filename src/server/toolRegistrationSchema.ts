@@ -6,7 +6,7 @@ export const advertisedSchema = (
 ): StandardSchemaWithJSON => ({
   "~standard": {
     version: 1,
-    vendor: "rea",
+    vendor: "magnt",
     jsonSchema,
     validate: (value) => ({ value }),
   },

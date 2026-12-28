@@ -16,11 +16,11 @@ const host = async () => {
   const cache = join(root, "cache");
   const archive = join(
     cache,
-    "rea/build-computer",
+    "magnt/build-computer",
     `rea-${PRODUCT_IDENTITY.packageVersion}.tar.xz`,
   );
   await mkdir(bin);
-  await mkdir(join(cache, "rea/build-computer"), { recursive: true });
+  await mkdir(join(cache, "magnt/build-computer"), { recursive: true });
   for (const program of ["agent-env", "docker"])
     await writeFile(join(bin, program), "#!/bin/sh\n", { mode: 0o755 });
   await writeFile(archive, "packed");
@@ -63,9 +63,9 @@ it.skipIf(process.platform === "win32")(
     );
 
     expect(resolved).toMatchObject({
-      REA_AGENT_ENV_COMMAND: join(bin, "agent-env"),
-      REA_DOCKER_COMMAND: join(bin, "docker"),
-      REA_BUILD_COMPUTER_REA_ARCHIVE: archive,
+      MAGNT_AGENT_ENV_COMMAND: join(bin, "agent-env"),
+      MAGNT_DOCKER_COMMAND: join(bin, "docker"),
+      MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: archive,
     });
   },
 );
@@ -75,9 +75,9 @@ it.skipIf(process.platform === "win32")(
   async () => {
     const { environment } = await host();
     const selected = {
-      REA_AGENT_ENV_COMMAND: "/opt/agentenv/bin/agent-env",
-      REA_DOCKER_COMMAND: "/usr/local/bin/docker",
-      REA_BUILD_COMPUTER_REA_ARCHIVE: "/srv/rea-prod.tar.xz",
+      MAGNT_AGENT_ENV_COMMAND: "/opt/agentenv/bin/agent-env",
+      MAGNT_DOCKER_COMMAND: "/usr/local/bin/docker",
+      MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE: "/srv/rea-prod.tar.xz",
     };
 
     expect(
@@ -101,8 +101,8 @@ it.skipIf(process.platform === "win32")(
       { archiveDirectory: empty, searchPath: empty },
     );
 
-    expect(resolved).not.toHaveProperty("REA_AGENT_ENV_COMMAND");
-    expect(resolved).not.toHaveProperty("REA_DOCKER_COMMAND");
-    expect(resolved).not.toHaveProperty("REA_BUILD_COMPUTER_REA_ARCHIVE");
+    expect(resolved).not.toHaveProperty("MAGNT_AGENT_ENV_COMMAND");
+    expect(resolved).not.toHaveProperty("MAGNT_DOCKER_COMMAND");
+    expect(resolved).not.toHaveProperty("MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE");
   },
 );

@@ -28,7 +28,7 @@ export const JVM_TOOL_CONTRACTS = [
       }),
     ),
     description:
-      "Inspect the local Vineflower command, selection source, and version without decompiling an artifact. Select REA_VINEFLOWER_COMMAND (absolute executable) or vineflower on PATH. REA installs neither Vineflower nor Java.",
+      "Inspect the local Vineflower command, selection source, and version without decompiling an artifact. Select MAGNT_VINEFLOWER_COMMAND (absolute executable) or vineflower on PATH. magnt installs neither Vineflower nor Java.",
     kind: "jvm-provider",
     inputSchema: jvmInputSchemas.inspect_jvm_decompiler,
     outputSchema: evidenceResultOf(jvmResultSchemas.inspect_jvm_decompiler),

@@ -36,11 +36,11 @@ import {
 } from "./verify/clients/opencode-environment.mjs";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const runtimeRoot = process.env.REA_VERIFY_RUNTIME_ROOT ?? repo;
-const command = process.env.REA_VERIFY_OPENCODE_COMMAND ?? "opencode";
+const runtimeRoot = process.env.MAGNT_VERIFY_RUNTIME_ROOT ?? repo;
+const command = process.env.MAGNT_VERIFY_OPENCODE_COMMAND ?? "opencode";
 const mode = process.argv[2] ?? "call";
-const configFormat = process.env.REA_VERIFY_OPENCODE_CONFIG_FORMAT ?? "jsonc";
-const dialect = process.env.REA_VERIFY_OPENCODE_DIALECT ?? "v2";
+const configFormat = process.env.MAGNT_VERIFY_OPENCODE_CONFIG_FORMAT ?? "jsonc";
+const dialect = process.env.MAGNT_VERIFY_OPENCODE_DIALECT ?? "v2";
 assert(
   ["chat", "scoped-chat", "call"].includes(mode),
   "Usage: verify-opencode-client.mjs [chat|scoped-chat|call]",
@@ -51,11 +51,11 @@ const configFilename = new Map([
 ]).get(configFormat);
 assert(
   configFilename !== undefined,
-  "REA_VERIFY_OPENCODE_CONFIG_FORMAT must be json or jsonc",
+  "MAGNT_VERIFY_OPENCODE_CONFIG_FORMAT must be json or jsonc",
 );
 assert(
   ["v1", "v2"].includes(dialect),
-  "REA_VERIFY_OPENCODE_DIALECT must be v1 or v2",
+  "MAGNT_VERIFY_OPENCODE_DIALECT must be v1 or v2",
 );
 
 const runtimeContracts = await matchingClientRuntimeContracts(
@@ -130,7 +130,7 @@ await withVerifierCleanup(async () => {
           ? ` On Windows, select the opencode executable, for example the npm package's node_modules/${windowsPackage}/bin/opencode.exe.`
           : "";
       throw new Error(
-        `OpenCode preflight failed for ${command}; install OpenCode or set REA_VERIFY_OPENCODE_COMMAND.${windowsHint} ${String(cause)}`,
+        `OpenCode preflight failed for ${command}; install OpenCode or set MAGNT_VERIFY_OPENCODE_COMMAND.${windowsHint} ${String(cause)}`,
         { cause },
       );
     }
@@ -144,7 +144,7 @@ await withVerifierCleanup(async () => {
       prefix: "opencode",
       onRequest: async ({ body, tools, requestIndex }) => {
         if (tools.length === 0)
-          return { role: "assistant", content: "REA fixture title" };
+          return { role: "assistant", content: "magnt fixture title" };
         const analysis = tools.find((t) =>
           t.name.endsWith("analyze_javascript_application"),
         );
@@ -158,7 +158,7 @@ await withVerifierCleanup(async () => {
             return toolCallMessage("call_rea_catalog", "execute", {
               code: `const paths = []; let offset = 0;
                 do {
-                  const page = await search({ namespace: "rea", offset });
+                  const page = await search({ namespace: "magnt", offset });
                   paths.push(...page.items.map(item => item.path));
                   if (!page.next) break;
                   if (page.next.offset <= offset) throw Error("OpenCode catalog cursor did not advance");
@@ -173,14 +173,17 @@ await withVerifierCleanup(async () => {
           );
           assert(
             result,
-            "OpenCode must return its native REA namespace search results",
+            "OpenCode must return its native magnt namespace search results",
           );
-          catalogFixture.assertNames(result.reaCatalogPaths, "tools.rea.");
+          catalogFixture.assertNames(result.reaCatalogPaths, "tools.magnt.");
           catalogSize = result.reaCatalogPaths.length;
           finalSeen = true;
-          return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+          return {
+            role: "assistant",
+            content: "MAGNT_CLIENT_COMPATIBILITY_OK",
+          };
         }
-        assert(analysis, "OpenCode must expose the REA analysis tool");
+        assert(analysis, "OpenCode must expose the magnt analysis tool");
         const prefix = analysis.name.slice(
           0,
           -"analyze_javascript_application".length,
@@ -222,7 +225,10 @@ await withVerifierCleanup(async () => {
         }
         if (mode !== "call" || evidenceSeen) {
           finalSeen = true;
-          return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+          return {
+            role: "assistant",
+            content: "MAGNT_CLIENT_COMPATIBILITY_OK",
+          };
         }
         assert(
           requestIndex <= 8,
@@ -240,20 +246,20 @@ await withVerifierCleanup(async () => {
         }
         assert(
           skillLoaded,
-          "OpenCode must load the installed personal REA skill",
+          "OpenCode must load the installed personal magnt skill",
         );
         return call(analysis.name, { input_path: target, format: "directory" });
       },
     });
     const reaLauncher = currentClientRegistrationCommand({
-      entrypointPath: join(runtimeRoot, "scripts/rea.mjs"),
+      entrypointPath: join(runtimeRoot, "scripts/magnt.mjs"),
       environment,
       platform: process.platform,
     });
     assert(
       (reaLauncher.length === 3 && reaLauncher[2] === "mcp") ||
         registeredAubeShim(reaLauncher) !== undefined,
-      "REA must resolve a runtime/script/mcp launcher or an Aube-managed shim",
+      "magnt must resolve a runtime/script/mcp launcher or an Aube-managed shim",
     );
     const reaServer = {
       type: "local",
@@ -285,14 +291,14 @@ await withVerifierCleanup(async () => {
           provider: {
             "rea-fixture": {
               npm: "@ai-sdk/openai-compatible",
-              name: "REA local model fixture",
+              name: "magnt local model fixture",
               options: {
                 baseURL: fixture.baseUrl,
                 apiKey: "local-fixture-key",
               },
               models: {
                 "rea-client-fixture": {
-                  name: "REA fixture",
+                  name: "magnt fixture",
                   tool_call: true,
                   limit: { context: 1_000_000, output: 4096 },
                 },
@@ -301,8 +307,8 @@ await withVerifierCleanup(async () => {
           },
           mcp:
             dialect === "v2"
-              ? { servers: { other: unrelatedServer, rea: reaServer } }
-              : { other: unrelatedServer, rea: reaServer },
+              ? { servers: { other: unrelatedServer, magnt: reaServer } }
+              : { other: unrelatedServer, magnt: reaServer },
         },
         null,
         2,
@@ -338,7 +344,7 @@ await withVerifierCleanup(async () => {
             "rea-fixture/rea-client-fixture",
             mode !== "call"
               ? "Say hello briefly."
-              : `Use REA to analyze the JavaScript directory ${target}. Report the result.`,
+              : `Use magnt to analyze the JavaScript directory ${target}. Report the result.`,
           ],
           {
             env: environment,
@@ -355,13 +361,13 @@ await withVerifierCleanup(async () => {
     );
     assert.equal(fixture.failure, undefined);
     assert(
-      finalSeen && response.stdout.includes("REA_CLIENT_COMPATIBILITY_OK"),
+      finalSeen && response.stdout.includes("MAGNT_CLIENT_COMPATIBILITY_OK"),
     );
     if (mode === "call") assert(evidenceSeen && skillLoaded);
     if (dialect === "v2" && mode === "scoped-chat")
       assert(
         catalogSearchRequested,
-        "OpenCode scoped-chat must search the REA catalog through Code Mode",
+        "OpenCode scoped-chat must search the magnt catalog through Code Mode",
       );
   }, [
     () => commands.close(),

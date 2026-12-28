@@ -45,7 +45,7 @@ receiveLines((line) => {
   else if (line.startsWith("!echo ")) process.stdout.write(line.slice(6) + "\\n\\0");
 });
 `);
-    const manager = createManager({ REA_RIZIN_COMMAND: provider });
+    const manager = createManager({ MAGNT_RIZIN_COMMAND: provider });
     const tty = await rizinTestInferiorTty();
     const started = await manager.start({
       path: "-target.bin",
@@ -117,7 +117,7 @@ receiveLines((line) => {
           return stopFakeNoInferior(session, name, options);
         },
       },
-      { REA_DEBUGGER_COMMAND_DEADLINE_MS: "50" },
+      { MAGNT_DEBUGGER_COMMAND_DEADLINE_MS: "50" },
     );
     const stdout = child?.stdout;
     if (!stdout) throw new Error("Expected an owned provider stdout stream");

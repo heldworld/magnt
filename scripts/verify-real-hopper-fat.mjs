@@ -124,7 +124,7 @@ const transport = new StdioClientTransport({
   args: ["dist/main.js"],
   env: {
     ...process.env,
-    REA_ANALYSIS_PROVIDER: "hopper",
+    MAGNT_ANALYSIS_PROVIDER: "hopper",
     HOPPER_LOADER_ARGS_JSON: "[]",
   },
   stderr: "pipe",
@@ -474,7 +474,7 @@ try {
     const cliResult = await commands.exec(
       process.execPath,
       [
-        "scripts/rea.mjs",
+        "scripts/magnt.mjs",
         "address-to-file-offset",
         path,
         expected.address,

@@ -74,7 +74,7 @@ vi.mock("node:fs/promises", async (importOriginal) => {
       const handle = await filesystem.open(...args);
       if (
         !(allocation.deferred || allocation.statFailure) ||
-        !basename(dirname(String(args[0]))).startsWith(".rea-write-")
+        !basename(dirname(String(args[0]))).startsWith(".magnt-write-")
       )
         return handle;
       allocation.staged.push(handle);
@@ -121,7 +121,7 @@ it("closes the descriptor and retains staged content when its final identity is 
     });
     const stage = result.error.cleanupResources[0];
     if (stage === undefined) throw new Error("Expected retained staging");
-    expect(stage).toContain(".rea-write-");
+    expect(stage).toContain(".magnt-write-");
     expect(await fs.readFile(join(stage, "content"), "utf8")).toBe(
       "owned bytes",
     );
@@ -298,7 +298,7 @@ it("reports committed output when post-publication staging cleanup remains owned
       path: join(root, "bundle.json"),
       bytes: 16,
     });
-    expect(cleanupResource).toContain(".rea-write-");
+    expect(cleanupResource).toContain(".magnt-write-");
     expect(projectAnalysisError(result.error)).toMatchObject({
       code: "cleanup_incomplete",
       details: { published: true, published_path: join(root, "bundle.json") },
@@ -425,7 +425,7 @@ it("restores an unpublished write failure once its retained stage is released", 
 
 it("clears an admission retry failure only after every retained owner releases", async () => {
   const root = await createTestTempDirectory("rea-json-admission-retry-");
-  const directory = join(root, ".rea-write-owned");
+  const directory = join(root, ".magnt-write-owned");
   await mkdir(directory);
   const unexpected = join(directory, "unexpected");
   writeFileSync(unexpected, "retain this");
@@ -520,7 +520,7 @@ function stagingPollutingParts(root: string): Iterable<string> {
     *[Symbol.iterator](): Generator<string> {
       const directories = readdirSync(root);
       const stage = directories.find((entry) =>
-        entry.startsWith(".rea-write-"),
+        entry.startsWith(".magnt-write-"),
       );
       if (stage === undefined) throw new Error("Expected staging directory");
       writeFileSync(join(root, stage, "unexpected"), "retain this");
@@ -543,11 +543,11 @@ function replacingStagedParts(root: string): Iterable<string> {
 }
 
 const requireStages = (root: string): string[] =>
-  readdirSync(root).filter((entry) => entry.startsWith(".rea-write-"));
+  readdirSync(root).filter((entry) => entry.startsWith(".magnt-write-"));
 
 it("retains a failed file close owner and retries before removing its stage", async () => {
   const root = await createTestTempDirectory("rea-staged-close-");
-  const directory = join(root, ".rea-write-owned");
+  const directory = join(root, ".magnt-write-owned");
   await mkdir(directory);
   const path = join(directory, "content");
   const handle = await open(path, "wx", 0o600);
@@ -582,7 +582,7 @@ it("retains a failed file close owner and retries before removing its stage", as
 
 it("refuses to remove unexpected files from an owned staging directory", async () => {
   const root = await createTestTempDirectory("rea-staged-replaced-");
-  const directory = join(root, ".rea-write-owned");
+  const directory = join(root, ".magnt-write-owned");
   await mkdir(directory);
   const owner = await OwnedStagedOutput.create(directory);
   const unexpected = join(directory, "unexpected");
@@ -632,8 +632,8 @@ it("keeps unexpected staging names on the publication error", async () => {
 
 it("retains cleanup when its staging directory was renamed", async () => {
   const root = await createTestTempDirectory("rea-staged-renamed-dir-");
-  const directory = join(root, ".rea-write-owned");
-  const moved = join(root, ".rea-write-moved");
+  const directory = join(root, ".magnt-write-owned");
+  const moved = join(root, ".magnt-write-moved");
   await mkdir(directory);
   const path = join(directory, "content");
   const handle = await open(path, "wx", 0o600);
@@ -664,7 +664,7 @@ it("retains cleanup when its staging directory was renamed", async () => {
 
 it("retains cleanup when owned staged content was renamed", async () => {
   const root = await createTestTempDirectory("rea-staged-renamed-file-");
-  const directory = join(root, ".rea-write-owned");
+  const directory = join(root, ".magnt-write-owned");
   const content = join(directory, "content");
   const moved = join(directory, "moved-content");
   await mkdir(directory);

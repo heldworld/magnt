@@ -38,24 +38,22 @@ jobs:
         include:
           - { os: ubuntu-24.04, architecture: x64, jdk: JAVA_HOME_21_X64 }
           - { os: ubuntu-24.04-arm, architecture: arm64, jdk: JAVA_HOME_21_X64 }
-          - { os: macos-15, architecture: arm64, jdk: JAVA_HOME_21_arm64 }
-          - { os: macos-15-intel, architecture: x64, jdk: JAVA_HOME_21_X64 }
           - { os: windows-2025, architecture: x64, jdk: JAVA_HOME_21_X64 }
           - {
               os: windows-11-arm,
               architecture: arm64,
               jdk: JAVA_HOME_21_AARCH64,
             }
-    defaults:
+    defaults: &class-identity-defaults
       run:
         shell: bash
-    env:
+    env: &class-identity-env
       EXPECTED_ARCH: ${{ matrix.architecture }}
       JDK_VARIABLE: ${{ matrix.jdk }}
       HUSKY: "0"
       TURBO_TOKEN: ""
       TURBO_CACHE: local:rw
-    steps:
+    steps: &class-identity-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -121,7 +119,7 @@ jobs:
             "$jdk/bin/javap" -verbose classes/java/lang/String.class | grep -F 'major version: 65'
           )
           if [[ "$RUNNER_OS" == Windows ]]; then root="$(cygpath -w "$root")"; fi
-          echo "REA_TEST_JVM_CLASSES=$root" >> "$GITHUB_ENV"
+          echo "MAGNT_TEST_JVM_CLASSES=$root" >> "$GITHUB_ENV"
       - name: Extract checksum-pinned Kotlin and Scala class files
         run: |
           jdk="${!JDK_VARIABLE:?missing runner JDK 21}"
@@ -153,10 +151,10 @@ jobs:
             b7822c4225243215f185925724a6edff92cf18777a136cc738276c4446fac76c \
             scala/Some.class
           if [[ "$RUNNER_OS" == Windows ]]; then root="$(cygpath -w "$root")"; fi
-          echo "REA_TEST_JVM_LIBRARIES=$root" >> "$GITHUB_ENV"
+          echo "MAGNT_TEST_JVM_LIBRARIES=$root" >> "$GITHUB_ENV"
       - run: npm ci
       - name: Check fixture handoff
-        run: node -e 'require("node:fs").accessSync(require("node:path").join(process.env.REA_TEST_JVM_CLASSES, "classes/java/lang/String.class"))'
+        run: node -e 'require("node:fs").accessSync(require("node:path").join(process.env.MAGNT_TEST_JVM_CLASSES, "classes/java/lang/String.class"))'
       - name: Verify compiled class identity through CLI and MCP
         if: runner.os != 'Windows'
         run: npm run test:focused -- tests/acceptance/applications/jvmAdmissionIdentity.test.ts
@@ -168,8 +166,8 @@ jobs:
       - name: Compare external source views with the original class fixtures
         run: |
           jdk="${!JDK_VARIABLE:?missing runner JDK 21}"
-          classes="$REA_TEST_JVM_CLASSES"
-          pair="$REA_TEST_JVM_LIBRARIES/kotlin/Pair.class"
+          classes="$MAGNT_TEST_JVM_CLASSES"
+          pair="$MAGNT_TEST_JVM_LIBRARIES/kotlin/Pair.class"
           work="$RUNNER_TEMP/rea-jvm-source"
           if [[ "$RUNNER_OS" == Windows ]]; then
             jdk="$(cygpath -u "$jdk")"
@@ -218,3 +216,19 @@ jobs:
           test "$(grep -Fc '@Override' omitted/Document.java)" -eq 0
           test "$(grep -Fc '@Override' supplied/Document.java)" -eq 1
           grep -A1 -F '@Override' supplied/Document.java | grep -F 'String read(String '
+
+  class-identity-macos:
+    name: Class identity (${{ matrix.os }})
+    if: >-
+      ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, architecture: arm64, jdk: JAVA_HOME_21_arm64 }
+          - { os: macos-15-intel, architecture: x64, jdk: JAVA_HOME_21_X64 }
+    defaults: *class-identity-defaults
+    env: *class-identity-env
+    steps: *class-identity-steps

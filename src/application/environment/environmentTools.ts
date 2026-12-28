@@ -499,24 +499,24 @@ export const environmentToolDefinitions = (
   return ok(definitions);
 };
 
-export const REA_STATE_FORMAT = "rea-state/v1";
+export const MAGNT_STATE_FORMAT = "rea-state/v1";
 
 const STATE_OPERATIONS = ["data/reset", "data/add", "data/get"] as const;
 
 const STATE_INTAKE_EXTENSION = {
   uri: "urn:agentenv:intake/v1",
-  description: `data/add replaces the whole environment state with one ${REA_STATE_FORMAT} document; data/get returns the current state in the same format.`,
+  description: `data/add replaces the whole environment state with one ${MAGNT_STATE_FORMAT} document; data/get returns the current state in the same format.`,
   params: {
     add: [
-      { part: "data", format: REA_STATE_FORMAT, load: "replace" },
+      { part: "data", format: MAGNT_STATE_FORMAT, load: "replace" },
       {
         part: "file",
-        format: REA_STATE_FORMAT,
+        format: MAGNT_STATE_FORMAT,
         mimeTypes: ["application/json"],
         load: "replace",
       },
     ],
-    get: [{ part: "data", format: REA_STATE_FORMAT }],
+    get: [{ part: "data", format: MAGNT_STATE_FORMAT }],
   },
 } as const;
 

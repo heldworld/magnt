@@ -247,9 +247,9 @@ cliTest(
   async ({ cli }) => {
     const { left, right } = await builds("rea-directory-compare-mcp-");
     const { call } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "session,artifact",
-      REA_MCP_INPUT_SCHEMA_PROFILE: "compact",
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_TOOL_FAMILIES: "session,artifact",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: "compact",
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: "compact",
     });
     const inspect = async (path: string): Promise<Evidence> => {
       const result = await call("inspect_artifact", {
@@ -337,7 +337,7 @@ cliTest(
     const records = await lines([...args, "--format", "jsonl"]);
     expect(records.slice(0, -1)).toEqual(comparison.changes);
     expect(records.at(-1)).toMatchObject({
-      $rea: "jsonl/v1",
+      $magnt: "jsonl/v1",
       type: "metadata",
       records: {
         path: ["normalized_result", "changes"],

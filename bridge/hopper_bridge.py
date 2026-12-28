@@ -1,6 +1,6 @@
-"""Authenticated REA adapter executed on Hopper's dedicated Python thread.
+"""Authenticated magnt adapter executed on Hopper's dedicated Python thread.
 
-The bootstrap injects ``REA_SOCKET`` and a random ``REA_TOKEN`` before executing
+The bootstrap injects ``MAGNT_SOCKET`` and a random ``MAGNT_TOKEN`` before executing
 this file with Hopper's supported ``--python`` launcher option. Keep all Hopper
 API access on this thread: moving dispatch to a worker can deadlock Hopper.
 """
@@ -16,7 +16,7 @@ from typing import Any, Optional, Protocol, Sequence
 BAD_ADDRESSES = (-1, 0xFFFFFFFFFFFFFFFF, None)
 HOPPER_SYMBOL_NAME_UTF16_UNITS = 1024
 CALLER_SCAN_ALLOWANCE_BYTES = 512 * 1024
-_BRIDGE_MAX_REQUEST_BYTES_SETTING = "REA_BRIDGE_MAX_REQUEST_BYTES"
+_BRIDGE_MAX_REQUEST_BYTES_SETTING = "MAGNT_BRIDGE_MAX_REQUEST_BYTES"
 DEFAULT_BRIDGE_MAX_REQUEST_BYTES = 16 * 1024 * 1024
 MINIMUM_BRIDGE_MAX_REQUEST_BYTES = 7464
 MAXIMUM_BRIDGE_MAX_REQUEST_BYTES = 536870887
@@ -25,7 +25,7 @@ PREAUTH_FRAME_MAX_BYTES = 4 * 1024
 
 def _bridge_max_request_bytes_constraint():
     return (
-        "REA_BRIDGE_MAX_REQUEST_BYTES must be a positive decimal integer "
+        "MAGNT_BRIDGE_MAX_REQUEST_BYTES must be a positive decimal integer "
         "from %d to %d bytes; the default is %d bytes (16 MiB). "
         "A value below %d bytes cannot carry the largest admitted "
         "symbol-name command, and a larger value is refused so the encoded "
@@ -79,10 +79,10 @@ MAX_REQUEST_BYTES, BRIDGE_MAX_REQUEST_BYTES_SOURCE = (
 
 def _bridge_max_request_bytes_recovery():
     return (
-        "The effective REA_BRIDGE_MAX_REQUEST_BYTES value is %d bytes "
+        "The effective MAGNT_BRIDGE_MAX_REQUEST_BYTES value is %d bytes "
         "(source %s; default %d, floor %d, maximum %d). "
-        "Set REA_BRIDGE_MAX_REQUEST_BYTES in the environment that starts REA "
-        "to a decimal integer from %d to %d, then restart REA. "
+        "Set MAGNT_BRIDGE_MAX_REQUEST_BYTES in the environment that starts magnt "
+        "to a decimal integer from %d to %d, then restart magnt. "
         "Restart Hopper or Cutter from that same environment so the bridge "
         "uses this ceiling."
         % (
@@ -159,7 +159,7 @@ def _api():
 
 
 def _session_document():
-    """Return the exact document bound to this authenticated REA session."""
+    """Return the exact document bound to this authenticated magnt session."""
     global _rea_session_document
     documents = _api().documents()
     if _rea_session_document is not None:
@@ -177,7 +177,7 @@ def _bind_session_document(documents=None):
     api = _api()
     if documents is None:
         documents = api.documents()
-    target = os.path.realpath(REA_TARGET_PATH)
+    target = os.path.realpath(MAGNT_TARGET_PATH)
 
     def matches_target(document):
         paths = (document.getExecutableFilePath(), document.getDatabaseFilePath())
@@ -193,7 +193,7 @@ def _bind_session_document(documents=None):
         return matching[0]
     if len(matching) > 1:
         raise CapabilityUnavailableError(
-            "The REA session document is ambiguous; Hopper did not identify the launched document"
+            "The magnt session document is ambiguous; Hopper did not identify the launched document"
         )
     return None
 
@@ -360,11 +360,11 @@ def _json_ascii_bytes(value):
 
 
 def _document(name=None):
-    """Keep observations and mutations bound to the active REA target."""
+    """Keep observations and mutations bound to the active magnt target."""
     documents = _api().documents()
     session_document = _session_document()
     if session_document is None:
-        raise CapabilityUnavailableError("The active REA target's Hopper document is no longer open; reopen the target with open_binary")
+        raise CapabilityUnavailableError("The active magnt target's Hopper document is no longer open; reopen the target with open_binary")
     if name is not None:
         if session_document.getDocumentName() == name:
             return session_document
@@ -641,7 +641,7 @@ def _incoming_target(document, value):
     """Select a procedure, or an address outside every procedure, for incoming references.
 
     Only an explicit address selects a non-procedure target. A name outside
-    every procedure still fails as a procedure selector: REA's shared selector
+    every procedure still fails as a procedure selector: magnt's shared selector
     owner resolves names and asks again by address, so each provider resolves
     one name the same way.
     """
@@ -1079,7 +1079,7 @@ def _search_results(document, kind, params):
         raise InvalidRequestError("case_sensitive must be a boolean")
 
     if mode != "literal":
-        raise CapabilityUnavailableError("Regex matching requires REA's supervised worker; the native bridge only executes literal searches")
+        raise CapabilityUnavailableError("Regex matching requires magnt's supervised worker; the native bridge only executes literal searches")
 
     if case_sensitive:
         if kind == "string":
@@ -1306,12 +1306,12 @@ def _analyze_function(document, params):
 
 
 def _dispatch(method, params):
-    """Dispatch only the closed operation set implemented by REA's public tools."""
+    """Dispatch only the closed operation set implemented by magnt's public tools."""
     if method == "health":
         return {
-            "name": "REA Hopper bridge",
+            "name": "magnt Hopper bridge",
             "version": "1.0.0",
-            "run_id": REA_RUN_ID,
+            "run_id": MAGNT_RUN_ID,
             "process_id": os.getpid(),
             "max_request_bytes": MAX_REQUEST_BYTES,
         }
@@ -1319,7 +1319,7 @@ def _dispatch(method, params):
         document = _session_document()
         if document is None:
             return {"shutdown": True, "analysis_stopped": True, "document_closed": True}
-        if method == "shutdown" and not REA_OWNS_PROCESS_LIFETIME:
+        if method == "shutdown" and not MAGNT_OWNS_PROCESS_LIFETIME:
             return {
                 "shutdown": True,
                 "analysis_stopped": not document.backgroundProcessActive(),
@@ -1328,7 +1328,7 @@ def _dispatch(method, params):
             }
         if document.backgroundProcessActive():
             document.requestBackgroundProcessStop()
-        if method == "shutdown" and REA_OWNS_PROCESS_LIFETIME:
+        if method == "shutdown" and MAGNT_OWNS_PROCESS_LIFETIME:
             return {
                 "shutdown": True,
                 "analysis_stopped": not document.backgroundProcessActive(),
@@ -1669,7 +1669,7 @@ def _serve_connection(connection):
                     raise InvalidRequestError("Invalid bridge method or parameters")
                 if (
                     not isinstance(request["token"], str) or not request["token"].isascii()
-                    or not hmac.compare_digest(request["token"], REA_TOKEN)
+                    or not hmac.compare_digest(request["token"], MAGNT_TOKEN)
                 ):
                     raise PermissionError("Invalid bridge capability")
                 authenticated = True
@@ -1764,27 +1764,27 @@ def _safe_diagnostic(error):
 
 def _run():
     """Own a permission-restricted, single-client Unix socket for this bridge."""
-    if os.path.exists(REA_SOCKET):
-        os.unlink(REA_SOCKET)
+    if os.path.exists(MAGNT_SOCKET):
+        os.unlink(MAGNT_SOCKET)
     server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    server.bind(REA_SOCKET)
-    os.chmod(REA_SOCKET, 0o600)
+    server.bind(MAGNT_SOCKET)
+    os.chmod(MAGNT_SOCKET, 0o600)
     server.listen(1)
-    server.settimeout(REA_RECONNECT_TIMEOUT_SECONDS)
+    server.settimeout(MAGNT_RECONNECT_TIMEOUT_SECONDS)
     try:
         while True:
             try:
                 connection, _ = server.accept()
             except socket.timeout:
                 break
-            connection.settimeout(REA_RECONNECT_TIMEOUT_SECONDS)
+            connection.settimeout(MAGNT_RECONNECT_TIMEOUT_SECONDS)
             if _serve_connection(connection):
                 break
-            server.settimeout(REA_RECONNECT_TIMEOUT_SECONDS)
+            server.settimeout(MAGNT_RECONNECT_TIMEOUT_SECONDS)
     finally:
         server.close()
-        if os.path.exists(REA_SOCKET):
-            os.unlink(REA_SOCKET)
+        if os.path.exists(MAGNT_SOCKET):
+            os.unlink(MAGNT_SOCKET)
 
 
 if __name__ == "__main__":

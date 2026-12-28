@@ -14,7 +14,7 @@ cliTest("reports deeply nested XML as the decode limit", async ({ cli }) => {
   await writeFile(path, deeplyNestedXmlPlist(XML_ELEMENT_DEPTH_LIMIT - 2));
   const output = await cli.run({
     arguments: ["inspect-keyed-archive", path, "--json"],
-    environment: { REA_LOG_LEVEL: "silent", REA_ANALYSIS_PROVIDER: "auto" },
+    environment: { MAGNT_LOG_LEVEL: "silent", MAGNT_ANALYSIS_PROVIDER: "auto" },
   });
   expect(output.exitCode, output.stderr).toBe(1);
   expect(output.json).toMatchObject({

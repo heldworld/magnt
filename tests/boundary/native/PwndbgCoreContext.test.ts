@@ -42,9 +42,9 @@ const prepareDebuggerPaths = async (root: string) => {
   await writeFile(init, "");
   await mkdir(venv);
   return {
-    REA_PWNDBG_GDB: gdb,
-    REA_PWNDBG_GDBINIT: init,
-    REA_PWNDBG_VENV_PATH: venv,
+    MAGNT_PWNDBG_GDB: gdb,
+    MAGNT_PWNDBG_GDBINIT: init,
+    MAGNT_PWNDBG_VENV_PATH: venv,
   };
 };
 
@@ -76,9 +76,9 @@ it.each(["pre-aborted", "aborted-during-probe"] as const)(
     if (scenario === "pre-aborted") controller.abort(reason);
     const inspection = inspectPwndbgCore({
       environment: {
-        REA_PWNDBG_GDB: gdb,
-        REA_PWNDBG_GDBINIT: join(workspace.root, "missing-init"),
-        REA_PWNDBG_VENV_PATH: join(workspace.root, "missing-venv"),
+        MAGNT_PWNDBG_GDB: gdb,
+        MAGNT_PWNDBG_GDBINIT: join(workspace.root, "missing-init"),
+        MAGNT_PWNDBG_VENV_PATH: join(workspace.root, "missing-venv"),
       },
       architecture: "x86_64-little-endian",
       rootPath: workspace.root,
@@ -109,8 +109,8 @@ it.each(["pre-aborted", "aborted-during-probe"] as const)(
 const execute = promisify(execFile);
 
 it.each([
-  ["REA_PWNDBG_GDBINIT", "directory", "file"],
-  ["REA_PWNDBG_VENV_PATH", "file", "directory"],
+  ["MAGNT_PWNDBG_GDBINIT", "directory", "file"],
+  ["MAGNT_PWNDBG_VENV_PATH", "file", "directory"],
 ] as const)(
   "rejects a %s path with the wrong kind",
   async (setting, given, expected) => {
@@ -272,9 +272,9 @@ it("retains a physical debugger path failure when cancellation arrives in the pr
   });
   const inspection = inspectPwndbgCore({
     environment: {
-      REA_PWNDBG_GDB: workspace.path("gdb"),
-      REA_PWNDBG_GDBINIT: workspace.path("gdbinit.py"),
-      REA_PWNDBG_VENV_PATH: workspace.path("venv"),
+      MAGNT_PWNDBG_GDB: workspace.path("gdb"),
+      MAGNT_PWNDBG_GDBINIT: workspace.path("gdbinit.py"),
+      MAGNT_PWNDBG_VENV_PATH: workspace.path("venv"),
     },
     architecture: "x86_64-little-endian",
     rootPath: workspace.root,

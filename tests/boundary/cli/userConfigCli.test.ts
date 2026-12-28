@@ -11,7 +11,7 @@ cliTest(
   async ({ cli }) => {
     const home = await createTestTempDirectory("rea-config-root-help-");
     const xdg = join(home, ".config");
-    const file = join(xdg, "rea", "rea.json");
+    const file = join(xdg, "magnt", "magnt.json");
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, "{ broken");
     const run = (args: readonly string[]) =>
@@ -26,7 +26,7 @@ cliTest(
     expect(bare.stdout).toBe("");
     const help = await run(["--help"]);
     expect(help.exitCode, help.stderr).toBe(0);
-    expect(help.stdout).toContain("Usage: rea <command>");
+    expect(help.stdout).toContain("Usage: magnt <command>");
   },
 );
 
@@ -37,7 +37,7 @@ cliTest("rejects JSON Lines before creating a config file", async ({ cli }) => {
     arguments: [
       "config",
       "--set",
-      `REA_WABT_BIN_DIRECTORY=${join(home, "bin")}`,
+      `MAGNT_WABT_BIN_DIRECTORY=${join(home, "bin")}`,
       "--format=jsonl",
     ],
     cwd: home,
@@ -45,7 +45,7 @@ cliTest("rejects JSON Lines before creating a config file", async ({ cli }) => {
     freshProcess: true,
   });
   expect(result.exitCode).toBe(1);
-  await expect(lstat(join(xdg, "rea", "rea.json"))).rejects.toMatchObject({
+  await expect(lstat(join(xdg, "magnt", "magnt.json"))).rejects.toMatchObject({
     code: "ENOENT",
   });
   expect(JSON.parse(result.stdout)).toMatchObject({
@@ -59,8 +59,8 @@ cliTest(
   async ({ cli }) => {
     const home = await createTestTempDirectory("rea-config-table-");
     const xdg = join(home, ".config");
-    const file = join(xdg, "rea", "rea.json");
-    const setting = "REA_WABT_BIN_DIRECTORY";
+    const file = join(xdg, "magnt", "magnt.json");
+    const setting = "MAGNT_WABT_BIN_DIRECTORY";
     const original = JSON.stringify({ [setting]: join(home, "bin") });
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, original);
@@ -113,15 +113,15 @@ cliTest(
           HOME: home,
           USERPROFILE: home,
           XDG_CONFIG_HOME: xdg,
-          REA_WABT_BIN_DIRECTORY: wabt,
+          MAGNT_WABT_BIN_DIRECTORY: wabt,
         },
         freshProcess: true,
       });
 
-    const setting = "REA_WABT_BIN_DIRECTORY";
+    const setting = "MAGNT_WABT_BIN_DIRECTORY";
     const set = await run(["config", "--set", `${setting}=${saved}`]);
     expect(set.exitCode, set.stdout + set.stderr).toBe(0);
-    const config = join(xdg, "rea", "rea.json");
+    const config = join(xdg, "magnt", "magnt.json");
     expect(JSON.parse(await readFile(config, "utf8"))).toMatchObject({
       [setting]: saved,
     });
@@ -161,7 +161,7 @@ cliTest(
     const xdg = join(home, ".config");
     const saved = join(home, "saved", "kuna");
     const override = join(home, "override", "kuna");
-    const setting = "REA_KUNA_COMMAND";
+    const setting = "MAGNT_KUNA_COMMAND";
     const run = (args: readonly string[], kuna?: string) =>
       cli.run({
         arguments: [...args, "--json"],
@@ -178,7 +178,7 @@ cliTest(
     const set = await run(["config", "--set", `${setting}=${saved}`]);
     expect(set.exitCode, set.stdout + set.stderr).toBe(0);
     expect(
-      JSON.parse(await readFile(join(xdg, "rea", "rea.json"), "utf8")),
+      JSON.parse(await readFile(join(xdg, "magnt", "magnt.json"), "utf8")),
     ).toMatchObject({ [setting]: saved });
 
     for (const [kuna, value, source] of [
@@ -208,7 +208,7 @@ cliTest(
   async ({ cli }) => {
     const home = await createTestTempDirectory("rea-user-config-cli-");
     const xdg = join(home, ".config");
-    const config = join(xdg, "rea", "rea.json");
+    const config = join(xdg, "magnt", "magnt.json");
     const saved = join(home, "java-saved");
     const override = join(home, "java-env");
     const environment = {
@@ -307,9 +307,9 @@ for (const purgeData of [false, true]) {
         "rea-uninstall-provider-config-",
       );
       const environment = await registrationEnvironment(home);
-      const config = join(environment.XDG_CONFIG_HOME!, "rea", "rea.json");
+      const config = join(environment.XDG_CONFIG_HOME!, "magnt", "magnt.json");
       const registration = join(home, ".claude.json");
-      const cache = join(home, ".rea", "cache", "sentinel");
+      const cache = join(home, ".magnt", "cache", "sentinel");
       const malformed = "{ broken";
       const cacheContents = "owned cache";
       const peer = { command: "other-server" };
@@ -321,7 +321,7 @@ for (const purgeData of [false, true]) {
         registration,
         JSON.stringify({
           mcpServers: {
-            rea: { command: "npx", args: ["-y", "rea-agents@1.0.0", "mcp"] },
+            magnt: { command: "npx", args: ["-y", "magnt@1.0.0", "mcp"] },
             peer,
           },
         }),
@@ -367,7 +367,7 @@ cliTest(
       USERPROFILE: home,
       XDG_CONFIG_HOME: join(home, "xdg"),
       CURSOR_CONFIG_DIR: undefined,
-      REA_IDA_MCP_CONFIG: undefined,
+      MAGNT_IDA_MCP_CONFIG: undefined,
     };
     const run = (arguments_: readonly string[], env = environment) =>
       cli.run({
@@ -380,7 +380,7 @@ cliTest(
       const result = await run([
         "config",
         "--set",
-        `REA_IDA_MCP_CONFIG=${path}`,
+        `MAGNT_IDA_MCP_CONFIG=${path}`,
         "--json",
       ]);
       expect(result.exitCode, result.stderr).toBe(0);
@@ -396,24 +396,24 @@ cliTest(
 
     await save(firstDefault);
     const initial = await setup();
-    expect(initial.mcpServers.rea.env ?? {}).not.toHaveProperty(
-      "REA_IDA_MCP_CONFIG",
+    expect(initial.mcpServers.magnt.env ?? {}).not.toHaveProperty(
+      "MAGNT_IDA_MCP_CONFIG",
     );
 
     await save(secondDefault);
     expect(
-      (await run(["config", "--get", "REA_IDA_MCP_CONFIG", "--json"])).json,
+      (await run(["config", "--get", "MAGNT_IDA_MCP_CONFIG", "--json"])).json,
     ).toMatchObject({ value: secondDefault, source: "config" });
-    expect((await setup()).mcpServers.rea.env ?? {}).not.toHaveProperty(
-      "REA_IDA_MCP_CONFIG",
+    expect((await setup()).mcpServers.magnt.env ?? {}).not.toHaveProperty(
+      "MAGNT_IDA_MCP_CONFIG",
     );
 
     expect(
-      (await setup({ ...environment, REA_IDA_MCP_CONFIG: clientOverride }))
-        .mcpServers.rea.env,
-    ).toMatchObject({ REA_IDA_MCP_CONFIG: clientOverride });
-    expect((await setup()).mcpServers.rea.env).toMatchObject({
-      REA_IDA_MCP_CONFIG: clientOverride,
+      (await setup({ ...environment, MAGNT_IDA_MCP_CONFIG: clientOverride }))
+        .mcpServers.magnt.env,
+    ).toMatchObject({ MAGNT_IDA_MCP_CONFIG: clientOverride });
+    expect((await setup()).mcpServers.magnt.env).toMatchObject({
+      MAGNT_IDA_MCP_CONFIG: clientOverride,
     });
   },
 );
@@ -424,7 +424,7 @@ cliTest(
     const home = await createTestTempDirectory("rea-client-settings-origin-");
     const terminalConfigHome = join(home, "terminal-config");
     const clientConfigHome = join(home, "client-config");
-    const clientConfig = join(clientConfigHome, "rea", "rea.json");
+    const clientConfig = join(clientConfigHome, "magnt", "magnt.json");
     const codexHome = join(home, ".codex");
     const codexConfig = join(codexHome, "config.toml");
     const terminalIda = join(home, "terminal-ida.json");
@@ -435,34 +435,34 @@ cliTest(
       USERPROFILE: home,
       CODEX_HOME: codexHome,
       XDG_CONFIG_HOME: terminalConfigHome,
-      REA_IDA_MCP_CONFIG: undefined,
+      MAGNT_IDA_MCP_CONFIG: undefined,
     };
     const save = async (configHome: string, providerConfig: string) => {
-      const path = join(configHome, "rea", "rea.json");
+      const path = join(configHome, "magnt", "magnt.json");
       await mkdir(dirname(path), { recursive: true });
       await writeFile(
         path,
-        JSON.stringify({ REA_IDA_MCP_CONFIG: providerConfig }),
+        JSON.stringify({ MAGNT_IDA_MCP_CONFIG: providerConfig }),
       );
     };
     await save(terminalConfigHome, terminalIda);
     await save(clientConfigHome, clientIda);
     await mkdir(codexHome);
-    const cliPath = join(process.cwd(), "scripts", "rea.mjs");
+    const cliPath = join(process.cwd(), "scripts", "magnt.mjs");
     const writeRegistration = (explicit?: string) =>
       writeFile(
         codexConfig,
         [
-          "[mcp_servers.rea]",
+          "[mcp_servers.magnt]",
           `command = ${JSON.stringify(process.execPath)}`,
           `args = ${JSON.stringify([cliPath, "mcp"])}`,
           "startup_timeout_sec = 30",
           "tool_timeout_sec = 450",
-          "[mcp_servers.rea.env]",
+          "[mcp_servers.magnt.env]",
           `XDG_CONFIG_HOME = ${JSON.stringify(clientConfigHome)}`,
           ...(explicit === undefined
             ? []
-            : [`REA_IDA_MCP_CONFIG = ${JSON.stringify(explicit)}`]),
+            : [`MAGNT_IDA_MCP_CONFIG = ${JSON.stringify(explicit)}`]),
         ].join("\n"),
       );
     const doctor = () =>
@@ -498,7 +498,7 @@ cliTest(
               }),
             ]),
             providerSettings: {
-              REA_IDA_MCP_CONFIG: { value: setting, source },
+              MAGNT_IDA_MCP_CONFIG: { value: setting, source },
             },
           }),
         ]),
@@ -527,7 +527,7 @@ cliTest(
     expect(setup.json, setup.stderr).toMatchObject({ status: "ready" });
     const configured = await readFile(codexConfig, "utf8");
     expect(configured).toContain("XDG_CONFIG_HOME");
-    expect(configured).not.toContain("REA_IDA_MCP_CONFIG");
+    expect(configured).not.toContain("MAGNT_IDA_MCP_CONFIG");
 
     await writeRegistration(explicitIda);
     await expectInspection(explicitIda, "env");
@@ -562,7 +562,7 @@ cliTest.skipIf(process.platform === "win32")(
   async ({ cli, processes }) => {
     const home = await createTestTempDirectory("rea-user-config-fifo-");
     const xdg = join(home, "xdg");
-    const config = join(xdg, "rea", "rea.json");
+    const config = join(xdg, "magnt", "magnt.json");
     await mkdir(dirname(config), { recursive: true });
     const created = await processes.run("mkfifo", [config], {
       timeoutMs: 5_000,
@@ -586,7 +586,7 @@ cliTest.skipIf(process.platform === "win32")(
       expect(diagnostic).toContain("regular JSON file");
     }
     expect((await lstat(config)).isFIFO()).toBe(true);
-    expect(await readdir(dirname(config))).toEqual(["rea.json"]);
+    expect(await readdir(dirname(config))).toEqual(["magnt.json"]);
   },
 );
 
@@ -595,7 +595,7 @@ cliTest.runIf(process.platform === "darwin")(
   async ({ cli }) => {
     const home = await createTestTempDirectory("rea-static-provider-settings-");
     const configHome = join(home, "client-config");
-    const savedConfig = join(configHome, "rea", "rea.json");
+    const savedConfig = join(configHome, "magnt", "magnt.json");
     const codexHome = join(home, ".codex");
     const codexConfig = join(codexHome, "config.toml");
     const hopper = join(home, "selected-hopper");
@@ -610,19 +610,19 @@ cliTest.runIf(process.platform === "darwin")(
       savedConfig,
       JSON.stringify({
         HOPPER_LAUNCHER_PATH: hopper,
-        REA_ILSPY_CMD_PATH: ilspy,
+        MAGNT_ILSPY_CMD_PATH: ilspy,
       }),
     );
-    const cliPath = join(process.cwd(), "scripts", "rea.mjs");
+    const cliPath = join(process.cwd(), "scripts", "magnt.mjs");
     await writeFile(
       codexConfig,
       [
-        "[mcp_servers.rea]",
+        "[mcp_servers.magnt]",
         `command = ${JSON.stringify(process.execPath)}`,
         `args = ${JSON.stringify([cliPath, "mcp"])}`,
         "startup_timeout_sec = 30",
         "tool_timeout_sec = 450",
-        "[mcp_servers.rea.env]",
+        "[mcp_servers.magnt.env]",
         `XDG_CONFIG_HOME = ${JSON.stringify(configHome)}`,
       ].join("\n"),
     );
@@ -642,7 +642,7 @@ cliTest.runIf(process.platform === "darwin")(
           CODEX_HOME: codexHome,
           XDG_CONFIG_HOME: undefined,
           HOPPER_LAUNCHER_PATH: undefined,
-          REA_ILSPY_CMD_PATH: undefined,
+          MAGNT_ILSPY_CMD_PATH: undefined,
         },
         freshProcess: true,
       });
@@ -651,7 +651,7 @@ cliTest.runIf(process.platform === "darwin")(
       hopperPath: hopper,
       staticProviderSettings: {
         HOPPER_LAUNCHER_PATH: { value: hopper, source: "config" },
-        REA_ILSPY_CMD_PATH: { value: ilspy, source: "config" },
+        MAGNT_ILSPY_CMD_PATH: { value: ilspy, source: "config" },
       },
       checks: expect.arrayContaining([
         expect.objectContaining({ name: "hopper", ok: true, detail: hopper }),
@@ -668,7 +668,7 @@ cliTest.runIf(process.platform === "darwin")(
     const setupRegistration = await readFile(codexConfig, "utf8");
     expect(setupRegistration).toContain("XDG_CONFIG_HOME");
     expect(setupRegistration).not.toContain("HOPPER_LAUNCHER_PATH");
-    expect(setupRegistration).not.toContain("REA_ILSPY_CMD_PATH");
+    expect(setupRegistration).not.toContain("MAGNT_ILSPY_CMD_PATH");
 
     await writeFile(savedConfig, "{");
     const invalid = await run("doctor");
@@ -688,19 +688,19 @@ cliTest.runIf(process.platform === "darwin")(
   },
 );
 
-describe("rea config request recovery", () => {
+describe("magnt config request recovery", () => {
   const refusal = {
     code: "configuration_invalid",
     retry_class: "change_first",
-    remediation: { action: expect.stringContaining("rea config --help") },
+    remediation: { action: expect.stringContaining("magnt config --help") },
   };
 
   cliTest(
     "refuses conflicting assignments before writing the config or a backup",
     async ({ cli }) => {
       const home = await createTestTempDirectory("rea-config-assignments-");
-      const file = join(home, "rea", "rea.json");
-      const backup = `${file}.rea.backup`;
+      const file = join(home, "magnt", "magnt.json");
+      const backup = `${file}.magnt.backup`;
       const original = JSON.stringify({ JAVA_HOME: join(home, "original") });
       await mkdir(dirname(file));
       await writeFile(file, original);
@@ -832,7 +832,7 @@ describe("rea config request recovery", () => {
           details: { settings: [{ setting: "HOPPER_LOADER_ARGS_JSON" }] },
         },
       });
-      const path = join(home, "rea", "rea.json");
+      const path = join(home, "magnt", "magnt.json");
       await writeFile(path, "{");
       const file = await run(get);
       expect(file.exitCode).toBe(1);

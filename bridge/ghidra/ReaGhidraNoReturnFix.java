@@ -97,7 +97,7 @@ public final class ReaGhidraNoReturnFix extends GhidraScript {
       CreateFunctionCmd.fixupFunctionBody(currentProgram, fm.getFunctionAt(entry), monitor);
       owners.add(entry);
     }
-    println("REA no-return fix: cleared=" + cleared.size() + " sites=" + redone + " computed="
+    println("magnt no-return fix: cleared=" + cleared.size() + " sites=" + redone + " computed="
         + computed.size() + " refit=" + owners.size());
   }
 

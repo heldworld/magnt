@@ -660,7 +660,7 @@ it("distinguishes a capped GNU attribute section from one extending past EOF", a
   const bytes = withGnuAttributes(fixture(), [payload]);
   const capped = await inspectDeclarations(bytes);
   assert.ok(!capped.ok);
-  assert.match(capped.error, /outside REA's inspected bound of 4096 bytes/u);
+  assert.match(capped.error, /outside magnt's inspected bound of 4096 bytes/u);
 
   const truncated = await inspectDeclarations(bytes.subarray(0, -1));
   assert.ok(!truncated.ok);

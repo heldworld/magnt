@@ -51,25 +51,25 @@ const phaseSetting = (phase: McpPhaseBudgetDefinition) => {
 const phaseSettings = [
   phaseSetting({
     key: "initialize",
-    setting: "REA_MCP_INITIALIZE_BUDGET_MS",
+    setting: "MAGNT_MCP_INITIALIZE_BUDGET_MS",
     phase: "MCP initialize phase budget",
     defaultMilliseconds: 15_000,
   }),
   phaseSetting({
     key: "toolsList",
-    setting: "REA_MCP_TOOLS_LIST_BUDGET_MS",
+    setting: "MAGNT_MCP_TOOLS_LIST_BUDGET_MS",
     phase: "MCP tools/list phase budget",
     defaultMilliseconds: 5_000,
   }),
   phaseSetting({
     key: "firstCatalog",
-    setting: "REA_MCP_FIRST_CATALOG_BUDGET_MS",
+    setting: "MAGNT_MCP_FIRST_CATALOG_BUDGET_MS",
     phase: "MCP first-catalog phase budget",
     defaultMilliseconds: 20_000,
   }),
   phaseSetting({
     key: "doctor",
-    setting: "REA_MCP_DOCTOR_DEADLINE_MS",
+    setting: "MAGNT_MCP_DOCTOR_DEADLINE_MS",
     phase: "MCP doctor startup deadline",
     defaultMilliseconds: 30_000,
   }),
@@ -147,5 +147,5 @@ export const resolveMcpStartupBudgets = (
 export const mcpPhaseBudgetRecovery = (budget: McpPhaseBudget): string =>
   [
     `The effective ${budget.setting} value for the ${budget.phase} is ${String(budget.milliseconds)} ms (source ${budget.source}; default ${String(budget.defaultMilliseconds)} ms, floor ${String(budget.floorMilliseconds)} ms, maximum ${String(budget.maximumMilliseconds)} ms).`,
-    `Set ${budget.setting} in the environment that starts REA to a positive decimal integer from ${String(budget.floorMilliseconds)} to ${String(budget.maximumMilliseconds)}, then restart REA.`,
+    `Set ${budget.setting} in the environment that starts magnt to a positive decimal integer from ${String(budget.floorMilliseconds)} to ${String(budget.maximumMilliseconds)}, then restart magnt.`,
   ].join(" ");

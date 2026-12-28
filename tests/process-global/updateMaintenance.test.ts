@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { err, ok } from "../../src/domain/result.js";
 import { runUpdate, type UpdateResult } from "../../src/application/Update.js";
-import { PRODUCT_IDENTITY } from "../../src/identity.js";
+import { PRODUCT_IDENTITY, releasePackageUrl } from "../../src/identity.js";
 import { supportedClients } from "../../src/application/SupportedClients.js";
 import { readClientRegistrationInspections } from "../../src/application/ClientRegistrationStatus.js";
 import {
@@ -14,11 +14,15 @@ import {
   planIntegrationMaintenance,
 } from "../../src/application/UpdateMaintenance.js";
 import { systemUpdateHost } from "../../src/application/UpdateRuntime.js";
+import {
+  releaseLocation,
+  startReleaseServer,
+} from "../support/releaseServer.js";
 import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
 import { cliTest } from "../support/cli/cliFixture.js";
 
 const UPDATE_COMMAND_OUTPUT_BYTES = 4 * 1024 * 1024;
-const entryPoint = resolve("scripts/rea.mjs");
+const entryPoint = resolve("scripts/magnt.mjs");
 let home: string;
 
 beforeEach(async () => {
@@ -89,17 +93,17 @@ const writeSkill = async (content: string): Promise<string> => {
 };
 
 const staleCodex =
-  '[mcp_servers.rea]\ncommand = "npx"\nargs = ["-y", "rea-agents@0.1.0", "mcp"]\n';
+  '[mcp_servers.magnt]\ncommand = "npx"\nargs = ["-y", "magnt@0.1.0", "mcp"]\n';
 const action = {
   id: "configure_client:codex",
   kind: "configure_client",
   label: "Codex",
   target: "/test/.codex/config.toml",
-  detail: "Refresh the pinned REA version",
+  detail: "Refresh the pinned magnt version",
   external: false,
   operation: "update",
-  backupPath: "/test/.codex/config.toml.rea.backup",
-  commands: ["rea mcp"],
+  backupPath: "/test/.codex/config.toml.magnt.backup",
+  commands: ["magnt mcp"],
 };
 
 describe("caller-selected maintenance platform", () => {
@@ -119,7 +123,7 @@ describe("caller-selected maintenance platform", () => {
       path,
       JSON.stringify({
         mcpServers: {
-          rea: { command: process.execPath, args: [entryPoint, "mcp"] },
+          magnt: { command: process.execPath, args: [entryPoint, "mcp"] },
         },
       }),
     );
@@ -142,7 +146,7 @@ describe("OMP integration maintenance", () => {
     const entry = { type: "stdio", command: entryPoint, args: ["mcp"] };
     await writeClient(
       "omp",
-      JSON.stringify({ mcpServers: { rea: { ...entry, enabled: false } } }),
+      JSON.stringify({ mcpServers: { magnt: { ...entry, enabled: false } } }),
     );
     await expect(
       existingMaintenanceScope(home, entryPoint, process.env, isolated()),
@@ -150,8 +154,8 @@ describe("OMP integration maintenance", () => {
     await writeClient(
       "omp",
       JSON.stringify({
-        mcpServers: { rea: { ...entry, enabled: false } },
-        enabledServers: ["rea"],
+        mcpServers: { magnt: { ...entry, enabled: false } },
+        enabledServers: ["magnt"],
       }),
     );
     await expect(
@@ -160,16 +164,16 @@ describe("OMP integration maintenance", () => {
   });
 
   it("preserves Grok Build disabled_mcp_servers during maintenance planning", async () => {
-    const registration = `[mcp_servers.rea]\ncommand = ${JSON.stringify(process.execPath)}\nargs = [${JSON.stringify(entryPoint)}, "mcp"]\nstartup_timeout_sec = 30\n`;
+    const registration = `[mcp_servers.magnt]\ncommand = ${JSON.stringify(process.execPath)}\nargs = [${JSON.stringify(entryPoint)}, "mcp"]\nstartup_timeout_sec = 30\n`;
     const configPath = await writeClient(
       "grok_build",
-      `disabled_mcp_servers = ["rea", "other"]\n${registration}`,
+      `disabled_mcp_servers = ["magnt", "other"]\n${registration}`,
     );
     await expect(
       existingMaintenanceScope(home, entryPoint, process.env, isolated()),
     ).resolves.toMatchObject({ clients: [] });
     expect(await readFile(configPath, "utf8")).toContain(
-      'disabled_mcp_servers = ["rea", "other"]',
+      'disabled_mcp_servers = ["magnt", "other"]',
     );
     await writeFile(
       configPath,
@@ -188,7 +192,10 @@ describe("maintenance activation and layered configuration", () => {
       "cursor",
       JSON.stringify({
         mcpServers: {
-          rea: { command: join(home, "removed-release", "rea"), args: ["mcp"] },
+          magnt: {
+            command: join(home, "removed-release", "magnt"),
+            args: ["mcp"],
+          },
         },
       }),
     );
@@ -233,7 +240,11 @@ describe("maintenance activation and layered configuration", () => {
     const originalLower = JSON.stringify({
       mcp: {
         servers: {
-          rea: { type: "local", command: [entryPoint, "mcp"], disabled: true },
+          magnt: {
+            type: "local",
+            command: [entryPoint, "mcp"],
+            disabled: true,
+          },
         },
       },
     });
@@ -252,7 +263,7 @@ describe("maintenance activation and layered configuration", () => {
       JSON.stringify({
         mcp: {
           servers: {
-            rea: { command: entryPoint, args: ["mcp"], enable: false },
+            magnt: { command: entryPoint, args: ["mcp"], enable: false },
           },
         },
       }),
@@ -271,7 +282,7 @@ describe("maintenance activation and layered configuration", () => {
     await writeFile(
       fallbackPath,
       JSON.stringify({
-        mcpServers: { rea: { command: entryPoint, args: ["mcp"] } },
+        mcpServers: { magnt: { command: entryPoint, args: ["mcp"] } },
       }),
     );
 
@@ -286,7 +297,7 @@ describe("maintenance activation and layered configuration", () => {
     await writeFile(
       join(directory, "opencode.json"),
       JSON.stringify({
-        mcp: { rea: { type: "local", command: [entryPoint, "mcp"] } },
+        mcp: { magnt: { type: "local", command: [entryPoint, "mcp"] } },
       }),
     );
     await writeClient("opencode", JSON.stringify({ theme: "user-selected" }));
@@ -296,7 +307,7 @@ describe("maintenance activation and layered configuration", () => {
   });
 });
 
-it("selects user registrations for maintenance even when project files override or define rea", async () => {
+it("selects user registrations for maintenance even when project files override or define magnt", async () => {
   const projectDir = await createTestTempDirectory("rea-update-project-cwd-");
   vi.spyOn(process, "cwd").mockReturnValue(projectDir);
 
@@ -304,7 +315,7 @@ it("selects user registrations for maintenance even when project files override 
     "pi",
     JSON.stringify({
       mcpServers: {
-        rea: { command: "npx", args: ["-y", "rea-agents@0.1.0", "mcp"] },
+        magnt: { command: "npx", args: ["-y", "magnt@0.1.0", "mcp"] },
       },
     }),
   );
@@ -313,9 +324,9 @@ it("selects user registrations for maintenance even when project files override 
     JSON.stringify({
       mcp: {
         servers: {
-          rea: {
+          magnt: {
             type: "local",
-            command: ["npx", "-y", "rea-agents@0.1.0", "mcp"],
+            command: ["npx", "-y", "magnt@0.1.0", "mcp"],
             enabled: true,
           },
         },
@@ -327,11 +338,11 @@ it("selects user registrations for maintenance even when project files override 
   await mkdir(projectPiDir, { recursive: true });
   await writeFile(
     join(projectPiDir, "mcp.json"),
-    JSON.stringify({ mcpServers: { rea: { enabled: true } } }),
+    JSON.stringify({ mcpServers: { magnt: { enabled: true } } }),
   );
   await writeFile(
     join(projectDir, "opencode.json"),
-    JSON.stringify({ mcp: { servers: { rea: { disabled: true } } } }),
+    JSON.stringify({ mcp: { servers: { magnt: { disabled: true } } } }),
   );
 
   const scope = await existingMaintenanceScope(
@@ -381,7 +392,7 @@ describe("unknown client locations in maintenance", () => {
     expect(failed).toMatchObject({
       status: "unavailable",
       remediation: expect.stringMatching(
-        /^EACCES codex backup REA did not maintain one client .*MCPORTER_CONFIG is relative/u,
+        /^EACCES codex backup magnt did not maintain one client .*MCPORTER_CONFIG is relative/u,
       ),
       scope: { unresolved: [{ client: "mcporter", state: "unknown" }] },
     });
@@ -394,16 +405,18 @@ describe("registration ownership in maintenance", () => {
     await writeClient("claude_code", '{"mcpServers":{}}');
     await writeClient(
       "cursor",
-      '{"mcpServers":{"rea":{"command":"foreign-server","args":[]}}}',
+      '{"mcpServers":{"magnt":{"command":"foreign-server","args":[]}}}',
     );
     await writeClient(
       "opencode",
-      '{"mcp":{"rea":{"type":"local","command":["npx","-y","rea-agents@0.1.0","mcp"],"enabled":false}}}',
+      '{"mcp":{"magnt":{"type":"local","command":["npx","-y","magnt@0.1.0","mcp"],"enabled":false}}}',
     );
     await writeClient(
       "vscode",
       JSON.stringify({
-        servers: { rea: { type: "stdio", command: entryPoint, args: ["mcp"] } },
+        servers: {
+          magnt: { type: "stdio", command: entryPoint, args: ["mcp"] },
+        },
       }),
     );
     expect(
@@ -457,7 +470,7 @@ describe("registration ownership in maintenance", () => {
   });
 });
 
-describe("existing REA integration maintenance", () => {
+describe("existing magnt integration maintenance", () => {
   it("does not install a missing skill or overwrite an unrelated skill", async () => {
     await expect(
       existingMaintenanceScope(home, entryPoint, process.env, isolated()),
@@ -476,9 +489,9 @@ describe("existing REA integration maintenance", () => {
     });
   });
 
-  it("includes an existing REA skill and leaves files untouched", async () => {
+  it("includes an existing magnt skill and leaves files untouched", async () => {
     const path = await writeSkill(
-      `---\nname: ${PRODUCT_IDENTITY.skillName}\nmetadata:\n  version: "1"\n---\n# REA\n`,
+      `---\nname: ${PRODUCT_IDENTITY.skillName}\nmetadata:\n  version: "1"\n---\n# magnt\n`,
     );
     const original = await readFile(path, "utf8");
     await expect(
@@ -572,7 +585,7 @@ describe("shared registration maintenance", () => {
       JSON.stringify({
         mcpServers: {
           other: { command: "other-server" },
-          rea: { command: entryPoint, args: ["mcp"] },
+          magnt: { command: entryPoint, args: ["mcp"] },
         },
       }),
     );
@@ -594,7 +607,7 @@ describe("shared registration maintenance", () => {
       "freebuff",
       JSON.stringify({
         mcpServers: {
-          rea: { command: "npx", args: ["-y", "rea-agents@0.1.0", "mcp"] },
+          magnt: { command: "npx", args: ["-y", "magnt@0.1.0", "mcp"] },
         },
       }),
     );
@@ -608,7 +621,7 @@ describe("shared registration maintenance", () => {
     await writeClient(
       "freebuff",
       JSON.stringify({
-        mcpServers: { rea: { command: "foreign-server", args: [] } },
+        mcpServers: { magnt: { command: "foreign-server", args: [] } },
       }),
     );
     await expect(
@@ -625,7 +638,7 @@ describe("shared registration maintenance", () => {
       "freebuff",
       JSON.stringify({
         mcpServers: {
-          rea: { command: entryPoint, args: ["mcp"], enable: false },
+          magnt: { command: entryPoint, args: ["mcp"], enable: false },
         },
       }),
     );
@@ -645,10 +658,10 @@ describe("updated executable maintenance planning", () => {
   it("accepts an older updater's VS Code client ID without migrating its registration", async () => {
     const original = JSON.stringify({
       servers: {
-        rea: {
+        magnt: {
           type: "stdio",
           command: "npx",
-          args: ["-y", "rea-agents@0.1.0", "mcp"],
+          args: ["-y", "magnt@0.1.0", "mcp"],
         },
       },
     });
@@ -688,7 +701,7 @@ describe("updated executable maintenance planning", () => {
   it("runs real setup as a noninteractive dry run and creates no new integrations or backups", async () => {
     const configPath = await writeClient("codex", staleCodex);
     const untouched = await writeClient("claude_code", '{"mcpServers":{}}');
-    const skillContent = `---\nname: ${PRODUCT_IDENTITY.skillName}\nmetadata:\n  version: "1"\n---\n# REA\n`;
+    const skillContent = `---\nname: ${PRODUCT_IDENTITY.skillName}\nmetadata:\n  version: "1"\n---\n# magnt\n`;
     const skillPath = await writeSkill(skillContent);
     vi.stubEnv("npm_command", "exec");
     const result = await plan(async (command) => {
@@ -718,10 +731,10 @@ describe("updated executable maintenance planning", () => {
     expect(await readFile(configPath, "utf8")).toBe(staleCodex);
     expect(await readFile(untouched, "utf8")).toBe('{"mcpServers":{}}');
     expect(await readFile(skillPath, "utf8")).toBe(skillContent);
-    await expect(access(`${configPath}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${configPath}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
-    await expect(access(`${skillPath}.rea.backup`)).rejects.toMatchObject({
+    await expect(access(`${skillPath}.magnt.backup`)).rejects.toMatchObject({
       code: "ENOENT",
     });
     await expect(
@@ -779,9 +792,9 @@ describe("update subprocess boundaries", () => {
       });
   });
 
-  it("verifies the requested package entry rather than PATH's rea", async () => {
+  it("verifies the requested package entry rather than PATH's magnt", async () => {
     const packageRoot = join(home, "package");
-    const script = join(packageRoot, "scripts", "rea.mjs");
+    const script = join(packageRoot, "scripts", "magnt.mjs");
     await mkdir(dirname(script), { recursive: true });
     await writeFile(script, 'process.stdout.write("3.3.0\\n")');
     await expect(
@@ -796,9 +809,9 @@ describe("update subprocess boundaries", () => {
 
 const createBunUpdateFixture = async (
   root: string,
-  bunVersion: string,
   installOutputBytes: number,
   installExitCode: number,
+  releasesUrl: string,
 ) => {
   const globalDirectory = join(root, "bun", "install", "global");
   const packageRoot = join(
@@ -811,11 +824,11 @@ const createBunUpdateFixture = async (
   await mkdir(join(packageRoot, "scripts"), { recursive: true });
   await writeFile(
     join(globalDirectory, "package.json"),
-    '{"dependencies":{"rea-agents":"3.2.1"}}\n',
+    '{"dependencies":{"magnt":"3.2.1"}}\n',
   );
   await writeFile(versionPath, "3.2.1");
   await writeFile(
-    join(packageRoot, "scripts", "rea.mjs"),
+    join(packageRoot, "scripts", "magnt.mjs"),
     `import { readFileSync } from "node:fs";\nprocess.stdout.write(readFileSync(${JSON.stringify(versionPath)}, "utf8") + "\\n");\n`,
   );
   const binDirectory = join(root, "bin");
@@ -827,9 +840,7 @@ const createBunUpdateFixture = async (
       'import { appendFileSync, writeFileSync } from "node:fs";',
       "const args = process.argv.slice(2);",
       `appendFileSync(${JSON.stringify(logPath)}, JSON.stringify({ args, cwd: process.cwd(), globalDirectory: process.env.BUN_INSTALL_GLOBAL_DIR }) + "\\n");`,
-      `if (JSON.stringify(args) === '["--version"]') console.log(${JSON.stringify(bunVersion)});`,
-      `else if (JSON.stringify(args) === ${JSON.stringify(JSON.stringify(["info", PRODUCT_IDENTITY.packageName, "dist-tags.latest", "--json"]))}) process.stdout.write('"3.3.0"\\n');`,
-      `else if (JSON.stringify(args) === ${JSON.stringify(JSON.stringify(["add", "--global", "--ignore-scripts", `${PRODUCT_IDENTITY.packageName}@3.3.0`]))}) process.stderr.write('x'.repeat(${installOutputBytes}), () => { ${installExitCode === 0 ? `writeFileSync(${JSON.stringify(versionPath)}, "3.3.0");` : "process.exitCode = 2;"} });`,
+      `if (JSON.stringify(args) === ${JSON.stringify(JSON.stringify(["add", "--global", "--ignore-scripts", releasePackageUrl("3.3.0", releasesUrl)]))}) process.stderr.write('x'.repeat(${installOutputBytes}), () => { ${installExitCode === 0 ? `writeFileSync(${JSON.stringify(versionPath)}, "3.3.0");` : "process.exitCode = 2;"} });`,
       "else process.exitCode = 2;",
       "",
     ].join("\n"),
@@ -849,144 +860,18 @@ const createBunUpdateFixture = async (
   return { globalDirectory, packageRoot, versionPath, logPath, binDirectory };
 };
 
-it.skipIf(process.platform === "win32")(
-  "distinguishes a missing npm metadata launcher from a started registry probe",
-  async () => {
-    const root = await createTestTempDirectory("rea-npm-probe-failure-");
-    const bin = join(root, "bin");
-    await mkdir(bin);
-    const host = systemUpdateHost(root, home, { ...process.env, PATH: bin });
-    const installation = {
-      manager: "npm" as const,
-      prefix: root,
-      packageRoot: root,
-    };
-    try {
-      expect(await host.latestVersion(installation)).toMatchObject({
-        ok: false,
-        error: {
-          kind: "package-manager-unavailable",
-          manager: "npm",
-          detail: expect.stringContaining("ENOENT"),
-        },
-      });
-      await writeFile(
-        join(bin, "npm"),
-        "#!/bin/sh\nprintf 'registry fixture failed\\n' >&2\nexit 7\n",
-        { mode: 0o755 },
-      );
-      expect(await host.latestVersion(installation)).toEqual(
-        err({ kind: "unavailable", detail: "registry fixture failed" }),
-      );
-    } finally {
-      await host.close?.();
-    }
-  },
-);
-
-it.skipIf(process.platform === "win32")(
-  "reports a Bun metadata launcher lost after a successful version probe",
-  async () => {
-    const root = await createTestTempDirectory("rea-bun-metadata-launch-");
-    const fixture = await createBunUpdateFixture(root, "1.4.2", 0, 0);
-    await writeFile(
-      join(fixture.binDirectory, "bun"),
-      "#!/bin/sh\n/bin/rm \"$0\"\nprintf '1.4.2\\n'\n",
-      { mode: 0o755 },
-    );
-    const host = systemUpdateHost(fixture.packageRoot, home, {
-      ...process.env,
-      PATH: fixture.binDirectory,
-      BUN_INSTALL_GLOBAL_DIR: fixture.globalDirectory,
-    });
-    try {
-      expect(
-        await host.latestVersion({
-          manager: "bun",
-          globalDirectory: fixture.globalDirectory,
-          packageRoot: fixture.packageRoot,
-        }),
-      ).toMatchObject({
-        ok: false,
-        error: {
-          kind: "package-manager-unavailable",
-          manager: "bun",
-          detail: expect.stringContaining("ENOENT"),
-        },
-      });
-    } finally {
-      await host.close?.();
-    }
-  },
-);
-
-it.skipIf(process.platform === "win32").each(["failed", "missing"] as const)(
-  "reports a %s local Bun probe without attempting release lookup",
-  async (mode) => {
-    const root = await createTestTempDirectory("rea-bun-probe-failure-");
-    const fixture = await createBunUpdateFixture(root, "1.4.2", 0, 0);
-    const executable = join(fixture.binDirectory, "bun");
-    if (mode === "missing") await rm(executable);
-    else
-      await writeFile(
-        executable,
-        `#!/bin/sh\nprintf 'probe\\n' > ${JSON.stringify(fixture.logPath)}\nprintf 'fixture: bun cannot start\\n' >&2\nexit 7\n`,
-        { mode: 0o755 },
-      );
-    const result = await runUpdate(
-      "3.2.1",
-      systemUpdateHost(fixture.packageRoot, home, {
-        ...process.env,
-        PATH: fixture.binDirectory,
-        BUN_INSTALL_GLOBAL_DIR: fixture.globalDirectory,
-      }),
-      "structured",
-    );
-    expect(result).toMatchObject({
-      status: "failed",
-      reason: "version-check",
-      latestVersion: null,
-      remediation: expect.stringContaining(
-        mode === "failed" ? "fixture: bun cannot start" : "ENOENT",
-      ),
-    });
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.stringContaining("repair its launcher"),
-    );
-    expect(result).toHaveProperty(
-      "remediation",
-      expect.not.stringContaining("registry access"),
-    );
-    if (mode === "failed")
-      expect(await readFile(fixture.logPath, "utf8")).toBe("probe\n");
-    else
-      await expect(access(fixture.logPath)).rejects.toMatchObject({
-        code: "ENOENT",
-      });
-    expect(await readFile(fixture.versionPath, "utf8")).toBe("3.2.1");
-  },
-);
-
 describe("Bun global installation update", () => {
   it.each([
-    ["1.4.2", "updated", "absolute", UPDATE_COMMAND_OUTPUT_BYTES + 1, 0],
-    ["1.4.2", "install-failed", "absolute", UPDATE_COMMAND_OUTPUT_BYTES + 1, 2],
-    ["1.2.17", "updated", "absolute", 0, 0],
-    ["1.2.17", "updated", "relative", 0, 0],
-    ["1.2.14", "failed", "absolute", 0, 0],
-    ["1.2.17-canary.1", "failed", "absolute", 0, 0],
-    ["unknown", "failed", "absolute", 0, 0],
+    ["updated", "absolute", UPDATE_COMMAND_OUTPUT_BYTES + 1, 0],
+    ["install-failed", "absolute", UPDATE_COMMAND_OUTPUT_BYTES + 1, 2],
+    ["updated", "relative", 0, 0],
   ] as const)(
-    "handles Bun %s with outcome %s using %s global-directory configuration",
-    async (
-      bunVersion,
-      status,
-      directoryMode,
-      installOutputBytes,
-      installExitCode,
-    ) => {
+    "handles Bun with outcome %s using %s global-directory configuration",
+    async (status, directoryMode, installOutputBytes, installExitCode) => {
       const root = await createTestTempDirectory("rea-update-bun-");
+      const releases = await startReleaseServer(() => ({
+        location: releaseLocation("3.3.0"),
+      }));
       const {
         globalDirectory,
         packageRoot,
@@ -995,9 +880,9 @@ describe("Bun global installation update", () => {
         binDirectory,
       } = await createBunUpdateFixture(
         root,
-        bunVersion,
         installOutputBytes,
         installExitCode,
+        releases.url,
       );
       const pathKey =
         Object.keys(process.env).find((key) => key.toUpperCase() === "PATH") ??
@@ -1006,6 +891,7 @@ describe("Bun global installation update", () => {
         ...process.env,
         [pathKey]: `${binDirectory}${delimiter}${process.env[pathKey] ?? ""}`,
         BUN_INSTALL: join(root, "bun"),
+        MAGNT_RELEASES_URL: releases.url,
       };
       delete environment.BUN_INSTALL_GLOBAL_DIR;
       if (directoryMode === "relative")
@@ -1028,24 +914,6 @@ describe("Bun global installation update", () => {
         .trim()
         .split("\n")
         .map((line): unknown => JSON.parse(line));
-      const versionInvocation = {
-        args: ["--version"],
-        cwd: globalDirectory,
-        globalDirectory,
-      };
-      if (status === "failed") {
-        expect(result).toEqual({
-          status: "failed",
-          currentVersion: "3.2.1",
-          latestVersion: null,
-          reason: "version-check",
-          remediation: `REA updates for Bun global installations require Bun 1.2.17 or later; bun --version returned ${JSON.stringify(bunVersion)}. Upgrade Bun manually, then rerun rea update.`,
-        });
-        expect(invocations).toEqual([versionInvocation]);
-        expect(await readFile(versionPath, "utf8")).toBe("3.2.1");
-        return;
-      }
-
       if (status === "install-failed") {
         expect(result).toMatchObject({
           status: "failed",
@@ -1063,27 +931,16 @@ describe("Bun global installation update", () => {
             "add",
             "--global",
             "--ignore-scripts",
-            `${PRODUCT_IDENTITY.packageName}@3.3.0`,
+            releasePackageUrl("3.3.0", releases.url),
           ],
         });
       expect(invocations).toEqual([
-        versionInvocation,
-        {
-          args: [
-            "info",
-            PRODUCT_IDENTITY.packageName,
-            "dist-tags.latest",
-            "--json",
-          ],
-          cwd: globalDirectory,
-          globalDirectory,
-        },
         {
           args: [
             "add",
             "--global",
             "--ignore-scripts",
-            `${PRODUCT_IDENTITY.packageName}@3.3.0`,
+            releasePackageUrl("3.3.0", releases.url),
           ],
           cwd: globalDirectory,
           globalDirectory,

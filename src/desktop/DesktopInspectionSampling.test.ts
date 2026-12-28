@@ -65,7 +65,7 @@ const samplingFiles = async (route: Route, cancel: () => void) => {
   const paths = new Map<number, string>();
   for (const pid of [42, 43]) {
     const path = join(root, String(pid));
-    await writeFile(path, "REA_PROCESS_RUN_ID=recording-run\0");
+    await writeFile(path, "MAGNT_PROCESS_RUN_ID=recording-run\0");
     paths.set(pid, path);
   }
   const stat = join(root, "stat");

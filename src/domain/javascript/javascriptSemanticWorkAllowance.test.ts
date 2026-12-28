@@ -134,11 +134,13 @@ it("does not advise raising an allowance already at its maximum", () => {
   );
   expect(
     projectAnalysisError(below, "invocation").remediation.action,
-  ).toContain("REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES");
+  ).toContain("MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES");
   for (const lifetime of ["continuing", "invocation"] as const) {
     const action = projectAnalysisError(capped, lifetime).remediation.action;
     expect(action).not.toContain("update_analysis_settings");
-    expect(action).not.toContain("REA_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES");
+    expect(action).not.toContain(
+      "MAGNT_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES",
+    );
   }
   expect(capped.limit).toMatchObject({
     effective_value: MAXIMUM_JAVASCRIPT_MEMBER_MUTATION_ALIAS_STATES,

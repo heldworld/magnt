@@ -63,5 +63,5 @@ jobs:
       - run: npm run build:cached
       - run: npm run verify:javascript:recovery
         env:
-          REA_WAKARU_COMMAND: ${{ runner.temp }}/rea-wakaru/wakaru
-          REA_JAVASCRIPT_FIXTURE_TOOLS: ${{ runner.temp }}/rea-fixture-compilers
+          MAGNT_WAKARU_COMMAND: ${{ runner.temp }}/rea-wakaru/wakaru
+          MAGNT_JAVASCRIPT_FIXTURE_TOOLS: ${{ runner.temp }}/rea-fixture-compilers

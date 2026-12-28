@@ -266,7 +266,7 @@ export const kunaDataEntryMessage = (
   placement: KunaDataPlacement,
 ): string =>
   placement.codePossible
-    ? `${entry.name} (${entry.address}) lies in ${describeRegion(placement.region)}, so REA's Kuna lane does not treat it as a procedure.${executableDataNote(placement)} address_name and xrefs accept its address.`
+    ? `${entry.name} (${entry.address}) lies in ${describeRegion(placement.region)}, so magnt's Kuna lane does not treat it as a procedure.${executableDataNote(placement)} address_name and xrefs accept its address.`
     : `${entry.name} (${entry.address}) lies in ${describeRegion(placement.region)}, so it is data that Kuna lists, not a procedure. address_name and xrefs accept its address.`;
 
 export const kunaDataEntriesMessage = (
@@ -278,7 +278,7 @@ export const kunaDataEntriesMessage = (
 ): string => {
   const addresses = entries.map(({ entry }) => entry.address).join(", ");
   return entries.some(({ placement }) => placement.codePossible)
-    ? `${selector} names ${String(entries.length)} Kuna entries that lie in Mach-O data regions (${addresses}), so REA's Kuna lane treats none of them as a procedure. At least one lies in an executable segment, where a section declaration alone does not prove the bytes are not code. address_name and xrefs accept their addresses.`
+    ? `${selector} names ${String(entries.length)} Kuna entries that lie in Mach-O data regions (${addresses}), so magnt's Kuna lane treats none of them as a procedure. At least one lies in an executable segment, where a section declaration alone does not prove the bytes are not code. address_name and xrefs accept their addresses.`
     : `${selector} names ${String(entries.length)} Kuna entries that lie in Mach-O data regions (${addresses}); they are data, not procedures.`;
 };
 
@@ -311,7 +311,7 @@ export const kunaDataNameLimitation = (
   placement: KunaDataPlacement,
 ): string =>
   placement.codePossible
-    ? `Kuna lists ${entry.name} in its function inventory, but ${entry.address} lies in ${describeRegion(placement.region)}, so REA treats the name as a data label.${executableDataNote(placement)}`
+    ? `Kuna lists ${entry.name} in its function inventory, but ${entry.address} lies in ${describeRegion(placement.region)}, so magnt treats the name as a data label.${executableDataNote(placement)}`
     : `Kuna lists ${entry.name} in its function inventory, but ${entry.address} lies in ${describeRegion(placement.region)}, so the name labels data.`;
 
 export const kunaEntryLimitations = (
@@ -333,7 +333,7 @@ export const kunaInventoryLimitations = (
 ): readonly string[] => {
   if (layout.status === "unavailable")
     return [
-      `REA could not read the target's Mach-O section table (${layout.reason}), so Kuna's inventory is kept unclassified and may include data symbols.`,
+      `magnt could not read the target's Mach-O section table (${layout.reason}), so Kuna's inventory is kept unclassified and may include data symbols.`,
     ];
   const limitations: string[] = [];
   if (omitted.length > 0) {
@@ -343,8 +343,8 @@ export const kunaInventoryLimitations = (
     const one = omitted.length === 1;
     const entries = one ? "it" : "them";
     const omission = omitted.some(({ codePossible }) => codePossible)
-      ? `REA leaves ${entries} out of the procedure inventory. For entries in sections mapped by executable segments, the absence of instruction flags leaves code status uncertain.`
-      : `REA classifies ${entries} as data and leaves ${entries} out of the procedure inventory.`;
+      ? `magnt leaves ${entries} out of the procedure inventory. For entries in sections mapped by executable segments, the absence of instruction flags leaves code status uncertain.`
+      : `magnt classifies ${entries} as data and leaves ${entries} out of the procedure inventory.`;
     limitations.push(
       `Kuna's inventory also lists ${String(omitted.length)} ${one ? "entry" : "entries"} in Mach-O data regions (${[
         ...counts,
@@ -358,7 +358,7 @@ export const kunaInventoryLimitations = (
   if (unplaced > 0) {
     const one = unplaced === 1;
     limitations.push(
-      `${String(unplaced)} Kuna inventory ${one ? "entry lies" : "entries lie"} outside every Mach-O section and the header, so REA cannot tell whether ${one ? "it is" : "they are"} code or data and keeps ${one ? "it" : "them"}.`,
+      `${String(unplaced)} Kuna inventory ${one ? "entry lies" : "entries lie"} outside every Mach-O section and the header, so magnt cannot tell whether ${one ? "it is" : "they are"} code or data and keeps ${one ? "it" : "them"}.`,
     );
   }
   return limitations;

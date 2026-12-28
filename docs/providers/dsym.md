@@ -1,16 +1,16 @@
 # Mach-O debug companion analysis with Ghidra
 
-REA can admit a caller-selected `.dSYM` bundle beside a Mach-O executable so
+magnt can admit a caller-selected `.dSYM` bundle beside a Mach-O executable so
 Ghidra's DWARF analysis recovers parameter names, data types, and source-anchored
 type identity that the stripped executable cannot provide. The companion is
-never inferred: REA stages it only when the caller selects it, and only when it
+never inferred: magnt stages it only when the caller selects it, and only when it
 provably belongs to the target.
 
 ## Open and inspect
 
 ```bash
-rea inspect /absolute/path/to/pair --provider ghidra --dsym-path /absolute/path/to/pair.dSYM --json
-rea function /absolute/path/to/pair _pair_sum --provider ghidra --dsym-path /absolute/path/to/pair.dSYM --json
+magnt inspect /absolute/path/to/pair --provider ghidra --dsym-path /absolute/path/to/pair.dSYM --json
+magnt function /absolute/path/to/pair _pair_sum --provider ghidra --dsym-path /absolute/path/to/pair.dSYM --json
 ```
 
 ```json
@@ -36,7 +36,7 @@ bundle. A caller-selected bundle takes precedence over adjacent discovery.
 `dsym_path` applies only to detected Mach-O executable targets
 (`mach-o` and `mach-o-universal`); pairing it with an explicit `format`
 (`raw-binary`, `dos-com`, `gamecube-dol`, or `esp-flash-image`) is rejected.
-Only fresh Ghidra imports stage the companion today: `REA_GHIDRA_PROJECT_PATH`
+Only fresh Ghidra imports stage the companion today: `MAGNT_GHIDRA_PROJECT_PATH`
 opens a saved program with `-process -noanalysis` and rejects `dsym_path`
 instead of ignoring it; other providers leave `dsym_path` unused.
 
@@ -44,9 +44,9 @@ instead of ignoring it; other providers leave `dsym_path` unused.
 
 Ghidra's `DSymSectionProvider` locates external DWARF by strict file naming:
 `<executable name>.dSYM/Contents/Resources/DWARF/<executable name>` beside the
-imported binary. REA imports a private, digest-verified snapshot of the target,
+imported binary. magnt imports a private, digest-verified snapshot of the target,
 and stages the matched DWARF image in the same private directory. For a
-universal DWARF member, REA stages the matched thin image. Target-admission
+universal DWARF member, magnt stages the matched thin image. Target-admission
 Evidence retains the original member's SHA-256, the source bundle path, and
 the matched UUID. The caller's executable and dSYM stay untouched.
 
@@ -59,7 +59,7 @@ flow.
 
 ## Limitations
 
-- UUID matching is REA-side and mandatory; Ghidra itself does not verify that a
+- UUID matching is magnt-side and mandatory; Ghidra itself does not verify that a
   located dSYM belongs to the imported image.
 - Only the DWARF member that carries the matching UUID is staged; source file
   contents referenced by DWARF are not resolved.

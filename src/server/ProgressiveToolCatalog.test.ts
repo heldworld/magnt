@@ -119,7 +119,7 @@ it("bounds both discovery refusals, then loads the same inventory in fitting pag
           reported_limits: { constraint: "receive-buffer" },
           limit: {
             control_kind: "environment",
-            environment: "REA_MCP_MAX_RESPONSE_BYTES",
+            environment: "MAGNT_MCP_MAX_RESPONSE_BYTES",
             effective_value: replyBytes,
             unit: "bytes",
             applies_at: "next_startup",

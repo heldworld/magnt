@@ -9,7 +9,7 @@ portable: Linux and Windows hosts inventory the same bytes as macOS.
 A flat package is an XAR archive. The 28-byte header names the zlib-compressed
 table of contents (TOC). The TOC XML lists each stored file's name, type, heap
 offset, archived and extracted sizes, encoding, and the checksum values the
-archive recorded. REA compares each file's extracted contents with its
+archive recorded. magnt compares each file's extracted contents with its
 `extracted-checksum` when that is SHA-1, SHA-256 or MD5. A mismatch is an
 integrity error, or a recorded contradiction under
 `--integrity-policy record-and-continue`. Archived checksums and other
@@ -20,7 +20,7 @@ A product archive carries a `Distribution` document plus nested
 `*.pkg/PackageInfo` component packages. A component package carries
 `PackageInfo` at the archive root. The `Distribution` root element can be
 `<installer-gui-script>` or the older `<installer-script>`, which some
-projects still write. REA reads both the same way. Inventory reports title, `pkg-ref`
+projects still write. magnt reads both the same way. Inventory reports title, `pkg-ref`
 identifiers, versions and `installKBytes`, the choices outline,
 `allowed-os-versions`, and text lengths for installer checks. Each
 `PackageInfo` contributes identifier, version,
@@ -52,7 +52,7 @@ all of them. Other script elements, such as `<preflight>`, are not reported.
 
 In `distribution`, `installation_check_script_bytes` and
 `volume_check_script_bytes` are `null` when the corresponding check element
-is absent. For a present check, REA counts UTF-8 bytes of the child
+is absent. For a present check, magnt counts UTF-8 bytes of the child
 `<script>` text or, if there is no such child, the check's text content.
 
 For example, `<volume-check script="checkVolume()"/>` reports `0` because
@@ -66,7 +66,7 @@ identify the expression a check references.
 `<allowed-os-versions>` element and of an `<allowed-os-versions>` element
 inside `<volume-check>`. Top-level entries come first, followed by the
 volume-check entries. Each entry keeps its declared `min` and `max` strings.
-When an entry declares `before`, REA also reports that exclusive upper
+When an entry declares `before`, magnt also reports that exclusive upper
 bound. For example, `<os-version min="13.0" before="14.2"/>` produces
 `{"min":"13.0","max":null,"before":"14.2"}`. This range excludes 14.2.
 Entries without `before` omit the field.
@@ -123,7 +123,7 @@ tickets were recognized omits `stapled_ticket`; Evidence written before ticket
 digests were recorded omits `sha256` and `magic`.
 
 Check whether inspection reached inventory. For example, if `installer.pkg`
-contains only `xar`, `rea inspect-artifact installer.pkg --json` returns
+contains only `xar`, `magnt inspect-artifact installer.pkg --json` returns
 `target_unavailable` before opening the package. With all four bytes of
 `xar!`, the same command returns an inventory whose root
 `format_metadata.refusals` includes `truncated-header`. For this four-byte
@@ -173,7 +173,7 @@ six-byte range and one seven-byte range. Coverage can be `complete`
 even though extracting both records together fails with a path collision.
 
 ```sh
-rea inspect-artifact ./sample.pkg --detail complete --json
+magnt inspect-artifact ./sample.pkg --detail complete --json
 ```
 
 Find both occurrences whose `logical_path` is `dup.txt` in the inventory.
@@ -182,8 +182,8 @@ the stored ranges. Set `first_id` and `second_id` to the corresponding
 `occurrence_id` values and choose two new output directories.
 
 ```sh
-rea extract-artifact ./sample.pkg --occurrence-id "$first_id" --output-root "$PWD/first" --json
-rea extract-artifact ./sample.pkg --occurrence-id "$second_id" --output-root "$PWD/second" --json
+magnt extract-artifact ./sample.pkg --occurrence-id "$first_id" --output-root "$PWD/first" --json
+magnt extract-artifact ./sample.pkg --occurrence-id "$second_id" --output-root "$PWD/second" --json
 ```
 
 Each output contains its own `dup.txt`, so you can compare the two
@@ -227,9 +227,9 @@ pipelines before releasing the descriptor.
 Prefer a retained summary when only a few facts are needed:
 
 ```sh
-rea inspect-artifact installer.pkg --detail summary \
+magnt inspect-artifact installer.pkg --detail summary \
   --evidence_output installer.evidence.json --json
-rea extract-artifact installer.pkg --json
+magnt extract-artifact installer.pkg --json
 ```
 
 With MCP, `inspect_artifact` with `detail: "summary"` retains the complete

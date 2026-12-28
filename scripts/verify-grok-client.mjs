@@ -31,13 +31,13 @@ assert(
   "Native Grok verifier requires POSIX; Windows is unverified",
 );
 const repo = fileURLToPath(new URL("..", import.meta.url));
-const runtimeRoot = process.env.REA_VERIFY_RUNTIME_ROOT ?? repo;
+const runtimeRoot = process.env.MAGNT_VERIFY_RUNTIME_ROOT ?? repo;
 const { TOOL_CONTRACTS, toolContract } = await importSelectedRuntime(
   runtimeRoot,
   "contracts/toolContracts.js",
   ["TOOL_CONTRACTS", "toolContract"],
 );
-const command = process.env.REA_VERIFY_GROK_COMMAND ?? "grok";
+const command = process.env.MAGNT_VERIFY_GROK_COMMAND ?? "grok";
 const mode = process.argv[2] ?? "call";
 assert(
   ["chat", "call"].includes(mode),
@@ -72,7 +72,7 @@ const searchLimit = 255;
 const discovered = new Map();
 const searchedQueries = new Set();
 const discoveryPages = [];
-let pendingQuery = "rea";
+let pendingQuery = "magnt";
 let schemasChecked = 0;
 let analysisRequested = false;
 let evidenceSeen = false;
@@ -107,7 +107,7 @@ await withVerifierCleanup(async () => {
       XDG_DATA_HOME: join(lab, "data"),
       XDG_CONFIG_HOME: join(lab, "config"),
       XDG_CACHE_HOME: join(lab, "cache"),
-      REA_PROCESS_RUN_ID: verifier.run_id,
+      MAGNT_PROCESS_RUN_ID: verifier.run_id,
     };
     const target = join(lab, "fixture α测试");
     await mkdir(target);
@@ -159,7 +159,7 @@ await withVerifierCleanup(async () => {
         if (!tools.some((tool) => tool.name === "search_tool"))
           return {
             role: "assistant",
-            content: "REA fixture auxiliary response",
+            content: "magnt fixture auxiliary response",
           };
         turn++;
         assert(
@@ -172,7 +172,10 @@ await withVerifierCleanup(async () => {
         );
         if (mode === "chat") {
           finalSeen = true;
-          return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+          return {
+            role: "assistant",
+            content: "MAGNT_CLIENT_COMPATIBILITY_OK",
+          };
         }
         const replies = body.messages.filter(
           (message) => message.role === "tool",
@@ -197,7 +200,7 @@ await withVerifierCleanup(async () => {
             diagnosticsRequested = true;
             const diagnostic = [
               process.execPath,
-              join(runtimeRoot, "scripts/rea.mjs"),
+              join(runtimeRoot, "scripts/magnt.mjs"),
               "doctor",
               "--client",
               "grok_build",
@@ -217,7 +220,7 @@ await withVerifierCleanup(async () => {
             return call("run_terminal_command", {
               command: `${diagnostic} > ${shellQuote(diagnosticFile)} && ${projection}`,
               description:
-                "Diagnose REA registration while native MCP discovery is pending",
+                "Diagnose magnt registration while native MCP discovery is pending",
             });
           }
           if (lastTool === "run_terminal_command") {
@@ -226,7 +229,7 @@ await withVerifierCleanup(async () => {
               .find((item) => item.startsWith('{"rea_client_diagnostic":'));
             assert(
               line,
-              "Native REA diagnostics failed or did not return the selected status",
+              "Native magnt diagnostics failed or did not return the selected status",
             );
             const diagnostic = JSON.parse(line).rea_client_diagnostic;
             assert.equal(diagnostic.healthy, true);
@@ -248,7 +251,7 @@ await withVerifierCleanup(async () => {
           discoveryPages.push({ query: pendingQuery, response: discovery });
           searchedQueries.add(pendingQuery);
           for (const tool of discovery.results
-            .filter((result) => result.server === "rea")
+            .filter((result) => result.server === "magnt")
             .flatMap((result) => result.tools)) {
             const previous = discovered.get(tool.tool_name);
             if (previous !== undefined)
@@ -273,7 +276,7 @@ await withVerifierCleanup(async () => {
           assert.deepEqual(
             inventory.map((tool) => tool.tool_name).sort(),
             expectedNames,
-            "Native search_tool must discover the complete REA catalog",
+            "Native search_tool must discover the complete magnt catalog",
           );
           for (const tool of inventory) {
             assert(
@@ -293,7 +296,7 @@ await withVerifierCleanup(async () => {
           catalogChecked = true;
           analysisRequested = true;
           return call("use_tool", {
-            tool_name: "rea__analyze_javascript_application",
+            tool_name: "magnt__analyze_javascript_application",
             tool_input: { input_path: target, format: "directory" },
           });
         }
@@ -305,7 +308,7 @@ await withVerifierCleanup(async () => {
             finalSeen = true;
             return {
               role: "assistant",
-              content: "REA_CLIENT_COMPATIBILITY_OK",
+              content: "MAGNT_CLIENT_COMPATIBILITY_OK",
             };
           }
           const file = last
@@ -328,7 +331,7 @@ await withVerifierCleanup(async () => {
               .map(shellQuote)
               .join(" "),
             description:
-              "Query full saved REA Evidence while preserving artifact identity",
+              "Query full saved magnt Evidence while preserving artifact identity",
           });
         }
         const line = last
@@ -346,12 +349,12 @@ await withVerifierCleanup(async () => {
         );
         projectionSeen = true;
         finalSeen = true;
-        return { role: "assistant", content: "REA_CLIENT_COMPATIBILITY_OK" };
+        return { role: "assistant", content: "MAGNT_CLIENT_COMPATIBILITY_OK" };
       },
     });
     const q = JSON.stringify;
     const original = `# Keep unrelated settings and server state.
-disabled_mcp_servers = ["rea", "other"]
+disabled_mcp_servers = ["magnt", "other"]
 [cli]
 auto_update = false
 [features]
@@ -405,7 +408,7 @@ enabled = false
             "-p",
             mode === "chat"
               ? "Say hello briefly."
-              : `Use the REA skill to analyze ${target}.`,
+              : `Use the magnt skill to analyze ${target}.`,
             "-m",
             "rea-client-fixture",
             "--output-format",
@@ -434,10 +437,10 @@ enabled = false
     const init = events.find(
       (event) => event.type === "system" && event.subtype === "init",
     );
-    assert(init?.mcp_servers?.some((server) => server.name === "rea"));
+    assert(init?.mcp_servers?.some((server) => server.name === "magnt"));
     assert(
       init.mcp_servers.every((server) =>
-        ["rea", "other"].includes(server.name),
+        ["magnt", "other"].includes(server.name),
       ),
       "Do not inherit foreign MCP configuration",
     );
@@ -447,7 +450,7 @@ enabled = false
           event.type === "result" &&
           event.subtype === "success" &&
           event.is_error === false &&
-          event.result === "REA_CLIENT_COMPATIBILITY_OK",
+          event.result === "MAGNT_CLIENT_COMPATIBILITY_OK",
       ),
     );
     assert(finalSeen);
@@ -481,7 +484,7 @@ enabled = false
       discovery:
         "native GROK_HOME, isolated additional skill directory, disabled foreign compatibility sources; default OS-home skill discovery and Windows unverified",
       interface:
-        "default native search_tool/use_tool with bounded keyword queries checked against the complete catalog; asynchronous partial discovery may trigger native REA diagnosis; large MCP outputs are queried via native terminal",
+        "default native search_tool/use_tool with bounded keyword queries checked against the complete catalog; asynchronous partial discovery may trigger native magnt diagnosis; large MCP outputs are queried via native terminal",
       catalogChecked,
       catalogSize,
       discoveryQueries: discoveryPages.map((page) => page.query),

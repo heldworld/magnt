@@ -98,7 +98,7 @@ const sectionFor = (
   buildDenoSection({
     metadata: {
       ...defaultDenoMetadata(),
-      env_vars_from_env_file: { REA_DENO_TOKEN: secret },
+      env_vars_from_env_file: { MAGNT_DENO_TOKEN: secret },
       ca_data: [1, 2, 3, 4],
     },
     vfs,
@@ -148,7 +148,7 @@ it.each([
       env_var_count: 1,
       env_vars: [
         {
-          name: "REA_DENO_TOKEN",
+          name: "MAGNT_DENO_TOKEN",
           value: secret,
           value_byte_length: secret.length,
         },

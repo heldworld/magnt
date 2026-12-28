@@ -317,7 +317,7 @@ const answeredByAddress = (
     {
       ...execution,
       limitations: [
-        `REA resolved ${JSON.stringify(selector)} to ${resolution.name === selector ? "" : `${resolution.name} at `}${resolution.address} (${resolution.match}) and the provider answered by that address.`,
+        `magnt resolved ${JSON.stringify(selector)} to ${resolution.name === selector ? "" : `${resolution.name} at `}${resolution.address} (${resolution.match}) and the provider answered by that address.`,
         ...execution.limitations,
       ],
     },

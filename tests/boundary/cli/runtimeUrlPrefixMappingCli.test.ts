@@ -99,7 +99,7 @@ const reconcileThroughCli = async (
     { source: jsonValueSchema.parse(inspection), facts: inspection },
     {
       id: "rea-cdp-browser",
-      name: "REA Chrome DevTools Protocol observation provider",
+      name: "magnt Chrome DevTools Protocol observation provider",
       version: "2",
     },
   );
@@ -125,7 +125,7 @@ const reconcileThroughCli = async (
   );
   const { stdout, stderr } = await execute(
     process.execPath,
-    ["scripts/rea.mjs", "reconcile-javascript-runtime", inputPath, "--json"],
+    ["scripts/magnt.mjs", "reconcile-javascript-runtime", inputPath, "--json"],
     { cwd: process.cwd(), maxBuffer: 16 * 1_024 * 1_024 },
   );
   expect(stderr).toBe("");

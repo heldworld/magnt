@@ -2,15 +2,15 @@
 
 `inspect-artifact` and `extract-artifact` read ext2, ext3 and ext4 filesystem
 images on macOS, Linux and Windows. Android `system.img`, `vendor.img` and
-`vendor_dlkm.img` files are common examples. REA does not mount the image, run
+`vendor_dlkm.img` files are common examples. magnt does not mount the image, run
 anything from it, or need another tool or administrator rights.
 
 ```sh
-rea inspect-artifact ./vendor.img
-rea extract-artifact ./vendor.img --output-root "$PWD/vendor"
+magnt inspect-artifact ./vendor.img
+magnt extract-artifact ./vendor.img --output-root "$PWD/vendor"
 ```
 
-REA recognizes the image by the superblock at byte 1024, not by its file name.
+magnt recognizes the image by the superblock at byte 1024, not by its file name.
 `open_binary` reports `format: "ext4"` for all three filesystem versions.
 
 If the image is stored as an Android sparse image, extract it first and then
@@ -65,7 +65,7 @@ Coverage is `unknown`, with a limitation that says why, when:
   errors
 
 The rest of the tree stays listed. An image that uses compression, an external
-journal device, or a feature REA does not know is refused as unsupported.
+journal device, or a feature magnt does not know is refused as unsupported.
 
 ## Limits
 

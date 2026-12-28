@@ -106,7 +106,7 @@ const evmProvider = (
   } = {},
 ) => {
   const provider = new EvmoleInterfaceProvider(
-    options.environment ?? { REA_EVM_PRLIMIT_COMMAND: process.execPath },
+    options.environment ?? { MAGNT_EVM_PRLIMIT_COMMAND: process.execPath },
     options.launch === undefined
       ? undefined
       : answeringLimiterProbes(options.launch),
@@ -828,20 +828,20 @@ it("keeps the selected limiter and child environment together while later inspec
   const { symlink } = await import("node:fs/promises");
   await symlink(process.execPath, limiter);
   const environment = {
-    REA_EVM_PRLIMIT_COMMAND: limiter,
-    REA_ENV_MARKER: "first",
+    MAGNT_EVM_PRLIMIT_COMMAND: limiter,
+    MAGNT_ENV_MARKER: "first",
   };
   let expectedLimiter = limiter;
   closeState.onLimits = () => {
-    environment.REA_EVM_PRLIMIT_COMMAND = "/missing-limiter";
-    environment.REA_ENV_MARKER = "changed-during-inspection";
+    environment.MAGNT_EVM_PRLIMIT_COMMAND = "/missing-limiter";
+    environment.MAGNT_ENV_MARKER = "changed-during-inspection";
   };
   const provider = evmProvider({
     launch: async (spawn) => {
       expect(spawn.command).toBe(expectedLimiter);
       return runNode(
         spawn,
-        "process.stdout.write(process.env.REA_ENV_MARKER, () => { process.exitCode = 9; })",
+        "process.stdout.write(process.env.MAGNT_ENV_MARKER, () => { process.exitCode = 9; })",
       );
     },
     environment,
@@ -849,8 +849,8 @@ it("keeps the selected limiter and child environment together while later inspec
   for (const marker of ["first", "second"]) {
     if (marker === "second") {
       expectedLimiter = process.execPath;
-      environment.REA_EVM_PRLIMIT_COMMAND = process.execPath;
-      environment.REA_ENV_MARKER = marker;
+      environment.MAGNT_EVM_PRLIMIT_COMMAND = process.execPath;
+      environment.MAGNT_ENV_MARKER = marker;
     }
     const result = await provider.inspect({ path: input, encoding: "hex" });
     if (result.ok) throw new Error("Expected inert worker failure");

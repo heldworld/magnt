@@ -38,9 +38,9 @@ const inspectedPair = async (
   await writeZip(one, { "a.txt": "same" });
   await writeZip(two, { "a.txt": "same", "b.txt": "new" });
   const { call, client } = await connectLocalToolsMcp({
-    REA_MCP_TOOL_FAMILIES: families,
-    REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-    REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+    MAGNT_MCP_TOOL_FAMILIES: families,
+    MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+    MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
     NODE_OPTIONS: "--max-old-space-size=2048",
     RAYON_NUM_THREADS: "2",
   });
@@ -167,9 +167,9 @@ cliTest.for(["compact"] as const)(
     const summaryOnly = join(root, "summary-only.json");
     await writeFile(summaryOnly, JSON.stringify(summary));
     const { call: freshCall } = await connectLocalToolsMcp({
-      REA_MCP_TOOL_FAMILIES: "session,artifact",
-      REA_MCP_INPUT_SCHEMA_PROFILE: profile,
-      REA_MCP_OUTPUT_SCHEMA_PROFILE: profile,
+      MAGNT_MCP_TOOL_FAMILIES: "session,artifact",
+      MAGNT_MCP_INPUT_SCHEMA_PROFILE: profile,
+      MAGNT_MCP_OUTPUT_SCHEMA_PROFILE: profile,
       NODE_OPTIONS: "--max-old-space-size=2048",
     });
     const missingParent = await freshCall("compare_artifacts", {

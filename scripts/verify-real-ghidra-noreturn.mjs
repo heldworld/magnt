@@ -93,7 +93,7 @@ await withVerifierFixture(workspaceFixture, async () => {
             "-D_FORTIFY_SOURCE=0",
           ]
         : ["-shared"];
-    await execOwned(process.env.REA_CC ?? "cc", [
+    await execOwned(process.env.MAGNT_CC ?? "cc", [
       ...targetOptions,
       "-fPIC",
       "-O0",
@@ -151,7 +151,7 @@ await withVerifierFixture(workspaceFixture, async () => {
       const output = `${snapshot.stdout.text}\n${snapshot.stderr.text}`;
       assert.equal(snapshot.exitCode, 0, output);
       const reports = [
-        ...output.matchAll(/REA_NO_RETURN_PROBE_JSON (\{[^\r\n]*\})/gu),
+        ...output.matchAll(/MAGNT_NO_RETURN_PROBE_JSON (\{[^\r\n]*\})/gu),
       ];
       assert.equal(reports.length, 1, output);
       probe = JSON.parse(reports[0][1]);

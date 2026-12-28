@@ -1,6 +1,6 @@
 # Native LZ4 long-distance oracle
 
-`oracle.json` is a raw block produced by **liblz4 1.10.0**, not by REA's decoder
+`oracle.json` is a raw block produced by **liblz4 1.10.0**, not by magnt's decoder
 or the UnityFS test builder. Current production decodes it correctly. This
 fixture protects decoded content identity at the public CLI boundary.
 

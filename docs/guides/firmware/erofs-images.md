@@ -2,15 +2,15 @@
 
 `inspect-artifact` and `extract-artifact` read EROFS filesystem images on macOS,
 Linux and Windows. Newer Android versions use EROFS for `system.img`,
-`vendor.img` and `vendor_dlkm.img`. REA does not mount the image, run anything
+`vendor.img` and `vendor_dlkm.img`. magnt does not mount the image, run anything
 from it, or need another tool or administrator rights.
 
 ```sh
-rea inspect-artifact ./vendor.img
-rea extract-artifact ./vendor.img --output-root "$PWD/vendor"
+magnt inspect-artifact ./vendor.img
+magnt extract-artifact ./vendor.img --output-root "$PWD/vendor"
 ```
 
-REA recognizes the image by the superblock at byte 1024, not by its file name.
+magnt recognizes the image by the superblock at byte 1024, not by its file name.
 `open_binary` reports `format: "erofs"`.
 
 If the image is stored as an Android sparse image, extract it first and then
@@ -48,7 +48,7 @@ stay available.
 - Metadata checksums
 - Data that the image keeps on a separate device (`mkfs.erofs --blobdev`)
 
-An image that uses 48-bit block addresses, compressed metadata, or a feature REA
+An image that uses 48-bit block addresses, compressed metadata, or a feature magnt
 does not know is refused as unsupported. A compact index whose clusters are larger
 than a block is reported for that file, because no known tool writes one to check
 against.

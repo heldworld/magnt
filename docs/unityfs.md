@@ -48,7 +48,7 @@ directory. Keep the inventory to account for such nodes.
 
 Data blocks and blocks-info tables compressed with none, LZMA, LZ4 or LZ4HC are
 supported. For other compression codes, check which part of the bundle
-uses the code. A `verified` hash on the root only confirms that REA hashed
+uses the code. A `verified` hash on the root only confirms that magnt hashed
 the bundle itself.
 
 For example, inspect a format 8 bundle containing one file, `data.txt`,
@@ -108,12 +108,12 @@ code 4. Inventory reports `unknown` coverage, with `verified` for the first
 member and `unavailable` for the second. Extracting both fails without
 publishing either file.
 
-Run `rea inspect-artifact ./sample.bundle --detail complete --json` and
+Run `magnt inspect-artifact ./sample.bundle --detail complete --json` and
 find `first.txt` in the inventory substep. Set `first_id` to that row's
 `occurrence_id` and select it alone in a new output directory:
 
 ```sh
-rea extract-artifact ./sample.bundle --occurrence-id "$first_id" --output-root "$PWD/selected" --json
+magnt extract-artifact ./sample.bundle --occurrence-id "$first_id" --output-root "$PWD/selected" --json
 ```
 
 This reads the first member without decoding the second block.
@@ -145,14 +145,14 @@ and paging; full Evidence remains available.
 ## CLI
 
 ```sh
-rea inspect-artifact assets/hotfix.bundle --detail summary \
+magnt inspect-artifact assets/hotfix.bundle --detail summary \
   --evidence_output evidence/hotfix.json --json
-rea extract-artifact assets/hotfix.bundle --json
+magnt extract-artifact assets/hotfix.bundle --json
 ```
 
-REA checks the `UnityFS\0` signature regardless of filename, including
+magnt checks the `UnityFS\0` signature regardless of filename, including
 `.bundle`, `.ab`, `assets_*` YooAsset bundles and extensionless files.
-If the file ends immediately after `UnityFS`, REA can still identify the
+If the file ends immediately after `UnityFS`, magnt can still identify the
 container. `inspect-artifact --json` reports `unsupported_target` with
 `details.format` set to `unityfs` and `details.failure_kind` set to
 `truncated`. The 8 bytes in `details.required_bytes` cover only the

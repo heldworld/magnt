@@ -45,7 +45,7 @@ export const buildSecretsDirectory = (
   const root = xdgBase(environment.XDG_CONFIG_HOME, () =>
     join(homeDirectoryFromEnvironment(environment, platform), ".config"),
   );
-  return join(root, "rea", "build-secrets");
+  return join(root, "magnt", "build-secrets");
 };
 
 const errorCode = (cause: unknown): unknown =>
@@ -194,7 +194,7 @@ export const readBuildSecretFile = async (
     if (cause instanceof RegularFileCapacityError)
       return err(`${path} is larger than one secret.`);
     if (cause instanceof RegularFileChangedError)
-      return err(`${path} changed while REA read it.`);
+      return err(`${path} changed while magnt read it.`);
     throw cause;
   }
   if (result === undefined)

@@ -203,7 +203,7 @@ describe("inspect_esp_nvs CLI and MCP parity", () => {
     }));
     await writeFile(path, buildActiveNvsPage("sys", entries));
     const client = await connectNvsClient("esp-nvs-budget-test", {
-      REA_AGENT_RESULT_BUDGET_BYTES: "8192",
+      MAGNT_AGENT_RESULT_BUDGET_BYTES: "8192",
     });
     const result = await client.callTool({
       name: "inspect_esp_nvs",
@@ -236,7 +236,7 @@ describe("inspect_esp_nvs CLI and MCP parity", () => {
     );
     const { stdout, exitCode } = await serveInProcessCli(
       createCli({
-        REA_AGENT_RESULT_BUDGET_BYTES: "8192",
+        MAGNT_AGENT_RESULT_BUDGET_BYTES: "8192",
         HOME: dir,
         USERPROFILE: dir,
         XDG_CACHE_HOME: dir,

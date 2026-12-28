@@ -52,13 +52,13 @@ if (process.platform !== "linux" || process.arch !== "x64")
   );
 for (const key of ["loader-failure", "default-native"].includes(mode)
   ? ["GHIDRA_INSTALL_DIR"]
-  : ["GHIDRA_INSTALL_DIR", "REA_GHIDRA_NATIVEAOT_JAR"])
+  : ["GHIDRA_INSTALL_DIR", "MAGNT_GHIDRA_NATIVEAOT_JAR"])
   if (!process.env[key] || !isAbsolute(process.env[key]))
     throw new Error(
       `verify:ghidra:nativeaot prerequisite missing: absolute ${key}`,
     );
 const fixtureRoot = resolve(
-  process.env.REA_NATIVEAOT_PROOF_FIXTURE_ROOT ??
+  process.env.MAGNT_NATIVEAOT_PROOF_FIXTURE_ROOT ??
     "_reference/nativeaot-integration/generated/linux-x64",
 );
 const oracle = JSON.parse(
@@ -95,28 +95,28 @@ const workspaceFixture = await VerifierFixture.open({
 const workspace = workspaceFixture.path;
 const runtime = join(workspace, "runtime");
 await mkdir(runtime);
-const packageRoot = process.env.REA_NATIVEAOT_PROOF_PACKAGE_ROOT;
+const packageRoot = process.env.MAGNT_NATIVEAOT_PROOF_PACKAGE_ROOT;
 if (packageRoot !== undefined && !isAbsolute(packageRoot))
-  throw new Error("REA_NATIVEAOT_PROOF_PACKAGE_ROOT must be absolute");
+  throw new Error("MAGNT_NATIVEAOT_PROOF_PACKAGE_ROOT must be absolute");
 const entrypoint =
   packageRoot === undefined
-    ? fileURLToPath(new URL("./rea.mjs", import.meta.url))
-    : join(packageRoot, "scripts/rea.mjs");
+    ? fileURLToPath(new URL("./magnt.mjs", import.meta.url))
+    : join(packageRoot, "scripts/magnt.mjs");
 const env = {
   PATH: process.env.PATH ?? "/usr/bin:/bin",
   TMPDIR: runtime,
-  REA_LOG_LEVEL: "silent",
-  REA_ANALYSIS_PROVIDER: "ghidra",
+  MAGNT_LOG_LEVEL: "silent",
+  MAGNT_ANALYSIS_PROVIDER: "ghidra",
   GHIDRA_INSTALL_DIR: process.env.GHIDRA_INSTALL_DIR,
-  REA_GHIDRA_NATIVEAOT_JAR: process.env.REA_GHIDRA_NATIVEAOT_JAR,
+  MAGNT_GHIDRA_NATIVEAOT_JAR: process.env.MAGNT_GHIDRA_NATIVEAOT_JAR,
   GHIDRA_HEADLESS_MAXMEM: process.env.GHIDRA_HEADLESS_MAXMEM ?? "768M",
   ...(process.env.JAVA_HOME === undefined
     ? {}
     : { JAVA_HOME: process.env.JAVA_HOME }),
 };
-if (mode === "default-native") delete env.REA_GHIDRA_NATIVEAOT_JAR;
+if (mode === "default-native") delete env.MAGNT_GHIDRA_NATIVEAOT_JAR;
 if (mode === "loader-failure")
-  env.REA_GHIDRA_NATIVEAOT_JAR = join(workspace, "bad-extension.jar");
+  env.MAGNT_GHIDRA_NATIVEAOT_JAR = join(workspace, "bad-extension.jar");
 const commands = await createVerifierCommands();
 const commandInterruption = bindVerifierCommandInterruption(commands);
 const execOwned = commandInterruption.exec;
@@ -131,7 +131,7 @@ async function prepareLoaderFailure() {
     `package rea.extensions.nativeaot;
 public final class NativeAotExtension {
   static { fail(); }
-  private static void fail() { throw new IllegalStateException("REA_INITIALIZER_FIXTURE"); }
+  private static void fail() { throw new IllegalStateException("MAGNT_INITIALIZER_FIXTURE"); }
   public NativeAotExtension() {}
 }
 `,
@@ -147,7 +147,7 @@ public final class NativeAotExtension {
   );
   await execOwned(
     command("jar"),
-    ["--create", "--file", env.REA_GHIDRA_NATIVEAOT_JAR, "-C", classes, "."],
+    ["--create", "--file", env.MAGNT_GHIDRA_NATIVEAOT_JAR, "-C", classes, "."],
     { timeout: 60000 },
   );
 }
@@ -223,7 +223,7 @@ await withVerifierFixture(workspaceFixture, async () => {
           : mode === "malformed"
             ? /Reversed NativeAOT section/
             : mode === "loader-failure"
-              ? /ExceptionInInitializerError.*REA_INITIALIZER_FIXTURE/
+              ? /ExceptionInInitializerError.*MAGNT_INITIALIZER_FIXTURE/
               : /Ambiguous NativeAOT directory candidates/,
       );
       report = { mode, target, sha256, typed_failure: failure };
@@ -249,7 +249,7 @@ await withVerifierFixture(workspaceFixture, async () => {
       assert.equal(summary.format, "dotnet-nativeaot");
       assert.equal(
         summary.analysis_artifact_sha256,
-        hash(await readFile(env.REA_GHIDRA_NATIVEAOT_JAR)),
+        hash(await readFile(env.MAGNT_GHIDRA_NATIVEAOT_JAR)),
       );
       if (mode === "ordinary") {
         assert.equal(summary.status, "not_applicable");
@@ -374,7 +374,7 @@ await withVerifierFixture(workspaceFixture, async () => {
         report = { mode, target, sha256, summary, derived, compute, dispatch };
         await call("close_binary");
         opened = false;
-        if (process.env.REA_NATIVEAOT_PROOF_CLI === "1") {
+        if (process.env.MAGNT_NATIVEAOT_PROOF_CLI === "1") {
           const { stdout } = await execOwned(
             process.execPath,
             [
@@ -422,7 +422,7 @@ await withVerifierFixture(workspaceFixture, async () => {
 });
 const releaseInterrupted = finishCommandInterruption();
 if (releaseInterrupted !== undefined) throw releaseInterrupted;
-const capture = process.env.REA_NATIVEAOT_PROOF_CAPTURE_DIR;
+const capture = process.env.MAGNT_NATIVEAOT_PROOF_CAPTURE_DIR;
 if (capture !== undefined) {
   assert.ok(isAbsolute(capture));
   await mkdir(capture, { recursive: true });

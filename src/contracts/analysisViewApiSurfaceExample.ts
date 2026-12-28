@@ -3,7 +3,7 @@ export const API_SURFACE_EXAMPLE = {
     source: {
       kind: "retained-evidence",
       evidence_id:
-        "ev_24b29e1473f6b12069db72f129d0deca15fc226d9658c111b7ecf8e197dc5781",
+        "ev_4f635188a8fe8dedeae96da2c1615dbcf6f19f828c2d1fb7ca15019be89bcada",
     },
     view: {
       kind: "api-surface",
@@ -13,12 +13,12 @@ export const API_SURFACE_EXAMPLE = {
   },
   output: {
     parent_evidence_id:
-      "ev_24b29e1473f6b12069db72f129d0deca15fc226d9658c111b7ecf8e197dc5781",
+      "ev_4f635188a8fe8dedeae96da2c1615dbcf6f19f828c2d1fb7ca15019be89bcada",
     parent_operation: "inspect_web_network_capture",
     parent_digest:
-      "24b29e1473f6b12069db72f129d0deca15fc226d9658c111b7ecf8e197dc5781",
+      "4f635188a8fe8dedeae96da2c1615dbcf6f19f828c2d1fb7ca15019be89bcada",
     view_digest:
-      "6a8166eb4b1e516a28bd5c93e8c3bae135c973506fe0679cd0d87b7787f34184",
+      "b4c26281b909ab093462743996e276785bd9c2ea5aa38316aeca24755d4de227",
     artifact: {
       path: "/fixtures/api-surface.har",
       sha256:

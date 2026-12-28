@@ -224,7 +224,7 @@ export class ReleaseExposureReader implements ReleaseExposurePort {
 
   /**
    * @param asarHeaderAdmission The shared ASAR header/index admission the
-   * composition resolved from REA_ASAR_MAX_HEADER_BYTES and the runtime
+   * composition resolved from MAGNT_ASAR_MAX_HEADER_BYTES and the runtime
    * asar.max_header_bytes setting; read on each use, so a runtime change
    * applies to the next audit.
    */

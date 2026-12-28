@@ -32,16 +32,16 @@ afterEach(() => {
 describe("Binary Ninja registration ownership", () => {
   it("isolates a refused GUI path at startup while keeping registration validation strict", async () => {
     const environment = {
-      REA_BINARY_NINJA_MCP_CONFIG: "relative.json",
-      REA_IDA_MCP_CONFIG: join(process.cwd(), "ida.json"),
-      REA_MCP_TOOL_FAMILIES: "pcap",
+      MAGNT_BINARY_NINJA_MCP_CONFIG: "relative.json",
+      MAGNT_IDA_MCP_CONFIG: join(process.cwd(), "ida.json"),
+      MAGNT_MCP_TOOL_FAMILIES: "pcap",
     };
     expect(parseEnvironment(environment).ok).toBe(false);
     const config = parseConfig(environment);
     if (!config.ok) throw config.error;
     expect(config.value).not.toHaveProperty("binaryNinjaMcpConfigPath");
     expect(config.value).toMatchObject({
-      idaMcpConfigPath: environment.REA_IDA_MCP_CONFIG,
+      idaMcpConfigPath: environment.MAGNT_IDA_MCP_CONFIG,
       mcpToolFamilies: ["pcap"],
     });
     expect(
@@ -53,13 +53,13 @@ describe("Binary Ninja registration ownership", () => {
     expect(availability).toMatchObject({
       status: "unavailable",
       code: "open_options_invalid",
-      remediation: expect.stringContaining("REA_BINARY_NINJA_MCP_CONFIG"),
+      remediation: expect.stringContaining("MAGNT_BINARY_NINJA_MCP_CONFIG"),
       diagnostics: {
         configured: true,
         registration_path: null,
         live_connection_probed: false,
         configuration_details: {
-          settings: [{ setting: "REA_BINARY_NINJA_MCP_CONFIG" }],
+          settings: [{ setting: "MAGNT_BINARY_NINJA_MCP_CONFIG" }],
         },
       },
     });
@@ -122,7 +122,7 @@ describe("Binary Ninja registration ownership", () => {
         error: {
           _tag: "ConfigurationError",
           message: expect.stringContaining("headers"),
-          settings: [{ setting: "REA_BINARY_NINJA_MCP_CONFIG" }],
+          settings: [{ setting: "MAGNT_BINARY_NINJA_MCP_CONFIG" }],
         },
       });
       expect(JSON.stringify(result)).not.toContain("secret-header-value");

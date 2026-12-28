@@ -284,7 +284,7 @@ export const materializeArtifactInventoryInScope = async (
         "extract_artifact",
         input.selectedPath ?? input.inputPath,
         snapshot.manifest.root_format,
-        `Archive entry ${occurrence.logical_path} is encrypted; REA does not decrypt archive entries, so the archive cannot be extracted completely`,
+        `Archive entry ${occurrence.logical_path} is encrypted; magnt does not decrypt archive entries, so the archive cannot be extracted completely`,
       );
     if (
       occurrence.entry_kind === "file" &&

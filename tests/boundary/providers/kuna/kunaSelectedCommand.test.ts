@@ -51,7 +51,11 @@ const runInstallation = (
     workspace,
     operation: "kuna:selection-fixture",
     timeoutMs: 5_000,
-    deadline: { setting: "REA_KUNA_TIMEOUT_MS", source: "setting", ms: 5_000 },
+    deadline: {
+      setting: "MAGNT_KUNA_TIMEOUT_MS",
+      source: "setting",
+      ms: 5_000,
+    },
     outputBytes: 4096,
     signal: new AbortController().signal,
     retainFailedFileClose: (owner, path) => {
@@ -80,8 +84,8 @@ it("uses the selected Kuna launcher and its sibling producer for readiness and c
 else console.log(JSON.stringify({producer: __filename, arguments: process.argv.slice(2)}));\n`,
   );
   const installed = await inspectKunaInstallation({
-    REA_KUNA_COMMAND: selected.command,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: selected.command,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
   });
   if (!installed.ok) throw new Error(installed.error.reason);
   expect(installed.value).toMatchObject({
@@ -113,8 +117,8 @@ it.each(["different bytes", "identical bytes"] as const)(
 else require('node:fs').writeFileSync(${JSON.stringify(marker)}, 'ran');\n`,
     );
     const installed = await inspectKunaInstallation({
-      REA_KUNA_COMMAND: selected.command,
-      REA_KUNA_CACHE_DIR: join(root, "cache"),
+      MAGNT_KUNA_COMMAND: selected.command,
+      MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
     });
     if (!installed.ok) throw new Error(installed.error.reason);
     const replacement = join(root, "replacement");
@@ -148,8 +152,8 @@ it("refuses an identical-byte launcher retargeted between profile creation and s
     "console.log('kuna 1.833');\n",
   );
   const provider = new KunaProvider({
-    REA_KUNA_COMMAND: selected.command,
-    REA_KUNA_CACHE_DIR: join(root, "cache"),
+    MAGNT_KUNA_COMMAND: selected.command,
+    MAGNT_KUNA_CACHE_DIR: join(root, "cache"),
   });
   const target = {
     path: join(root, "target"),
@@ -206,8 +210,8 @@ it("keeps shared-cache exports separate for equal wrapper bytes selected beside 
     });
     await symlink(producer, join(selected.directory, "producer.cjs"));
     const installed = await inspectKunaInstallation({
-      REA_KUNA_COMMAND: selected.command,
-      REA_KUNA_CACHE_DIR: cacheRoot,
+      MAGNT_KUNA_COMMAND: selected.command,
+      MAGNT_KUNA_CACHE_DIR: cacheRoot,
     });
     if (!installed.ok) throw new Error(installed.error.reason);
     installations.push(installed.value);

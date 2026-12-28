@@ -51,7 +51,7 @@ const expectedChange = (
 
 const PROVIDER = {
   id: "rea-artifact-graph",
-  name: "REA artifact graph",
+  name: "magnt artifact graph",
   version: "1",
 } as const;
 

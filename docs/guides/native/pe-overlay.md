@@ -4,7 +4,7 @@ Use `inspect_pe_overlay` to report bytes appended after an explicit local PE32 o
 PE32+ image. No disassembler, Windows host, or target execution is required.
 
 ```sh
-rea inspect-pe-overlay /absolute/path/to/application.exe --json
+magnt inspect-pe-overlay /absolute/path/to/application.exe --json
 ```
 
 MCP accepts `{ "path": "/absolute/path/to/application.exe" }`. CLI paths may be
@@ -42,7 +42,7 @@ When `section_coverage.status` is `partial`, use `image_end` directly.
 Computing it from the returned `sections` alone can produce a false
 overlay. For example, consider a 5,120-byte file with 4,608 bytes of
 headers and 97 sections. The first 96 declare zero raw bytes.
-Compare two results from `rea inspect-pe-overlay app.exe --json`
+Compare two results from `magnt inspect-pe-overlay app.exe --json`
 when only the last section's raw size changes.
 
 | Raw bytes in section 97 at offset 4,608 | `image_end` | `present` | Overlay size |
@@ -81,7 +81,7 @@ bytes starting there. The overlay report shows `present: true`,
 Check the entry framing with `inspect_pe_certificates` on the same file.
 
 ```sh
-rea inspect-pe-certificates /absolute/path/to/application.exe --json
+magnt inspect-pe-certificates /absolute/path/to/application.exe --json
 ```
 
 In this example the first `WIN_CERTIFICATE` declares a zero `dwLength`,

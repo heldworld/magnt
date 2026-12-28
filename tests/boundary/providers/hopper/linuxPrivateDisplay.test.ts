@@ -393,7 +393,7 @@ describe("Linux private display selection", () => {
     ] as const) {
       const result = spawnSync(
         "/usr/bin/python3",
-        [helperPath, "--probe", option, "/rea/missing-executable"],
+        [helperPath, "--probe", option, "/magnt/missing-executable"],
         { encoding: "utf8", timeout: 10000 },
       );
       expect(result.status).toBe(79);

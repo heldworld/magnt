@@ -24,7 +24,9 @@ it.each([
     const directory = await createTestTempDirectory(
       "rea-cutter-command-cancel-",
     );
-    const client = new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: directory });
+    const client = new CutterBridgeClient({
+      MAGNT_CUTTER_BRIDGE_DIR: directory,
+    });
     const service = new CutterBridgeService(client);
     onTestFinished(() => service.close());
     const controller = new AbortController();
@@ -123,7 +125,9 @@ it.skipIf(process.platform === "win32").each([
     if (address === null || typeof address === "string")
       throw new Error("Missing listener");
     await writeDescriptor(directory, sessionId, address.port, token);
-    const client = new CutterBridgeClient({ REA_CUTTER_BRIDGE_DIR: directory });
+    const client = new CutterBridgeClient({
+      MAGNT_CUTTER_BRIDGE_DIR: directory,
+    });
     try {
       const failure = await client
         .execute({

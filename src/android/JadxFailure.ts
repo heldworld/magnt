@@ -353,7 +353,7 @@ const presentDiagnosticFailure = (
       return new AnalysisResourceConstraintError(
         failure.operation,
         "memory",
-        "The JADX worker JVM ran out of heap before REA's Android bridge answered",
+        "The JADX worker JVM ran out of heap before magnt's Android bridge answered",
         { observed_max_heap_bytes: null },
         {
           ...options,
@@ -382,7 +382,7 @@ const presentDiagnosticFailure = (
         },
       );
     }
-    const reason = `Java could not start REA's Android bridge using ${failure.command}: ${errorMessage(failure.cause)}. ${output === undefined || output.stderr.length === 0 ? "No launcher stderr was observed." : "Review the retained launcher diagnostics."}${output?.truncated === true ? " Diagnostics are incomplete." : ""} Review the selected Java/JADX configuration; for a JVM memory limit, review REA_JADX_HEAP_MIB and inherited JVM options such as JAVA_TOOL_OPTIONS.`;
+    const reason = `Java could not start magnt's Android bridge using ${failure.command}: ${errorMessage(failure.cause)}. ${output === undefined || output.stderr.length === 0 ? "No launcher stderr was observed." : "Review the retained launcher diagnostics."}${output?.truncated === true ? " Diagnostics are incomplete." : ""} Review the selected Java/JADX configuration; for a JVM memory limit, review MAGNT_JADX_HEAP_MIB and inherited JVM options such as JAVA_TOOL_OPTIONS.`;
     return new AnalysisCapabilityUnavailableError(
       "jadx",
       failure.operation,

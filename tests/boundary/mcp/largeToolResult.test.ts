@@ -155,7 +155,7 @@ describe("MCP response budget recovery", () => {
     );
   });
 
-  it("does not offer REA_MCP_MAX_RESPONSE_BYTES as a way to raise the string ceiling", () => {
+  it("does not offer MAGNT_MCP_MAX_RESPONSE_BYTES as a way to raise the string ceiling", () => {
     const projected = mcpResponseOverflowProjection({
       completed: false,
       constraint: "string-length",
@@ -423,7 +423,7 @@ describe("oversized retained Evidence without an owner view", () => {
       const { client, session } = await createApplicationMcpHarness({
         testDelivery: "budgeted",
         serverOptions: {
-          environment: { REA_MCP_TOOL_FAMILIES: families },
+          environment: { MAGNT_MCP_TOOL_FAMILIES: families },
           delivery: createToolResultDelivery(64 * 1024),
         },
       });

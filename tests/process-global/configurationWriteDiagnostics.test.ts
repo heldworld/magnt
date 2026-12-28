@@ -13,7 +13,7 @@ vi.mock("node:fs/promises", async (importOriginal) => {
       const handle = await actual.open(...args);
       if (
         typeof args[0] === "string" &&
-        args[0].includes(`${sep}.rea-config-`) &&
+        args[0].includes(`${sep}.magnt-config-`) &&
         args[0].endsWith(`${sep}content`)
       ) {
         const operation = selected.operation;
@@ -69,7 +69,7 @@ it.each([
     expect(result).toMatchObject({
       status: "failed",
       reason: "write",
-      backupPath: `${path}.rea.backup`,
+      backupPath: `${path}.magnt.backup`,
       failure: {
         kind: "write",
         operation: expectedOperation,
@@ -90,10 +90,10 @@ it.each([
         gid: expect.any(Number),
       });
     expect(await readFile(path, "utf8")).toBe(original);
-    expect(await readFile(`${path}.rea.backup`, "utf8")).toBe(original);
+    expect(await readFile(`${path}.magnt.backup`, "utf8")).toBe(original);
     expect((await readdir(root)).sort()).toEqual([
       "config.json",
-      "config.json.rea.backup",
+      "config.json.magnt.backup",
     ]);
   },
 );

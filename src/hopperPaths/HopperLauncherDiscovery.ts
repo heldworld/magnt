@@ -6,7 +6,7 @@ import { homeDirectoryFromEnvironment } from "../config/homeDirectory.js";
 
 import {
   linuxHopperLauncherCandidates,
-  REA_MANAGED_LINUX_HOPPER_LAUNCHER,
+  MAGNT_MANAGED_LINUX_HOPPER_LAUNCHER,
 } from "./LinuxHopperPaths.js";
 import {
   localMacHopperRenamedLauncherCandidates,
@@ -28,7 +28,7 @@ export const unsupportedHopperHostAdvice = (host: HostPlatform) => ({
   reason: `Hopper does not run on ${host.platform === "win32" ? "Windows" : host.platform}, so setup cannot install it.`,
   alternative: windowsNativeHostSupported(host)
     ? "For native analysis, set GHIDRA_INSTALL_DIR to your Ghidra folder or set up IDA"
-    : "For native analysis, use REA on a supported Linux, macOS, or Windows x64 computer",
+    : "For native analysis, use magnt on a supported Linux, macOS, or Windows x64 computer",
 });
 
 export const hopperLauncherDiscovery = (
@@ -51,7 +51,7 @@ export const hopperLauncherDiscovery = (
       candidates: linuxHopperLauncherCandidates(homeDirectory),
       ...completeness,
       probesMacApplicationBundles: false,
-      fallback: REA_MANAGED_LINUX_HOPPER_LAUNCHER,
+      fallback: MAGNT_MANAGED_LINUX_HOPPER_LAUNCHER,
     };
   return {
     candidates: [],

@@ -61,7 +61,7 @@ export const documentationSections = [
     text: "Agent environments",
     items: [
       guideAtRoute(
-        "Build RL environments with REA",
+        "Build RL environments with magnt",
         "/agent-environments-quickstart",
       ),
       guideAtRoute(
@@ -715,7 +715,7 @@ export const documentationSections = [
         "reference/",
       ),
       guideAtRoute("Reconstruction coverage", "/reconstruction-coverage"),
-      guideAtRoute("How REA records evidence", "/rea-guide"),
+      guideAtRoute("How magnt records evidence", "/magnt-guide"),
     ],
   },
   {
@@ -731,9 +731,9 @@ export const documentationSections = [
         route: "/design/limits-and-recovery",
       },
       {
-        text: "REA limit inventory",
-        source: "reference/rea-limit-inventory.md",
-        route: "/design/rea-limit-inventory",
+        text: "magnt limit inventory",
+        source: "reference/magnt-limit-inventory.md",
+        route: "/design/magnt-limit-inventory",
       },
       guideAtRoute("MCP tool design", "/tool-design", "development/"),
       guideAtRoute(
@@ -741,7 +741,7 @@ export const documentationSections = [
         "/artifact-formats",
         "development/",
       ),
-      guideAtRoute("Testing REA", "/testing", "development/"),
+      guideAtRoute("Testing magnt", "/testing", "development/"),
       guideAtRoute(
         "Client and agent verification",
         "/client-verification",
@@ -752,7 +752,7 @@ export const documentationSections = [
         "/reconstruction-readiness",
         "development/",
       ),
-      guideAtRoute("Releasing REA", "/releasing", "development/"),
+      guideAtRoute("Releasing magnt", "/releasing", "development/"),
       guideAtRoute("Testing lanes and provider verification", "/testing-lanes"),
       guideAtRoute(
         "Measure MCP catalog costs in Codex",
@@ -765,7 +765,7 @@ export const documentationSections = [
     text: "Release migrations",
     items: [
       guideAtRoute(
-        "Upgrading from REA 6.1 to 6.2",
+        "Upgrading from magnt 6.1 to 6.2",
         "/migration-6.2",
         "migrations/",
       ),

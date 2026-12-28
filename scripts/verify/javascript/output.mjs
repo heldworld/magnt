@@ -70,7 +70,7 @@ await withVerifierFixture(fixture, async () => {
   );
   sampleRss();
   const metadata = { command: "inspect-output-fixture", duration: "0ms" };
-  const marker = "__REA_OUTPUT_ENCODING_MARKER__";
+  const marker = "__MAGNT_OUTPUT_ENCODING_MARKER__";
   let prefix;
   let suffix;
   if (format === "json") {
@@ -89,7 +89,7 @@ await withVerifierFixture(fixture, async () => {
   } else {
     prefix = "";
     suffix = `\n${JSON.stringify({
-      $rea: "jsonl/v1",
+      $magnt: "jsonl/v1",
       type: "metadata",
       records: {
         path: ["data", "normalized_result", "rows"],

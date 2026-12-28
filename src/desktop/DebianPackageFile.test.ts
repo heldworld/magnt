@@ -138,7 +138,7 @@ describe("inspectPackageFile", () => {
     expect(reasons).toEqual([
       `dpkg-query is not installed, ${consequence}`,
       `dpkg-query could not list the installed packages, ${consequence}`,
-      `dpkg-query listed installed packages REA could not read, ${consequence}`,
+      `dpkg-query listed installed packages magnt could not read, ${consequence}`,
     ]);
   });
 
@@ -258,7 +258,7 @@ describe.skipIf(!hasDpkgDeb)("inspectPackageFile with dpkg-deb", () => {
         "Package: rea-sample",
         "Version: 2.0-1",
         "Architecture: amd64",
-        "Maintainer: REA <rea@example.com>",
+        "Maintainer: magnt <magnt@example.com>",
         "Pre-Depends: dpkg (>= 1.15.6)",
         "Depends: libc6 (>= 2.34), libgl1 | libgl1-mesa-glx, libstdc++6:any",
         "Description: sample",

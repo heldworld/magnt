@@ -1,7 +1,7 @@
 # Bring-your-own WABT
 
 REA does not bundle, patch, install or download WABT executables. Operators select
-an existing tool directory with `REA_WABT_BIN_DIRECTORY`.
+an existing tool directory with `MAGNT_WABT_BIN_DIRECTORY`.
 
 - Upstream: https://github.com/WebAssembly/wabt
 - Verified release: https://github.com/WebAssembly/wabt/releases/tag/1.0.42
@@ -11,7 +11,7 @@ an existing tool directory with `REA_WABT_BIN_DIRECTORY`.
 - Verification fixture compiler: `wat2wasm` (not a runtime prerequisite).
 
 The adapter admits the release range stated in the
-[WASM guide](https://github.com/morluto/rea/blob/main/docs/guides/wasm/wasm-artifacts.md#configure-wabt);
+[WASM guide](https://github.com/heldworld/rea/blob/main/docs/guides/wasm/wasm-artifacts.md#configure-wabt);
 1.0.42 is the only verified release. It records the resolved executable path,
 SHA-256, exact banner and arguments for each tool.
 Version admission identifies the supported producer profile; it does not certify

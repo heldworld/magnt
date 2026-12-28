@@ -114,7 +114,7 @@ for (const [name, background] of [
           TMPDIR: temporary,
           TMP: temporary,
           TEMP: temporary,
-          REA_DCONF_COMMAND: command,
+          MAGNT_DCONF_COMMAND: command,
         },
       });
       expect(result.exitCode, result.stderr).toBe(0);
@@ -367,7 +367,7 @@ dconf-helper
       const result = await cli.run({
         arguments: ["inspect-desktop-application-state", folder, "--json"],
         cwd,
-        environment: { PATH: searchPath, REA_DCONF_COMMAND: "dconf" },
+        environment: { PATH: searchPath, MAGNT_DCONF_COMMAND: "dconf" },
       });
       expect(result.exitCode, result.stderr).toBe(0);
       const state = desktopApplicationStateSchema.parse(

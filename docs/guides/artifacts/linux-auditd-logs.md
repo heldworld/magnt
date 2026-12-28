@@ -1,13 +1,13 @@
 # Linux auditd logs
 
-Use `rea inspect-artifact /artifacts/audit.log --json` on a local text
+Use `magnt inspect-artifact /artifacts/audit.log --json` on a local text
 capture. In the `inventory_artifact` substep, look for the root occurrence
 with `logical_path: "."` and `format_metadata.kind: "auditd-log"`.
 
 ## Reconcile repeated records across nodes
 
 Keep the node in the event identity when combining logs. Save these lines
-as `nodes.log` and run `rea inspect-artifact nodes.log --detail complete --json`.
+as `nodes.log` and run `magnt inspect-artifact nodes.log --detail complete --json`.
 
 ```text
 node=a type=PATH msg=audit(1748451600.321:7): item=0 name="/a"
@@ -28,7 +28,7 @@ one accounts for the difference.
 ### Check the duplicate count within a large event
 
 Even a log containing just one event can have more duplicate records
-than `duplicate_record_count` reports. REA retains the first 1,024
+than `duplicate_record_count` reports. magnt retains the first 1,024
 distinct record digests per event. Later records can still match those
 digests, but new digests no longer enter the set.
 
@@ -102,7 +102,7 @@ The reader admits files up to 4 GiB by default. A larger file is refused with
 measured size as `required_value`. Set that value on the next call:
 
 ```bash
-rea inspect-artifact /artifacts/audit.log \
+magnt inspect-artifact /artifacts/audit.log \
   --artifact-limits '{"auditd_log":{"file_bytes":8589934592}}' --json
 ```
 

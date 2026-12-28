@@ -49,8 +49,7 @@ if (await pathExists(join(root, "src"))) {
   ]);
 } else {
   for (const path of [
-    "scripts/rea.mjs",
-    "scripts/plugin-mcp-launcher.mjs",
+    "scripts/magnt.mjs",
     "scripts/lib/cli-compiled-runtime.mjs",
     "scripts/lib/cli-process-environment.mjs",
     "scripts/lib/runtime-admission.mjs",

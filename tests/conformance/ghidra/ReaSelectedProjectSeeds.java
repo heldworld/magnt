@@ -19,7 +19,7 @@ public class ReaSelectedProjectSeeds extends GhidraScript {
                     symbols.get(0).getName(), entry, new AddressSet(entry, entry), SourceType.USER_DEFINED);
             if (currentProgram.getListing().getInstructions(function.getBody(), true).hasNext())
                 throw new IllegalStateException("Expected an unanalyzed function: " + name);
-            println("REA_PROJECT_SEED " + name + " " + entry);
+            println("MAGNT_PROJECT_SEED " + name + " " + entry);
         }
     }
 }
