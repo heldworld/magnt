@@ -1037,7 +1037,7 @@ it("binds provider build reuse to the current run while keeping standalone dispa
   const appleSelected =
     "needs.changes.outputs.apple == 'true' && needs.build.outputs.apple_test_gate != 'false'";
   expect(appleCondition).toBe(
-    `(github.event_name != 'pull_request' || needs.changes.outputs.tier == 'full') && ${appleSelected}`,
+    `inputs.skip_mac != true && (github.event_name != 'pull_request' || needs.changes.outputs.tier == 'full') && ${appleSelected}`,
   );
   const windowsCondition = z.string().parse(jobs["windows-curated"]?.if);
   expect(windowsCondition).toBe(
@@ -1432,6 +1432,38 @@ it("matches Windows test coverage using the case-insensitive checkout path", asy
   });
 });
 
+it("lets a full qualification skip only the macOS lane when asked", async () => {
+  const { needs } = await requiredNeeds();
+  const outputs = { ...(await gateOutputs(await scopeFlags())), tier: "full" };
+  const gate = (
+    lanes: Record<string, string>,
+    options: { readonly skipMac?: boolean } = {},
+  ) =>
+    runRequiredGate(
+      {
+        ...Object.fromEntries(
+          needs.map((name) => [name, { result: lanes[name] ?? "success" }]),
+        ),
+        changes: { result: "success", outputs },
+      },
+      { event: "workflow_dispatch", ...options },
+    );
+  const withoutMac = { "apple-artifacts": "skipped" };
+  await expect(gate(withoutMac, { skipMac: true })).resolves.toMatchObject({
+    stdout: expect.stringContaining("macOS checks were skipped by request"),
+  });
+  await expect(gate(withoutMac)).rejects.toMatchObject({
+    stderr: expect.stringContaining("apple-artifacts"),
+  });
+  for (const [lane, result] of [
+    ["windows-curated", "skipped"],
+    ["package-e2e", "failure"],
+  ] as const)
+    await expect(
+      gate({ ...withoutMac, [lane]: result }, { skipMac: true }),
+    ).rejects.toMatchObject({ stderr: expect.stringContaining(lane) });
+});
+
 it("rejects incomplete or malformed classification even when available jobs succeeded", async () => {
   const flags = await scopeFlags();
   const valid = await gateOutputs();
@@ -1821,6 +1853,7 @@ it("binds each canonical lane to its explicit fast and full workflow jobs", asyn
       ] as const) {
         const context = {
           github: { event_name: "push" },
+          inputs: {},
           needs: {
             changes: { result: "success", outputs },
             build: { outputs: { windows_curated: outputs.package } },
@@ -1838,6 +1871,10 @@ it("binds each canonical lane to its explicit fast and full workflow jobs", asyn
           }),
           `${scope}: ${name} (${scenario}, pull request)`,
         ).toBe(admitted && (name !== "apple-artifacts" || scenario === "full"));
+        expect(
+          conditionValue(condition, { ...context, inputs: { skip_mac: true } }),
+          `${scope}: ${name} (${scenario}, without Mac)`,
+        ).toBe(admitted && name !== "apple-artifacts");
       }
     }
   }

@@ -20,6 +20,11 @@ on:
         required: false
         type: boolean
         default: false
+      skip_mac:
+        description: Leave out every macOS job. Only the release workflow passes it.
+        required: false
+        type: boolean
+        default: false
     secrets:
       TURBO_TOKEN:
         description: Remote cache token. Only trusted release qualification passes it.
@@ -216,6 +221,7 @@ jobs:
           BASELINE_REASON: ${{ steps.baseline.outputs.reason }}
           HEAD_SHA: ${{ inputs.source_sha || github.event.pull_request.head.sha || github.sha }}
           CI_SKIP_FULL: ${{ steps.qualification.outputs.run_full == 'false' }}
+          CI_SKIP_MAC: ${{ inputs.skip_mac == true }}
           CI_PUSH_WARM_ONLY: ${{ github.event_name == 'push' && inputs.source_sha == '' && vars.MAGNT_CI_FULL_ON_PUSH != 'true' }}
           CI_SCHEDULE_FAST: ${{ github.event_name == 'schedule' && inputs.source_sha == '' && github.event.schedule == '23 1,5,7,11,13,17,19,23 * * *' }}
         run: node scripts/ci/plan.mjs
@@ -1134,7 +1140,7 @@ jobs:
   apple-artifacts:
     name: Real Apple artifact CLI/MCP E2E (${{ matrix.suite }})
     needs: [changes, static, build]
-    if: (github.event_name != 'pull_request' || needs.changes.outputs.tier == 'full') && needs.changes.outputs.apple == 'true' && needs.build.outputs.apple_test_gate != 'false'
+    if: inputs.skip_mac != true && (github.event_name != 'pull_request' || needs.changes.outputs.tier == 'full') && needs.changes.outputs.apple == 'true' && needs.build.outputs.apple_test_gate != 'false'
     strategy:
       fail-fast: false
       matrix:
@@ -1692,6 +1698,7 @@ jobs:
     uses: ./.github/workflows/real-android-metadata.yml
     with:
       verify_x64: ${{ needs.changes.outputs.android_cli_mcp == 'true' }}
+      skip_mac: ${{ inputs.skip_mac == true }}
 
   website:
     needs: [changes, static]
@@ -1767,6 +1774,7 @@ jobs:
         id: gate
         env:
           CI_JOBS: ${{ toJSON(needs) }}
+          CI_SKIP_MAC: ${{ inputs.skip_mac == true }}
           CI_QUALIFICATION_DIRECTORY: .cache/ci-qualification
         run: node scripts/ci/required.mjs
       - name: Upload qualification or fast-sweep receipt artifact

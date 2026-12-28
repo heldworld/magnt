@@ -70,7 +70,15 @@ export const gateOutputs = async (
 
 export const runRequiredGate = (
   jobs: Readonly<Record<string, unknown>>,
-  { event, cwd }: { readonly event?: string; readonly cwd?: string } = {},
+  {
+    event,
+    cwd,
+    skipMac = false,
+  }: {
+    readonly event?: string;
+    readonly cwd?: string;
+    readonly skipMac?: boolean;
+  } = {},
 ) =>
   executeWorkflowFixture(
     process.execPath,
@@ -81,6 +89,7 @@ export const runRequiredGate = (
         ...(event === undefined ? {} : { GITHUB_EVENT_NAME: event }),
         CI_JOBS: JSON.stringify(jobs),
         CI_QUALIFICATION_DIRECTORY: "",
+        CI_SKIP_MAC: String(skipMac),
       }),
     },
   );

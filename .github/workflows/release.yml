@@ -2,6 +2,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      skip_mac:
+        description: Publish without the macOS checks, for when GitHub has no free Mac runners
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -62,6 +67,7 @@ jobs:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
     with:
       source_sha: ${{ github.sha }}
+      skip_mac: ${{ inputs.skip_mac }}
       remote_cache_write: true
 
   rehearsal:

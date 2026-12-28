@@ -79,7 +79,16 @@ describe("release configuration", () => {
         { needs?: string | string[]; permissions: unknown; steps?: unknown }
       >;
     };
-    expect(workflow.on).toEqual({ workflow_dispatch: null });
+    expect(workflow.on).toEqual({
+      workflow_dispatch: {
+        inputs: {
+          skip_mac: expect.objectContaining({
+            type: "boolean",
+            default: false,
+          }),
+        },
+      },
+    });
     expect(workflow.jobs["rehearsal"]?.needs).toBe("qualification");
     expect(workflow.jobs["publish"]).toMatchObject({
       needs: ["version", "rehearsal"],

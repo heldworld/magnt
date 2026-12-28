@@ -11,6 +11,7 @@ const plan = planChanges(
   {
     event: process.env.GITHUB_EVENT_NAME,
     full: process.env.CI_FULL === "true",
+    skipMac: process.env.CI_SKIP_MAC === "true",
     skipFull: process.env.CI_SKIP_FULL === "true",
     pushWarmOnly: process.env.CI_PUSH_WARM_ONLY === "true",
     scheduleFast: process.env.CI_SCHEDULE_FAST === "true",

@@ -18,6 +18,10 @@ on:
   workflow_call:
     inputs:
       verify_x64: *verify-x64
+      skip_mac:
+        description: Leave out the macOS job
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -177,7 +181,7 @@ jobs:
   android-metadata-macos:
     needs: windows-native
     if: >-
-      ${{ !cancelled() && (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full')) && (!inputs.verify_additional_x64 || inputs.verify_arm || inputs.verify_x64) }}
+      ${{ !cancelled() && inputs.skip_mac != true && (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full')) && (!inputs.verify_additional_x64 || inputs.verify_arm || inputs.verify_x64) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ ((inputs.verify_arm && matrix.architecture == 'arm64') || (inputs.verify_x64 && matrix.architecture == 'x64')) && 30 || 10 }}
     strategy:

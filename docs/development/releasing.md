@@ -44,6 +44,11 @@ workflow** on the default branch, or run:
 gh workflow run release.yml --ref main
 ```
 
+If GitHub has no free Mac runners, select **Publish without the macOS checks** or
+add `-f skip_mac=true`. Every other check stays required, and the package does not
+change: it is always built on Linux. That version is then published untested on
+macOS.
+
 The workflow:
 
 1. Reads the version from `package.json`. It stops if the tag `magnt-VERSION`
