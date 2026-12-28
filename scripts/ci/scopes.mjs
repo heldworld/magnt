@@ -451,6 +451,7 @@ const PATH_SCOPES = {
     ".github/actions/prepare-release-package/**",
     "scripts/ci/verified-package.mjs",
     "scripts/ci/qualified-package-envelope.mjs",
+    "scripts/release-changelog.mjs",
     "scripts/verify-release-artifact.mjs",
     "scripts/lib/release-package-canary.mjs",
     VERIFIER_MCP_OWNER,

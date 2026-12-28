@@ -811,6 +811,7 @@ const createBunUpdateFixture = async (
   root: string,
   installOutputBytes: number,
   installExitCode: number,
+  releasesUrl: string,
 ) => {
   const globalDirectory = join(root, "bun", "install", "global");
   const packageRoot = join(
@@ -839,7 +840,7 @@ const createBunUpdateFixture = async (
       'import { appendFileSync, writeFileSync } from "node:fs";',
       "const args = process.argv.slice(2);",
       `appendFileSync(${JSON.stringify(logPath)}, JSON.stringify({ args, cwd: process.cwd(), globalDirectory: process.env.BUN_INSTALL_GLOBAL_DIR }) + "\\n");`,
-      `if (JSON.stringify(args) === ${JSON.stringify(JSON.stringify(["add", "--global", "--ignore-scripts", releasePackageUrl("3.3.0")]))}) process.stderr.write('x'.repeat(${installOutputBytes}), () => { ${installExitCode === 0 ? `writeFileSync(${JSON.stringify(versionPath)}, "3.3.0");` : "process.exitCode = 2;"} });`,
+      `if (JSON.stringify(args) === ${JSON.stringify(JSON.stringify(["add", "--global", "--ignore-scripts", releasePackageUrl("3.3.0", releasesUrl)]))}) process.stderr.write('x'.repeat(${installOutputBytes}), () => { ${installExitCode === 0 ? `writeFileSync(${JSON.stringify(versionPath)}, "3.3.0");` : "process.exitCode = 2;"} });`,
       "else process.exitCode = 2;",
       "",
     ].join("\n"),
@@ -881,6 +882,7 @@ describe("Bun global installation update", () => {
         root,
         installOutputBytes,
         installExitCode,
+        releases.url,
       );
       const pathKey =
         Object.keys(process.env).find((key) => key.toUpperCase() === "PATH") ??
@@ -929,7 +931,7 @@ describe("Bun global installation update", () => {
             "add",
             "--global",
             "--ignore-scripts",
-            releasePackageUrl("3.3.0"),
+            releasePackageUrl("3.3.0", releases.url),
           ],
         });
       expect(invocations).toEqual([
@@ -938,7 +940,7 @@ describe("Bun global installation update", () => {
             "add",
             "--global",
             "--ignore-scripts",
-            releasePackageUrl("3.3.0"),
+            releasePackageUrl("3.3.0", releases.url),
           ],
           cwd: globalDirectory,
           globalDirectory,

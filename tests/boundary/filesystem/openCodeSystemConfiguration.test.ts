@@ -396,7 +396,7 @@ const deny = (resource: string, effect = "deny") => ({
 
 it.each([
   ["a policy", { policies: [deny("magnt")] }],
-  ["a wildcard", { policies: [deny("r?a*")] }],
+  ["a wildcard", { policies: [deny("m?gnt*")] }],
   ["an experimental policy", { experimental: { policies: [deny("*")] } }],
   [
     "a prefixed integration policy",
@@ -437,7 +437,7 @@ it.each([
   expect(await status()).toMatchObject({ state: "aligned" });
 });
 
-it.each(["re*", "r?a"])(
+it.each(["ma*", "m?gnt"])(
   "applies a matching OpenCode policy for %s",
   async (pattern) => {
     const { status } = await layers({
@@ -770,7 +770,7 @@ it.each(["win32", "linux"] as const)(
   "matches OpenCode server policy case on %s",
   async (targetPlatform) => {
     const { status } = await layers({
-      "opencode.json": JSON.stringify({ policies: [deny("magnt")] }),
+      "opencode.json": JSON.stringify({ policies: [deny("MAGNT")] }),
     });
     const reported = await status(targetPlatform);
     expect(reported?.remediation?.includes("denies mcp.use") ?? false).toBe(

@@ -33,7 +33,7 @@ import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 const HOME = "/home/ada";
 const SETTINGS = ".config/notes/settings.ini";
 const VARIABLE = "MAGNT_NOTES_CONFIG_NOTES_SETTINGS_INI";
-const HANDLE = "rea-notes-config-notes-settings-ini";
+const HANDLE = "magnt-notes-config-notes-settings-ini";
 const FAKE_KEY_BODY =
   "Zm9yLXRlc3RzLW9ubHktbm90LWEta2V5LXRoaXMtaXMtbWFkZS11cC1ieS1yZWEtdGVzdHMtMDAwMDAwMDAwMDAwMDAwMDAw";
 const KEY_INI = `[KeeShare]\nOwn="<?xml version=\\"1.0\\"?><KeeShare><PrivateKey>MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQ${FAKE_KEY_BODY}</PrivateKey></KeeShare>"\n`;
@@ -206,7 +206,7 @@ it("reports the published bundle and completed handle if a later withheld file c
   const secrets = join(config, "magnt", "build-secrets");
   await mkdir(secrets, { recursive: true, mode: 0o700 });
   await writeFile(
-    join(secrets, "rea-notes-config-notes-second-ini"),
+    join(secrets, "magnt-notes-config-notes-second-ini"),
     "YW5vdGhlci12YWx1ZQ==",
     { mode: 0o600 },
   );
@@ -249,7 +249,7 @@ it("reports the published bundle and completed handle if a later withheld file c
       },
     });
     const facts = JSON.stringify(error);
-    expect(facts).toContain("rea-notes-config-notes-second-ini-2");
+    expect(facts).toContain("magnt-notes-config-notes-second-ini-2");
     expect(facts).not.toContain(secondContent);
     expect(await readdir(directory)).not.toEqual([]);
   } finally {

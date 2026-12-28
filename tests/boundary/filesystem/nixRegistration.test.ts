@@ -78,7 +78,7 @@ const installRea = (version: string, bin = "magnt") => {
   );
   return script;
 };
-it.each([app, app + "-agents", prerelease, prerelease + "-agents"])(
+it.each([app, prerelease])(
   "recognizes a collected magnt launcher %s",
   (script) => {
     expect(removedReaInstallation(node, script, "linux")).toBe("nix");
@@ -166,7 +166,7 @@ it("follows a relative launcher link from its real directory", () => {
   });
 });
 
-it.each(["magnt", "magnt"])(
+it.each(["magnt"])(
   "follows a directory link to the selected profile's %s",
   (bin) => {
     const root = "/profiles/example";

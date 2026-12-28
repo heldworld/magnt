@@ -61,9 +61,7 @@ let
 in
 check ''
   test ! -e ${disabled}/home-path/bin/magnt
-  test ! -e ${disabled}/home-path/bin/magnt
   test ${alternate}/home-path/bin/magnt -ef ${other}/bin/magnt
-  test ! -e ${alternate}/home-path/bin/magnt
   test -x ${enabled}/activate
   for name in magnt; do
     test ${enabled}/home-path/bin/"$name" -ef ${selected}/bin/"$name"

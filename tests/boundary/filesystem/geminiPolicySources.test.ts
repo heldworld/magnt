@@ -190,15 +190,15 @@ it.each([
     user: { allowed: ["magnt", "other"] },
   },
   {
-    system: { allowed: ["magnt", "other"] },
+    system: { allowed: ["MAGNT", "other"] },
     defaults: { allowed: ["magnt", "other"] },
   },
   {
     system: { allowed: ["magnt", "other"] },
-    defaults: { allowed: ["magnt", "other"] },
+    defaults: { allowed: ["MAGNT", "other"] },
   },
-  { system: { allowed: [" magnt "] }, defaults: {} },
-  { system: { excluded: [" magnt "] }, defaults: {}, block: "mcp.excluded" },
+  { system: { allowed: [" MAGNT "] }, defaults: {} },
+  { system: { excluded: [" MAGNT "] }, defaults: {}, block: "mcp.excluded" },
 ])(
   "combines normalized names across system $system, default $defaults and user $user policy",
   async ({ system, defaults, user, block }) => {

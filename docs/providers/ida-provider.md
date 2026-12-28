@@ -100,7 +100,7 @@ Replace the registration yourself with one of the supported profiles:
 - the native plugin below, to keep analyzing the database already open in the
   IDA GUI; or
 - an ida-pro-mcp 2.x database supervisor in
-  [headless mode](#give-rea-a-target-for-headless-analysis), where magnt opens and
+  [headless mode](#give-magnt-a-target-for-headless-analysis), where magnt opens and
   closes its own private copy of the input instead of the GUI database.
 
 Migrating to the native plugin replaces the upstream server; changing

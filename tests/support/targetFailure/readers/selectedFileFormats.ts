@@ -531,10 +531,10 @@ export default targetFailureReaders([
         bytes: certificatePaddingCutShort,
         facts: {
           format: "pe-certificate-table",
-          offset: 870,
+          offset: 876,
           field: "WIN_CERTIFICATE alignment padding",
-          available_bytes: 1,
-          required_bytes: 2,
+          available_bytes: 3,
+          required_bytes: 4,
         },
         identity: true,
       },

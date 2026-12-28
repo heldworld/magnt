@@ -43,7 +43,7 @@ before retrying, restarting or repairing. For a target failure, use the
 [reported failure kind and retry class](references/connection-and-recovery.md#target-failures).
 
 Choose the installation owner before repairing registration. Plugin installs use
-[plugin recovery](references/connection-and-recovery.md#rea-installed-as-a-client-plugin);
+[plugin recovery](references/connection-and-recovery.md#magnt-installed-as-a-client-plugin);
 only setup-owned registrations use the guide's
 [registration repair plan](references/connection-and-recovery.md#repair-registration-when-needed).
 A plugin-only doctor result of `missing` does not call for `magnt setup`.

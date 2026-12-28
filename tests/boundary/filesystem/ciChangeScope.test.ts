@@ -3110,10 +3110,6 @@ it.each([
     ".github/actions/example/nested/action.yaml",
   ),
   [
-    ".github/actions/publish-mcp/registry-state.mjs",
-    { workflows: false, code: true, runtime: true, package: true },
-  ],
-  [
     ".github/actionlint.yml",
     { workflows: true, code: false, runtime: false, package: false },
   ],

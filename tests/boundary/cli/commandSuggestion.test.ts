@@ -3,8 +3,8 @@ import { suggestCommand } from "../../../src/cli/commandSuggestion.js";
 
 it("keeps the first suggestion on tied scores across match kinds", () => {
   const prefix = "rea" + "x".repeat(101);
-  expect(suggestCommand("rea", ["xrea", prefix])).toBe("xrea");
-  expect(suggestCommand("rea", [prefix, "xrea"])).toBe(prefix);
+  expect(suggestCommand("REA", ["xrea", prefix])).toBe("xrea");
+  expect(suggestCommand("REA", [prefix, "xrea"])).toBe(prefix);
   expect(suggestCommand("rea", ["rex", "red"])).toBe("rex");
 });
 

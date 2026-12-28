@@ -295,7 +295,7 @@ single-command inspections.
 Use MCP when the task needs retained Evidence pages, a live provider session,
 or several related tool calls. A setup-created MCP registration persists after
 the client session ends; stopping the session does not remove the registration.
-For opt-in Claude Code use, follow the [project/profile instructions](#limit-rea-to-one-project-or-agent-profile)
+For opt-in Claude Code use, follow the [project/profile instructions](#limit-magnt-to-one-project-or-agent-profile)
 and remove the scoped entry explicitly afterward. Other clients have their
 own registration and removal steps; magnt does not promise automatic temporary
 attachment and configuration restoration across clients.

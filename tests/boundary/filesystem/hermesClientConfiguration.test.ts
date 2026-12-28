@@ -610,7 +610,7 @@ describe("Hermes YAML shape diagnostics", () => {
       "!!set {magnt: null}",
       `!!omap [{magnt: ${ownedYamlInline}}]`,
       "!!timestamp 2001-12-15",
-      "!!binary cmVh",
+      "!!binary bWFnbnQ=",
     ]
       .flatMap((value) => [
         {

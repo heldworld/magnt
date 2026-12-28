@@ -112,8 +112,8 @@ try {
     "envs/grafana-example/Dockerfile",
     "envs/grafana-example/env.toml",
     "envs/grafana-example/evidence.json",
-    "envs/grafana-example/manifest.json",
     "envs/grafana-example/magnt.tgz",
+    "envs/grafana-example/manifest.json",
     "tasks/smoke.json",
   ]);
   const shipped = JSON.parse(

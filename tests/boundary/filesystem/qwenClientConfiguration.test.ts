@@ -385,14 +385,14 @@ describe("Qwen Code effective settings", () => {
   it("applies a lower-layer MCP exclusion even when a higher layer defines the server", async () => {
     const { client, defaults, status, write } = await qwenSettings(true);
     await write(defaults, {
-      mcp: { excluded: ["r.a", "r?b"] },
+      mcp: { excluded: ["m.gnt", "m?gnb"] },
     });
     await write(client.configPath, {
       mcpServers: { magnt: { command: command[0], args: command.slice(1) } },
     });
     expect(await status()).toMatchObject({ state: "aligned" });
     await write(defaults, {
-      mcp: { excluded: ["r?a"] },
+      mcp: { excluded: ["m?gnt"] },
     });
     expect(await status()).toMatchObject({
       config_path: defaults,
@@ -404,17 +404,17 @@ describe("Qwen Code effective settings", () => {
   it.each([
     { user: { allowed: ["other"] }, rule: "mcp.allowed" },
     { user: { allowed: [] }, rule: "mcp.allowed" },
-    { user: { allowed: ["r.a", "magnt"] }, rule: "mcp.allowed" },
+    { user: { allowed: ["m.gnt", "MAGNT"] }, rule: "mcp.allowed" },
     {
       user: { allowed: ["other"], excluded: ["magnt"] },
       rule: "mcp.excluded",
     },
     { user: { allowed: ["magnt"], excluded: ["magnt"] }, rule: "mcp.excluded" },
     { user: { allowed: ["magnt"] } },
-    { user: { allowed: ["re*"] } },
+    { user: { allowed: ["ma*"] } },
     { user: { allowed: ["magnt"] }, defaults: { allowed: ["other"] } },
     { user: { allowed: ["magnt"] }, system: { allowed: [] } },
-    { user: { allowed: ["other"] }, workspace: { allowed: ["r?a"] } },
+    { user: { allowed: ["other"] }, workspace: { allowed: ["m?gnt"] } },
   ])(
     "applies the combined Qwen MCP lists: %j",
     async ({ user, defaults, system, workspace, rule }) => {

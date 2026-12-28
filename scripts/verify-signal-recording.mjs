@@ -137,7 +137,7 @@ const assertDecodeCliEvidence = async (input, evidence) => {
   );
 };
 
-const source = uartRecording(Buffer.from("magnt"));
+const source = uartRecording(Buffer.from("REA"));
 let cases = 0;
 const discoveryMeasurements = [];
 

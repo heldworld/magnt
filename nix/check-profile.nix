@@ -41,11 +41,9 @@ runCommand "rea-profile-check" { nativeBuildInputs = [ jq ]; } ''
   setupEditors() {
     env -i HOME="$HOME" PATH=/no-ambient-tools "$1" setup --client codex --client cursor --skill=false --yes --json
   }
-  ln -s "$editorCli" .local/bin/magnt
   ln -s magnt .local/bin/selected
   setupEditors "$HOME/.local/bin/selected" > editors.json
   unlink .local/bin/selected
-  unlink .local/bin/magnt
   unlink .local/bin/magnt
   jq -e '.status == "ready"' editors.json
   cp .codex/config.toml before.toml

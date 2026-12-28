@@ -20,7 +20,6 @@ let
       --replace-fail "${nodejs}/bin" "${nextNode}/bin"
     chmod +x "$root/scripts/magnt.mjs"
     ln -s "$root/scripts/magnt.mjs" "$out/bin/magnt"
-    ln -s "$root/scripts/magnt.mjs" "$out/bin/magnt"
   '';
 in
 {

@@ -705,8 +705,8 @@ describe("platform-aware client config paths", () => {
 
 describe("client registration command ownership", () => {
   it.skipIf(process.platform === "win32").each([
-    ["magnt", "magnt"],
-    ["magnt", "magnt"],
+    ["magnt", "magnt-alias"],
+    ["magnt-alias", "magnt"],
   ])(
     "recognizes %s through its %s launcher alias",
     async (registered, current) => {
@@ -735,9 +735,9 @@ describe("client registration command ownership", () => {
       await writeFile(owned, "// owned\n");
       await writeFile(foreign, "// foreign\n");
       await symlink(owned, join(root, "magnt"));
-      await symlink(foreign, join(root, "magnt"));
+      await symlink(foreign, join(root, "magnt-foreign"));
       await symlink(join(root, "missing.mjs"), join(root, "missing"));
-      for (const candidate of ["magnt", "missing"]) {
+      for (const candidate of ["magnt-foreign", "missing"]) {
         const command = [join(root, candidate), "mcp"];
         expect(
           classifyClientRegistrationCommand(command, join(root, "magnt")),

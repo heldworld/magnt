@@ -337,8 +337,8 @@ cliTest.skipIf(process.platform === "win32")(
 );
 
 cliTest.skipIf(process.platform === "win32").for([
-  ["magnt", "magnt"],
-  ["magnt", "magnt"],
+  ["magnt", "magnt-alias"],
+  ["magnt-alias", "magnt"],
 ] as const)(
   "recognizes setup through %s when doctor and uninstall use %s",
   async ([registered, alternate], { processes }) => {
