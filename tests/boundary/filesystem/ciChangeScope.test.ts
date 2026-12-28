@@ -109,6 +109,7 @@ async function runPlanScript(
     event = "pull_request",
     full = false,
     skipFull = false,
+    skipMac = false,
     commentMerge = "",
     summaryPath = "",
   } = {},
@@ -130,6 +131,7 @@ async function runPlanScript(
         GITHUB_EVENT_NAME: event,
         CI_FULL: String(full),
         CI_SKIP_FULL: String(skipFull),
+        CI_SKIP_MAC: String(skipMac),
         GITHUB_OUTPUT: output,
         GITHUB_STEP_SUMMARY: summaryPath,
       },
@@ -137,6 +139,23 @@ async function runPlanScript(
   );
   return z.record(z.string(), z.unknown()).parse(JSON.parse(result.stdout));
 }
+
+it("leaves only the macOS hosts out of a full plan without Mac", async () => {
+  const { directory, base } = await fixture();
+  const event = "workflow_dispatch";
+  const complete = await runPlanScript(directory, base, base, { event });
+  const { matrix, ...rest } = await runPlanScript(directory, base, base, {
+    event,
+    skipMac: true,
+  });
+  expect(matrix).toEqual({
+    include: [
+      { os: "ubuntu-latest", platform: "linux", architecture: "x64" },
+      { os: "ubuntu-24.04-arm", platform: "linux", architecture: "arm64" },
+    ],
+  });
+  expect(complete).toMatchObject({ ...rest, tier: "full" });
+});
 
 it("plans documentation changes before npm install", async () => {
   const { directory, base } = await fixture();

@@ -482,9 +482,9 @@ export function planChanges(request, repository) {
   selected.runtime ||= selected.package;
   const linux = { os: "ubuntu-latest", platform: "linux", architecture: "x64" };
   const macos = [];
-  if (event !== "pull_request" || tier === "full")
+  if (!request.skipMac && (event !== "pull_request" || tier === "full"))
     macos.push({ os: "macos-15", platform: "darwin", architecture: "arm64" });
-  if (tier === "full")
+  if (!request.skipMac && tier === "full")
     macos.push({
       os: "macos-15-intel",
       platform: "darwin",

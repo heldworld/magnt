@@ -73,8 +73,9 @@ if (!warm)
   for (const scope of selectedScopes) {
     if (
       scope === "apple" &&
-      outputs.tier === "fast" &&
-      process.env.GITHUB_EVENT_NAME === "pull_request"
+      (process.env.CI_SKIP_MAC === "true" ||
+        (outputs.tier === "fast" &&
+          process.env.GITHUB_EVENT_NAME === "pull_request"))
     )
       continue;
     required.push(
@@ -153,6 +154,8 @@ if (pendingWindowsTests) {
     );
 }
 console.log("Every selected CI lane passed");
+if (process.env.CI_SKIP_MAC === "true")
+  console.log("The macOS checks were skipped by request");
 if (reused)
   console.log(
     `Qualification reused from run ${outputs.qualification_run_id}; no fresh provider observation`,
