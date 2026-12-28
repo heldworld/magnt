@@ -1034,8 +1034,10 @@ it("binds provider build reuse to the current run while keeping standalone dispa
     "node scripts/ci/portable-build-cache.mjs snapshot .cache/ci-build-plan.json",
   );
   const appleCondition = z.string().parse(jobs["apple-artifacts"]?.if);
+  const appleSelected =
+    "needs.changes.outputs.apple == 'true' && needs.build.outputs.apple_test_gate != 'false'";
   expect(appleCondition).toBe(
-    "needs.changes.outputs.apple == 'true' && needs.build.outputs.apple_test_gate != 'false'",
+    `(github.event_name != 'pull_request' || needs.changes.outputs.tier == 'full') && ${appleSelected}`,
   );
   const windowsCondition = z.string().parse(jobs["windows-curated"]?.if);
   expect(windowsCondition).toBe(
@@ -1047,7 +1049,7 @@ it("binds provider build reuse to the current run while keeping standalone dispa
     windows_test_selection: "${{ steps.windows-tests.outputs.selection }}",
     windows_curated: `\${{ needs.changes.outputs.package == 'true' || ${windowsCacheCondition} }}`,
   });
-  const appleCacheCondition = appleCondition.replace(
+  const appleCacheCondition = appleSelected.replace(
     "needs.build.outputs.apple_test_gate",
     "steps.apple-tests.outputs.apple",
   );
@@ -1551,29 +1553,17 @@ it("runs a selected PR subset in planner-owned groups and still gates it", async
     );
   const ran = { build: "success", "test-shard": "success" };
   const applePlan = { apple: "true", confirm_apple_tests: "true" };
-  const portableBuild = {
-    result: "success",
-    outputs: { apple_test_gate: "false" },
-  };
   const skippedApple = { ...ran, "apple-artifacts": "skipped" };
-  await expect(
-    gate(applePlan, { ...skippedApple, build: portableBuild }),
-  ).resolves.toMatchObject({ stderr: "" });
-  for (const build of [
-    "success",
-    { result: "success", outputs: { apple_test_gate: "true" } },
-    { result: "success", outputs: { apple_test_gate: "invalid" } },
-  ])
+  for (const plan of [applePlan, { apple: "true" }])
+    await expect(gate(plan, skippedApple)).resolves.toMatchObject({
+      stderr: "",
+    });
+  for (const result of ["failure", "cancelled"])
     await expect(
-      gate(applePlan, { ...skippedApple, build }),
+      gate(applePlan, { ...ran, "apple-artifacts": result }),
     ).rejects.toMatchObject({
       stderr: expect.stringContaining("apple-artifacts"),
     });
-  await expect(
-    gate({ apple: "true" }, { ...skippedApple, build: portableBuild }),
-  ).rejects.toMatchObject({
-    stderr: expect.stringContaining("apple-artifacts"),
-  });
   await expect(gate({}, ran)).resolves.toMatchObject({ stderr: "" });
   for (const name of ["test-shard", "build", "test"])
     await expect(gate({}, { ...ran, [name]: "skipped" })).rejects.toMatchObject(
@@ -1586,7 +1576,7 @@ it("runs a selected PR subset in planner-owned groups and still gates it", async
   await expect(
     gate(
       { ...applePlan, test_mode: "full" },
-      { ...broad, build: portableBuild, "test-shard-broad": "success" },
+      { ...broad, "test-shard-broad": "success" },
     ),
   ).resolves.toMatchObject({ stderr: "" });
   await expect(
@@ -1830,6 +1820,7 @@ it("binds each canonical lane to its explicit fast and full workflow jobs", asyn
         ["full", full, required.full.includes(name)],
       ] as const) {
         const context = {
+          github: { event_name: "push" },
           needs: {
             changes: { result: "success", outputs },
             build: { outputs: { windows_curated: outputs.package } },
@@ -1840,6 +1831,13 @@ it("binds each canonical lane to its explicit fast and full workflow jobs", asyn
           conditionValue(condition, context),
           `${scope}: ${name} (${scenario})`,
         ).toBe(admitted);
+        expect(
+          conditionValue(condition, {
+            ...context,
+            github: { event_name: "pull_request" },
+          }),
+          `${scope}: ${name} (${scenario}, pull request)`,
+        ).toBe(admitted && (name !== "apple-artifacts" || scenario === "full"));
       }
     }
   }

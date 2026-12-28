@@ -1134,7 +1134,7 @@ jobs:
   apple-artifacts:
     name: Real Apple artifact CLI/MCP E2E (${{ matrix.suite }})
     needs: [changes, static, build]
-    if: needs.changes.outputs.apple == 'true' && needs.build.outputs.apple_test_gate != 'false'
+    if: (github.event_name != 'pull_request' || needs.changes.outputs.tier == 'full') && needs.changes.outputs.apple == 'true' && needs.build.outputs.apple_test_gate != 'false'
     strategy:
       fail-fast: false
       matrix:

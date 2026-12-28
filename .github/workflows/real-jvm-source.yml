@@ -75,8 +75,6 @@ jobs:
               jdk: JAVA_HOME_21_X64,
               java: arm64,
             }
-          - { os: macos-15, node: arm64, jdk: JAVA_HOME_21_arm64, java: arm64 }
-          - { os: macos-15-intel, node: x64, jdk: JAVA_HOME_21_X64, java: x64 }
           - { os: windows-2025, node: x64, jdk: JAVA_HOME_21_X64, java: x64 }
           - {
               os: windows-11-arm,
@@ -86,16 +84,16 @@ jobs:
             }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
-    defaults:
+    defaults: &source-defaults
       run:
         shell: bash
-    env:
+    env: &source-env
       EXPECTED_ARCH: ${{ matrix.node }}
       JDK_ARCH: ${{ matrix.java }}
       JDK_VARIABLE: ${{ matrix.jdk }}
       TURBO_TOKEN: ""
       TURBO_CACHE: local:rw
-    steps:
+    steps: &source-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -151,3 +149,19 @@ jobs:
           echo "MAGNT_VINEFLOWER_COMMAND=$launcher" >> "$GITHUB_ENV"
       - name: Verify local source export with both public adapters
         run: npm run verify:jvm
+
+  source-macos:
+    name: Vineflower CLI and MCP (${{ matrix.os }})
+    if: >-
+      ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, node: arm64, jdk: JAVA_HOME_21_arm64, java: arm64 }
+          - { os: macos-15-intel, node: x64, jdk: JAVA_HOME_21_X64, java: x64 }
+    defaults: *source-defaults
+    env: *source-env
+    steps: *source-steps

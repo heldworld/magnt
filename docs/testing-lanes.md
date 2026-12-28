@@ -888,9 +888,14 @@ CI checks the pinned Node.js runtime on native hosted runners:
 | -------------- | ------------------ | --------------------------------------------------------------------------------- |
 | Linux x64      | `ubuntu-latest`    | Installed package and real Node Inspector CLI/MCP                                 |
 | Linux arm64    | `ubuntu-24.04-arm` | Installed package and real Node Inspector CLI/MCP                                 |
-| macOS 15 arm64 | `macos-15`         | Installed package and real Node Inspector CLI/MCP                                 |
+| macOS 15 arm64 | `macos-15`         | Installed package and real Node Inspector CLI/MCP in full qualification           |
 | macOS 15 x64   | `macos-15-intel`   | Installed package and real Node Inspector CLI/MCP in full qualification           |
 | Windows x64    | `windows-latest`   | Installed package, real Node Inspector, curated capabilities, and native controls |
+
+macOS jobs do not run on ordinary pull requests, so a shortage of macOS runners
+cannot fail one. Add `ci:full` to run them on a pull request; the label takes effect
+in the JVM workflows at the next push. Scheduled and manual full qualification
+always include macOS, except the JVM workflows, which you start by hand.
 
 Package verification records the actual platform, architecture and Node.js
 version. Apple artifacts and real providers run in their own lanes. For

@@ -3270,8 +3270,10 @@ it("keeps macOS x64 package verification only for full qualification", async () 
       (await classifyPaths(["src/windows/Example.ts"], event, full)).matrix,
     ).include;
   const pullRequest = await hosts("pull_request", false);
-  expect(pullRequest).toHaveLength(3);
-  expect(pullRequest).not.toContainEqual(INTEL_HOST);
+  expect(pullRequest).toHaveLength(2);
+  expect(pullRequest).not.toContainEqual(
+    expect.objectContaining({ platform: "darwin" }),
+  );
   expect(await hosts("pull_request", true)).toContainEqual(INTEL_HOST);
   expect(await hosts("push", false)).not.toContainEqual(INTEL_HOST);
   for (const event of ["schedule", "workflow_dispatch"])
@@ -3575,7 +3577,6 @@ it.each([
     include: [
       { os: "ubuntu-latest", platform: "linux", architecture: "x64" },
       { os: "ubuntu-24.04-arm", platform: "linux", architecture: "arm64" },
-      { os: "macos-15", platform: "darwin", architecture: "arm64" },
     ],
   });
 });

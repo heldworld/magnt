@@ -74,10 +74,7 @@ if (!warm)
     if (
       scope === "apple" &&
       outputs.tier === "fast" &&
-      process.env.GITHUB_EVENT_NAME === "pull_request" &&
-      outputs.confirm_apple_tests === "true" &&
-      jobs.build?.result === "success" &&
-      jobs.build.outputs?.apple_test_gate === "false"
+      process.env.GITHUB_EVENT_NAME === "pull_request"
     )
       continue;
     required.push(
