@@ -180,18 +180,6 @@ Dokumentation zu verbessern. Die Entwicklungsumgebung und Prüfungen beschreibt
 Danke an alle, die magnt nutzen, Fehler melden, Builds testen und
 Fehlerbehebungen beitragen.
 
-## Haftungsausschluss
-
-Hinweise zur verantwortungsvollen Nutzung findest du in [DISCLAIMER.md](../../DISCLAIMER.md).
-
-Die Haltung des Projekts zu illegaler oder unbefugter Nutzung gilt für alle
-magnt-Versionen, Vertriebswege und Plattformen; jede Kopie behält ihre jeweils
-geltenden Lizenzen.
-
-magnt dient der rechtmäßigen Forschung, Bildung, Interoperabilität,
-Softwareerhaltung und Analyse von Software, die dir gehört oder die du mit
-entsprechender Genehmigung untersuchen darfst.
-
 ## Lizenz
 
 [MIT](../../LICENSE)

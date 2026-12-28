@@ -180,18 +180,6 @@ verification lanes ke liye [testing guide](../development/testing.md) dekhein.
 magnt use karne, bugs report karne, builds test karne aur fixes contribute karne
 wale sab logon ka shukriya.
 
-## Zimmedarana istemal
-
-Responsible-use guidance ke liye [DISCLAIMER.md](../../DISCLAIMER.md) dekhein.
-
-Ghair qanooni ya ghair ijazati istemal ke bare mein project ki position magnt ke
-tamam versions, distribution channels aur platforms par lagu hoti hai; har copy
-par uske applicable licenses barqarar rehte hain.
-
-magnt qanooni research, taleem, interoperability, software preservation aur aise
-software ke analysis ke liye hai jo aapka apna ho ya jise examine karne ki aapko
-ijazat ho.
-
 ## License
 
 [MIT](../../LICENSE)

@@ -185,18 +185,6 @@ lanes-നായി [testing guide](../development/testing.md) എന്നിവ
 magnt ഉപയോഗിക്കുന്നവർക്കും, bugs റിപ്പോർട്ട് ചെയ്യുന്നവർക്കും, builds
 പരിശോധിക്കുന്നവർക്കും, fixes സംഭാവന ചെയ്യുന്നവർക്കും നന്ദി.
 
-## നിരാകരണം
-
-ഉത്തരവാദിത്തത്തോടെ ഉപയോഗിക്കുന്നതിനുള്ള മാർഗനിർദ്ദേശങ്ങൾക്ക് [DISCLAIMER.md](../../DISCLAIMER.md) കാണുക.
-
-നിയമവിരുദ്ധമോ അനുമതിയില്ലാത്തതോ ആയ ഉപയോഗത്തെക്കുറിച്ചുള്ള project-ന്റെ നിലപാട്
-എല്ലാ magnt versions-നും distribution channels-നും platforms-നും ബാധകമാണ്; ഓരോ
-copy-യും അതിന് ബാധകമായ licenses നിലനിർത്തുന്നു.
-
-നിയമാനുസൃതമായ research, education, interoperability, software preservation,
-കൂടാതെ നിങ്ങൾക്ക് സ്വന്തമായതോ പരിശോധിക്കാൻ അനുമതിയുള്ളതോ ആയ software-ന്റെ
-analysis എന്നിവയ്ക്കാണ് magnt ഉദ്ദേശിച്ചിരിക്കുന്നത്.
-
 ## ലൈസൻസ്
 
 [MIT](../../LICENSE)

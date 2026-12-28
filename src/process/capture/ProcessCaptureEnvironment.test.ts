@@ -9,7 +9,7 @@ it("uses Windows environment identity for caller overrides and capture-owned val
     environment: {
       path: "caller-bin",
       term: "caller-terminal",
-      rea_process_run_id: "caller-token",
+      magnt_process_run_id: "caller-token",
     },
   });
   expect(

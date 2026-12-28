@@ -10,7 +10,7 @@ export const LEAF_CERTIFICATE = fromBase64(
 );
 export const LEAF_SHA256 =
   "9224e30fd7981ebeb903d2593075845316d5c4f546c2f3e4675c03ef3302ef88";
-export const LEAF_SUBJECT = "CN=magnt Test Signer\nO=magnt\nC=PT";
+export const LEAF_SUBJECT = "CN=REA Test Signer\nO=REA\nC=PT";
 export const LEAF_KEY_IDENTIFIER = Uint8Array.from(
   Buffer.from("eeee4ca425e9750d7ab95429abcc7c66a10869f8", "hex"),
 );

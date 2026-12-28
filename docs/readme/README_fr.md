@@ -184,19 +184,6 @@ vérification.
 Merci à toutes les personnes qui utilisent magnt, signalent des bugs, testent les
 builds et contribuent des correctifs.
 
-## Avertissement
-
-Consultez [DISCLAIMER.md](../../DISCLAIMER.md) pour les consignes d'utilisation
-responsable.
-
-La position du projet sur l'utilisation illégale ou non autorisée couvre toutes
-les versions, tous les canaux de distribution et toutes les plateformes de magnt ;
-chaque copie conserve les licences qui s'y appliquent.
-
-magnt est destiné à la recherche, à l'éducation, à l'interopérabilité, à la
-préservation logicielle et à l'analyse de logiciels que vous possédez ou êtes
-autorisé à examiner, dans le respect de la loi.
-
 ## Licence
 
 [MIT](../../LICENSE)

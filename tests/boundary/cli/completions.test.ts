@@ -767,35 +767,35 @@ magnt() { "$MAGNT_TEST_NODE" "$MAGNT_TEST_DISPATCHER" "$@"; }
 eval "$(magnt completions bash)" || exit
 COMP_WORDS=(magnt mcp "")
 COMP_CWORD=2
-_incur_complete_rea || exit
+_incur_complete_magnt || exit
 printf 'mcp=%s\\n' "\${COMPREPLY[*]}"
 COMP_WORDS=(magnt instructions --format "")
 COMP_CWORD=3
-_incur_complete_rea || exit
+_incur_complete_magnt || exit
 printf 'format=%s\\n' "\${COMPREPLY[*]}"
 COMP_LINE='magnt instructions --format=j'
 COMP_POINT=\${#COMP_LINE}
 COMP_WORDS=(magnt instructions --format = j)
 COMP_CWORD=4
-_incur_complete_rea magnt j = || exit
+_incur_complete_magnt magnt j = || exit
 printf 'inline=%s\\n' "\${COMPREPLY[*]}"
 COMP_LINE='magnt instructions --format='
 COMP_POINT=\${#COMP_LINE}
 COMP_WORDS=(magnt instructions --format =)
 COMP_CWORD=3
-_incur_complete_rea magnt '' --format || exit
+_incur_complete_magnt magnt '' --format || exit
 printf 'empty-inline=%s\\n' "\${COMPREPLY[*]}"
 COMP_LINE='magnt instructions --format = j'
 COMP_POINT=\${#COMP_LINE}
 COMP_WORDS=(magnt instructions --format = j)
 COMP_CWORD=4
-_incur_complete_rea magnt j = || exit
+_incur_complete_magnt magnt j = || exit
 printf 'separate-equals=%s\\n' "\${COMPREPLY[*]}"
 COMP_LINE='magnt mcp doctor --'
 COMP_POINT=\${#COMP_LINE}
 COMP_WORDS=(magnt mcp doctor --)
 COMP_CWORD=3
-_incur_complete_rea || exit
+_incur_complete_magnt || exit
 printf 'doctor=%s\\n' "\${COMPREPLY[*]}"
 `,
       ],
@@ -933,7 +933,7 @@ workspaceCliTest.skipIf(process.platform === "win32")(
         "-c",
         `${hook.stdout}
 $env.config.completions.external.enable = true
-$env.config.completions.external.completer = $_incur_complete_rea
+$env.config.completions.external.completer = $_incur_complete_magnt
 {
   path: ('magnt inspect-byte-entropy sam' | commandline complete),
   after_options: ('magnt inspect-byte-entropy -- sam' | commandline complete),

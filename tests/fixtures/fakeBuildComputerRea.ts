@@ -41,7 +41,7 @@ SELECTED = ".fake-selected"
 def output(capture, name):
     """The real CLI's output for the capture folder magnt names: of the selected capture, or the prepared one."""
     selected = os.path.exists(os.path.join(capture, SELECTED))
-    return os.environ[f"FAKE_MAGNT_SELECTED_{name}" if selected else f"FAKE_REA_{name}"]
+    return os.environ[f"FAKE_MAGNT_SELECTED_{name}" if selected else f"FAKE_MAGNT_{name}"]
 
 
 command, args = sys.argv[1], sys.argv[2:]

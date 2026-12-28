@@ -249,7 +249,7 @@ cliTest.skipIf(process.platform === "win32")(
             command_identity: "owned",
             state: "stale",
             remediation: expect.stringContaining(
-              `Run npx ${PRODUCT_IDENTITY.packageSpecifier} setup`,
+              `Run npx ${PRODUCT_IDENTITY.registrationPackageSpecifier} setup`,
             ),
           }),
         ]),

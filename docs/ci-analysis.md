@@ -84,7 +84,7 @@ execute the artifact, or ignore the failure to obtain a green job.
 To exercise the failure path, temporarily set `ARTIFACT_PATH` to
 `build/missing-artifact` without changing the demo build. Analysis must fail,
 `exit-code.txt` must be nonzero, and the available reports must still upload.
-To exercise unsupported input, set `ARTIFACT_PATH` to `build/rea-ci-demo/index.js`:
+To exercise unsupported input, set `ARTIFACT_PATH` to `build/magnt-ci-demo/index.js`:
 this operation accepts an application directory or ASAR, not a single source file.
 The retained JSON error has category `unsupported_target`; the step exits nonzero.
 Restore the correct path before using the example normally.

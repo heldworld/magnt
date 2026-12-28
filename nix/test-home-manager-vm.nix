@@ -86,7 +86,7 @@ let
     test "$(id -u)" != 0
     bin=/etc/profiles/per-user/managed/bin
     if test "$3" = removed; then
-      for name in magnt magnt; do
+      for name in magnt; do
         test ! -e "$bin/$name"
         test ! -L "$bin/$name"
         test "$(command -v "$name")" = "/run/current-system/sw/bin/$name"

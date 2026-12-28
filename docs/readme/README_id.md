@@ -177,18 +177,6 @@ untuk penyiapan pengembangan dan pemeriksaan, serta
 Terima kasih kepada semua orang yang menggunakan magnt, melaporkan bug, menguji
 build, dan menyumbangkan perbaikan.
 
-## Penafian
-
-Lihat [DISCLAIMER.md](../../DISCLAIMER.md) untuk panduan penggunaan yang bertanggung jawab.
-
-Sikap proyek terhadap penggunaan ilegal atau tanpa izin berlaku untuk semua versi,
-saluran distribusi, dan platform magnt; setiap salinan tetap terikat pada lisensi
-yang berlaku baginya.
-
-magnt ditujukan untuk penelitian, pendidikan, interoperabilitas, pelestarian
-perangkat lunak, dan analisis perangkat lunak yang Anda miliki atau diizinkan
-untuk Anda periksa, sesuai hukum.
-
 ## Lisensi
 
 [MIT](../../LICENSE)

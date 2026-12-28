@@ -52,7 +52,7 @@ describe("owned process-group cleanup discovery", () => {
   });
   it("preserves only named source entries in the Linux environment", () => {
     const environment = parseProcessEnvironment(
-      "=ignored\0REA_PROCESS_RUN_ID=earlier\0EMPTY=\0REA_PROCESS_RUN_ID=owned\0constructor=source\0__proto__=retained\0VALUE=a=b\0",
+      "=ignored\0MAGNT_PROCESS_RUN_ID=earlier\0EMPTY=\0MAGNT_PROCESS_RUN_ID=owned\0constructor=source\0__proto__=retained\0VALUE=a=b\0",
     );
     expect(environment).toEqual({
       MAGNT_PROCESS_RUN_ID: "owned",

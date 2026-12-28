@@ -1,7 +1,7 @@
 import { crc32, zstdCompressSync } from "node:zlib";
 
 export const zstandardWindowFrameFixture = (windowDescriptor: number) => {
-  const content = Buffer.from("magnt independent frame control\n");
+  const content = Buffer.from("REA independent frame control\n");
   const compressed = Buffer.from(
     "28b52ffd0090f1000052454120696e646570656e64656e74206672616d6520636f6e74726f6c0a",
     "hex",

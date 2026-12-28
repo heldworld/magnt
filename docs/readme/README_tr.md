@@ -177,16 +177,6 @@ doğrulama adımları için [test rehberine](../development/testing.md) bakın.
 magnt'yı kullanan, hata bildiren, sürümleri test eden ve düzeltmelere katkıda
 bulunan herkese teşekkürler.
 
-## Sorumluluk reddi
-
-Sorumlu kullanım yönergeleri için [DISCLAIMER.md](../../DISCLAIMER.md) dosyasına bakın.
-
-Projenin yasa dışı veya yetkisiz kullanıma ilişkin tutumu tüm magnt sürümleri,
-dağıtım kanalları ve platformlar için geçerlidir; her kopya geçerli lisanslarını
-korur.
-
-magnt; yasal araştırma, eğitim, birlikte çalışabilirlik, yazılımın korunması ve sahibi olduğunuz ya da inceleme yetkiniz bulunan yazılımların analizi için tasarlanmıştır.
-
 ## Lisans
 
 [MIT](../../LICENSE)

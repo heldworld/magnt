@@ -161,8 +161,8 @@ const layered = async (lower: unknown, upper: unknown) => {
 };
 
 it.skipIf(process.platform !== "win32").each([
-  { MAGNT_ANALYSIS_PROVIDER: "ghidra", rea_analysis_provider: "hopper" },
-  { rea_analysis_provider: "hopper", MAGNT_ANALYSIS_PROVIDER: "ghidra" },
+  { MAGNT_ANALYSIS_PROVIDER: "ghidra", magnt_analysis_provider: "hopper" },
+  { magnt_analysis_provider: "hopper", MAGNT_ANALYSIS_PROVIDER: "ghidra" },
 ])(
   "keeps explicit overrides above inherited Windows aliases: %j",
   async (lower) => {
@@ -196,7 +196,7 @@ it.skipIf(process.platform !== "win32").each([
       "ghidra",
     );
     expect(environment.value.values).not.toHaveProperty(
-      "rea_analysis_provider",
+      "magnt_analysis_provider",
     );
     expect(await readFile(fixture.paths[0]!, "utf8")).toBe(fixture.sources[0]);
     expect(

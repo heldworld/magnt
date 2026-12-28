@@ -18,7 +18,7 @@ it.each<{
   {
     name: "case-folded Windows override for a missing file",
     platform: "win32",
-    overrides: { rea_asar_max_header_bytes: "invalid-proposed-bytes" },
+    overrides: { magnt_asar_max_header_bytes: "invalid-proposed-bytes" },
     reported: "launch overrides (MAGNT_ASAR_MAX_HEADER_BYTES)",
     suppressed: "invalid-proposed-bytes",
   },

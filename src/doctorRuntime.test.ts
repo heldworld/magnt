@@ -1034,9 +1034,9 @@ test.each([["win32"], ["linux"]] as const)(
       {
         environment: {
           ghidra_install_dir: "/opt/ghidra",
-          rea_jadx_mcp_jar: "/opt/jadx.jar",
+          magnt_jadx_mcp_jar: "/opt/jadx.jar",
         },
-        unresolved: new Set(["rea_ghidra_startup_timeout_ms"]),
+        unresolved: new Set(["magnt_ghidra_startup_timeout_ms"]),
       },
       {
         GHIDRA_INSTALL_DIR: "/terminal/ghidra",
@@ -1057,8 +1057,8 @@ test.each([["win32"], ["linux"]] as const)(
         GHIDRA_INSTALL_DIR: "/terminal/ghidra",
         MAGNT_JADX_MCP_JAR: "/terminal/jadx.jar",
         ghidra_install_dir: "/opt/ghidra",
-        rea_ghidra_startup_timeout_ms: undefined,
-        rea_jadx_mcp_jar: "/opt/jadx.jar",
+        magnt_ghidra_startup_timeout_ms: undefined,
+        magnt_jadx_mcp_jar: "/opt/jadx.jar",
         MAGNT_GHIDRA_STARTUP_TIMEOUT_MS: "60000",
         OTHER: "kept",
       });

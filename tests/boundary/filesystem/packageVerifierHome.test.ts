@@ -29,7 +29,11 @@ it("keeps package setup and skill targets out of inherited client directories", 
   await mkdir(join(packageRoot, "dist"), { recursive: true });
   await writeFile(
     join(packageRoot, "package.json"),
-    JSON.stringify({ name: "magnt", version: "7.0.0" }),
+    JSON.stringify({
+      name: "magnt",
+      version: "7.0.0",
+      repository: { url: "git+https://github.com/heldworld/rea.git" },
+    }),
   );
   await writeFile(
     join(packageRoot, "dist", "generatedPackageMetadata.js"),

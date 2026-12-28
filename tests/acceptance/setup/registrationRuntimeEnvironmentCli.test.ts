@@ -221,7 +221,7 @@ cliTest.skipIf(process.platform !== "win32")(
         magnt: clientRegistrationEntry(
           "json",
           [process.execPath, resolve("scripts/magnt.mjs"), "mcp"],
-          { rea_analysis_provider: "invalid provider" },
+          { magnt_analysis_provider: "invalid provider" },
         ),
       },
     });

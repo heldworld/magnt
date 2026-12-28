@@ -1983,7 +1983,7 @@ it("reports the owned-process prerequisite as Apktool unavailability, not a prob
 it("matches the launcher variable by the selected host's environment rules", async () => {
   const stub = await writeApktoolStub(() => VERSION_BLOCK);
   const command = `/${stub.command}`;
-  const environment = { rea_apktool_command: command, PATH: "" };
+  const environment = { magnt_apktool_command: command, PATH: "" };
   const windows = new ApktoolProvider({ environment, platform: "win32" });
   onTestFinished(() => windows.close());
   expect(await windows.inspectAvailability()).toMatchObject({

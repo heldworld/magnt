@@ -41,7 +41,7 @@ it("normalizes DSH expression identity on Windows and accepts a literal alias ov
       name: "@deepseek-ai/dsh-mcp-client"
       config:
         env:
-          rea_ghidra_startup_timeout_ms: !!js process.env.STARTUP
+          magnt_ghidra_startup_timeout_ms: !!js process.env.STARTUP
           caller_value: keep
 `);
   const selected = document.environment({}, "effective", "win32");

@@ -171,7 +171,7 @@ describe("Binary Ninja provider", () => {
         {
           address: "0x402000",
           type: "AsciiString",
-          bytes: Buffer.from("MAGNT_UTF8_"),
+          bytes: Buffer.from("REA_UTF8_"),
         },
       ];
       const candidate = new BinaryNinjaProvider(config.value, () => producer);
@@ -221,7 +221,7 @@ describe("Binary Ninja provider", () => {
         const prefix = [
           {
             address: "0x402000",
-            value: "MAGNT_UTF8_",
+            value: "REA_UTF8_",
             string: {
               encoding: "ASCII",
               encoding_status: "observed",

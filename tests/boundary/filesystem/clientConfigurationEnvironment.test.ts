@@ -39,30 +39,30 @@ it.each([
   {
     platform: "win32",
     env: {
-      rea_analysis_provider: "ghidra",
-      rea_ghidra_startup_timeout_ms: "17000",
-      rea_ghidra_decompile_timeout_seconds: "420",
+      magnt_analysis_provider: "ghidra",
+      magnt_ghidra_startup_timeout_ms: "17000",
+      magnt_ghidra_decompile_timeout_seconds: "420",
     },
     deadline: 557_000,
   },
   {
     platform: "win32",
     env: {
-      rea_analysis_provider: "hopper",
-      rea_hopper_startup_timeout_ms: "85000",
+      magnt_analysis_provider: "hopper",
+      magnt_hopper_startup_timeout_ms: "85000",
     },
     deadline: 205_000,
   },
   {
     platform: "win32",
-    env: { rea_jeb_mcp_timeout_ms: "800000" },
+    env: { magnt_jeb_mcp_timeout_ms: "800000" },
     deadline: 920_000,
   },
   {
     platform: "linux",
     env: {
-      rea_analysis_provider: "hopper",
-      rea_hopper_startup_timeout_ms: "85000",
+      magnt_analysis_provider: "hopper",
+      magnt_hopper_startup_timeout_ms: "85000",
     },
     deadline: 450_000,
   },
@@ -193,7 +193,7 @@ it.each(["win32", "linux"] as const)(
           magnt: clientRegistrationEntry(
             "json",
             currentClientRegistrationCommand({ platform }),
-            { rea_analysis_provider: "invalid provider" },
+            { magnt_analysis_provider: "invalid provider" },
           ),
         },
       }),
@@ -214,7 +214,7 @@ it.each(["win32", "linux"] as const)(
 
 it.skipIf(process.platform !== "win32").each([
   {
-    key: "rea_analysis_provider",
+    key: "magnt_analysis_provider",
     override: "MAGNT_ANALYSIS_PROVIDER",
     value: "ghidra",
     duplicate: false,
@@ -222,7 +222,7 @@ it.skipIf(process.platform !== "win32").each([
   { key: "true", override: "TRUE", value: "chosen", duplicate: false },
   { key: '"true"', override: "true", value: "chosen", duplicate: true },
   {
-    key: "rea_analysis_provider",
+    key: "magnt_analysis_provider",
     override: "MAGNT_ANALYSIS_PROVIDER",
     value: "ghidra",
     duplicate: true,
@@ -287,7 +287,7 @@ it("preserves a lowercase explicit Kimi schema profile instead of inserting a co
         magnt: {
           command: staleOwnedCommand[0],
           args: staleOwnedCommand.slice(1),
-          env: { rea_mcp_input_schema_profile: "compact" },
+          env: { magnt_mcp_input_schema_profile: "compact" },
         },
       },
     }),
@@ -306,7 +306,7 @@ it("preserves a lowercase explicit Kimi schema profile instead of inserting a co
     parseClientConfiguration(await readFile(configPath, "utf8"), "kimi"),
   );
   expect(effectiveClientServer(parsed, "magnt")).toHaveProperty("env", {
-    rea_mcp_input_schema_profile: "compact",
+    magnt_mcp_input_schema_profile: "compact",
   });
   const statuses = await readClientRegistrationStatuses(home, command[1], {
     platform: HOST_PLATFORM.platform,
@@ -324,7 +324,7 @@ it
   async (stored) => {
     const root = await createTestTempDirectory("rea-dsh-case-");
     const configPath = join(root, "cordis.patch.yml");
-    const source = `- insert:\n    - id: magnt-mcp\n      name: "@deepseek-ai/dsh-mcp-client"\n      config:\n        serverName: magnt\n        transport: stdio\n        command: old-magnt\n        args: [mcp]\n        env:\n          rea_analysis_provider: ${stored}\n          CUSTOM: !!js caller.custom\n`;
+    const source = `- insert:\n    - id: magnt-mcp\n      name: "@deepseek-ai/dsh-mcp-client"\n      config:\n        serverName: magnt\n        transport: stdio\n        command: old-magnt\n        args: [mcp]\n        env:\n          magnt_analysis_provider: ${stored}\n          CUSTOM: !!js caller.custom\n`;
     await writeFile(configPath, source);
     const client = {
       name: "dsh",
@@ -342,7 +342,7 @@ it
       status: "configured",
     });
     const text = await readFile(configPath, "utf8");
-    expect(text).not.toContain("rea_analysis_provider:");
+    expect(text).not.toContain("magnt_analysis_provider:");
     expect(text).toContain("MAGNT_ANALYSIS_PROVIDER: ghidra");
     expect(text).toContain("!!js caller.custom");
     const details = clientRegistrationEnvironmentDetails(
@@ -360,13 +360,13 @@ it
 
 it.skipIf(process.platform !== "win32").each([
   {
-    existing: { rea_analysis_provider: "hopper" },
+    existing: { magnt_analysis_provider: "hopper" },
     overrides: { MAGNT_ANALYSIS_PROVIDER: "ghidra" },
     expected: "ghidra",
   },
   {
     existing: { MAGNT_ANALYSIS_PROVIDER: "ghidra" },
-    overrides: { rea_analysis_provider: "hopper" },
+    overrides: { magnt_analysis_provider: "hopper" },
     expected: "hopper",
   },
 ])(
@@ -425,7 +425,7 @@ it.skipIf(process.platform !== "win32")(
         magnt: {
           command: "npx",
           args: ["-y", "magnt@6.6.0", "mcp"],
-          env: { rea_analysis_provider: "invalid provider" },
+          env: { magnt_analysis_provider: "invalid provider" },
         },
       },
     });
@@ -1188,7 +1188,7 @@ it("keeps a differently cased Qwen expression unresolved on Windows", () => {
           magnt: {
             command: "npx",
             args: ["-y", "magnt@6.6.0", "mcp"],
-            env: { rea_ghidra_startup_timeout_ms: "${JOBS}" },
+            env: { magnt_ghidra_startup_timeout_ms: "${JOBS}" },
           },
         },
       }),
@@ -1210,7 +1210,7 @@ it("keeps a differently cased Qwen expression unresolved on Windows", () => {
     new Set(["MAGNT_GHIDRA_STARTUP_TIMEOUT_MS"]),
   );
   expect(details.value.timeoutInputs).toBeUndefined();
-  expect(details.value.values.rea_ghidra_startup_timeout_ms).toBe("${JOBS}");
+  expect(details.value.values.magnt_ghidra_startup_timeout_ms).toBe("${JOBS}");
 });
 
 it.each([

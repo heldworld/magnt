@@ -3,13 +3,13 @@ exit: 0
 --- stdout
 normalized_result:
   blocks[1]{offset,length,entropy}:
-    0,20,4.3219
+    0,22,4.0958
   thresholds:
     high: 7.2
     low: 1
   window:
     offset: 0
-    length: 20
+    length: 22
 <end>
 --- stderr
 <end>

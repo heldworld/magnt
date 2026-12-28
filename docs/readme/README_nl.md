@@ -172,18 +172,6 @@ het opzetten van je ontwikkelomgeving en de controles, en de
 
 Dank aan iedereen die magnt gebruikt, bugs meldt, builds test en fixes bijdraagt.
 
-## Disclaimer
-
-Zie [DISCLAIMER.md](../../DISCLAIMER.md) voor richtlijnen voor verantwoord gebruik.
-
-Het standpunt van het project over illegaal of ongeautoriseerd gebruik geldt voor alle
-versies van magnt, distributiekanalen en platforms; elke kopie behoudt
-de toepasselijke licenties.
-
-magnt is bedoeld voor legaal onderzoek, onderwijs, interoperabiliteit, het behoud
-van software en de analyse van software die je bezit of mag
-onderzoeken.
-
 ## Licentie
 
 [MIT](../../LICENSE)

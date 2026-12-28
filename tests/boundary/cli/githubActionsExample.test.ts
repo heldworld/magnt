@@ -81,7 +81,9 @@ it("keeps the example manually triggered, least-privileged, pinned and failure-p
   }
   expect(
     job.steps.find((step) => step.name === "Install pinned magnt")?.run,
-  ).toContain(`--save-exact magnt@${packageVersion}`);
+  ).toContain(
+    `--save-exact https://github.com/heldworld/rea/releases/download/magnt-${packageVersion}/magnt.tgz`,
+  );
   const upload = job.steps.find((step) =>
     step.uses?.startsWith("actions/upload-artifact@"),
   );
@@ -214,7 +216,7 @@ describe.skipIf(process.platform === "win32")(
             );
           if (kind === "missing") env.ARTIFACT_PATH = "build/missing-artifact";
           if (kind === "unsupported")
-            env.ARTIFACT_PATH = "build/rea-ci-demo/index.js";
+            env.ARTIFACT_PATH = "build/magnt-ci-demo/index.js";
           const result = await run(analyze);
           expect(result.signal).toBeNull();
           const raw = await readFile(join(reports, "analysis.json"), "utf8");

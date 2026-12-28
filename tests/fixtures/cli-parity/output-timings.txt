@@ -4,7 +4,7 @@ exit: 0
 normalized_result:
   window:
     offset: 0
-    length: 20
+    length: 22
 <end>
 --- stderr
 {"rea_timings":{"version":1,"command_ms":<ms>}}

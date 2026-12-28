@@ -41,7 +41,7 @@ processTest.skipIf(process.platform !== "win32")(
       import { UpdateCommandRunner } from ${moduleUrl("application/UpdateCommandRunner")};
       const environment = { ...process.env };
       for (const key of Object.keys(environment))
-        if (['path', 'pathext', 'nodefaultcurrentdirectoryinexepath', 'rea_adb_path', 'rea_apktool_command'].includes(key.toLowerCase())) delete environment[key];
+        if (['path', 'pathext', 'nodefaultcurrentdirectoryinexepath', 'magnt_adb_path', 'magnt_apktool_command'].includes(key.toLowerCase())) delete environment[key];
       environment.Path = ${JSON.stringify(trusted)};
       environment.PathExt = '.EXE;.CMD';
       const adb = await resolveAdbBinary(environment, 'win32');

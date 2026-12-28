@@ -177,18 +177,6 @@ configurazione di sviluppo e i controlli, e la
 Grazie a tutti coloro che usano magnt, segnalano bug, provano le build e
 contribuiscono con correzioni.
 
-## Disclaimer
-
-Consulta [DISCLAIMER.md](../../DISCLAIMER.md) per le indicazioni sull'uso responsabile.
-
-La posizione del progetto sull'uso illegale o non autorizzato riguarda tutte le
-versioni, i canali di distribuzione e le piattaforme di magnt; ogni copia mantiene
-le licenze applicabili.
-
-magnt è destinato alla ricerca, alla formazione, all’interoperabilità, alla
-conservazione del software e all’analisi di software di tua proprietà o che sei
-autorizzato a esaminare, nel rispetto della legge.
-
 ## Licenza
 
 [MIT](../../LICENSE)

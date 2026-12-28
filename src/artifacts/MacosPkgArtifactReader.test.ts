@@ -878,7 +878,7 @@ it("reports a signed TOC without claiming the signature is valid", async () => {
     algorithm: "RSA",
     certificate_count: 1,
     certificates: [
-      { subject_cn: "magnt Test Packager", issuer_cn: "magnt Test Packager" },
+      { subject_cn: "REA Test Packager", issuer_cn: "REA Test Packager" },
     ],
     verification: "not_verified",
   });

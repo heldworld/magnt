@@ -25,14 +25,14 @@ magnt() {
 }
 COMP_WORDS=(magnt ana)
 COMP_CWORD=1
-_incur_complete_rea || exit
+_incur_complete_magnt || exit
 printf '%s\\n' "\${COMPREPLY[@]}"
 `,
       ],
       { timeout: 5_000 },
     );
     expect(stderr).toBe("");
-    expect(stdout).toContain("-F _incur_complete_rea magnt");
+    expect(stdout).toContain("-F _incur_complete_magnt magnt");
     expect(stdout).toContain("\nanalyze\nanalyze-web-bundle\n*.json\n");
   },
 );
@@ -57,14 +57,14 @@ builtin complete -p magnt || exit
 magnt() { printf 'group\\001\\013'; }
 COMP_WORDS=(magnt gr)
 COMP_CWORD=1
-_incur_complete_rea || exit
+_incur_complete_magnt || exit
 printf '%s\\n' "\${COMPREPLY[@]}"
 `,
       ],
       { timeout: 5_000 },
     );
     expect(stderr).toBe("");
-    expect(stdout).toContain("-F _incur_complete_rea magnt");
+    expect(stdout).toContain("-F _incur_complete_magnt magnt");
     expect(stdout).not.toContain("nosort");
     expect(stdout).toContain("\ngroup\n");
   },

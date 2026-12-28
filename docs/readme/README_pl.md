@@ -182,19 +182,6 @@ weryfikacji.
 Dziękujemy wszystkim, którzy używają magnt, zgłaszają błędy, testują kompilacje i
 przesyłają poprawki.
 
-## Zastrzeżenie
-
-Wskazówki dotyczące odpowiedzialnego korzystania znajdziesz w
-[DISCLAIMER.md](../../DISCLAIMER.md).
-
-Stanowisko projektu wobec nielegalnego lub nieuprawnionego użycia obejmuje
-wszystkie wersje magnt, kanały dystrybucji i platformy; każda kopia zachowuje
-mające do niej zastosowanie licencje.
-
-magnt służy zgodnym z prawem badaniom, edukacji, zapewnianiu interoperacyjności,
-zachowaniu oprogramowania oraz analizie oprogramowania, które posiadasz lub
-masz prawo badać.
-
 ## Licencja
 
 [MIT](../../LICENSE)

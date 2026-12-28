@@ -3,7 +3,7 @@ exit: 0
 --- stdout
 # External completer for magnt
 # Add to $env.config.completions.external.completer or use in a dispatch completer.
-let _incur_complete_rea = {|spans|
+let _incur_complete_magnt = {|spans|
     let candidates = (COMPLETE=nushell magnt -- ...$spans | from json)
     let token = ($spans | last)
     if ($candidates | is-empty) and (not ($token | str starts-with '-')) {

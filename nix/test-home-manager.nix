@@ -65,7 +65,7 @@ check ''
   test ${alternate}/home-path/bin/magnt -ef ${other}/bin/magnt
   test ! -e ${alternate}/home-path/bin/magnt
   test -x ${enabled}/activate
-  for name in magnt magnt; do
+  for name in magnt; do
     test ${enabled}/home-path/bin/"$name" -ef ${selected}/bin/"$name"
   done
   for config in .claude.json .codex/config.toml .cursor/mcp.json; do

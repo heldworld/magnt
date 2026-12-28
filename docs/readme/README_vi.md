@@ -175,17 +175,6 @@ phát triển và các bước kiểm tra, và
 Cảm ơn tất cả những ai đang dùng magnt, báo lỗi, thử nghiệm bản dựng và đóng góp
 bản sửa lỗi.
 
-## Miễn trừ trách nhiệm
-
-Xem [DISCLAIMER.md](../../DISCLAIMER.md) để biết hướng dẫn sử dụng có trách nhiệm.
-
-Lập trường của dự án về việc sử dụng trái phép hoặc trái pháp luật áp dụng cho
-mọi phiên bản magnt, mọi kênh phân phối và mọi nền tảng; mỗi bản sao vẫn giữ các
-giấy phép áp dụng cho nó.
-
-magnt dành cho nghiên cứu, giáo dục, khả năng tương tác, bảo tồn phần mềm và phân
-tích phần mềm bạn sở hữu hoặc được phép kiểm tra, trong khuôn khổ pháp luật.
-
 ## Giấy phép
 
 [MIT](../../LICENSE)

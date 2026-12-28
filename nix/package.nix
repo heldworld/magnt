@@ -136,7 +136,6 @@ buildNpmPackage {
     process.env.PATH = ["${runtimePath}", process.env.PATH].filter(Boolean).join(":");'
     chmod +x "$root/scripts/magnt.mjs"
     ln -s "$root/scripts/magnt.mjs" "$out/bin/magnt"
-    ln -s "$root/scripts/magnt.mjs" "$out/bin/magnt"
     runHook postInstall
   '';
 
@@ -144,7 +143,7 @@ buildNpmPackage {
   installCheckPhase = ''
     runHook preInstallCheck
     node "$out/lib/node_modules/magnt/scripts/prepack.mjs"
-    for command in magnt magnt; do
+    for command in magnt; do
       test "$(PATH=/no-ambient-tools "$out/bin/$command" --version)" = "$version"
     done
     runHook postInstallCheck

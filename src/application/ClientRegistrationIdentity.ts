@@ -738,7 +738,7 @@ const registryPackageVersion = (reference: string): string | undefined => {
 };
 
 const publishedPackageVersion = (reference: string): string | undefined => {
-  const version = /-(\d+\.\d+\.\d+[^/]*)\.tgz$/u.exec(reference)?.[1];
+  const version = /-(\d+\.\d+\.\d+[^/]*)\/[^/]+\.tgz$/u.exec(reference)?.[1];
   return version !== undefined &&
     valid(version) !== null &&
     reference === releasePackageUrl(version)

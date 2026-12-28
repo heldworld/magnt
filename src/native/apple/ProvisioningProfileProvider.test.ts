@@ -95,7 +95,7 @@ describe("profile files", () => {
           signers: [
             {
               identified_by: "issuer-and-serial",
-              certificate: { subject: "CN=magnt Test Signer\nO=magnt\nC=PT" },
+              certificate: { subject: "CN=REA Test Signer\nO=REA\nC=PT" },
             },
           ],
         },

@@ -2,7 +2,7 @@ $ magnt completions zsh
 exit: 0
 --- stdout
 #compdef magnt
-_incur_complete_rea() {
+_incur_complete_magnt() {
     local completions=("${(@f)$(
         export _COMPLETE_INDEX=$(( CURRENT - 1 ))
         export COMPLETE="zsh"
@@ -17,7 +17,7 @@ _incur_complete_rea() {
         _files
     fi
 }
-compdef _incur_complete_rea magnt
+compdef _incur_complete_magnt magnt
 <end>
 --- stderr
 <end>

@@ -178,18 +178,6 @@ pregătirea mediului de dezvoltare și verificări, și
 Mulțumim tuturor celor care folosesc magnt, raportează erori, testează versiuni și
 contribuie cu remedieri.
 
-## Precizări privind utilizarea
-
-Consultă [DISCLAIMER.md](../../DISCLAIMER.md) pentru îndrumări privind utilizarea responsabilă.
-
-Poziția proiectului față de utilizarea ilegală sau neautorizată se aplică tuturor
-versiunilor magnt, canalelor de distribuție și platformelor; fiecare copie își
-păstrează licențele aplicabile.
-
-magnt este destinat cercetării legale, educației, interoperabilității, conservării
-software-ului și analizei programelor pe care le deții sau pe care ai autorizarea
-să le examinezi.
-
 ## Licență
 
 [MIT](../../LICENSE)

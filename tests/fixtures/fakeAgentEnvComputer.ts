@@ -646,7 +646,7 @@ def run_bundle(root, *, tasks=(), keep=False, emulate=True, sandbox=None, on_pro
     _note("runs.jsonl", {"root": str(root), "tasks": list(tasks), "keep": keep, "emulate": emulate,
                          "sandbox": sandbox})
     _note("settings.jsonl", {name: hashlib.sha256(value.encode()).hexdigest() for name, value in os.environ.items()
-                             if name.startswith("REA_") and not name.startswith(("MAGNT_AGENT_ENV", "MAGNT_DOCKER",
+                             if name.startswith("MAGNT_") and not name.startswith(("MAGNT_AGENT_ENV", "MAGNT_DOCKER",
                                                                                  "MAGNT_BUILD_COMPUTER"))})
     for path in glob.glob(os.path.join(root, "envs", "*", "*.py")):
         subprocess.run([sys.executable, "-c", DECLARE, os.path.dirname(path), os.path.basename(path)], check=True)

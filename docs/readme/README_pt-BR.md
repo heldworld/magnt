@@ -179,19 +179,6 @@ para configurar o ambiente de desenvolvimento e as verificações, e o
 Obrigado a todos que usam o magnt, relatam bugs, testam versões e contribuem com
 correções.
 
-## Aviso legal
-
-Consulte o [DISCLAIMER.md](../../DISCLAIMER.md) para orientações sobre o uso
-responsável.
-
-A posição do projeto sobre uso ilegal ou não autorizado abrange todas as versões
-do magnt, canais de distribuição e plataformas; cada cópia mantém as licenças
-aplicáveis.
-
-O magnt destina-se à pesquisa, à educação, à interoperabilidade, à preservação de
-software e à análise de software que você possui ou está autorizado a examinar,
-dentro da lei.
-
 ## Licença
 
 [MIT](../../LICENSE)
