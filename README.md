@@ -205,16 +205,6 @@ Thanks to everyone using REA, reporting bugs, testing builds, and contributing f
   </picture>
 </a>
 
-## Disclaimer
-
-See [DISCLAIMER.md](DISCLAIMER.md) for responsible-use guidance.
-
-The project's position on illegal or unauthorized use covers all REA versions,
-distribution channels, and platforms; each copy retains its applicable licenses.
-
-REA is for lawful research, education, interoperability, software preservation,
-and analysis of software you own or are authorized to examine.
-
 ## License
 
 [MIT](LICENSE)
