@@ -9,10 +9,6 @@ import { z } from "zod";
 import { conditionValue } from "../support/workflowSteps.js";
 
 const PORTABLE_PACKAGE_TESTS = [
-  "tests/boundary/filesystem/mcpRegistryPublication.test.ts",
-  "tests/boundary/filesystem/npmRelease.test.ts",
-  "tests/boundary/filesystem/releaseAttempt.test.ts",
-  "tests/boundary/filesystem/releaseRecovery.test.ts",
   "tests/boundary/mcp/packageCatalogVerification.test.ts",
   "tests/boundary/process/releaseArtifactCanary.test.ts",
   "tests/boundary/process/windowsNativeArtifactVerifier.test.ts",
