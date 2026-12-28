@@ -27,7 +27,7 @@ const releasePackage = (version: string): string =>
   releasePackageUrls({
     name: "magnt",
     version,
-    repository: { url: "https://github.com/heldworld/rea" },
+    repository: { url: "https://github.com/heldworld/magnt" },
   }).pinned;
 
 const UNSUPPORTED_NODE_RECOVERY_LINUX_X64 =

@@ -6,8 +6,8 @@
     "name": "heldworld",
     "url": "https://github.com/heldworld"
   },
-  "homepage": "https://github.com/heldworld/rea",
-  "repository": "https://github.com/heldworld/rea",
+  "homepage": "https://github.com/heldworld/magnt",
+  "repository": "https://github.com/heldworld/magnt",
   "license": "MIT",
   "keywords": [
     "reverse-engineering",
@@ -28,7 +28,7 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/heldworld/rea",
+    "websiteURL": "https://github.com/heldworld/magnt",
     "defaultPrompt": [
       "Use magnt to explain how this binary implements a feature.",
       "Use magnt to compare two versions of this application.",

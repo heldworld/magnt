@@ -666,9 +666,9 @@ Use `MAGNT_AGENT_EVAL_SCENARIOS` for a comma-separated subset, and
 `MAGNT_CODEX_CLI` and `MAGNT_AGENT_EVAL_MODEL` to select the executable and model.
 Set `MAGNT_AGENT_EVAL_TRANSCRIPT_DIR` to retain complete tool results and final
 answers. The
-[evaluator runner](https://github.com/heldworld/rea/blob/main/scripts/verify-agent-experience.mjs)
+[evaluator runner](https://github.com/heldworld/magnt/blob/main/scripts/verify-agent-experience.mjs)
 contains most prompts and expected tool sequences. The
-[scenario definitions](https://github.com/heldworld/rea/blob/main/tests/evaluation/model-evals/AgentEvaluationScenarios.ts)
+[scenario definitions](https://github.com/heldworld/magnt/blob/main/tests/evaluation/model-evals/AgentEvaluationScenarios.ts)
 cover missing-target and native-provider cases.
 
 The verifier runs scenarios one at a time in standalone Codex with a

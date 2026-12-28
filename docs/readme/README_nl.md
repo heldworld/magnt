@@ -9,7 +9,7 @@
 Vraag je codeeragent naar een app, een game of een website. Met magnt kan hij erin kijken,<br />
 uitleggen hoe een functie werkt, het bewijs laten zien en een versie voor jouw project bouwen.
 
-[![GitHub-sterren](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub-sterren](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT-licentie](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · **Nederlands** · [বাংলা](README_bn.md)</sub>
@@ -43,7 +43,7 @@ voer dit dan uit vanuit een vertrouwde map buiten het project dat je wilt
 analyseren:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -109,8 +109,8 @@ Ontdek hoe de PC-98-game een ring van kogels verdeelt en op de speler richt.
 [Repository van de reconstructie](https://github.com/N0zoM1z0/th04)
 
 Heb je magnt voor iets interessants gebruikt? Deel het in een
-[issue](https://github.com/heldworld/rea/issues) of een
-[pull request](https://github.com/heldworld/rea/pulls), met het doel, je vraag
+[issue](https://github.com/heldworld/magnt/issues) of een
+[pull request](https://github.com/heldworld/magnt/pulls), met het doel, je vraag
 en wat je hebt gevonden.
 
 ## Hoe magnt werkt
@@ -163,9 +163,9 @@ Meld kwetsbaarheden via [SECURITY.md](../../SECURITY.md).
 
 ## Bijdragen
 
-We stellen je hulp bij magnt erg op prijs! [Open een issue](https://github.com/heldworld/rea/issues)
+We stellen je hulp bij magnt erg op prijs! [Open een issue](https://github.com/heldworld/magnt/issues)
 om een bug te melden of een functie voor te stellen, of
-[stuur een pull request](https://github.com/heldworld/rea/pulls) om de code of
+[stuur een pull request](https://github.com/heldworld/magnt/pulls) om de code of
 documentatie te verbeteren. Zie [CONTRIBUTING.md](../../CONTRIBUTING.md) voor
 het opzetten van je ontwikkelomgeving en de controles, en de
 [testhandleiding](../development/testing.md) voor de soorten verificatie.

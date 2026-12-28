@@ -11,7 +11,7 @@ hero:
       link: /installation
     - theme: alt
       text: View on GitHub
-      link: https://github.com/heldworld/rea
+      link: https://github.com/heldworld/magnt
 
 features:
   - title: Investigate with your agent
@@ -28,7 +28,7 @@ features:
 ## Install and set up
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 

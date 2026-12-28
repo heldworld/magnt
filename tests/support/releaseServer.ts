@@ -6,12 +6,15 @@ import { onTestFinished } from "vitest";
 import { RELEASE_TAG_PREFIX } from "../../src/identity.js";
 
 export const startReleaseServer = async (
-  latest: () => { readonly location?: string; readonly status?: number },
+  latest: (path: string) => {
+    readonly location?: string;
+    readonly status?: number;
+  },
 ) => {
   const requests: string[] = [];
   const server = createServer((request, response) => {
     requests.push(`${request.method ?? ""} ${request.url ?? ""}`);
-    const { location, status } = latest();
+    const { location, status } = latest(request.url ?? "");
     response.writeHead(
       status ?? 302,
       location === undefined ? {} : { location },

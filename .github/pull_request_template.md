@@ -11,7 +11,7 @@ issue or discussion. For overlapping work, link the active PR or landed fix. -->
 and breaking changes when relevant. For target interaction, describe inputs,
 authority, side effects, resource bounds, and cleanup. Mark unknowns. -->
 
-Follow the [contribution scope](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#contribution-scope).
+Follow the [contribution scope](https://github.com/heldworld/magnt/blob/main/CONTRIBUTING.md#contribution-scope).
 Link the maintainer decision for a new provider or a change involving target
 execution, injection, mutation, or protection recovery. Resolve material
 questions of scope, authority, side effects, and verification before merge.
@@ -25,7 +25,7 @@ source contracts and authored skills. -->
 such as a base reproduction and regression, CLI/MCP output, or a rendered docs
 check. Identify relevant real-provider coverage and gaps. -->
 
-For code changes, use the applicable [boundary and lifecycle regressions](https://github.com/heldworld/rea/blob/main/docs/development/testing.md#boundary-regressions).
+For code changes, use the applicable [boundary and lifecycle regressions](https://github.com/heldworld/magnt/blob/main/docs/development/testing.md#boundary-regressions).
 
 ## Author readiness
 

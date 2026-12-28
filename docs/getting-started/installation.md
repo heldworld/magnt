@@ -20,7 +20,7 @@ for Node.js versions on older Macs, Windows on ARM, WSL2 and provider requiremen
 ## Start setup
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -306,7 +306,7 @@ With flakes enabled on x86_64 or aarch64 Linux, you can install magnt
 and its Node.js runtime straight from this repository. The flake follows
 the default branch, which can include changes since the last release.
 To try it without installing it in your profile, run
-`nix run github:heldworld/rea -- --version`.
+`nix run github:heldworld/magnt -- --version`.
 
 For a personal installation, run these commands as your usual user.
 If you have another copy of magnt, check `command -v magnt` before setup.
@@ -318,7 +318,7 @@ The two profiles may contain the same package today and upgrade separately
 later.
 
 ```sh
-nix profile add github:heldworld/rea
+nix profile add github:heldworld/magnt
 magnt setup
 ```
 
@@ -368,7 +368,7 @@ depends on missing helpers.
 
 ### Declarative NixOS installation
 
-Add `inputs.magnt.url = "github:heldworld/rea";` to your system flake. Include
+Add `inputs.magnt.url = "github:heldworld/magnt";` to your system flake. Include
 `magnt` in its output arguments and add the following entries to the
 `modules` list of your `nixosSystem`.
 
@@ -602,14 +602,14 @@ any analysis engines your task uses.
 Build the checkout with the Node.js version in `.nvmrc`.
 
 ```bash
-git clone https://github.com/heldworld/rea.git
+git clone https://github.com/heldworld/magnt.git
 cd magnt
 npm ci --include=dev
 npm run build:cached
 ```
 
 Use `npm run build:direct` on hosts such as FreeBSD without a Turborepo binary.
-[Windows source checkouts](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#windows-source-checkouts)
+[Windows source checkouts](https://github.com/heldworld/magnt/blob/main/CONTRIBUTING.md#windows-source-checkouts)
 need an extra step for the native addon.
 
 Run `npm link` to put the checkout's `magnt` on `PATH`, or run
@@ -625,11 +625,11 @@ the agents. For desktop builds, also repack the
 ## Skill-only installation
 
 ```bash
-npx skills add heldworld/rea --skill reverse-engineer-anything
+npx skills add heldworld/magnt --skill reverse-engineer-anything
 ```
 
 This installs the agent instructions and references. Follow the skill's
-[connection guide](https://github.com/heldworld/rea/blob/main/.agents/skills/reverse-engineer-anything/SKILL.md#connect-only-when-needed)
+[connection guide](https://github.com/heldworld/magnt/blob/main/.agents/skills/reverse-engineer-anything/SKILL.md#connect-only-when-needed)
 when a task needs MCP. If you run magnt setup, use `--skill=false` to keep the
 separately installed copy under its own manager.
 
@@ -1414,19 +1414,19 @@ For local source development, run
 packaged skill, then [register the checkout](#run-magnt-from-a-checkout).
 The plugin manifests always start a published release, not local source changes.
 Windows source workflows that need native controls still require the
-[Windows source-checkout build](https://github.com/heldworld/rea/blob/main/native/windows/README.md#build).
+[Windows source-checkout build](https://github.com/heldworld/magnt/blob/main/native/windows/README.md#build).
 
 In Claude Code:
 
 ```text
-/plugin marketplace add heldworld/rea
+/plugin marketplace add heldworld/magnt
 /plugin install magnt@magnt
 ```
 
 In Codex CLI, add the marketplace and install magnt:
 
 ```bash
-codex plugin marketplace add heldworld/rea
+codex plugin marketplace add heldworld/magnt
 codex plugin add magnt@magnt
 ```
 
@@ -1452,7 +1452,7 @@ A plugin does not put `magnt` on your `PATH`. To check an engine from a
 terminal, run the release the plugin pins:
 
 ```bash
-npx -y https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz doctor --provider ghidra --json
+npx -y https://github.com/heldworld/magnt/releases/download/magnt-8.0.0/magnt.tgz doctor --provider ghidra --json
 ```
 
 If your installed plugin is older, use the version in its manifest instead.
@@ -1478,7 +1478,7 @@ the published release rather than a local build:
       "command": "npx",
       "args": [
         "-y",
-        "https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz",
+        "https://github.com/heldworld/magnt/releases/download/magnt-8.0.0/magnt.tgz",
         "mcp"
       ]
     }
@@ -1538,17 +1538,17 @@ use the [source checkout instructions](#run-magnt-from-a-checkout).
 magnt cannot validate package acquisition that happens before its entrypoint starts.
 
 Each release is a file named `magnt.tgz` on this repository's
-[releases page](https://github.com/heldworld/rea/releases). Two addresses reach it:
+[releases page](https://github.com/heldworld/magnt/releases). Two addresses reach it:
 
-| Release            | Address                                                                    |
-| ------------------ | -------------------------------------------------------------------------- |
-| The latest release | `https://github.com/heldworld/rea/releases/latest/download/magnt.tgz`      |
-| One version        | `https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz` |
+| Release            | Address                                                                      |
+| ------------------ | ---------------------------------------------------------------------------- |
+| The latest release | `https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz`      |
+| One version        | `https://github.com/heldworld/magnt/releases/download/magnt-8.0.0/magnt.tgz` |
 
 Install the latest release globally, then run setup from that installation:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -1560,14 +1560,14 @@ magnt process and analysis state.
 To install one specific version, or to go back to it, use its address:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/download/magnt-8.0.0/magnt.tgz
 ```
 
 To run magnt once without installing it, pass a version's address to `npx`. The
 `--yes` option accepts the download, not magnt's setup changes:
 
 ```bash
-npx --yes https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz setup
+npx --yes https://github.com/heldworld/magnt/releases/download/magnt-8.0.0/magnt.tgz setup
 ```
 
 `npx` keeps what it downloaded for an address, so with the latest-release address
@@ -1577,7 +1577,7 @@ Setup binds persistent MCP registrations to the installation that performed setu
 Running current setup later migrates recognized legacy package-runner registrations
 through the normal reviewed setup transaction.
 
-With Bun, `bun add --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz`
+With Bun, `bun add --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz`
 installs the same release. Managed registrations use the selected Bun
 executable and magnt entry script directly. Windows registrations likewise use
 absolute runtime and script paths, without a package-runner command shim.
@@ -1616,7 +1616,7 @@ stale registration. Run the repair from a trusted folder outside the project you
 plan to analyze and any magnt checkout.
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -1656,7 +1656,7 @@ install a different release.
 
 ```bash
 magnt_version=8.0.0
-curl -fsSL "https://raw.githubusercontent.com/heldworld/rea/magnt-${magnt_version}/install.sh" -o magnt-install.sh &&
+curl -fsSL "https://raw.githubusercontent.com/heldworld/magnt/magnt-${magnt_version}/install.sh" -o magnt-install.sh &&
   less magnt-install.sh &&
   bash magnt-install.sh --version "$magnt_version"
 ```
@@ -1677,7 +1677,7 @@ The default-branch URL tracks `main` and is not a pinned release. Use it only
 when that moving script is intentional:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/heldworld/rea/main/install.sh |
+curl -fsSL https://raw.githubusercontent.com/heldworld/magnt/main/install.sh |
   bash -s -- --dry-run
 ```
 

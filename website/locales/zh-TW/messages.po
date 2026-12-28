@@ -60,7 +60,7 @@ msgstr "作者 N0zoM1z0 · 2026 年 10 月 10 日"
 #: website/public/blog/touhou-reconstruction/index.html:1103
 #: website/public/contributors/index.html:2861
 #: website/public/examples/dino-lab/index.html:499
-#: website/public/faq/index.html:736
+#: website/public/faq/index.html:738
 #: website/public/first-investigation/index.html:566
 #: website/public/get-started/index.html:1778
 #: website/public/guides/browser/index.html:531
@@ -1945,10 +1945,10 @@ msgctxt "page:faq/index.html"
 msgid "Terminal · agent setup"
 msgstr "終端機 · 設定程式設計助手"
 
-#: website/public/faq/index.html:230 website/public/faq/index.html:343
-#: website/public/faq/index.html:367 website/public/faq/index.html:452
-#: website/public/faq/index.html:557 website/public/faq/index.html:597
-#: website/public/faq/index.html:617
+#: website/public/faq/index.html:230 website/public/faq/index.html:345
+#: website/public/faq/index.html:369 website/public/faq/index.html:454
+#: website/public/faq/index.html:559 website/public/faq/index.html:599
+#: website/public/faq/index.html:619
 msgctxt "page:faq/index.html"
 msgid "Copy"
 msgstr "複製"
@@ -1968,12 +1968,12 @@ msgstr ""
 "setup 會註冊 magnt 的 MCP "
 "連線，並安裝配套的調查技能。完成後重新啟動助手，再提供目標路徑和問題。{ph0}檢視安裝指南{ph1}，了解前置條件和第一次分析的步驟。"
 
-#: website/public/faq/index.html:309
+#: website/public/faq/index.html:311
 msgctxt "page:faq/index.html"
 msgid "Which coding agents can use magnt?"
 msgstr "哪些程式設計助手能使用 magnt？"
 
-#: website/public/faq/index.html:310
+#: website/public/faq/index.html:312
 msgctxt "page:faq/index.html"
 msgid ""
 "Any agent that supports local MCP servers. Setup includes Claude Code, "
@@ -1987,30 +1987,30 @@ msgstr ""
 
 #. {ph0}: <a href="../get-started/#agent">
 #. {ph1}: </a>
-#: website/public/faq/index.html:317
+#: website/public/faq/index.html:319
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}Connect your coding agent{ph1}."
 msgstr "{ph0}連線程式設計助手{ph1}。"
 
-#: website/public/faq/index.html:338
+#: website/public/faq/index.html:340
 msgctxt "page:faq/index.html"
 msgid "How do I update magnt?"
 msgstr "如何更新 magnt？"
 
-#: website/public/faq/index.html:342
+#: website/public/faq/index.html:344
 msgctxt "page:faq/index.html"
 msgid "Terminal · installed CLI"
 msgstr "終端機 · 已安裝的 CLI"
 
-#: website/public/faq/index.html:387
+#: website/public/faq/index.html:389
 msgctxt "page:faq/index.html"
 msgid "Is installing the skill from skills.sh enough?"
 msgstr "只從 skills.sh 安裝技能就夠了嗎？"
 
 #. {ph0}: <a href="#install">
 #. {ph1}: </a>
-#: website/public/faq/index.html:390
+#: website/public/faq/index.html:392
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2020,24 +2020,24 @@ msgid ""
 msgstr ""
 "技能告訴助手如何開展調查。還需要執行 {ph0}magnt setup{ph1}，連線 MCP 伺服器並安裝配套技能。隨後重新啟動助手，它才能呼叫工具。"
 
-#: website/public/faq/index.html:401
+#: website/public/faq/index.html:403
 msgctxt "page:faq/index.html"
 msgid "Analysis"
 msgstr "分析"
 
-#: website/public/faq/index.html:404
+#: website/public/faq/index.html:406
 msgctxt "page:faq/index.html"
 msgid "What can I analyze with magnt?"
 msgstr "magnt 可以分析什麼？"
 
-#: website/public/faq/index.html:405
+#: website/public/faq/index.html:407
 msgctxt "page:faq/index.html"
 msgid "Start with the kind of software you have:"
 msgstr "根據手裡的軟體類型選擇："
 
 #. {ph0}: <a href="../guides/native/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:407
+#: website/public/faq/index.html:409
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2047,7 +2047,7 @@ msgstr "{ph0}原生執行檔和函式庫{ph1}：函式、組合語言、虛擬�
 
 #. {ph0}: <a href="../guides/javascript/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:412
+#: website/public/faq/index.html:414
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2057,7 +2057,7 @@ msgstr "{ph0}JavaScript 和 Electron 應用程式{ph1}：模組、匯入、IPC �
 
 #. {ph0}: <a href="../guides/browser/">
 #. {ph1}: </a>
-#: website/public/faq/index.html:417
+#: website/public/faq/index.html:419
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}Browser pages{ph1}: scripts, requests and runtime observations."
@@ -2065,7 +2065,7 @@ msgstr "{ph0}瀏覽器頁面{ph1}：腳本、請求和執行階段觀察。"
 
 #. {ph0}: <a href="../showcase/">
 #. {ph1}: </a>
-#: website/public/faq/index.html:422
+#: website/public/faq/index.html:424
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2074,12 +2074,12 @@ msgid ""
 "investigations."
 msgstr "magnt 也提供託管組件、Android APK、韌體和打包資源的分析流程。{ph0}檢視案例{ph1}，了解完整的調查過程。"
 
-#: website/public/faq/index.html:430
+#: website/public/faq/index.html:432
 msgctxt "page:faq/index.html"
 msgid "Do I need Hopper, Ghidra or IDA?"
 msgstr "需要 Hopper、Ghidra 或 IDA 嗎？"
 
-#: website/public/faq/index.html:431
+#: website/public/faq/index.html:433
 msgctxt "page:faq/index.html"
 msgid ""
 "Deep native analysis uses one of them. Static JavaScript and .NET inspection"
@@ -2088,7 +2088,7 @@ msgstr "深度原生分析需要其中一個工具。靜態 JavaScript 和 .NET 
 
 #. {ph0}: <a href="../get-started/#native">
 #. {ph1}: </a>
-#: website/public/faq/index.html:436
+#: website/public/faq/index.html:438
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2099,26 +2099,26 @@ msgstr ""
 "連線已有的 Ghidra 或 IDA 安裝，或讓 setup 偵測 Hopper "
 "並提出安裝計畫。可用的分析工具取決於你的系統和分析目標。{ph0}設定原生分析{ph1}。"
 
-#: website/public/faq/index.html:444
+#: website/public/faq/index.html:446
 msgctxt "page:faq/index.html"
 msgid "Can I use magnt without a coding agent?"
 msgstr "不用程式設計助手，也能用 magnt 嗎？"
 
-#: website/public/faq/index.html:445
+#: website/public/faq/index.html:447
 msgctxt "page:faq/index.html"
 msgid ""
 "Yes. The CLI uses the same analysis workflows. For a local JavaScript or "
 "Electron app:"
 msgstr "可以。CLI 使用同一套分析流程。對於本機 JavaScript 或 Electron 應用程式："
 
-#: website/public/faq/index.html:451
+#: website/public/faq/index.html:453
 msgctxt "page:faq/index.html"
 msgid "Terminal · static application analysis"
 msgstr "終端機 · 靜態應用程式分析"
 
 #. {ph0}: <a href="../get-started/#terminal">
 #. {ph1}: </a>
-#: website/public/faq/index.html:464
+#: website/public/faq/index.html:466
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2126,12 +2126,12 @@ msgid ""
 " the CLI{ph1} for installation options."
 msgstr "把路徑換成解包後的應用程式目錄或 ASAR 檔案。{ph0}檢視 CLI 的安裝方式{ph1}。"
 
-#: website/public/faq/index.html:546
+#: website/public/faq/index.html:548
 msgctxt "page:faq/index.html"
 msgid "What should I ask my agent?"
 msgstr "應該向助手提什麼問題？"
 
-#: website/public/faq/index.html:547
+#: website/public/faq/index.html:549
 msgctxt "page:faq/index.html"
 msgid ""
 "Give it a local target and one behavior to investigate. For a JavaScript or "
@@ -2146,7 +2146,7 @@ msgstr "提供一個本機目標，以及一個想調查的行為。比如 JavaS
 #. {ph5}: <i>
 #. {ph6}: </i>
 #. {ph7}: </span >
-#: website/public/faq/index.html:553
+#: website/public/faq/index.html:555
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}{ph1}{ph2}{ph3}{ph4}{ph5}{ph6}{ph7}Your coding agent"
@@ -2154,7 +2154,7 @@ msgstr "{ph0}{ph1}{ph2}{ph3}{ph4}{ph5}{ph6}{ph7}你的程式設計助手"
 
 #. {ph0}: <a href="../guides/">
 #. {ph1}: </a>
-#: website/public/faq/index.html:576
+#: website/public/faq/index.html:578
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2162,18 +2162,18 @@ msgid ""
 "native, Electron and browser examples."
 msgstr "把路徑換成自己的目標。{ph0}指南{ph1}提供了原生程式、Electron 和瀏覽器範例的提示詞。"
 
-#: website/public/faq/index.html:586
+#: website/public/faq/index.html:588
 msgctxt "page:faq/index.html"
 msgid "Troubleshooting"
 msgstr "疑難排解"
 
-#: website/public/faq/index.html:589
+#: website/public/faq/index.html:591
 msgctxt "page:faq/index.html"
 msgid "Why can't my agent see the magnt tools?"
 msgstr "為什麼助手看不到 magnt 工具？"
 
 #. {ph0}: <code>doctor</code>
-#: website/public/faq/index.html:590
+#: website/public/faq/index.html:592
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2181,7 +2181,7 @@ msgid ""
 "with {ph0}; for Codex:"
 msgstr "安裝後重新啟動或重新連線助手。用 {ph0} 檢查 magnt 註冊情況。以 Codex 為例："
 
-#: website/public/faq/index.html:596
+#: website/public/faq/index.html:598
 msgctxt "page:faq/index.html"
 msgid "Terminal · check one client"
 msgstr "終端機 · 檢查一個用戶端"
@@ -2189,7 +2189,7 @@ msgstr "終端機 · 檢查一個用戶端"
 #. {ph0}: <code>codex</code>
 #. {ph1}: <code>claude_code</code>
 #. {ph2}: <code>cursor</code>
-#: website/public/faq/index.html:608
+#: website/public/faq/index.html:610
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2197,14 +2197,14 @@ msgid ""
 "shows a missing or stale registration, run setup for that client:"
 msgstr "把 {ph0} 換成用戶端 ID，例如 {ph1} 或 {ph2}。如果報告顯示註冊缺失或過期，為這個用戶端執行 setup："
 
-#: website/public/faq/index.html:616
+#: website/public/faq/index.html:618
 msgctxt "page:faq/index.html"
 msgid "Terminal · repair one client's setup"
 msgstr "終端機 · 修復一個用戶端的設定"
 
 #. {ph0}: <a href="../get-started/#help">
 #. {ph1}: </a>
-#: website/public/faq/index.html:628
+#: website/public/faq/index.html:630
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2213,14 +2213,14 @@ msgid ""
 "diagnostics{ph1}."
 msgstr "確認計畫後重新啟動用戶端。如果註冊正常但工具仍未出現，檢查用戶端的 MCP 連線錯誤。{ph0}檢視更多設定診斷{ph1}。"
 
-#: website/public/faq/index.html:636
+#: website/public/faq/index.html:638
 msgctxt "page:faq/index.html"
 msgid "Do I need to start Hopper first?"
 msgstr "需要先啟動 Hopper 嗎？"
 
 #. {ph0}: <a href="../get-started/#native">
 #. {ph1}: </a >
-#: website/public/faq/index.html:637
+#: website/public/faq/index.html:639
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2231,14 +2231,14 @@ msgstr ""
 "magnt 會在操作需要時啟動 Hopper。在 macOS "
 "上，首次使用時請先選擇試用模式或啟用授權，再進行無人值守分析。{ph0}檢視原生分析設定{ph1}。"
 
-#: website/public/faq/index.html:646
+#: website/public/faq/index.html:648
 msgctxt "page:faq/index.html"
 msgid "What should I do if I hit a bug?"
 msgstr "遇到 bug 怎麼辦？"
 
 #. {ph0}: <a href="#update">
 #. {ph1}: </a>
-#: website/public/faq/index.html:647
+#: website/public/faq/index.html:649
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2246,9 +2246,9 @@ msgid ""
 " release may already fix the problem."
 msgstr "先{ph0}更新 magnt{ph1}，重新啟動助手，再試一次相同任務。新版本可能已經修復這個問題。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues/new/choose" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues/new/choose" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:652
+#: website/public/faq/index.html:654
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2258,26 +2258,26 @@ msgid ""
 msgstr ""
 "如果問題仍然存在，{ph0}提交 issue{ph1}，附上 magnt 版本、作業系統、目標類型、重現步驟和錯誤輸出。涉及原生分析時，也寫明分析工具。"
 
-#: website/public/faq/index.html:666
+#: website/public/faq/index.html:668
 msgctxt "page:faq/index.html"
 msgid "Data and sharing"
 msgstr "資料與分享"
 
-#: website/public/faq/index.html:669
+#: website/public/faq/index.html:671
 msgctxt "page:faq/index.html"
 msgid "Does magnt upload my app?"
 msgstr "magnt 會上傳我的應用程式嗎？"
 
-#: website/public/faq/index.html:682
+#: website/public/faq/index.html:684
 msgctxt "page:faq/index.html"
 msgid "How can I share an example or contribute?"
 msgstr "如何分享案例或參與貢獻？"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues/new/choose" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues/new/choose" >
 #. {ph1}: </a >
-#. {ph2}: <a href="https://github.com/heldworld/rea/pulls" >
+#. {ph2}: <a href="https://github.com/heldworld/magnt/pulls" >
 #. {ph3}: </a >
-#: website/public/faq/index.html:683
+#: website/public/faq/index.html:685
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2316,32 +2316,32 @@ msgctxt "page:faq/index.html"
 msgid "Copy magnt setup command"
 msgstr "複製 magnt 安裝命令"
 
-#: website/public/faq/index.html:343
+#: website/public/faq/index.html:345
 msgctxt "page:faq/index.html"
 msgid "Copy magnt update command"
 msgstr "複製 magnt 更新命令"
 
-#: website/public/faq/index.html:452
+#: website/public/faq/index.html:454
 msgctxt "page:faq/index.html"
 msgid "Copy magnt CLI analysis command"
 msgstr "複製 magnt CLI 分析命令"
 
-#: website/public/faq/index.html:557
+#: website/public/faq/index.html:559
 msgctxt "page:faq/index.html"
 msgid "Copy example analysis prompt"
 msgstr "複製範例分析提示詞"
 
-#: website/public/faq/index.html:597
+#: website/public/faq/index.html:599
 msgctxt "page:faq/index.html"
 msgid "Copy client diagnosis command"
 msgstr "複製用戶端診斷命令"
 
-#: website/public/faq/index.html:617
+#: website/public/faq/index.html:619
 msgctxt "page:faq/index.html"
 msgid "Copy scoped setup command"
 msgstr "複製單個用戶端的設定命令"
 
-#: website/public/faq/index.html:736
+#: website/public/faq/index.html:738
 msgctxt "page:faq/index.html"
 msgid "Back to top"
 msgstr "回到頂部"
@@ -3157,7 +3157,7 @@ msgid ""
 " Electron app and a browser.{ph3}"
 msgstr "{ph0}選擇調查指南{ph1}{ph2}二進位、Electron 應用程式和瀏覽器的完整範例。{ph3}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues" >
 #. {ph1}: </a >
 #. {ph2}: <span>
 #. {ph3}: </span>
@@ -6599,7 +6599,7 @@ msgstr ""
 #. squares-flag-checker/ctfcli.yaml" >
 #. {ph3}: </a >
 #. {ph4}: <a
-#. href="https://github.com/heldworld/rea/blob/main/website/evidence/ctf-
+#. href="https://github.com/heldworld/magnt/blob/main/website/evidence/ctf-
 #. masked-squares.md" >
 #. {ph5}: </a >
 #: website/public/showcase/ctf/index.html:701
@@ -8948,32 +8948,32 @@ msgctxt "page:showcase/th04/index.html"
 msgid "Back to top"
 msgstr "回到頂部"
 
-#: website/public/assets/main.js:331
+#: website/public/assets/main.js:334
 msgctxt "runtime"
 msgid "Copy section as Markdown"
 msgstr "將此節複製為 Markdown"
 
-#: website/public/assets/main.js:358
+#: website/public/assets/main.js:361
 msgctxt "runtime"
 msgid "Copy manually"
 msgstr "手動複製"
 
-#: website/public/assets/main.js:121 website/public/assets/main.js:343
+#: website/public/assets/main.js:124 website/public/assets/main.js:346
 msgctxt "runtime"
 msgid "Copied"
 msgstr "已複製"
 
-#: website/public/assets/main.js:133
+#: website/public/assets/main.js:136
 msgctxt "runtime"
 msgid "Selected"
 msgstr "已選取"
 
-#: website/public/assets/main.js:123
+#: website/public/assets/main.js:126
 msgctxt "runtime"
 msgid "Code copied to clipboard."
 msgstr "程式碼已複製到剪貼簿。"
 
-#: website/public/assets/main.js:136
+#: website/public/assets/main.js:139
 msgctxt "runtime"
 msgid "Code selected. Use your keyboard to copy it."
 msgstr "程式碼已選取，請用鍵盤快捷鍵複製。"
@@ -9970,7 +9970,7 @@ msgstr "譯文正在更新，這一頁暫時顯示英文。"
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
-#: website/public/faq/index.html:566
+#: website/public/faq/index.html:568
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -9983,8 +9983,8 @@ msgstr ""
 #. {ph1}: </span >
 #. {ph2}: <span id="first-install-prompt" >
 #. {ph3}: <span translate="no" >npm install --global
-#. https://github.com/heldworld/rea/releases/latest/download/magnt.tgz; magnt
-#. setup</span >
+#. https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz;
+#. magnt setup</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -10003,7 +10003,7 @@ msgstr ""
 #. {ph1}: </span >
 #. {ph2}: <span id="first-analysis-prompt" >
 #. {ph3}: <span translate="no"
-#. >https://heldworld.github.io/rea/examples/notes-example.zip</span >
+#. >https://heldworld.github.io/magnt/examples/notes-example.zip</span >
 #. {ph4}: <span translate="no">notes.csv</span>
 #. {ph5}: </span >
 #. {ph6}: <span class="terminal-cursor" aria-hidden="true">
@@ -10024,8 +10024,8 @@ msgstr ""
 #. {ph1}: </span >
 #. {ph2}: <span id="home-install-prompt" >
 #. {ph3}: <span translate="no" >npm install --global
-#. https://github.com/heldworld/rea/releases/latest/download/magnt.tgz; magnt
-#. setup</span >
+#. https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz;
+#. magnt setup</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -10306,7 +10306,7 @@ msgid "Switch to dark mode"
 msgstr "切換至深色模式"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/web/web-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/web/web-
 #. network-captures.md" >
 #. {ph1}: </a >
 #: website/public/guides/browser/index.html:484
@@ -11426,7 +11426,7 @@ msgid "Back to top"
 msgstr "回到頂部"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/website/evidence/reverse-
+#. href="https://github.com/heldworld/magnt/blob/main/website/evidence/reverse-
 #. engineering-models.md" >
 #. {ph1}: </a >
 #: website/public/blog/reverse-engineering-models/index.html:812
@@ -11698,7 +11698,7 @@ msgstr "Claude Desktop · 使用桌面聊天應用程式"
 
 #. {ph0}: <a href="https://claude.ai/download">
 #. {ph1}: </a>
-#. {ph2}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph2}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/client-configuration.md#claude-desktop" >
 #. {ph3}: </a >
 #: website/public/get-started/index.html:605
@@ -11732,10 +11732,10 @@ msgctxt "page:get-started/index.html"
 msgid "All supported clients and setup IDs"
 msgstr "全部支援的用戶端與 setup ID"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/client-configuration.md" >
 #. {ph1}: </a >
-#. {ph2}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph2}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#released-package-and-main" >
 #. {ph3}: </a >
 #: website/public/get-started/index.html:643
@@ -11760,7 +11760,7 @@ msgid ""
 " command on the Bot's computer:"
 msgstr "在 Grok Bot 聊天中，請它新增名為 {ph0} 的自訂 MCP 服務，在 Bot 的電腦上執行這條指令："
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/client-configuration.md#other-client-settings" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:674
@@ -11818,7 +11818,7 @@ msgstr "你的程式設計助手"
 #. {ph1}: </span >
 #. {ph2}: <span id="setup-first-prompt" >
 #. {ph3}: <span translate="no"
-#. >https://heldworld.github.io/rea/examples/notes-example.zip</span >
+#. >https://heldworld.github.io/magnt/examples/notes-example.zip</span >
 #. {ph4}: <span translate="no">notes.csv</span>
 #. {ph5}: </span >
 #. {ph6}: <span class="terminal-cursor" aria-hidden="true">
@@ -11969,7 +11969,7 @@ msgid ""
 "System Settings → Privacy & Security → Automation, then retry."
 msgstr "如果 macOS 請求自動化權限，在「系統設定 → 隱私權與安全性 → 自動化」中允許啟動 magnt 的應用程式，然後重試。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#hopper" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1017
@@ -12041,11 +12041,11 @@ msgid ""
 "agent."
 msgstr "在同一個終端機工作階段中執行這些指令。設定路徑後重新執行 setup，確認更新後的用戶端設定，再重新啟動程式設計助手。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#ghidra" >
 #. {ph1}: </a >
 #. {ph2}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/providers/windows-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/providers/windows-
 #. ghidra-p0.md" >
 #. {ph3}: </a >
 #: website/public/get-started/index.html:1176
@@ -12078,7 +12078,7 @@ msgid ""
 msgstr "使用按分析工具指南準備好的 JSON 註冊檔案，再重新執行 setup 並重新啟動程式設計助手。"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/providers/ida-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/providers/ida-
 #. provider.md" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1266
@@ -12223,15 +12223,15 @@ msgid "Process behavior"
 msgstr "行程行為"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/android/flutter-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/android/flutter-
 #. analysis.md" >
 #. {ph1}: </a >
 #. {ph2}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/javascript/javascript-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/javascript/javascript-
 #. artifact-reconstruction.md" >
 #. {ph3}: </a >
 #. {ph4}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/evm/evm-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/evm/evm-
 #. bytecode.md" >
 #. {ph5}: </a >
 #. {ph6}: <a href="../guides/">
@@ -12307,7 +12307,7 @@ msgid ""
 "magnt's client configuration and skill."
 msgstr "全域安裝的 CLI 用 {ph0} 更新。使用 {ph1} 移除 magnt 的用戶端設定和技能。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#diagnose-update-and-remove" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1715
@@ -12494,7 +12494,7 @@ msgid ""
 "guide for your computer:"
 msgstr "macOS 編譯需要 Xcode Command Line Tools、make 和 bison。選擇符合電腦架構的指南："
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#missing-macos-native-decompiler" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1134
@@ -12503,7 +12503,7 @@ msgctxt "page:get-started/index.html"
 msgid "{ph0}macOS · Intel{ph1}"
 msgstr "{ph0}macOS · Intel{ph1}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#macos-arm64-native-decompiler" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1140
@@ -12727,7 +12727,7 @@ msgstr "複製遊戲重建提示詞"
 #. {ph0}: <span class="prompt-symbol" aria-hidden="true">
 #. {ph1}: </span >
 #. {ph2}: <span id="website-project-prompt" >
-#. {ph3}: <span translate="no" >https://heldworld.github.io/rea/</span >
+#. {ph3}: <span translate="no" >https://heldworld.github.io/magnt/</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -13045,7 +13045,7 @@ msgstr ""
 "先描述你希望代理在 Linux 桌面應用程式中練習的任務。例如，請它建立 Gnote "
 "環境，練習將橄欖油加入購物清單。代理會在本機建置電腦上安裝應用程式、編寫任務並匯出環境，接著在全新的電腦上透過螢幕截圖、滑鼠與鍵盤進行驗證。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/desktop-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/desktop-
 #. build-computer.md#set-up-a-build-host" >
 #. {ph1}: </a >
 #: website/public/guides/rl-environments/index.html:493
@@ -13442,10 +13442,10 @@ msgid ""
 msgstr ""
 "分享資料夾前，請檢查其中保留的回應內容與本機路徑。自訂標頭、查詢參數值與內文中的權杖可能仍然存在。憑證名稱警告只會標出需要檢查的位置，不會移除這些值。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/agent-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/agent-
 #. environments-quickstart.md" >
 #. {ph1}: </a >
-#. {ph2}: <a href="https://github.com/heldworld/rea/blob/main/docs/agent-
+#. {ph2}: <a href="https://github.com/heldworld/magnt/blob/main/docs/agent-
 #. environments.md" >
 #. {ph3}: </a >
 #: website/public/guides/rl-environments/index.html:469
@@ -13704,7 +13704,7 @@ msgctxt "page:index.html"
 msgid "{ph0}Read the FAQ{ph1} for setup help and common questions."
 msgstr "{ph0}閱讀常見問題{ph1}，取得安裝協助與常見問題解答。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues/new/choose" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues/new/choose" >
 #. {ph1}: </a >
 #: website/public/index.html:1495
 #, python-brace-format
@@ -13746,7 +13746,7 @@ msgstr "支援的發行版上的 x86_64 安裝程式"
 #. {ph0}: <a href="../../get-started/">
 #. {ph1}: </a>
 #. {ph2}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/android/android-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/android/android-
 #. analysis.md" >
 #. {ph3}: </a >
 #: website/public/showcase/aegis/index.html:710
@@ -13790,7 +13790,7 @@ msgstr ""
 "{ph0}Hopper{ph1}（macOS 或 Linux）：magnt 的設定程式會偵測它，或提供安裝選項。在 macOS 上，首次分析前請先開啟 "
 "Hopper 一次，選擇試用模式或啟用授權。Linux 自動設定需要 x86_64；Linux arm64 請使用 Ghidra。"
 
-#: website/public/faq/index.html:355
+#: website/public/faq/index.html:357
 msgctxt "page:faq/index.html"
 msgid ""
 "Review the changes and restart your agent. Running setup again points your "
@@ -13798,7 +13798,7 @@ msgid ""
 "you."
 msgstr "檢查變更後，重新啟動程式設計助手。重新執行 setup 會讓助手改用新版本。你也可以直接請助手幫你更新 magnt。"
 
-#: website/public/faq/index.html:339
+#: website/public/faq/index.html:341
 msgctxt "page:faq/index.html"
 msgid "If you installed the CLI with npm:"
 msgstr "如果你透過 npm 安裝了 CLI："
@@ -13816,7 +13816,7 @@ msgstr "要更新程式設計助手的連線，重新執行最新版 setup，檢
 #: website/public/blog/touhou-reconstruction/index.html:1079
 #: website/public/contributors/index.html:2837
 #: website/public/examples/dino-lab/index.html:475
-#: website/public/faq/index.html:712
+#: website/public/faq/index.html:714
 #: website/public/first-investigation/index.html:542
 #: website/public/get-started/index.html:1754
 #: website/public/guides/browser/index.html:507
@@ -13845,7 +13845,7 @@ msgstr "藉助你的程式設計助手，弄懂任何應用程式的運作方式
 #: website/public/blog/touhou-reconstruction/index.html:1082
 #: website/public/contributors/index.html:2840
 #: website/public/examples/dino-lab/index.html:478
-#: website/public/faq/index.html:715
+#: website/public/faq/index.html:717
 #: website/public/first-investigation/index.html:545
 #: website/public/get-started/index.html:1757
 #: website/public/guides/browser/index.html:510
@@ -13874,7 +13874,7 @@ msgstr "產品"
 #: website/public/blog/touhou-reconstruction/index.html:1084
 #: website/public/contributors/index.html:2842
 #: website/public/examples/dino-lab/index.html:480
-#: website/public/faq/index.html:717
+#: website/public/faq/index.html:719
 #: website/public/first-investigation/index.html:547
 #: website/public/get-started/index.html:1759
 #: website/public/guides/browser/index.html:512
@@ -13904,7 +13904,7 @@ msgstr "{ph0}開始使用{ph1}"
 #: website/public/blog/touhou-reconstruction/index.html:1085
 #: website/public/contributors/index.html:2843
 #: website/public/examples/dino-lab/index.html:481
-#: website/public/faq/index.html:718
+#: website/public/faq/index.html:720
 #: website/public/first-investigation/index.html:548
 #: website/public/get-started/index.html:1760
 #: website/public/guides/browser/index.html:513
@@ -13934,7 +13934,7 @@ msgstr "{ph0}指南{ph1}"
 #: website/public/blog/touhou-reconstruction/index.html:1086
 #: website/public/contributors/index.html:2844
 #: website/public/examples/dino-lab/index.html:482
-#: website/public/faq/index.html:719
+#: website/public/faq/index.html:721
 #: website/public/first-investigation/index.html:549
 #: website/public/get-started/index.html:1761
 #: website/public/guides/browser/index.html:514
@@ -13957,14 +13957,14 @@ msgctxt "shared"
 msgid "{ph0}Showcases{ph1}"
 msgstr "{ph0}案例展示{ph1}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/tree/main/docs">
+#. {ph0}: <a href="https://github.com/heldworld/magnt/tree/main/docs">
 #. {ph1}: </a>
 #: website/public/blog/index.html:273
 #: website/public/blog/reverse-engineering-models/index.html:924
 #: website/public/blog/touhou-reconstruction/index.html:1088
 #: website/public/contributors/index.html:2846
 #: website/public/examples/dino-lab/index.html:484
-#: website/public/faq/index.html:721
+#: website/public/faq/index.html:723
 #: website/public/first-investigation/index.html:551
 #: website/public/get-started/index.html:1763
 #: website/public/guides/browser/index.html:516
@@ -13992,7 +13992,7 @@ msgstr "{ph0}文件{ph1}"
 #: website/public/blog/touhou-reconstruction/index.html:1092
 #: website/public/contributors/index.html:2850
 #: website/public/examples/dino-lab/index.html:488
-#: website/public/faq/index.html:725
+#: website/public/faq/index.html:727
 #: website/public/first-investigation/index.html:555
 #: website/public/get-started/index.html:1767
 #: website/public/guides/browser/index.html:520
@@ -14021,7 +14021,7 @@ msgstr "社群"
 #: website/public/blog/touhou-reconstruction/index.html:1095
 #: website/public/contributors/index.html:2853
 #: website/public/examples/dino-lab/index.html:491
-#: website/public/faq/index.html:728
+#: website/public/faq/index.html:730
 #: website/public/first-investigation/index.html:558
 #: website/public/get-started/index.html:1770
 #: website/public/guides/browser/index.html:523
@@ -14044,14 +14044,14 @@ msgctxt "shared"
 msgid "{ph0}Contributors{ph1}"
 msgstr "{ph0}貢獻者{ph1}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/LICENSE">
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/LICENSE">
 #. {ph1}: </a>
 #: website/public/blog/index.html:284
 #: website/public/blog/reverse-engineering-models/index.html:935
 #: website/public/blog/touhou-reconstruction/index.html:1099
 #: website/public/contributors/index.html:2857
 #: website/public/examples/dino-lab/index.html:495
-#: website/public/faq/index.html:732
+#: website/public/faq/index.html:734
 #: website/public/first-investigation/index.html:562
 #: website/public/get-started/index.html:1774
 #: website/public/guides/browser/index.html:527
@@ -14140,7 +14140,7 @@ msgid "Where do I get magnt safely?"
 msgstr "從哪裡安全地取得 magnt？"
 
 #. {ph0}: <code>.exe</code>
-#: website/public/faq/index.html:257
+#: website/public/faq/index.html:259
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -14148,24 +14148,24 @@ msgid ""
 "copied repository with a similar name, as unofficial."
 msgstr "magnt 沒有可供下載的 {ph0} 或獨立應用程式。其他任何下載，或名稱相似的複製儲存庫，都應視為非官方版本。"
 
-#: website/public/faq/index.html:264
+#: website/public/faq/index.html:266
 msgctxt "page:faq/index.html"
 msgid "Is magnt free?"
 msgstr "magnt 是免費的嗎？"
 
-#: website/public/faq/index.html:265
+#: website/public/faq/index.html:267
 msgctxt "page:faq/index.html"
 msgid ""
 "Yes. magnt is open source under the MIT license. You use your own coding "
 "agent and pay for its model as usual."
 msgstr "免費。magnt 以 MIT 授權條款開源。你使用自己的程式設計助手，照常為它的模型付費即可。"
 
-#: website/public/faq/index.html:471
+#: website/public/faq/index.html:473
 msgctxt "page:faq/index.html"
 msgid "Does magnt recover the original source code?"
 msgstr "magnt 能還原原始程式碼嗎？"
 
-#: website/public/faq/index.html:472
+#: website/public/faq/index.html:474
 msgctxt "page:faq/index.html"
 msgid ""
 "No. Compiled apps don't contain their original source code. magnt returns "
@@ -14179,7 +14179,7 @@ msgstr ""
 #. {ph1}: </a >
 #. {ph2}: <a href="../showcase/ctf/">
 #. {ph3}: </a>
-#: website/public/faq/index.html:478
+#: website/public/faq/index.html:480
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -14192,14 +14192,14 @@ msgstr ""
 "程式設計助手根據這些結果解釋功能如何運作，或編寫行為相同的新程式碼，供你測試。{ph0}DX-Ball 計算規則{ph1}展示了一個用 C "
 "重建、編譯後與原版位元組完全一致的函式；{ph2}CTF flag 檢查器{ph3}則在一個更小的程式上示範了同樣的過程。"
 
-#: website/public/faq/index.html:492
+#: website/public/faq/index.html:494
 msgctxt "page:faq/index.html"
 msgid ""
 "How is magnt different from asking my agent to use Ghidra, or from a Ghidra "
 "or IDA MCP server?"
 msgstr "magnt 和直接讓助手用 Ghidra，或使用 Ghidra、IDA 的 MCP 伺服器，有什麼不同？"
 
-#: website/public/faq/index.html:496
+#: website/public/faq/index.html:498
 msgctxt "page:faq/index.html"
 msgid ""
 "Those connect your agent to one tool. magnt gives your agent one set of "
@@ -14211,7 +14211,7 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/ghidra-ida-ai-agent/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:502
+#: website/public/faq/index.html:504
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -14223,14 +14223,14 @@ msgstr ""
 "magnt 的回答會說明每條結論的來源，以及哪些內容無法核實；setup 會自動把 magnt "
 "連線到你的助手。你可以在同一段對話中繼續追問。{ph0}在 magnt 中使用 Ghidra 或 IDA{ph1}。"
 
-#: website/public/faq/index.html:512
+#: website/public/faq/index.html:514
 msgctxt "page:faq/index.html"
 msgid "Is reverse engineering legal?"
 msgstr "逆向工程合法嗎？"
 
 #. {ph0}: <a href="../guides/what-is-reverse-engineering/#legal" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:513
+#: website/public/faq/index.html:515
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -14399,7 +14399,7 @@ msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid "Copy"
 msgstr "複製"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#ghidra" >
 #. {ph1}: </a >
 #: website/public/guides/ghidra-ida-ai-agent/index.html:290
@@ -14441,7 +14441,7 @@ msgstr ""
 "MCP{ph5}。"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/providers/ida-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/providers/ida-
 #. provider.md" >
 #. {ph1}: </a >
 #: website/public/guides/ghidra-ida-ai-agent/index.html:328
@@ -15380,7 +15380,7 @@ msgstr "用 AI 逆向分析 1990 年代的 DOS 遊戲：magnt 讀取 TH04 的原
 
 #. {ph0}: <a href="../get-started/#native">
 #. {ph1}: </a>
-#: website/public/faq/index.html:269
+#: website/public/faq/index.html:271
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -15959,12 +15959,12 @@ msgctxt "page:examples/dino-lab/index.html"
 msgid "{ph0}Home{ph1} / Dinosaur speed lab"
 msgstr "{ph0}首頁{ph1} / 恐龍速度實驗室"
 
-#: website/public/faq/index.html:279
+#: website/public/faq/index.html:281
 msgctxt "page:faq/index.html"
 msgid "Do I need to know how to code?"
 msgstr "我需要會寫程式嗎？"
 
-#: website/public/faq/index.html:280
+#: website/public/faq/index.html:282
 msgctxt "page:faq/index.html"
 msgid ""
 "No. You ask your agent questions in plain words, and it uses magnt to look "
@@ -15975,20 +15975,20 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/new-to-ai-agents/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:286
+#: website/public/faq/index.html:288
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "Never used an AI agent? {ph0}Start with the beginner's guide{ph1}."
 msgstr "從沒用過 AI 程式設計助手？{ph0}從新手指南開始{ph1}。"
 
-#: website/public/faq/index.html:294
+#: website/public/faq/index.html:296
 msgctxt "page:faq/index.html"
 msgid "Does magnt work on Windows, macOS and Linux?"
 msgstr "magnt 能在 Windows、macOS 和 Linux 上執行嗎？"
 
 #. {ph0}: <span translate="no">Hopper</span>
 #. {ph1}: <span translate="no">Ghidra</span>
-#: website/public/faq/index.html:295
+#: website/public/faq/index.html:297
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -16000,16 +16000,16 @@ msgstr ""
 "上的支援仍屬實驗性質。少數分析類型需要 Linux。"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/reference/supported-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/reference/supported-
 #. targets.md" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:301
+#: website/public/faq/index.html:303
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}See what each kind of analysis needs{ph1}."
 msgstr "{ph0}查看每種分析需要什麼{ph1}。"
 
-#: website/public/faq/index.html:322
+#: website/public/faq/index.html:324
 msgctxt "page:faq/index.html"
 msgid "Which agent should I pick?"
 msgstr "該選哪個程式設計助手？"
@@ -16018,7 +16018,7 @@ msgstr "該選哪個程式設計助手？"
 #. {ph1}: <span translate="no">Claude Code</span>
 #. {ph2}: <span translate="no">Claude Desktop</span>
 #. {ph3}: <span translate="no">OpenCode</span>
-#: website/public/faq/index.html:323
+#: website/public/faq/index.html:325
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -16031,23 +16031,23 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/new-to-ai-agents/#pick" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:331
+#: website/public/faq/index.html:333
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}Compare them in the beginner's guide{ph1}."
 msgstr "{ph0}在新手指南裡比較它們{ph1}。"
 
-#: website/public/faq/index.html:362
+#: website/public/faq/index.html:364
 msgctxt "page:faq/index.html"
 msgid "How do I remove magnt?"
 msgstr "如何移除 magnt？"
 
-#: website/public/faq/index.html:363
+#: website/public/faq/index.html:365
 msgctxt "page:faq/index.html"
 msgid "Run this in a terminal, then restart your agent:"
 msgstr "在終端機裡執行下面的指令，然後重新啟動你的程式設計助手："
 
-#: website/public/faq/index.html:366
+#: website/public/faq/index.html:368
 msgctxt "page:faq/index.html"
 msgid "Terminal · remove magnt"
 msgstr "終端機 · 移除 magnt"
@@ -16055,7 +16055,7 @@ msgstr "終端機 · 移除 magnt"
 #. {ph0}: <span translate="no">Hopper</span>
 #. {ph1}: <span translate="no">Node.js</span>
 #. {ph2}: <code>--purge-data</code>
-#: website/public/faq/index.html:378
+#: website/public/faq/index.html:380
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -16066,26 +16066,26 @@ msgstr ""
 "它會移除 magnt 與程式設計助手的連線以及它的技能檔案，但會保留 {ph0}、{ph1}、你的其他工具以及你儲存的結果。加上 {ph2} 還會刪除 "
 "magnt 的快取。"
 
-#: website/public/faq/index.html:523
+#: website/public/faq/index.html:525
 msgctxt "page:faq/index.html"
 msgid "Can magnt crack apps or remove copy protection?"
 msgstr "magnt 能破解應用程式或移除防拷保護嗎？"
 
-#: website/public/faq/index.html:526
+#: website/public/faq/index.html:528
 msgctxt "page:faq/index.html"
 msgid ""
 "No. magnt reads and observes programs to explain how they work. It doesn't "
 "change them or break copy protection."
 msgstr "不能。magnt 透過讀取和觀察程式來解釋它們如何運作。它不會修改程式，也不會破解防拷保護。"
 
-#: website/public/faq/index.html:532
+#: website/public/faq/index.html:534
 msgctxt "page:faq/index.html"
 msgid "Is it safe to look at a suspicious file?"
 msgstr "查看可疑檔案安全嗎？"
 
 #. {ph0}: <span translate="no">JavaScript</span>
 #. {ph1}: <span translate="no">.NET</span>
-#: website/public/faq/index.html:533
+#: website/public/faq/index.html:535
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -16093,7 +16093,7 @@ msgid ""
 "programs only reads the files you give it."
 msgstr "讀取檔案不會執行它。對原生程式、{ph0} 和 {ph1} 程式的靜態分析只讀取你提供的檔案。"
 
-#: website/public/faq/index.html:539
+#: website/public/faq/index.html:541
 msgctxt "page:faq/index.html"
 msgid ""
 "Features that watch a program while it runs do start it, with your normal "
@@ -16101,7 +16101,7 @@ msgid ""
 "machine."
 msgstr "在程式執行時觀察它的功能確實會啟動該程式，並使用你的一般權限。可疑軟體只應在另一台電腦或虛擬機器中執行。"
 
-#: website/public/faq/index.html:670
+#: website/public/faq/index.html:672
 msgctxt "page:faq/index.html"
 msgid ""
 "No. magnt analyzes the app on your own computer. Your agent does send your "
@@ -16111,14 +16111,14 @@ msgstr ""
 "不會。magnt 在你自己的電腦上分析應用程式。不過，你的程式設計助手仍會把你的問題以及它為了回答而讀取的內容，傳送給營運它的 AI "
 "公司，因此適用該公司的隱私權政策。"
 
-#: website/public/faq/index.html:676
+#: website/public/faq/index.html:678
 msgctxt "page:faq/index.html"
 msgid ""
 "Keep private files out of the conversation unless you're comfortable with "
 "that."
 msgstr "如果你介意，就不要把私人檔案放進對話。"
 
-#: website/public/faq/index.html:367
+#: website/public/faq/index.html:369
 msgctxt "page:faq/index.html"
 msgid "Copy magnt removal command"
 msgstr "複製移除 magnt 的指令"
@@ -16409,8 +16409,8 @@ msgstr "向你的代理詢問某個應用程式、遊戲或網站，magnt 會為
 #. {ph1}: </span >
 #. {ph2}: <span id="agent-install-prompt" >
 #. {ph3}: <span translate="no" >npm install --global
-#. https://github.com/heldworld/rea/releases/latest/download/magnt.tgz; magnt
-#. setup</span >
+#. https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz;
+#. magnt setup</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -16571,7 +16571,7 @@ msgstr ""
 "以上版本，請執行{ph2}Node.js 24 LTS 安裝程式（.pkg）{ph3}。接著重新開啟「終端機」。"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/reference/supported-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/reference/supported-
 #. targets.md#host-compatibility" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1310
@@ -16623,15 +16623,15 @@ msgctxt "page:guides/javascript/index.html"
 msgid "Trace the export channel"
 msgstr "追蹤匯出通道"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea">
-#. {ph1}: </a>
+#. {ph0}: <a href="https://github.com/heldworld/magnt" >
+#. {ph1}: </a >
 #: website/public/faq/index.html:252
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"The official source of magnt is the {ph0}heldworld/rea{ph1} repository on "
+"The official source of magnt is the {ph0}heldworld/magnt{ph1} repository on "
 "GitHub."
-msgstr "magnt 的官方來源是 GitHub 上的 {ph0}heldworld/rea{ph1} 儲存庫。"
+msgstr "magnt 的官方來源是 GitHub 上的 {ph0}heldworld/magnt{ph1} 儲存庫。"
 
 #. {ph0}: <a class="text-link" href="guides/rl-environments/" >
 #. {ph1}: </a >
@@ -16716,13 +16716,14 @@ msgstr "{ph0}閱讀指南{ph1}"
 #, python-brace-format
 #~ msgctxt "page:faq/index.html"
 #~ msgid ""
-#~ "magnt comes from three official places: the {ph0}heldworld/rea{ph1} "
+#~ "magnt comes from three official places: the {ph0}heldworld/magnt{ph1} "
 #~ "repository on GitHub, the {ph2}{ph3}{ph4} package on npm, and this website. "
 #~ "You install it by running {ph5}. Agent plugin marketplaces and the MCP "
 #~ "Registry install the same npm package."
 #~ msgstr ""
-#~ "magnt 只有三個官方來源：GitHub 上的 {ph0}heldworld/rea{ph1} 儲存庫、npm 上的 {ph2}{ph3}{ph4} "
-#~ "套件，以及本網站。安裝方式是執行 {ph5}。程式設計助手的外掛市場和 MCP Registry 安裝的也是同一個 npm 套件。"
+#~ "magnt 只有三個官方來源：GitHub 上的 {ph0}heldworld/magnt{ph1} 儲存庫、npm 上的 "
+#~ "{ph2}{ph3}{ph4} 套件，以及本網站。安裝方式是執行 {ph5}。程式設計助手的外掛市場和 MCP Registry 安裝的也是同一個 "
+#~ "npm 套件。"
 
 #~ msgctxt "page:index.html"
 #~ msgid "Follow magnt on X"
@@ -18500,12 +18501,12 @@ msgstr "{ph0}閱讀指南{ph1}"
 #, python-brace-format
 #~ msgctxt "page:first-investigation/index.html"
 #~ msgid ""
-#~ "{ph0}›{ph1}{ph2}Download https://heldworld.github.io/rea/examples/notes-"
+#~ "{ph0}›{ph1}{ph2}Download https://heldworld.github.io/magnt/examples/notes-"
 #~ "example.zip into a new example folder and unpack it. Use magnt to find what "
 #~ "happens when I click Export notes. Show where notes.csv is written, which "
 #~ "fields it contains, and the relevant files and lines.{ph3}{ph4}{ph5}"
 #~ msgstr ""
-#~ "{ph0}›{ph1}{ph2}下載 https://heldworld.github.io/rea/examples/notes-"
+#~ "{ph0}›{ph1}{ph2}下載 https://heldworld.github.io/magnt/examples/notes-"
 #~ "example.zip 到一個新的示例資料夾中並解壓縮。 使用方法 magnt 要查詢當我單擊匯出筆記時會發生什麼。 "
 #~ "顯示註釋的位置。csv被寫入，它包含哪些欄位，以及相關的檔案和行。{ph3}{ph4}{ph5}"
 
@@ -18544,10 +18545,10 @@ msgstr "{ph0}閱讀指南{ph1}"
 #, python-brace-format
 #~ msgctxt "page:index.html"
 #~ msgid ""
-#~ "{ph0}›{ph1}{ph2}Use magnt to inspect https://heldworld.github.io/rea/. Clone"
-#~ " this website for me.{ph3}{ph4}{ph5}"
+#~ "{ph0}›{ph1}{ph2}Use magnt to inspect https://heldworld.github.io/magnt/. "
+#~ "Clone this website for me.{ph3}{ph4}{ph5}"
 #~ msgstr ""
-#~ "{ph0}›{ph1}{ph2}使用方法 magnt 檢查 https://heldworld.github.io/rea/. "
+#~ "{ph0}›{ph1}{ph2}使用方法 magnt 檢查 https://heldworld.github.io/magnt/. "
 #~ "為我克隆這個網站。{ph3}{ph4}{ph5}"
 
 #~ msgctxt "figure:ctf-mask-equation.svg"

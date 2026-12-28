@@ -14,10 +14,10 @@ import { latestReleaseVersion, releasesUrl } from "./LatestRelease.js";
 
 it("installs and updates from the repository named in package.json", () => {
   expect(PRODUCT_IDENTITY.releasesUrl).toBe(
-    "https://github.com/heldworld/rea/releases",
+    "https://github.com/heldworld/magnt/releases",
   );
   expect(releasePackageUrl("8.0.0-rc.1")).toBe(
-    "https://github.com/heldworld/rea/releases/download/magnt-8.0.0-rc.1/magnt.tgz",
+    "https://github.com/heldworld/magnt/releases/download/magnt-8.0.0-rc.1/magnt.tgz",
   );
   expect(releasesUrl({})).toBe(PRODUCT_IDENTITY.releasesUrl);
   expect(
@@ -31,6 +31,32 @@ it("reads the version from the latest-release redirect", async () => {
   }));
   expect(await latestReleaseVersion(server.url)).toEqual(ok("8.1.0"));
   expect(server.requests).toEqual(["HEAD /releases/latest"]);
+});
+
+it("follows a renamed repository to its latest release", async () => {
+  const server = await startReleaseServer((path) => ({
+    location: path.startsWith("/renamed/")
+      ? releaseLocation("8.1.0")
+      : "/renamed/releases/latest",
+  }));
+  expect(await latestReleaseVersion(server.url)).toEqual(ok("8.1.0"));
+  expect(server.requests).toEqual([
+    "HEAD /releases/latest",
+    "HEAD /renamed/releases/latest",
+  ]);
+});
+
+it("stops following a repository that keeps redirecting", async () => {
+  const server = await startReleaseServer(() => ({
+    location: "/releases/latest",
+  }));
+  expect(await latestReleaseVersion(server.url)).toEqual(
+    err({
+      kind: "unavailable",
+      detail: `${server.url}/latest redirected too many times`,
+    }),
+  );
+  expect(server.requests).toHaveLength(4);
 });
 
 it.each([

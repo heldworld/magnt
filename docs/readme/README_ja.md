@@ -9,7 +9,7 @@
 アプリやゲーム、ウェブサイトについて、コーディングエージェントに聞いてみましょう。magnt を使うとエージェントが中身を調べ、<br />
 機能の仕組みを説明し、根拠を示したうえで、あなたのプロジェクト向けに同じような機能を作れます。
 
-[![GitHub stars](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · **日本語** · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -35,7 +35,7 @@ magnt はエージェントを分析ツールにつなぎ、ネイティブバ�
 [Node.js](https://nodejs.org/) をインストールしたら、分析したいプロジェクトの外にある信頼できるフォルダーで次のコマンドを実行します。
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -85,7 +85,7 @@ DownUnderCTF の masked squares 問題にあるチェックを見つけて方程
 PC-98 のゲームが弾の輪をどう並べ、プレイヤーに向けて狙うのかを突き止めます。
 [再構築リポジトリ](https://github.com/N0zoM1z0/th04)
 
-magnt で面白いものを調べましたか？対象、あなたの質問、わかったことを添えて、[issue](https://github.com/heldworld/rea/issues) や [pull request](https://github.com/heldworld/rea/pulls) で共有してください。
+magnt で面白いものを調べましたか？対象、あなたの質問、わかったことを添えて、[issue](https://github.com/heldworld/magnt/issues) や [pull request](https://github.com/heldworld/magnt/pulls) で共有してください。
 
 ## magnt の仕組み
 
@@ -125,7 +125,7 @@ magnt は、ネイティブバイナリ、JavaScript や Electron のアプリ�
 
 ## 貢献する
 
-magnt への貢献を歓迎します！[issue を作成](https://github.com/heldworld/rea/issues)してバグや機能の提案を報告したり、[pull request を送信](https://github.com/heldworld/rea/pulls)してコードやドキュメントを改善したりできます。開発環境とチェックは [CONTRIBUTING.md](../../CONTRIBUTING.md)、検証レーンは[テストガイド](../development/testing.md)を参照してください。
+magnt への貢献を歓迎します！[issue を作成](https://github.com/heldworld/magnt/issues)してバグや機能の提案を報告したり、[pull request を送信](https://github.com/heldworld/magnt/pulls)してコードやドキュメントを改善したりできます。開発環境とチェックは [CONTRIBUTING.md](../../CONTRIBUTING.md)、検証レーンは[テストガイド](../development/testing.md)を参照してください。
 
 magnt を使い、バグを報告し、ビルドをテストし、修正に貢献してくださるすべての方に感謝します。
 

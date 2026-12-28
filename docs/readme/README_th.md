@@ -9,7 +9,7 @@
 ถามเอเจนต์เขียนโค้ดของคุณเกี่ยวกับแอป เกม หรือเว็บไซต์ได้เลย magnt ช่วยให้เอเจนต์มองเข้าไปข้างใน<br />
 อธิบายว่าฟีเจอร์ทำงานอย่างไร แสดงหลักฐาน และสร้างเวอร์ชันของคุณเองสำหรับโปรเจกต์ของคุณ
 
-[![ดาวบน GitHub](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![ดาวบน GitHub](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![สัญญาอนุญาต MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · **ไทย** · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -41,7 +41,7 @@ Electron แอสเซมบลี .NET และเว็บไซต์ ค�
 คำสั่งนี้จากโฟลเดอร์ที่เชื่อถือได้ ซึ่งอยู่นอกโปรเจกต์ที่คุณจะวิเคราะห์:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -104,8 +104,8 @@ flag กับโปรแกรมต้นฉบับ
 [รีโพซิทอรีการสร้างขึ้นใหม่](https://github.com/N0zoM1z0/th04)
 
 เคยใช้ magnt กับอะไรที่น่าสนใจไหม? แบ่งปันผ่าน
-[issue](https://github.com/heldworld/rea/issues) หรือ
-[pull request](https://github.com/heldworld/rea/pulls) พร้อมบอกเป้าหมาย คำถามของคุณ
+[issue](https://github.com/heldworld/magnt/issues) หรือ
+[pull request](https://github.com/heldworld/magnt/pulls) พร้อมบอกเป้าหมาย คำถามของคุณ
 และสิ่งที่คุณค้นพบ
 
 ## magnt ทำงานอย่างไร
@@ -159,8 +159,8 @@ magnt รองรับไบนารีเนทีฟ แอป JavaScript �
 
 ## การมีส่วนร่วม
 
-เรายินดีรับความช่วยเหลือในการพัฒนา magnt! [เปิด issue](https://github.com/heldworld/rea/issues)
-เพื่อรายงานบั๊กหรือเสนอฟีเจอร์ หรือ[ส่ง pull request](https://github.com/heldworld/rea/pulls)
+เรายินดีรับความช่วยเหลือในการพัฒนา magnt! [เปิด issue](https://github.com/heldworld/magnt/issues)
+เพื่อรายงานบั๊กหรือเสนอฟีเจอร์ หรือ[ส่ง pull request](https://github.com/heldworld/magnt/pulls)
 เพื่อปรับปรุงโค้ดหรือเอกสาร ดู [CONTRIBUTING.md](../../CONTRIBUTING.md) สำหรับการตั้งค่า
 สภาพแวดล้อมพัฒนาและการตรวจสอบ และดู[คู่มือการทดสอบ](../development/testing.md)
 สำหรับแนวทางการตรวจยืนยัน

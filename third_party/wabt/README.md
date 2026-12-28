@@ -11,7 +11,7 @@ an existing tool directory with `MAGNT_WABT_BIN_DIRECTORY`.
 - Verification fixture compiler: `wat2wasm` (not a runtime prerequisite).
 
 The adapter admits the release range stated in the
-[WASM guide](https://github.com/heldworld/rea/blob/main/docs/guides/wasm/wasm-artifacts.md#configure-wabt);
+[WASM guide](https://github.com/heldworld/magnt/blob/main/docs/guides/wasm/wasm-artifacts.md#configure-wabt);
 1.0.42 is the only verified release. It records the resolved executable path,
 SHA-256, exact banner and arguments for each tool.
 Version admission identifies the supported producer profile; it does not certify

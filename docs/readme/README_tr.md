@@ -9,7 +9,7 @@
 Kodlama ajanınıza bir uygulama, oyun veya web sitesi hakkında soru sorun. magnt, ajanınızın içine bakmasını,<br />
 bir özelliğin nasıl çalıştığını açıklamasını, kanıtları göstermesini ve projeniz için bir sürümünü yapmasını sağlar.
 
-[![GitHub yıldızları](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub yıldızları](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT lisansı](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · **Türkçe** · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -42,7 +42,7 @@ Aynı araçları terminalden de kullanabilirsiniz. Analiz kendi bilgisayarınız
 inceleyeceğiniz projenin dışında, güvendiğiniz bir klasörde çalıştırın:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -109,8 +109,8 @@ nişan aldığını bulun.
 [Yeniden yapım deposu](https://github.com/N0zoM1z0/th04)
 
 magnt'yı ilginç bir şey üzerinde mi kullandınız? Hedefi, sorunuzu ve bulduklarınızı
-bir [issue](https://github.com/heldworld/rea/issues) veya
-[pull request](https://github.com/heldworld/rea/pulls) ile paylaşın.
+bir [issue](https://github.com/heldworld/magnt/issues) veya
+[pull request](https://github.com/heldworld/magnt/pulls) ile paylaşın.
 
 ## magnt nasıl çalışır
 
@@ -169,8 +169,8 @@ Güvenlik açıklarını [SECURITY.md](../../SECURITY.md) üzerinden bildirin.
 ## Katkıda bulunma
 
 magnt için yardımınızı çok isteriz! Bir hata bildirmek veya özellik önermek için
-[issue açın](https://github.com/heldworld/rea/issues); kodu veya belgeleri
-geliştirmek için [pull request gönderin](https://github.com/heldworld/rea/pulls).
+[issue açın](https://github.com/heldworld/magnt/issues); kodu veya belgeleri
+geliştirmek için [pull request gönderin](https://github.com/heldworld/magnt/pulls).
 Geliştirme ortamı ve denetimler için [CONTRIBUTING.md](../../CONTRIBUTING.md),
 doğrulama adımları için [test rehberine](../development/testing.md) bakın.
 

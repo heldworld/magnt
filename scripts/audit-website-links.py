@@ -249,7 +249,7 @@ def probe_url(value):
             if empty_query:
                 value += "?"
         request = Request(value, headers={
-            "User-Agent": "magnt-Website-Verifier/1.0 (+https://github.com/heldworld/rea)",
+            "User-Agent": "magnt-Website-Verifier/1.0 (+https://github.com/heldworld/magnt)",
         })
         with urlopen(request, timeout=15) as response:
             return dict(result, status="ok", http_status=response.status, final_url=response.url)

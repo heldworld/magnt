@@ -1444,7 +1444,7 @@ npm install --save-exact magnt
 Or install it globally:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 ```
 
 See [package runners and global installation](installation.md#package-runners-and-global-installation)
@@ -1614,7 +1614,7 @@ server named `magnt` that runs on the Bot's computer. Replace `VERSION` with the
 magnt package version you want that server to run.
 
 ```bash
-npx -y https://github.com/heldworld/rea/releases/download/magnt-VERSION/magnt.tgz mcp
+npx -y https://github.com/heldworld/magnt/releases/download/magnt-VERSION/magnt.tgz mcp
 ```
 
 Do not put credentials in that command or its arguments. `magnt doctor --client grok_bot`

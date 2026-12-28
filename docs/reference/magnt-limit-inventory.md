@@ -5,8 +5,8 @@ from this revision. The inventory includes numeric `MAGNT_` launch limits and
 the fixed reconnect control generated into the Hopper bridge.
 `scripts/verify/magnt-numeric-limits.mjs` checks recognized TypeScript source
 reads (tests excluded) against the environment seeds of
-[`ANALYSIS_SETTINGS`](https://github.com/heldworld/rea/blob/main/src/domain/analysisSettingDefinitions.ts) or an
-exception in [`numericLimitRegistry.ts`](https://github.com/heldworld/rea/blob/main/src/domain/numericLimitRegistry.ts)
+[`ANALYSIS_SETTINGS`](https://github.com/heldworld/magnt/blob/main/src/domain/analysisSettingDefinitions.ts) or an
+exception in [`numericLimitRegistry.ts`](https://github.com/heldworld/magnt/blob/main/src/domain/numericLimitRegistry.ts)
 with a reason. Static syntax recognition cannot prove arbitrary dynamic reads
 or how often a function executes.
 

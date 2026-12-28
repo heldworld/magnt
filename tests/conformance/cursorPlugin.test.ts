@@ -12,14 +12,17 @@ import {
 import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
 
 const repositoryRoot = process.cwd();
-const releases = "https://github.com/heldworld/rea/releases";
+const releases = "https://github.com/heldworld/magnt/releases";
 const latest = `${releases}/latest/download/magnt.tgz`;
 const pinned = (version: string) =>
   `${releases}/download/magnt-${version}/magnt.tgz`;
 const packageJson = (version: string) => ({
   name: "magnt",
   version,
-  repository: { type: "git", url: "git+https://github.com/heldworld/rea.git" },
+  repository: {
+    type: "git",
+    url: "git+https://github.com/heldworld/magnt.git",
+  },
 });
 
 const authoredSkill = async (
@@ -108,7 +111,7 @@ describe("Cursor plugin", () => {
         version: "6.8.0",
         description: "Reverse engineer anything",
         author: { name: "heldworld" },
-        repository: "https://github.com/heldworld/rea",
+        repository: "https://github.com/heldworld/magnt",
         license: "MIT",
         keywords: ["magnt"],
         skills: ".cursor-plugin/skills",

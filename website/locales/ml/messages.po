@@ -189,7 +189,7 @@ msgstr "N0zoM1z0 · 2026 ഒക്ടോബർ 10"
 #: website/public/blog/touhou-reconstruction/index.html:1103
 #: website/public/contributors/index.html:2861
 #: website/public/examples/dino-lab/index.html:499
-#: website/public/faq/index.html:736
+#: website/public/faq/index.html:738
 #: website/public/first-investigation/index.html:566
 #: website/public/get-started/index.html:1778
 #: website/public/guides/browser/index.html:531
@@ -1465,7 +1465,7 @@ msgid "Evidence and model attribution"
 msgstr "തെളിവുകളും മോഡൽ ആട്രിബ്യൂഷനും"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/website/evidence/reverse-
+#. href="https://github.com/heldworld/magnt/blob/main/website/evidence/reverse-
 #. engineering-models.md" >
 #. {ph1}: </a >
 #: website/public/blog/reverse-engineering-models/index.html:812
@@ -3828,10 +3828,10 @@ msgctxt "page:faq/index.html"
 msgid "Terminal · agent setup"
 msgstr "ടെർമിനൽ · ഏജന്റ് സെറ്റപ്പ്"
 
-#: website/public/faq/index.html:230 website/public/faq/index.html:343
-#: website/public/faq/index.html:367 website/public/faq/index.html:452
-#: website/public/faq/index.html:557 website/public/faq/index.html:597
-#: website/public/faq/index.html:617
+#: website/public/faq/index.html:230 website/public/faq/index.html:345
+#: website/public/faq/index.html:369 website/public/faq/index.html:454
+#: website/public/faq/index.html:559 website/public/faq/index.html:599
+#: website/public/faq/index.html:619
 msgctxt "page:faq/index.html"
 msgid "Copy"
 msgstr "കോപ്പി"
@@ -3852,12 +3852,12 @@ msgstr ""
 " ചെയ്യുക, എന്നിട്ട് ഒരു ടാർഗെറ്റ് പാത്തും ഒരു ചോദ്യവും നൽകുക. "
 "ആവശ്യമായവയ്ക്കും ആദ്യ വിശകലനത്തിനും {ph0}സെറ്റപ്പ് ഗൈഡ് പിന്തുടരുക{ph1}."
 
-#: website/public/faq/index.html:309
+#: website/public/faq/index.html:311
 msgctxt "page:faq/index.html"
 msgid "Which coding agents can use magnt?"
 msgstr "ഏതൊക്കെ കോഡിംഗ് ഏജന്റുകൾക്ക് magnt ഉപയോഗിക്കാം?"
 
-#: website/public/faq/index.html:310
+#: website/public/faq/index.html:312
 msgctxt "page:faq/index.html"
 msgid ""
 "Any agent that supports local MCP servers. Setup includes Claude Code, "
@@ -3872,30 +3872,30 @@ msgstr ""
 
 #. {ph0}: <a href="../get-started/#agent">
 #. {ph1}: </a>
-#: website/public/faq/index.html:317
+#: website/public/faq/index.html:319
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}Connect your coding agent{ph1}."
 msgstr "{ph0}നിങ്ങളുടെ കോഡിംഗ് ഏജന്റ് ബന്ധിപ്പിക്കുക{ph1}."
 
-#: website/public/faq/index.html:338
+#: website/public/faq/index.html:340
 msgctxt "page:faq/index.html"
 msgid "How do I update magnt?"
 msgstr "magnt എങ്ങനെ അപ്ഡേറ്റ് ചെയ്യാം?"
 
-#: website/public/faq/index.html:342
+#: website/public/faq/index.html:344
 msgctxt "page:faq/index.html"
 msgid "Terminal · installed CLI"
 msgstr "ടെർമിനൽ · ഇൻസ്റ്റാൾ ചെയ്ത CLI"
 
-#: website/public/faq/index.html:387
+#: website/public/faq/index.html:389
 msgctxt "page:faq/index.html"
 msgid "Is installing the skill from skills.sh enough?"
 msgstr "skills.sh-ൽ നിന്ന് സ്കിൽ ഇൻസ്റ്റാൾ ചെയ്താൽ മതിയോ?"
 
 #. {ph0}: <a href="#install">
 #. {ph1}: </a>
-#: website/public/faq/index.html:390
+#: website/public/faq/index.html:392
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -3908,24 +3908,24 @@ msgstr ""
 "സെറ്റപ്പ്{ph1} റൺ ചെയ്യുക, എന്നിട്ട് ടൂളുകൾ വിളിക്കാൻ കഴിയുന്നതിനായി ഏജന്റ് "
 "റീസ്റ്റാർട്ട് ചെയ്യുക."
 
-#: website/public/faq/index.html:401
+#: website/public/faq/index.html:403
 msgctxt "page:faq/index.html"
 msgid "Analysis"
 msgstr "വിശകലനം"
 
-#: website/public/faq/index.html:404
+#: website/public/faq/index.html:406
 msgctxt "page:faq/index.html"
 msgid "What can I analyze with magnt?"
 msgstr "magnt ഉപയോഗിച്ച് എന്തൊക്കെ വിശകലനം ചെയ്യാം?"
 
-#: website/public/faq/index.html:405
+#: website/public/faq/index.html:407
 msgctxt "page:faq/index.html"
 msgid "Start with the kind of software you have:"
 msgstr "നിങ്ങളുടെ കൈവശമുള്ള സോഫ്റ്റ്‌വെയറിന്റെ തരത്തിൽ നിന്ന് തുടങ്ങുക:"
 
 #. {ph0}: <a href="../guides/native/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:407
+#: website/public/faq/index.html:409
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -3937,7 +3937,7 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/javascript/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:412
+#: website/public/faq/index.html:414
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -3949,7 +3949,7 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/browser/">
 #. {ph1}: </a>
-#: website/public/faq/index.html:417
+#: website/public/faq/index.html:419
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}Browser pages{ph1}: scripts, requests and runtime observations."
@@ -3958,7 +3958,7 @@ msgstr ""
 
 #. {ph0}: <a href="../showcase/">
 #. {ph1}: </a>
-#: website/public/faq/index.html:422
+#: website/public/faq/index.html:424
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -3970,12 +3970,12 @@ msgstr ""
 "എന്നിവയ്ക്കും magnt-യിൽ വർക്ക്ഫ്ലോകളുണ്ട്. പ്രായോഗിക അന്വേഷണങ്ങൾക്ക് "
 "{ph0}കേസ് സ്റ്റഡികൾ കാണുക{ph1}."
 
-#: website/public/faq/index.html:430
+#: website/public/faq/index.html:432
 msgctxt "page:faq/index.html"
 msgid "Do I need Hopper, Ghidra or IDA?"
 msgstr "എനിക്ക് Hopper, Ghidra അല്ലെങ്കിൽ IDA വേണോ?"
 
-#: website/public/faq/index.html:431
+#: website/public/faq/index.html:433
 msgctxt "page:faq/index.html"
 msgid ""
 "Deep native analysis uses one of them. Static JavaScript and .NET inspection"
@@ -3987,7 +3987,7 @@ msgstr ""
 
 #. {ph0}: <a href="../get-started/#native">
 #. {ph1}: </a>
-#: website/public/faq/index.html:436
+#: website/public/faq/index.html:438
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4000,12 +4000,12 @@ msgstr ""
 "നിങ്ങളുടെ ഹോസ്റ്റും ടാർഗെറ്റും അനുസരിച്ചാണ് ഏത് പ്രൊവൈഡർ ഉപയോഗിക്കാമെന്ന് "
 "തീരുമാനിക്കുന്നത്. {ph0}നേറ്റീവ് വിശകലനം സെറ്റപ്പ് ചെയ്യുക{ph1}."
 
-#: website/public/faq/index.html:444
+#: website/public/faq/index.html:446
 msgctxt "page:faq/index.html"
 msgid "Can I use magnt without a coding agent?"
 msgstr "കോഡിംഗ് ഏജന്റ് ഇല്ലാതെ magnt ഉപയോഗിക്കാമോ?"
 
-#: website/public/faq/index.html:445
+#: website/public/faq/index.html:447
 msgctxt "page:faq/index.html"
 msgid ""
 "Yes. The CLI uses the same analysis workflows. For a local JavaScript or "
@@ -4014,14 +4014,14 @@ msgstr ""
 "ഉവ്വ്. CLI ഇതേ വിശകലന വർക്ക്ഫ്ലോകൾ ഉപയോഗിക്കുന്നു. ഒരു ലോക്കൽ JavaScript "
 "അല്ലെങ്കിൽ Electron ആപ്പിന്:"
 
-#: website/public/faq/index.html:451
+#: website/public/faq/index.html:453
 msgctxt "page:faq/index.html"
 msgid "Terminal · static application analysis"
 msgstr "ടെർമിനൽ · സ്റ്റാറ്റിക് ആപ്ലിക്കേഷൻ വിശകലനം"
 
 #. {ph0}: <a href="../get-started/#terminal">
 #. {ph1}: </a>
-#: website/public/faq/index.html:464
+#: website/public/faq/index.html:466
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4031,12 +4031,12 @@ msgstr ""
 "പാത്തിന് പകരം എക്സ്ട്രാക്റ്റ് ചെയ്ത ആപ്ലിക്കേഷൻ ഫോൾഡറോ ASAR ഫയലോ നൽകുക. "
 "ഇൻസ്റ്റലേഷൻ ഓപ്ഷനുകൾക്ക് {ph0}CLI ഉപയോഗിക്കുക{ph1}."
 
-#: website/public/faq/index.html:546
+#: website/public/faq/index.html:548
 msgctxt "page:faq/index.html"
 msgid "What should I ask my agent?"
 msgstr "ഏജന്റിനോട് എന്ത് ചോദിക്കണം?"
 
-#: website/public/faq/index.html:547
+#: website/public/faq/index.html:549
 msgctxt "page:faq/index.html"
 msgid ""
 "Give it a local target and one behavior to investigate. For a JavaScript or "
@@ -4053,7 +4053,7 @@ msgstr ""
 #. {ph5}: <i>
 #. {ph6}: </i>
 #. {ph7}: </span >
-#: website/public/faq/index.html:553
+#: website/public/faq/index.html:555
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}{ph1}{ph2}{ph3}{ph4}{ph5}{ph6}{ph7}Your coding agent"
@@ -4066,7 +4066,7 @@ msgstr "{ph0}{ph1}{ph2}{ph3}{ph4}{ph5}{ph6}{ph7}നിങ്ങളുടെ ക�
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
-#: website/public/faq/index.html:566
+#: website/public/faq/index.html:568
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4079,7 +4079,7 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/">
 #. {ph1}: </a>
-#: website/public/faq/index.html:576
+#: website/public/faq/index.html:578
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4089,18 +4089,18 @@ msgstr ""
 "പാത്തിന് പകരം നിങ്ങളുടെ ടാർഗെറ്റ് നൽകുക. നേറ്റീവ്, Electron, ബ്രൗസർ "
 "ഉദാഹരണങ്ങൾക്കുള്ള പ്രോംപ്റ്റുകൾ {ph0}ഗൈഡുകളിൽ{ph1} ഉണ്ട്."
 
-#: website/public/faq/index.html:586
+#: website/public/faq/index.html:588
 msgctxt "page:faq/index.html"
 msgid "Troubleshooting"
 msgstr "ട്രബിൾഷൂട്ടിംഗ്"
 
-#: website/public/faq/index.html:589
+#: website/public/faq/index.html:591
 msgctxt "page:faq/index.html"
 msgid "Why can't my agent see the magnt tools?"
 msgstr "എന്റെ ഏജന്റിന് magnt ടൂളുകൾ കാണാൻ കഴിയാത്തത് എന്തുകൊണ്ട്?"
 
 #. {ph0}: <code>doctor</code>
-#: website/public/faq/index.html:590
+#: website/public/faq/index.html:592
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4110,7 +4110,7 @@ msgstr ""
 "സെറ്റപ്പിന് ശേഷം ഏജന്റ് റീസ്റ്റാർട്ട് ചെയ്യുകയോ വീണ്ടും ബന്ധിപ്പിക്കുകയോ "
 "ചെയ്യുക. {ph0} ഉപയോഗിച്ച് അതിന്റെ magnt രജിസ്ട്രേഷൻ പരിശോധിക്കുക; Codex-ന്:"
 
-#: website/public/faq/index.html:596
+#: website/public/faq/index.html:598
 msgctxt "page:faq/index.html"
 msgid "Terminal · check one client"
 msgstr "ടെർമിനൽ · ഒരു ക്ലയന്റ് പരിശോധിക്കുക"
@@ -4118,7 +4118,7 @@ msgstr "ടെർമിനൽ · ഒരു ക്ലയന്റ് പരിശ
 #. {ph0}: <code>codex</code>
 #. {ph1}: <code>claude_code</code>
 #. {ph2}: <code>cursor</code>
-#: website/public/faq/index.html:608
+#: website/public/faq/index.html:610
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4129,14 +4129,14 @@ msgstr ""
 "രജിസ്ട്രേഷൻ ഇല്ലെന്നോ പഴകിയതാണെന്നോ റിപ്പോർട്ട് കാണിച്ചാൽ, ആ ക്ലയന്റിനായി "
 "സെറ്റപ്പ് റൺ ചെയ്യുക:"
 
-#: website/public/faq/index.html:616
+#: website/public/faq/index.html:618
 msgctxt "page:faq/index.html"
 msgid "Terminal · repair one client's setup"
 msgstr "ടെർമിനൽ · ഒരു ക്ലയന്റിന്റെ സെറ്റപ്പ് ശരിയാക്കുക"
 
 #. {ph0}: <a href="../get-started/#help">
 #. {ph1}: </a>
-#: website/public/faq/index.html:628
+#: website/public/faq/index.html:630
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4148,14 +4148,14 @@ msgstr ""
 "ശരിയായിട്ടും ടൂളുകൾ കാണുന്നില്ലെങ്കിൽ, ക്ലയന്റിന്റെ MCP കണക്ഷൻ എറർ "
 "പരിശോധിക്കുക. {ph0}കൂടുതൽ സെറ്റപ്പ് ഡയഗ്നോസ്റ്റിക്സ്{ph1}."
 
-#: website/public/faq/index.html:636
+#: website/public/faq/index.html:638
 msgctxt "page:faq/index.html"
 msgid "Do I need to start Hopper first?"
 msgstr "ആദ്യം Hopper തുടങ്ങണോ?"
 
 #. {ph0}: <a href="../get-started/#native">
 #. {ph1}: </a >
-#: website/public/faq/index.html:637
+#: website/public/faq/index.html:639
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4168,14 +4168,14 @@ msgstr ""
 "ആക്ടിവേഷൻ തിരഞ്ഞെടുപ്പ് പൂർത്തിയാക്കുക. {ph0}നേറ്റീവ് പ്രൊവൈഡർ സെറ്റപ്പ് "
 "കാണുക{ph1}."
 
-#: website/public/faq/index.html:646
+#: website/public/faq/index.html:648
 msgctxt "page:faq/index.html"
 msgid "What should I do if I hit a bug?"
 msgstr "ഒരു ബഗ് കണ്ടാൽ എന്ത് ചെയ്യണം?"
 
 #. {ph0}: <a href="#update">
 #. {ph1}: </a>
-#: website/public/faq/index.html:647
+#: website/public/faq/index.html:649
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4185,9 +4185,9 @@ msgstr ""
 "{ph0}magnt അപ്ഡേറ്റ് ചെയ്യുക{ph1}, ഏജന്റ് റീസ്റ്റാർട്ട് ചെയ്ത് അതേ ടാസ്ക് "
 "വീണ്ടും ശ്രമിക്കുക. സമീപകാല റിലീസിൽ പ്രശ്നം ഇതിനകം പരിഹരിച്ചിട്ടുണ്ടാകാം."
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues/new/choose" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues/new/choose" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:652
+#: website/public/faq/index.html:654
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4200,26 +4200,26 @@ msgstr ""
 "സഹിതം {ph0}ഒരു issue തുറക്കുക{ph1}. പ്രശ്നം നേറ്റീവ് വിശകലനവുമായി "
 "ബന്ധപ്പെട്ടതാണെങ്കിൽ പ്രൊവൈഡറിന്റെ പേരും ഉൾപ്പെടുത്തുക."
 
-#: website/public/faq/index.html:666
+#: website/public/faq/index.html:668
 msgctxt "page:faq/index.html"
 msgid "Data and sharing"
 msgstr "ഡാറ്റയും പങ്കിടലും"
 
-#: website/public/faq/index.html:669
+#: website/public/faq/index.html:671
 msgctxt "page:faq/index.html"
 msgid "Does magnt upload my app?"
 msgstr "magnt എന്റെ ആപ്പ് അപ്‌ലോഡ് ചെയ്യുമോ?"
 
-#: website/public/faq/index.html:682
+#: website/public/faq/index.html:684
 msgctxt "page:faq/index.html"
 msgid "How can I share an example or contribute?"
 msgstr "ഒരു ഉദാഹരണം എങ്ങനെ പങ്കിടാം അല്ലെങ്കിൽ സംഭാവന ചെയ്യാം?"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues/new/choose" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues/new/choose" >
 #. {ph1}: </a >
-#. {ph2}: <a href="https://github.com/heldworld/rea/pulls" >
+#. {ph2}: <a href="https://github.com/heldworld/magnt/pulls" >
 #. {ph3}: </a >
-#: website/public/faq/index.html:683
+#: website/public/faq/index.html:685
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -4263,32 +4263,32 @@ msgctxt "page:faq/index.html"
 msgid "Copy magnt setup command"
 msgstr "magnt സെറ്റപ്പ് കമാൻഡ് കോപ്പി ചെയ്യുക"
 
-#: website/public/faq/index.html:343
+#: website/public/faq/index.html:345
 msgctxt "page:faq/index.html"
 msgid "Copy magnt update command"
 msgstr "magnt അപ്ഡേറ്റ് കമാൻഡ് കോപ്പി ചെയ്യുക"
 
-#: website/public/faq/index.html:452
+#: website/public/faq/index.html:454
 msgctxt "page:faq/index.html"
 msgid "Copy magnt CLI analysis command"
 msgstr "magnt CLI വിശകലന കമാൻഡ് കോപ്പി ചെയ്യുക"
 
-#: website/public/faq/index.html:557
+#: website/public/faq/index.html:559
 msgctxt "page:faq/index.html"
 msgid "Copy example analysis prompt"
 msgstr "ഉദാഹരണ വിശകലന പ്രോംപ്റ്റ് കോപ്പി ചെയ്യുക"
 
-#: website/public/faq/index.html:597
+#: website/public/faq/index.html:599
 msgctxt "page:faq/index.html"
 msgid "Copy client diagnosis command"
 msgstr "ക്ലയന്റ് ഡയഗ്നോസിസ് കമാൻഡ് കോപ്പി ചെയ്യുക"
 
-#: website/public/faq/index.html:617
+#: website/public/faq/index.html:619
 msgctxt "page:faq/index.html"
 msgid "Copy scoped setup command"
 msgstr "ഒരു ക്ലയന്റിനുള്ള സെറ്റപ്പ് കമാൻഡ് കോപ്പി ചെയ്യുക"
 
-#: website/public/faq/index.html:736
+#: website/public/faq/index.html:738
 msgctxt "page:faq/index.html"
 msgid "Back to top"
 msgstr "മുകളിലേക്ക് മടങ്ങുക"
@@ -4409,8 +4409,8 @@ msgstr "കോപ്പി"
 #. {ph1}: </span >
 #. {ph2}: <span id="first-install-prompt" >
 #. {ph3}: <span translate="no" >npm install --global
-#. https://github.com/heldworld/rea/releases/latest/download/magnt.tgz; magnt
-#. setup</span >
+#. https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz;
+#. magnt setup</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -4463,7 +4463,7 @@ msgstr ""
 #. {ph1}: </span >
 #. {ph2}: <span id="first-analysis-prompt" >
 #. {ph3}: <span translate="no"
-#. >https://heldworld.github.io/rea/examples/notes-example.zip</span >
+#. >https://heldworld.github.io/magnt/examples/notes-example.zip</span >
 #. {ph4}: <span translate="no">notes.csv</span>
 #. {ph5}: </span >
 #. {ph6}: <span class="terminal-cursor" aria-hidden="true">
@@ -5322,7 +5322,7 @@ msgstr ""
 
 #. {ph0}: <a href="https://claude.ai/download">
 #. {ph1}: </a>
-#. {ph2}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph2}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/client-configuration.md#claude-desktop" >
 #. {ph3}: </a >
 #: website/public/get-started/index.html:605
@@ -5365,10 +5365,10 @@ msgctxt "page:get-started/index.html"
 msgid "All supported clients and setup IDs"
 msgstr "പിന്തുണയുള്ള എല്ലാ ക്ലയന്റുകളും സെറ്റപ്പ് ID-കളും"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/client-configuration.md" >
 #. {ph1}: </a >
-#. {ph2}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph2}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#released-package-and-main" >
 #. {ph3}: </a >
 #: website/public/get-started/index.html:643
@@ -5396,7 +5396,7 @@ msgstr ""
 "Grok Bot-ന്റെ ചാറ്റിൽ, Bot-ന്റെ കമ്പ്യൂട്ടറിൽ ഈ കമാൻഡ് ഉപയോഗിച്ച് {ph0} എന്ന"
 " പേരിൽ ഒരു കസ്റ്റം MCP സെർവർ ചേർക്കാൻ ആവശ്യപ്പെടുക:"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/client-configuration.md#other-client-settings" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:674
@@ -5523,7 +5523,7 @@ msgstr "നിങ്ങളുടെ കോഡിംഗ് ഏജന്റ്"
 #. {ph1}: </span >
 #. {ph2}: <span id="setup-first-prompt" >
 #. {ph3}: <span translate="no"
-#. >https://heldworld.github.io/rea/examples/notes-example.zip</span >
+#. >https://heldworld.github.io/magnt/examples/notes-example.zip</span >
 #. {ph4}: <span translate="no">notes.csv</span>
 #. {ph5}: </span >
 #. {ph6}: <span class="terminal-cursor" aria-hidden="true">
@@ -5758,7 +5758,7 @@ msgstr ""
 "macOS Automation അനുമതി ചോദിച്ചാൽ, System Settings → Privacy & Security → "
 "Automation-ൽ magnt തുടങ്ങുന്ന ആപ്പിന് അനുമതി നൽകി വീണ്ടും ശ്രമിക്കുക."
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#hopper" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1017
@@ -5887,7 +5887,7 @@ msgstr ""
 "macOS-ൽ ബിൽഡിന് Xcode Command Line Tools, make, bison എന്നിവ വേണം. നിങ്ങളുടെ"
 " കമ്പ്യൂട്ടറിനുള്ള ഗൈഡ് ഉപയോഗിക്കുക:"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#missing-macos-native-decompiler" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1134
@@ -5896,7 +5896,7 @@ msgctxt "page:get-started/index.html"
 msgid "{ph0}macOS · Intel{ph1}"
 msgstr "{ph0}macOS · Intel{ph1}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#macos-arm64-native-decompiler" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1140
@@ -5933,11 +5933,11 @@ msgstr ""
 "സെറ്റപ്പ് വീണ്ടും റൺ ചെയ്യുക, പുതുക്കിയ ക്ലയന്റ് കോൺഫിഗറേഷൻ അംഗീകരിക്കുക, "
 "എന്നിട്ട് ഏജന്റ് റീസ്റ്റാർട്ട് ചെയ്യുക."
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#ghidra" >
 #. {ph1}: </a >
 #. {ph2}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/providers/windows-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/providers/windows-
 #. ghidra-p0.md" >
 #. {ph3}: </a >
 #: website/public/get-started/index.html:1176
@@ -6010,7 +6010,7 @@ msgstr ""
 "ചെയ്യുക."
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/providers/ida-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/providers/ida-
 #. provider.md" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1266
@@ -6183,15 +6183,15 @@ msgid "Process behavior"
 msgstr "പ്രോസസ് പെരുമാറ്റം"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/android/flutter-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/android/flutter-
 #. analysis.md" >
 #. {ph1}: </a >
 #. {ph2}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/javascript/javascript-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/javascript/javascript-
 #. artifact-reconstruction.md" >
 #. {ph3}: </a >
 #. {ph4}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/evm/evm-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/evm/evm-
 #. bytecode.md" >
 #. {ph5}: </a >
 #. {ph6}: <a href="../guides/">
@@ -6459,7 +6459,7 @@ msgstr ""
 "അപ്ഡേറ്റ് ചെയ്യുക. magnt-യുടെ ക്ലയന്റ് കോൺഫിഗറേഷനും സ്കില്ലും നീക്കം ചെയ്യാൻ"
 " {ph1} ഉപയോഗിക്കുക."
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#diagnose-update-and-remove" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1715
@@ -6495,7 +6495,7 @@ msgstr ""
 "{ph0}ഒരു അന്വേഷണ ഗൈഡ് തിരഞ്ഞെടുക്കുക{ph1}{ph2}ഒരു ബൈനറി, ഒരു Electron ആപ്പ്,"
 " ഒരു ബ്രൗസർ എന്നിവയ്ക്കുള്ള പ്രായോഗിക ഉദാഹരണങ്ങൾ.{ph3}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues" >
 #. {ph1}: </a >
 #. {ph2}: <span>
 #. {ph3}: </span>
@@ -7073,7 +7073,7 @@ msgstr ""
 " അതിരുകളും പിന്തുടരാൻ {ph0}ആപ്ലിക്കേഷൻ വർക്ക്ഫ്ലോയുമായി{ph1} തുടരുക."
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/web/web-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/web/web-
 #. network-captures.md" >
 #. {ph1}: </a >
 #: website/public/guides/browser/index.html:484
@@ -8501,8 +8501,8 @@ msgstr "കോപ്പി"
 #. {ph1}: </span >
 #. {ph2}: <span id="home-install-prompt" >
 #. {ph3}: <span translate="no" >npm install --global
-#. https://github.com/heldworld/rea/releases/latest/download/magnt.tgz; magnt
-#. setup</span >
+#. https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz;
+#. magnt setup</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -9509,7 +9509,7 @@ msgstr ""
 #. {ph0}: <span class="prompt-symbol" aria-hidden="true">
 #. {ph1}: </span >
 #. {ph2}: <span id="website-project-prompt" >
-#. {ph3}: <span translate="no" >https://heldworld.github.io/rea/</span >
+#. {ph3}: <span translate="no" >https://heldworld.github.io/magnt/</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -11061,7 +11061,7 @@ msgstr ""
 #. squares-flag-checker/ctfcli.yaml" >
 #. {ph3}: </a >
 #. {ph4}: <a
-#. href="https://github.com/heldworld/rea/blob/main/website/evidence/ctf-
+#. href="https://github.com/heldworld/magnt/blob/main/website/evidence/ctf-
 #. masked-squares.md" >
 #. {ph5}: </a >
 #: website/public/showcase/ctf/index.html:701
@@ -14002,32 +14002,32 @@ msgctxt "runtime"
 msgid "For multiplication, 10 becomes 0.1. Press = to multiply."
 msgstr "ഗുണനത്തിന്, 10 എന്നത് 0.1 ആകുന്നു. ഗുണിക്കാൻ = അമർത്തുക."
 
-#: website/public/assets/main.js:331
+#: website/public/assets/main.js:334
 msgctxt "runtime"
 msgid "Copy section as Markdown"
 msgstr "വിഭാഗം Markdown ആയി പകർത്തുക"
 
-#: website/public/assets/main.js:358
+#: website/public/assets/main.js:361
 msgctxt "runtime"
 msgid "Copy manually"
 msgstr "സ്വമേധയാ പകർത്തുക"
 
-#: website/public/assets/main.js:121 website/public/assets/main.js:343
+#: website/public/assets/main.js:124 website/public/assets/main.js:346
 msgctxt "runtime"
 msgid "Copied"
 msgstr "കോപ്പി ചെയ്തു"
 
-#: website/public/assets/main.js:123
+#: website/public/assets/main.js:126
 msgctxt "runtime"
 msgid "Code copied to clipboard."
 msgstr "കോഡ് ക്ലിപ്പ്ബോർഡിലേക്ക് കോപ്പി ചെയ്തു."
 
-#: website/public/assets/main.js:133
+#: website/public/assets/main.js:136
 msgctxt "runtime"
 msgid "Selected"
 msgstr "തിരഞ്ഞെടുത്തു"
 
-#: website/public/assets/main.js:136
+#: website/public/assets/main.js:139
 msgctxt "runtime"
 msgid "Code selected. Use your keyboard to copy it."
 msgstr "കോഡ് തിരഞ്ഞെടുത്തു. കോപ്പി ചെയ്യാൻ കീബോർഡ് ഉപയോഗിക്കുക."
@@ -14413,7 +14413,7 @@ msgstr ""
 "ചെയ്യുന്നു. തുടർന്ന് പുതിയൊരു കമ്പ്യൂട്ടറിൽ സ്‌ക്രീൻഷോട്ടുകൾ, മൗസ്, കീബോർഡ് "
 "എന്നിവ ഉപയോഗിച്ച് അത് പരിശോധിക്കുന്നു."
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/desktop-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/desktop-
 #. build-computer.md#set-up-a-build-host" >
 #. {ph1}: </a >
 #: website/public/guides/rl-environments/index.html:493
@@ -14880,10 +14880,10 @@ msgstr ""
 "ടോക്കണുകൾ എന്നിവ ശേഷിക്കാം. ക്രെഡൻഷ്യൽ-പേര് മുന്നറിയിപ്പുകൾ പരിശോധിക്കേണ്ട "
 "ഇടങ്ങൾ കാണിക്കുന്നു; അവ ആ മൂല്യങ്ങൾ നീക്കം ചെയ്യുന്നില്ല."
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/agent-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/agent-
 #. environments-quickstart.md" >
 #. {ph1}: </a >
-#. {ph2}: <a href="https://github.com/heldworld/rea/blob/main/docs/agent-
+#. {ph2}: <a href="https://github.com/heldworld/magnt/blob/main/docs/agent-
 #. environments.md" >
 #. {ph3}: </a >
 #: website/public/guides/rl-environments/index.html:469
@@ -15166,7 +15166,7 @@ msgctxt "page:index.html"
 msgid "{ph0}Read the FAQ{ph1} for setup help and common questions."
 msgstr "സെറ്റപ്പ് സഹായത്തിനും സാധാരണ ചോദ്യങ്ങൾക്കും {ph0}FAQ വായിക്കൂ{ph1}."
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues/new/choose" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues/new/choose" >
 #. {ph1}: </a >
 #: website/public/index.html:1495
 #, python-brace-format
@@ -15214,7 +15214,7 @@ msgstr "പിന്തുണയുള്ള ഡിസ്ട്രിബ്യ�
 #. {ph0}: <a href="../../get-started/">
 #. {ph1}: </a>
 #. {ph2}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/android/android-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/android/android-
 #. analysis.md" >
 #. {ph3}: </a >
 #: website/public/showcase/aegis/index.html:710
@@ -15265,7 +15265,7 @@ msgstr ""
 " ആക്ടിവേറ്റ് ചെയ്യുകയോ ചെയ്യുക. ഓട്ടോമേറ്റഡ് Linux സെറ്റപ്പിന് x86_64 വേണം; "
 "Linux arm64-ൽ Ghidra ഉപയോഗിക്കുക."
 
-#: website/public/faq/index.html:355
+#: website/public/faq/index.html:357
 msgctxt "page:faq/index.html"
 msgid ""
 "Review the changes and restart your agent. Running setup again points your "
@@ -15276,7 +15276,7 @@ msgstr ""
 "പ്രവർത്തിപ്പിക്കുമ്പോൾ നിങ്ങളുടെ agent പുതിയ പതിപ്പ് ഉപയോഗിക്കും. magnt "
 "അപ്ഡേറ്റ് ചെയ്യാൻ നിങ്ങളുടെ agent-നോട് ആവശ്യപ്പെടുകയും ചെയ്യാം."
 
-#: website/public/faq/index.html:339
+#: website/public/faq/index.html:341
 msgctxt "page:faq/index.html"
 msgid "If you installed the CLI with npm:"
 msgstr "npm ഉപയോഗിച്ചാണ് CLI ഇൻസ്റ്റാൾ ചെയ്തതെങ്കിൽ:"
@@ -15298,7 +15298,7 @@ msgstr ""
 #: website/public/blog/touhou-reconstruction/index.html:1079
 #: website/public/contributors/index.html:2837
 #: website/public/examples/dino-lab/index.html:475
-#: website/public/faq/index.html:712
+#: website/public/faq/index.html:714
 #: website/public/first-investigation/index.html:542
 #: website/public/get-started/index.html:1754
 #: website/public/guides/browser/index.html:507
@@ -15330,7 +15330,7 @@ msgstr ""
 #: website/public/blog/touhou-reconstruction/index.html:1082
 #: website/public/contributors/index.html:2840
 #: website/public/examples/dino-lab/index.html:478
-#: website/public/faq/index.html:715
+#: website/public/faq/index.html:717
 #: website/public/first-investigation/index.html:545
 #: website/public/get-started/index.html:1757
 #: website/public/guides/browser/index.html:510
@@ -15359,7 +15359,7 @@ msgstr "ഉൽപ്പന്നം"
 #: website/public/blog/touhou-reconstruction/index.html:1084
 #: website/public/contributors/index.html:2842
 #: website/public/examples/dino-lab/index.html:480
-#: website/public/faq/index.html:717
+#: website/public/faq/index.html:719
 #: website/public/first-investigation/index.html:547
 #: website/public/get-started/index.html:1759
 #: website/public/guides/browser/index.html:512
@@ -15389,7 +15389,7 @@ msgstr "{ph0}തുടങ്ങാം{ph1}"
 #: website/public/blog/touhou-reconstruction/index.html:1085
 #: website/public/contributors/index.html:2843
 #: website/public/examples/dino-lab/index.html:481
-#: website/public/faq/index.html:718
+#: website/public/faq/index.html:720
 #: website/public/first-investigation/index.html:548
 #: website/public/get-started/index.html:1760
 #: website/public/guides/browser/index.html:513
@@ -15419,7 +15419,7 @@ msgstr "{ph0}ഗൈഡുകൾ{ph1}"
 #: website/public/blog/touhou-reconstruction/index.html:1086
 #: website/public/contributors/index.html:2844
 #: website/public/examples/dino-lab/index.html:482
-#: website/public/faq/index.html:719
+#: website/public/faq/index.html:721
 #: website/public/first-investigation/index.html:549
 #: website/public/get-started/index.html:1761
 #: website/public/guides/browser/index.html:514
@@ -15442,14 +15442,14 @@ msgctxt "shared"
 msgid "{ph0}Showcases{ph1}"
 msgstr "{ph0}ഉദാഹരണങ്ങൾ{ph1}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/tree/main/docs">
+#. {ph0}: <a href="https://github.com/heldworld/magnt/tree/main/docs">
 #. {ph1}: </a>
 #: website/public/blog/index.html:273
 #: website/public/blog/reverse-engineering-models/index.html:924
 #: website/public/blog/touhou-reconstruction/index.html:1088
 #: website/public/contributors/index.html:2846
 #: website/public/examples/dino-lab/index.html:484
-#: website/public/faq/index.html:721
+#: website/public/faq/index.html:723
 #: website/public/first-investigation/index.html:551
 #: website/public/get-started/index.html:1763
 #: website/public/guides/browser/index.html:516
@@ -15477,7 +15477,7 @@ msgstr "{ph0}ഡോക്യുമെന്റേഷൻ{ph1}"
 #: website/public/blog/touhou-reconstruction/index.html:1092
 #: website/public/contributors/index.html:2850
 #: website/public/examples/dino-lab/index.html:488
-#: website/public/faq/index.html:725
+#: website/public/faq/index.html:727
 #: website/public/first-investigation/index.html:555
 #: website/public/get-started/index.html:1767
 #: website/public/guides/browser/index.html:520
@@ -15506,7 +15506,7 @@ msgstr "കമ്മ്യൂണിറ്റി"
 #: website/public/blog/touhou-reconstruction/index.html:1095
 #: website/public/contributors/index.html:2853
 #: website/public/examples/dino-lab/index.html:491
-#: website/public/faq/index.html:728
+#: website/public/faq/index.html:730
 #: website/public/first-investigation/index.html:558
 #: website/public/get-started/index.html:1770
 #: website/public/guides/browser/index.html:523
@@ -15529,14 +15529,14 @@ msgctxt "shared"
 msgid "{ph0}Contributors{ph1}"
 msgstr "{ph0}സംഭാവകർ{ph1}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/LICENSE">
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/LICENSE">
 #. {ph1}: </a>
 #: website/public/blog/index.html:284
 #: website/public/blog/reverse-engineering-models/index.html:935
 #: website/public/blog/touhou-reconstruction/index.html:1099
 #: website/public/contributors/index.html:2857
 #: website/public/examples/dino-lab/index.html:495
-#: website/public/faq/index.html:732
+#: website/public/faq/index.html:734
 #: website/public/first-investigation/index.html:562
 #: website/public/get-started/index.html:1774
 #: website/public/guides/browser/index.html:527
@@ -15643,7 +15643,7 @@ msgid "Where do I get magnt safely?"
 msgstr "magnt സുരക്ഷിതമായി എവിടെ നിന്ന് ലഭിക്കും?"
 
 #. {ph0}: <code>.exe</code>
-#: website/public/faq/index.html:257
+#: website/public/faq/index.html:259
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -15654,12 +15654,12 @@ msgstr ""
 "ഡൗൺലോഡോ സമാനമായ പേരുള്ള കോപ്പി ചെയ്ത റിപ്പോസിറ്ററിയോ അനൗദ്യോഗികമായി "
 "കണക്കാക്കുക."
 
-#: website/public/faq/index.html:264
+#: website/public/faq/index.html:266
 msgctxt "page:faq/index.html"
 msgid "Is magnt free?"
 msgstr "magnt സൗജന്യമാണോ?"
 
-#: website/public/faq/index.html:265
+#: website/public/faq/index.html:267
 msgctxt "page:faq/index.html"
 msgid ""
 "Yes. magnt is open source under the MIT license. You use your own coding "
@@ -15669,12 +15669,12 @@ msgstr ""
 "സ്വന്തം കോഡിംഗ് ഏജന്റ് ഉപയോഗിക്കുകയും പതിവുപോലെ അതിന്റെ മോഡലിന് പണം നൽകുകയും"
 " ചെയ്യുന്നു."
 
-#: website/public/faq/index.html:471
+#: website/public/faq/index.html:473
 msgctxt "page:faq/index.html"
 msgid "Does magnt recover the original source code?"
 msgstr "magnt ഒറിജിനൽ സോഴ്സ് കോഡ് വീണ്ടെടുക്കുമോ?"
 
-#: website/public/faq/index.html:472
+#: website/public/faq/index.html:474
 msgctxt "page:faq/index.html"
 msgid ""
 "No. Compiled apps don't contain their original source code. magnt returns "
@@ -15689,7 +15689,7 @@ msgstr ""
 #. {ph1}: </a >
 #. {ph2}: <a href="../showcase/ctf/">
 #. {ph3}: </a>
-#: website/public/faq/index.html:478
+#: website/public/faq/index.html:480
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -15706,7 +15706,7 @@ msgstr ""
 "{ph0}DX-Ball കണക്കുകൂട്ടലിൽ{ph1} കാണാം; ഒരു ചെറിയ പ്രോഗ്രാമിൽ ഇതേ പ്രക്രിയ "
 "{ph2}CTF ഫ്ലാഗ് ചെക്കറിലും{ph3} കാണാം."
 
-#: website/public/faq/index.html:492
+#: website/public/faq/index.html:494
 msgctxt "page:faq/index.html"
 msgid ""
 "How is magnt different from asking my agent to use Ghidra, or from a Ghidra "
@@ -15715,7 +15715,7 @@ msgstr ""
 "ഏജന്റിനോട് Ghidra ഉപയോഗിക്കാൻ പറയുന്നതിൽ നിന്നോ, ഒരു Ghidra അല്ലെങ്കിൽ IDA "
 "MCP സെർവറിൽ നിന്നോ magnt എങ്ങനെ വ്യത്യസ്തമാണ്?"
 
-#: website/public/faq/index.html:496
+#: website/public/faq/index.html:498
 msgctxt "page:faq/index.html"
 msgid ""
 "Those connect your agent to one tool. magnt gives your agent one set of "
@@ -15729,7 +15729,7 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/ghidra-ida-ai-agent/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:502
+#: website/public/faq/index.html:504
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -15743,14 +15743,14 @@ msgstr ""
 "ബന്ധിപ്പിക്കുന്നു. അതേ സംഭാഷണത്തിൽ തുടർചോദ്യങ്ങൾ ചോദിച്ചുകൊണ്ടിരിക്കാം. "
 "{ph0}magnt-യോടൊപ്പം Ghidra അല്ലെങ്കിൽ IDA ഉപയോഗിക്കുക{ph1}."
 
-#: website/public/faq/index.html:512
+#: website/public/faq/index.html:514
 msgctxt "page:faq/index.html"
 msgid "Is reverse engineering legal?"
 msgstr "റിവേഴ്സ് എഞ്ചിനീയറിംഗ് നിയമപരമാണോ?"
 
 #. {ph0}: <a href="../guides/what-is-reverse-engineering/#legal" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:513
+#: website/public/faq/index.html:515
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -15939,7 +15939,7 @@ msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid "Copy"
 msgstr "കോപ്പി"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#ghidra" >
 #. {ph1}: </a >
 #: website/public/guides/ghidra-ida-ai-agent/index.html:290
@@ -15985,7 +15985,7 @@ msgstr ""
 "{ph4}Hex-Rays IDA MCP{ph5}."
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/providers/ida-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/providers/ida-
 #. provider.md" >
 #. {ph1}: </a >
 #: website/public/guides/ghidra-ida-ai-agent/index.html:328
@@ -17084,7 +17084,7 @@ msgstr ""
 
 #. {ph0}: <a href="../get-started/#native">
 #. {ph1}: </a>
-#: website/public/faq/index.html:269
+#: website/public/faq/index.html:271
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -17747,12 +17747,12 @@ msgctxt "page:examples/dino-lab/index.html"
 msgid "{ph0}Home{ph1} / Dinosaur speed lab"
 msgstr "{ph0}ഹോം{ph1} / ദിനോസർ സ്പീഡ് ലാബ്"
 
-#: website/public/faq/index.html:279
+#: website/public/faq/index.html:281
 msgctxt "page:faq/index.html"
 msgid "Do I need to know how to code?"
 msgstr "കോഡ് എഴുതാൻ അറിയണോ?"
 
-#: website/public/faq/index.html:280
+#: website/public/faq/index.html:282
 msgctxt "page:faq/index.html"
 msgid ""
 "No. You ask your agent questions in plain words, and it uses magnt to look "
@@ -17766,7 +17766,7 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/new-to-ai-agents/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:286
+#: website/public/faq/index.html:288
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "Never used an AI agent? {ph0}Start with the beginner's guide{ph1}."
@@ -17774,14 +17774,14 @@ msgstr ""
 "മുമ്പ് ഒരിക്കലും AI ഏജന്റ് ഉപയോഗിച്ചിട്ടില്ലേ? {ph0}തുടക്കക്കാർക്കുള്ള ഗൈഡിൽ"
 " നിന്ന് തുടങ്ങൂ{ph1}."
 
-#: website/public/faq/index.html:294
+#: website/public/faq/index.html:296
 msgctxt "page:faq/index.html"
 msgid "Does magnt work on Windows, macOS and Linux?"
 msgstr "magnt Windows, macOS, Linux എന്നിവയിൽ പ്രവർത്തിക്കുമോ?"
 
 #. {ph0}: <span translate="no">Hopper</span>
 #. {ph1}: <span translate="no">Ghidra</span>
-#: website/public/faq/index.html:295
+#: website/public/faq/index.html:297
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -17794,16 +17794,16 @@ msgstr ""
 "പരീക്ഷണ ഘട്ടത്തിലാണ്. ചില വിശകലനങ്ങൾക്ക് Linux വേണം."
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/reference/supported-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/reference/supported-
 #. targets.md" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:301
+#: website/public/faq/index.html:303
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}See what each kind of analysis needs{ph1}."
 msgstr "{ph0}ഓരോ വിശകലനത്തിനും എന്ത് വേണമെന്ന് കാണുക{ph1}."
 
-#: website/public/faq/index.html:322
+#: website/public/faq/index.html:324
 msgctxt "page:faq/index.html"
 msgid "Which agent should I pick?"
 msgstr "ഏത് ഏജന്റ് തിരഞ്ഞെടുക്കണം?"
@@ -17812,7 +17812,7 @@ msgstr "ഏത് ഏജന്റ് തിരഞ്ഞെടുക്കണം?
 #. {ph1}: <span translate="no">Claude Code</span>
 #. {ph2}: <span translate="no">Claude Desktop</span>
 #. {ph3}: <span translate="no">OpenCode</span>
-#: website/public/faq/index.html:323
+#: website/public/faq/index.html:325
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -17827,24 +17827,24 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/new-to-ai-agents/#pick" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:331
+#: website/public/faq/index.html:333
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}Compare them in the beginner's guide{ph1}."
 msgstr "{ph0}തുടക്കക്കാർക്കുള്ള ഗൈഡിൽ താരതമ്യം ചെയ്യുക{ph1}."
 
-#: website/public/faq/index.html:362
+#: website/public/faq/index.html:364
 msgctxt "page:faq/index.html"
 msgid "How do I remove magnt?"
 msgstr "magnt എങ്ങനെ നീക്കം ചെയ്യാം?"
 
-#: website/public/faq/index.html:363
+#: website/public/faq/index.html:365
 msgctxt "page:faq/index.html"
 msgid "Run this in a terminal, then restart your agent:"
 msgstr ""
 "ഇത് ഒരു ടെർമിനലിൽ പ്രവർത്തിപ്പിക്കുക, തുടർന്ന് ഏജന്റ് റീസ്റ്റാർട്ട് ചെയ്യുക:"
 
-#: website/public/faq/index.html:366
+#: website/public/faq/index.html:368
 msgctxt "page:faq/index.html"
 msgid "Terminal · remove magnt"
 msgstr "ടെർമിനൽ · magnt നീക്കം ചെയ്യുക"
@@ -17852,7 +17852,7 @@ msgstr "ടെർമിനൽ · magnt നീക്കം ചെയ്യുക"
 #. {ph0}: <span translate="no">Hopper</span>
 #. {ph1}: <span translate="no">Node.js</span>
 #. {ph2}: <code>--purge-data</code>
-#: website/public/faq/index.html:378
+#: website/public/faq/index.html:380
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -17864,13 +17864,13 @@ msgstr ""
 "നീക്കം ചെയ്യുന്നു. {ph0}, {ph1}, നിങ്ങളുടെ മറ്റ് ടൂളുകൾ, സേവ് ചെയ്ത ഫലങ്ങൾ "
 "എന്നിവ നിലനിർത്തുന്നു. magnt-യുടെ കാഷെയും മായ്ക്കാൻ {ph2} ചേർക്കുക."
 
-#: website/public/faq/index.html:523
+#: website/public/faq/index.html:525
 msgctxt "page:faq/index.html"
 msgid "Can magnt crack apps or remove copy protection?"
 msgstr ""
 "magnt-യ്ക്ക് ആപ്പുകൾ ക്രാക്ക് ചെയ്യാനോ കോപ്പി പ്രൊട്ടക്ഷൻ നീക്കാനോ കഴിയുമോ?"
 
-#: website/public/faq/index.html:526
+#: website/public/faq/index.html:528
 msgctxt "page:faq/index.html"
 msgid ""
 "No. magnt reads and observes programs to explain how they work. It doesn't "
@@ -17880,14 +17880,14 @@ msgstr ""
 "വായിക്കുകയും നിരീക്ഷിക്കുകയും ചെയ്യുന്നു. അവയെ മാറ്റുകയോ കോപ്പി പ്രൊട്ടക്ഷൻ "
 "തകർക്കുകയോ ചെയ്യില്ല."
 
-#: website/public/faq/index.html:532
+#: website/public/faq/index.html:534
 msgctxt "page:faq/index.html"
 msgid "Is it safe to look at a suspicious file?"
 msgstr "സംശയകരമായ ഒരു ഫയൽ പരിശോധിക്കുന്നത് സുരക്ഷിതമാണോ?"
 
 #. {ph0}: <span translate="no">JavaScript</span>
 #. {ph1}: <span translate="no">.NET</span>
-#: website/public/faq/index.html:533
+#: website/public/faq/index.html:535
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -17898,7 +17898,7 @@ msgstr ""
 "പ്രോഗ്രാമുകളുടെ സ്റ്റാറ്റിക് വിശകലനം നിങ്ങൾ നൽകുന്ന ഫയലുകൾ വായിക്കുക മാത്രം "
 "ചെയ്യുന്നു."
 
-#: website/public/faq/index.html:539
+#: website/public/faq/index.html:541
 msgctxt "page:faq/index.html"
 msgid ""
 "Features that watch a program while it runs do start it, with your normal "
@@ -17909,7 +17909,7 @@ msgstr ""
 "നിങ്ങളുടെ സാധാരണ അനുമതികളോടെ പ്രവർത്തിപ്പിക്കും. സംശയകരമായ സോഫ്റ്റ്‌വെയർ "
 "പ്രത്യേക കമ്പ്യൂട്ടറിലോ വെർച്വൽ മെഷീനിലോ മാത്രം പ്രവർത്തിപ്പിക്കുക."
 
-#: website/public/faq/index.html:670
+#: website/public/faq/index.html:672
 msgctxt "page:faq/index.html"
 msgid ""
 "No. magnt analyzes the app on your own computer. Your agent does send your "
@@ -17921,14 +17921,14 @@ msgstr ""
 "ഏജന്റ് അതിനെ പ്രവർത്തിപ്പിക്കുന്ന AI കമ്പനിക്ക് അയയ്ക്കുന്നു, അതിനാൽ ആ "
 "കമ്പനിയുടെ സ്വകാര്യതാ നയം ബാധകമാണ്."
 
-#: website/public/faq/index.html:676
+#: website/public/faq/index.html:678
 msgctxt "page:faq/index.html"
 msgid ""
 "Keep private files out of the conversation unless you're comfortable with "
 "that."
 msgstr "അത് സൗകര്യപ്രദമല്ലെങ്കിൽ സ്വകാര്യ ഫയലുകൾ സംഭാഷണത്തിൽ ഉൾപ്പെടുത്തരുത്."
 
-#: website/public/faq/index.html:367
+#: website/public/faq/index.html:369
 msgctxt "page:faq/index.html"
 msgid "Copy magnt removal command"
 msgstr "magnt നീക്കം ചെയ്യാനുള്ള കമാൻഡ് കോപ്പി ചെയ്യുക"
@@ -18257,8 +18257,8 @@ msgstr ""
 #. {ph1}: </span >
 #. {ph2}: <span id="agent-install-prompt" >
 #. {ph3}: <span translate="no" >npm install --global
-#. https://github.com/heldworld/rea/releases/latest/download/magnt.tgz; magnt
-#. setup</span >
+#. https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz;
+#. magnt setup</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -18441,7 +18441,7 @@ msgstr ""
 "പ്രവർത്തിപ്പിക്കുക. തുടർന്ന് Terminal വീണ്ടും തുറക്കുക."
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/reference/supported-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/reference/supported-
 #. targets.md#host-compatibility" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1310
@@ -18498,16 +18498,16 @@ msgctxt "page:guides/javascript/index.html"
 msgid "Trace the export channel"
 msgstr "എക്സ്പോർട്ട് ചാനൽ ട്രേസ് ചെയ്യുക"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea">
-#. {ph1}: </a>
+#. {ph0}: <a href="https://github.com/heldworld/magnt" >
+#. {ph1}: </a >
 #: website/public/faq/index.html:252
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"The official source of magnt is the {ph0}heldworld/rea{ph1} repository on "
+"The official source of magnt is the {ph0}heldworld/magnt{ph1} repository on "
 "GitHub."
 msgstr ""
-"magnt-ന്റെ ഔദ്യോഗിക ഉറവിടം GitHub-ലെ {ph0}heldworld/rea{ph1} "
+"magnt-ന്റെ ഔദ്യോഗിക ഉറവിടം GitHub-ലെ {ph0}heldworld/magnt{ph1} "
 "റിപ്പോസിറ്ററിയാണ്."
 
 #. {ph0}: <a class="text-link" href="guides/rl-environments/" >
@@ -18603,13 +18603,13 @@ msgstr "{ph0}പരിതസ്ഥിതി നിർമ്മാണ മാർ�
 #, python-brace-format
 #~ msgctxt "page:faq/index.html"
 #~ msgid ""
-#~ "magnt comes from three official places: the {ph0}heldworld/rea{ph1} "
+#~ "magnt comes from three official places: the {ph0}heldworld/magnt{ph1} "
 #~ "repository on GitHub, the {ph2}{ph3}{ph4} package on npm, and this website. "
 #~ "You install it by running {ph5}. Agent plugin marketplaces and the MCP "
 #~ "Registry install the same npm package."
 #~ msgstr ""
 #~ "magnt ലഭിക്കുന്നത് മൂന്ന് ഔദ്യോഗിക ഇടങ്ങളിൽ നിന്നാണ്: GitHub-ലെ "
-#~ "{ph0}heldworld/rea{ph1} റിപ്പോസിറ്ററി, npm-ലെ {ph2}{ph3}{ph4} പാക്കേജ്, ഈ "
+#~ "{ph0}heldworld/magnt{ph1} റിപ്പോസിറ്ററി, npm-ലെ {ph2}{ph3}{ph4} പാക്കേജ്, ഈ "
 #~ "വെബ്സൈറ്റ്. {ph5} റൺ ചെയ്താണ് ഇത് ഇൻസ്റ്റാൾ ചെയ്യുന്നത്. ഏജന്റ് പ്ലഗിൻ "
 #~ "മാർക്കറ്റ്പ്ലേസുകളും MCP Registry-യും ഇതേ npm പാക്കേജ് തന്നെയാണ് ഇൻസ്റ്റാൾ "
 #~ "ചെയ്യുന്നത്."

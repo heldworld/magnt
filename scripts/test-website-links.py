@@ -365,8 +365,8 @@ class WebsiteLinkTransportChecks(unittest.TestCase):
                 "reason": "GitHub UI route; check in a browser",
             })
         with patch.object(AUDIT, "github_api", return_value={}) as lookup:
-            self.assertEqual(AUDIT.probe_url("https://github.com/heldworld/rea")["status"], "ok")
-        lookup.assert_called_once_with("repos/heldworld/rea")
+            self.assertEqual(AUDIT.probe_url("https://github.com/heldworld/magnt")["status"], "ok")
+        lookup.assert_called_once_with("repos/heldworld/magnt")
 
     def test_github_object_routes_require_object_responses(self):
         for route in ("", "/issues/7", "/pull/7", "/commit/abcd", "/releases/latest", "/releases/tag/v1"):
@@ -393,7 +393,7 @@ class WebsiteLinkTransportChecks(unittest.TestCase):
     def test_repository_urls_keep_the_repository_lookup(self):
         sha = "a" * 40
         for value, endpoint, response in (
-            ("https://github.com/heldworld/rea", "repos/heldworld/rea", {}),
+            ("https://github.com/heldworld/magnt", "repos/heldworld/magnt", {}),
             ("https://github.com/admin/example", "repos/admin/example", {}),
             (
                 f"https://raw.githubusercontent.com/example/project/{sha}/README.md",
@@ -424,14 +424,14 @@ class WebsiteLinkTransportChecks(unittest.TestCase):
 
     def test_normalized_raw_github_host_keeps_the_file_check(self):
         sha = "a" * 40
-        value = f"https://ｒａｗ.githubusercontent.com/heldworld/rea/{sha}/README.md"
+        value = f"https://ｒａｗ.githubusercontent.com/heldworld/magnt/{sha}/README.md"
         with (
             patch.object(AUDIT, "github_api", return_value={"type": "file"}) as lookup,
             patch.object(AUDIT, "urlopen", side_effect=AssertionError("Unexpected direct HTTP probe")) as probe,
         ):
             reports = AUDIT.audit_links({value: {AUDIT.AuthoredReference("guide.md", value)}})
         probe.assert_not_called()
-        lookup.assert_called_once_with(f"repos/heldworld/rea/contents/README.md?ref={sha}")
+        lookup.assert_called_once_with(f"repos/heldworld/magnt/contents/README.md?ref={sha}")
         self.assertEqual(reports[0]["url"], value)
         self.assertEqual(reports[0]["status"], "ok")
 
@@ -543,7 +543,7 @@ class WebsiteLinkTransportChecks(unittest.TestCase):
 
     def test_github_blob_routes_require_a_file_target(self):
         sha = "a" * 40
-        repo = "https://github.com/heldworld/rea"
+        repo = "https://github.com/heldworld/magnt"
         cases = (
             (f"{repo}/blob/{sha}/docs", [], "GitHub blob URL points to a directory"),
             (f"{repo}/blob/{sha}/docs", {"type": "dir", "entries": []}, "GitHub blob URL points to a directory"),
@@ -566,7 +566,7 @@ class WebsiteHtmlDiscoveryChecks(unittest.TestCase):
             root = Path(directory)
             site = root / "website/public"
             site.mkdir(parents=True)
-            raw = "https://raw.githubusercontent.com/heldworld/rea/main/website/public/"
+            raw = "https://raw.githubusercontent.com/heldworld/magnt/main/website/public/"
             (site / "index.html").write_text(
                 f'<style>@import "{raw}theme.css";</style>'
                 f'<div style="background:url({raw}photo.png)"></div>'
@@ -590,7 +590,7 @@ class WebsiteHtmlDiscoveryChecks(unittest.TestCase):
             site = root / "website/public"
             site.mkdir(parents=True)
             (site / "index.html").write_text('<a href="Guide.HtMl#absent">Guide</a>')
-            repo = "https://github.com/heldworld/rea/blob/main/missing.md"
+            repo = "https://github.com/heldworld/magnt/blob/main/missing.md"
             external = "https://example.org/guide"
             (site / "Guide.HtMl").write_text(
                 f'<a href="{repo}">Source</a><a href="{external}">Guide</a><img src="absent.png">'

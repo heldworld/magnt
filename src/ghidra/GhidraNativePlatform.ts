@@ -106,7 +106,7 @@ export const assessNativeDecompiler = (
 };
 
 const INSTALLATION_GUIDE =
-  "https://github.com/heldworld/rea/blob/main/docs/getting-started/installation.md";
+  "https://github.com/heldworld/magnt/blob/main/docs/getting-started/installation.md";
 
 export const nativeDecompilerBuildHint = (
   platform: NodeJS.Platform,

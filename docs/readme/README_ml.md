@@ -9,7 +9,7 @@
 ഒരു app, game അല്ലെങ്കിൽ website-നെക്കുറിച്ച് നിങ്ങളുടെ coding agent-നോട് ചോദിക്കൂ. magnt അതിന് ഉള്ളിലേക്ക് നോക്കാനും,<br />
 ഒരു feature എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് വിശദീകരിക്കാനും, തെളിവുകൾ കാണിക്കാനും, നിങ്ങളുടെ project-നായി അതിന്റെ ഒരു പതിപ്പ് നിർമ്മിക്കാനും സഹായിക്കുന്നു.
 
-[![GitHub stars](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT ലൈസൻസ്](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · **മലയാളം** · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -45,7 +45,7 @@ tools നിങ്ങളുടെ terminal-ൽ നിന്നും ഉപയ�
 നിന്ന് ഇത് പ്രവർത്തിപ്പിക്കുക:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -114,8 +114,8 @@ player-നെ എങ്ങനെ ലക്ഷ്യമാക്കുന്ന�
 [പുനർനിർമ്മാണ repository](https://github.com/N0zoM1z0/th04)
 
 രസകരമായ എന്തിലെങ്കിലും magnt ഉപയോഗിച്ചോ? Target, നിങ്ങളുടെ ചോദ്യം, നിങ്ങൾ
-കണ്ടെത്തിയത് എന്നിവ സഹിതം ഒരു [issue](https://github.com/heldworld/rea/issues)
-അല്ലെങ്കിൽ [pull request](https://github.com/heldworld/rea/pulls) വഴി പങ്കിടൂ.
+കണ്ടെത്തിയത് എന്നിവ സഹിതം ഒരു [issue](https://github.com/heldworld/magnt/issues)
+അല്ലെങ്കിൽ [pull request](https://github.com/heldworld/magnt/pulls) വഴി പങ്കിടൂ.
 
 ## magnt എങ്ങനെ പ്രവർത്തിക്കുന്നു
 
@@ -176,9 +176,9 @@ Native decompilation-നായി, നിങ്ങളുടെ target format-ഉ
 ## സംഭാവനകൾ
 
 magnt-യ്ക്കായി നിങ്ങളുടെ സഹായം ഞങ്ങൾ സ്വാഗതം ചെയ്യുന്നു! Bug റിപ്പോർട്ട് ചെയ്യാനോ
-feature നിർദ്ദേശിക്കാനോ [issue തുറക്കുക](https://github.com/heldworld/rea/issues),
+feature നിർദ്ദേശിക്കാനോ [issue തുറക്കുക](https://github.com/heldworld/magnt/issues),
 code അല്ലെങ്കിൽ docs മെച്ചപ്പെടുത്താൻ
-[pull request അയയ്ക്കുക](https://github.com/heldworld/rea/pulls). Development
+[pull request അയയ്ക്കുക](https://github.com/heldworld/magnt/pulls). Development
 setup-നും checks-നും [CONTRIBUTING.md](../../CONTRIBUTING.md), verification
 lanes-നായി [testing guide](../development/testing.md) എന്നിവ കാണുക.
 

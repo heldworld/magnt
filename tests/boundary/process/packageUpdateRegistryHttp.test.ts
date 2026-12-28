@@ -64,7 +64,7 @@ const observeRegistry = async (
       JSON.stringify({
         name: "magnt",
         version: "6.0.0",
-        repository: { url: "git+https://github.com/heldworld/rea.git" },
+        repository: { url: "git+https://github.com/heldworld/magnt.git" },
       }),
     ),
     writeFile(

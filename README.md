@@ -9,7 +9,7 @@
 Ask your coding agent about an app, a game or a website. magnt lets it look inside,<br />
 explain how a feature works, show the evidence, and build a version for your project.
 
-[![GitHub stars](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 
 <sub>**English** · [简体中文](docs/readme/README_zh.md) · [繁體中文](docs/readme/README_zh-TW.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Türkçe](docs/readme/README_tr.md) · [Русский](docs/readme/README_ru.md) · [Tiếng Việt](docs/readme/README_vi.md) · [ไทย](docs/readme/README_th.md) · [Deutsch](docs/readme/README_de.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Українська](docs/readme/README_uk.md) · [Polski](docs/readme/README_pl.md) · [Português (Brasil)](docs/readme/README_pt-BR.md) · [العربية](docs/readme/README_ar.md) · [فارسی](docs/readme/README_fa.md) · [Bahasa Indonesia](docs/readme/README_id.md) · [Italiano](docs/readme/README_it.md) · [Ελληνικά](docs/readme/README_el.md) · [മലയാളം](docs/readme/README_ml.md) · [Roman Urdu](docs/readme/README_ur-Latn.md) · [Română](docs/readme/README_ro.md) · [Български](docs/readme/README_bg.md) · [हिन्दी](docs/readme/README_hi.md) · [Nederlands](docs/readme/README_nl.md) · [বাংলা](docs/readme/README_bn.md)</sub>
@@ -37,7 +37,7 @@ With [Node.js](https://nodejs.org/) installed, run this
 from a trusted folder outside the project you plan to analyze:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -100,8 +100,8 @@ Find how the PC-98 game spaces a ring of bullets and aims it at the player.
 [Reconstruction repository](https://github.com/N0zoM1z0/th04)
 
 Used magnt on something interesting? Share it in an
-[issue](https://github.com/heldworld/rea/issues) or a
-[pull request](https://github.com/heldworld/rea/pulls) with the target, your
+[issue](https://github.com/heldworld/magnt/issues) or a
+[pull request](https://github.com/heldworld/magnt/pulls) with the target, your
 question, and what you found.
 
 ## How magnt works
@@ -151,8 +151,8 @@ Report vulnerabilities through [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-We'd love your help with magnt! [Open an issue](https://github.com/heldworld/rea/issues) to
-report a bug or suggest a feature, or [send a pull request](https://github.com/heldworld/rea/pulls)
+We'd love your help with magnt! [Open an issue](https://github.com/heldworld/magnt/issues) to
+report a bug or suggest a feature, or [send a pull request](https://github.com/heldworld/magnt/pulls)
 to improve the code or docs. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 development setup and checks, and the [testing guide](docs/development/testing.md)
 for verification lanes.

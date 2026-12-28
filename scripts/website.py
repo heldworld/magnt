@@ -19,7 +19,7 @@ from urllib.parse import quote, unquote, unquote_plus, urlsplit, urlunsplit
 from zipfile import ZIP_DEFLATED, ZipInfo
 
 
-SITE_ORIGIN = "https://heldworld.github.io/rea"
+SITE_ORIGIN = "https://heldworld.github.io/magnt"
 SITE_HOST = urlsplit(SITE_ORIGIN).hostname
 SITE_BASE_PATH = urlsplit(SITE_ORIGIN).path
 NOTES_FIXTURES = {"examples/notes-electron/index.html", "examples/notes-web/index.html"}
@@ -96,8 +96,8 @@ def contributor_id(person):
 
 def checked_contributors(data):
     """Validate the public snapshot once, before rendering or replacing it."""
-    if not isinstance(data, dict) or data.get("repository") != "heldworld/rea":
-        raise ValueError("Contributors must come from heldworld/rea")
+    if not isinstance(data, dict) or data.get("repository") != "heldworld/magnt":
+        raise ValueError("Contributors must come from heldworld/magnt")
     if not isinstance(data.get("updated"), str):
         raise ValueError("Contributors need an ISO update date")
     date.fromisoformat(data["updated"])
@@ -185,9 +185,9 @@ def github_json(*arguments):
 
 def collect_contributors():
     """Count each GitHub profile once per commit on a fixed revision of main."""
-    revision = github_json("repos/heldworld/rea/git/ref/heads/main")["object"]["sha"]
+    revision = github_json("repos/heldworld/magnt/git/ref/heads/main")["object"]["sha"]
     commits = subprocess.run(
-        ["gh", "api", "--paginate", f"repos/heldworld/rea/commits?sha={revision}&per_page=100",
+        ["gh", "api", "--paginate", f"repos/heldworld/magnt/commits?sha={revision}&per_page=100",
          "--jq", ".[] | {sha, author: (.author | if type == \"object\" then {id,login,type,html_url,avatar_url} else . end)} | @json"],
         capture_output=True, encoding="utf-8", check=True,
     )
@@ -201,7 +201,7 @@ def collect_contributors():
         raise ValueError("Incomplete GitHub commit history: missing pinned revision")
 
     query = """query($revision: GitObjectID!, $endCursor: String) {
-      repository(owner: "heldworld", name: "rea") {
+      repository(owner: "heldworld", name: "magnt") {
         object(oid: $revision) { ... on Commit {
           history(first: 100, after: $endCursor) {
             pageInfo { hasNextPage endCursor }
@@ -237,7 +237,7 @@ def collect_contributors():
     if primary:
         raise ValueError("Incomplete GitHub commit history")
     data = checked_contributors({
-        "repository": "heldworld/rea", "revision": revision, "updated": date.today().isoformat(),
+        "repository": "heldworld/magnt", "revision": revision, "updated": date.today().isoformat(),
         "contributors": list(people.values()),
     })
     data["contributors"] = ranked_contributors(data)

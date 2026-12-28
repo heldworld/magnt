@@ -463,7 +463,7 @@ the published release of that version, replace `VERSION` below (in Windows
 PowerShell, use `curl.exe`):
 
 ```sh
-curl -fLO https://github.com/heldworld/rea/releases/download/magnt-VERSION/magnt.tgz
+curl -fLO https://github.com/heldworld/magnt/releases/download/magnt-VERSION/magnt.tgz
 tar -xzf magnt.tgz package/bridge/cutter/magnt_bridge.py
 ```
 

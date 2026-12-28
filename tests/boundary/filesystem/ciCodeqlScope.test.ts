@@ -210,7 +210,11 @@ it("allocates a language selector only for active pull requests", () => {
     event: string,
     result: string,
     languages: readonly string[],
-    { enabled = "true", cancelled = false, repository = "heldworld/rea" } = {},
+    {
+      enabled = "true",
+      cancelled = false,
+      repository = "heldworld/magnt",
+    } = {},
   ) => {
     const context = {
       github: {

@@ -38,7 +38,7 @@ These version numbers describe what the programs need to run.
   the Swift toolchain and reuses a verified helper or builds one.
   [Terminal capture](../guides/runtime/process-capture.md) also
   needs the native terminal module. Comparing saved captures works on Windows.
-- On **Windows**, the [native helper](https://github.com/heldworld/rea/blob/main/native/windows/README.md) uses
+- On **Windows**, the [native helper](https://github.com/heldworld/magnt/blob/main/native/windows/README.md) uses
   Windows 10 or newer system APIs. Use **WSL2** for Linux workflows such as
   [ELF analysis](../providers/windows-ghidra-p0.md#elf-targets-on-windows)
   or [Kuna](../kuna-provider.md#windows-with-wsl2). Run Node.js, magnt and the

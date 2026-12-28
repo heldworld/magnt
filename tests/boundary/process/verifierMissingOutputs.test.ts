@@ -117,7 +117,7 @@ it("checks rendered link attributes and decoded ids", async () => {
     await mkdir(join(dist, route, ".."), { recursive: true });
     await writeFile(
       join(dist, route + ".html"),
-      `<a href="https://github.com/heldworld/rea/edit/main/docs/${route}.md">edit</a>`,
+      `<a href="https://github.com/heldworld/magnt/edit/main/docs/${route}.md">edit</a>`,
     );
     await mkdir(join(cwd, "docs", route, ".."), { recursive: true });
     await writeFile(join(cwd, "docs", route + ".md"), "# guide\n");

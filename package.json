@@ -6,11 +6,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heldworld/rea.git"
+    "url": "git+https://github.com/heldworld/magnt.git"
   },
-  "homepage": "https://github.com/heldworld/rea#readme",
+  "homepage": "https://github.com/heldworld/magnt#readme",
   "bugs": {
-    "url": "https://github.com/heldworld/rea/issues"
+    "url": "https://github.com/heldworld/magnt/issues"
   },
   "keywords": [
     "reverse-engineering",

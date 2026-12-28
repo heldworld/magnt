@@ -45,8 +45,8 @@ from website_references import (
 INLINE_FRAGMENT_TAGS = frozenset(tag.lower() for tag in SVG_FRAGMENT_ELEMENTS)
 INLINE_FILE_TAGS = frozenset(tag.lower() for tag in SVG_FILE_ELEMENTS)
 RAW_REPOSITORY_ROUTES = {
-    "raw.githubusercontent.com": "/heldworld/rea/",
-    "github.com": "/heldworld/rea/raw/",
+    "raw.githubusercontent.com": "/heldworld/magnt/",
+    "github.com": "/heldworld/magnt/raw/",
 }
 PNG_END_CHUNK = b"\x00\x00\x00\x00IEND\xae\x42\x60\x82"
 SITE_TEXT_URL = re.compile(
@@ -192,7 +192,7 @@ def check_repository_links(root):
         for reference, url, requires_directory in checked_references(references, label, errors):
             raw_prefix = RAW_REPOSITORY_ROUTES.get(url.hostname)
             if raw_prefix is not None:
-                url = url._replace(path=re.sub(r"^/(?ai:heldworld/rea)/", "/heldworld/rea/", url.path))
+                url = url._replace(path=re.sub(r"^/(?ai:heldworld/magnt)/", "/heldworld/magnt/", url.path))
             if raw_prefix is not None and url.path.startswith(raw_prefix):
                 match = re.fullmatch(r"(?:refs/heads/)?main(?:/(.*))?", url.path.removeprefix(raw_prefix))
                 if match:
@@ -206,7 +206,7 @@ def check_repository_links(root):
             repository_kind = None
             if url.hostname == "github.com":
                 match = re.fullmatch(
-                    r"/heldworld/rea/(?P<kind>blob|tree)/(?P<qualifier>refs/heads/)?main(?:/(?P<path>.*))?",
+                    r"/heldworld/magnt/(?P<kind>blob|tree)/(?P<qualifier>refs/heads/)?main(?:/(?P<path>.*))?",
                     url.path,
                 )
                 if not match:

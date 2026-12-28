@@ -9,7 +9,7 @@
 Hãy hỏi tác nhân lập trình của bạn về một ứng dụng, trò chơi hay trang web. magnt giúp nó nhìn vào bên trong,<br />
 giải thích cách một tính năng hoạt động, đưa ra bằng chứng và làm một phiên bản cho dự án của bạn.
 
-[![Số sao GitHub](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![Số sao GitHub](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![Giấy phép MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · **Tiếng Việt** · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -42,7 +42,7 @@ Khi đã cài [Node.js](https://nodejs.org/), hãy chạy
 lệnh này trong một thư mục đáng tin cậy, nằm ngoài dự án bạn định phân tích:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -107,8 +107,8 @@ Tìm cách trò chơi PC-98 này rải một vòng đạn và nhắm nó vào ng
 [Kho mã tái dựng](https://github.com/N0zoM1z0/th04)
 
 Bạn đã dùng magnt cho điều gì đó thú vị? Hãy chia sẻ trong một
-[issue](https://github.com/heldworld/rea/issues) hoặc một
-[pull request](https://github.com/heldworld/rea/pulls), kèm đối tượng, câu hỏi của
+[issue](https://github.com/heldworld/magnt/issues) hoặc một
+[pull request](https://github.com/heldworld/magnt/pulls), kèm đối tượng, câu hỏi của
 bạn và những gì bạn tìm ra.
 
 ## Cách magnt hoạt động
@@ -165,9 +165,9 @@ Báo cáo lỗ hổng bảo mật theo [SECURITY.md](../../SECURITY.md).
 
 ## Đóng góp
 
-Chúng tôi rất mong bạn giúp phát triển magnt! [Mở issue](https://github.com/heldworld/rea/issues)
+Chúng tôi rất mong bạn giúp phát triển magnt! [Mở issue](https://github.com/heldworld/magnt/issues)
 để báo lỗi hoặc đề xuất tính năng, hoặc
-[gửi pull request](https://github.com/heldworld/rea/pulls) để cải thiện mã hay
+[gửi pull request](https://github.com/heldworld/magnt/pulls) để cải thiện mã hay
 tài liệu. Xem [CONTRIBUTING.md](../../CONTRIBUTING.md) về thiết lập môi trường
 phát triển và các bước kiểm tra, và
 [hướng dẫn kiểm thử](../development/testing.md) về các luồng xác minh.

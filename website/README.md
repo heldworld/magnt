@@ -54,7 +54,7 @@ before starting the server.
 To reopen a preview of an existing `website/_site` without rebuilding, run
 `python3 scripts/website.py serve --reuse-build`. This serves the previous
 build, not any newer source edits. To test the GitHub Pages prefix, add
-`--base-path /rea/` and open <http://127.0.0.1:4173/rea/>.
+`--base-path /magnt/` and open <http://127.0.0.1:4173/magnt/>.
 Keep the virtual environment active when preparing assets. CairoSVG needs the
 native Cairo library; the sharing card uses DejaVu Sans. On Debian or Ubuntu,
 install them with `sudo apt-get install libcairo2 fonts-dejavu-core`. On an
@@ -97,8 +97,8 @@ before `arch` gets purged and the preview fails again. For other systems, see
 CI installs both packages explicitly before rendering the card.
 
 To test the GitHub Pages prefix, use
-`python3 scripts/website.py serve --port 4174 --base-path /rea/` and open
-<http://127.0.0.1:4174/rea/>.
+`python3 scripts/website.py serve --port 4174 --base-path /magnt/` and open
+<http://127.0.0.1:4174/magnt/>.
 
 ## Contribute a page or correction
 
@@ -223,15 +223,15 @@ describe its recorded investigation; update them only when repeating that work.
 - `public/assets/`: shared styles, interactions, favicon and explanatory figures.
 
 Navigation and assets use relative paths, so the same files work at the local
-root and a GitHub Pages project path such as `/rea/`.
+root and a GitHub Pages project path such as `/magnt/`.
 
 ### Link to a filtered contributor directory
 
 Add `?contributor=USERNAME` to a Contributors page URL to open the directory
 with that search applied. For example, use
-<https://heldworld.github.io/rea/contributors/?contributor=vincentkoc>. The shared filter is kept when switching the page language.
+<https://heldworld.github.io/magnt/contributors/?contributor=vincentkoc>. The shared filter is kept when switching the page language.
 Visitors can edit or clear the filter without changing the link. The query
-works on localized editions and when previewing under `/rea/`.
+works on localized editions and when previewing under `/magnt/`.
 
 ### Update contributors
 
@@ -265,7 +265,7 @@ and open pull requests so CI starts on them. Without it, the workflow uses
 
 ## Search and sharing metadata
 
-`https://heldworld.github.io/rea/` is the preferred public origin. Each content page has one
+`https://heldworld.github.io/magnt/` is the preferred public origin. Each content page has one
 absolute canonical URL for its own route, including its trailing slash. `SITE_ORIGIN` in `scripts/website.py` sets
 that address; after changing it, also change `public/robots.txt`,
 `public/_headers` and run `sync`. Ordinary navigation and asset references remain
@@ -290,7 +290,7 @@ It is ignored by Git and regenerated before checks and publication.
 
 `public/robots.txt` allows crawling and names the canonical sitemap. Keep example
 applications crawlable so search engines can read their `noindex` directives.
-On GitHub Pages, `/rea/robots.txt` is not the hostname-root robots file that
+On GitHub Pages, `/magnt/robots.txt` is not the hostname-root robots file that
 crawlers read; the canonical HTML tags still apply.
 
 The default card uses the original blue magnt wordmark and the refined analysis panel. `SOCIAL_FIGURES` in `scripts/website.py` maps
@@ -315,7 +315,7 @@ python3 scripts/website.py check
 1. Check the served `robots.txt`, `sitemap.xml`, HTML head and preview PNG on
    the published site.
 2. In the website's Google Search Console property, submit
-   `https://heldworld.github.io/rea/sitemap.xml`.
+   `https://heldworld.github.io/magnt/sitemap.xml`.
 3. Inspect the homepage, a guide and a case study. Check crawl access, indexing
    and Google's selected canonical. Track indexing and search performance there afterward.
 
@@ -641,10 +641,10 @@ and add a `routes` entry to the production environment in `wrangler.toml`. Then
 change `SITE_ORIGIN` as described in
 [Search and sharing metadata](#search-and-sharing-metadata).
 
-Verify <https://heldworld.github.io/rea/>, <https://heldworld.github.io/rea/guides/javascript/>,
-<https://heldworld.github.io/rea/examples/notes-web/> and the Electron ZIP. Unknown paths return
+Verify <https://heldworld.github.io/magnt/>, <https://heldworld.github.io/magnt/guides/javascript/>,
+<https://heldworld.github.io/magnt/examples/notes-web/> and the Electron ZIP. Unknown paths return
 404, and directory pages retain trailing slashes so relative assets and links
-resolve correctly. The root README and browser guide use `https://heldworld.github.io/rea/`
+resolve correctly. The root README and browser guide use `https://heldworld.github.io/magnt/`
 as the public website URL.
 
 The build minifies the shared stylesheet. It also publishes permanent redirects
@@ -702,13 +702,13 @@ Cloudflare's Wrangler action.
 The equivalent CLI command is:
 
 ```sh
-gh workflow run website-pages.yml --repo heldworld/rea --ref main
+gh workflow run website-pages.yml --repo heldworld/magnt --ref main
 ```
 
 To publish the same build to Cloudflare as well:
 
 ```sh
-gh workflow run website-pages.yml --repo heldworld/rea --ref main -f target=both
+gh workflow run website-pages.yml --repo heldworld/magnt --ref main -f target=both
 ```
 
 This mode verifies the Pages commit marker. The default remains `both` for

@@ -96,7 +96,7 @@ saved the resulting CSV; magnt did not perform the click.
 
 The CLI guide uses a 10-second window to give the reader time to perform the
 action. Capture only covers requests after attachment. The example request
-path differs under a project prefix such as `/rea/`, while the relative fetch
+path differs under a project prefix such as `/magnt/`, while the relative fetch
 and export behavior stay the same.
 
 The guide's follow-up CLI commands were also exercised against the real page:
@@ -120,7 +120,7 @@ handler and one paired transmission, with zero ambiguous transmissions.
 
 The JavaScript and data files retain their original digests. The generated ZIP
 contains the updated HTML and the same JavaScript. Local browser checks exercise
-the Notes CSV download at both root and `/rea/` paths.
+the Notes CSV download at both root and `/magnt/` paths.
 
 Full local outputs and the browser verification harness are under
 `/tmp/rea-website-guides/` in the development environment, not website assets.

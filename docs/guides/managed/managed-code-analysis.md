@@ -1091,7 +1091,7 @@ Give `target` a path and SHA-256. Relative paths resolve from the manifest.
 Include at least one `methods` entry with the MethodDef `token`,
 `signature_sha256`, `il_size`, and `normalized_il_sha256`. Use `il_sha256`
 to check the exact CIL bytes as well. The
-[manifest parser](https://github.com/heldworld/rea/blob/main/scripts/verify/managed/manifest-parser.mjs)
+[manifest parser](https://github.com/heldworld/magnt/blob/main/scripts/verify/managed/manifest-parser.mjs)
 defines the optional target identity and graph or feature-trace expectations.
 
 The verifier checks supplied target identity before paging directly to the

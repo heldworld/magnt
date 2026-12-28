@@ -882,7 +882,7 @@ const inspectWindowsP0TargetSupport = (
       status: "unsupported",
       code: "target_format_unsupported",
       reason:
-        "Windows Ghidra P0 does not admit ELF targets. For a Linux import, run magnt and Ghidra inside WSL2 or on a supported Linux host. See https://github.com/heldworld/rea/blob/main/docs/providers/windows-ghidra-p0.md#elf-targets-on-windows.",
+        "Windows Ghidra P0 does not admit ELF targets. For a Linux import, run magnt and Ghidra inside WSL2 or on a supported Linux host. See https://github.com/heldworld/magnt/blob/main/docs/providers/windows-ghidra-p0.md#elf-targets-on-windows.",
       diagnostics,
     };
   if (target.format === "raw-binary" && target.architecture === "6502")

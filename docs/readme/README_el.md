@@ -9,7 +9,7 @@
 Ρώτησε τον agent σου για μια εφαρμογή, ένα παιχνίδι ή έναν ιστότοπο. Το magnt τού επιτρέπει να κοιτάξει μέσα,<br />
 να εξηγήσει πώς λειτουργεί μια δυνατότητα, να δείξει τα τεκμήρια και να φτιάξει μια εκδοχή της για το έργο σου.
 
-[![GitHub stars](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![Άδεια MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · **Ελληνικά** · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -44,7 +44,7 @@
 αναλύσεις:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -113,8 +113,8 @@ Hopper για σένα, αφού σε ρωτήσει. Μετά δοκίμασε
 [Αποθετήριο ανακατασκευής](https://github.com/N0zoM1z0/th04)
 
 Χρησιμοποίησες το magnt σε κάτι ενδιαφέρον; Μοιράσου το σε ένα
-[issue](https://github.com/heldworld/rea/issues) ή ένα
-[pull request](https://github.com/heldworld/rea/pulls) με τον στόχο, την ερώτησή
+[issue](https://github.com/heldworld/magnt/issues) ή ένα
+[pull request](https://github.com/heldworld/magnt/pulls) με τον στόχο, την ερώτησή
 σου και τι ανακάλυψες.
 
 ## Πώς λειτουργεί το magnt
@@ -174,9 +174,9 @@ Linux, με το GDB ή το Rizin.
 
 ## Συνεισφορά
 
-Θα χαρούμε να βοηθήσεις στο magnt! [Άνοιξε ένα issue](https://github.com/heldworld/rea/issues)
+Θα χαρούμε να βοηθήσεις στο magnt! [Άνοιξε ένα issue](https://github.com/heldworld/magnt/issues)
 για να αναφέρεις ένα σφάλμα ή να προτείνεις μια λειτουργία, ή
-[στείλε ένα pull request](https://github.com/heldworld/rea/pulls) για να
+[στείλε ένα pull request](https://github.com/heldworld/magnt/pulls) για να
 βελτιώσεις τον κώδικα ή την τεκμηρίωση. Δες το [CONTRIBUTING.md](../../CONTRIBUTING.md)
 για τη ρύθμιση του περιβάλλοντος ανάπτυξης και τους ελέγχους, και τον
 [οδηγό δοκιμών](../development/testing.md) για τις διαδικασίες επαλήθευσης.

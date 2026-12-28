@@ -32,7 +32,7 @@ import { BinaryTargetError } from "../../../src/domain/configurationErrors.js";
 import { silentLogger } from "../../../src/logger.js";
 import { createCommandCli } from "../../support/cli/commandCli.js";
 
-const CLI_ISSUE_REPORT_URL = "https://github.com/heldworld/rea/issues";
+const CLI_ISSUE_REPORT_URL = "https://github.com/heldworld/magnt/issues";
 
 const unsupportedTargetProjection = (): AnalysisErrorProjection =>
   projectAnalysisError(
