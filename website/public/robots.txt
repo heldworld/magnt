@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://heldworld.github.io/rea/sitemap.xml
+Sitemap: https://heldworld.github.io/magnt/sitemap.xml

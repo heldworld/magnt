@@ -220,8 +220,8 @@ await test("changing contributor editions preserves a shared filter", async (t) 
     executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
-  const source = "/rea/contributors/";
-  const destination = "/rea/es/contributors/";
+  const source = "/magnt/contributors/";
+  const destination = "/magnt/es/contributors/";
   const sourceBody = body
     .replace(
       "</head>",

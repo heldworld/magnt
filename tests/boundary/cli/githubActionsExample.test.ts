@@ -82,7 +82,7 @@ it("keeps the example manually triggered, least-privileged, pinned and failure-p
   expect(
     job.steps.find((step) => step.name === "Install pinned magnt")?.run,
   ).toContain(
-    `--save-exact https://github.com/heldworld/rea/releases/download/magnt-${packageVersion}/magnt.tgz`,
+    `--save-exact https://github.com/heldworld/magnt/releases/download/magnt-${packageVersion}/magnt.tgz`,
   );
   const upload = job.steps.find((step) =>
     step.uses?.startsWith("actions/upload-artifact@"),
@@ -119,7 +119,7 @@ it("links to the workflow asset outside the documentation site's base", async ()
   expect(workflowLinks.length).toBeGreaterThan(0);
   for (const href of workflowLinks)
     expect(href).toBe(
-      "https://github.com/heldworld/rea/blob/main/examples/github-actions/magnt-analysis.yml",
+      "https://github.com/heldworld/magnt/blob/main/examples/github-actions/magnt-analysis.yml",
     );
 });
 

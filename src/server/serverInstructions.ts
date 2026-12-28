@@ -34,7 +34,7 @@ const familyScopeInstructions = (
     !advertisesTool("export_evidence_bundle")
       ? SCOPED_RECORD_WARNING
       : "";
-  return `MAGNT_MCP_TOOL_FAMILIES=${[...families].join(",")} limits this catalog.${hasSession ? NATIVE_WORKFLOW_FAMILIES : ""}${recordWarning} If needed, ask the user to add families from the [workflow guide](https://github.com/heldworld/rea/blob/main/docs/reference/mcp-contracts.md#choosing-families-for-common-workflows) and restart magnt. `;
+  return `MAGNT_MCP_TOOL_FAMILIES=${[...families].join(",")} limits this catalog.${hasSession ? NATIVE_WORKFLOW_FAMILIES : ""}${recordWarning} If needed, ask the user to add families from the [workflow guide](https://github.com/heldworld/magnt/blob/main/docs/reference/mcp-contracts.md#choosing-families-for-common-workflows) and restart magnt. `;
 };
 
 export const serverInstructions = (

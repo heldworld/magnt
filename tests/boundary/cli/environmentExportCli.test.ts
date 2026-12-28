@@ -131,7 +131,7 @@ cliTest(
       state: { served: true, evidence_id: expect.stringMatching(/^ev_/u) },
       package_source: {
         kind: "release",
-        specifier: `https://github.com/heldworld/rea/releases/download/${packageManifest.name}-${packageManifest.version}/magnt.tgz`,
+        specifier: `https://github.com/heldworld/magnt/releases/download/${packageManifest.name}-${packageManifest.version}/magnt.tgz`,
       },
     });
     const document = result.json as {
@@ -190,7 +190,7 @@ cliTest(
     expect(lines).toContain(
       "RUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*",
     );
-    const install = `RUN npm install -g --ignore-scripts --no-fund --no-audit https://github.com/heldworld/rea/releases/download/${packageManifest.name}-${packageManifest.version}/magnt.tgz`;
+    const install = `RUN npm install -g --ignore-scripts --no-fund --no-audit https://github.com/heldworld/magnt/releases/download/${packageManifest.name}-${packageManifest.version}/magnt.tgz`;
     expect(
       lines.filter((line) => line.startsWith("RUN npm install -g")),
     ).toEqual([install]);

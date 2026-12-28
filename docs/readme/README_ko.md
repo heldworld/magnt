@@ -9,7 +9,7 @@
 코딩 에이전트에게 앱, 게임, 웹사이트에 대해 물어보세요. magnt를 쓰면 에이전트가 그 안을 들여다보고,<br />
 기능의 작동 원리를 설명하고, 근거를 보여 주고, 내 프로젝트에 맞는 버전을 만들 수 있습니다.
 
-[![GitHub 스타](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub 스타](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT 라이선스](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · **한국어** · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -40,7 +40,7 @@ magnt는 에이전트를 네이티브 바이너리, JavaScript와 Electron 앱, 
 분석하려는 프로젝트 밖의 신뢰할 수 있는 폴더에서 다음 명령을 실행하세요.
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -103,8 +103,8 @@ PC-98 게임이 탄환 고리의 간격을 정하고 플레이어를 겨냥하�
 [재구현 저장소](https://github.com/N0zoM1z0/th04)
 
 magnt로 흥미로운 것을 분석해 보셨나요? 대상, 질문, 알아낸 내용을 담아
-[issue](https://github.com/heldworld/rea/issues)나
-[pull request](https://github.com/heldworld/rea/pulls)로 공유해 주세요.
+[issue](https://github.com/heldworld/magnt/issues)나
+[pull request](https://github.com/heldworld/magnt/pulls)로 공유해 주세요.
 
 ## magnt의 작동 방식
 
@@ -156,8 +156,8 @@ Android 앱, 펌웨어, 그리고 기록된 실행 중 동작과 네트워크 �
 
 ## 기여
 
-magnt에 도움을 보태 주세요! [issue를 등록](https://github.com/heldworld/rea/issues)해
-버그를 알리거나 기능을 제안하거나, [pull request를 보내](https://github.com/heldworld/rea/pulls)
+magnt에 도움을 보태 주세요! [issue를 등록](https://github.com/heldworld/magnt/issues)해
+버그를 알리거나 기능을 제안하거나, [pull request를 보내](https://github.com/heldworld/magnt/pulls)
 코드와 문서를 개선할 수 있습니다. 개발 환경과 검사 항목은
 [CONTRIBUTING.md](../../CONTRIBUTING.md), 검증 절차는
 [테스트 가이드](../development/testing.md)를 참고하세요.

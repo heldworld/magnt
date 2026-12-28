@@ -9,7 +9,7 @@
 向你的程式開發 AI 代理詢問某個應用、遊戲或網站。magnt 讓它深入內部查看，<br />
 解釋功能如何運作、展示證據，並為你的專案實作一個類似的版本。
 
-[![GitHub stars](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · **繁體中文** · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -35,7 +35,7 @@ magnt 把你的 AI 代理連接到分析工具，用來檢查原生二進位檔�
 安裝好 [Node.js](https://nodejs.org/) 後，在你打算分析的專案之外的一個可信資料夾中執行：
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -85,7 +85,7 @@ magnt setup
 找出這款 PC-98 遊戲如何排列一圈子彈，並讓它瞄準玩家。
 [重建專案儲存庫](https://github.com/N0zoM1z0/th04)
 
-用 magnt 分析過有趣的東西？歡迎透過 [issue](https://github.com/heldworld/rea/issues) 或 [pull request](https://github.com/heldworld/rea/pulls) 分享，說明目標、你的問題和你的發現。
+用 magnt 分析過有趣的東西？歡迎透過 [issue](https://github.com/heldworld/magnt/issues) 或 [pull request](https://github.com/heldworld/magnt/pulls) 分享，說明目標、你的問題和你的發現。
 
 ## magnt 的運作原理
 
@@ -125,7 +125,7 @@ AI 代理還可以在程式執行時查看它的內部，例如讀取它的記�
 
 ## 參與貢獻
 
-歡迎幫助改進 magnt！你可以[提交 issue](https://github.com/heldworld/rea/issues) 回報錯誤或建議功能，也可以[提交 pull request](https://github.com/heldworld/rea/pulls) 改進程式碼或文件。開發設定和檢查請見 [CONTRIBUTING.md](../../CONTRIBUTING.md)，驗證流程請見[測試指南](../development/testing.md)。
+歡迎幫助改進 magnt！你可以[提交 issue](https://github.com/heldworld/magnt/issues) 回報錯誤或建議功能，也可以[提交 pull request](https://github.com/heldworld/magnt/pulls) 改進程式碼或文件。開發設定和檢查請見 [CONTRIBUTING.md](../../CONTRIBUTING.md)，驗證流程請見[測試指南](../development/testing.md)。
 
 感謝每一位使用 magnt、回報錯誤、測試建置和貢獻修正的朋友。
 

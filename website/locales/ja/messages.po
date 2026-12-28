@@ -61,7 +61,7 @@ msgstr "N0zoM1z0 · 2026年10月10日"
 #: website/public/blog/touhou-reconstruction/index.html:1103
 #: website/public/contributors/index.html:2861
 #: website/public/examples/dino-lab/index.html:499
-#: website/public/faq/index.html:736
+#: website/public/faq/index.html:738
 #: website/public/first-investigation/index.html:566
 #: website/public/get-started/index.html:1778
 #: website/public/guides/browser/index.html:531
@@ -1946,10 +1946,10 @@ msgctxt "page:faq/index.html"
 msgid "Terminal · agent setup"
 msgstr "ターミナル · エージェントのセットアップ"
 
-#: website/public/faq/index.html:230 website/public/faq/index.html:343
-#: website/public/faq/index.html:367 website/public/faq/index.html:452
-#: website/public/faq/index.html:557 website/public/faq/index.html:597
-#: website/public/faq/index.html:617
+#: website/public/faq/index.html:230 website/public/faq/index.html:345
+#: website/public/faq/index.html:369 website/public/faq/index.html:454
+#: website/public/faq/index.html:559 website/public/faq/index.html:599
+#: website/public/faq/index.html:619
 msgctxt "page:faq/index.html"
 msgid "Copy"
 msgstr "コピー"
@@ -1969,12 +1969,12 @@ msgstr ""
 "セットアップは magnt の MCP "
 "接続を登録し、対応する調査スキルをインストールします。完了したらエージェントを再起動し、調べたいファイルのパスと質問を渡してください。必要な環境と最初の分析手順は{ph0}セットアップガイド{ph1}で確認できます。"
 
-#: website/public/faq/index.html:309
+#: website/public/faq/index.html:311
 msgctxt "page:faq/index.html"
 msgid "Which coding agents can use magnt?"
 msgstr "magntを使えるコーディングエージェントは？"
 
-#: website/public/faq/index.html:310
+#: website/public/faq/index.html:312
 msgctxt "page:faq/index.html"
 msgid ""
 "Any agent that supports local MCP servers. Setup includes Claude Code, "
@@ -1989,30 +1989,30 @@ msgstr ""
 
 #. {ph0}: <a href="../get-started/#agent">
 #. {ph1}: </a>
-#: website/public/faq/index.html:317
+#: website/public/faq/index.html:319
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}Connect your coding agent{ph1}."
 msgstr "{ph0}コーディングエージェントを接続する{ph1}。"
 
-#: website/public/faq/index.html:338
+#: website/public/faq/index.html:340
 msgctxt "page:faq/index.html"
 msgid "How do I update magnt?"
 msgstr "magnt の更新方法は？"
 
-#: website/public/faq/index.html:342
+#: website/public/faq/index.html:344
 msgctxt "page:faq/index.html"
 msgid "Terminal · installed CLI"
 msgstr "ターミナル · インストール済みのCLI"
 
-#: website/public/faq/index.html:387
+#: website/public/faq/index.html:389
 msgctxt "page:faq/index.html"
 msgid "Is installing the skill from skills.sh enough?"
 msgstr "skills.shからスキルをインストールするだけで十分ですか？"
 
 #. {ph0}: <a href="#install">
 #. {ph1}: </a>
-#: website/public/faq/index.html:390
+#: website/public/faq/index.html:392
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2022,24 +2022,24 @@ msgid ""
 msgstr ""
 "スキルは、エージェントに調査の手順を教えるものです。{ph0}magntのセットアップ{ph1}を実行してMCPサーバーを接続し、対応するスキルをインストールしてから、エージェントを再起動してツールを呼び出せるようにしてください。"
 
-#: website/public/faq/index.html:401
+#: website/public/faq/index.html:403
 msgctxt "page:faq/index.html"
 msgid "Analysis"
 msgstr "分析"
 
-#: website/public/faq/index.html:404
+#: website/public/faq/index.html:406
 msgctxt "page:faq/index.html"
 msgid "What can I analyze with magnt?"
 msgstr "magntで何を分析できますか？"
 
-#: website/public/faq/index.html:405
+#: website/public/faq/index.html:407
 msgctxt "page:faq/index.html"
 msgid "Start with the kind of software you have:"
 msgstr "お持ちのソフトウェアの種類に合わせて始めましょう："
 
 #. {ph0}: <a href="../guides/native/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:407
+#: website/public/faq/index.html:409
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2049,7 +2049,7 @@ msgstr "{ph0}ネイティブ実行ファイルとライブラリー{ph1}：関�
 
 #. {ph0}: <a href="../guides/javascript/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:412
+#: website/public/faq/index.html:414
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2059,7 +2059,7 @@ msgstr "{ph0}JavaScriptとElectronアプリ{ph1}：モジュール、インポ�
 
 #. {ph0}: <a href="../guides/browser/">
 #. {ph1}: </a>
-#: website/public/faq/index.html:417
+#: website/public/faq/index.html:419
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}Browser pages{ph1}: scripts, requests and runtime observations."
@@ -2067,7 +2067,7 @@ msgstr "{ph0}ブラウザーのページ{ph1}：スクリプト、リクエス�
 
 #. {ph0}: <a href="../showcase/">
 #. {ph1}: </a>
-#: website/public/faq/index.html:422
+#: website/public/faq/index.html:424
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2078,12 +2078,12 @@ msgstr ""
 "magntには、マネージドアセンブリ、Android "
 "APK、ファームウェア、パッケージ化されたリソース向けのワークフローもあります。実際の調査例は{ph0}事例{ph1}をご覧ください。"
 
-#: website/public/faq/index.html:430
+#: website/public/faq/index.html:432
 msgctxt "page:faq/index.html"
 msgid "Do I need Hopper, Ghidra or IDA?"
 msgstr "Hopper、Ghidra、またはIDAが必要ですか？"
 
-#: website/public/faq/index.html:431
+#: website/public/faq/index.html:433
 msgctxt "page:faq/index.html"
 msgid ""
 "Deep native analysis uses one of them. Static JavaScript and .NET inspection"
@@ -2093,7 +2093,7 @@ msgstr ""
 
 #. {ph0}: <a href="../get-started/#native">
 #. {ph1}: </a>
-#: website/public/faq/index.html:436
+#: website/public/faq/index.html:438
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2103,26 +2103,26 @@ msgid ""
 msgstr ""
 "既存のGhidraまたはIDAを接続するか、セットアップでHopperを検出してインストールを提案させます。使える解析ツールは、ホストと対象によって決まります。{ph0}ネイティブ解析を設定する{ph1}。"
 
-#: website/public/faq/index.html:444
+#: website/public/faq/index.html:446
 msgctxt "page:faq/index.html"
 msgid "Can I use magnt without a coding agent?"
 msgstr "コーディングエージェントなしでmagntを使用できますか？"
 
-#: website/public/faq/index.html:445
+#: website/public/faq/index.html:447
 msgctxt "page:faq/index.html"
 msgid ""
 "Yes. The CLI uses the same analysis workflows. For a local JavaScript or "
 "Electron app:"
 msgstr "はい。CLIでも同じ解析ワークフローを使えます。ローカルのJavaScriptまたはElectronアプリの場合："
 
-#: website/public/faq/index.html:451
+#: website/public/faq/index.html:453
 msgctxt "page:faq/index.html"
 msgid "Terminal · static application analysis"
 msgstr "ターミナル · アプリケーションの静的解析"
 
 #. {ph0}: <a href="../get-started/#terminal">
 #. {ph1}: </a>
-#: website/public/faq/index.html:464
+#: website/public/faq/index.html:466
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2131,12 +2131,12 @@ msgid ""
 msgstr ""
 "パスを、展開したアプリケーションフォルダーまたはASARファイルに置き換えてください。インストール方法は{ph0}CLIの使い方{ph1}をご覧ください。"
 
-#: website/public/faq/index.html:546
+#: website/public/faq/index.html:548
 msgctxt "page:faq/index.html"
 msgid "What should I ask my agent?"
 msgstr "エージェントに何を聞けばよいですか？"
 
-#: website/public/faq/index.html:547
+#: website/public/faq/index.html:549
 msgctxt "page:faq/index.html"
 msgid ""
 "Give it a local target and one behavior to investigate. For a JavaScript or "
@@ -2151,7 +2151,7 @@ msgstr "ローカルの対象と、調べたい動作を1つ伝えてくださ�
 #. {ph5}: <i>
 #. {ph6}: </i>
 #. {ph7}: </span >
-#: website/public/faq/index.html:553
+#: website/public/faq/index.html:555
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}{ph1}{ph2}{ph3}{ph4}{ph5}{ph6}{ph7}Your coding agent"
@@ -2159,7 +2159,7 @@ msgstr "{ph0}{ph1}{ph2}{ph3}{ph4}{ph5}{ph6}{ph7}コーディングエージェ�
 
 #. {ph0}: <a href="../guides/">
 #. {ph1}: </a>
-#: website/public/faq/index.html:576
+#: website/public/faq/index.html:578
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2168,18 +2168,18 @@ msgid ""
 msgstr ""
 "パスを調べたい対象に置き換えてください。{ph0}ガイド{ph1}には、ネイティブ、Electron、ブラウザーの例のプロンプトがあります。"
 
-#: website/public/faq/index.html:586
+#: website/public/faq/index.html:588
 msgctxt "page:faq/index.html"
 msgid "Troubleshooting"
 msgstr "トラブルシューティング"
 
-#: website/public/faq/index.html:589
+#: website/public/faq/index.html:591
 msgctxt "page:faq/index.html"
 msgid "Why can't my agent see the magnt tools?"
 msgstr "エージェントにmagntツールが表示されないのはなぜですか？"
 
 #. {ph0}: <code>doctor</code>
-#: website/public/faq/index.html:590
+#: website/public/faq/index.html:592
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2187,7 +2187,7 @@ msgid ""
 "with {ph0}; for Codex:"
 msgstr "セットアップ後にエージェントを再起動するか、再接続してください。magntの登録状況は{ph0}で確認できます。Codexの場合："
 
-#: website/public/faq/index.html:596
+#: website/public/faq/index.html:598
 msgctxt "page:faq/index.html"
 msgid "Terminal · check one client"
 msgstr "ターミナル · 1つのクライアントを確認"
@@ -2195,7 +2195,7 @@ msgstr "ターミナル · 1つのクライアントを確認"
 #. {ph0}: <code>codex</code>
 #. {ph1}: <code>claude_code</code>
 #. {ph2}: <code>cursor</code>
-#: website/public/faq/index.html:608
+#: website/public/faq/index.html:610
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2204,14 +2204,14 @@ msgid ""
 msgstr ""
 "{ph0}を、{ph1}や{ph2}などのクライアントIDに置き換えてください。登録がない、または古いと表示された場合は、そのクライアントのセットアップを実行します："
 
-#: website/public/faq/index.html:616
+#: website/public/faq/index.html:618
 msgctxt "page:faq/index.html"
 msgid "Terminal · repair one client's setup"
 msgstr "ターミナル · 1つのクライアントのセットアップを修復"
 
 #. {ph0}: <a href="../get-started/#help">
 #. {ph1}: </a>
-#: website/public/faq/index.html:628
+#: website/public/faq/index.html:630
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2221,14 +2221,14 @@ msgid ""
 msgstr ""
 "計画を確認して、クライアントを再起動してください。登録が正常なのにツールが表示されない場合は、クライアントのMCP接続エラーを確認してください。{ph0}その他のセットアップ診断{ph1}。"
 
-#: website/public/faq/index.html:636
+#: website/public/faq/index.html:638
 msgctxt "page:faq/index.html"
 msgid "Do I need to start Hopper first?"
 msgstr "最初にHopperを起動する必要がありますか？"
 
 #. {ph0}: <a href="../get-started/#native">
 #. {ph1}: </a >
-#: website/public/faq/index.html:637
+#: website/public/faq/index.html:639
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2238,14 +2238,14 @@ msgid ""
 msgstr ""
 "magntは、操作に必要なときにHopperを起動します。macOSでは、無人で解析を行う前に、初回起動時のデモモードの選択またはライセンスの有効化を済ませてください。{ph0}ネイティブ解析ツールの設定を見る{ph1}。"
 
-#: website/public/faq/index.html:646
+#: website/public/faq/index.html:648
 msgctxt "page:faq/index.html"
 msgid "What should I do if I hit a bug?"
 msgstr "不具合が起きたらどうすればよいですか？"
 
 #. {ph0}: <a href="#update">
 #. {ph1}: </a>
-#: website/public/faq/index.html:647
+#: website/public/faq/index.html:649
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2254,9 +2254,9 @@ msgid ""
 msgstr ""
 "{ph0}magntを更新{ph1}し、エージェントを再起動して、同じタスクをもう一度試してください。最近のリリースですでに修正されている可能性があります。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues/new/choose" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues/new/choose" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:652
+#: website/public/faq/index.html:654
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2266,26 +2266,26 @@ msgid ""
 msgstr ""
 "それでも解決しない場合は、magntのバージョン、OS、対象の種類、再現手順、エラー出力を添えて{ph0}Issueを作成{ph1}してください。ネイティブ解析に関する問題の場合は、解析ツールの名前も記載してください。"
 
-#: website/public/faq/index.html:666
+#: website/public/faq/index.html:668
 msgctxt "page:faq/index.html"
 msgid "Data and sharing"
 msgstr "データと共有"
 
-#: website/public/faq/index.html:669
+#: website/public/faq/index.html:671
 msgctxt "page:faq/index.html"
 msgid "Does magnt upload my app?"
 msgstr "magntは私のアプリをアップロードしますか？"
 
-#: website/public/faq/index.html:682
+#: website/public/faq/index.html:684
 msgctxt "page:faq/index.html"
 msgid "How can I share an example or contribute?"
 msgstr "例を共有したり、貢献したりするにはどうすればよいですか？"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues/new/choose" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues/new/choose" >
 #. {ph1}: </a >
-#. {ph2}: <a href="https://github.com/heldworld/rea/pulls" >
+#. {ph2}: <a href="https://github.com/heldworld/magnt/pulls" >
 #. {ph3}: </a >
-#: website/public/faq/index.html:683
+#: website/public/faq/index.html:685
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -2323,32 +2323,32 @@ msgctxt "page:faq/index.html"
 msgid "Copy magnt setup command"
 msgstr "magntのセットアップコマンドをコピー"
 
-#: website/public/faq/index.html:343
+#: website/public/faq/index.html:345
 msgctxt "page:faq/index.html"
 msgid "Copy magnt update command"
 msgstr "magntの更新コマンドをコピー"
 
-#: website/public/faq/index.html:452
+#: website/public/faq/index.html:454
 msgctxt "page:faq/index.html"
 msgid "Copy magnt CLI analysis command"
 msgstr "magnt CLIの解析コマンドをコピー"
 
-#: website/public/faq/index.html:557
+#: website/public/faq/index.html:559
 msgctxt "page:faq/index.html"
 msgid "Copy example analysis prompt"
 msgstr "解析プロンプトの例をコピー"
 
-#: website/public/faq/index.html:597
+#: website/public/faq/index.html:599
 msgctxt "page:faq/index.html"
 msgid "Copy client diagnosis command"
 msgstr "クライアント診断コマンドをコピー"
 
-#: website/public/faq/index.html:617
+#: website/public/faq/index.html:619
 msgctxt "page:faq/index.html"
 msgid "Copy scoped setup command"
 msgstr "対象を絞ったセットアップコマンドをコピー"
 
-#: website/public/faq/index.html:736
+#: website/public/faq/index.html:738
 msgctxt "page:faq/index.html"
 msgid "Back to top"
 msgstr "ページ上部へ"
@@ -3170,7 +3170,7 @@ msgid ""
 " Electron app and a browser.{ph3}"
 msgstr "{ph0}調査ガイドを選ぶ{ph1}{ph2}バイナリ、Electronアプリ、ブラウザーの実例。{ph3}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues" >
 #. {ph1}: </a >
 #. {ph2}: <span>
 #. {ph3}: </span>
@@ -6634,7 +6634,7 @@ msgstr ""
 #. squares-flag-checker/ctfcli.yaml" >
 #. {ph3}: </a >
 #. {ph4}: <a
-#. href="https://github.com/heldworld/rea/blob/main/website/evidence/ctf-
+#. href="https://github.com/heldworld/magnt/blob/main/website/evidence/ctf-
 #. masked-squares.md" >
 #. {ph5}: </a >
 #: website/public/showcase/ctf/index.html:701
@@ -8919,32 +8919,32 @@ msgctxt "page:showcase/th04/index.html"
 msgid "Back to top"
 msgstr "ページ上部へ"
 
-#: website/public/assets/main.js:331
+#: website/public/assets/main.js:334
 msgctxt "runtime"
 msgid "Copy section as Markdown"
 msgstr "セクションを Markdown としてコピー"
 
-#: website/public/assets/main.js:358
+#: website/public/assets/main.js:361
 msgctxt "runtime"
 msgid "Copy manually"
 msgstr "手動でコピー"
 
-#: website/public/assets/main.js:121 website/public/assets/main.js:343
+#: website/public/assets/main.js:124 website/public/assets/main.js:346
 msgctxt "runtime"
 msgid "Copied"
 msgstr "コピーしました"
 
-#: website/public/assets/main.js:133
+#: website/public/assets/main.js:136
 msgctxt "runtime"
 msgid "Selected"
 msgstr "選択しました"
 
-#: website/public/assets/main.js:123
+#: website/public/assets/main.js:126
 msgctxt "runtime"
 msgid "Code copied to clipboard."
 msgstr "コードをクリップボードにコピーしました。"
 
-#: website/public/assets/main.js:136
+#: website/public/assets/main.js:139
 msgctxt "runtime"
 msgid "Code selected. Use your keyboard to copy it."
 msgstr "コードを選択しました。キーボードでコピーしてください。"
@@ -9941,7 +9941,7 @@ msgstr "翻訳を更新中です。しばらくは英語版のページをご覧
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
-#: website/public/faq/index.html:566
+#: website/public/faq/index.html:568
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -9954,8 +9954,8 @@ msgstr ""
 #. {ph1}: </span >
 #. {ph2}: <span id="first-install-prompt" >
 #. {ph3}: <span translate="no" >npm install --global
-#. https://github.com/heldworld/rea/releases/latest/download/magnt.tgz; magnt
-#. setup</span >
+#. https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz;
+#. magnt setup</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -9973,7 +9973,7 @@ msgstr ""
 #. {ph1}: </span >
 #. {ph2}: <span id="first-analysis-prompt" >
 #. {ph3}: <span translate="no"
-#. >https://heldworld.github.io/rea/examples/notes-example.zip</span >
+#. >https://heldworld.github.io/magnt/examples/notes-example.zip</span >
 #. {ph4}: <span translate="no">notes.csv</span>
 #. {ph5}: </span >
 #. {ph6}: <span class="terminal-cursor" aria-hidden="true">
@@ -9993,8 +9993,8 @@ msgstr ""
 #. {ph1}: </span >
 #. {ph2}: <span id="home-install-prompt" >
 #. {ph3}: <span translate="no" >npm install --global
-#. https://github.com/heldworld/rea/releases/latest/download/magnt.tgz; magnt
-#. setup</span >
+#. https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz;
+#. magnt setup</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -10277,7 +10277,7 @@ msgid "Switch to dark mode"
 msgstr "ダークモードに切り替える"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/web/web-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/web/web-
 #. network-captures.md" >
 #. {ph1}: </a >
 #: website/public/guides/browser/index.html:484
@@ -11386,7 +11386,7 @@ msgid "Back to top"
 msgstr "ページ上部へ"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/website/evidence/reverse-
+#. href="https://github.com/heldworld/magnt/blob/main/website/evidence/reverse-
 #. engineering-models.md" >
 #. {ph1}: </a >
 #: website/public/blog/reverse-engineering-models/index.html:812
@@ -11663,7 +11663,7 @@ msgstr "Claude Desktop · デスクトップのチャットで使う"
 
 #. {ph0}: <a href="https://claude.ai/download">
 #. {ph1}: </a>
-#. {ph2}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph2}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/client-configuration.md#claude-desktop" >
 #. {ph3}: </a >
 #: website/public/get-started/index.html:605
@@ -11697,10 +11697,10 @@ msgctxt "page:get-started/index.html"
 msgid "All supported clients and setup IDs"
 msgstr "対応クライアントとセットアップIDの一覧"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/client-configuration.md" >
 #. {ph1}: </a >
-#. {ph2}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph2}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#released-package-and-main" >
 #. {ph3}: </a >
 #: website/public/get-started/index.html:643
@@ -11727,7 +11727,7 @@ msgstr ""
 "Grok "
 "Botのチャットで、Botのコンピューター上で以下のコマンドを使い、{ph0}という名前のカスタムMCPサーバーを追加するように頼んでください。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/client-configuration.md#other-client-settings" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:674
@@ -11784,7 +11784,7 @@ msgstr "コーディングエージェント"
 #. {ph1}: </span >
 #. {ph2}: <span id="setup-first-prompt" >
 #. {ph3}: <span translate="no"
-#. >https://heldworld.github.io/rea/examples/notes-example.zip</span >
+#. >https://heldworld.github.io/magnt/examples/notes-example.zip</span >
 #. {ph4}: <span translate="no">notes.csv</span>
 #. {ph5}: </span >
 #. {ph6}: <span class="terminal-cursor" aria-hidden="true">
@@ -11937,7 +11937,7 @@ msgstr ""
 "macOSがオートメーションの許可を求めたら、「システム設定 → プライバシーとセキュリティ → "
 "オートメーション」でmagntを起動するアプリを許可し、もう一度試してください。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#hopper" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1017
@@ -12013,11 +12013,11 @@ msgid ""
 msgstr ""
 "これらのコマンドは、同じターミナルセッションで実行してください。パスを設定したらセットアップを再実行し、更新されたクライアント設定を承認して、エージェントを再起動します。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#ghidra" >
 #. {ph1}: </a >
 #. {ph2}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/providers/windows-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/providers/windows-
 #. ghidra-p0.md" >
 #. {ph3}: </a >
 #: website/public/get-started/index.html:1176
@@ -12050,7 +12050,7 @@ msgid ""
 msgstr "解析ツールのガイドで用意したJSON登録ファイルを使い、セットアップを再実行してエージェントを再起動してください。"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/providers/ida-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/providers/ida-
 #. provider.md" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1266
@@ -12195,15 +12195,15 @@ msgid "Process behavior"
 msgstr "プロセスの動作"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/android/flutter-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/android/flutter-
 #. analysis.md" >
 #. {ph1}: </a >
 #. {ph2}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/javascript/javascript-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/javascript/javascript-
 #. artifact-reconstruction.md" >
 #. {ph3}: </a >
 #. {ph4}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/evm/evm-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/evm/evm-
 #. bytecode.md" >
 #. {ph5}: </a >
 #. {ph6}: <a href="../guides/">
@@ -12281,7 +12281,7 @@ msgid ""
 msgstr ""
 "グローバルCLIをインストールした場合は、{ph0}で更新します。magntのクライアント設定とスキルを削除するには、{ph1}を使ってください。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#diagnose-update-and-remove" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1715
@@ -12471,7 +12471,7 @@ msgstr ""
 "macOSでのビルドにはXcode Command Line "
 "Tools、make、bisonが必要です。お使いのコンピューターに合うガイドを使ってください。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#missing-macos-native-decompiler" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1134
@@ -12480,7 +12480,7 @@ msgctxt "page:get-started/index.html"
 msgid "{ph0}macOS · Intel{ph1}"
 msgstr "{ph0}macOS · Intel{ph1}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#macos-arm64-native-decompiler" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1140
@@ -12707,7 +12707,7 @@ msgstr "ゲーム再構築のプロンプトをコピー"
 #. {ph0}: <span class="prompt-symbol" aria-hidden="true">
 #. {ph1}: </span >
 #. {ph2}: <span id="website-project-prompt" >
-#. {ph3}: <span translate="no" >https://heldworld.github.io/rea/</span >
+#. {ph3}: <span translate="no" >https://heldworld.github.io/magnt/</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -13028,7 +13028,7 @@ msgid ""
 msgstr ""
 "Linuxデスクトップアプリでエージェントに練習させたいタスクを記述します。たとえば、買い物リストにオリーブオイルを追加するGnote環境の作成を依頼します。エージェントはローカルのビルドマシンにアプリをインストールし、タスクを作成して環境をエクスポートします。その後、新しいマシンでスクリーンショット、マウス、キーボードを使って検証します。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/desktop-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/desktop-
 #. build-computer.md#set-up-a-build-host" >
 #. {ph1}: </a >
 #: website/public/guides/rl-environments/index.html:493
@@ -13424,10 +13424,10 @@ msgid ""
 msgstr ""
 "フォルダーを共有する前に、保存されているレスポンス本文とローカルのパスを確認してください。カスタムヘッダー、クエリの値、本文中のトークンが残っている場合があります。認証情報らしい名前への警告は確認すべき箇所を示すだけで、その値を削除するわけではありません。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/agent-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/agent-
 #. environments-quickstart.md" >
 #. {ph1}: </a >
-#. {ph2}: <a href="https://github.com/heldworld/rea/blob/main/docs/agent-
+#. {ph2}: <a href="https://github.com/heldworld/magnt/blob/main/docs/agent-
 #. environments.md" >
 #. {ph3}: </a >
 #: website/public/guides/rl-environments/index.html:469
@@ -13684,7 +13684,7 @@ msgctxt "page:index.html"
 msgid "{ph0}Read the FAQ{ph1} for setup help and common questions."
 msgstr "セットアップの手順やよくある質問は{ph0}FAQ{ph1}をご覧ください。"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/issues/new/choose" >
+#. {ph0}: <a href="https://github.com/heldworld/magnt/issues/new/choose" >
 #. {ph1}: </a >
 #: website/public/index.html:1495
 #, python-brace-format
@@ -13728,7 +13728,7 @@ msgstr "対応ディストリビューション向けのx86_64インストーラ
 #. {ph0}: <a href="../../get-started/">
 #. {ph1}: </a>
 #. {ph2}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/guides/android/android-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/guides/android/android-
 #. analysis.md" >
 #. {ph3}: </a >
 #: website/public/showcase/aegis/index.html:710
@@ -13771,7 +13771,7 @@ msgstr ""
 "{ph0}Hopper{ph1}（macOSまたはLinux）：magntのセットアップが検出するか、インストールを提案します。macOSでは、最初の解析の前にHopperを一度開き、デモモードを選ぶかライセンスを有効化してください。自動のLinuxセットアップにはx86_64が必要です。Linux"
 " arm64ではGhidraを使ってください。"
 
-#: website/public/faq/index.html:355
+#: website/public/faq/index.html:357
 msgctxt "page:faq/index.html"
 msgid ""
 "Review the changes and restart your agent. Running setup again points your "
@@ -13780,7 +13780,7 @@ msgid ""
 msgstr ""
 "変更内容を確認し、エージェントを再起動してください。セットアップをやり直すと、エージェントが新しいリリースを使うようになります。エージェントにmagntの更新を頼むこともできます。"
 
-#: website/public/faq/index.html:339
+#: website/public/faq/index.html:341
 msgctxt "page:faq/index.html"
 msgid "If you installed the CLI with npm:"
 msgstr "npmでCLIをインストールした場合："
@@ -13799,7 +13799,7 @@ msgstr ""
 #: website/public/blog/touhou-reconstruction/index.html:1079
 #: website/public/contributors/index.html:2837
 #: website/public/examples/dino-lab/index.html:475
-#: website/public/faq/index.html:712
+#: website/public/faq/index.html:714
 #: website/public/first-investigation/index.html:542
 #: website/public/get-started/index.html:1754
 #: website/public/guides/browser/index.html:507
@@ -13829,7 +13829,7 @@ msgstr ""
 #: website/public/blog/touhou-reconstruction/index.html:1082
 #: website/public/contributors/index.html:2840
 #: website/public/examples/dino-lab/index.html:478
-#: website/public/faq/index.html:715
+#: website/public/faq/index.html:717
 #: website/public/first-investigation/index.html:545
 #: website/public/get-started/index.html:1757
 #: website/public/guides/browser/index.html:510
@@ -13858,7 +13858,7 @@ msgstr "プロダクト"
 #: website/public/blog/touhou-reconstruction/index.html:1084
 #: website/public/contributors/index.html:2842
 #: website/public/examples/dino-lab/index.html:480
-#: website/public/faq/index.html:717
+#: website/public/faq/index.html:719
 #: website/public/first-investigation/index.html:547
 #: website/public/get-started/index.html:1759
 #: website/public/guides/browser/index.html:512
@@ -13888,7 +13888,7 @@ msgstr "{ph0}はじめる{ph1}"
 #: website/public/blog/touhou-reconstruction/index.html:1085
 #: website/public/contributors/index.html:2843
 #: website/public/examples/dino-lab/index.html:481
-#: website/public/faq/index.html:718
+#: website/public/faq/index.html:720
 #: website/public/first-investigation/index.html:548
 #: website/public/get-started/index.html:1760
 #: website/public/guides/browser/index.html:513
@@ -13918,7 +13918,7 @@ msgstr "{ph0}ガイド{ph1}"
 #: website/public/blog/touhou-reconstruction/index.html:1086
 #: website/public/contributors/index.html:2844
 #: website/public/examples/dino-lab/index.html:482
-#: website/public/faq/index.html:719
+#: website/public/faq/index.html:721
 #: website/public/first-investigation/index.html:549
 #: website/public/get-started/index.html:1761
 #: website/public/guides/browser/index.html:514
@@ -13941,14 +13941,14 @@ msgctxt "shared"
 msgid "{ph0}Showcases{ph1}"
 msgstr "{ph0}事例{ph1}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/tree/main/docs">
+#. {ph0}: <a href="https://github.com/heldworld/magnt/tree/main/docs">
 #. {ph1}: </a>
 #: website/public/blog/index.html:273
 #: website/public/blog/reverse-engineering-models/index.html:924
 #: website/public/blog/touhou-reconstruction/index.html:1088
 #: website/public/contributors/index.html:2846
 #: website/public/examples/dino-lab/index.html:484
-#: website/public/faq/index.html:721
+#: website/public/faq/index.html:723
 #: website/public/first-investigation/index.html:551
 #: website/public/get-started/index.html:1763
 #: website/public/guides/browser/index.html:516
@@ -13976,7 +13976,7 @@ msgstr "{ph0}ドキュメント{ph1}"
 #: website/public/blog/touhou-reconstruction/index.html:1092
 #: website/public/contributors/index.html:2850
 #: website/public/examples/dino-lab/index.html:488
-#: website/public/faq/index.html:725
+#: website/public/faq/index.html:727
 #: website/public/first-investigation/index.html:555
 #: website/public/get-started/index.html:1767
 #: website/public/guides/browser/index.html:520
@@ -14005,7 +14005,7 @@ msgstr "コミュニティ"
 #: website/public/blog/touhou-reconstruction/index.html:1095
 #: website/public/contributors/index.html:2853
 #: website/public/examples/dino-lab/index.html:491
-#: website/public/faq/index.html:728
+#: website/public/faq/index.html:730
 #: website/public/first-investigation/index.html:558
 #: website/public/get-started/index.html:1770
 #: website/public/guides/browser/index.html:523
@@ -14028,14 +14028,14 @@ msgctxt "shared"
 msgid "{ph0}Contributors{ph1}"
 msgstr "{ph0}貢献者{ph1}"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/LICENSE">
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/LICENSE">
 #. {ph1}: </a>
 #: website/public/blog/index.html:284
 #: website/public/blog/reverse-engineering-models/index.html:935
 #: website/public/blog/touhou-reconstruction/index.html:1099
 #: website/public/contributors/index.html:2857
 #: website/public/examples/dino-lab/index.html:495
-#: website/public/faq/index.html:732
+#: website/public/faq/index.html:734
 #: website/public/first-investigation/index.html:562
 #: website/public/get-started/index.html:1774
 #: website/public/guides/browser/index.html:527
@@ -14126,7 +14126,7 @@ msgid "Where do I get magnt safely?"
 msgstr "magntを安全に入手するには？"
 
 #. {ph0}: <code>.exe</code>
-#: website/public/faq/index.html:257
+#: website/public/faq/index.html:259
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -14135,12 +14135,12 @@ msgid ""
 msgstr ""
 "magntには、ダウンロードして使う{ph0}やアプリはありません。それ以外のダウンロードや、似た名前でコピーされたリポジトリは、非公式なものとして扱ってください。"
 
-#: website/public/faq/index.html:264
+#: website/public/faq/index.html:266
 msgctxt "page:faq/index.html"
 msgid "Is magnt free?"
 msgstr "magntは無料ですか？"
 
-#: website/public/faq/index.html:265
+#: website/public/faq/index.html:267
 msgctxt "page:faq/index.html"
 msgid ""
 "Yes. magnt is open source under the MIT license. You use your own coding "
@@ -14148,12 +14148,12 @@ msgid ""
 msgstr ""
 "はい。magntはMITライセンスのオープンソースです。コーディングエージェントはご自身のものを使い、そのモデルの料金はいつもどおりお支払いいただきます。"
 
-#: website/public/faq/index.html:471
+#: website/public/faq/index.html:473
 msgctxt "page:faq/index.html"
 msgid "Does magnt recover the original source code?"
 msgstr "magntで元のソースコードを復元できますか？"
 
-#: website/public/faq/index.html:472
+#: website/public/faq/index.html:474
 msgctxt "page:faq/index.html"
 msgid ""
 "No. Compiled apps don't contain their original source code. magnt returns "
@@ -14166,7 +14166,7 @@ msgstr ""
 #. {ph1}: </a >
 #. {ph2}: <a href="../showcase/ctf/">
 #. {ph3}: </a>
-#: website/public/faq/index.html:478
+#: website/public/faq/index.html:480
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -14179,14 +14179,14 @@ msgstr ""
 "エージェントはこの調査結果をもとに、仕組みを説明したり、同じように動く新しいコードを書いたりでき、そのコードはご自身でテストできます。{ph0}DX-"
 "Ballの計算{ph1}では、Cで再構築した関数が元と同じバイト列にコンパイルされることを示しています。{ph2}CTFのフラグチェッカー{ph3}では、より小さなプログラムで同じ手順を紹介しています。"
 
-#: website/public/faq/index.html:492
+#: website/public/faq/index.html:494
 msgctxt "page:faq/index.html"
 msgid ""
 "How is magnt different from asking my agent to use Ghidra, or from a Ghidra "
 "or IDA MCP server?"
 msgstr "エージェントにGhidraを使わせることや、GhidraやIDAのMCPサーバーとは何が違いますか？"
 
-#: website/public/faq/index.html:496
+#: website/public/faq/index.html:498
 msgctxt "page:faq/index.html"
 msgid ""
 "Those connect your agent to one tool. magnt gives your agent one set of "
@@ -14197,7 +14197,7 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/ghidra-ida-ai-agent/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:502
+#: website/public/faq/index.html:504
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -14208,14 +14208,14 @@ msgid ""
 msgstr ""
 "magntの回答には、それぞれの結果がどこから得られたのか、何を確認できなかったのかが示されます。また、セットアップがmagntをエージェントに接続してくれます。同じ会話の中で続けて質問することもできます。{ph0}magntでGhidraやIDAを使う{ph1}。"
 
-#: website/public/faq/index.html:512
+#: website/public/faq/index.html:514
 msgctxt "page:faq/index.html"
 msgid "Is reverse engineering legal?"
 msgstr "リバースエンジニアリングは合法ですか？"
 
 #. {ph0}: <a href="../guides/what-is-reverse-engineering/#legal" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:513
+#: website/public/faq/index.html:515
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -14385,7 +14385,7 @@ msgctxt "page:guides/ghidra-ida-ai-agent/index.html"
 msgid "Copy"
 msgstr "コピー"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea/blob/main/docs/getting-
+#. {ph0}: <a href="https://github.com/heldworld/magnt/blob/main/docs/getting-
 #. started/installation.md#ghidra" >
 #. {ph1}: </a >
 #: website/public/guides/ghidra-ida-ai-agent/index.html:290
@@ -14427,7 +14427,7 @@ msgstr ""
 "MCP{ph5}。"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/providers/ida-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/providers/ida-
 #. provider.md" >
 #. {ph1}: </a >
 #: website/public/guides/ghidra-ida-ai-agent/index.html:328
@@ -15380,7 +15380,7 @@ msgstr ""
 
 #. {ph0}: <a href="../get-started/#native">
 #. {ph1}: </a>
-#: website/public/faq/index.html:269
+#: website/public/faq/index.html:271
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -15971,12 +15971,12 @@ msgctxt "page:examples/dino-lab/index.html"
 msgid "{ph0}Home{ph1} / Dinosaur speed lab"
 msgstr "{ph0}ホーム{ph1} / 恐竜の速度ラボ"
 
-#: website/public/faq/index.html:279
+#: website/public/faq/index.html:281
 msgctxt "page:faq/index.html"
 msgid "Do I need to know how to code?"
 msgstr "プログラミングの知識は必要ですか？"
 
-#: website/public/faq/index.html:280
+#: website/public/faq/index.html:282
 msgctxt "page:faq/index.html"
 msgid ""
 "No. You ask your agent questions in plain words, and it uses magnt to look "
@@ -15988,20 +15988,20 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/new-to-ai-agents/" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:286
+#: website/public/faq/index.html:288
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "Never used an AI agent? {ph0}Start with the beginner's guide{ph1}."
 msgstr "AI エージェントを使ったことがありませんか？{ph0}初心者向けガイドから始めましょう{ph1}。"
 
-#: website/public/faq/index.html:294
+#: website/public/faq/index.html:296
 msgctxt "page:faq/index.html"
 msgid "Does magnt work on Windows, macOS and Linux?"
 msgstr "magnt は Windows、macOS、Linux で動きますか？"
 
 #. {ph0}: <span translate="no">Hopper</span>
 #. {ph1}: <span translate="no">Ghidra</span>
-#: website/public/faq/index.html:295
+#: website/public/faq/index.html:297
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -16013,16 +16013,16 @@ msgstr ""
 "対応は試験的です。一部の解析には Linux が必要です。"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/reference/supported-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/reference/supported-
 #. targets.md" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:301
+#: website/public/faq/index.html:303
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}See what each kind of analysis needs{ph1}."
 msgstr "{ph0}解析の種類ごとに必要なものを見る{ph1}。"
 
-#: website/public/faq/index.html:322
+#: website/public/faq/index.html:324
 msgctxt "page:faq/index.html"
 msgid "Which agent should I pick?"
 msgstr "どのエージェントを選べばいいですか？"
@@ -16031,7 +16031,7 @@ msgstr "どのエージェントを選べばいいですか？"
 #. {ph1}: <span translate="no">Claude Code</span>
 #. {ph2}: <span translate="no">Claude Desktop</span>
 #. {ph3}: <span translate="no">OpenCode</span>
-#: website/public/faq/index.html:323
+#: website/public/faq/index.html:325
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -16044,23 +16044,23 @@ msgstr ""
 
 #. {ph0}: <a href="../guides/new-to-ai-agents/#pick" >
 #. {ph1}: </a >
-#: website/public/faq/index.html:331
+#: website/public/faq/index.html:333
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid "{ph0}Compare them in the beginner's guide{ph1}."
 msgstr "{ph0}初心者向けガイドで比べる{ph1}。"
 
-#: website/public/faq/index.html:362
+#: website/public/faq/index.html:364
 msgctxt "page:faq/index.html"
 msgid "How do I remove magnt?"
 msgstr "magnt を削除するには？"
 
-#: website/public/faq/index.html:363
+#: website/public/faq/index.html:365
 msgctxt "page:faq/index.html"
 msgid "Run this in a terminal, then restart your agent:"
 msgstr "ターミナルで次を実行し、エージェントを再起動してください。"
 
-#: website/public/faq/index.html:366
+#: website/public/faq/index.html:368
 msgctxt "page:faq/index.html"
 msgid "Terminal · remove magnt"
 msgstr "ターミナル · magnt を削除"
@@ -16068,7 +16068,7 @@ msgstr "ターミナル · magnt を削除"
 #. {ph0}: <span translate="no">Hopper</span>
 #. {ph1}: <span translate="no">Node.js</span>
 #. {ph2}: <code>--purge-data</code>
-#: website/public/faq/index.html:378
+#: website/public/faq/index.html:380
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -16080,12 +16080,12 @@ msgstr ""
 "のスキルファイルを削除します。{ph0}、{ph1}、ほかのツール、保存した結果はそのまま残ります。magnt のキャッシュも消すには {ph2} "
 "を付けてください。"
 
-#: website/public/faq/index.html:523
+#: website/public/faq/index.html:525
 msgctxt "page:faq/index.html"
 msgid "Can magnt crack apps or remove copy protection?"
 msgstr "magnt でアプリをクラックしたり、コピーガードを外したりできますか？"
 
-#: website/public/faq/index.html:526
+#: website/public/faq/index.html:528
 msgctxt "page:faq/index.html"
 msgid ""
 "No. magnt reads and observes programs to explain how they work. It doesn't "
@@ -16093,14 +16093,14 @@ msgid ""
 msgstr ""
 "いいえ。magnt はプログラムを読み、動きを観察して、その仕組みを説明します。プログラムを書き換えたり、コピーガードを破ったりはしません。"
 
-#: website/public/faq/index.html:532
+#: website/public/faq/index.html:534
 msgctxt "page:faq/index.html"
 msgid "Is it safe to look at a suspicious file?"
 msgstr "怪しいファイルを調べても安全ですか？"
 
 #. {ph0}: <span translate="no">JavaScript</span>
 #. {ph1}: <span translate="no">.NET</span>
-#: website/public/faq/index.html:533
+#: website/public/faq/index.html:535
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
@@ -16108,7 +16108,7 @@ msgid ""
 "programs only reads the files you give it."
 msgstr "ファイルを読むだけでは実行されません。ネイティブ、{ph0}、{ph1} のプログラムの静的解析は、渡したファイルを読むだけです。"
 
-#: website/public/faq/index.html:539
+#: website/public/faq/index.html:541
 msgctxt "page:faq/index.html"
 msgid ""
 "Features that watch a program while it runs do start it, with your normal "
@@ -16117,7 +16117,7 @@ msgid ""
 msgstr ""
 "実行中のプログラムを観察する機能は、そのプログラムを実際に起動します。権限はあなたのふだんの権限です。怪しいソフトウェアは、別のコンピューターか仮想マシンでのみ実行してください。"
 
-#: website/public/faq/index.html:670
+#: website/public/faq/index.html:672
 msgctxt "page:faq/index.html"
 msgid ""
 "No. magnt analyzes the app on your own computer. Your agent does send your "
@@ -16128,14 +16128,14 @@ msgstr ""
 "はあなたのコンピューター上でアプリを解析します。ただし、あなたの質問と、それに答えるためにエージェントが読んだ内容は、エージェントを運営する AI "
 "企業に送られ、その企業のプライバシーポリシーが適用されます。"
 
-#: website/public/faq/index.html:676
+#: website/public/faq/index.html:678
 msgctxt "page:faq/index.html"
 msgid ""
 "Keep private files out of the conversation unless you're comfortable with "
 "that."
 msgstr "気になる場合は、個人的なファイルを会話に含めないでください。"
 
-#: website/public/faq/index.html:367
+#: website/public/faq/index.html:369
 msgctxt "page:faq/index.html"
 msgid "Copy magnt removal command"
 msgstr "magnt の削除コマンドをコピー"
@@ -16435,8 +16435,8 @@ msgstr "アプリ、ゲーム、ウェブサイトについてエージェント
 #. {ph1}: </span >
 #. {ph2}: <span id="agent-install-prompt" >
 #. {ph3}: <span translate="no" >npm install --global
-#. https://github.com/heldworld/rea/releases/latest/download/magnt.tgz; magnt
-#. setup</span >
+#. https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz;
+#. magnt setup</span >
 #. {ph4}: </span >
 #. {ph5}: <span class="terminal-cursor" aria-hidden="true">
 #. {ph6}: </span>
@@ -16597,7 +16597,7 @@ msgstr ""
 "以降では{ph2}Node.js 24 LTS のインストーラ（.pkg）{ph3}を実行します。その後、ターミナルを開き直してください。"
 
 #. {ph0}: <a
-#. href="https://github.com/heldworld/rea/blob/main/docs/reference/supported-
+#. href="https://github.com/heldworld/magnt/blob/main/docs/reference/supported-
 #. targets.md#host-compatibility" >
 #. {ph1}: </a >
 #: website/public/get-started/index.html:1310
@@ -16651,15 +16651,15 @@ msgctxt "page:guides/javascript/index.html"
 msgid "Trace the export channel"
 msgstr "エクスポート用のチャネルをたどる"
 
-#. {ph0}: <a href="https://github.com/heldworld/rea">
-#. {ph1}: </a>
+#. {ph0}: <a href="https://github.com/heldworld/magnt" >
+#. {ph1}: </a >
 #: website/public/faq/index.html:252
 #, python-brace-format
 msgctxt "page:faq/index.html"
 msgid ""
-"The official source of magnt is the {ph0}heldworld/rea{ph1} repository on "
+"The official source of magnt is the {ph0}heldworld/magnt{ph1} repository on "
 "GitHub."
-msgstr "magnt の公式の入手先は、GitHub の {ph0}heldworld/rea{ph1} リポジトリです。"
+msgstr "magnt の公式の入手先は、GitHub の {ph0}heldworld/magnt{ph1} リポジトリです。"
 
 #. {ph0}: <a class="text-link" href="guides/rl-environments/" >
 #. {ph1}: </a >
@@ -16745,12 +16745,12 @@ msgstr "{ph0}環境構築ガイド{ph1}"
 #, python-brace-format
 #~ msgctxt "page:faq/index.html"
 #~ msgid ""
-#~ "magnt comes from three official places: the {ph0}heldworld/rea{ph1} "
+#~ "magnt comes from three official places: the {ph0}heldworld/magnt{ph1} "
 #~ "repository on GitHub, the {ph2}{ph3}{ph4} package on npm, and this website. "
 #~ "You install it by running {ph5}. Agent plugin marketplaces and the MCP "
 #~ "Registry install the same npm package."
 #~ msgstr ""
-#~ "magntの公式な入手先は3つあります。GitHubの{ph0}heldworld/rea{ph1}リポジトリ、npmの{ph2}{ph3}{ph4}パッケージ、そしてこのWebサイトです。インストールは{ph5}を実行するだけです。エージェントのプラグインマーケットプレイスやMCP"
+#~ "magntの公式な入手先は3つあります。GitHubの{ph0}heldworld/magnt{ph1}リポジトリ、npmの{ph2}{ph3}{ph4}パッケージ、そしてこのWebサイトです。インストールは{ph5}を実行するだけです。エージェントのプラグインマーケットプレイスやMCP"
 #~ " Registryからも、同じnpmパッケージがインストールされます。"
 
 #~ msgctxt "page:index.html"
@@ -18573,12 +18573,12 @@ msgstr "{ph0}環境構築ガイド{ph1}"
 #, python-brace-format
 #~ msgctxt "page:first-investigation/index.html"
 #~ msgid ""
-#~ "{ph0}›{ph1}{ph2}Download https://heldworld.github.io/rea/examples/notes-"
+#~ "{ph0}›{ph1}{ph2}Download https://heldworld.github.io/magnt/examples/notes-"
 #~ "example.zip into a new example folder and unpack it. Use magnt to find what "
 #~ "happens when I click Export notes. Show where notes.csv is written, which "
 #~ "fields it contains, and the relevant files and lines.{ph3}{ph4}{ph5}"
 #~ msgstr ""
-#~ "{ph0}›{ph1}{ph2}ダウンロード https://heldworld.github.io/rea/examples/notes-"
+#~ "{ph0}›{ph1}{ph2}ダウンロード https://heldworld.github.io/magnt/examples/notes-"
 #~ "example.zip 新しいサンプルフォルダに解凍します。 使用 magnt 私はエクスポートノートをクリックしたときに何が起こるかを見つけるために。"
 #~ " どこにノートを表示します。csvが書き込まれ、それに含まれるフィールド、および関連するファイルと行が書き込まれます。{ph3}{ph4}{ph5}"
 
@@ -18617,10 +18617,10 @@ msgstr "{ph0}環境構築ガイド{ph1}"
 #, python-brace-format
 #~ msgctxt "page:index.html"
 #~ msgid ""
-#~ "{ph0}›{ph1}{ph2}Use magnt to inspect https://heldworld.github.io/rea/. Clone"
-#~ " this website for me.{ph3}{ph4}{ph5}"
+#~ "{ph0}›{ph1}{ph2}Use magnt to inspect https://heldworld.github.io/magnt/. "
+#~ "Clone this website for me.{ph3}{ph4}{ph5}"
 #~ msgstr ""
-#~ "{ph0}›{ph1}{ph2}使用 magnt 検査するには https://heldworld.github.io/rea/. "
+#~ "{ph0}›{ph1}{ph2}使用 magnt 検査するには https://heldworld.github.io/magnt/. "
 #~ "私のためにこのウェブサイトを複製します。{ph3}{ph4}{ph5}"
 
 #~ msgctxt "figure:ctf-mask-equation.svg"

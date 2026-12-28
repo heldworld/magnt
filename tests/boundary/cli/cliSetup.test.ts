@@ -1085,7 +1085,7 @@ describe("interactive setup completion", () => {
       },
     );
     expect(windows).toContain(
-      "To look inside programs such as .exe files, add Ghidra, a free tool that turns compiled programs into readable code: https://github.com/heldworld/rea/blob/main/docs/getting-started/installation.md#ghidra. You can ask your agent to set it up.",
+      "To look inside programs such as .exe files, add Ghidra, a free tool that turns compiled programs into readable code: https://github.com/heldworld/magnt/blob/main/docs/getting-started/installation.md#ghidra. You can ask your agent to set it up.",
     );
     expect(windows).not.toContain("Hopper");
 
@@ -1100,7 +1100,7 @@ describe("interactive setup completion", () => {
       },
     );
     expect(mac).toContain(
-      "add Hopper (its free demo mode works with magnt) or Ghidra: https://github.com/heldworld/rea/blob/main/docs/getting-started/installation.md#hopper.",
+      "add Hopper (its free demo mode works with magnt) or Ghidra: https://github.com/heldworld/magnt/blob/main/docs/getting-started/installation.md#hopper.",
     );
 
     const native = renderReady(

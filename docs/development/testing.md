@@ -115,7 +115,7 @@ npm run test:changed -- --dry-run
 
 Pass exact repository-relative test file paths to `test:focused`. Each file
 must belong to exactly one project in
-[`scripts/lib/test-projects.mjs`](https://github.com/heldworld/rea/blob/main/scripts/lib/test-projects.mjs).
+[`scripts/lib/test-projects.mjs`](https://github.com/heldworld/magnt/blob/main/scripts/lib/test-projects.mjs).
 If `test:focused` reports `No test project owns`, it stopped before building
 or running tests. Check the include and exclude patterns for the intended
 project and move the new file to a matching directory.
@@ -185,7 +185,7 @@ TypeScript versions.
 On FreeBSD and other hosts without a Turborepo binary, `npm run build:direct`
 runs the same `metadata:check`, `compile`, and `artifacts:skills` stages
 directly without Turborepo; see
-[FreeBSD and other non-Turborepo source checkouts](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#freebsd-and-other-non-turborepo-source-checkouts).
+[FreeBSD and other non-Turborepo source checkouts](https://github.com/heldworld/magnt/blob/main/CONTRIBUTING.md#freebsd-and-other-non-turborepo-source-checkouts).
 The build also records `dist/mcp-catalog.json` from the canonical SDK
 registrations, including each tool's compact output advertisement, and binds
 it to the runtime with its SHA-256 digest. Target-free stdio MCP startup with
@@ -242,7 +242,7 @@ for the merged configuration. To scan a directory named `--list` instead, use
 `npm run jscpd -- -- --list`: npm consumes the first `--`, and jscpd treats
 everything after the second as a path.
 Both duplicate commands scan production and test code using the limit in
-[`.jscpd.json`](https://github.com/heldworld/rea/blob/main/.jscpd.json).
+[`.jscpd.json`](https://github.com/heldworld/magnt/blob/main/.jscpd.json).
 The summary commands preserve checker failures and restore reports from cached
 static tasks. Both lint caches include the website, documentation configuration,
 and experiment code scanned by the checker; a regression compares the actual
@@ -342,7 +342,7 @@ does not cap the complete process family's memory; measure the full invocation
 when enforcing a host budget.
 
 Routine iterations and rebases need focused regressions and relevant checks.
-Follow the [contributor checks](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#development-feedback-and-pr-verification)
+Follow the [contributor checks](https://github.com/heldworld/magnt/blob/main/CONTRIBUTING.md#development-feedback-and-pr-verification)
 before handing off a PR. Use `check:pr` for broad changes or CI diagnosis.
 Architecture guards run in `check`, `check:fast`, and `check:ci:deep`.
 In CI, the required fast static job runs the guards before installing
@@ -682,7 +682,7 @@ of those fixture states after each restore.
 
 ## CodeQL production scope
 
-[The production configuration](https://github.com/heldworld/rea/blob/main/.github/codeql/production.yml) excludes
+[The production configuration](https://github.com/heldworld/magnt/blob/main/.github/codeql/production.yml) excludes
 `tests/`, `scripts/fixtures/`, `*.test.*`, `*.fixture.*`, `test_*.py`, and `*_test.py` inputs
 during extraction. It retains the default queries and the existing `local`
 threat model. Production source, bridges, runtime scripts, installation and
@@ -698,8 +698,8 @@ These exclusions do not change which behavioral tests CI executes. CodeQL's
 JavaScript/TypeScript, Python, and Actions lanes do not add shell, Java, or Swift
 analysis; their existing checks remain responsible for those languages.
 
-[The production workflow](https://github.com/heldworld/rea/blob/main/.github/workflows/codeql.yml)
-runs in `heldworld/rea` on pull requests, `main` pushes, the weekly schedule and
+[The production workflow](https://github.com/heldworld/magnt/blob/main/.github/workflows/codeql.yml)
+runs in `heldworld/magnt` on pull requests, `main` pushes, the weekly schedule and
 manual dispatches. The `main` scan is the baseline that pull requests are compared
 with: without one, every existing alert in a changed file is reported as new.
 
@@ -708,7 +708,7 @@ advanced CodeQL uploads. Set the Actions repository variable
 `MAGNT_CODEQL_ADVANCED` to `true`, run **CodeQL production** manually on `main`
 and verify that all three analyses complete.
 
-In `heldworld/rea` the workflow runs even when the variable is unset, because
+In `heldworld/magnt` the workflow runs even when the variable is unset, because
 GitHub withholds repository variables from fork pull requests. Pull-request
 analysis requires a successful language selection. To pause all scans before
 switching back to default setup, disable **CodeQL production** in Actions.
@@ -1304,7 +1304,7 @@ Close owned resources before deleting their directories.
 `createTestWorkspace` requires caller cleanup.
 `npm run verify:test-temp-hygiene` checks for retained fixtures under a private
 temporary root. See the
-[temporary-file rules](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#temporary-files-and-diagnostics).
+[temporary-file rules](https://github.com/heldworld/magnt/blob/main/CONTRIBUTING.md#temporary-files-and-diagnostics).
 
 The reconstruction-readiness lane reports native CLI and static
 JavaScript/Electron observations separately from synthetic evaluator checks.
@@ -1332,7 +1332,7 @@ Coverage does not replace named boundary or real-provider scenarios.
 
 Historical verification records may refer to `experiments/analysis-efficiency`.
 Find those scripts in the archived source tree.
-The retained [test support](https://github.com/heldworld/rea/blob/main/tests/support/analysis-efficiency/README.md)
+The retained [test support](https://github.com/heldworld/magnt/blob/main/tests/support/analysis-efficiency/README.md)
 contains deterministic checkers and fixtures. The [allocation report](../verification/analysis-efficiency/mcp-integer-allocation.md)
 and its original receipt JSON remain documentation, checked by the report producer.
 

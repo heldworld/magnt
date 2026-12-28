@@ -305,7 +305,7 @@ describe("npm download duplicate retention", () => {
 });
 
 describe("retention orchestration", () => {
-  const repository = "heldworld/rea";
+  const repository = "heldworld/magnt";
   const prefix = "rea-static-v1-Linux-X64-";
 
   it.each([
@@ -464,7 +464,7 @@ describe("retention orchestration", () => {
 });
 
 describe("cache listing and retention", () => {
-  const repository = "heldworld/rea";
+  const repository = "heldworld/magnt";
   const prefix = "rea-static-v1-Linux-X64-";
 
   it("can plan retention for exactly ten full pages without exceeding the cap", async () => {
@@ -629,7 +629,7 @@ describe("cache listing and retention", () => {
 });
 
 describe("repeated cache ids", () => {
-  const repository = "heldworld/rea";
+  const repository = "heldworld/magnt";
   const prefix = "rea-static-v1-Linux-X64-";
 
   it("treats one cache id on two pages as a single snapshot", () => {
@@ -689,7 +689,7 @@ exit 1
       env: {
         ...process.env,
         PATH: `${root}${delimiter}${process.env.PATH ?? ""}`,
-        CI_REPOSITORY: "heldworld/rea",
+        CI_REPOSITORY: "heldworld/magnt",
         CACHE_PREFIX: "npm-download-Linux-x64-",
         CACHE_KEEP_KEY: "npm-download-Linux-x64-lock",
       },

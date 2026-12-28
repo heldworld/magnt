@@ -110,7 +110,7 @@ def site_identity(description):
             "operatingSystem": "macOS, Linux, Windows",
             "license": "https://opensource.org/license/mit",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-            "sameAs": ["https://github.com/heldworld/rea"],
+            "sameAs": ["https://github.com/heldworld/magnt"],
         },
     ]
 

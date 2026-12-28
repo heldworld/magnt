@@ -205,7 +205,7 @@ Candidates are caller-selected files; their identity does not imply validation.
 
 Both CLI and MCP use the same typed port and application service. MCP publishes
 SDK-compatible schemas and records Evidence for `get_evidence_bundle` readback.
-See [WABT provenance](https://github.com/heldworld/rea/blob/main/third_party/wabt/README.md) and
+See [WABT provenance](https://github.com/heldworld/magnt/blob/main/third_party/wabt/README.md) and
 [testing lanes](../../testing-lanes.md#offline-wasm-artifacts) for real-tool verification.
 
 ## Delivery budget

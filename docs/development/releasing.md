@@ -61,7 +61,7 @@ After it finishes, install the latest release from the
 [installation guide](../getting-started/installation.md#start-setup) and run
 `magnt --version`. Then hash `rea-windows-x64.node` from the release and add the
 version and digest to the
-[Windows addon table](https://github.com/heldworld/rea/blob/main/native/windows/README.md#published-windows-x64-addon-digests).
+[Windows addon table](https://github.com/heldworld/magnt/blob/main/native/windows/README.md#published-windows-x64-addon-digests).
 
 ## If a release fails
 
@@ -97,7 +97,7 @@ success or failure without replacing your shell's own trap.
   set -eu
   work="$(mktemp -d)"
   trap 'rm -rf "$work"' EXIT
-  gh run download "$RELEASE_RUN_ID" --repo heldworld/rea \
+  gh run download "$RELEASE_RUN_ID" --repo heldworld/magnt \
     --name verified-release-package --dir "$work/verified"
   npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund \
     --prefix "$work/prefix" "$work/verified/package.tgz"

@@ -805,7 +805,7 @@ A fixed ceiling is the exception. Keep one only for a stated format, protocol,
 or representation reason.
 
 Inspection's separate
-[constraints](https://github.com/heldworld/rea/blob/main/src/server/analysisSettingsConstraints.ts)
+[constraints](https://github.com/heldworld/magnt/blob/main/src/server/analysisSettingsConstraints.ts)
 describe operator-owned, external, and fixed controls. magnt can report its
 configured response budget and parent heap limit; client deadlines and receive
 buffers remain explicitly unknown. These are not entries accepted by the
@@ -818,7 +818,7 @@ runtime override, and name what does not raise it. Do not invent a setting.
 Every fixed ceiling a refusal declares (`fixedAllowanceOptions`,
 `fixedProducerInputAllowance`, `artifactFixedLimitFailure` or an inline
 `fixedAllowance`) is listed in
-[`fixed-ceiling-registry.json`](https://github.com/heldworld/rea/blob/main/scripts/verify/fixed-ceiling-registry.json)
+[`fixed-ceiling-registry.json`](https://github.com/heldworld/magnt/blob/main/scripts/verify/fixed-ceiling-registry.json)
 under its file and allowance, with its class and reason: `format`,
 `protocol`, `representation`, `derived` (grows with the admitted input or
 another control), `forwarding` (relays a ceiling declared elsewhere), or
@@ -840,7 +840,7 @@ swapping its bytes. This release has no runtime override.
 counts a decoded copy of each member toward `artifact_limits.expanded_bytes`.
 
 JSON values stop at `MAX_JSON_DEPTH` (1000) in
-[`jsonValue.ts`](https://github.com/heldworld/rea/blob/main/src/domain/jsonValue.ts):
+[`jsonValue.ts`](https://github.com/heldworld/magnt/blob/main/src/domain/jsonValue.ts):
 "JSON value exceeds maximum nesting depth of 1000. This release has no runtime
 override."
 
@@ -853,7 +853,7 @@ and the 64 MiB file allowance is the memory bound. This release has no runtime o
 [Amiga Hunk executables](../guides/native/amiga-hunk-executables.md).
 
 XML syntax refuses element depth above 1024 (`xml-element-depth`) in
-[`xmlDocument.ts`](https://github.com/heldworld/rea/blob/main/src/domain/xmlDocument.ts).
+[`xmlDocument.ts`](https://github.com/heldworld/magnt/blob/main/src/domain/xmlDocument.ts).
 saxes walks the open-element stack for every start tag, so an unbounded
 document is quadratic work before a later format guard runs. 1024 is above the
 desktop XML view cap of 494 and the plist nesting cap of 128, so those later
@@ -910,7 +910,7 @@ release has no runtime override. See
 
 A producer that refuses a request types the refusal instead of leaving
 recovery to the resource kind. The domain owner is
-[`analysisRefusal.ts`](https://github.com/heldworld/rea/blob/main/src/domain/analysisRefusal.ts).
+[`analysisRefusal.ts`](https://github.com/heldworld/magnt/blob/main/src/domain/analysisRefusal.ts).
 It has four variants. Each one projects under `details.refusal` with the
 `operation` the error is attributed to:
 
@@ -1068,7 +1068,7 @@ MCP drop, a capacity wait, or retained cleanup.
 
 Cover the unset default, accepted overrides, rejected floor/maximum values,
 and invalid syntax through the owning parser and configuration boundary.
-[`regexMatchingDeadline.test.ts`](https://github.com/heldworld/rea/blob/main/src/config/regexMatchingDeadline.test.ts)
+[`regexMatchingDeadline.test.ts`](https://github.com/heldworld/magnt/blob/main/src/config/regexMatchingDeadline.test.ts)
 is one example. Assert error codes, setting IDs, values, units, provenance,
 application points, and resulting behavior. Check that adapters deliver the
 canonical recovery guidance, with independent assertions for its underlying
@@ -1107,7 +1107,7 @@ reader limit.
 `inspect_artifact` and `extract_artifact` accept per-format controls in
 `artifact_limits`. For the complete list of groups and keys, check the
 advertised input schema or the
-[artifact reader limit definitions](https://github.com/heldworld/rea/blob/main/src/domain/artifactReaderLimits.ts).
+[artifact reader limit definitions](https://github.com/heldworld/magnt/blob/main/src/domain/artifactReaderLimits.ts).
 A group applies when recognition or inventory encounters its format.
 The reader rejects unknown keys and uses the format's defaults for omitted
 values. See [.NET bundles](../dotnet-bundles.md),

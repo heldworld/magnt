@@ -28,7 +28,7 @@ jobs:
           node-version: "24.24.0"
       - name: Install pinned magnt
         run: |
-          npm install --prefix "${RUNNER_TEMP}/magnt-tool" --no-audit --no-fund --ignore-scripts --save-exact https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz
+          npm install --prefix "${RUNNER_TEMP}/magnt-tool" --no-audit --no-fund --ignore-scripts --save-exact https://github.com/heldworld/magnt/releases/download/magnt-8.0.0/magnt.tgz
           echo "${RUNNER_TEMP}/magnt-tool/node_modules/.bin" >> "${GITHUB_PATH}"
       - name: Build a known artifact
         id: build

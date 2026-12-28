@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz",
+        "https://github.com/heldworld/magnt/releases/download/magnt-8.0.0/magnt.tgz",
         "mcp"
       ]
     }

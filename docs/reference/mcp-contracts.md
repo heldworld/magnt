@@ -979,7 +979,7 @@ client deadline. Configure the client's tool timeout with execution, cleanup
 and delivery headroom, or report that change is needed when not authorized.
 Session status does not establish that all target-free work stopped. Detailed
 host settings and bounded retry guidance live in the shipped skill's
-[recovery reference](https://github.com/heldworld/rea/blob/main/.agents/skills/reverse-engineer-anything/references/connection-and-recovery.md#distinguish-client-and-server-deadlines).
+[recovery reference](https://github.com/heldworld/magnt/blob/main/.agents/skills/reverse-engineer-anything/references/connection-and-recovery.md#distinguish-client-and-server-deadlines).
 
 ### Untrusted target content
 
@@ -3374,7 +3374,7 @@ Custom clients upgrading from 6.1 should follow the
 Run `npm run docs:generate` in a source checkout to generate the machine-readable
 catalog at `docs/public/product-catalog.json`. Run `npm run docs:build` and
 `npm run docs:preview` to serve it locally at `/magnt/product-catalog.json`. A
-successful [CI documentation job](https://github.com/heldworld/rea/blob/main/.github/workflows/ci.yml)
+successful [CI documentation job](https://github.com/heldworld/magnt/blob/main/.github/workflows/ci.yml)
 uploads the catalog, packaged skill, and portable conformance projections in
 the `generated-docs` artifact. These copies describe the source revision that
 generated them. For a running server, use `binary_session` for catalog identity

@@ -9,7 +9,7 @@
 اسأل وكيل البرمجة الخاص بك عن تطبيق أو لعبة أو موقع. يتيح له magnt أن ينظر إلى الداخل،<br />
 ويشرح طريقة عمل الميزة، ويعرض الأدلة، ويبني نسخة منها لمشروعك.
 
-[![نجوم GitHub](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![نجوم GitHub](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![ترخيص MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · **العربية** · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -41,7 +41,7 @@ JavaScript وElectron، وتجميعات .NET، والمواقع. يمكنك أ�
 الأمر من مجلد موثوق خارج المشروع الذي تريد تحليله:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -104,8 +104,8 @@ magnt. احصل على magnt من هذا المستودع فقط.
 [مستودع إعادة البناء](https://github.com/N0zoM1z0/th04)
 
 هل استخدمت magnt في شيء مثير للاهتمام؟ شاركه في
-[issue](https://github.com/heldworld/rea/issues) أو
-[pull request](https://github.com/heldworld/rea/pulls)، واذكر الهدف وسؤالك وما
+[issue](https://github.com/heldworld/magnt/issues) أو
+[pull request](https://github.com/heldworld/magnt/pulls)، واذكر الهدف وسؤالك وما
 توصلت إليه.
 
 ## كيف يعمل magnt
@@ -159,8 +159,8 @@ magnt. احصل على magnt من هذا المستودع فقط.
 
 ## المساهمة
 
-نرحّب بمساعدتك في تطوير magnt! [افتح issue](https://github.com/heldworld/rea/issues)
-للإبلاغ عن خطأ أو اقتراح ميزة، أو [أرسل pull request](https://github.com/heldworld/rea/pulls)
+نرحّب بمساعدتك في تطوير magnt! [افتح issue](https://github.com/heldworld/magnt/issues)
+للإبلاغ عن خطأ أو اقتراح ميزة، أو [أرسل pull request](https://github.com/heldworld/magnt/pulls)
 لتحسين الشيفرة أو التوثيق. راجع [CONTRIBUTING.md](../../CONTRIBUTING.md) لإعداد
 بيئة التطوير والفحوص، و[دليل الاختبار](../development/testing.md) لمسارات
 التحقق.

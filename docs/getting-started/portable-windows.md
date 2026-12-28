@@ -57,9 +57,9 @@ not a signature or a claim that every optional provider has been verified.
 
 Use Windows x64 and the pinned development toolchain. Before packaging,
 prepare the native addon and its manifest. Follow the
-[Linux build procedure](https://github.com/heldworld/rea/blob/main/native/windows/README.md#build)
+[Linux build procedure](https://github.com/heldworld/magnt/blob/main/native/windows/README.md#build)
 for your checkout, or
-[restore a compatible artifact](https://github.com/heldworld/rea/blob/main/native/windows/README.md#restore-the-artifact-in-a-source-checkout)
+[restore a compatible artifact](https://github.com/heldworld/magnt/blob/main/native/windows/README.md#restore-the-artifact-in-a-source-checkout)
 for a checkout that matches a published release.
 
 Download and verify the official Node.js Windows x64 archive for the version

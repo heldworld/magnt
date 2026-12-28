@@ -9,7 +9,7 @@
 अपने कोडिंग एजेंट से किसी ऐप, गेम या वेबसाइट के बारे में पूछें। magnt उसे अंदर झाँकने देता है,<br />
 ताकि वह समझा सके कि कोई फ़ीचर कैसे काम करता है, सबूत दिखा सके और आपके प्रोजेक्ट के लिए उसका एक वर्शन बना सके।
 
-[![GitHub स्टार](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub स्टार](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT लाइसेंस](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · **हिन्दी** · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -42,7 +42,7 @@ magnt आपके एजेंट को नेटिव बाइनरी, Ja
 प्रोजेक्ट का एनालिसिस करना है उसके बाहर किसी भरोसेमंद फ़ोल्डर से यह चलाएँ:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -107,8 +107,8 @@ DownUnderCTF के masked squares चैलेंज में जाँचे�
 ओर कैसे मोड़ता है।
 [रीकंस्ट्रक्शन रिपॉज़िटरी](https://github.com/N0zoM1z0/th04)
 
-magnt से कुछ दिलचस्प किया? उसे किसी [issue](https://github.com/heldworld/rea/issues)
-या [pull request](https://github.com/heldworld/rea/pulls) में शेयर करें, और बताएँ
+magnt से कुछ दिलचस्प किया? उसे किसी [issue](https://github.com/heldworld/magnt/issues)
+या [pull request](https://github.com/heldworld/magnt/pulls) में शेयर करें, और बताएँ
 कि टारगेट क्या था, आपका सवाल क्या था और आपको क्या मिला।
 
 ## magnt कैसे काम करता है
@@ -164,8 +164,8 @@ magnt नेटिव बाइनरी, JavaScript और Electron ऐप, व
 ## योगदान दें
 
 magnt में आपकी मदद का हमें इंतज़ार है! बग रिपोर्ट करने या कोई फ़ीचर सुझाने के लिए
-[एक issue खोलें](https://github.com/heldworld/rea/issues), या कोड या डॉक्यूमेंटेशन
-बेहतर बनाने के लिए [pull request भेजें](https://github.com/heldworld/rea/pulls)।
+[एक issue खोलें](https://github.com/heldworld/magnt/issues), या कोड या डॉक्यूमेंटेशन
+बेहतर बनाने के लिए [pull request भेजें](https://github.com/heldworld/magnt/pulls)।
 डेवलपमेंट सेटअप और जाँचों के लिए [CONTRIBUTING.md](../../CONTRIBUTING.md) देखें,
 और वेरिफ़िकेशन के अलग-अलग चरणों के लिए [टेस्टिंग गाइड](../development/testing.md) देखें।
 

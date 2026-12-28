@@ -161,7 +161,7 @@ jobs:
           def open_public(url, accept=None):
               headers = {
                   "Cache-Control": "no-cache",
-                  "User-Agent": "magnt-Website-Verifier/1.0 (+https://github.com/heldworld/rea)",
+                  "User-Agent": "magnt-Website-Verifier/1.0 (+https://github.com/heldworld/magnt)",
               }
               if accept:
                   headers["Accept"] = accept
@@ -201,7 +201,7 @@ jobs:
               with open_public(urljoin(base, ".well-known/agent-skills/index.json")) as response:
                   skill, = json.load(response)["skills"]
               # Fetch from each selected host, not only the canonical one.
-              artifact_url = urljoin(base, skill["url"].partition("/rea/")[2])
+              artifact_url = urljoin(base, skill["url"].partition("/magnt/")[2])
               with open_public(artifact_url) as response:
                   digest = "sha256:" + hashlib.sha256(response.read()).hexdigest()
               if digest != skill["digest"]:

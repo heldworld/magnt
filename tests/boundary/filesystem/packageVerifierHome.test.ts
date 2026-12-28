@@ -32,7 +32,7 @@ it("keeps package setup and skill targets out of inherited client directories", 
     JSON.stringify({
       name: "magnt",
       version: "7.0.0",
-      repository: { url: "git+https://github.com/heldworld/rea.git" },
+      repository: { url: "git+https://github.com/heldworld/magnt.git" },
     }),
   );
   await writeFile(

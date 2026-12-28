@@ -314,7 +314,7 @@ Before merging a change:
 - Read the default page in order. Check that every section advances the task.
 - Open details and confirm that sources and extra examples remain usable.
 - Verify commands, prerequisites, expected results and downloadable files.
-- Keep links and asset paths working at both `/` and `/rea/`.
+- Keep links and asset paths working at both `/` and `/magnt/`.
 - Check desktop, intermediate and mobile widths, including 320px.
 - Check copying, downloads, code-step selection, keyboard access and reduced
   motion. Core content and native details should work without JavaScript.

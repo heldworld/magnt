@@ -9,7 +9,7 @@
 Запитайте свого агента для програмування про застосунок, гру чи сайт. magnt дає йому змогу зазирнути всередину,<br />
 пояснити, як працює функція, показати підтвердження й створити її версію для вашого проєкту.
 
-[![Зірки на GitHub](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![Зірки на GitHub](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![Ліцензія MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · **Українська** · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -42,7 +42,7 @@ magnt під'єднує вашого агента до інструментів 
 виконайте цю команду з довіреної теки поза проєктом, який плануєте аналізувати:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -107,8 +107,8 @@ magnt setup
 [Репозиторій реконструкції](https://github.com/N0zoM1z0/th04)
 
 Дослідили з magnt щось цікаве? Поділіться цим в
-[issue](https://github.com/heldworld/rea/issues) або
-[pull request](https://github.com/heldworld/rea/pulls): вкажіть ціль, ваше
+[issue](https://github.com/heldworld/magnt/issues) або
+[pull request](https://github.com/heldworld/magnt/pulls): вкажіть ціль, ваше
 запитання й те, що ви з'ясували.
 
 ## Як працює magnt
@@ -166,9 +166,9 @@ magnt працює з нативними бінарними файлами, за
 
 ## Участь у проєкті
 
-Будемо раді вашій допомозі з magnt! [Відкрийте issue](https://github.com/heldworld/rea/issues),
+Будемо раді вашій допомозі з magnt! [Відкрийте issue](https://github.com/heldworld/magnt/issues),
 щоб повідомити про помилку чи запропонувати функцію, або
-[надішліть pull request](https://github.com/heldworld/rea/pulls) з поліпшеннями
+[надішліть pull request](https://github.com/heldworld/magnt/pulls) з поліпшеннями
 коду чи документації. Налаштування середовища розробки й перевірки описано в
 [CONTRIBUTING.md](../../CONTRIBUTING.md), шляхи верифікації — у
 [посібнику з тестування](../development/testing.md).

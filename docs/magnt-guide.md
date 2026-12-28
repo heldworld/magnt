@@ -121,5 +121,5 @@ For implementation guidance, see the [tool design guide](development/tool-design
 <a id="version-history"></a>
 <a id="beta-observations-october-2026"></a>
 
-See the [changelog](https://github.com/heldworld/rea/blob/main/CHANGELOG.md) for
+See the [changelog](https://github.com/heldworld/magnt/blob/main/CHANGELOG.md) for
 release history.

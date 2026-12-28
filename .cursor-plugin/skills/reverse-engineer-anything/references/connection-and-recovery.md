@@ -11,7 +11,7 @@ main and an older release expose the same arguments. Tool-name prefixes belong
 to the client: find the canonical magnt operation in its actual tool listing and
 server association before concluding that it is absent. A shared prefix alone
 does not establish which server an approval wildcard covers. See
-[client tool names and discovery](https://github.com/heldworld/rea/blob/main/docs/getting-started/client-configuration.md#client-tool-names-and-discovery).
+[client tool names and discovery](https://github.com/heldworld/magnt/blob/main/docs/getting-started/client-configuration.md#client-tool-names-and-discovery).
 
 ## Choose the remedy from the observed failure
 
@@ -261,7 +261,7 @@ Runtime defaults affect new work only; explicit per-call arguments take
 precedence and must be corrected directly when selected. Reset restores launch
 values. Updates survive target close/open but disappear on magnt restart. They do
 not edit host deadlines, response buffers, registrations or fixed limits. See
-[limits and recovery](https://github.com/heldworld/rea/blob/main/docs/reference/limits-and-recovery.md#what-agents-do).
+[limits and recovery](https://github.com/heldworld/magnt/blob/main/docs/reference/limits-and-recovery.md#what-agents-do).
 
 ## Continue through an installed CLI
 

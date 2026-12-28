@@ -69,7 +69,9 @@ await test("copy one guide section and recover from a denied clipboard write", a
   assert.match(text, /^## 2\. Choose a coding agent/);
   assert.doesNotMatch(text, /## 3\. Connect magnt/);
   assert.ok(
-    text.endsWith("https://heldworld.github.io/rea/get-started/#choose-agent"),
+    text.endsWith(
+      "https://heldworld.github.io/magnt/get-started/#choose-agent",
+    ),
   );
 
   await t.test(
@@ -480,7 +482,7 @@ await test("GitHub stars appear while translations are pending and the label upd
       });
     });
   }
-  await page.route("https://api.github.com/repos/heldworld/rea", (route) =>
+  await page.route("https://api.github.com/repos/heldworld/magnt", (route) =>
     route.fulfill({
       headers: { "Access-Control-Allow-Origin": origin },
       json: { stargazers_count: 42 },
@@ -511,7 +513,7 @@ await test("a future GitHub star timestamp cannot suppress cache refresh", async
   let language = "en";
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
-    if (url.href === "https://api.github.com/repos/heldworld/rea") {
+    if (url.href === "https://api.github.com/repos/heldworld/magnt") {
       requests++;
       return route.fulfill({
         headers: { "Access-Control-Allow-Origin": origin },

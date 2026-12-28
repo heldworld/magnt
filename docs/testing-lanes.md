@@ -248,7 +248,7 @@ Run `npm run verify:jvm` with a trusted
 put `vineflower` on `PATH`. Set `JAVA_HOME` or make `javac` and `jar`
 available on `PATH`.
 
-The [real source export workflow](https://github.com/heldworld/rea/actions/workflows/real-jvm-source.yml)
+The [real source export workflow](https://github.com/heldworld/magnt/actions/workflows/real-jvm-source.yml)
 checks Linux and macOS on arm64 and x64. It runs x64 Node with the matching
 native addon on Windows x64 and Windows 11 Arm. The latter uses an Arm JDK
 and x64 Node under emulation. On Windows the verifier checks native Job
@@ -785,7 +785,7 @@ and after only when it did. The decompiler effect on the original MIPS case
 was observed on the reporter's binary, not in this lane. The lane never
 executes the fixture and needs the [supported Ghidra and JDK installation](getting-started/installation.md#ghidra)
 with the native decompiler and a Linux C compiler. The
-change-selected [Ghidra bridge CI lane](https://github.com/heldworld/rea/blob/main/.github/workflows/ghidra-bridge-sources.yml)
+change-selected [Ghidra bridge CI lane](https://github.com/heldworld/magnt/blob/main/.github/workflows/ghidra-bridge-sources.yml)
 runs it with its checksum-verified Ghidra distribution. Read-only sessions
 (Windows P0 and caller-owned existing projects) record the same limitation but
 mark nothing volatile; no real-provider lane covers them.
@@ -846,8 +846,8 @@ not make native host acceptance unavailable.
 ## Native platform baseline in CI
 
 Start with [PR test selection](development/testing.md#pull-request-test-selection)
-for the fast and full tiers. The [CI planner](https://github.com/heldworld/rea/blob/main/scripts/ci/plan.mjs)
-and [scope table](https://github.com/heldworld/rea/blob/main/scripts/ci/scopes.mjs)
+for the fast and full tiers. The [CI planner](https://github.com/heldworld/magnt/blob/main/scripts/ci/plan.mjs)
+and [scope table](https://github.com/heldworld/magnt/blob/main/scripts/ci/scopes.mjs)
 own the path-to-lane mapping. The **Classify changes** job records the selection
 and the reasons for any fallback.
 
@@ -869,14 +869,14 @@ between those slots run the portable suite and changed host/provider lanes.
 Other scheduled runs can reuse a trusted successful receipt for the exact
 source revision while both the receipt and run are under 24 hours old. Reuse
 makes no new provider observation and issues no new receipt. See the
-[qualification code](https://github.com/heldworld/rea/blob/main/scripts/ci/qualification.mjs)
+[qualification code](https://github.com/heldworld/magnt/blob/main/scripts/ci/qualification.mjs)
 for receipt admission and fallback.
 
 **CI required** rejects missing classification, incomplete scope values, and
 failed, cancelled, or unexpectedly skipped selected jobs. Branch protection
 also requires **Static checks**, **Portable tests**, and **Conventional PR
 title**. Fork PRs need approval of the current head. See
-[PR readiness](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#pull-request-ownership-and-readiness)
+[PR readiness](https://github.com/heldworld/magnt/blob/main/CONTRIBUTING.md#pull-request-ownership-and-readiness)
 for the approval rule. Editing the title reruns its check without restarting
 the test suite. New commits cancel superseded fast feedback runs for the same
 PR. Release qualification stays bound to the exact source and tarball that
@@ -913,8 +913,8 @@ The build job supplies compiled runtime and generated metadata to test and
 provider jobs. Jobs still run `npm ci`, and consumers verify artifact or task
 identity before reuse. Shared npm caches store downloads. Default-branch CI
 supplies shared caches, while PRs restore npm downloads and use local Turbo
-caches. See the [workflow](https://github.com/heldworld/rea/blob/main/.github/workflows/ci.yml)
-and [cache retention job](https://github.com/heldworld/rea/blob/main/.github/workflows/cache-retention.yml)
+caches. See the [workflow](https://github.com/heldworld/magnt/blob/main/.github/workflows/ci.yml)
+and [cache retention job](https://github.com/heldworld/magnt/blob/main/.github/workflows/cache-retention.yml)
 for writer and retention rules.
 
 ### Termux Android JVM class inspection

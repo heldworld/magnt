@@ -38,7 +38,7 @@ implementation records retain the scope and limits of their original checks.
   production code or regression assertion was changed.
 - Real Chrome checked the new section's order, guide links, copied commands
   and prompts, light and dark themes, a manual theme choice opposite to the
-  system, 320-pixel layouts, Arabic and Chinese homepages, `/rea/` navigation,
+  system, 320-pixel layouts, Arabic and Chinese homepages, `/magnt/` navigation,
   and guide content without JavaScript.
 - The new guide's translations are pending. The standard language renderer
   provides labeled, nonindexable English fallback pages; the existing homepage

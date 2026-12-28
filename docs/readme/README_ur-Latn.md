@@ -9,7 +9,7 @@
 Apne coding agent se kisi app, game ya website ke bare mein poochhein. magnt use andar jhankne,<br />
 feature kaise kaam karta hai samjhane, saboot dikhane aur aapke project ke liye uska ek version banane deta hai.
 
-[![GitHub stars](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · **Roman Urdu** · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
@@ -43,7 +43,7 @@ baad, yeh command us project se bahar kisi bharosemand folder se chalayein jise
 aap analyze karna chahte hain:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -112,8 +112,8 @@ player ki taraf kaise nishana banata hai.
 [Reconstruction repository](https://github.com/N0zoM1z0/th04)
 
 magnt ko kisi dilchasp cheez par use kiya? Target, apna sawal aur jo aapne paya,
-woh ek [issue](https://github.com/heldworld/rea/issues) ya
-[pull request](https://github.com/heldworld/rea/pulls) mein share karein.
+woh ek [issue](https://github.com/heldworld/magnt/issues) ya
+[pull request](https://github.com/heldworld/magnt/pulls) mein share karein.
 
 ## magnt kaise kaam karta hai
 
@@ -172,8 +172,8 @@ Security vulnerabilities [SECURITY.md](../../SECURITY.md) ke zariye report karei
 ## Hissa dalein
 
 magnt mein aapki madad ka khairmaqdam hai! Bug report karne ya feature suggest
-karne ke liye [issue kholein](https://github.com/heldworld/rea/issues), ya code aur
-docs behtar karne ke liye [pull request bhejein](https://github.com/heldworld/rea/pulls).
+karne ke liye [issue kholein](https://github.com/heldworld/magnt/issues), ya code aur
+docs behtar karne ke liye [pull request bhejein](https://github.com/heldworld/magnt/pulls).
 Development setup aur checks ke liye [CONTRIBUTING.md](../../CONTRIBUTING.md), aur
 verification lanes ke liye [testing guide](../development/testing.md) dekhein.
 

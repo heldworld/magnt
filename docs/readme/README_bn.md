@@ -9,7 +9,7 @@
 আপনার কোডিং এজেন্টকে কোনো অ্যাপ, গেম বা ওয়েবসাইট নিয়ে জিজ্ঞেস করুন। magnt-র সাহায্যে সে ভেতরে দেখতে পারে,<br />
 একটি ফিচার কীভাবে কাজ করে ব্যাখ্যা করতে পারে, প্রমাণ দেখাতে পারে এবং আপনার প্রজেক্টের জন্য একটি সংস্করণ বানাতে পারে।
 
-[![GitHub স্টার](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
+[![GitHub স্টার](https://img.shields.io/github/stars/heldworld/magnt?style=flat-square&logo=github)](https://github.com/heldworld/magnt/stargazers)
 [![MIT লাইসেন্স](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · **বাংলা**</sub>
@@ -42,7 +42,7 @@ magnt আপনার এজেন্টকে নেটিভ বাইনা�
 যে প্রজেক্ট বিশ্লেষণ করতে চান তার বাইরের একটি বিশ্বস্ত ফোল্ডার থেকে এটি চালান:
 
 ```bash
-npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+npm install --global https://github.com/heldworld/magnt/releases/latest/download/magnt.tgz
 magnt setup
 ```
 
@@ -108,8 +108,8 @@ PC-98 গেমটি কীভাবে বুলেটের একটি র�
 [পুনর্গঠনের রিপোজিটরি](https://github.com/N0zoM1z0/th04)
 
 মজার কিছুতে magnt ব্যবহার করেছেন? টার্গেট, আপনার প্রশ্ন আর যা খুঁজে পেয়েছেন
-তা নিয়ে একটি [issue](https://github.com/heldworld/rea/issues) বা
-[pull request](https://github.com/heldworld/rea/pulls)-এ শেয়ার করুন।
+তা নিয়ে একটি [issue](https://github.com/heldworld/magnt/issues) বা
+[pull request](https://github.com/heldworld/magnt/pulls)-এ শেয়ার করুন।
 
 ## magnt কীভাবে কাজ করে
 
@@ -162,8 +162,8 @@ Android অ্যাপ, ফার্মওয়্যার, এবং রে�
 ## অবদান রাখুন
 
 magnt-তে আপনার সাহায্যকে আমরা খুবই মূল্য দিই! বাগ রিপোর্ট বা ফিচারের প্রস্তাব দিতে
-[একটি issue খুলুন](https://github.com/heldworld/rea/issues), অথবা কোড বা
-ডকুমেন্টেশন উন্নত করতে [একটি pull request পাঠান](https://github.com/heldworld/rea/pulls)।
+[একটি issue খুলুন](https://github.com/heldworld/magnt/issues), অথবা কোড বা
+ডকুমেন্টেশন উন্নত করতে [একটি pull request পাঠান](https://github.com/heldworld/magnt/pulls)।
 ডেভেলপমেন্ট এনভায়রনমেন্ট সেটআপ ও যাচাইয়ের জন্য [CONTRIBUTING.md](../../CONTRIBUTING.md)
 এবং যাচাইয়ের ধরনগুলোর জন্য [টেস্টিং গাইড](../development/testing.md) দেখুন।
 

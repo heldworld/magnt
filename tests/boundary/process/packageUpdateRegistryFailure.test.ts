@@ -32,7 +32,7 @@ it("retains upstream body failure and joins the active updater and installer chi
       JSON.stringify({
         name: "magnt",
         version: "6.0.0",
-        repository: { url: "git+https://github.com/heldworld/rea.git" },
+        repository: { url: "git+https://github.com/heldworld/magnt.git" },
       }),
     ),
     writeFile(

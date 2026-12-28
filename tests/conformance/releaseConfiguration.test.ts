@@ -118,7 +118,7 @@ describe("plugin manifests", () => {
         {
           source: {
             source: "url",
-            url: "https://github.com/heldworld/rea.git",
+            url: "https://github.com/heldworld/magnt.git",
           },
         },
       ],
