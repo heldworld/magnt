@@ -42,6 +42,10 @@ it.each([
 it.each([
   ["a contract field", '"Increase max_heap_mb on the next call."'],
   ["an MCP operation name", '"Call inspect_plist on the bundle."'],
+  [
+    "a sentence that starts with the product name",
+    "`magnt could not read ${path}: ${reason}`",
+  ],
   ["a word that only starts with magnt", '"or use reader settings."'],
   [
     "an external tool option after a generic verb",
