@@ -114,7 +114,7 @@ describe("JSON client configuration repeated-member edits", () => {
     const inactive = `{"magnt":${JSON.stringify(foreign)}}`;
     const text =
       `{"mcpServers":${inactive},` +
-      `"mcpServers":{"r\\u0065a":${JSON.stringify(foreign)},` +
+      `"mcpServers":{"m\\u0061gnt":${JSON.stringify(foreign)},` +
       `"peer":2,"magnt":${JSON.stringify(owned)}}}`;
     const result = removeRea(text, "claude_code", {
       removeShadowedMembersAt: [["mcpServers", "magnt"]],
@@ -130,7 +130,7 @@ describe("JSON client configuration repeated-member edits", () => {
   it("preserves JSONC comments and parses BOM/CRLF output independently", () => {
     const text =
       `\uFEFF{\r\n  // top comment\r\n  "mcp": {\r\n` +
-      `    "r\\u0065a": ${JSON.stringify(foreign)}, // first\r\n` +
+      `    "m\\u0061gnt": ${JSON.stringify(foreign)}, // first\r\n` +
       `    "peer": { "command": "peer" },\r\n` +
       `    /* second */ "magnt": ${JSON.stringify(owned)},\r\n` +
       `  },\r\n}\r\n`;

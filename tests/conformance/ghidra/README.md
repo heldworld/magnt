@@ -202,7 +202,7 @@ promoted to a direct callee. Every target runs in a separate owned project and
 must leave no process, socket, project, or runtime root after close.
 
 `relative-switch-signed.S` models the AOSP RenderScript dispatch reported in
-[issue #487](https://github.com/morluto/rea/issues/487#issuecomment-6087737312).
+issue #487.
 The AArch64 jump-table lane checks signed halfword offsets, the CBZ zero-entry
 route, and selector biases of 0, 2 and 10. The nonzero biases exercise
 overlapping and disjoint typed label/index ranges. magnt

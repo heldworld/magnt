@@ -1,7 +1,7 @@
 # Protobuf scalar wire oracle
 
 `oracle.json` was produced by Python's official `protobuf==6.33.5`, independently
-of REA and its `@bufbuild/protobuf` decoder. The passive messages cover all 13
+of magnt and its `@bufbuild/protobuf` decoder. The passive messages cover all 13
 packable scalar types, including signed minima, unsigned maxima, values above
 JavaScript's exact integer range, ZigZag boundaries, and floating negative zero.
 No captured traffic or target execution is involved.
@@ -14,9 +14,9 @@ parsers must accept either wire form regardless of the schema's packing option:
 
 The expected semantic strings come from the independently decoded Python fields.
 A small Python wire walk records each occurrence's exact offsets, lengths and raw
-unsigned bits. It does not use REA or its JavaScript dependency. The CLI/MCP test
+unsigned bits. It does not use magnt or its JavaScript dependency. The CLI/MCP test
 compares these facts, body hashes and the selected descriptor hash, rather than
-only comparing the two REA adapters to each other. Python is not needed to run
+only comparing the two magnt adapters to each other. Python is not needed to run
 that regression.
 
 To reproduce using Python 3.12:

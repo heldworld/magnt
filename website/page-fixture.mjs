@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-export const origin = "https://rea.tools";
+export const origin = "https://example.org";
 
 export const articlePage = (sections) =>
   `<!doctype html><html lang="en"><head><script type="module" src="/assets/page.js"></script></head><body><main id="main"><article class="article">${sections}</article></main></body></html>`;

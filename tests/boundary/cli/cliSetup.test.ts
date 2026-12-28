@@ -17,6 +17,7 @@ import { z } from "zod";
 import { parse as parseToml } from "smol-toml";
 
 import { manualRegistrationRemediation } from "../../../src/application/SupportedClients.js";
+import { PRODUCT_IDENTITY } from "../../../src/identity.js";
 import { setupNextStep } from "../../../src/application/SetupNextStep.js";
 import type {
   SetupAction,
@@ -1084,7 +1085,7 @@ describe("interactive setup completion", () => {
       },
     );
     expect(windows).toContain(
-      "To look inside programs such as .exe files, add Ghidra, a free tool that turns compiled programs into readable code: rea.tools/get-started/#ghidra. You can ask your agent to set it up.",
+      "To look inside programs such as .exe files, add Ghidra, a free tool that turns compiled programs into readable code: https://github.com/heldworld/rea/blob/main/docs/getting-started/installation.md#ghidra. You can ask your agent to set it up.",
     );
     expect(windows).not.toContain("Hopper");
 
@@ -1099,7 +1100,7 @@ describe("interactive setup completion", () => {
       },
     );
     expect(mac).toContain(
-      "add Hopper (its free demo mode works with magnt) or Ghidra: rea.tools/get-started/#native.",
+      "add Hopper (its free demo mode works with magnt) or Ghidra: https://github.com/heldworld/rea/blob/main/docs/getting-started/installation.md#hopper.",
     );
 
     const native = renderReady(
@@ -1112,7 +1113,7 @@ describe("interactive setup completion", () => {
         offerHopper: false,
       },
     );
-    expect(native).not.toContain("rea.tools/get-started");
+    expect(native).not.toContain("docs/getting-started/installation.md");
 
     const binaryNinja = renderReady(
       {},
@@ -1125,7 +1126,7 @@ describe("interactive setup completion", () => {
       },
     );
     expect(binaryNinja).toContain("Deep analysis: Binary Ninja");
-    expect(binaryNinja).not.toContain("rea.tools/get-started");
+    expect(binaryNinja).not.toContain("docs/getting-started/installation.md");
     expect(binaryNinja).toContain("Next: Open Codex and ask it to use magnt.");
   });
 
@@ -1141,12 +1142,12 @@ describe("interactive setup completion", () => {
     {
       npmCommand: "exec",
       userAgent: "npm/10.9.0 node/v24.11.0 linux x64",
-      launcher: "npx magnt",
+      launcher: `npx ${PRODUCT_IDENTITY.registrationPackageSpecifier}`,
     },
     {
       npmCommand: "exec",
       userAgent: "bun/1.4.2 npm/? node/v26.3.0 linux x64",
-      launcher: "bunx magnt",
+      launcher: `bunx ${PRODUCT_IDENTITY.registrationPackageSpecifier}`,
     },
   ])(
     "names the $launcher setup command when no agent is connected",

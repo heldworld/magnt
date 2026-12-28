@@ -19,7 +19,9 @@ from urllib.parse import quote, unquote, unquote_plus, urlsplit, urlunsplit
 from zipfile import ZIP_DEFLATED, ZipInfo
 
 
-SITE_ORIGIN = "https://rea.tools"
+SITE_ORIGIN = "https://heldworld.github.io/rea"
+SITE_HOST = urlsplit(SITE_ORIGIN).hostname
+SITE_BASE_PATH = urlsplit(SITE_ORIGIN).path
 NOTES_FIXTURES = {"examples/notes-electron/index.html", "examples/notes-web/index.html"}
 FIXTURE_REGIONS = {"examples/notes-web/index.html": ("theme",)}
 REDIRECT_RULES_PATH = "_redirects"
@@ -94,8 +96,8 @@ def contributor_id(person):
 
 def checked_contributors(data):
     """Validate the public snapshot once, before rendering or replacing it."""
-    if not isinstance(data, dict) or data.get("repository") != "morluto/rea":
-        raise ValueError("Contributors must come from morluto/rea")
+    if not isinstance(data, dict) or data.get("repository") != "heldworld/rea":
+        raise ValueError("Contributors must come from heldworld/rea")
     if not isinstance(data.get("updated"), str):
         raise ValueError("Contributors need an ISO update date")
     date.fromisoformat(data["updated"])
@@ -183,9 +185,9 @@ def github_json(*arguments):
 
 def collect_contributors():
     """Count each GitHub profile once per commit on a fixed revision of main."""
-    revision = github_json("repos/morluto/rea/git/ref/heads/main")["object"]["sha"]
+    revision = github_json("repos/heldworld/rea/git/ref/heads/main")["object"]["sha"]
     commits = subprocess.run(
-        ["gh", "api", "--paginate", f"repos/morluto/rea/commits?sha={revision}&per_page=100",
+        ["gh", "api", "--paginate", f"repos/heldworld/rea/commits?sha={revision}&per_page=100",
          "--jq", ".[] | {sha, author: (.author | if type == \"object\" then {id,login,type,html_url,avatar_url} else . end)} | @json"],
         capture_output=True, encoding="utf-8", check=True,
     )
@@ -199,7 +201,7 @@ def collect_contributors():
         raise ValueError("Incomplete GitHub commit history: missing pinned revision")
 
     query = """query($revision: GitObjectID!, $endCursor: String) {
-      repository(owner: "morluto", name: "magnt") {
+      repository(owner: "heldworld", name: "rea") {
         object(oid: $revision) { ... on Commit {
           history(first: 100, after: $endCursor) {
             pageInfo { hasNextPage endCursor }
@@ -235,7 +237,7 @@ def collect_contributors():
     if primary:
         raise ValueError("Incomplete GitHub commit history")
     data = checked_contributors({
-        "repository": "morluto/rea", "revision": revision, "updated": date.today().isoformat(),
+        "repository": "heldworld/rea", "revision": revision, "updated": date.today().isoformat(),
         "contributors": list(people.values()),
     })
     data["contributors"] = ranked_contributors(data)
@@ -639,6 +641,13 @@ def guide_edition(site, path, language):
     return site / parts[0] if parts and language not in ("", "en") and parts[0].lower() == language else site
 
 
+def site_url_path(url):
+    """Return the path a parsed URL names below the website's base path, or None for other sites."""
+    if url.hostname != SITE_HOST or not f"{url.path}/".startswith(f"{SITE_BASE_PATH}/"):
+        return None
+    return url.path.removeprefix(SITE_BASE_PATH)
+
+
 def page_route(site, path):
     """Map an HTML file to its encoded public route relative to the site root."""
     route = path.relative_to(site).as_posix()
@@ -906,7 +915,7 @@ def main():
     serve = commands.add_parser("serve", help="Prepare and preview the static site")
     serve.add_argument("--port", type=int, default=4173)
     serve.add_argument("--reuse-build", action="store_true", help="Serve the existing website/_site without rebuilding")
-    serve.add_argument("--base-path", choices=("/", "/magnt/"), default="/")
+    serve.add_argument("--base-path", choices=("/", f"{SITE_BASE_PATH}/"), default="/")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     preview_syncing = False

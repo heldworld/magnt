@@ -9,7 +9,7 @@ await test("copy one guide section and recover from a denied clipboard write", a
     executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const page = await browser.newPage();
   const files = new Map([
     ["/get-started/", "get-started/index.html"],
@@ -68,7 +68,9 @@ await test("copy one guide section and recover from a denied clipboard write", a
   const text = await page.evaluate(() => navigator.clipboard.readText());
   assert.match(text, /^## 2\. Choose a coding agent/);
   assert.doesNotMatch(text, /## 3\. Connect magnt/);
-  assert.ok(text.endsWith(`${origin}/get-started/#choose-agent`));
+  assert.ok(
+    text.endsWith("https://heldworld.github.io/rea/get-started/#choose-agent"),
+  );
 
   await t.test(
     "section copy works when translation loading fails",
@@ -204,7 +206,7 @@ await test("code and section copy work while translations are still loading", as
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const translationRequested = Promise.withResolvers();
   const releaseTranslation = Promise.withResolvers();
   t.after(releaseTranslation.resolve);
@@ -341,7 +343,7 @@ await test("a stale code copy cannot replace another button's announcement or se
     executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
-  const origin = "https://rea.tools/";
+  const origin = "https://example.org/";
   const page = await browser.newPage();
   await page.route(origin, (route) =>
     route.fulfill({
@@ -458,7 +460,7 @@ await test("GitHub stars appear while translations are pending and the label upd
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const ready = Promise.withResolvers();
   t.after(ready.resolve);
   await page.route(origin + "/", (route) =>
@@ -478,7 +480,7 @@ await test("GitHub stars appear while translations are pending and the label upd
       });
     });
   }
-  await page.route("https://api.github.com/repos/morluto/rea", (route) =>
+  await page.route("https://api.github.com/repos/heldworld/rea", (route) =>
     route.fulfill({
       headers: { "Access-Control-Allow-Origin": origin },
       json: { stargazers_count: 42 },
@@ -504,12 +506,12 @@ await test("a future GitHub star timestamp cannot suppress cache refresh", async
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ locale: "ar-EG" });
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   let requests = 0;
   let language = "en";
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
-    if (url.href === "https://api.github.com/repos/morluto/rea") {
+    if (url.href === "https://api.github.com/repos/heldworld/rea") {
       requests++;
       return route.fulfill({
         headers: { "Access-Control-Allow-Origin": origin },
@@ -596,14 +598,14 @@ await test("GitHub star refresh bounds the request and body without AbortSignal.
       const now = Date.now();
       await page.clock.install({ time: now });
       await page.clock.pauseAt(now + 60_000);
-      await page.route("https://rea.tools/", (route) =>
+      await page.route("https://example.org/", (route) =>
         route.fulfill({
           contentType: "text/html",
           body: '<a class="nav-github"><span class="nav-github-count" hidden></span></a>',
         }),
       );
-      await page.route("https://rea.tools/i18n.js", (route) => route.abort());
-      await page.goto("https://rea.tools/");
+      await page.route("https://example.org/i18n.js", (route) => route.abort());
+      await page.goto("https://example.org/");
       await page.evaluate((scenario) => {
         delete AbortSignal.timeout;
         window.aborts = 0;
@@ -661,14 +663,14 @@ await test("copy buttons are omitted from printed pages", async (t) => {
   t.after(() => browser.close());
   const page = await browser.newPage();
   t.after(() => page.close());
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const body =
     '<!doctype html><html lang="en" data-theme="dark"><head>' +
     '<link rel="stylesheet" href="/assets/styles.css"></head><body>' +
     '<main class="home-page"><div class="agent-terminal">' +
     '<div class="terminal-header"><button class="copy-button" type="button">Copy</button></div>' +
     '<p class="terminal-prompt"><span>Install magnt</span></p></div>' +
-    '<div class="code-block code-inline"><code>npx magnt</code>' +
+    '<div class="code-block code-inline"><code>magnt setup</code>' +
     '<button class="copy-button" type="button">Copy</button></div></main></body></html>';
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
@@ -709,7 +711,7 @@ await test("canceled copy actions preserve the clipboard and the page address", 
   });
   t.after(() => browser.close());
   const page = await browser.newPage();
-  await page.route("https://rea.tools/", (route) =>
+  await page.route("https://example.org/", (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<!doctype html>
@@ -720,13 +722,13 @@ await test("canceled copy actions preserve the clipboard and the page address", 
     }),
   );
   for (const file of ["main.js", "page.js", "heading-text.js", "i18n.js"]) {
-    await page.route("https://rea.tools/" + file, (route) =>
+    await page.route("https://example.org/" + file, (route) =>
       route.fulfill({
         path: fileURLToPath(new URL("public/assets/" + file, import.meta.url)),
       }),
     );
   }
-  await page.goto("https://rea.tools/");
+  await page.goto("https://example.org/");
   const writes = await page.evaluate(() => {
     const copied = [];
     navigator.clipboard.writeText = async (text) => {
@@ -743,7 +745,7 @@ await test("canceled copy actions preserve the clipboard and the page address", 
     return copied;
   });
   assert.deepEqual(writes, []);
-  assert.equal(page.url(), "https://rea.tools/");
+  assert.equal(page.url(), "https://example.org/");
 });
 
 await test("printed setup commands wrap instead of clipping the download URL", async (t) => {
@@ -782,7 +784,7 @@ await test("wide showcase figures fit the printable column and still scroll on s
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 640, height: 960 } });
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const showcases = [
     ["dx-ball", "dx-ball-sound-pan-investigation.svg"],
     ["th04", "th04-bullet-ring.svg"],
@@ -833,7 +835,7 @@ await test("code blocks wider than their column show keyboard focus", async (t) 
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
-  const origin = "https://rea.tools";
+  const origin = "https://example.org";
   const files = new Map([
     ["/get-started/", "get-started/index.html"],
     ["/assets/main.js", "assets/main.js"],
@@ -871,7 +873,7 @@ await test("code blocks wider than their column show keyboard focus", async (t) 
   await page.locator("#install-node > summary").click();
   const windows = page.locator("#node-windows-help");
   await windows.locator("summary").click();
-  const command = windows.locator('pre[tabindex="0"]');
+  const command = windows.locator('pre[tabindex="0"]').first();
   await command.waitFor();
   await windows
     .getByRole("button", {

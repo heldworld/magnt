@@ -14,14 +14,14 @@ const discoverSourceLimits = (path: string, source: string) =>
 
 it.each([
   String.raw`Number(process.env.MAGNT_SAMPLE_M\u0041X_BYTES)`,
-  String.raw`Number(process.env["\x52EA_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(process.env["\u0052EA_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings["R\EA_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings["R\x45A_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings["R\105A_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings["R\
-EA_SAMPLE_MAX_BYTES"])`,
-  String.raw`Number(settings.R\u0045A_SAMPLE_MAX_BYTES)`,
+  String.raw`Number(process.env["\x4dAGNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(process.env["\u004dAGNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings["M\AGNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings["M\x41GNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings["M\101GNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings["M\
+AGNT_SAMPLE_MAX_BYTES"])`,
+  String.raw`Number(settings.M\u0041GNT_SAMPLE_MAX_BYTES)`,
 ])("retains the numeric setting in %s", (source) => {
   const discovered = discoverSourceLimits("src/example.ts", source);
   expect([...discovered.keys()]).toEqual(["MAGNT_SAMPLE_MAX_BYTES"]);

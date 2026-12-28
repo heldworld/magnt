@@ -2684,7 +2684,7 @@ describe("Ghidra missing main on a Mach-O with LC_MAIN", () => {
         'by setting procedure to "0x100000460"',
       );
       expect(projected.remediation.action).not.toMatch(
-        /\bCLI\b|\brea \b|MCP|--/u,
+        /\bCLI\b|`magnt \b|MCP|--/u,
       );
       expect(projected.remediation.action).not.toContain(
         "MAGNT_GHIDRA_SEED_FILE",

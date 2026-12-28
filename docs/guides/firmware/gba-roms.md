@@ -124,7 +124,7 @@ The generic ARM selection uses Ghidra's `ARM:LE:32:v7` language. Check
 instruction support against the ARM7TDMI. A separate `--base-address`
 requires an ARM M-profile variant, which does not describe this CPU.
 Caller-selected Ghidra languages are discussed in
-[#5657](https://github.com/morluto/rea/issues/5657).
+#5657.
 
 ## Verification scope
 

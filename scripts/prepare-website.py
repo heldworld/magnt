@@ -100,7 +100,7 @@ def site_identity(description):
     return [
         {
             "@type": "WebSite", "url": root,
-            "name": "magnt", "alternateName": ["Reverse Engineer Anything", "rea.tools"],
+            "name": "magnt", "alternateName": "Reverse Engineer Anything",
         },
         {
             "@type": "SoftwareApplication", "url": root,
@@ -110,11 +110,7 @@ def site_identity(description):
             "operatingSystem": "macOS, Linux, Windows",
             "license": "https://opensource.org/license/mit",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-            "sameAs": [
-                "https://github.com/morluto/rea",
-                "https://www.npmjs.com/package/magnt",
-                "https://x.com/reatools",
-            ],
+            "sameAs": ["https://github.com/heldworld/rea"],
         },
     ]
 

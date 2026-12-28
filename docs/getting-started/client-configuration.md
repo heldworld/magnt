@@ -73,7 +73,7 @@ whose deadline magnt knows, setup writes that recommendation into the `magnt` en
 when the client's current deadline is shorter, up to the client's maximum. Setup
 never lowers a longer deadline you chose. Doctor reports the registration as
 needing a refresh while the deadline is shorter, names both numbers, and says
-which setting setup writes. Run `npx magnt@latest setup`, or ask your agent
+which setting setup writes. Run `magnt setup`, or ask your agent
 to run it, then restart the client.
 
 | Client                       | Setting magnt writes                                | Client default      |
@@ -120,7 +120,7 @@ for that prefix does not isolate magnt permissions. Inspect that client's actual
 tool names and approval rules before selecting a permission scope. magnt setup
 does not repair a client's naming behavior or infer permission drift from an
 unfamiliar prefix. The unavailable fork reported in
-[#5512](https://github.com/morluto/rea/issues/5512) has not been reverified.
+#5512 has not been reverified.
 
 <a id="client-tool-limits"></a>
 
@@ -162,7 +162,7 @@ for your conversation. For example, to work on web and Electron apps in
 Cursor, run the following command or ask your agent to run it for you.
 
 ```sh
-npx magnt@latest setup --client cursor --tool-pack web
+magnt setup --client cursor --tool-pack web
 ```
 
 Replace `cursor` with your app's setup ID. For a Windows, Mac or Linux
@@ -188,7 +188,7 @@ To look through large saved results during a .NET investigation, you can
 add just the tool for reading them a page at a time. For Cursor, run
 
 ```sh
-npx magnt@latest setup --client cursor --tool-families managed,session,views
+magnt setup --client cursor --tool-families managed,session,views
 ```
 
 You can also ask your agent to run it. Review the changes and restart Cursor.
@@ -240,7 +240,7 @@ schemas. If it needs them, use `compact`. See
 [output schemas](../reference/mcp-contracts.md#output-schemas).
 
 FastMCP 4.1.6 hit its 1 MiB SSE limit in the trial under
-[#9093](https://github.com/morluto/rea/issues/9093). Compact schemas let the call
+#9093. Compact schemas let the call
 succeed, and the trial verified hot/cold loading with explicit refresh calls.
 Unsloth behavior remains unverified.
 
@@ -297,7 +297,7 @@ declaration when ownership cannot be verified.
 
 For GitHub Copilot CLI 1.0.95, `gpt-4.1` model metadata blocked ordinary
 chat with magnt's former full input-schema profile before sending a model request
-(`compaction_static_context_blocked`; [#1554](https://github.com/morluto/rea/issues/1554)).
+(`compaction_static_context_blocked`; #1554).
 That profile was removed. For the native offline OpenAI-compatible BYOK adapter,
 chat and analysis with it also passed with a distinct `COPILOT_PROVIDER_MODEL_ID` such as
 `rea-gpt-4.1`, `COPILOT_PROVIDER_WIRE_MODEL=gpt-4.1`, and that distinct ID selected
@@ -334,7 +334,7 @@ in the file the installed app reads:
   `%LOCALAPPDATA%\Claude-Data\<package family in lowercase>`, such as
   `%LOCALAPPDATA%\Claude-Data\claude_pzs8sxrjxfjjc`, and read
   `claude_desktop_config.json` there
-  ([#8968](https://github.com/morluto/rea/issues/8968)). Once that folder
+  (#8968). Once that folder
   exists, setup and doctor use that file and no longer create or read the
   package-private copy; uninstall removes magnt's entry from it and from the
   package-private and `%APPDATA%` files that older setups wrote. Setup, doctor
@@ -345,7 +345,7 @@ in the file the installed app reads:
   for your Windows account but a known `Claude-Data` folder remains.
 - Which file the Store package reads before it moves its data has not been
   observed; it has been reported using the `Claude-3p` deployment directory
-  ([#4432](https://github.com/morluto/rea/issues/4432)). magnt reports an
+  (#4432). magnt reports an
   unresolved location until
   `%LOCALAPPDATA%\Claude-Data\anthropicpbc.claude_fnn82j28hfe8t` exists. If
   Claude Desktop has never been started, start it once, quit it fully, then
@@ -422,10 +422,10 @@ this registration therefore fails; static and non-Hopper operations still work.
 When a Hopper launcher is configured or detected, or the registration records
 `HOPPER_LAUNCHER_PATH`, doctor reports a non-blocking
 `registration_apple_events:claude_desktop` advisory. For Hopper work in Claude
-Code, run `npx magnt@latest setup --client claude_code`. You can ask an
+Code, run `magnt setup --client claude_code`. You can ask an
 agent with terminal access to run it and show you the setup plan before you
 approve it. This was observed on macOS 26.6.2 with Claude Desktop
-5.11492.5; see [#11597](https://github.com/morluto/rea/issues/11597).
+5.11492.5; see #11597.
 
 ## Claude Code
 
@@ -444,7 +444,7 @@ Claude Code normally defers MCP tool definitions through tool search. It
 when `ANTHROPIC_BASE_URL` points to a non-first-party host, such as DeepSeek's
 Anthropic-compatible endpoint. It then sends every magnt tool's name, description
 and input schema with every request
-([#2019](https://github.com/morluto/rea/issues/2019)). On main at 04089d5be,
+(#2019). On main at 04089d5be,
 that payload measured about 496 KB with the default profile and about 290 KB
 with `compact`. By the o200k and cl100k tokenizers, that is roughly
 120k and 68k tokens. Compaction cannot remove tool definitions. If they nearly
@@ -724,7 +724,7 @@ diagnostic, the running magnt version, Gemini CLI version, and selected model.
 If the registration sets `MAGNT_MCP_INPUT_SCHEMA_PROFILE=full`, remove the setting
 and restart Gemini CLI. magnt accepts the
 [compact input schema profile](../reference/mcp-contracts.md#compact-input-schema-profile).
-The generic error in [#4620](https://github.com/morluto/rea/issues/4620) does not establish
+The generic error in #4620 does not establish
 which constraint failed, and local schema checks do not prove live API acceptance.
 
 ## Codex and Devin
@@ -851,7 +851,7 @@ allowed it to start. The bundled CLI accepted both spellings.
 Work returned a final answer in all three paired checks, including the runs
 with a missing server. If you're reporting an “Error in message stream,”
 include the desktop build and which configuration produced the error in a fresh
-window. [Desktop test results](https://github.com/morluto/rea/issues/15077#issuecomment-7259889703)
+window. Desktop test results
 
 ### Codex with Moonshot or Kimi models
 
@@ -871,7 +871,7 @@ magnt advertises compact input schemas. A registration that still sets
 (`~/.codex/config.toml` by default) fails at startup, so remove that key and
 restart/reconnect Codex. Compact advertisement preserves the
 tool inventory and canonical server validation while reducing advertised input
-detail. The probes in [#5160](https://github.com/morluto/rea/issues/5160) covered
+detail. The probes in #5160 covered
 individual tools through one gateway, not the entire current catalog or a
 model-driven analysis workflow.
 
@@ -1332,9 +1332,7 @@ FreeBuff or ZCode product applicability is established or unresolved, the same
 malformed shared file stops uninstall before removals. See
 [Diagnose, update, and remove](installation.md#diagnose-update-and-remove).
 
-FreeBuff setup support requires `magnt@6.8.0` or later (including the
-current npm `latest` release). Older versions reject
-`magnt setup --client freebuff` as an unsupported client. See the
+See the
 [installation guide](installation.md#supported-agents) for client availability.
 
 ## DeepSeek Harness
@@ -1411,7 +1409,7 @@ agent needs them. Fully restart DSH, start a new chat, and ask your agent
 to use one magnt tool.
 
 If your DSH version does not support that option, run
-`npx magnt@latest setup --client dsh --tool-families session --no-skill`
+`magnt setup --client dsh --tool-families session --no-skill`
 or ask your agent to run it for you. Review the setup plan before applying
 it, then fully restart DSH. This smaller catalog is suitable for testing
 session tools. Use the tool families your task needs, such as `artifact`
@@ -1446,16 +1444,16 @@ npm install --save-exact magnt
 Or install it globally:
 
 ```bash
-npm install --global magnt
+npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
 ```
 
 See [package runners and global installation](installation.md#package-runners-and-global-installation)
-for runtime requirements and installation options. Running `npx magnt setup`
-alone does not create either installation; do not use its temporary package-cache path.
+for runtime requirements and installation options. Do not use a
+temporary `npx` package-cache path here.
 Use a llama.cpp build whose `llama-server --help` lists
 `--mcp-servers-config`; older builds without that option cannot use this route.
 The configuration below uses an already installed magnt package, so tool discovery
-does not depend on downloading an npm package during server startup.
+does not depend on downloading a package during server startup.
 
 Save a JSON file, for example `magnt-mcp.json`:
 
@@ -1616,7 +1614,7 @@ server named `magnt` that runs on the Bot's computer. Replace `VERSION` with the
 magnt package version you want that server to run.
 
 ```bash
-npx -y magnt@VERSION mcp
+npx -y https://github.com/heldworld/rea/releases/download/magnt-VERSION/magnt.tgz mcp
 ```
 
 Do not put credentials in that command or its arguments. `magnt doctor --client grok_bot`

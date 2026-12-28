@@ -16,11 +16,19 @@ import { promisify } from "node:util";
 import { spawn as spawnPty } from "@lydell/node-pty";
 import { describe, expect, it } from "vitest";
 
+import { releasePackageUrls } from "../../../scripts/lib/release-package-url.mjs";
 import { runSettledConcurrent } from "../../../scripts/lib/verify-package-core.mjs";
 import { writeCommandStub, writeExecutable } from "../../fixtures/shellStub.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
 const execFileAsync = promisify(execFile);
+
+const releasePackage = (version: string): string =>
+  releasePackageUrls({
+    name: "magnt",
+    version,
+    repository: { url: "https://github.com/heldworld/rea" },
+  }).pinned;
 
 const UNSUPPORTED_NODE_RECOVERY_LINUX_X64 =
   "magnt installation failed: Node.js 20.0.0 is unsupported.\n" +
@@ -83,7 +91,7 @@ describe("curl installer scenarios", () => {
     expect(result.stdout).toContain("magnt 0.3.0 is installed");
     expect(result.stdout).toContain("Run ");
     expect(await readFile(fixture.npmLog, "utf8")).toBe(
-      `install --global --prefix ${join(fixture.home, ".local")} magnt@0.3.0\n`,
+      `install --global --prefix ${join(fixture.home, ".local")} ${releasePackage("0.3.0")}\n`,
     );
     expect(await readFile(fixture.reaLog, "utf8")).toBe("--version\n");
     expect(await readdir(fixture.temporary)).toEqual([]);
@@ -97,7 +105,7 @@ describe("curl installer scenarios", () => {
       ["--version", "0.3.0", "--dry-run"],
       { PATH: fixture.bin },
     );
-    expect(result.stdout).toContain("magnt@0.3.0");
+    expect(result.stdout).toContain(releasePackage("0.3.0"));
     expect(result.stdout).toContain("no changes made");
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
@@ -110,7 +118,7 @@ describe("curl installer scenarios", () => {
       FAKE_CURL_BODY: '{"tag_name":"magnt-0.4.1"}',
     });
     expect(result.stdout).toContain("Version: 0.4.1");
-    expect(result.stdout).toContain("magnt@0.4.1");
+    expect(result.stdout).toContain(releasePackage("0.4.1"));
     expect(result.stdout).toContain("no changes made");
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
@@ -152,7 +160,7 @@ describe("curl installer scenarios", () => {
       "npm failure",
       ["--version", "0.3.0"],
       { FAKE_NPM_FAIL: "1" },
-      "magnt installation failed: npm could not install magnt. Check registry access and npm permissions, then retry.\n",
+      "magnt installation failed: npm could not install magnt. Check that release 0.3.0 exists, network access and npm permissions, then retry.\n",
     ],
     [
       "npm prefix",
@@ -524,7 +532,7 @@ describe("Linux user-prefix installer", () => {
       "--global",
       "--prefix",
       join(home, ".local"),
-      "magnt@0.3.0",
+      releasePackage("0.3.0"),
       "",
     ]);
     expect((await readFile(argvLog)).toString()).toBe(printed.stdout);
@@ -555,11 +563,11 @@ describe("native macOS installer", () => {
       FAKE_NPM_PREFIX: join(fixture.home, "npm global prefix"),
     });
     expect(result.stdout).toContain(
-      "  Command: npm install --global magnt@0.3.0\n",
+      `  Command: npm install --global ${releasePackage("0.3.0")}\n`,
     );
     expect(result.stdout).toContain("magnt 0.3.0 is installed");
     expect(await readFile(fixture.npmLog, "utf8")).toBe(
-      "prefix --global\ninstall --global magnt@0.3.0\n",
+      `prefix --global\ninstall --global ${releasePackage("0.3.0")}\n`,
     );
     expect(await readFile(fixture.reaLog, "utf8")).toBe("--version\n");
     expect(await readdir(fixture.temporary)).toEqual([]);
@@ -615,7 +623,7 @@ describe("installer semantic version parsing", () => {
     expect(failure).toBeInstanceOf(Error);
     const stderr = getProcessOutput(failure, "stderr");
     expect(stderr).toBe(
-      "magnt installation failed: npm cannot install an exact version with build metadata. Pass a version without build metadata, then retry.\n",
+      "magnt installation failed: releases do not use build metadata. Pass a version without build metadata, then retry.\n",
     );
     expect(getProcessOutput(failure, "stdout")).not.toContain(
       "magnt install plan",
@@ -648,7 +656,7 @@ describe("installer semantic version parsing", () => {
     );
     expect(failure).toBeInstanceOf(Error);
     expect(getProcessOutput(failure, "stderr")).toBe(
-      "magnt installation failed: npm cannot install an exact version with build metadata. Pass a version without build metadata, then retry.\n",
+      "magnt installation failed: releases do not use build metadata. Pass a version without build metadata, then retry.\n",
     );
     expect(getProcessOutput(failure, "stdout")).not.toContain(
       "magnt install plan",

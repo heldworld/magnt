@@ -475,9 +475,7 @@ describe("parseWmDensityOutput", () => {
     ).toEqual(expectedDensity(Number.MAX_SAFE_INTEGER, null));
   });
 
-  // Older builds print the physical density as a bare number
-  // (morluto/rea#3942); it must not be lost as an unread declaration.
-  it("reads a bare numeric density as the physical density", () => {
+  it("reads the bare numeric density of older builds as the physical density", () => {
     expect(parseWmDensityOutput("420\n")).toEqual(expectedDensity(420, null));
     expect(parseWmDensityOutput("420\r\n")).toEqual(expectedDensity(420, null));
   });

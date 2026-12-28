@@ -35,7 +35,7 @@ it("continues filtered pythonPyc rows within the retained view byte budget", () 
       {
         evidenceId: `ev_${digest}`,
         operation: "inspect_python_pyc",
-        predicateType: "https://morluto.com/magnt/analysis/v1",
+        predicateType: "https://example.com/magnt/analysis/v1",
         normalizedResult: report,
         limitations: [],
       },
@@ -99,7 +99,7 @@ it("preserves an oversized parsed code object and continues in source order", ()
   const parent = {
     evidenceId: `ev_${digest}`,
     operation: "inspect_python_pyc",
-    predicateType: "https://morluto.com/magnt/analysis/v1",
+    predicateType: "https://example.com/magnt/analysis/v1",
     normalizedResult: report,
     limitations: [],
   };

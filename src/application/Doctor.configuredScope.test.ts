@@ -638,7 +638,7 @@ describe("doctor configured scope edge cases", () => {
       "doctor",
     ]);
     expect(audit.configured_scope?.command).toMatch(
-      /^npx -y magnt@\S+ doctor --client cursor /u,
+      /^npx -y https:\S+\/magnt\.tgz doctor --client cursor /u,
     );
     expect(
       systemDoctorHost({

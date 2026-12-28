@@ -1,7 +1,7 @@
 # 32-bit ARM ELF analysis through Ghidra
 
 magnt analyzes 32-bit ARM ELF with Ghidra. The ARMv7-A hard-float
-`ET_EXEC` lane from [#1745](https://github.com/morluto/rea/issues/1745)
+`ET_EXEC` lane from #1745
 uses a pinned decoder to handle ARM and Thumb-2 interworking.
 
 ## Admission boundary

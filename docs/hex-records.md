@@ -268,7 +268,7 @@ as `entry_point` instead.
 
 The proposal for a caller-selected Ghidra language and a separate load base
 outside ARM M-profile images remains open in
-[#4246](https://github.com/morluto/rea/issues/4246).
+#4246.
 
 ## Verification
 

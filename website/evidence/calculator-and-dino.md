@@ -137,7 +137,7 @@ from the lab.
 
 ## Review checks
 
-Website checks cover root and `/magnt/` hosting, 320/390/850/1440px layouts,
+Website checks cover root and `/rea/` hosting, 320/390/850/1440px layouts,
 expanded evidence, copying, no-JavaScript content, reduced motion, the two
 percentage rules and the game controls. Game checks include speed selection,
 automatic acceleration, a collision, restart, jump height on the rendered

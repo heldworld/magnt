@@ -38,11 +38,11 @@ for asset notes and the source of case-study claims.
 - Keep personal paths, account data, credentials and raw captures outside the
   public assets. Use generic inputs and label shortened display paths.
 - Follow the same clear writing standard in search titles and descriptions.
-  Give each content page its own absolute `https://rea.tools/` canonical and
+  Give each content page its own absolute `https://heldworld.github.io/rea/` canonical and
   matching sharing metadata; keep navigation relative. The sitemap is generated
   from HTML automatically. Mark example applications `noindex` in the head and
   keep them crawlable. Maintain the SVG sharing source, not the generated PNG.
-- Check both local root and `/magnt/` paths, mobile layouts, expanded details,
+- Check both local root and `/rea/` paths, mobile layouts, expanded details,
   copying and downloads. Check light and dark themes, including a manual switch
   to light that persists across pages. Run `python3 scripts/website.py check`,
   using the Python environment described in the README. It rejects drift rather than silently

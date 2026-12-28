@@ -17,7 +17,7 @@ it("installs and updates from the repository named in package.json", () => {
     "https://github.com/heldworld/rea/releases",
   );
   expect(releasePackageUrl("8.0.0-rc.1")).toBe(
-    "https://github.com/heldworld/rea/releases/download/magnt-8.0.0-rc.1/magnt-8.0.0-rc.1.tgz",
+    "https://github.com/heldworld/rea/releases/download/magnt-8.0.0-rc.1/magnt.tgz",
   );
   expect(releasesUrl({})).toBe(PRODUCT_IDENTITY.releasesUrl);
   expect(

@@ -1,27 +1,40 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { execFile } from "node:child_process";
+import { cp, mkdir, readFile, symlink } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { promisify } from "node:util";
 
-import { Generic } from "release-please/build/src/updaters/generic.js";
-import { GenericJson } from "release-please/build/src/updaters/generic-json.js";
-import { Version } from "release-please/build/src/version.js";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
 import { SUPPORTED_NODE_VERSION_RANGE } from "../../src/domain/runtimeVersion.js";
-import { MCP_STARTUP_POLICY } from "../../src/config/mcpStartupPolicy.js";
-import { syncCursorPluginSkill } from "../../scripts/lib/cursor-plugin-bundle.mjs";
+import { releasePackageUrl } from "../../src/identity.js";
 import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
+
+const execFileAsync = promisify(execFile);
 
 const readJson = async (path: string): Promise<unknown> =>
   JSON.parse(await readFile(path, "utf8")) as unknown;
 
+const packageVersion = async (): Promise<string> =>
+  ((await readJson("package.json")) as { version: string }).version;
+
 const pluginManifests = [
   ".claude-plugin/plugin.json",
   ".codex-plugin/plugin.json",
+  ".cursor-plugin/plugin.json",
 ] as const;
-const pluginServerConfig = ".codex-plugin/mcp.json";
-const cursorPluginManifest = ".cursor-plugin/plugin.json";
-const cursorPluginServer = "mcp.json";
+const codexServer = ".codex-plugin/mcp.json";
+const serverDeclarations = [
+  ".claude-plugin/plugin.json",
+  codexServer,
+  "mcp.json",
+] as const;
+const cursorSkill = ".cursor-plugin/skills/reverse-engineer-anything/SKILL.md";
+const pinnedServer = (version: string) => ({
+  mcpServers: {
+    magnt: { command: "npx", args: ["-y", releasePackageUrl(version), "mcp"] },
+  },
+});
 
 describe("release configuration", () => {
   it("keeps doctor and setup runtime support aligned with package engines", async () => {
@@ -30,339 +43,114 @@ describe("release configuration", () => {
     });
   });
 
-  it("keeps the release baseline, lockfile, and changelog aligned with the package version", async () => {
-    const packageJson = (await readJson("package.json")) as {
-      version: string;
-    };
-    expect(await readJson(".release-please-manifest.json")).toEqual({
-      ".": packageJson.version,
-    });
+  it("keeps the lockfile and changelog aligned with the package version", async () => {
+    const version = await packageVersion();
     expect(await readJson("package-lock.json")).toMatchObject({
-      version: packageJson.version,
-      packages: { "": { version: packageJson.version } },
+      version,
+      packages: { "": { version } },
     });
     const changelog = await readFile("CHANGELOG.md", "utf8");
-    expect(/^## \[([^\]]+)\]/mu.exec(changelog)?.[1]).toBe(packageJson.version);
+    expect(/^## (\S+)/mu.exec(changelog)?.[1]).toBe(version);
   });
 
-  it("keeps the npm package and MCP Registry metadata aligned", async () => {
-    const packageJson = (await readJson("package.json")) as {
-      name: string;
-      version: string;
-      mcpName: string;
-    };
-    const serverJson = (await readJson("server.json")) as {
-      name: string;
-      version: string;
-      packages: Array<{
-        registryType: string;
-        registryBaseUrl: string;
-        identifier: string;
-        version: string;
-        runtimeHint: string;
-        transport: { type: string };
-        packageArguments: Array<{ type: string; value: string }>;
-      }>;
-    };
+  it("prints only the requested version's release notes", async () => {
+    const notes = async (version: string) =>
+      (
+        await execFileAsync(process.execPath, [
+          "scripts/release-changelog.mjs",
+          version,
+        ])
+      ).stdout;
+    const current = await notes(await packageVersion());
+    expect(current.trim()).not.toBe("");
+    expect(current).not.toMatch(/^## /mu);
+    await expect(notes("0.0.0-missing")).rejects.toThrow(
+      'CHANGELOG.md has no "## 0.0.0-missing" section',
+    );
+  });
 
-    expect(packageJson).toMatchObject({
-      name: "magnt",
-      mcpName: "io.github.heldworld/magnt",
+  it("publishes only the qualified package under the versioned tag", async () => {
+    const workflow = parse(
+      await readFile(".github/workflows/release.yml", "utf8"),
+    ) as {
+      on: unknown;
+      jobs: Record<
+        string,
+        { needs?: string | string[]; permissions: unknown; steps?: unknown }
+      >;
+    };
+    expect(workflow.on).toEqual({ workflow_dispatch: null });
+    expect(workflow.jobs["rehearsal"]?.needs).toBe("qualification");
+    expect(workflow.jobs["publish"]).toMatchObject({
+      needs: ["version", "rehearsal"],
+      permissions: { contents: "write" },
     });
-    expect(serverJson).toMatchObject({
-      name: packageJson.mcpName,
-      version: packageJson.version,
-      packages: [
-        {
-          registryType: "npm",
-          registryBaseUrl: "https://registry.npmjs.org",
-          identifier: packageJson.name,
-          version: packageJson.version,
-          runtimeHint: "npx",
-          transport: { type: "stdio" },
-          packageArguments: [{ type: "positional", value: "mcp" }],
-        },
-      ],
-    });
+    for (const [name, job] of Object.entries(workflow.jobs))
+      if (name !== "publish")
+        expect(job.permissions).toMatchObject({ contents: "read" });
+    const publish = JSON.stringify(workflow.jobs["publish"]?.steps);
+    expect(publish).toContain("sha256sum --check");
+    expect(publish).toContain("magnt.tgz");
+    expect(publish).not.toContain("npm publish");
   });
 });
 
 describe("plugin manifests", () => {
-  it("distributes both plugins with generated canonical skills from the exact npm release", async () => {
-    const pkg = (await readJson("package.json")) as {
-      version: string;
-      files: string[];
-    };
+  it("packages the plugin files", async () => {
+    const pkg = (await readJson("package.json")) as { files: string[] };
     expect(pkg.files).toEqual(
       expect.arrayContaining([
         ...pluginManifests,
-        pluginServerConfig,
-        cursorPluginManifest,
+        codexServer,
         ".cursor-plugin/skills",
-        cursorPluginServer,
+        "mcp.json",
         "skills",
       ]),
     );
-    for (const path of pluginManifests)
-      expect(await readJson(path)).toMatchObject({ skills: "./skills" });
-    for (const path of [
-      ".claude-plugin/marketplace.json",
-      ".agents/plugins/marketplace.json",
-    ])
-      expect(await readJson(path)).toMatchObject({
-        plugins: [
-          {
-            source: {
-              source: "npm",
-              package: "magnt",
-              version: pkg.version,
-            },
-          },
-        ],
-      });
   });
 
-  it.each(pluginManifests)(
-    "pins the plugin manifest %s and Codex's server config path",
-    async (path) => {
-      const packageJson = (await readJson("package.json")) as {
-        name: string;
-        version: string;
-      };
-
-      expect(await readJson(path)).toMatchObject({
-        version: packageJson.version,
-        ...(path.startsWith(".codex")
-          ? { mcpServers: `./${pluginServerConfig}` }
-          : {}),
-      });
-    },
-  );
-});
-
-describe("Cursor Marketplace release pin", () => {
-  it("pins the server to the npm release without an inline MCP override", async () => {
-    const packageJson = (await readJson("package.json")) as { version: string };
-    expect(await readJson(cursorPluginManifest)).toMatchObject({
-      version: packageJson.version,
-      skills: ".cursor-plugin/skills",
-      logo: "assets/magnt-plugin.png",
-    });
-    expect(await readJson(cursorPluginServer)).toEqual({
-      mcpServers: {
-        magnt: {
-          command: "npx",
-          args: ["-y", `magnt@${packageJson.version}`, "mcp"],
-        },
-      },
-    });
-    expect(await readJson(cursorPluginManifest)).not.toHaveProperty(
-      "mcpServers",
-    );
-  });
-});
-
-it("advances the version exposed in metadata, installation examples, and plugin launches", async () => {
-  const packageJson = (await readJson("package.json")) as {
-    version: string;
-  };
-  const currentVersion = Version.parse(packageJson.version);
-  const nextVersion = `${currentVersion.major}.${currentVersion.minor + 1}.0`;
-  const version = Version.parse(nextVersion);
-  const config = (await readJson("release-please-config.json")) as {
-    versioning: string;
-    packages: {
-      ".": {
-        "extra-files": Array<{
-          type: string;
-          path: string;
-          jsonpath?: string;
-        }>;
-      };
-    };
-  };
-  expect(config.versioning).toBe("always-bump-minor");
-  const updated = new Map<string, string>();
-
-  for (const extraFile of config.packages["."]["extra-files"]) {
-    const updater =
-      extraFile.type === "generic"
-        ? new Generic({ version })
-        : extraFile.type === "json" && extraFile.jsonpath !== undefined
-          ? new GenericJson(extraFile.jsonpath, version)
-          : undefined;
-    if (updater === undefined) continue;
-    const content =
-      updated.get(extraFile.path) ?? (await readFile(extraFile.path, "utf8"));
-    updated.set(extraFile.path, updater.updateContent(content));
-  }
-
-  const cursorSkill =
-    ".cursor-plugin/skills/reverse-engineer-anything/SKILL.md";
-  const cursorBefore = await readFile(cursorSkill, "utf8");
-  const cursorAfter = updated.get(cursorSkill);
-  expect(cursorAfter).toBeDefined();
-  const pins = (text: string) =>
-    [...text.matchAll(/magnt@(\d+\.\d+\.\d+(?:-[\w.-]+)?)/gu)].map(
-      (match) => match[1],
-    );
-  expect(pins(cursorBefore)).toEqual([
-    packageJson.version,
-    packageJson.version,
-  ]);
-  expect(pins(cursorAfter ?? "")).toEqual([nextVersion, nextVersion]);
-  expect(cursorAfter).toContain("magnt@latest setup");
-  const unrelated = "\nNode 24.22.1 is an independent prerequisite.\n";
-  expect(new Generic({ version }).updateContent(cursorBefore + unrelated)).toBe(
-    cursorAfter + unrelated,
-  );
-  const cursorRoot = await createTestTempDirectory("rea-cursor-release-pin-");
-  const cursorSource = join(
-    cursorRoot,
-    ".agents/skills/reverse-engineer-anything",
-  );
-  await mkdir(cursorSource, { recursive: true });
-  await writeFile(
-    join(cursorRoot, "package.json"),
-    JSON.stringify({ name: "magnt", version: nextVersion }),
-  );
-  await writeFile(
-    join(cursorSource, "SKILL.md"),
-    await readFile(".agents/skills/reverse-engineer-anything/SKILL.md", "utf8"),
-  );
-  await syncCursorPluginSkill({ root: cursorRoot, check: false });
-  expect(await readFile(join(cursorRoot, cursorSkill), "utf8")).toBe(
-    cursorAfter,
-  );
-
-  const installation = "docs/getting-started/installation.md";
-  const installationBefore = await readFile(installation, "utf8");
-  const installationAfter = updated.get(installation) ?? "";
-  for (const example of [
-    /npx -y magnt@(\S+) doctor --provider ghidra --json/gu,
-    /"command":\s*"npx",\s*"args":\s*\["-y",\s*"magnt@([^"]+)",\s*"mcp"\]/gu,
-  ]) {
-    expect(
-      [...installationBefore.matchAll(example)].map((match) => match[1]),
-    ).toEqual([packageJson.version]);
-    expect(
-      [...installationAfter.matchAll(example)].map((match) => match[1]),
-    ).toEqual([nextVersion]);
-  }
-  for (const [content, pin] of [
-    [installationBefore, packageJson.version],
-    [installationAfter, nextVersion],
-  ] as const) {
-    for (const [block] of content.matchAll(
-      /<!-- x-release-please-start-version -->[\s\S]*?<!-- x-release-please-end -->/gu,
-    ))
-      expect(new Set(block.match(/magnt@[^\s"`]+/gu))).toEqual(
-        new Set([`magnt@${pin}`]),
-      );
-  }
-  const actionsExample = updated.get(
-    "examples/github-actions/magnt-analysis.yml",
-  );
-  expect(parse(actionsExample ?? "")).toMatchObject({
-    jobs: {
-      analyze: {
-        steps: expect.arrayContaining([
-          expect.objectContaining({
-            name: "Install pinned magnt",
-            run: expect.stringContaining(`--save-exact magnt@${nextVersion}`),
-          }),
-        ]),
-      },
-    },
-  });
-
-  expect(updated.get("src/generatedPackageMetadata.ts")).toContain(
-    `version: "${nextVersion}"`,
-  );
-  const updatedJson = (path: string): unknown =>
-    JSON.parse(updated.get(path) ?? "null") as unknown;
-  expect(updatedJson("server.json")).toMatchObject({
-    version: nextVersion,
-    packages: [{ identifier: "magnt", version: nextVersion }],
-  });
-  expect(updatedJson(".claude-plugin/plugin.json")).toMatchObject({
-    version: nextVersion,
-    mcpServers: {
-      magnt: {
-        args: [
-          "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-mcp-launcher.mjs",
-          nextVersion,
-        ],
-      },
-    },
-  });
-  expect(updatedJson(".codex-plugin/plugin.json")).toMatchObject({
-    version: nextVersion,
-  });
-  expect(updatedJson(pluginServerConfig)).toMatchObject({
-    mcpServers: {
-      magnt: {
-        args: ["./scripts/plugin-mcp-launcher.mjs", nextVersion],
-      },
-    },
-  });
-  expect(updatedJson(cursorPluginManifest)).toMatchObject({
-    version: nextVersion,
-    skills: ".cursor-plugin/skills",
-  });
-  expect(updatedJson(cursorPluginServer)).toMatchObject({
-    mcpServers: {
-      magnt: {
-        command: "npx",
-        args: ["-y", `magnt@${nextVersion}`, "mcp"],
-      },
-    },
-  });
-  for (const path of [
+  it.each([
     ".claude-plugin/marketplace.json",
     ".agents/plugins/marketplace.json",
-  ])
-    expect(updatedJson(path)).toMatchObject({
+  ])("installs the plugin in %s from this repository", async (path) => {
+    expect(await readJson(path)).toMatchObject({
       plugins: [
         {
           source: {
-            source: "npm",
-            package: "magnt",
-            version: nextVersion,
+            source: "url",
+            url: "https://github.com/heldworld/rea.git",
           },
         },
       ],
     });
-});
+  });
 
-describe("plugin release pins", () => {
-  it("pins the plugin server launch from the shared MCP declaration", async () => {
-    const packageJson = (await readJson("package.json")) as {
-      version: string;
-    };
-
-    expect(await readJson(pluginServerConfig)).toMatchObject({
-      mcpServers: {
-        magnt: {
-          command: "node",
-          args: ["./scripts/plugin-mcp-launcher.mjs", packageJson.version],
-          cwd: ".",
-        },
-      },
+  it("ships the committed skill, whose commands are pinned to the release", async () => {
+    const version = await packageVersion();
+    for (const path of [
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+    ])
+      expect(await readJson(path)).toMatchObject({
+        version,
+        skills: "./.cursor-plugin/skills",
+      });
+    expect(await readJson(".codex-plugin/plugin.json")).toMatchObject({
+      mcpServers: `./${codexServer}`,
     });
+    expect(await readFile(cursorSkill, "utf8")).toContain(
+      `npx -y ${releasePackageUrl(version)}`,
+    );
   });
 
-  it.each([
-    ...pluginManifests,
-    pluginServerConfig,
-    cursorPluginManifest,
-    cursorPluginServer,
-  ])("stores %s in the form Release Please rewrites it to", async (path) => {
-    const content = await readFile(path, "utf8");
-
-    expect(content).toBe(`${JSON.stringify(JSON.parse(content), null, 2)}
-`);
-  });
+  it.each(serverDeclarations)(
+    "starts the pinned release from %s",
+    async (path) => {
+      expect(await readJson(path)).toMatchObject(
+        pinnedServer(await packageVersion()),
+      );
+    },
+  );
 
   it("declares the interface fields Codex plugin validation requires", async () => {
     const manifest = (await readJson(".codex-plugin/plugin.json")) as {
@@ -390,13 +178,63 @@ describe("plugin release pins", () => {
     );
   });
 
-  it("carries the owned Codex startup timeout in the companion server entry", async () => {
-    expect(await readJson(pluginServerConfig)).toMatchObject({
-      mcpServers: {
-        magnt: {
-          startup_timeout_sec: MCP_STARTUP_POLICY.clientStartupTimeoutMs / 1000,
-        },
-      },
+  it("allows Codex time to download the release on the first start", async () => {
+    expect(await readJson(codexServer)).toMatchObject({
+      mcpServers: { magnt: { startup_timeout_sec: 120 } },
     });
   });
+});
+
+it("moves every release pin to the new version", async () => {
+  const root = await createTestTempDirectory("magnt-set-version-");
+  const files = [
+    "package.json",
+    "package-lock.json",
+    ".nvmrc",
+    "scripts",
+    "src",
+    ".agents",
+    ".claude-plugin",
+    ".codex-plugin",
+    ".cursor-plugin",
+    "mcp.json",
+    "docs/getting-started/installation.md",
+    "examples/github-actions/magnt-analysis.yml",
+    "website/public/get-started/index.html",
+  ];
+  for (const path of files) {
+    await mkdir(dirname(join(root, path)), { recursive: true });
+    await cp(path, join(root, path), { recursive: true });
+  }
+  await symlink(
+    resolve("node_modules"),
+    join(root, "node_modules"),
+    "junction",
+  );
+  const previous = await packageVersion();
+  const next = "99.1.0-rc.1";
+  await execFileAsync(
+    process.execPath,
+    [join(root, "scripts/set-version.mjs"), next],
+    { cwd: root },
+  );
+  const updated = (path: string) => readFile(join(root, path), "utf8");
+  for (const path of [
+    ...serverDeclarations,
+    cursorSkill,
+    "docs/getting-started/installation.md",
+    "examples/github-actions/magnt-analysis.yml",
+    "website/public/get-started/index.html",
+  ]) {
+    const content = await updated(path);
+    expect(content, path).toContain(releasePackageUrl(next));
+    expect(content, path).not.toContain(releasePackageUrl(previous));
+  }
+  for (const path of ["package.json", ...pluginManifests])
+    expect(JSON.parse(await updated(path)), path).toMatchObject({
+      version: next,
+    });
+  expect(await updated("src/generatedPackageMetadata.ts")).toContain(
+    `version: "${next}"`,
+  );
 });

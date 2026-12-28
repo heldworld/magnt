@@ -7,9 +7,8 @@
     {
       "name": "magnt",
       "source": {
-        "source": "npm",
-        "package": "magnt",
-        "version": "7.1.0"
+        "source": "url",
+        "url": "https://github.com/heldworld/rea.git"
       },
       "policy": {
         "installation": "AVAILABLE",

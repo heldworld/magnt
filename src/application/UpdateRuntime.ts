@@ -139,6 +139,7 @@ export const systemUpdateHost = (
 ): UpdateHost => {
   const resources = new ArtifactResourceScope();
   const commands = new UpdateCommandRunner();
+  const releases = releasesUrl(environment);
   const requireOutput = async (command: readonly string[]): Promise<string> => {
     const result = await commands.runProbe(command, environment);
     if (!result.ok) throw new Error(result.error.detail);
@@ -166,11 +167,12 @@ export const systemUpdateHost = (
         })
       );
     },
-    latestVersion: () => latestReleaseVersion(releasesUrl(environment)),
+    releasesUrl: releases,
+    latestVersion: () => latestReleaseVersion(releases),
     installVersion: async (installation, version, output) => {
       const context = packageManagerContext(installation, environment);
       const result = await commands.runInstall(
-        updateInstallCommand(installation, version),
+        updateInstallCommand(installation, version, releases),
         context.environment,
         output,
         context.workingDirectory,

@@ -1,12 +1,12 @@
 # magnt limit inventory
 
-Audit for [#9881](https://github.com/morluto/rea/issues/9881). Counts below are
+Audit for #9881. Counts below are
 from this revision. The inventory includes numeric `MAGNT_` launch limits and
 the fixed reconnect control generated into the Hopper bridge.
 `scripts/verify/magnt-numeric-limits.mjs` checks recognized TypeScript source
 reads (tests excluded) against the environment seeds of
-[`ANALYSIS_SETTINGS`](https://github.com/morluto/rea/blob/main/src/domain/analysisSettingDefinitions.ts) or an
-exception in [`numericLimitRegistry.ts`](https://github.com/morluto/rea/blob/main/src/domain/numericLimitRegistry.ts)
+[`ANALYSIS_SETTINGS`](https://github.com/heldworld/rea/blob/main/src/domain/analysisSettingDefinitions.ts) or an
+exception in [`numericLimitRegistry.ts`](https://github.com/heldworld/rea/blob/main/src/domain/numericLimitRegistry.ts)
 with a reason. Static syntax recognition cannot prove arbitrary dynamic reads
 or how often a function executes.
 
@@ -261,7 +261,7 @@ normalized view has the same kind of per-call allowances,
 Refusals that still name a per-call control only in prose are counted by
 `scripts/verify/fixed-ceilings.mjs` against
 `scripts/verify/untyped-budget-refusal-baseline.json` and tracked in
-[#14234](https://github.com/morluto/rea/issues/14234).
+#14234.
 
 Additional `inspect_il2cpp_metadata` per-call parameters (heap-bound allowances keep their existing ceilings):
 
@@ -279,10 +279,10 @@ Fixed ceilings are listed with their class and reason in
 `scripts/verify/fixed-ceilings.mjs`; see
 [keep a fixed ceiling honest](limits-and-recovery.md#keep-a-fixed-ceiling-honest).
 Entries classed `pending` are resource limits awaiting a control, tracked in
-[#14235](https://github.com/morluto/rea/issues/14235) (native readers,
+#14235 (native readers,
 including IL2CPP's remaining allowances),
-[#14236](https://github.com/morluto/rea/issues/14236) (archive and container
-readers) and [#14237](https://github.com/morluto/rea/issues/14237) (producer
+#14236 (archive and container
+readers) and #14237 (producer
 output and capture).
 
 Additional `inspect_gpu_code_objects` per-call parameters (heap-bound allowances keep their existing ceilings):

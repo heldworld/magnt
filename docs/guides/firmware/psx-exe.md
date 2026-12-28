@@ -115,7 +115,7 @@ at `text.address` and start at `initial_pc` if the instruction is present.
 Set GP to `initial_gp` when it is non-zero. magnt's `raw-binary` does not admit MIPS,
 and the MIPS Ghidra lane admits ELF images, so magnt does not disassemble
 this image. First-party PS1 analysis is discussed in
-[#4138](https://github.com/morluto/rea/issues/4138).
+#4138.
 
 ## Verification scope
 

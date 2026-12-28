@@ -258,7 +258,7 @@ export class ErrorEvidenceTransport extends ForwardingTransport {
         message.id,
         name,
         this.outputPresentation === undefined
-          ? message.params._meta?.["rea.tools/known-metadata"]
+          ? message.params._meta?.["io.github.heldworld/known-metadata"]
           : undefined,
         message.params["arguments"],
       );

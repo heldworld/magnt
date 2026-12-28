@@ -63,7 +63,7 @@ describe("readReferenceSource entries", () => {
       "nested",
       "nested/b.js",
       "z.js",
-      "rea",
+      "",
       "𐀀",
     ]);
     expect(result.value.bytesRead).toBe(5);

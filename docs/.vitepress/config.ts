@@ -82,7 +82,7 @@ export default defineConfig({
       { text: "Get started", link: "/installation" },
       { text: "Documentation", link: "/documentation" },
       { text: "Reference", link: "/mcp-contracts" },
-      { text: "Issues", link: "https://github.com/morluto/rea/issues" },
+      { text: "Issues", link: "https://github.com/heldworld/rea/issues" },
     ],
     sidebar: [
       {
@@ -99,12 +99,9 @@ export default defineConfig({
       })),
     ],
     search: { provider: "local" },
-    socialLinks: [
-      { icon: "github", link: "https://github.com/morluto/rea" },
-      { icon: "discord", link: "https://discord.gg/GkcryMnJDM" },
-    ],
+    socialLinks: [{ icon: "github", link: "https://github.com/heldworld/rea" }],
     editLink: {
-      pattern: "https://github.com/morluto/rea/edit/main/docs/:path",
+      pattern: "https://github.com/heldworld/rea/edit/main/docs/:path",
     },
     footer: {
       message: "Released under the MIT License.",

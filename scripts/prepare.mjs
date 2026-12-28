@@ -21,12 +21,6 @@ const sourceDependencyIsAvailable = async (path) => {
   }
 };
 
-if (await sourceDependencyIsAvailable("release-please/package.json")) {
-  const { applyReleasePleasePatch } =
-    await import("./lib/release-proposal.mjs");
-  await applyReleasePleasePatch();
-}
-
 if (
   process.env.HUSKY !== "0" &&
   (await sourceDependencyIsAvailable("husky/index.js"))

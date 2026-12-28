@@ -49,9 +49,7 @@ jobs:
     timeout-minutes: 5
     env:
       CI_FULL: >-
-        ${{ inputs.source_sha != '' || contains(github.event.pull_request.labels.*.name, 'ci:full') ||
-        (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
-        startsWith(github.event.pull_request.head.ref, format('release-please--branches--{0}--', github.event.pull_request.base.ref))) }}
+        ${{ inputs.source_sha != '' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
       PR_CLASSIFIER_INPUTS: |
         /*
         !/*/
@@ -1326,7 +1324,6 @@ jobs:
           src/process/capture/FilesystemSnapshot.test.ts
           tests/process-global/filesystemSnapshotFallbackCancellation.test.ts
           tests/boundary/filesystem/typescriptCompiler.test.ts
-          tests/boundary/filesystem/releaseProposal.test.ts
           tests/acceptance/byteEntropyWindowsIdentity.test.ts
           tests/acceptance/windowsProcessModulePathsCli.test.ts
           tests/boundary/filesystem/binaryTarget.test.ts

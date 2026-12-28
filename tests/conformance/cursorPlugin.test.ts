@@ -12,6 +12,15 @@ import {
 import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
 
 const repositoryRoot = process.cwd();
+const releases = "https://github.com/heldworld/rea/releases";
+const latest = `${releases}/latest/download/magnt.tgz`;
+const pinned = (version: string) =>
+  `${releases}/download/magnt-${version}/magnt.tgz`;
+const packageJson = (version: string) => ({
+  name: "magnt",
+  version,
+  repository: { type: "git", url: "git+https://github.com/heldworld/rea.git" },
+});
 
 const authoredSkill = async (
   root: string,
@@ -19,7 +28,7 @@ const authoredSkill = async (
 ) => {
   await writeFile(
     join(root, "package.json"),
-    JSON.stringify({ name: "magnt", version: "9.9.9" }),
+    JSON.stringify(packageJson("9.9.9")),
   );
   for (const [path, content] of Object.entries(files)) {
     const target = join(root, ".agents/skills/reverse-engineer-anything", path);
@@ -28,14 +37,14 @@ const authoredSkill = async (
   }
 };
 
-describe("Cursor Marketplace plugin", () => {
-  it("ships the skill and the pinned npm server from the package version", async () => {
+describe("Cursor plugin", () => {
+  it("ships the skill and the server of the pinned release", async () => {
     const inspected = await inspectCursorPluginBundle(repositoryRoot);
     expect(inspected.issues).toEqual([]);
     expect(inspected.packageVersion).toBe(inspected.manifest.version);
     expect(inspected.mcp.mcpServers.magnt).toEqual({
       command: "npx",
-      args: ["-y", `magnt@${inspected.packageVersion}`, "mcp"],
+      args: ["-y", pinned(inspected.packageVersion), "mcp"],
     });
   });
 
@@ -45,7 +54,7 @@ describe("Cursor Marketplace plugin", () => {
     ).resolves.toBeUndefined();
   });
 
-  it("pins each analysis occurrence independently of setup wording", async () => {
+  it("pins one-off commands but leaves installation on the latest release", async () => {
     const root = await createTestTempDirectory("rea-cursor-plugin-pin-");
     await authoredSkill(root, {
       "SKILL.md": [
@@ -54,11 +63,10 @@ describe("Cursor Marketplace plugin", () => {
         "description: Use magnt",
         "---",
         "",
-        "Run `npx magnt@latest setup` to update.",
-        "For setup notes, use `npx -y magnt@latest analyze-javascript-application setup --json`.",
-        "Run `npx magnt@latest setup`; then `npx magnt@latest inspect-artifact setup.bin`.",
-        "Use `npx -y magnt@latest` when no CLI is installed.",
-        "Keep other-package@latest and not-magnt@latest unrelated.",
+        `Run \`npm install --global ${latest}\` to install.`,
+        `Run \`npx -y ${latest} inspect-artifact setup.bin\`.`,
+        `Use \`npx -y ${latest}\` when no CLI is installed.`,
+        "Keep https://example.org/latest/download/magnt.tgz unrelated.",
         "",
       ].join("\n"),
     });
@@ -67,14 +75,12 @@ describe("Cursor Marketplace plugin", () => {
       join(root, ".cursor-plugin/skills/reverse-engineer-anything/SKILL.md"),
       "utf8",
     );
-    expect(shipped.match(/magnt@latest setup/gu)).toHaveLength(2);
+    expect(shipped).toContain(`npm install --global ${latest}\``);
     expect(shipped).toContain(
-      "magnt@9.9.9 analyze-javascript-application setup",
+      `npx -y ${pinned("9.9.9")} inspect-artifact setup.bin`,
     );
-    expect(shipped).toContain("magnt@9.9.9 inspect-artifact setup.bin");
-    expect(shipped).toContain("npx -y magnt@9.9.9`");
-    expect(shipped).toContain("other-package@latest");
-    expect(shipped).toContain("not-magnt@latest");
+    expect(shipped).toContain(`npx -y ${pinned("9.9.9")}\` when`);
+    expect(shipped).toContain("https://example.org/latest/download/magnt.tgz");
     await expect(
       syncCursorPluginSkill({ root, check: true }),
     ).resolves.toBeUndefined();
@@ -101,8 +107,8 @@ describe("Cursor Marketplace plugin", () => {
         name: "magnt",
         version: "6.8.0",
         description: "Reverse engineer anything",
-        author: { name: "morluto" },
-        repository: "https://github.com/morluto/rea",
+        author: { name: "heldworld" },
+        repository: "https://github.com/heldworld/rea",
         license: "MIT",
         keywords: ["magnt"],
         skills: ".cursor-plugin/skills",
@@ -112,11 +118,11 @@ describe("Cursor Marketplace plugin", () => {
         mcpServers: {
           magnt: {
             command: "npx",
-            args: ["-y", "magnt@6.8.0", "mcp"],
+            args: ["-y", pinned("6.8.0"), "mcp"],
           },
         },
       },
-      packageVersion: "6.8.0",
+      packageJson: packageJson("6.8.0"),
       logoExists: true,
       skillNames: ["reverse-engineer-anything"],
       skillFrontmatter: {
@@ -128,14 +134,13 @@ describe("Cursor Marketplace plugin", () => {
     expect(
       cursorPluginBundleIssues({
         ...aligned,
-        skillContent:
-          "Setup notes: npx magnt@latest inspect-artifact setup.bin",
+        skillContent: `Setup notes: npx -y ${latest} inspect-artifact setup.bin`,
       }).map(({ field }) => field),
     ).toEqual(["skill.specifier"]);
     expect(
       cursorPluginBundleIssues({
         ...aligned,
-        skillContent: "npx magnt@latest setup; other-package@latest",
+        skillContent: `npm install --global ${latest}; other-package@latest`,
       }),
     ).toEqual([]);
 

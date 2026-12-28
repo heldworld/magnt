@@ -28,6 +28,7 @@ export type UpdateInstallation = NpmInstallation | BunInstallation;
 export type UpdateOutput = "human" | "structured";
 
 export interface UpdateHost {
+  readonly releasesUrl?: string;
   installation(): Promise<
     UpdateInstallation | { readonly manager: "nix" } | undefined
   >;
@@ -88,8 +89,9 @@ export const GLOBAL_NPM_OPTIONS = ["--global", "--workspaces=false"] as const;
 export const updateInstallCommand = (
   installation: UpdateInstallation,
   version: string,
+  releases?: string,
 ): readonly string[] => {
-  const release = releasePackageUrl(version);
+  const release = releasePackageUrl(version, releases);
   const manager = installation.manager;
   switch (manager) {
     case "npm":
@@ -257,7 +259,11 @@ const runUpdateWorkflow = async (
     latestVersion: targetVersion,
     installedVersion: verified.value,
     installMethod: installation.manager,
-    command: updateInstallCommand(installation, targetVersion),
+    command: updateInstallCommand(
+      installation,
+      targetVersion,
+      host.releasesUrl,
+    ),
     maintenance,
     optionalProviderReadiness,
     remediation: `${

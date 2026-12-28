@@ -2,7 +2,7 @@
 
 This lane extends native ELF analysis for `EM_RISCV` targets. It does not
 execute RISC-V code, emulate a boot sequence, or rehost firmware. It addresses
-[#2063](https://github.com/morluto/rea/issues/2063) and follows the same
+#2063 and follows the same
 lane shape as [generic MIPS support](ghidra-mips.md).
 
 ## Admission boundary
@@ -163,7 +163,7 @@ alongside their lane ids; those fields are persisted in sessions, snapshots, and
 Evidence once released. Any future change to a policy derivation must ship under
 a new policy id (for example `ilp32-prototype-v2`) so that only that lane's
 snapshots are invalidated. The design rationale and alternatives considered for
-these policies are recorded in [#7477](https://github.com/morluto/rea/issues/7477).
+these policies are recorded in #7477.
 
 ### ilp32
 
@@ -463,8 +463,8 @@ Use the [supported Ghidra and JDK range](../getting-started/installation.md#ghid
 On macOS the official release zip ships no host decompiler binary, so
 `Decompiler/os/<platform>/decompile` and `sleigh` must come from your own build;
 see that page and
-[#7018](https://github.com/morluto/rea/issues/7018) /
-[#7019](https://github.com/morluto/rea/issues/7019).
+#7018 /
+#7019.
 
 Run `npm run verify:ghidra:riscv` with that installation and a RISC-V-capable
 Clang, LLD, LLVM readelf and LLVM objdump. The verifier acquires no tools and

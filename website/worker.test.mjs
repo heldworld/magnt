@@ -15,7 +15,7 @@ function assets({ markdownStatus = 200, htmlType = "text/html" } = {}) {
         const headers = {
           "Content-Type": markdown ? "text/plain" : htmlType,
           ETag: markdown ? '"markdown"' : '"html"',
-          Link: '<https://rea.tools/.well-known/ard.json>; rel="ard"',
+          Link: '<https://example.org/.well-known/ard.json>; rel="ard"',
         };
         const status =
           request.headers.get("If-None-Match") === headers.ETag
@@ -39,7 +39,7 @@ function assets({ markdownStatus = 200, htmlType = "text/html" } = {}) {
 
 const fetchAsset = (path, init, assetOptions) =>
   worker.fetch(
-    new Request(`https://rea.tools${path}`, init),
+    new Request(`https://example.org${path}`, init),
     assets(assetOptions),
   );
 
@@ -179,7 +179,9 @@ await test("an HTML fallback for the sidecar is not Markdown", async () => {
           })
         : fetch(request);
     const response = await worker.fetch(
-      new Request("https://rea.tools/guide/", { headers: { Accept: accept } }),
+      new Request("https://example.org/guide/", {
+        headers: { Accept: accept },
+      }),
       env,
     );
     assert.equal(await response.text(), "<h1>Guide</h1>");
@@ -198,7 +200,7 @@ await test("bodyless sidecars keep the guide", async () => {
           ? new Response(null, { status })
           : fetch(request);
       const init = { headers: { Accept: accept } };
-      const request = new Request("https://rea.tools/guide/", init);
+      const request = new Request("https://example.org/guide/", init);
       const response = await worker.fetch(request, env);
       assert.equal(response.status, 200);
       assert.equal(await response.text(), "<h1>Guide</h1>");
@@ -245,7 +247,7 @@ await test("methods other than GET and HEAD skip Markdown negotiation", async ()
       },
     };
     const response = await worker.fetch(
-      new Request("https://rea.tools/guide/", {
+      new Request("https://example.org/guide/", {
         method,
         body: "payload",
         headers: {
@@ -273,7 +275,7 @@ await test("non-page downloads use one conditional fetch", async () => {
       calls.push(request);
       return fetch(request);
     };
-    const request = new Request("https://rea.tools/assets/demo.zip?v=1", {
+    const request = new Request("https://example.org/assets/demo.zip?v=1", {
       method,
       headers: {
         Accept: "text/markdown",
@@ -492,7 +494,7 @@ await test("conditional sidecar responses require an actual Markdown asset", asy
         return new Response(null, { status });
       };
       const response = await worker.fetch(
-        new Request("https://rea.tools/guide/", {
+        new Request("https://example.org/guide/", {
           headers: { Accept: "text/markdown", ...condition },
         }),
         env,
@@ -523,7 +525,7 @@ await test("temporary sidecar failures keep HTML cache entries scoped to Accept"
       return response;
     };
     const response = await worker.fetch(
-      new Request("https://rea.tools/guide/", {
+      new Request("https://example.org/guide/", {
         headers: { Accept: "text/html" },
       }),
       env,
@@ -554,7 +556,7 @@ await test("a failed Markdown lookup preserves the page and its validators", asy
     const headers = new Headers({ Accept: accept });
     if (validator) headers.set("If-None-Match", validator);
     const response = await worker.fetch(
-      new Request("https://rea.tools/guide/", { method, headers }),
+      new Request("https://example.org/guide/", { method, headers }),
       env,
     );
     assert.deepEqual(warn.mock.calls.at(-1).arguments, [
@@ -589,7 +591,7 @@ await test("a failed Markdown metadata probe releases the conditional response",
     return candidate;
   };
   const response = await worker.fetch(
-    new Request("https://rea.tools/guide/", {
+    new Request("https://example.org/guide/", {
       headers: { Accept: "text/markdown", "If-Match": '"html"' },
     }),
     env,
@@ -609,7 +611,7 @@ await test("a failed page fetch still propagates the original error", async () =
     },
   };
   await assert.rejects(
-    worker.fetch(new Request("https://rea.tools/guide/"), env),
+    worker.fetch(new Request("https://example.org/guide/"), env),
     (error) => error === failure,
   );
 });
@@ -639,7 +641,7 @@ await test("multipart page ranges vary by representation", async () => {
     });
   };
   const markdown = await worker.fetch(
-    new Request("https://rea.tools/guide/", {
+    new Request("https://example.org/guide/", {
       headers: { Accept: "text/markdown", Range: "bytes=0-0,3-4" },
     }),
     env,
@@ -648,7 +650,7 @@ await test("multipart page ranges vary by representation", async () => {
   assert.equal(markdown.headers.get("Vary"), "Accept");
   for (const path of ["/guide/", "/guide.html", "/image.png"]) {
     const response = await worker.fetch(
-      new Request("https://rea.tools" + path, {
+      new Request("https://example.org" + path, {
         headers: { Accept: "text/html", Range: "bytes=0-0,3-4" },
       }),
       env,
@@ -692,7 +694,7 @@ await test("multipart Markdown ranges retain their boundary and verify the sidec
       });
     };
     const response = await worker.fetch(
-      new Request("https://rea.tools/guide/", {
+      new Request("https://example.org/guide/", {
         headers: { Accept: "text/markdown", Range: "bytes=0-0,2-3" },
       }),
       env,
@@ -729,7 +731,7 @@ await test("a failed discard cannot replace the selected representation", async 
       );
     };
     const response = await worker.fetch(
-      new Request("https://rea.tools/guide/", {
+      new Request("https://example.org/guide/", {
         headers: { Accept: accept },
       }),
       env,
@@ -788,7 +790,7 @@ await test("HTML precondition and range errors vary with the requested represent
     };
     const request = (accept) =>
       worker.fetch(
-        new Request("https://rea.tools/guide/", {
+        new Request("https://example.org/guide/", {
           headers: { Accept: accept, ...condition },
         }),
         env,

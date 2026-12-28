@@ -16,12 +16,12 @@ as the magnt MCP server that started it, or until it is closed. Capturing the
 app, exporting its bundle and witnessing the task on such a computer are in
 [Building and witnessing an environment](desktop-build-witness.md), and magnt's
 skill for doing all of it from a request is
-[desktop builds](https://github.com/morluto/rea/blob/main/.agents/skills/reverse-engineer-anything/references/desktop-build.md).
+[desktop builds](https://github.com/heldworld/rea/blob/main/.agents/skills/reverse-engineer-anything/references/desktop-build.md).
 
 ## Set up a build host
 
 On a Linux host with Node.js and Docker, from a magnt
-[checkout](getting-started/installation.md#run-rea-from-a-checkout):
+[checkout](getting-started/installation.md#run-magnt-from-a-checkout):
 
 ```bash
 magnt setup --client claude_code --desktop-build --install-agentenv
@@ -72,7 +72,7 @@ rest of this page is the same setup by hand.
 - Node.js at the version in `.nvmrc`, installed with
   [nvm](https://github.com/nvm-sh/nvm) or from
   [nodejs.org](https://nodejs.org/en/download), and magnt
-  [run from a checkout](getting-started/installation.md#run-rea-from-a-checkout).
+  [run from a checkout](getting-started/installation.md#run-magnt-from-a-checkout).
 - [Docker Engine](https://docs.docker.com/engine/install/) and its
   [post-install steps](https://docs.docker.com/engine/install/linux-postinstall/):
   add yourself to the `docker` group, then log in again.

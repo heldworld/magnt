@@ -1257,7 +1257,7 @@ it.each(["off", "compact"])(
     const lookup = (known: string) =>
       client.callTool({
         ...next,
-        _meta: { "rea.tools/known-metadata": known },
+        _meta: { "io.github.heldworld/known-metadata": known },
       });
     const reply = await lookup(digest);
     const read = await client.readResource({
@@ -1291,7 +1291,7 @@ it.each(["off", "compact"])(
       await client.callTool({
         ...next,
         arguments: { ...next.arguments, detail: "complete" },
-        _meta: { "rea.tools/known-metadata": digest },
+        _meta: { "io.github.heldworld/known-metadata": digest },
       }),
     ).toEqual(full);
     for (const changed of [
@@ -1304,7 +1304,7 @@ it.each(["off", "compact"])(
     const revised = await client.callTool({
       name: query.name,
       arguments: { pattern: "revised" },
-      _meta: { "rea.tools/known-metadata": digest },
+      _meta: { "io.github.heldworld/known-metadata": digest },
     });
     expect(parseEvidence(revised.structuredContent).limitations).toContain(
       limitation,
@@ -1366,7 +1366,7 @@ it("stops encoding a known-metadata reply when the MCP caller cancels", async ()
   const next = {
     ...query,
     arguments: { pattern: "next" },
-    _meta: { "rea.tools/known-metadata": digest },
+    _meta: { "io.github.heldworld/known-metadata": digest },
   };
   strings = Array.from({ length: 1_024 }, (_, index) => ({
     address: `0x${(0x1000 + index * 320).toString(16)}`,

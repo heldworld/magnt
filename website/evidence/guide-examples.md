@@ -39,7 +39,7 @@ checkpoint; subsequent metadata changes and checks are recorded separately.
 ### Current CLI and MCP check
 
 On 20 December 2026, magnt 7.2.0 and Node.js 24.24.0 on macOS arm64
-analyzed the six files from the [walkthrough fixture](https://github.com/morluto/rea/tree/1ad316f7b9dcba50e1a3947a5affd4d02248401c/website/public/examples/notes-electron).
+analyzed the six files from the walkthrough fixture.
 The generated download had SHA-256
 `9330aff104ede33e4e1517b1c50b479f0432b66eada4e01e4f3f3587e7a6ee5b`.
 Each extracted file matched its source.
@@ -96,7 +96,7 @@ saved the resulting CSV; magnt did not perform the click.
 
 The CLI guide uses a 10-second window to give the reader time to perform the
 action. Capture only covers requests after attachment. The example request
-path differs under a project prefix such as `/magnt/`, while the relative fetch
+path differs under a project prefix such as `/rea/`, while the relative fetch
 and export behavior stay the same.
 
 The guide's follow-up CLI commands were also exercised against the real page:
@@ -120,7 +120,7 @@ handler and one paired transmission, with zero ambiguous transmissions.
 
 The JavaScript and data files retain their original digests. The generated ZIP
 contains the updated HTML and the same JavaScript. Local browser checks exercise
-the Notes CSV download at both root and `/magnt/` paths.
+the Notes CSV download at both root and `/rea/` paths.
 
 Full local outputs and the browser verification harness are under
 `/tmp/rea-website-guides/` in the development environment, not website assets.

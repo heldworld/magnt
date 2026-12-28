@@ -863,7 +863,7 @@ describe("package-private magnt launchers", () => {
     );
     expect(blocker).toContain(stored);
     expect(blocker).toContain(CLAUDE_DESKTOP_PACKAGE_FAMILY);
-    expect(blocker).toContain("npm install -g magnt");
+    expect(blocker).toContain("/releases/latest/download/magnt.tgz");
   });
 
   it("compares the launcher with the canonical package storage path", () => {

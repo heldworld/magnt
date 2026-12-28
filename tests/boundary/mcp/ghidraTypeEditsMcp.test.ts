@@ -245,7 +245,7 @@ it.each([
       });
     } else {
       expect(error.remediation.action).toMatch(recovery.action);
-      expect(error.remediation.action).not.toMatch(/\bCLI\b|\brea \b|MCP/u);
+      expect(error.remediation.action).not.toMatch(/\bCLI\b|`magnt \b|MCP/u);
       expect(error.details).toMatchObject({
         related_operations: recovery.operations,
       });

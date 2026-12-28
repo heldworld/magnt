@@ -5,10 +5,11 @@ const RELEASES_URL = `${REPOSITORY_URL}/releases`;
 
 export const RELEASE_TAG_PREFIX = `${PACKAGE_METADATA.name}-`;
 
-export const releasePackageUrl = (version: string): string => {
-  const tag = `${RELEASE_TAG_PREFIX}${version}`;
-  return `${RELEASES_URL}/download/${tag}/${tag}.tgz`;
-};
+export const releasePackageUrl = (
+  version: string,
+  releases: string = RELEASES_URL,
+): string =>
+  `${releases}/download/${RELEASE_TAG_PREFIX}${version}/${PACKAGE_METADATA.name}.tgz`;
 
 const REGISTRATION_PACKAGE = releasePackageUrl(PACKAGE_METADATA.version);
 

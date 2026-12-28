@@ -5,20 +5,20 @@ import { chromium } from "playwright-core";
 
 async function openFragmentPage(browser, body, locale) {
   const page = await browser.newPage({ reducedMotion: "reduce", locale });
-  await page.route("https://rea.tools/", (route) =>
+  await page.route("https://example.org/", (route) =>
     route.fulfill({
       contentType: "text/html",
       body,
     }),
   );
   for (const file of ["main.js", "home.js", "i18n.js", "styles.css"]) {
-    await page.route("https://rea.tools/" + file, (route) =>
+    await page.route("https://example.org/" + file, (route) =>
       route.fulfill({
         path: fileURLToPath(new URL("public/assets/" + file, import.meta.url)),
       }),
     );
   }
-  await page.goto("https://rea.tools/");
+  await page.goto("https://example.org/");
   return page;
 }
 
@@ -130,7 +130,7 @@ await test("modified home navigation clicks keep the menu and focus in place", a
   });
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
-  await page.route("https://rea.tools/", (route) =>
+  await page.route("https://example.org/", (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<details data-home-nav open>
@@ -140,13 +140,13 @@ await test("modified home navigation clicks keep the menu and focus in place", a
     }),
   );
   for (const file of ["main.js", "home.js", "i18n.js"]) {
-    await page.route("https://rea.tools/assets/" + file, (route) =>
+    await page.route("https://example.org/assets/" + file, (route) =>
       route.fulfill({
         path: fileURLToPath(new URL("public/assets/" + file, import.meta.url)),
       }),
     );
   }
-  await page.goto("https://rea.tools/");
+  await page.goto("https://example.org/");
   const outcomes = await page.evaluate(async () => {
     const menu = document.querySelector("[data-home-nav]");
     const heading = document.querySelector("#entry h2");
@@ -282,7 +282,7 @@ await test("home navigation follows encoded fragments at the bottom of the page"
   await expectCurrent("#analyze", "Go deeper");
   assert.equal(await page.evaluate(() => scrollY), bottom);
   await page.evaluate(() => {
-    location.hash = "#try%2Drea";
+    location.hash = "#try%2Dmagnt";
   });
   assert.equal(await page.locator(":target").getAttribute("id"), "try-magnt");
   await expectCurrent("#try-magnt", "Try magnt");
@@ -410,7 +410,7 @@ await test("new-tab fragment links leave disclosures closed in the current tab",
     <details><summary>More</summary><p id="entry">Entry</p></details>
     <script src="main.js"></script>`,
   );
-  await page.context().route("https://rea.tools/**", (route) =>
+  await page.context().route("https://example.org/**", (route) =>
     route.fulfill({
       contentType: "text/html",
       body: '<p id="entry">Entry</p>',
@@ -515,7 +515,7 @@ for (const [kind, markup] of [
       <section id="entry"><h2>Entry</h2></section>
       <script defer src="main.js"></script><script type="module" src="home.js"></script>`,
     );
-    await page.context().route("https://rea.tools/**", (route) =>
+    await page.context().route("https://example.org/**", (route) =>
       route.fulfill({
         contentType: "text/html",
         body: '<p id="entry">Entry</p>',
@@ -591,7 +591,10 @@ await test("language links honor cancellation and carry the fragment on a middle
   }
 
   await link.click({ button: "right" });
-  assert.equal(await link.getAttribute("href"), "https://rea.tools/hi/#entry");
+  assert.equal(
+    await link.getAttribute("href"),
+    "https://example.org/hi/#entry",
+  );
   assert.equal(
     await page.evaluate(() => localStorage.getItem("rea-language")),
     null,
@@ -600,7 +603,7 @@ await test("language links honor cancellation and carry the fragment on a middle
     history.replaceState(null, "", "/");
   });
   await link.click({ button: "right" });
-  assert.equal(await link.getAttribute("href"), "https://rea.tools/hi/");
+  assert.equal(await link.getAttribute("href"), "https://example.org/hi/");
   await page.evaluate(() => {
     location.hash = "entry";
   });
@@ -620,7 +623,7 @@ await test("language links honor cancellation and carry the fragment on a middle
   });
   assert.deepEqual(choice, {
     language: "hi",
-    href: "https://rea.tools/hi/#entry",
+    href: "https://example.org/hi/#entry",
   });
 });
 
@@ -644,7 +647,7 @@ for (const [kind, base, link] of [
       <section id="entry"><h2>Entry</h2></section>
       <script defer src="main.js"></script><script type="module" src="home.js"></script>`,
     );
-    await page.context().route("https://rea.tools/**", (route) =>
+    await page.context().route("https://example.org/**", (route) =>
       route.fulfill({
         contentType: "text/html",
         body: '<p id="entry">Entry</p>',
@@ -699,14 +702,17 @@ await test("translated labels and manual language links work without Intl.Locale
     location.hash = "entry";
     const { t } = await import(url);
     return t("Copied");
-  }, "https://rea.tools/i18n.js");
+  }, "https://example.org/i18n.js");
   assert.equal(label, "Copié");
   const link = page.getByRole("link", { name: "English" });
   await page.evaluate(() =>
     document.addEventListener("click", (event) => event.preventDefault()),
   );
   await link.click();
-  assert.equal(await link.getAttribute("href"), "https://rea.tools/en/#entry");
+  assert.equal(
+    await link.getAttribute("href"),
+    "https://example.org/en/#entry",
+  );
   assert.equal(
     await page.evaluate(() => localStorage.getItem("rea-language")),
     "en",
@@ -781,7 +787,7 @@ await test("removing a focused language suggestion preserves the reading positio
   );
   await page
     .context()
-    .route("https://rea.tools/en/", (route) =>
+    .route("https://example.org/en/", (route) =>
       route.fulfill({ body: "English" }),
     );
   const offer = page.locator(".language-suggestion");
@@ -810,7 +816,7 @@ await test("removing a focused language suggestion preserves the reading positio
       page.waitForEvent("popup", { timeout: 3000 }),
       page.keyboard.press("Enter"),
     ]);
-    assert.equal(tab.url(), "https://rea.tools/en/");
+    assert.equal(tab.url(), "https://example.org/en/");
   });
   const reset = async () => {
     await page.evaluate(() => localStorage.removeItem("rea-language"));
@@ -955,7 +961,7 @@ await test("back-to-top clears the old section before changing editions", async 
      <a class="back-to-top" href="#top">Top</a>
      <script src="main.js"></script>`,
   );
-  await page.route("https://rea.tools/de/", (route) =>
+  await page.route("https://example.org/de/", (route) =>
     route.fulfill({ body: "Deutsch" }),
   );
   const length = await page.evaluate(() => {
@@ -971,7 +977,7 @@ await test("back-to-top clears the old section before changing editions", async 
   );
   await page.locator("summary").click();
   await page.getByText("Deutsch").click();
-  assert.equal(page.url(), "https://rea.tools/de/");
+  assert.equal(page.url(), "https://example.org/de/");
 });
 
 await test("back-to-top follows a fragment resolved against another document", async (t) => {
@@ -986,7 +992,7 @@ await test("back-to-top follows a fragment resolved against another document", a
       <a class="back-to-top" style="position:fixed" href="#top">Top</a>
       <script src="/main.js"></script>`,
   );
-  await page.route("https://rea.tools/other/", (route) =>
+  await page.route("https://example.org/other/", (route) =>
     route.fulfill({ contentType: "text/html", body: '<p id="top">Other</p>' }),
   );
   const top = page.locator(".back-to-top");
@@ -994,7 +1000,7 @@ await test("back-to-top follows a fragment resolved against another document", a
   await page.evaluate(() => window.scrollTo(0, 600));
   await top.waitFor();
   await top.click();
-  assert.equal(page.url(), "https://rea.tools/other/#top");
+  assert.equal(page.url(), "https://example.org/other/#top");
 });
 
 await test("back-to-top preserves scroll for other windows and focuses the brand for self", async (t) => {
@@ -1012,7 +1018,7 @@ await test("back-to-top preserves scroll for other windows and focuses the brand
   );
   await page
     .context()
-    .route("https://rea.tools/**", (route) =>
+    .route("https://example.org/**", (route) =>
       route.fulfill({ contentType: "text/html", body: '<p id="top">Top</p>' }),
     );
   const top = page.locator(".back-to-top");
@@ -1028,7 +1034,7 @@ await test("back-to-top preserves scroll for other windows and focuses the brand
     assert.equal(new URL(tab.url()).hash, "#top");
     await tab.close();
     assert.equal(await page.evaluate(() => window.scrollY), 600);
-    assert.equal(page.url(), "https://rea.tools/");
+    assert.equal(page.url(), "https://example.org/");
   }
   await top.evaluate((link) => {
     link.target = "_self";

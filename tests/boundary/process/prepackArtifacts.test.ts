@@ -20,7 +20,6 @@ it("rejects incomplete artifacts when repacking without source", async () => {
   await copyFile(script, join(root, script));
   for (const file of [
     "scripts/magnt.mjs",
-    "scripts/plugin-mcp-launcher.mjs",
     "scripts/lib/cli-compiled-runtime.mjs",
     "scripts/lib/cli-process-environment.mjs",
     "scripts/lib/runtime-admission.mjs",

@@ -15,11 +15,11 @@ an ARM64 program without running ARM64 Node.js.
 | Host and Node.js architecture | Options for compiled programs                                                                                                                                                                                 | Evidence and limits                                                                                                                           |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux x64                     | Ghidra, Hopper, [IDA](../providers/ida-provider.md#verification) and [Kuna](../kuna-provider.md). [Automatic Hopper installation](../getting-started/installation.md#hopper) supports selected distributions. | Package and portable tests, plus [real provider checks](../testing-lanes.md) on selected installations. Kuna 1.1000 was verified inside WSL2. |
-| Linux arm64                   | Ghidra needs a [matching native decompiler](../getting-started/installation.md#ghidra). Hopper's Linux packages require x64.                                                                                  | Package tests and [Ghidra CLI and MCP checks on Ubuntu arm64](https://github.com/morluto/rea/actions/runs/49371186119/job/151944145943).      |
+| Linux arm64                   | Ghidra needs a [matching native decompiler](../getting-started/installation.md#ghidra). Hopper's Linux packages require x64.                                                                                  | Package tests and Ghidra CLI and MCP checks on Ubuntu arm64.                                                                                  |
 | macOS arm64 (Apple silicon)   | Hopper, Ghidra with a [native decompiler](../getting-started/installation.md#macos-arm64-native-decompiler), [IDA](../providers/ida-provider.md#verification) or [Kuna](../kuna-provider.md).                 | Package and Apple tests, plus real Ghidra 12.2, IDA and Kuna checks on specific installations.                                                |
 | macOS x64 (Intel)             | Hopper or Ghidra with a [matching decompiler](../getting-started/installation.md#missing-macos-native-decompiler).                                                                                            | Intel package tests run during full CI checks.                                                                                                |
 | Windows x64                   | [Experimental, read-only Ghidra](../providers/windows-ghidra-p0.md) on local NTFS/ReFS drives and [IDA](../providers/ida-provider.md). No Hopper, native Kuna or live terminal capture.                       | Windows Server tests cover packaged process controls. See the provider guides for tests on specific installations.                            |
-| Windows arm64                 | The bundled Windows helper needs x64 Node.js. Native arm64 Node.js cannot use it for Ghidra, JADX or the JavaScript analysis worker.                                                                          | Java metadata and [APK signatures through CLI and MCP](https://github.com/morluto/rea/actions/runs/49425710458/job/152137414192).             |
+| Windows arm64                 | The bundled Windows helper needs x64 Node.js. Native arm64 Node.js cannot use it for Ghidra, JADX or the JavaScript analysis worker.                                                                          | Java metadata and APK signatures through CLI and MCP.                                                                                         |
 
 [Binary Ninja](../providers/binary-ninja.md#verification) also works with a file you already have open in its GUI. Earlier versions of this integration were tested on macOS arm64 and Windows x64. See the guide for the versions and files tested.
 
@@ -38,7 +38,7 @@ These version numbers describe what the programs need to run.
   the Swift toolchain and reuses a verified helper or builds one.
   [Terminal capture](../guides/runtime/process-capture.md) also
   needs the native terminal module. Comparing saved captures works on Windows.
-- On **Windows**, the [native helper](https://github.com/morluto/rea/blob/main/native/windows/README.md) uses
+- On **Windows**, the [native helper](https://github.com/heldworld/rea/blob/main/native/windows/README.md) uses
   Windows 10 or newer system APIs. Use **WSL2** for Linux workflows such as
   [ELF analysis](../providers/windows-ghidra-p0.md#elf-targets-on-windows)
   or [Kuna](../kuna-provider.md#windows-with-wsl2). Run Node.js, magnt and the
@@ -55,7 +55,7 @@ These version numbers describe what the programs need to run.
   also exercises the system module, per-user setup, MCP startup and built-in
   ELF inspection. Verify external providers on your own host.
 - Alpine uses musl. [Node.js 26 has a separate Linux x64 musl build](https://github.com/nodejs/node/blob/v26.12.1/BUILDING.md#official-binary-platforms-and-toolchains).
-  [Alpine 3.24 checks](https://github.com/morluto/rea/actions/runs/50081800227)
+  Alpine 3.24 checks
   exercised package startup and built-in ELF inspection on x64 and arm64 with
   magnt 7.1.0 and Node.js 26.12.1. MCP doctor passed with `procps-ng`.
   To use MCP on Alpine, run `apk add procps-ng` as an administrator.
@@ -65,12 +65,12 @@ These version numbers describe what the programs need to run.
 
 A package test checks that magnt can start and perform selected tasks.
 Check optional tools separately. For example, ask your agent to check Ghidra
-or run `npx magnt@latest doctor --provider ghidra` before using it.
+or run `magnt doctor --provider ghidra` before using it.
 See [provider setup](#choosing-a-deep-analysis-provider) for other options.
 
 ## Target types
 
-For worked examples by target type, see the [guides on rea.tools](https://rea.tools/guides/).
+For worked examples by target type, see the [guides](../README.md).
 
 Use `inspect-artifact` or `inspect_artifact` to identify JVM class files and
 record their SHA-256 digests, internal names, class-file versions, access flags and

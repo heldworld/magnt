@@ -37,7 +37,7 @@ async function initializeGitHubStars(t, pendingLabels) {
   try {
     const controller = new AbortController();
     timeout = setTimeout(() => controller.abort(), 5000);
-    const response = await fetch("https://api.github.com/repos/morluto/rea", {
+    const response = await fetch("https://api.github.com/repos/heldworld/rea", {
       headers: { Accept: "application/vnd.github+json" },
       credentials: "omit",
       signal: controller.signal,

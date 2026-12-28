@@ -25,7 +25,7 @@ class AgentPublishingChecks(unittest.TestCase):
         skill, = index["skills"]
         self.assertEqual(skill["name"], "reverse-engineer-anything")
         self.assertEqual(skill["type"], "archive")
-        artifact = site / skill["url"].removeprefix("https://rea.tools/")
+        artifact = site / skill["url"].removeprefix("https://heldworld.github.io/rea/")
         self.assertEqual(skill["digest"], "sha256:" + hashlib.sha256(artifact.read_bytes()).hexdigest())
         source = ROOT / ".agents/skills/reverse-engineer-anything"
         with ZipFile(artifact) as archive:
@@ -38,7 +38,7 @@ class AgentPublishingChecks(unittest.TestCase):
         catalog = json.loads((site / ".well-known/ai-catalog.json").read_text())
         self.assertEqual(catalog["specVersion"], "1.0")
         entry, = catalog["entries"]
-        self.assertEqual(entry["identifier"], "urn:air:rea.tools:skill:reverse-engineer-anything")
+        self.assertEqual(entry["identifier"], "urn:air:heldworld.github.io:skill:reverse-engineer-anything")
         self.assertEqual(entry["url"], skill["url"])
         self.assertEqual(entry["description"], skill["description"])
         self.assertNotIn("data", entry)
@@ -244,12 +244,12 @@ class AgentPublishingChecks(unittest.TestCase):
             self.assertEqual(set(sections), {"a/b", "next"})
             first = sections["a/b"]
             self.assertTrue(first.startswith("## Début"))
-            self.assertIn("[More](https://rea.tools/fr/guides/other/)", first)
+            self.assertIn("[More](https://heldworld.github.io/rea/fr/guides/other/)", first)
             self.assertIn("- One\n", first)
             self.assertIn("- Two", first)
             self.assertIn("````\n  example\n```\n</script>\n````", first)
             self.assertIn("````\n  example\n```\n</script>\n````", page.with_suffix(".md").read_text())
-            self.assertTrue(first.endswith("https://rea.tools/fr/guides/example/#a%2Fb"))
+            self.assertTrue(first.endswith("https://heldworld.github.io/rea/fr/guides/example/#a%2Fb"))
             for excluded in ("Copy", "Variant", "Menu", "Fin"):
                 self.assertNotIn(excluded, first)
             self.assertIn("Variant", page.with_suffix(".md").read_text())
@@ -335,11 +335,11 @@ class AgentPublishingChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory)
             page = site / "index.html"
-            page.write_text(r'<head><title>Demo</title></head><main><a href="/find?q=x\(y)">Search</a></main>')
+            page.write_text(r'<head><title>Demo</title></head><main><a href="/rea/find?q=x\(y)">Search</a></main>')
             prepare_markdown(site)
             rendered = MarkdownIt().render((site / "index.md").read_text())
             link = BeautifulSoup(rendered, "html.parser").find("a")
-            self.assertEqual(link["href"], "https://rea.tools/find?q=x%5C(y)")
+            self.assertEqual(link["href"], "https://heldworld.github.io/rea/find?q=x%5C(y)")
 
     def test_inline_code_spaces_survive_both_markdown_exports(self):
         from website_references import parse_markdown, render_markdown
@@ -538,7 +538,7 @@ class AgentPublishingChecks(unittest.TestCase):
             prepare_markdown(site)
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
             parser = MarkdownIt().enable("table")
-            base = "https://rea.tools/guides/demo/"
+            base = "https://heldworld.github.io/rea/guides/demo/"
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 rendered = BeautifulSoup(parser.render(content), "html.parser")
                 self.assertEqual(rendered.select_one("h2 a")["href"], base + "status/")
@@ -578,7 +578,7 @@ class AgentPublishingChecks(unittest.TestCase):
                              "../../guide-search.json")
             guide, = json.loads((site / "zh-CN/guide-search.json").read_text())
             self.assertEqual(guide["path"], "guides/demo/")
-            self.assertIn("https://rea.tools/zh-CN/guides/demo/#read",
+            self.assertIn("https://heldworld.github.io/rea/zh-CN/guides/demo/#read",
                           json.loads(soup.find(id="section-markdown").string)["read"])
 
     def test_search_distinguishes_sibling_html_files_in_localized_guides(self):
@@ -844,9 +844,9 @@ class AgentPublishingChecks(unittest.TestCase):
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 rendered = BeautifulSoup(MarkdownIt().render(content), "html.parser")
                 self.assertIsNotNone(rendered.select_one("a img"))
-                self.assertEqual(rendered.select_one("a")["href"], "https://rea.tools/guides/demo/notes.pdf")
+                self.assertEqual(rendered.select_one("a")["href"], "https://heldworld.github.io/rea/guides/demo/notes.pdf")
                 self.assertEqual(rendered.select_one("a")["title"], "Read notes")
-                self.assertEqual(rendered.img["src"], "https://rea.tools/guides/demo/chart.png")
+                self.assertEqual(rendered.img["src"], "https://heldworld.github.io/rea/guides/demo/chart.png")
                 self.assertEqual(rendered.img["alt"], "A chart")
 
     def test_image_label_delimiters_keep_the_original_resource(self):
@@ -854,7 +854,7 @@ class AgentPublishingChecks(unittest.TestCase):
         from website_references import markdown_references
 
         parser = MarkdownIt("commonmark")
-        url = "https://rea.tools/guides/demo/trace.png"
+        url = "https://heldworld.github.io/rea/guides/demo/trace.png"
         labels = ("array[0] and ](other.png) or [", r"existing \](other.png)", "trailing \\")
         labels += ("Use &copy; or &#65; with <file> and *literal*",)
         for label in labels:
@@ -878,7 +878,7 @@ class AgentPublishingChecks(unittest.TestCase):
             page = site / "guides/demo/index.html"
             page.parent.mkdir(parents=True)
             page.write_text('<html><head></head><body><main><section class="article-section" id="demo">'
-                            '<h2>Demo</h2><a href="/file" aria-labelledby="read&nbsp;it&#9;now">'
+                            '<h2>Demo</h2><a href="/rea/file" aria-labelledby="read&nbsp;it&#9;now">'
                             '<svg></svg></a></section></main><span id="read">Wrong</span>'
                             '<span id="read&nbsp;it">Download</span><span id="now">now</span></body></html>')
             prepare_markdown(site)
@@ -886,7 +886,7 @@ class AgentPublishingChecks(unittest.TestCase):
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 link = BeautifulSoup(MarkdownIt().render(content), "html.parser").find("a")
                 self.assertEqual(link.text, "Download now")
-                self.assertEqual(link["href"], "https://rea.tools/file")
+                self.assertEqual(link["href"], "https://heldworld.github.io/rea/file")
 
     def test_icon_links_use_the_explicit_name_of_a_referenced_control(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -902,7 +902,7 @@ class AgentPublishingChecks(unittest.TestCase):
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 link = BeautifulSoup(MarkdownIt().render(content), "html.parser").find("a")
                 self.assertEqual(link.text, "Download Notes")
-                self.assertEqual(link["href"], "https://rea.tools/guides/demo/notes.pdf")
+                self.assertEqual(link["href"], "https://heldworld.github.io/rea/guides/demo/notes.pdf")
 
     def test_icon_links_retain_their_accessible_label_and_destination(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -921,10 +921,10 @@ class AgentPublishingChecks(unittest.TestCase):
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 rendered = BeautifulSoup(MarkdownIt().render(content), "html.parser")
                 self.assertEqual([(a.text, a["href"]) for a in rendered.select("a")][:4], [
-                    ("Read [notes]", "https://rea.tools/guides/demo/notes.pdf"),
-                    ("Read notes", "https://rea.tools/guides/demo/more/"),
-                    ("Download [WebAssembly]", "https://rea.tools/guides/demo/labels/"),
-                    ("Start", "https://rea.tools/guides/demo/start/"),
+                    ("Read [notes]", "https://heldworld.github.io/rea/guides/demo/notes.pdf"),
+                    ("Read notes", "https://heldworld.github.io/rea/guides/demo/more/"),
+                    ("Download [WebAssembly]", "https://heldworld.github.io/rea/guides/demo/labels/"),
+                    ("Start", "https://heldworld.github.io/rea/guides/demo/start/"),
                 ])
 
     def test_icon_links_keep_svg_accessible_names_in_both_exports(self):
@@ -941,8 +941,8 @@ class AgentPublishingChecks(unittest.TestCase):
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 rendered = BeautifulSoup(MarkdownIt().render(content), "html.parser")
                 self.assertEqual([(a.text, a["href"]) for a in rendered.select("a")], [
-                    ("Read [notes]", "https://rea.tools/guides/demo/notes.pdf"),
-                    ("Details", "https://rea.tools/guides/demo/more"),
+                    ("Read [notes]", "https://heldworld.github.io/rea/guides/demo/notes.pdf"),
+                    ("Details", "https://heldworld.github.io/rea/guides/demo/more"),
                 ])
 
     def test_icon_titles_survive_removal_of_graphics_from_both_exports(self):
@@ -964,7 +964,7 @@ class AgentPublishingChecks(unittest.TestCase):
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 rendered = BeautifulSoup(MarkdownIt().render(content), "html.parser")
                 self.assertEqual([(a.text, a["href"]) for a in rendered.select("a")], [
-                    (label, "https://rea.tools/guides/demo/" + suffix)
+                    (label, "https://heldworld.github.io/rea/guides/demo/" + suffix)
                     for suffix, label in zip("abcde", ["Get [PDF]", "Download", "Help", "Visible", "Wrapped PDF"], strict=True)
                 ])
 
@@ -978,12 +978,12 @@ class AgentPublishingChecks(unittest.TestCase):
             site = Path(directory)
             page = site / "guides/demo/index.html"
             page.parent.mkdir(parents=True)
-            links = " ".join(f'<a href="/step-{index}/">{label}</a>' for index, label in enumerate(labels))
+            links = " ".join(f'<a href="/rea/step-{index}/">{label}</a>' for index, label in enumerate(labels))
             page.write_text('<html><head></head><body><main><section class="article-section" id="keys">'
                             f'<h2>Keys</h2>{links}<code>[literal]</code></section></main></body></html>')
             prepare_markdown(site)
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
-            expected_urls = [f"https://rea.tools/step-{index}/" for index in range(len(labels))]
+            expected_urls = [f"https://heldworld.github.io/rea/step-{index}/" for index in range(len(labels))]
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["keys"]):
                 self.assertEqual(list(markdown_references(content)), expected_urls)
                 rendered = BeautifulSoup(parser.render(content), "html.parser")
@@ -998,8 +998,8 @@ class AgentPublishingChecks(unittest.TestCase):
             page = site / "guides/demo/index.html"
             page.parent.mkdir(parents=True)
             page.write_text('<html><head></head><body><main><section class="article-section" id="paths">'
-                            '<h2>Paths</h2><a href="/docs/" title="&amp;copy; C:\\">Docs</a>'
-                            '<img src="/chart.png" title="&amp;#65; D:\\" alt="Chart"></section></main></body></html>')
+                            '<h2>Paths</h2><a href="/rea/docs/" title="&amp;copy; C:\\">Docs</a>'
+                            '<img src="/rea/chart.png" title="&amp;#65; D:\\" alt="Chart"></section></main></body></html>')
             prepare_markdown(site)
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["paths"]):
@@ -1010,8 +1010,8 @@ class AgentPublishingChecks(unittest.TestCase):
                     if child.type in ("link_open", "image")
                 ]
                 self.assertEqual(resources, [
-                    ("link_open", "https://rea.tools/docs/", "&copy; C:\\"),
-                    ("image", "https://rea.tools/chart.png", "&#65; D:\\"),
+                    ("link_open", "https://heldworld.github.io/rea/docs/", "&copy; C:\\"),
+                    ("image", "https://heldworld.github.io/rea/chart.png", "&#65; D:\\"),
                 ])
 
     def test_markdown_destinations_follow_first_html_attributes(self):
@@ -1022,13 +1022,13 @@ class AgentPublishingChecks(unittest.TestCase):
             page = site / "guides/demo/index.html"
             page.parent.mkdir(parents=True)
             page.write_text('<head></head><main><section class="article-section" id="demo">'
-                            '<h2>Guide</h2><a href="/current" HREF="/old">Read</a>'
-                            '<img src="/new.png" SRC="/old.png" alt="Chart"></section></main>')
+                            '<h2>Guide</h2><a href="/rea/current" HREF="/old">Read</a>'
+                            '<img src="/rea/new.png" SRC="/old.png" alt="Chart"></section></main>')
             prepare_markdown(site)
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 self.assertEqual(list(markdown_references(content)), [
-                    "https://rea.tools/current", "https://rea.tools/new.png",
+                    "https://heldworld.github.io/rea/current", "https://heldworld.github.io/rea/new.png",
                 ])
 
     def test_exported_urls_ignore_edge_spaces_without_losing_filename_spaces(self):
@@ -1039,16 +1039,16 @@ class AgentPublishingChecks(unittest.TestCase):
             page = site / "guides/demo/index.html"
             page.parent.mkdir(parents=True)
             page.write_text('<html><head></head><body><main><section class="article-section" id="files">'
-                            '<h2>Files</h2><a href=" /files/quick start.pdf ">Download</a>'
+                            '<h2>Files</h2><a href=" /rea/files/quick start.pdf ">Download</a>'
                             '<img src="chart.png?v=2 " alt="Chart">'
                             '<a href="notes%20 ">Notes</a></section></main></body></html>')
             prepare_markdown(site)
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["files"]):
                 self.assertEqual(list(markdown_references(content)), [
-                    "https://rea.tools/files/quick%20start.pdf",
-                    "https://rea.tools/guides/demo/chart.png?v=2",
-                    "https://rea.tools/guides/demo/notes%20",
+                    "https://heldworld.github.io/rea/files/quick%20start.pdf",
+                    "https://heldworld.github.io/rea/guides/demo/chart.png?v=2",
+                    "https://heldworld.github.io/rea/guides/demo/notes%20",
                 ])
 
     def test_url_labels_keep_literal_entities_in_both_markdown_exports(self):
@@ -1084,10 +1084,10 @@ class AgentPublishingChecks(unittest.TestCase):
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["links"]):
                 self.assertEqual(list(markdown_references(content)), [
-                    "https://rea.tools/guides/demo/#",
-                    "https://rea.tools/guides/demo/read?#part",
-                    "https://rea.tools/guides/demo/chart.png?",
-                    "https://rea.tools/guides/demo/more?q=1#",
+                    "https://heldworld.github.io/rea/guides/demo/#",
+                    "https://heldworld.github.io/rea/guides/demo/read?#part",
+                    "https://heldworld.github.io/rea/guides/demo/chart.png?",
+                    "https://heldworld.github.io/rea/guides/demo/more?q=1#",
                 ])
 
     def test_markdown_destinations_survive_commonmark_parsing(self):
@@ -1107,11 +1107,11 @@ class AgentPublishingChecks(unittest.TestCase):
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["links"]):
                 self.assertEqual(list(markdown_references(content)), [
-                    "https://rea.tools/guides/demo/read%20me).html?q=a%20b#part",
-                    "https://rea.tools/guides/demo/api?q=1&copy;=2&#65;",
-                    "https://rea.tools/guides/demo/logs//run?q=a//b#detail",
-                    "https://rea.tools/guides/figures//diagram.svg",
-                    "https://rea.tools/guides/demo/chart%20(1.png",
+                    "https://heldworld.github.io/rea/guides/demo/read%20me).html?q=a%20b#part",
+                    "https://heldworld.github.io/rea/guides/demo/api?q=1&copy;=2&#65;",
+                    "https://heldworld.github.io/rea/guides/demo/logs//run?q=a//b#detail",
+                    "https://heldworld.github.io/rea/guides/figures//diagram.svg",
+                    "https://heldworld.github.io/rea/guides/demo/chart%20(1.png",
                 ])
 
     def test_exclamation_before_a_link_does_not_embed_an_image(self):
@@ -1127,7 +1127,7 @@ class AgentPublishingChecks(unittest.TestCase):
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
                 rendered = BeautifulSoup(MarkdownIt().render(content), "html.parser")
                 self.assertEqual([a.get("href") for a in rendered.find_all("a")],
-                                 ["https://rea.tools/guides/demo/next"])
+                                 ["https://heldworld.github.io/rea/guides/demo/next"])
                 self.assertEqual([img.get("alt") for img in rendered.find_all("img")], ["Photo"])
                 self.assertIn("Done!Continue", rendered.get_text())
                 self.assertIn("run!", rendered.get_text())
@@ -1145,7 +1145,7 @@ class AgentPublishingChecks(unittest.TestCase):
             prepare_markdown(site)
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
             for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
-                self.assertEqual(list(markdown_references(content)), ["https://rea.tools/guides/demo/real"])
+                self.assertEqual(list(markdown_references(content)), ["https://heldworld.github.io/rea/guides/demo/real"])
                 rendered = BeautifulSoup(MarkdownIt().render(content), "html.parser")
                 self.assertIn("Type [label](path) or ![alt](image.png).", rendered.get_text())
 
@@ -1172,14 +1172,14 @@ class AgentPublishingChecks(unittest.TestCase):
                 site = Path(directory)
                 page = site / "guides/demo/index.html"
                 page.parent.mkdir(parents=True)
-                link = '<a href="/next/">Next</a>'
+                link = '<a href="/rea/next/">Next</a>'
                 prose = f'<p>{marker} {link} ``</p>' if inline else f'<p>{marker}</p><p>{link}</p>'
                 page.write_text('<html><head></head><body><main><section class="article-section" id="demo">'
                                 f'<h2>Guide</h2>{prose}</section></main></body></html>')
                 prepare_markdown(site)
                 payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
                 for content in (page.with_suffix(".md").read_text(), json.loads(payload.string)["demo"]):
-                    self.assertEqual(list(markdown_references(content)), ["https://rea.tools/next/"])
+                    self.assertEqual(list(markdown_references(content)), ["https://heldworld.github.io/rea/next/"])
                     self.assertIn(marker, BeautifulSoup(MarkdownIt().render(content), "html.parser").get_text())
 
     def test_ordered_list_start_cannot_abort_markdown_publication(self):
@@ -1234,7 +1234,7 @@ class AgentPublishingChecks(unittest.TestCase):
                 self.assertEqual(rendered.h2.text, "Read __init__")
                 self.assertEqual(rendered.p.text, "Compare _start_ with start and __name__.")
                 self.assertEqual([node.text for node in rendered.select("em, strong")], ["start"])
-                self.assertEqual(rendered.a["href"], "https://rea.tools/guides/demo/api_reference/")
+                self.assertEqual(rendered.a["href"], "https://heldworld.github.io/rea/guides/demo/api_reference/")
                 self.assertEqual(rendered.code.text, "__file__")
 
     def test_markdown_line_breaks_do_not_turn_literal_operators_into_headings(self):
@@ -1342,14 +1342,14 @@ class AgentPublishingChecks(unittest.TestCase):
             page.parent.mkdir()
             page.write_text('<html><head></head><body><main><section class="article-section" id="next">'
                             '<h2>Next</h2><ul class="reading-list"><li><a href="../faq/">Troubleshoot</a>'
-                            '<span>Check the connection.</span></li></ul><p>RE<span>A</span></p>'
+                            '<span>Check the connection.</span></li></ul><p>mag<span>nt</span></p>'
                             '</section></main></body></html>')
             prepare_markdown(site)
             payload = BeautifulSoup(page.read_text(), "html.parser").find(id="section-markdown")
             for source in (page.with_suffix(".md").read_text(), json.loads(payload.string)["next"]):
                 rendered = BeautifulSoup(MarkdownIt().render(source), "html.parser")
                 self.assertRegex(rendered.li.get_text(), r"Troubleshoot\s+Check the connection\.")
-                self.assertEqual(rendered.li.a["href"], "https://rea.tools/faq/")
+                self.assertEqual(rendered.li.a["href"], "https://heldworld.github.io/rea/faq/")
                 self.assertIn("magnt", rendered.get_text())
 
     def test_guide_index_includes_only_anchored_onboarding_disclosures(self):
@@ -1413,8 +1413,8 @@ class AgentPublishingChecks(unittest.TestCase):
             self.assertIn("Shortened display paths.", markdown)
             self.assertNotIn("Uppercase attribute value.", markdown)
             self.assertRegex(markdown, r"Read\s+`input\.exe`\s+Keep evidence\.")
-            self.assertIn("https://rea.tools/zh-CN/guides/other/?q=a%2Fb#code", markdown)
-            self.assertIn("https://rea.tools/assets/diagram.svg", markdown)
+            self.assertIn("https://heldworld.github.io/rea/zh-CN/guides/other/?q=a%2Fb#code", markdown)
+            self.assertIn("https://heldworld.github.io/rea/assets/diagram.svg", markdown)
             for text in (
                 "Outside navigation", "Contents navigation", "Copy code", "doNotPublish",
                 "Nested control", "Home page navigation", "Decorative label",
@@ -1423,7 +1423,7 @@ class AgentPublishingChecks(unittest.TestCase):
             self.assertFalse(fixture.with_suffix(".md").exists())
             self.assertFalse(fallback.with_suffix(".md").exists())
             html = BeautifulSoup(page.read_text(), "html.parser")
-            self.assertEqual(html.find("link", rel="alternate")["href"], "https://rea.tools/zh-CN/guides/test/index.md")
+            self.assertEqual(html.find("link", rel="alternate")["href"], "https://heldworld.github.io/rea/zh-CN/guides/test/index.md")
 
 
 if __name__ == "__main__":

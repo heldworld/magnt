@@ -117,7 +117,7 @@ it("links to the workflow asset outside the documentation site's base", async ()
   expect(workflowLinks.length).toBeGreaterThan(0);
   for (const href of workflowLinks)
     expect(href).toBe(
-      "https://github.com/morluto/rea/blob/main/examples/github-actions/magnt-analysis.yml",
+      "https://github.com/heldworld/rea/blob/main/examples/github-actions/magnt-analysis.yml",
     );
 });
 

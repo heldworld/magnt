@@ -1,7 +1,6 @@
 # Documentation directory
 
 Find an installation step, investigation guide, or contributor reference by task.
-The [magnt website](https://rea.tools/) has worked examples and product pages.
 
 ## Getting started
 
@@ -287,7 +286,7 @@ The [magnt website](https://rea.tools/) has worked examples and product pages.
 | `verification/managed-conformance-*.json` | Ignored managed conformance projections; `npm run evidence:generate`                                    |
 | `error-contract.schema.json`              | Tracked schema from contracts; `npm run docs:error-schema`                                              |
 | `user-visible-errors.csv`                 | Generated error code and category per domain and provider-owned error case; `npm run docs:error-schema` |
-| `releases/<version>.contributions.json`   | Durable release contribution record; follow the [release guide](development/releasing.md)               |
+| `releases/<version>.contributions.json`   | Durable release contribution record; from releases before 8.0.0                                         |
 
 Regenerate catalogs and Evidence projections from their canonical source.
 Release records preserve the exact commit messages and references for each release.

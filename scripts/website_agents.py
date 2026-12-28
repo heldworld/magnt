@@ -213,7 +213,7 @@ def prepare_discovery(root, site):
         }],
     })
     entry = {
-        "identifier": f"urn:air:rea.tools:skill:{name}",
+        "identifier": f"urn:air:heldworld.github.io:skill:{name}",
         "displayName": "magnt reverse engineering skill",
         "description": description,
         "type": "application/zip",

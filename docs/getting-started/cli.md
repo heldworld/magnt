@@ -10,11 +10,10 @@ For a pinned, noninteractive workflow with retained reports, see
 ## Run a command
 
 After [installing magnt](installation.md), run `magnt COMMAND --help` for flags
-and arguments. To run a command without a global installation, use the npm
-package runner.
+and arguments.
 
 ```bash
-npx -y magnt@latest analyze-javascript-application /absolute/path/to/app --json
+magnt analyze-javascript-application /absolute/path/to/app --json
 ```
 
 Use an extracted application directory or ASAR. Without `--provider` or

@@ -63,7 +63,7 @@ it("continues filtered endpointComparison rows within the retained view byte bud
       {
         evidenceId: `ev_${digest}`,
         operation: "compare_static_and_observed_endpoints",
-        predicateType: "https://morluto.com/magnt/analysis/v1",
+        predicateType: "https://example.com/magnt/analysis/v1",
         normalizedResult: source,
         limitations: [],
       },

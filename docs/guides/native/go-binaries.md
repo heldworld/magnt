@@ -107,7 +107,7 @@ withheld; sessions without retention and explicit `detail: "complete"` deliver
 complete Evidence within the transport limit. `detail: "summary"` retains the
 complete result and returns its summary.
 
-[Measured workflows](https://github.com/morluto/rea/blob/42e1a17d6e6c0487f17be0bae248553c4caba7f7/experiments/analysis-efficiency/go-build-views.md) include
+Measured workflows include
 catalog repetition and extra calls. Identity/count questions benefit from a
 single summary. In the tested Codex full-catalog configuration, a compound
 question about identity and one dependency uses fewer tokens in captured request JSON with

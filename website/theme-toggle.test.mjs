@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
-const origin = "https://rea.tools";
+const origin = "https://example.org";
 const openThemePage = async (t, translations, body = null) => {
   const browser = await chromium.launch({
     executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
@@ -191,8 +191,7 @@ await test("dark-theme homepage content stays readable when printed", async (t) 
     '<link rel="stylesheet" href="/assets/styles.css"></head><body>' +
     '<main class="home-page"><section class="home-intro"><div class="home-art"></div>' +
     '<h1>magnt</h1><p class="lede">Read the guide.</p>' +
-    '<div class="community-links"><a href="/community">Community</a></div></section>' +
-    '<div class="home-announcement"><a href="/news">News</a></div>' +
+    "</section>" +
     '<div class="home-setup">Install</div>' +
     '<div class="showcase-tablist"><button aria-selected="true">Game</button></div>' +
     "</main></body></html>";
@@ -218,13 +217,9 @@ await test("dark-theme homepage content stays readable when printed", async (t) 
       const style = getComputedStyle(document.querySelector(selector));
       return properties.map((property) => style[property]);
     };
-    const color = (selector) =>
-      read(selector, "color", "backgroundColor", "borderColor", "textShadow");
     return {
       art: read(".home-art", "display")[0],
       lede: read(".home-intro .lede", "color", "textShadow"),
-      community: color(".home-intro .community-links a"),
-      announcement: color(".home-announcement a"),
       setup: read(".home-setup", "backgroundColor")[0],
       tabs: read(".showcase-tablist", "backgroundColor")[0],
       selected: read(
@@ -234,17 +229,9 @@ await test("dark-theme homepage content stays readable when printed", async (t) 
       ),
     };
   });
-  const black = [
-    "rgb(0, 0, 0)",
-    "rgba(0, 0, 0, 0)",
-    "rgb(204, 204, 204)",
-    "none",
-  ];
   assert.deepEqual(styles, {
     art: "none",
     lede: ["rgb(0, 0, 0)", "none"],
-    community: black,
-    announcement: black,
     setup: "rgb(247, 249, 251)",
     tabs: "rgb(247, 249, 251)",
     selected: ["rgb(224, 239, 248)", "rgb(0, 0, 0)"],

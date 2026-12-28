@@ -68,7 +68,7 @@ This model replaces `details.format_failure` with `failure_kind`. It also change
 - `artifact_operation_failed` to `target_integrity_mismatch` or `host_io_failed`;
 - `invalid_request` to `input_conflict`, for a pair of inputs that disagree.
 
-The remaining operations move to this vocabulary area by area, and each release note lists the operations whose `code` changes. The plan is tracked in [#14239](https://github.com/morluto/rea/issues/14239).
+The remaining operations move to this vocabulary area by area, and each release note lists the operations whose `code` changes. The plan is tracked in #14239.
 
 Container and inventory readers (ZIP, ASAR, PyInstaller, .NET bundles, Node SEA, Deno and Bun standalones, Godot PCK, UnityFS, wxapkg, FIT, uImage, iNES, Android OTA payloads, ESP images, NTFS `$MFT` streams, firmware record files and others) now report damaged bytes as `malformed` or `truncated`, with the reader's `format`. Before, they reported `artifact_operation_failed` with `details.reason: "format"`. Two other things changed:
 

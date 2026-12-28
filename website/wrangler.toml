@@ -25,7 +25,6 @@ watch_dir = [
 name = "rea-website"
 workers_dev = true
 preview_urls = false
-routes = [{ pattern = "rea.tools", custom_domain = true }]
 
 [env.production.build]
 command = ""

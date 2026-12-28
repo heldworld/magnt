@@ -52,8 +52,8 @@ To use it from an agent, add the registration path to magnt's own MCP entry, kee
 {
   "mcpServers": {
     "magnt": {
-      "command": "npx",
-      "args": ["-y", "magnt@<version-with-binary-ninja>", "mcp"],
+      "command": "magnt",
+      "args": ["mcp"],
       "env": {
         "MAGNT_ANALYSIS_PROVIDER": "binary-ninja",
         "MAGNT_BINARY_NINJA_MCP_CONFIG": "/absolute/path/to/binary-ninja-mcp.json"
@@ -117,7 +117,7 @@ The macOS workflow also passed against the same source compiled with `clang -arc
 
 Binary Ninja Free 6.0.10905-Stable on Ubuntu 24.04.5 LTS arm64 passed the eight GUI checks with a token-protected `binaryninja_ui_mcp` 0.1.0 server. The CLI and MCP used the same open files. This verifies the GUI connection only. Standalone Python analysis requires [an edition with headless access](https://docs.binary.ninja/dev/cookbook.html#loading-files-databases).
 
-Five builds of [the C fixture](https://github.com/morluto/rea/blob/main/tests/conformance/c/fixture.c) used `rea_branch` as the first procedure and `rea_entry` as the second, with `MAGNT_C_ENTRY` as the marker and expected string. Mach-O symbols have a leading underscore. The call site is the address of the call from the second procedure to the first. Read it from your own build with `objdump` or `otool` before passing `--expected-xref`.
+Five builds of [the C fixture](https://github.com/heldworld/rea/blob/main/tests/conformance/c/fixture.c) used `rea_branch` as the first procedure and `rea_entry` as the second, with `MAGNT_C_ENTRY` as the marker and expected string. Mach-O symbols have a leading underscore. The call site is the address of the call from the second procedure to the first. Read it from your own build with `objdump` or `otool` before passing `--expected-xref`.
 
 | Target | CPU    | Compiler      | Observed call site |
 | ------ | ------ | ------------- | ------------------ |

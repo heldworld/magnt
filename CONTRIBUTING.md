@@ -151,9 +151,8 @@ it or require another human sign-off. AI agents must leave human declarations to
 the human owner and must not attest to a human review on their behalf.
 
 Maintainers review the **Author readiness** declaration in the PR body. PRs
-authored by @morluto, @kaoru0822-kitauji, @N0zoM1z0, @gensokyo-dev,
-@vincentkoc, or @mvanhorn are exempt from the declaration. Their human
-ownership, review, and evidence responsibilities above still apply. Existing
+authored by @heldworld are exempt from the declaration. The human ownership,
+review, and evidence responsibilities above still apply. Existing
 PRs can copy the **Author readiness** section from the current template.
 
 When an open PR may overlap another open change or a recently landed fix, note
@@ -541,7 +540,7 @@ these guides for verification.
 
 The product website in `website/public/` has a separate
 [publishing workflow](website/README.md#synchronized-production-publishing) for
-`rea.tools` and GitHub Pages.
+GitHub Pages.
 
 ### Translation corrections
 
@@ -663,6 +662,5 @@ Generated fixtures and manifests remain ignored.
 
 ## Maintainer release checklist
 
-The [release guide](docs/development/releasing.md) owns the Release Please PR,
-publication, the optional manual `release/VERSION` checkpoint, recovery and
-[contributor-aware release notes](docs/development/releasing.md#contributor-aware-release-notes).
+The [release guide](docs/development/releasing.md) covers setting the version,
+writing the changelog section and publishing the release.

@@ -9,14 +9,12 @@
 Întreabă-ți agentul de programare despre o aplicație, un joc sau un site web. magnt îl lasă să privească în interior,<br />
 să explice cum funcționează o funcționalitate, să arate dovezile și să construiască o variantă pentru proiectul tău.
 
-[![Stele pe GitHub](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![Descărcări lunare npm](https://img.shields.io/npm/dm/magnt?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/magnt)
+[![Stele pe GitHub](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
 [![Licența MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
-[![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · **Română** · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
 
-<a href="https://rea.tools/ro/get-started/"><img alt="Începe aici" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Alătură-te nouă pe Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="Urmărește magnt pe X" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="../getting-started/installation.md"><img alt="Începe aici" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a>
 
 <br />
 
@@ -40,30 +38,23 @@ iar rezultatele includ dovezile și limitările din spatele fiecărei concluzii.
 
 ## Începe aici
 
-**[Urmează ghidul de configurare de pe rea.tools](https://rea.tools/ro/get-started/)**.
-Te poartă prin fiecare pas pentru calculatorul și agentul tău și îți oferă un
-mesaj pe care îl poți lipi, ca agentul să configureze magnt în locul tău.
-
-N-ai folosit niciodată un agent AI? Începe cu [ghidul pentru începători](https://rea.tools/ro/guides/new-to-ai-agents/). Termenul e nou pentru tine? Citește [ce este ingineria inversă](https://rea.tools/ro/guides/what-is-reverse-engineering/).
-
-Cu [Node.js](https://rea.tools/ro/get-started/#install-node) instalat, rulează
+Cu [Node.js](https://nodejs.org/) instalat, rulează
 comanda de mai jos dintr-un director de încredere, aflat în afara proiectului pe
 care vrei să-l analizezi:
 
 ```bash
-npx magnt setup
+npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+magnt setup
 ```
 
 Alege agentul, aprobă planul de configurare, apoi repornește agentul. Configurarea
 face mai întâi o copie de siguranță a setărilor existente. Analiza nativă poate
 folosi Hopper, Ghidra, IDA sau Kuna, dacă ai unul dintre ele; configurarea poate
 instala Hopper pentru tine, după ce te întreabă. Apoi încearcă
-[prima ta investigație](https://rea.tools/ro/first-investigation/).
+[prima ta investigație](../getting-started/mcp-prompts.md).
 
-Pentru a actualiza mai târziu, rulează din nou `npx magnt@latest setup` sau
-cere-i agentului să actualizeze magnt. Descarcă magnt doar din acest repository, de pe
-[rea.tools](https://rea.tools/ro/) sau din
-[pachetul npm magnt](https://www.npmjs.com/package/magnt).
+Pentru a actualiza mai târziu, rulează `magnt update`, apoi `magnt setup`, sau
+cere-i agentului să actualizeze magnt. Descarcă magnt doar din acest repository.
 
 Configurarea funcționează cu [agenții acceptați](../getting-started/installation.md#supported-agents);
 alți agenți care acceptă servere MCP locale pot folosi
@@ -73,62 +64,53 @@ alți agenți care acceptă servere MCP locale pot folosi
 
 ## Studii de caz
 
-Fiecare exemplu pornește de la o singură întrebare adresată unui agent. Citește
-studiul de caz ca să vezi dovezile returnate de magnt și cum a fost verificat
-rezultatul.
-
 ### Jocul cu dinozaurul: schimbă cât de repede merge
 
-<a href="https://rea.tools/ro/examples/dino-lab/"><img src="../assets/readme/dino.jpg" alt="Jocul cu dinozaurul reconstruit, în mijlocul unei sărituri, cu un cursor pentru viteză, lângă răspunsul agentului: viteza pornește de la 6 și crește cu 0,001 la fiecare actualizare, cât timp este sub 13." width="800" /></a>
+<img src="../assets/readme/dino.jpg" alt="Jocul cu dinozaurul reconstruit, în mijlocul unei sărituri, cu un cursor pentru viteză, lângă răspunsul agentului: viteza pornește de la 6 și crește cu 0,001 la fiecare actualizare, cât timp este sub 13." width="800" />
 
 Găsește regula care face jocul să se accelereze, apoi reconstruiește-l cu un
-cursor pentru viteză. [Joacă jocul reconstruit](https://rea.tools/ro/examples/dino-lab/)
+cursor pentru viteză.
 
 ### Notion: urmărește o copiere de pe pagină până în clipboard
 
-<a href="https://rea.tools/ro/showcase/notion/"><img src="../assets/readme/notion.jpg" alt="Drumul acțiunii de copiere din Notion, de la pagină, prin preload și procesul principal, până la clipboardul Electron, legate prin canalul notion:clipboard:write." width="800" /></a>
+<img src="../assets/readme/notion.jpg" alt="Drumul acțiunii de copiere din Notion, de la pagină, prin preload și procesul principal, până la clipboardul Electron, legate prin canalul notion:clipboard:write." width="800" />
 
 Urmărește pas cu pas cum copiază aplicația desktop Notion text și HTML, cu codul
-de la fiecare pas. [Citește studiul de caz](https://rea.tools/ro/showcase/notion/)
+de la fiecare pas.
 
 ### Aegis: reconstruiește codurile de autentificare ale unei aplicații Android
 
-<a href="https://rea.tools/ro/showcase/aegis/"><img src="../assets/readme/aegis.jpg" alt="O demonstrație care transformă o oră într-un interval de 30 de secunde și un cod de șase cifre, lângă răspunsul agentului: aplicația combină numărul intervalului cu cheia contului." width="800" /></a>
+<img src="../assets/readme/aegis.jpg" alt="O demonstrație care transformă o oră într-un interval de 30 de secunde și un cod de șase cifre, lângă răspunsul agentului: aplicația combină numărul intervalului cu cheia contului." width="800" />
 
 Află cum creează aplicația de autentificare Aegis codurile de șase cifre, apoi
 reconstruiește calculul cu un ceas pe care îl poți muta.
-[Citește studiul de caz](https://rea.tools/ro/showcase/aegis/)
 
 ### DX-Ball: recuperează panoramarea sunetului dintr-un joc
 
-<a href="https://rea.tools/ro/showcase/dx-ball/"><img src="../assets/readme/dx-ball.jpg" alt="Calculul panoramării sunetului din DX-Ball, de la funcția de la 0x00406400 până la codul C întreținut, verificat față de 3.205 cazuri originale." width="800" /></a>
+<img src="../assets/readme/dx-ball.jpg" alt="Calculul panoramării sunetului din DX-Ball, de la funcția de la 0x00406400 până la codul C întreținut, verificat față de 3.205 cazuri originale." width="800" />
 
 Află cum poziția unei cărămizi decide din ce parte auzi lovitura și verifică
 codul C reconstruit față de original în 3.205 cazuri.
-[Citește studiul de caz](https://rea.tools/ro/showcase/dx-ball/) ·
 [Repository-ul reconstrucției](https://github.com/N0zoM1z0/dx-ball)
 
 ### CTF: rezolvă un verificator de flag
 
-<a href="https://rea.tools/ro/showcase/ctf/"><img src="../assets/readme/ctf.jpg" alt="Una dintre măștile verificatorului de flag, care selectează o singură poziție, lângă răspunsul agentului: 26 de măști dau 26 de ecuații, iar rezolvarea lor dă flagul." width="800" /></a>
+<img src="../assets/readme/ctf.jpg" alt="Una dintre măștile verificatorului de flag, care selectează o singură poziție, lângă răspunsul agentului: 26 de măști dau 26 de ecuații, iar rezolvarea lor dă flagul." width="800" />
 
 Găsește verificările din provocarea cu pătrate mascate de la DownUnderCTF,
 transformă-le în ecuații și confirmă flagul cu programul original.
-[Citește studiul de caz](https://rea.tools/ro/showcase/ctf/)
 
 ### TH04: recuperează inelele de proiectile dintr-un joc DOS
 
-<a href="https://rea.tools/ro/showcase/th04/"><img src="../assets/readme/th04.jpg" alt="Două inele de câte 16 proiectile, unul fix și unul îndreptat spre jucător, la distanță de 16 unități de unghi unul de altul." width="800" /></a>
+<img src="../assets/readme/th04.jpg" alt="Două inele de câte 16 proiectile, unul fix și unul îndreptat spre jucător, la distanță de 16 unități de unghi unul de altul." width="800" />
 
 Află cum distanțează jocul pentru PC-98 un inel de proiectile și cum îl îndreaptă
-spre jucător. [Citește studiul de caz](https://rea.tools/ro/showcase/th04/) ·
+spre jucător.
 [Repository-ul reconstrucției](https://github.com/N0zoM1z0/th04)
 
-[Vezi toate studiile de caz](https://rea.tools/ro/showcase/)
-
 Ai folosit magnt pentru ceva interesant? Povestește-ne într-un
-[issue](https://github.com/morluto/rea/issues) sau într-un
-[pull request](https://github.com/morluto/rea/pulls), cu ținta, întrebarea ta și
+[issue](https://github.com/heldworld/rea/issues) sau într-un
+[pull request](https://github.com/heldworld/rea/pulls), cu ținta, întrebarea ta și
 ce ai descoperit.
 
 ## Cum funcționează magnt
@@ -153,7 +135,7 @@ magnt acoperă fișiere binare native, aplicații JavaScript și Electron, site-
 ansambluri .NET, aplicații Android, firmware, precum și activitatea înregistrată în
 timpul execuției și în rețea. Consultă
 [țintele acceptate și cerințele](../reference/supported-targets.md) și
-[ghidurile](https://rea.tools/ro/guides/).
+[ghidurile](../README.md).
 
 Agentul poate privi și în interiorul unui program în timp ce rulează, de exemplu
 pentru a-i citi memoria, cu Frida sau, pe Linux, cu GDB ori Rizin.
@@ -162,29 +144,19 @@ pentru a-i citi memoria, cu Frida sau, pe Linux, cu GDB ori Rizin.
 
 Pentru decompilarea nativă, alege un furnizor care acceptă formatul țintei și
 sistemul de operare al calculatorului tău. Consultă
-[alegerea unui furnizor de analiză aprofundată](../reference/supported-targets.md#choosing-a-deep-analysis-provider). Folosești deja Ghidra sau IDA? Vezi [Ghidra sau IDA cu un agent AI](https://rea.tools/ro/guides/ghidra-ida-ai-agent/).
+[alegerea unui furnizor de analiză aprofundată](../reference/supported-targets.md#choosing-a-deep-analysis-provider). Folosești deja Ghidra sau IDA? Vezi [Ghidra sau IDA cu un agent AI](../providers/ida-provider.md).
 
 ## Mai primești și
 
 - **O unealtă pentru linia de comandă.** Rulează aceeași analiză din terminal, de
-  exemplu `npx -y magnt@latest analyze-javascript-application /path/to/app --json`.
+  exemplu `magnt analyze-javascript-application /path/to/app --json`.
   Consultă [ghidul CLI și Evidence](../getting-started/cli.md).
 - **Medii de exersare pentru agenți.** Construiește o copie locală a unei sesiuni
   web înregistrate sau a unei aplicații desktop Linux, în care un agent poate
   exersa o sarcină și își poate verifica rezultatul. Consultă
-  [Construiește un mediu RL](https://rea.tools/ro/guides/rl-environments/).
-
-## Întrebări
-
-Te întrebi dacă ai nevoie de Hopper, dacă aplicația ta este încărcată undeva sau ce
-să faci când ceva nu merge? [Întrebările frecvente](https://rea.tools/ro/faq/) au
-răspunsurile, iar pe [Discord](https://discord.gg/GkcryMnJDM) ești oricând binevenit
-să întrebi.
+  [Construiește un mediu RL](../agent-environments.md).
 
 ## Documentație
-
-Începe cu [ghidurile practice](https://rea.tools/ro/guides/) de pe site.
-Pentru opțiunile exacte, cerințele preliminare și contractele rezultatelor:
 
 - [Instalare și configurare](../getting-started/installation.md): înregistrarea agenților, configurarea furnizorilor, actualizări și dezinstalare.
 - [Verificarea pregătirii și depanare](../getting-started/installation.md#check-readiness-for-your-task): diagnosticarea unui agent sau a unui motor de analiză.
@@ -194,35 +166,17 @@ Pentru opțiunile exacte, cerințele preliminare și contractele rezultatelor:
 
 Raportează vulnerabilitățile conform [SECURITY.md](../../SECURITY.md).
 
-## Comunitate
-
-- **[Discord](https://discord.gg/GkcryMnJDM)**: pune întrebări și arată ce investighezi.
-- **[X (@reatools)](https://x.com/reatools)**: versiuni noi și studii de caz noi.
-- **[Issues pe GitHub](https://github.com/morluto/rea/issues)**: raportează o eroare sau cere o funcționalitate ori un format de fișier.
-
 ## Contribuții
 
-Ne-ar bucura ajutorul tău la magnt! [Deschide un issue](https://github.com/morluto/rea/issues)
+Ne-ar bucura ajutorul tău la magnt! [Deschide un issue](https://github.com/heldworld/rea/issues)
 ca să raportezi o eroare sau să propui o funcționalitate, ori
-[trimite un pull request](https://github.com/morluto/rea/pulls) ca să îmbunătățești
+[trimite un pull request](https://github.com/heldworld/rea/pulls) ca să îmbunătățești
 codul sau documentația. Consultă [CONTRIBUTING.md](../../CONTRIBUTING.md) pentru
 pregătirea mediului de dezvoltare și verificări, și
 [ghidul de testare](../development/testing.md) pentru categoriile de verificări.
 
 Mulțumim tuturor celor care folosesc magnt, raportează erori, testează versiuni și
 contribuie cu remedieri.
-
-<a href="https://rea.tools/ro/contributors/">
-  <img src="../../website/public/contributors/avatars.png" alt="Colaboratorii magnt" />
-</a>
-
-<a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="Istoricul stelelor magnt pe GitHub" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-  </picture>
-</a>
 
 ## Precizări privind utilizarea
 

@@ -11,6 +11,8 @@ import { copyScriptsWithImports } from "../../support/scriptImportClosure.js";
 
 const exec = promisify(execFile);
 const repositoryRoot = fileURLToPath(new URL("../../..", import.meta.url));
+const latest = "https://releases.test/latest/download/magnt.tgz";
+const pinned = "https://releases.test/download/magnt-6.2.0/magnt.tgz";
 const authored =
   '---\nname: reverse-engineer-anything\ndescription: Inspect programs.\nmetadata:\n  version: "33"\n---\n\n# Instructions\n\nInspect the caller-selected artifact.\n';
 
@@ -30,7 +32,7 @@ async function fixture(eol = "\n") {
   await writeFile(join(root, "package.json"), '{"type":"module"}\n');
   await writeFile(
     join(root, "dist/identity.js"),
-    'export const PRODUCT_IDENTITY = { packageSpecifier: "magnt@latest", registrationPackageSpecifier: "magnt@6.2.0" };\n',
+    `export const PRODUCT_IDENTITY = { packageSpecifier: "${latest}", registrationPackageSpecifier: "${pinned}" };\n`,
   );
   await writeFile(join(sourceRoot, "SKILL.md"), authored.replaceAll("\n", eol));
   await writeFile(
@@ -93,58 +95,47 @@ it.each(["\n", "\r\n"])(
   },
 );
 
-it("keeps the setup update command current and pins recovery on the same line", async () => {
+it("keeps the installation command current and pins recovery on the same line", async () => {
   const f = await fixture();
-  const update = "`npx magnt@latest setup`";
-  const instructions = [
-    update + " then `npx -y magnt@latest`.",
-    "`npx magnt@latest setup-file`; " + update,
-    "`npx magnt@latest setup --help`",
-  ].join("\n");
+  const instructions = (recovery: string) =>
+    [
+      `${installCommand} then \`npx -y ${recovery}\`.`,
+      `\`npx -y ${recovery} setup\`; ${installCommand}`,
+    ].join("\n");
   await writeFile(
     join(f.sourceRoot, "SKILL.md"),
-    authored + instructions + "\n",
+    authored + instructions(latest) + "\n",
   );
   await f.generate();
   const output = join(f.outputRoot, "SKILL.md");
   const generated = await readFile(output, "utf8");
-  expect(generated).toContain(
-    [
-      update + " then `npx -y magnt@6.2.0`.",
-      "`npx magnt@6.2.0 setup-file`; " + update,
-      "`npx magnt@6.2.0 setup --help`",
-    ].join("\n"),
-  );
+  expect(generated).toContain(instructions(pinned));
   await f.generate("--check");
-  await writeFile(output, generated.replace("magnt@6.2.0", "magnt@latest"));
+  await writeFile(output, generated.replace(pinned, latest));
   await expect(f.generate("--check")).rejects.toMatchObject({
     stderr: expect.stringContaining("missing or stale"),
   });
 });
 
-const updateCommand = "`npx magnt@latest setup`";
-const pinnedRecovery = "`npx -y magnt@6.2.0`";
+const installCommand = `\`npm install --global ${latest}\``;
+const pinnedRecovery = `\`npx -y ${pinned}\``;
 
-it("accepts the setup update command with pinned recovery in the package verifier", () => {
+it("accepts the installation command with pinned recovery in the package verifier", () => {
   expect(() =>
     assertPackagedSkillRecoveryPinned(
-      updateCommand + " then " + pinnedRecovery,
-      "magnt@latest",
-      "magnt@6.2.0",
+      `${installCommand} then ${pinnedRecovery}`,
+      latest,
+      pinned,
     ),
   ).not.toThrow();
 });
 
 it.each([
-  ["unpinned recovery", pinnedRecovery + " or `npx -y magnt@latest`"],
-  [
-    "latest setup with extra arguments",
-    pinnedRecovery + " or `npx magnt@latest setup --help`",
-  ],
-  ["a missing recovery pin", updateCommand],
+  ["unpinned recovery", `${pinnedRecovery} or \`npx -y ${latest}\``],
+  ["a missing recovery pin", installCommand],
 ])("rejects %s in the package verifier", (_case, contents) => {
   expect(() =>
-    assertPackagedSkillRecoveryPinned(contents, "magnt@latest", "magnt@6.2.0"),
+    assertPackagedSkillRecoveryPinned(contents, latest, pinned),
   ).toThrow(
     "Packaged plugin skill recovery is not pinned to the shipped runtime",
   );
@@ -186,13 +177,13 @@ it("pins authored `@latest` commands to the packaged version", async () => {
     join(f.sourceRoot, "SKILL.md"),
     authored.replace(
       "Inspect the caller-selected artifact.",
-      "Run `npx -y magnt@latest doctor --json` first.",
+      `Run \`npx -y ${latest} doctor --json\` first.`,
     ),
   );
   await f.generate();
   const generated = await readFile(join(f.outputRoot, "SKILL.md"), "utf8");
-  expect(generated).toContain("npx -y magnt@6.2.0 doctor --json");
-  expect(generated).not.toContain("magnt@latest");
+  expect(generated).toContain(`npx -y ${pinned} doctor --json`);
+  expect(generated).not.toContain(latest);
   await f.generate("--check");
 });
 

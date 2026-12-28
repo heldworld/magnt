@@ -249,10 +249,8 @@ describe("saved launcher ownership", () => {
   const npx = ["npm-cache", "_npx", "af752b90495482d7", "node_modules"];
   const cli = ["magnt", "scripts", "magnt.mjs"];
   const installed = "another installed magnt package or runtime";
-  const npxRemoved =
-    "npx cache entry that npm has removed. Run npx magnt@latest setup";
-  const bunRemoved =
-    "The saved magnt launcher has disappeared from the Bun cache. Run npx magnt@latest setup";
+  const npxRemoved = `npx cache entry that npm has removed. Run npx ${PRODUCT_IDENTITY.registrationPackageSpecifier} setup`;
+  const bunRemoved = `The saved magnt launcher has disappeared from the Bun cache. Run npx ${PRODUCT_IDENTITY.registrationPackageSpecifier} setup`;
 
   it.each([
     ["this script under another runtime", "other", undefined, installed],

@@ -1062,9 +1062,7 @@ describe("Apple Events attribution advisory", () => {
         name: "registration_apple_events:claude_desktop",
         ok: true,
         classification: "healthy",
-        detail: expect.stringContaining(
-          "npx magnt@latest setup --client claude_code",
-        ),
+        detail: expect.stringContaining("run magnt setup --client claude_code"),
       }),
     );
   });

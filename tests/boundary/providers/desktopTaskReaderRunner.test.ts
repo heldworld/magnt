@@ -278,7 +278,7 @@ it.each(["json", "lines"] as const)(
       await run(
         home,
         reader(
-          String.raw`b'\xff ignored banner\nREA {"value":"\xef\xbf\xbd"}\r\n'`,
+          String.raw`b'\xff ignored banner\nmagnt {"value":"\xef\xbf\xbd"}\r\n'`,
         ),
       ),
     );

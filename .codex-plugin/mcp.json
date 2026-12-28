@@ -1,13 +1,13 @@
 {
   "mcpServers": {
     "magnt": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "./scripts/plugin-mcp-launcher.mjs",
-        "7.1.0"
+        "-y",
+        "https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz",
+        "mcp"
       ],
-      "cwd": ".",
-      "startup_timeout_sec": 30
+      "startup_timeout_sec": 120
     }
   }
 }

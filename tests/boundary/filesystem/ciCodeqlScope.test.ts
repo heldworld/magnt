@@ -122,13 +122,13 @@ it.each([
   "scripts/magnt.mjs",
   "scripts/prepack.mjs",
   "scripts/hopper-demo-x11.py",
-  "scripts/ci/release-recovery.mjs",
+  "scripts/release-changelog.mjs",
   "scripts/verify-package-install.mjs",
   "scripts/verify-package-update.mjs",
   "scripts/verify-windows-native-artifact.mjs",
   "docs/.vitepress/config.ts",
   ".github/workflows/release.yml",
-  ".github/actions/publish-mcp/action.yml",
+  ".github/actions/prepare-release-package/action.yml",
 ])("retains production or release input %s", (path) => {
   expect(excluded(path)).toBe(false);
   expect(triggerIgnored(path)).toBe(false);
@@ -213,7 +213,7 @@ it("allocates a language selector only for active pull requests", () => {
     {
       enabled = "true",
       cancelled = false,
-      repository = "morluto/rea",
+      repository = "heldworld/rea",
       fork = false,
     } = {},
   ) => {
@@ -324,7 +324,7 @@ it("selects affected CodeQL languages on pull requests and fails closed on share
   expect(
     selectPr([
       ".github/workflows/release.yml",
-      ".github/actions/publish-mcp/action.yml",
+      ".github/actions/prepare-release-package/action.yml",
     ]),
   ).toMatchObject({
     languages: ["actions"],

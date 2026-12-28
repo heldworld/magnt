@@ -457,16 +457,14 @@ they use `%LOCALAPPDATA%\magnt\CutterBridge` on Windows when `LOCALAPPDATA` is s
 and `~/.cache/magnt/cutter-bridge` otherwise. The two processes must resolve the
 same directory for discovery to find the published sessions.
 
-magnt's npm package includes the plugin as `bridge/cutter/magnt_bridge.py`. Use the
-copy from the magnt version you run (`magnt --version`, or the version in an
-`npx magnt@<version>` registration). An `npx` installation keeps that
-package in npm's cache rather than a stable folder, so take the file from the
-published package of the same version instead (in Windows PowerShell, use
-`npm.cmd`):
+The magnt package includes the plugin as `bridge/cutter/magnt_bridge.py`. Use the
+copy from the magnt version you run (`magnt --version`). To take the file from
+the published release of that version, replace `VERSION` below (in Windows
+PowerShell, use `curl.exe`):
 
 ```sh
-npm pack magnt@<version>
-tar -xzf magnt-<version>.tgz package/bridge/cutter/magnt_bridge.py
+curl -fLO https://github.com/heldworld/rea/releases/download/magnt-VERSION/magnt.tgz
+tar -xzf magnt.tgz package/bridge/cutter/magnt_bridge.py
 ```
 
 Copy the extracted `package/bridge/cutter/magnt_bridge.py` into the `python`

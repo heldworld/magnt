@@ -93,7 +93,7 @@ describe("DS cartridge header", () => {
     const { metadata, limitations } = parseNdsHeader(ndsRomFixture());
     expect(limitations).toEqual([]);
     expect(metadata).toMatchObject({
-      title: "magnt TEST",
+      title: "REA TEST",
       game_code: "REAE",
       maker_code: "01",
       unit: "nds",
@@ -135,7 +135,7 @@ describe("DS cartridge header", () => {
     rom[3] = 0x01;
     rom[0x11] = 0x80;
     const { metadata, limitations } = parseNdsHeader(rom);
-    expect(metadata.title).toBe("magnt?TEST");
+    expect(metadata.title).toBe("REA?TEST");
     expect(metadata.maker_code).toBe("0?");
     expect(limitations).toContainEqual(
       "DS header title at 0x0000 is not clean NUL-padded ASCII; raw bytes 52 45 41 01 54 45 53 54 00 00 00 00; the shown text replaces unprintable bytes with ? and drops bytes after the first NUL.",
@@ -153,7 +153,7 @@ describe("DS cartridge header", () => {
     rom[10] = 0x58;
     rom[0x0e] = 0x00;
     const { metadata, limitations } = parseNdsHeader(rom);
-    expect(metadata.title).toBe("magnt TEST");
+    expect(metadata.title).toBe("REA TEST");
     expect(metadata.game_code).toBe("RE");
     expect(limitations).toContainEqual(
       "DS header title at 0x0000 is not clean NUL-padded ASCII; raw bytes 52 45 41 20 54 45 53 54 00 00 58 00; the shown text replaces unprintable bytes with ? and drops bytes after the first NUL.",
@@ -291,7 +291,7 @@ describe("DS ROM layout", () => {
   it("reports a payload appended past the declared cartridge capacity", () => {
     const base = ndsRomFixture();
     const capacity = 128 * 1024;
-    const payload = Buffer.from("magnt-APPENDED-PAYLOAD", "latin1");
+    const payload = Buffer.from("REA-APPENDED-PAYLOAD", "latin1");
     const rom = Buffer.concat([
       base,
       Buffer.alloc(capacity - base.length, 0xff),

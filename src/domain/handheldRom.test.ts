@@ -262,10 +262,8 @@ describe("Game Boy Advance cartridge header", () => {
       rom_bytes: 0x1000,
       entry: { instruction: 0xea00_002e, target_offset: 0xc0 },
       nintendo_logo: "match",
-      title_raw_hex: Buffer.from("magnt TEST\0\0\0\0", "latin1").toString(
-        "hex",
-      ),
-      title: "magnt TEST",
+      title_raw_hex: Buffer.from("REA TEST\0\0\0\0", "latin1").toString("hex"),
+      title: "REA TEST",
       game_code: "AREE",
       maker_code: "01",
       fixed_value: 0x96,

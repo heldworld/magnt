@@ -54,7 +54,7 @@ before starting the server.
 To reopen a preview of an existing `website/_site` without rebuilding, run
 `python3 scripts/website.py serve --reuse-build`. This serves the previous
 build, not any newer source edits. To test the GitHub Pages prefix, add
-`--base-path /magnt/` and open <http://127.0.0.1:4173/magnt/>.
+`--base-path /rea/` and open <http://127.0.0.1:4173/rea/>.
 Keep the virtual environment active when preparing assets. CairoSVG needs the
 native Cairo library; the sharing card uses DejaVu Sans. On Debian or Ubuntu,
 install them with `sudo apt-get install libcairo2 fonts-dejavu-core`. On an
@@ -97,8 +97,8 @@ before `arch` gets purged and the preview fails again. For other systems, see
 CI installs both packages explicitly before rendering the card.
 
 To test the GitHub Pages prefix, use
-`python3 scripts/website.py serve --port 4174 --base-path /magnt/` and open
-<http://127.0.0.1:4174/magnt/>.
+`python3 scripts/website.py serve --port 4174 --base-path /rea/` and open
+<http://127.0.0.1:4174/rea/>.
 
 ## Contribute a page or correction
 
@@ -223,15 +223,15 @@ describe its recorded investigation; update them only when repeating that work.
 - `public/assets/`: shared styles, interactions, favicon and explanatory figures.
 
 Navigation and assets use relative paths, so the same files work at the local
-root and a GitHub Pages project path such as `/magnt/`.
+root and a GitHub Pages project path such as `/rea/`.
 
 ### Link to a filtered contributor directory
 
 Add `?contributor=USERNAME` to a Contributors page URL to open the directory
 with that search applied. For example, use
-<https://rea.tools/contributors/?contributor=vincentkoc>. The shared filter is kept when switching the page language.
+<https://heldworld.github.io/rea/contributors/?contributor=vincentkoc>. The shared filter is kept when switching the page language.
 Visitors can edit or clear the filter without changing the link. The query
-works on localized editions and when previewing under `/magnt/`.
+works on localized editions and when previewing under `/rea/`.
 
 ### Update contributors
 
@@ -265,11 +265,11 @@ and open pull requests so CI starts on them. Without it, the workflow uses
 
 ## Search and sharing metadata
 
-`https://rea.tools/` is the preferred public origin. Each content page has one
-absolute canonical URL for its own route, including its trailing slash. The
-same HTML on GitHub Pages points to the corresponding rea.tools page. Ordinary
-navigation and asset references remain relative so both hosts and local previews
-keep working.
+`https://heldworld.github.io/rea/` is the preferred public origin. Each content page has one
+absolute canonical URL for its own route, including its trailing slash. `SITE_ORIGIN` in `scripts/website.py` sets
+that address; after changing it, also change `public/robots.txt`,
+`public/_headers` and run `sync`. Ordinary navigation and asset references remain
+relative so every host and local previews keep working.
 
 Maintain a descriptive `<title>` and a short meta description in each page's
 `<head>`, then run `sync`. The title names the page's subject; visible headings
@@ -280,7 +280,7 @@ writing standard as the page.
 
 `scripts/prepare-website.py` renders `public/` and the PO catalogs into `_site/`,
 then scans `_site/**/*.html` and generates `_site/sitemap.xml` with absolute
-rea.tools URLs. An `index.html` maps to its
+website URLs. An `index.html` maps to its
 directory route; other HTML filenames retain their extension. Pages with
 `noindex` or `none` in a head `robots` or `googlebot` meta directive are excluded.
 The two Notes example applications use `noindex`; their guides and the dinosaur
@@ -290,10 +290,8 @@ It is ignored by Git and regenerated before checks and publication.
 
 `public/robots.txt` allows crawling and names the canonical sitemap. Keep example
 applications crawlable so search engines can read their `noindex` directives.
-Cloudflare may prepend managed rules or comments to the served file; inspect the
-live response after publication. The mirrored `/magnt/robots.txt` is not the
-hostname-root robots file for `morluto.github.io`; canonical HTML tags establish
-the mirror's preference.
+On GitHub Pages, `/rea/robots.txt` is not the hostname-root robots file that
+crawlers read; the canonical HTML tags still apply.
 
 The default card uses the original blue magnt wordmark and the refined analysis panel. `SOCIAL_FIGURES` in `scripts/website.py` maps
 individual routes to their figures. The build renders 1200 × 630 PNGs for both
@@ -314,13 +312,12 @@ python3 scripts/website.py check
 
 ### After publishing an SEO change
 
-1. Check the served `robots.txt`, `sitemap.xml`, HTML head and preview PNG at
-   magnt.tools. Confirm that both hosts contain the same page-specific canonicals.
-2. In the domain's Google Search Console property, submit
-   `https://rea.tools/sitemap.xml`.
+1. Check the served `robots.txt`, `sitemap.xml`, HTML head and preview PNG on
+   the published site.
+2. In the website's Google Search Console property, submit
+   `https://heldworld.github.io/rea/sitemap.xml`.
 3. Inspect the homepage, a guide and a case study. Check crawl access, indexing
-   and Google's selected canonical; inspect a GitHub Pages URL as well if that
-   property is available. Track indexing and search performance there afterward.
+   and Google's selected canonical. Track indexing and search performance there afterward.
 
 These Search Console checks require the property owner's access. Local checks
 verify the website inputs; Google's indexing reports show how they were used.
@@ -428,9 +425,9 @@ cases. The full Calculator manual/agent comparison is visible by default.
 Each example's supporting investigation flow and verification details are folded. Plain
 paragraphs introduce the cases without repeating goal and purpose panels.
 Three case-study previews lead to further investigations. The closing sections
-offer a guided first task and target-specific guides. FAQ, Discord and issue
+offer a guided first task and target-specific guides. FAQ and issue
 links each have their own line explaining their purpose.
-Every content page's header and footer link GitHub, Discord and X. The main
+Every content page's header and footer link GitHub. The main
 navigation contains Get started, Showcases, Blog, Guides and Contributors. FAQ
 is in the footer, and Contributors is also linked there. Utility controls use
 quiet borders with visible hover and keyboard focus states.
@@ -633,42 +630,21 @@ npx wrangler@4.149.0 deploy --cwd website --env ""
 ```
 
 This creates `rea-website-preview` at the `workers.dev` URL printed by Wrangler.
-It does not attach `rea.tools`. Check the homepage, a nested guide, case studies,
+Check the homepage, a nested guide, case studies,
 the Notes browser example and the Electron ZIP at that URL.
 
-### Connect rea.tools
+### Use your own domain
 
-Serving the custom hostname requires an
-[active Cloudflare zone](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
-When DNS is managed elsewhere:
+GitHub Pages and Cloudflare Workers can each serve a custom domain. For
+Cloudflare, see [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+and add a `routes` entry to the production environment in `wrangler.toml`. Then
+change `SITE_ORIGIN` as described in
+[Search and sharing metadata](#search-and-sharing-metadata).
 
-1. Add `rea.tools` to your Cloudflare account and choose the Free plan.
-2. Export or save the current DNS records. Review Cloudflare's imported records
-   against them, including subdomains, MX and TXT records for email and domain
-   verification; the automatic scan can miss records.
-3. If DNSSEC is enabled, follow Cloudflare's instructions to disable it at the
-   registrar before changing nameservers.
-4. At the domain registrar, replace the current nameservers with the two assigned
-   by Cloudflare. The domain can remain registered with the current registrar.
-5. Wait for Cloudflare to report the zone as Active. Re-enable DNSSEC through
-   Cloudflare afterward if required.
-
-See Cloudflare's [nameserver setup procedure](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/)
-for the complete migration steps. A CNAME to the preview's `workers.dev` hostname
-at the current DNS provider does not configure a Workers Custom Domain.
-
-The production environment creates or updates `rea-website`, attaches `rea.tools`, and lets Cloudflare
-manage its DNS record and HTTPS certificate. Deployment can succeed while the
-zone is pending; verify public HTTPS after activation and certificate issuance.
-An existing CNAME at `rea.tools`
-must be resolved before adding the Custom Domain. The production Worker also
-retains its `workers.dev` address for direct checks. Only `rea.tools` is attached;
-`www.rea.tools` is not configured by this file.
-
-Verify <https://rea.tools/>, <https://rea.tools/guides/javascript/>,
-<https://rea.tools/examples/notes-web/> and the Electron ZIP. Unknown paths return
+Verify <https://heldworld.github.io/rea/>, <https://heldworld.github.io/rea/guides/javascript/>,
+<https://heldworld.github.io/rea/examples/notes-web/> and the Electron ZIP. Unknown paths return
 404, and directory pages retain trailing slashes so relative assets and links
-resolve correctly. The root README and browser guide use `https://rea.tools/`
+resolve correctly. The root README and browser guide use `https://heldworld.github.io/rea/`
 as the public website URL.
 
 The build minifies the shared stylesheet. It also publishes permanent redirects
@@ -681,18 +657,19 @@ Local Wrangler commands above publish only the separate preview Worker.
 ## Synchronized production publishing
 
 `.github/workflows/website-pages.yml` prepares `website/_site` once and deploys
-the same artifact to Cloudflare (`rea.tools`) and GitHub Pages. It is the sole
+the artifact to GitHub Pages, and to Cloudflare when you select `both`. It is the sole
 production publisher, manually triggered and restricted to `main`;
 ordinary pushes and pull requests do not publish the site.
 
-Configure these repository **Actions secrets** before publishing:
+To publish to Cloudflare too, configure these repository **Actions secrets**:
 
 - `CLOUDFLARE_API_TOKEN`: a Cloudflare token using the **Edit Cloudflare Workers**
   template, scoped to the website's account and zone.
 - `CLOUDFLARE_ACCOUNT_ID`: that Cloudflare account's ID.
 
 See Cloudflare's [GitHub Actions authentication instructions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
-The default `both` target checks that both secrets are present before preparing
+Also set the `WEBSITE_CLOUDFLARE_URL` Actions variable to the site's public URL
+there, ending with `/`. The `both` target checks that both secrets are present before preparing
 a release. Cloudflare deploys first; GitHub Pages deploys after that step succeeds.
 
 Preparation adds `deployment.json` with the workflow's commit SHA. Cloudflare
@@ -715,27 +692,23 @@ python3 scripts/website.py check
 
 `.github/workflows/pages.yml` is a separate, manual-only VitePress build. It
 has no Pages artifact upload, deployment job or deployment permissions. This
-prevents documentation updates from replacing the public website. The legacy
-publishing job has been removed, so enabling this build workflow cannot publish
-the old site.
-
+prevents documentation updates from replacing the public website.
 After the site is approved and merged, select **GitHub Actions** under the
 repository's **Settings → Pages → Build and deployment**. Then run **Publish magnt
-website** from the Actions tab on `main`. This publishes both production hosts.
+website** from the Actions tab on `main`. This publishes to GitHub Pages.
 The workflow uses the `github-pages` environment, the official Pages actions and
 Cloudflare's Wrangler action.
 
-The equivalent CLI command publishes both hosts:
+The equivalent CLI command is:
 
 ```sh
-gh workflow run website-pages.yml --repo morluto/rea --ref main
+gh workflow run website-pages.yml --repo heldworld/rea --ref main
 ```
 
-While Cloudflare credentials are being configured, an explicitly requested
-Pages-only publication uses the same workflow with `target=pages`:
+To publish the same build to Cloudflare as well:
 
 ```sh
-gh workflow run website-pages.yml --repo morluto/rea --ref main -f target=pages
+gh workflow run website-pages.yml --repo heldworld/rea --ref main -f target=both
 ```
 
 This mode verifies the Pages commit marker. The default remains `both` for

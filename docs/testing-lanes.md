@@ -248,7 +248,7 @@ Run `npm run verify:jvm` with a trusted
 put `vineflower` on `PATH`. Set `JAVA_HOME` or make `javac` and `jar`
 available on `PATH`.
 
-The [real source export workflow](https://github.com/morluto/rea/actions/workflows/real-jvm-source.yml)
+The [real source export workflow](https://github.com/heldworld/rea/actions/workflows/real-jvm-source.yml)
 checks Linux and macOS on arm64 and x64. It runs x64 Node with the matching
 native addon on Windows x64 and Windows 11 Arm. The latter uses an Arm JDK
 and x64 Node under emulation. On Windows the verifier checks native Job
@@ -384,7 +384,7 @@ analyzed as native code (75k methods on arm64) and decompiled through both
 CLI and MCP with explicit unit selection, plus the thin Java wrapper and
 decoded manifest. The dedicated Dart snapshot processor and `run_script`
 remained GUI-only surfaces in that headless build.
-The separate [Linux CE native audit](https://github.com/morluto/rea/blob/42e1a17d6e6c0487f17be0bae248553c4caba7f7/experiments/analysis-efficiency/jeb-linux-native.md)
+The separate Linux CE native audit
 uses the official CE `5.48.0.202610071539` direct CLI launcher and real
 CLI/stdio MCP ELF workflows. That audit does not qualify CE Java/Android
 decompilation or GUI project opening, and it does not replace the licensed
@@ -573,7 +573,7 @@ remain unverified; see the
 
 Native IDA MCP verification uses `"protocol": "native"` with an already-running native plugin and requires `--second-procedure other_function --second-marker unique_second_body_text` to exercise GUI function switching and a return to the first function. These options remain optional for other profiles. The literal marker must appear in the second function's pseudocode and be absent from the first. Native cloud/widget failures are reported without hidden retries.
 
-The initial Linux x64 IDA Free 9.4 run used native MCP 1.1.2 with a local navigation correction. Windows x64 verification uses **IDA Pro 9.3**, the two-function public fixture, and the shipped Windows `whoami.exe` application. The native plugin was built from upstream `c9d15d98e8a143fc74f6e14037c48f63889b6d6c`, including the merged navigation fix, with a local loopback-listener change. Production CLI/MCP parity, switching, identity and cleanup passed. Correctness and performance measurements are recorded in the [Windows native verification notes](https://github.com/morluto/rea/blob/a2e2c29b59e8775b0e6aedb09a9eb16adf32646b/experiments/analysis-efficiency/ida-native-windows.md). Stock 1.1.2 switching, native macOS, and Windows IDA Free remain unverified. See the [native bridge prerequisites](providers/ida-provider.md#native-ida-mcp-bridge).
+The initial Linux x64 IDA Free 9.4 run used native MCP 1.1.2 with a local navigation correction. Windows x64 verification uses **IDA Pro 9.3**, the two-function public fixture, and the shipped Windows `whoami.exe` application. The native plugin was built from upstream `c9d15d98e8a143fc74f6e14037c48f63889b6d6c`, including the merged navigation fix, with a local loopback-listener change. Production CLI/MCP parity, switching, identity and cleanup passed. Correctness and performance measurements are recorded in the Windows native verification notes. Stock 1.1.2 switching, native macOS, and Windows IDA Free remain unverified. See the [native bridge prerequisites](providers/ida-provider.md#native-ida-mcp-bridge).
 
 ## Binary Ninja lane
 
@@ -639,7 +639,7 @@ zlib 1.3.2 `minigzip`, coreutils 9.9 `sort` and the sqlite
 3.54.0 shell, built at `-O2` for ELF x86-64, ELF AArch64, Mach-O arm64 and
 Mach-O x86-64, each with symbols and stripped. A separate Linux x86-64 run verified
 the fixture and system zlib 1.2.13 / SQLite 3.40.1 libraries through MCP, including
-cached byte spans and a Ghidra comparison. See the [Linux report](https://github.com/morluto/rea/pull/3854#issuecomment-6185870391)
+cached byte spans and a Ghidra comparison. See the Linux report
 for measured scope and limitations. Windows, PE and universal Mach-O remain
 unverified by this lane.
 
@@ -785,7 +785,7 @@ and after only when it did. The decompiler effect on the original MIPS case
 was observed on the reporter's binary, not in this lane. The lane never
 executes the fixture and needs the [supported Ghidra and JDK installation](getting-started/installation.md#ghidra)
 with the native decompiler and a Linux C compiler. The
-change-selected [Ghidra bridge CI lane](https://github.com/morluto/rea/blob/main/.github/workflows/ghidra-bridge-sources.yml)
+change-selected [Ghidra bridge CI lane](https://github.com/heldworld/rea/blob/main/.github/workflows/ghidra-bridge-sources.yml)
 runs it with its checksum-verified Ghidra distribution. Read-only sessions
 (Windows P0 and caller-owned existing projects) record the same limitation but
 mark nothing volatile; no real-provider lane covers them.
@@ -846,8 +846,8 @@ not make native host acceptance unavailable.
 ## Native platform baseline in CI
 
 Start with [PR test selection](development/testing.md#pull-request-test-selection)
-for the fast and full tiers. The [CI planner](https://github.com/morluto/rea/blob/main/scripts/ci/plan.mjs)
-and [scope table](https://github.com/morluto/rea/blob/main/scripts/ci/scopes.mjs)
+for the fast and full tiers. The [CI planner](https://github.com/heldworld/rea/blob/main/scripts/ci/plan.mjs)
+and [scope table](https://github.com/heldworld/rea/blob/main/scripts/ci/scopes.mjs)
 own the path-to-lane mapping. The **Classify changes** job records the selection
 and the reasons for any fallback.
 
@@ -869,14 +869,14 @@ between those slots run the portable suite and changed host/provider lanes.
 Other scheduled runs can reuse a trusted successful receipt for the exact
 source revision while both the receipt and run are under 24 hours old. Reuse
 makes no new provider observation and issues no new receipt. See the
-[qualification code](https://github.com/morluto/rea/blob/main/scripts/ci/qualification.mjs)
+[qualification code](https://github.com/heldworld/rea/blob/main/scripts/ci/qualification.mjs)
 for receipt admission and fallback.
 
 **CI required** rejects missing classification, incomplete scope values, and
 failed, cancelled, or unexpectedly skipped selected jobs. Branch protection
 also requires **Static checks**, **Portable tests**, and **Conventional PR
 title**. Fork PRs need approval of the current head. See
-[PR readiness](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#pull-request-ownership-and-readiness)
+[PR readiness](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#pull-request-ownership-and-readiness)
 for the approval rule. Editing the title reruns its check without restarting
 the test suite. New commits cancel superseded fast feedback runs for the same
 PR. Release qualification stays bound to the exact source and tarball that
@@ -908,8 +908,8 @@ The build job supplies compiled runtime and generated metadata to test and
 provider jobs. Jobs still run `npm ci`, and consumers verify artifact or task
 identity before reuse. Shared npm caches store downloads. Default-branch CI
 supplies shared caches, while PRs restore npm downloads and use local Turbo
-caches. See the [workflow](https://github.com/morluto/rea/blob/main/.github/workflows/ci.yml)
-and [cache retention job](https://github.com/morluto/rea/blob/main/.github/workflows/cache-retention.yml)
+caches. See the [workflow](https://github.com/heldworld/rea/blob/main/.github/workflows/ci.yml)
+and [cache retention job](https://github.com/heldworld/rea/blob/main/.github/workflows/cache-retention.yml)
 for writer and retention rules.
 
 ### Termux Android JVM class inspection

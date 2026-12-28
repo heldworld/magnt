@@ -3,7 +3,7 @@
 set -euo pipefail
 
 PACKAGE="magnt"
-REPOSITORY="morluto/rea"
+REPOSITORY="heldworld/rea"
 numeric_identifier='(0|[1-9][0-9]*)'
 prerelease_identifier="(${numeric_identifier}|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)"
 build_identifier='[0-9A-Za-z-]+'
@@ -120,7 +120,7 @@ main() {
   fi
 
   if matches "$version" '\+'; then
-    fail "npm cannot install an exact version with build metadata. Pass a version without build metadata, then retry."
+    fail "releases do not use build metadata. Pass a version without build metadata, then retry."
   fi
 
   install_args=(install --global)
@@ -133,7 +133,7 @@ main() {
       [[ "$npm_prefix" = /* && "$npm_prefix" != *$'\n'* ]] || fail "the npm global prefix could not be read. Repair the npm configuration, then retry."
     install_bin="$npm_prefix/bin/magnt"
   fi
-  install_args+=("$PACKAGE@$version")
+  install_args+=("https://github.com/$REPOSITORY/releases/download/$PACKAGE-$version/$PACKAGE.tgz")
 
   printf 'magnt install plan\n'
   printf '  Version: %s\n' "$version"
@@ -150,7 +150,7 @@ main() {
   fi
 
   printf 'Installing %s@%s...\n' "$PACKAGE" "$version"
-  npm "${install_args[@]}" || fail "npm could not install magnt. Check registry access and npm permissions, then retry."
+  npm "${install_args[@]}" || fail "npm could not install magnt. Check that release $version exists, network access and npm permissions, then retry."
   [ -x "$install_bin" ] || fail "npm completed without installing the magnt command. Check the npm global bin directory and PATH, then retry."
   installed_version="$("$install_bin" --version 2>/dev/null)" || fail "the installed magnt version could not be read. Reinstall the requested version, then retry."
   matches "$installed_version" "^${version_pattern}$" || fail "the installed magnt version could not be read. Reinstall the requested version, then retry."

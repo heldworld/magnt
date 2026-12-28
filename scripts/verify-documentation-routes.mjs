@@ -151,7 +151,7 @@ for (const path of htmlPages) {
   }
 }
 function physicalEditSource(page, route) {
-  const prefix = "https://github.com/morluto/rea/edit/main/docs/";
+  const prefix = "https://github.com/heldworld/rea/edit/main/docs/";
   const edit = page.destinations.find((destination) =>
     destination.startsWith(prefix),
   );

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
-const origin = "https://rea.tools";
+const origin = "https://example.org";
 const example = new URL("public/examples/notes-web/", import.meta.url);
 const body =
   '<!doctype html><html lang="en"><head><script defer src="/export.js"></script></head><body>' +

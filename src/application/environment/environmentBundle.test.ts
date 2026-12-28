@@ -11,7 +11,7 @@ import {
   environmentStateServeFixture,
 } from "../../../tests/fixtures/environmentServe.js";
 import { projectAnalysisError } from "../../domain/analysisErrorProjection.js";
-import { PACKAGE_METADATA } from "../../generatedPackageMetadata.js";
+import { PRODUCT_IDENTITY } from "../../identity.js";
 import {
   ENVIRONMENT_EXPORT_OPERATION,
   planEnvironmentBundle,
@@ -111,7 +111,9 @@ describe("planEnvironmentBundle", async () => {
     expect(dockerfile).toContain(
       "RUN npm install -g --ignore-scripts --no-fund --no-audit /tmp/magnt.tgz && rm /tmp/magnt.tgz\n",
     );
-    expect(dockerfile).not.toContain(`magnt@${PACKAGE_METADATA.version}`);
+    expect(dockerfile).not.toContain(
+      PRODUCT_IDENTITY.registrationPackageSpecifier,
+    );
   });
 
   it("writes a verifier that checks the served tool count and the status the server answers the first parameterless GET tool with", () => {
@@ -177,7 +179,7 @@ describe("planEnvironmentBundle", async () => {
     expect(readme).toContain(
       `- State: \`${served.state?.evidenceId ?? ""}\`, derived from the capture`,
     );
-    expect(readme).toContain(`magnt@${PACKAGE_METADATA.version}`);
+    expect(readme).toContain(PRODUCT_IDENTITY.registrationPackageSpecifier);
     expect(readme).toContain("```sh\nagent-env run .\n```");
     expect(readme).not.toContain("agent-env run grafana-example");
     expect(readme).toContain("## What the environment serves");

@@ -39,7 +39,7 @@ jobs:
     if: >-
       github.event_name == 'pull_request' &&
       (vars.MAGNT_CODEQL_ADVANCED == 'true' ||
-       (vars.MAGNT_CODEQL_ADVANCED == '' && github.repository == 'morluto/rea' &&
+       (vars.MAGNT_CODEQL_ADVANCED == '' && github.repository == 'heldworld/rea' &&
         github.event.pull_request.head.repo.fork))
     name: Select production languages
     runs-on: ubuntu-24.04-arm

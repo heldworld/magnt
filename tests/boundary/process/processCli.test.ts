@@ -80,7 +80,7 @@ describe("documented process CLI workflow", () => {
         ),
         "utf8",
       );
-      const recipe = /```sh\nrea capture-process ([^\n]+)\n```/u.exec(
+      const recipe = /```sh\nmagnt capture-process ([^\n]+)\n```/u.exec(
         guide,
       )?.[1];
       if (recipe === undefined)

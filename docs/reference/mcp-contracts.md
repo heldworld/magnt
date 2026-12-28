@@ -169,7 +169,7 @@ Clients can opt in per `tools/call` with the default output schema profile
 tool's metadata separately when operations have different limitations.
 
 Send the lowercase hex SHA-256 digest of that object's RFC 8785 canonical
-JSON in `params._meta["rea.tools/known-metadata"]`. On an exact match, a
+JSON in `params._meta["io.github.heldworld/known-metadata"]`. On an exact match, a
 retained inline result can use `session_metadata_ref` in both reply forms.
 Restore the cached fields and remove the reference before using the record
 as Evidence. If the cache is lost, read
@@ -979,7 +979,7 @@ client deadline. Configure the client's tool timeout with execution, cleanup
 and delivery headroom, or report that change is needed when not authorized.
 Session status does not establish that all target-free work stopped. Detailed
 host settings and bounded retry guidance live in the shipped skill's
-[recovery reference](https://github.com/morluto/rea/blob/main/.agents/skills/reverse-engineer-anything/references/connection-and-recovery.md#distinguish-client-and-server-deadlines).
+[recovery reference](https://github.com/heldworld/rea/blob/main/.agents/skills/reverse-engineer-anything/references/connection-and-recovery.md#distinguish-client-and-server-deadlines).
 
 ### Untrusted target content
 
@@ -2158,7 +2158,7 @@ instead carries `{kind: "retained-evidence", evidence_id: ...}` for the current
 session. The refused write adds neither a record nor an Unknown revision; a
 previously retained record or Unknown remains available.
 The broader retention decision is tracked in
-[#4276](https://github.com/morluto/rea/issues/4276).
+#4276.
 
 `analyze_javascript_application` also yields between reconstruction phases and
 during graph/result sealing, cross-graph binding checks, Evidence JSON validation,
@@ -2857,9 +2857,9 @@ OpenCode client behavior.
 Some function-calling providers reject a request while any single tool's
 `parameters` schema exceeds a literal serialized size cap; Moonshot clients
 such as kimi-cli have reported failures with the full catalog attached
-([#1484](https://github.com/morluto/rea/issues/1484)), and Codex compacts any
+(#1484), and Codex compacts any
 input schema above 5,000 serialized bytes, dropping descriptions and nested
-structure first ([#15339](https://github.com/morluto/rea/issues/15339)). magnt
+structure first (#15339). magnt
 therefore renders every advertised input schema within 5,000 bytes, the smaller
 of those limits (Moonshot's observed cap lies between an accepted 13.7 KB
 schema and a rejected ~15 KB one). A schema that does not fit is advertised in
@@ -2871,10 +2871,10 @@ advertisement. `MAGNT_MCP_INPUT_SCHEMA_PROFILE` accepts only `compact`; a regist
 selects `full` fails at startup with a configuration error naming the setting. Remove the setting, or
 set it to `compact`. Compact presentation
 also reduces schemas whose expanded JSON tree exceeds ten levels, the limit
-reported by strict-depth MCP clients in [#2813](https://github.com/morluto/rea/issues/2813).
+reported by strict-depth MCP clients in #2813.
 WorkBuddy/CodeBuddy gateways have also rejected uncompacted magnt catalogs with
 an opaque `11133` error while accepting the compact profile
-([#2999](https://github.com/morluto/rea/issues/2999)); compatibility depends on
+(#2999); compatibility depends on
 the selected gateway and model. That report used ZCode through a gateway to a
 Kimi-K3 backend, not the WorkBuddy MCP client. Set the profile on magnt's
 registration in the actual MCP host; the host's name alone does not identify
@@ -2884,9 +2884,9 @@ The compact presentation also projects every advertised input schema into the
 portable advertised dialect declared in `src/contracts/advertisedDialect.ts`:
 the subset of JSON Schema that the clients and gateways magnt has met accept,
 with one rule per observed rejection (for example strict gateways in
-[#3800](https://github.com/morluto/rea/issues/3800), Gemini item and literal
-rules in [#5201](https://github.com/morluto/rea/issues/5201) and
-[#4025](https://github.com/morluto/rea/issues/4025), and VS Code's required
+#3800, Gemini item and literal
+rules in #5201 and
+#4025, and VS Code's required
 `items`). One projection (`src/contracts/advertisedDialectProjection.ts`)
 owns it, and every rewrite is exact or widening, so a canonical-valid call is
 never refused by the advertisement:
@@ -3198,7 +3198,7 @@ reads an output schema, MCP client validators only repeat magnt's own result
 validation, and complete output schemas were about 92% of a default
 `tools/list` (4.3 of 4.6 MB). Some clients also reject a large `tools/list`
 frame or HTTP SSE event before they load any tools (the measured pi-web-ui
-failure is in [#2512](https://github.com/morluto/rea/issues/2512)). Select
+failure is in #2512). Select
 `compact` to bound every advertised output schema to 4,096 bytes. A registration
 that selects `full` fails at startup with a configuration error naming the
 setting. Both profiles keep the same named canonical tool contract for server-side result
@@ -3207,7 +3207,7 @@ the MCP specification does not require an output schema for
 `structuredContent`.
 
 For the 1 MiB FastMCP SSE limit reported by Unsloth in
-[#9093](https://github.com/morluto/rea/issues/9093), see the
+#9093, see the
 [tested catalog configuration](../getting-started/client-configuration.md#fastmcp-and-unsloth-sse-catalog-limits).
 The default catalog now pages itself when it exceeds one event, so a client
 that follows `nextCursor` loads the complete inventory without those settings;
@@ -3283,7 +3283,7 @@ the selected comparison was created with these views; otherwise the request is
 In the recorded Ghidra 12.1.4 control, four of twelve relocation-only
 comparisons reported `unchanged`. The other eight reported `unknown` because
 the call evidence could not establish whether the masked callees matched.
-[Recorded comparison results](https://github.com/morluto/rea/pull/6970)
+Recorded comparison results
 
 The `calls` and `references` dimensions share endpoint identity and name
 ambiguity rules. Calls retain procedure entry coordinates and direction;
@@ -3374,7 +3374,7 @@ Custom clients upgrading from 6.1 should follow the
 Run `npm run docs:generate` in a source checkout to generate the machine-readable
 catalog at `docs/public/product-catalog.json`. Run `npm run docs:build` and
 `npm run docs:preview` to serve it locally at `/magnt/product-catalog.json`. A
-successful [CI documentation job](https://github.com/morluto/rea/blob/main/.github/workflows/ci.yml)
+successful [CI documentation job](https://github.com/heldworld/rea/blob/main/.github/workflows/ci.yml)
 uploads the catalog, packaged skill, and portable conformance projections in
 the `generated-docs` artifact. These copies describe the source revision that
 generated them. For a running server, use `binary_session` for catalog identity

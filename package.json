@@ -1,7 +1,7 @@
 {
   "name": "magnt",
   "mcpName": "io.github.heldworld/magnt",
-  "version": "7.1.0",
+  "version": "8.0.0",
   "description": "Reverse engineer anything from your terminal or agent with one CLI and MCP server.",
   "license": "MIT",
   "repository": {
@@ -124,16 +124,14 @@
     ".cursor-plugin/plugin.json",
     ".cursor-plugin/skills",
     "mcp.json",
-    "scripts/plugin-mcp-launcher.mjs",
     "npm-shrinkwrap.json"
   ],
   "scripts": {
-    "release:notes": "node scripts/release-notes.mjs",
     "deps:check": "node scripts/check-dependency-install.mjs",
     "pack:build-computer-runtime": "node scripts/pack-build-computer-runtime.mjs",
     "metadata:generate": "node scripts/run-exclusive.mjs artifacts node scripts/generate-package-metadata.mjs",
+    "version:set": "node scripts/set-version.mjs",
     "metadata:check": "node scripts/generate-package-metadata.mjs --check",
-    "mcp-registry:check": "node scripts/verify-mcp-registry-metadata.mjs",
     "prebuild": "node scripts/check-dependency-install.mjs",
     "build": "node scripts/run-exclusive.mjs artifacts node scripts/run-turbo.mjs run artifacts:skills --force",
     "precheck": "node scripts/check-dependency-install.mjs",
@@ -319,7 +317,6 @@
     "verify:hermes-client": "npm run build:cached && node scripts/verify-native-agent-client.mjs hermes",
     "verify:deepseek-client": "npm run build:cached && node scripts/verify-deepseek-client.mjs",
     "probe:windows-capabilities": "npm run build:cached && node scripts/windows-capabilities.mjs",
-    "verify:published": "node scripts/verify-published-package.mjs",
     "config:print": "node scripts/print-mcp-config.mjs",
     "evidence:generate": "node scripts/run-exclusive.mjs --check-deps artifacts node scripts/run-turbo.mjs run artifacts:managed-evidence",
     "evidence:check": "node scripts/run-exclusive.mjs --check-deps artifacts node scripts/run-turbo.mjs run evidence:check:built",
@@ -461,9 +458,6 @@
     "frida": {
       "minimatch": "11.0.10"
     },
-    "release-please": {
-      "node-html-parser": "9.0.22"
-    },
     "typed-rest-client": {
       "qs": "6.17.1"
     },
@@ -492,7 +486,6 @@
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
-    "release-please": "17.11.2",
     "rolldown": "1.4.0",
     "shiki": "2.5.0",
     "tsrs": "7.1.0-rc.1",

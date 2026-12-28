@@ -23,7 +23,11 @@ export interface CursorPluginBundleInput {
       };
     };
   };
-  readonly packageVersion: string;
+  readonly packageJson: {
+    readonly name: string;
+    readonly version: string;
+    readonly repository: { readonly url: string };
+  };
   readonly skillContent?: string;
   readonly logoExists: boolean;
   readonly skillNames: readonly string[];

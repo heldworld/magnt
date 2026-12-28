@@ -19,7 +19,7 @@ that the compiled RT_ICON payloads equal the original Pillow ICO payloads.
 The public CLI compares full source ranges/hashes, numeric resource identities,
 original group descriptors and same-language RT_ICON links against this oracle.
 Encoded width/height **zero** for 256 pixels is intentional and remains raw,
-as specified by the existing REA resource contract. This is not image rendering,
+as specified by the existing magnt resource contract. This is not image rendering,
 Windows language fallback, or a new resource-decoding capability.
 
 Reproduce on Linux with GNU binutils 2.44, its MinGW `windres`, and `/usr/bin/cpp`:

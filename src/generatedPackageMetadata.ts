@@ -2,7 +2,7 @@
 export const PACKAGE_METADATA = {
   name: "magnt",
   repository: "heldworld/rea",
-  version: "7.1.0", // x-release-please-version
+  version: "8.0.0",
   pinnedNodeVersion: "24.24.0",
   serverSdkVersion: "2.4.0",
   clientSdkVersion: "2.4.0",
@@ -10,5 +10,5 @@ export const PACKAGE_METADATA = {
   evmoleVersion: "0.10.1",
   jsoncParserVersion: "3.3.1",
   losslessJsonVersion: "4.3.4",
-  skillVersion: "64",
+  skillVersion: "65",
 } as const;

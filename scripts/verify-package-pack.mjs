@@ -1,4 +1,5 @@
 import { assertPackagedSkillRecoveryPinned } from "./lib/packaged-skill.mjs";
+import { releasePackageUrls } from "./lib/release-package-url.mjs";
 import { importVerifierSource } from "./lib/verifier-source-loader.mjs";
 
 import { access, copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
@@ -231,6 +232,8 @@ export async function verifyPackagePack({
     throw new Error(
       "packaged skill metadata did not match the catalog shipped in the package",
     );
+  const { latest, pinned } = releasePackageUrls(packedManifest);
+  const expectedArgs = JSON.stringify(["-y", pinned, "mcp"]);
   for (const path of [
     ".claude-plugin/plugin.json",
     ".codex-plugin/plugin.json",
@@ -239,21 +242,15 @@ export async function verifyPackagePack({
     const serverConfig = path.startsWith(".codex")
       ? await readPackedJson("package/.codex-plugin/mcp.json")
       : manifest;
-    const expectedArgs = [
-      `${path.startsWith(".claude") ? "${CLAUDE_PLUGIN_ROOT}/" : "./"}scripts/plugin-mcp-launcher.mjs`,
-      packedManifest.version,
-    ];
     if (
       manifest.version !== packedManifest.version ||
-      manifest.skills !== "./skills" ||
+      manifest.skills !== "./.cursor-plugin/skills" ||
       (path.startsWith(".codex")
         ? manifest.mcpServers !== "./.codex-plugin/mcp.json" ||
-          serverConfig.mcpServers?.magnt?.cwd !== "." ||
-          serverConfig.mcpServers?.magnt?.startup_timeout_sec !== 30
+          serverConfig.mcpServers?.magnt?.startup_timeout_sec !== 120
         : false) ||
-      serverConfig.mcpServers?.magnt?.command !== "node" ||
-      JSON.stringify(serverConfig.mcpServers?.magnt?.args) !==
-        JSON.stringify(expectedArgs)
+      serverConfig.mcpServers?.magnt?.command !== "npx" ||
+      JSON.stringify(serverConfig.mcpServers?.magnt?.args) !== expectedArgs
     )
       throw new Error(
         `Packaged plugin ${path} does not match the exact runtime and canonical skill release`,
@@ -281,12 +278,7 @@ export async function verifyPackagePack({
     cursorLogo !== "assets/magnt-plugin.png" ||
     cursorManifest.mcpServers !== undefined ||
     cursorServer.mcpServers?.magnt?.command !== "npx" ||
-    JSON.stringify(cursorServer.mcpServers?.magnt?.args) !==
-      JSON.stringify([
-        "-y",
-        `${packedManifest.name}@${packedManifest.version}`,
-        "mcp",
-      ]) ||
+    JSON.stringify(cursorServer.mcpServers?.magnt?.args) !== expectedArgs ||
     !packedFileSet.has(`package/${cursorLogo}`) ||
     !packedFileSet.has(cursorSkill)
   )
@@ -295,13 +287,7 @@ export async function verifyPackagePack({
     );
   if (packedFileSet.has("package/.mcp.json"))
     throw new Error("Plugin metadata must not register a project MCP server");
-  if (!packedFileSet.has("package/scripts/plugin-mcp-launcher.mjs"))
-    throw new Error("Packaged plugin launcher is missing");
-  assertPackagedSkillRecoveryPinned(
-    skill,
-    `${packedManifest.name}@latest`,
-    `${packedManifest.name}@${packedManifest.version}`,
-  );
+  assertPackagedSkillRecoveryPinned(skill, latest, pinned);
   await verifyPackedBridge({ tarball, packedFiles, commands });
   return {
     tarball,

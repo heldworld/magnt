@@ -1,10 +1,6 @@
 # Plugin icon
 
-`magnt-plugin.png` is a square adaptation of the left panel of magnt's GitHub
-social preview, retrieved on 2026-10-28:
-
-https://repository-images.githubusercontent.com/1209966933/1a3fef9a-be4b-41f4-8830-a94c0e8288cc
-
-The image was adapted with imagegen, preserving the cyan magnt lettering,
-pixel typography, orange rule, and taglines. The Claude, Codex, and Cursor plugin manifests reference
-this shared asset; only the PNG is included in the npm package.
+`magnt-plugin.png` is a square version of the left panel of
+`website/artwork/magnt-social-preview.png`: the magnt wordmark in cyan pixel
+lettering, the orange rule and the taglines. The Claude, Codex, and Cursor plugin
+manifests reference this shared asset; only the PNG is included in the package.

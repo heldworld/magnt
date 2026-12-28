@@ -4,7 +4,7 @@ This guide covers adding a file format that `inspect_artifact` recognizes and
 `extract_artifact` can extract, such as a firmware image, a ROM, or a compiled
 program container. Read it with the [tool design guide](tool-design.md) and the
 [testing guide](testing.md). Format inspection and ordinary extraction are in
-[contribution scope](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#contribution-scope); decrypting or
+[contribution scope](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#contribution-scope); decrypting or
 otherwise recovering protected content is not, and needs a maintainer decision
 first.
 

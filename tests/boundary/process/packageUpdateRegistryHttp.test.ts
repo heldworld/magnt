@@ -1,4 +1,3 @@
-import { hash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { request, type IncomingHttpHeaders } from "node:http";
 import { join } from "node:path";
@@ -13,6 +12,8 @@ interface HttpReply {
   readonly headers: IncomingHttpHeaders;
   readonly body: string;
 }
+
+const ARCHIVE = "/releases/download/magnt-6.0.0/magnt.tgz";
 
 const httpRequest = (
   registry: URL,
@@ -60,7 +61,11 @@ const observeRegistry = async (
   await Promise.all([
     writeFile(
       join(packageRoot, "package.json"),
-      JSON.stringify({ name: "magnt", version: "6.0.0" }),
+      JSON.stringify({
+        name: "magnt",
+        version: "6.0.0",
+        repository: { url: "git+https://github.com/heldworld/rea.git" },
+      }),
     ),
     writeFile(
       join(packageRoot, "dist", "generatedPackageMetadata.js"),
@@ -108,18 +113,15 @@ const registryRequest = (
 it("reuses the verified download for retries across multiple hash chunks", async () => {
   const archive = "abc🚀".repeat(160_000);
   const reply = await observeRegistry(archive, async (registry, tarball) => {
-    const metadata = await httpRequest(registry, "/magnt", "GET");
-    expect(JSON.parse(metadata.body) as unknown).toMatchObject({
-      versions: {
-        "6.0.0": {
-          dist: { integrity: `sha512-${hash("sha512", archive, "base64")}` },
-        },
-      },
+    const latest = await httpRequest(registry, "/releases/latest", "HEAD");
+    expect(latest).toMatchObject({
+      status: 302,
+      headers: { location: "/releases/tag/magnt-6.0.0" },
     });
-    const first = await httpRequest(registry, "/release.tgz", "GET");
+    const first = await httpRequest(registry, ARCHIVE, "GET");
     expect(first.body).toBe(archive);
     await writeFile(tarball, "replacement");
-    return httpRequest(registry, "/release.tgz", "GET");
+    return httpRequest(registry, ARCHIVE, "GET");
   });
   expect(reply.status).toBe(200);
   expect(reply.headers["content-length"]).toBe(
@@ -133,7 +135,7 @@ it("rejects a changed archive before serving the first download", async () => {
     "archive",
     async (registry, tarball) => {
       await writeFile(tarball, "changed");
-      return httpRequest(registry, "/release.tgz", "GET");
+      return httpRequest(registry, ARCHIVE, "GET");
     },
     /Package archive changed during update verification/u,
   );
@@ -173,8 +175,7 @@ it.each([
 );
 
 it.each([
-  ["GET", "http://other.invalid/magnt", "metadata"],
-  ["GET", "/release.tgz", "archive"],
+  ["GET", ARCHIVE, "archive"],
   ["POST", "/unlisted", "{}"],
 ])("keeps the local %s %s fixture route", async (method, target, body) => {
   const upstream = vi
@@ -188,17 +189,7 @@ it.each([
 
   expect(upstream).not.toHaveBeenCalled();
   expect(reply.status).toBe(200);
-  if (body === "metadata")
-    expect(JSON.parse(reply.body) as unknown).toMatchObject({
-      name: "magnt",
-      "dist-tags": { latest: "6.0.0" },
-      versions: {
-        "6.0.0": {
-          dist: { integrity: `sha512-${hash("sha512", "archive", "base64")}` },
-        },
-      },
-    });
-  else expect(reply.body).toBe(body);
+  expect(reply.body).toBe(body);
 });
 
 it("returns upstream failures as plain text and preserves the original failure", async () => {

@@ -115,7 +115,7 @@ env_vars = ["LANG"]
 
 Record the app build, bundled CLI version, and receipts for each registration.
 Record a stream error separately from the handshake result. The same build can
-complete a turn while a server is missing. [Worked example](https://github.com/morluto/rea/issues/15077#issuecomment-7259889703)
+complete a turn while a server is missing. Worked example
 
 ## Published Pi code-mode renderer limit
 
@@ -608,7 +608,7 @@ The raw Chrome fixture launchers use `--password-store=basic` so Linux startup
 does not wait for an unlock prompt from a reachable but locked desktop keyring.
 Such a stall leaves the initial page unloaded with empty or placeholder CDP URLs;
 it does not establish permission to capture that page. See
-[the keyring diagnosis](https://github.com/morluto/rea/issues/1384#issuecomment-6093781686).
+the keyring diagnosis.
 
 On Windows, browser verifier lanes that launch an owned fixture require a
 standard, non-elevated caller token. They inspect the verifier caller before
@@ -666,9 +666,9 @@ Use `MAGNT_AGENT_EVAL_SCENARIOS` for a comma-separated subset, and
 `MAGNT_CODEX_CLI` and `MAGNT_AGENT_EVAL_MODEL` to select the executable and model.
 Set `MAGNT_AGENT_EVAL_TRANSCRIPT_DIR` to retain complete tool results and final
 answers. The
-[evaluator runner](https://github.com/morluto/rea/blob/main/scripts/verify-agent-experience.mjs)
+[evaluator runner](https://github.com/heldworld/rea/blob/main/scripts/verify-agent-experience.mjs)
 contains most prompts and expected tool sequences. The
-[scenario definitions](https://github.com/morluto/rea/blob/main/tests/evaluation/model-evals/AgentEvaluationScenarios.ts)
+[scenario definitions](https://github.com/heldworld/rea/blob/main/tests/evaluation/model-evals/AgentEvaluationScenarios.ts)
 cover missing-target and native-provider cases.
 
 The verifier runs scenarios one at a time in standalone Codex with a

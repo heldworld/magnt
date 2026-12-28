@@ -100,7 +100,7 @@ The registry's `dist.integrity` covers the entire archive.
 
 The table covers the versions available on npm from 4.1.0 through 7.2.0
 that include the addon. Two versions can contain the same addon. Releases
-through [7.2.0](https://github.com/morluto/rea/releases/tag/magnt-7.2.0)
+through [7.2.0](https://github.com/heldworld/rea/releases/tag/magnt-7.2.0)
 predate the relative linker output path. Rebuilding one of those tags in a
 different checkout can change the digest even with the same compiler.
 
@@ -123,8 +123,8 @@ refusing the new control. For example, JavaScript source staging requires
 path-based writes to suppress an incompatibility.
 
 Run the example for your shell from the checkout root. It reads the version
-from `package.json`, checks the downloaded archive against the npm registry,
-and restores the manifest and addon. The example uses a new temporary directory
+from `package.json`, checks the downloaded archive against the digest GitHub
+records for the release, and restores the manifest and addon. The example uses a new temporary directory
 and removes it when the commands finish.
 
 In PowerShell (Windows 10+):
@@ -132,21 +132,21 @@ In PowerShell (Windows 10+):
 ```powershell
 $version = node -p "require('./package.json').version"
 if ($LASTEXITCODE -ne 0) { throw 'Could not read the checkout version.' }
-$package = "magnt@$version"
+$release = "magnt-$version"
 $manifest = 'package/native/windows/build/manifest.json'
 $addon = 'package/native/windows/build/rea-windows-x64.node'
 $stage = (New-Item -ItemType Directory -ErrorAction Stop -Path (
   Join-Path ([IO.Path]::GetTempPath()) "rea-windows-$([guid]::NewGuid())"
 )).FullName
 try {
-  $expected = npm view $package dist.integrity
-  if ($LASTEXITCODE -ne 0) { throw 'Could not read the npm registry digest.' }
-  npm pack $package --ignore-scripts --pack-destination $stage
-  if ($LASTEXITCODE -ne 0) { throw 'Could not download the matching archive.' }
-  $archive = Join-Path $stage "magnt-$version.tgz"
-  $actual = node -e "const { createHash } = require('node:crypto'); const bytes = require('node:fs').readFileSync(process.argv[1]); console.log('sha512-' + createHash('sha512').update(bytes).digest('base64'))" $archive
-  if ($LASTEXITCODE -ne 0 -or $actual -cne $expected) {
-    throw 'The archive digest does not match the npm registry.'
+  $asset = (Invoke-RestMethod "https://api.github.com/repos/heldworld/rea/releases/tags/$release").assets |
+    Where-Object name -eq 'magnt.tgz'
+  if (-not $asset.digest) { throw 'Could not read the release digest.' }
+  $archive = Join-Path $stage 'magnt.tgz'
+  Invoke-WebRequest $asset.browser_download_url -OutFile $archive -UseBasicParsing
+  $actual = 'sha256:' + (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
+  if ($actual -cne $asset.digest) {
+    throw 'The archive digest does not match the release.'
   }
   tar -xzf $archive -C $stage $manifest $addon
   if ($LASTEXITCODE -ne 0) { throw 'Could not extract the two artifact files.' }
@@ -167,17 +167,18 @@ In POSIX shell (Git Bash or WSL):
 (
   set -eu
   version=$(node -p "require('./package.json').version")
-  package="magnt@$version"
+  release="magnt-$version"
   manifest=package/native/windows/build/manifest.json
   addon=package/native/windows/build/rea-windows-x64.node
   stage=$(mktemp -d "${TMPDIR:-/tmp}/rea-windows.XXXXXXXX")
   trap 'rm -rf -- "$stage"' EXIT
-  expected=$(npm view "$package" dist.integrity)
-  npm pack "$package" --ignore-scripts --pack-destination "$stage"
-  archive="$stage/magnt-$version.tgz"
-  actual=$(node -e "const { createHash } = require('node:crypto'); const bytes = require('node:fs').readFileSync(process.argv[1]); console.log('sha512-' + createHash('sha512').update(bytes).digest('base64'))" "$archive")
+  archive="$stage/magnt.tgz"
+  curl -fsSL "https://api.github.com/repos/heldworld/rea/releases/tags/$release" -o "$stage/release.json"
+  expected=$(node -p "JSON.parse(require('node:fs').readFileSync(process.argv[1])).assets.find((asset) => asset.name === 'magnt.tgz').digest" "$stage/release.json")
+  curl -fsSL "https://github.com/heldworld/rea/releases/download/$release/magnt.tgz" -o "$archive"
+  actual=$(node -p "'sha256:' + require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(process.argv[1])).digest('hex')" "$archive")
   if [ "$actual" != "$expected" ]; then
-    printf '%s\n' 'The archive digest does not match the npm registry.' >&2
+    printf '%s\n' 'The archive digest does not match the release.' >&2
     exit 1
   fi
   tar -xzf "$archive" -C "$stage" "$manifest" "$addon"

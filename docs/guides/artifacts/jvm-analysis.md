@@ -79,7 +79,7 @@ export MAGNT_VINEFLOWER_COMMAND=/absolute/path/to/vineflower
 magnt inspect-jvm-decompiler --json
 ```
 
-To use the same launcher in your MCP client, run `npx magnt@latest setup`
+To use the same launcher in your MCP client, run `magnt setup`
 with `MAGNT_VINEFLOWER_COMMAND` set. You can ask your agent to run it.
 Review the planned changes before approving them. Restart your client and
 call `inspect_jvm_decompiler` to check the saved path and version.

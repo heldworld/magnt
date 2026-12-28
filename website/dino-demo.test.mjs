@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
-const origin = "https://rea.tools";
+const origin = "https://example.org";
 const body =
   '<!doctype html><html lang="en"><head><script type="module" src="/assets/dino-demo.js"></script></head><body>' +
   '<figure data-dino-demo><svg class="dino-fallback"></svg>' +

@@ -501,7 +501,7 @@ describe("exportDesktopApplication of withheld sign-in state", () => {
           file: SETTINGS,
           setting: "config_notes_settings_ini",
           variable: VARIABLE,
-          handle: "rea-notes-config-notes-settings-ini",
+          handle: "magnt-notes-config-notes-settings-ini",
         },
       ],
       consented_files: [],

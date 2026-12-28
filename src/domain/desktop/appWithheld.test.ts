@@ -126,7 +126,7 @@ describe("withheld file settings", () => {
         file: ".config/Typora/mAxvdiPNmi",
         setting: "config_typora_maxvdipnmi",
         variable: "MAGNT_TYPORA_CONFIG_TYPORA_MAXVDIPNMI",
-        handle: "rea-typora-config-typora-maxvdipnmi",
+        handle: "magnt-typora-config-typora-maxvdipnmi",
       },
     ]);
     const long = `.local/share/${"deep/".repeat(12)}state.db`;

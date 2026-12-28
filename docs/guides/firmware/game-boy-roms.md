@@ -102,7 +102,7 @@ magnt extract-artifact ./game.gbc --json
 
 magnt does not disassemble SM83 code. `raw-binary` does not admit SM83, and
 routing a console image through an installed Ghidra language is the open
-design in [#5657](https://github.com/morluto/rea/issues/5657). Bank 0 maps at
+design in #5657. Bank 0 maps at
 `0x0000..0x3FFF` and the switchable bank at `0x4000..0x7FFF`; the mapper
 decides which file range is visible there.
 

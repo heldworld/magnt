@@ -29,7 +29,7 @@ A path absent from the capture is an input error.
 `sqlite_tables`, `sqlite_rows`, `sqlite_view_bytes`, `text_lines`, `xml_nodes`, `xml_depth`,
 `parsed_bytes`, `json_depth`, `zip_entries`, `zip_entry_bytes`, `zip_bytes`,
 and `zip_ratio`. Omitted controls use the
-[desktop view policy defaults](https://github.com/morluto/rea/blob/main/src/domain/desktop/desktopViewPolicy.ts).
+[desktop view policy defaults](https://github.com/heldworld/rea/blob/main/src/domain/desktop/desktopViewPolicy.ts).
 A request that raises `zip_entries` past the classic ZIP count range still uses
 the selected entry limit. The host and exported readers encode the retained
 directory's exact count with Zip64 fields when the classic fields are full.

@@ -9,14 +9,12 @@
 আপনার কোডিং এজেন্টকে কোনো অ্যাপ, গেম বা ওয়েবসাইট নিয়ে জিজ্ঞেস করুন। magnt-র সাহায্যে সে ভেতরে দেখতে পারে,<br />
 একটি ফিচার কীভাবে কাজ করে ব্যাখ্যা করতে পারে, প্রমাণ দেখাতে পারে এবং আপনার প্রজেক্টের জন্য একটি সংস্করণ বানাতে পারে।
 
-[![GitHub স্টার](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![মাসিক npm ডাউনলোড](https://img.shields.io/npm/dm/magnt?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/magnt)
+[![GitHub স্টার](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
 [![MIT লাইসেন্স](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
-[![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · **বাংলা**</sub>
 
-<a href="https://rea.tools/bn/get-started/"><img alt="শুরু করুন" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Discord-এ আমাদের সঙ্গে যোগ দিন" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="X-এ magnt-কে ফলো করুন" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="../getting-started/installation.md"><img alt="শুরু করুন" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a>
 
 <br />
 
@@ -40,29 +38,22 @@ magnt আপনার এজেন্টকে নেটিভ বাইনা�
 
 ## শুরু করুন
 
-**[rea.tools-এর সেটআপ গাইড অনুসরণ করুন](https://rea.tools/bn/get-started/)**।
-এটি আপনার কম্পিউটার ও এজেন্টের জন্য প্রতিটি ধাপ দেখিয়ে দেয়, এবং একটি
-প্রম্পট দেয় যা পেস্ট করলে আপনার এজেন্ট নিজেই magnt সেট আপ করে দেবে।
-
-আগে কখনো এআই এজেন্ট ব্যবহার করেননি? [নতুনদের গাইড](https://rea.tools/bn/guides/new-to-ai-agents/) দিয়ে শুরু করুন। শব্দটা নতুন? পড়ুন [রিভার্স ইঞ্জিনিয়ারিং কী](https://rea.tools/bn/guides/what-is-reverse-engineering/)।
-
-[Node.js](https://rea.tools/bn/get-started/#install-node) ইনস্টল করা থাকলে,
+[Node.js](https://nodejs.org/) ইনস্টল করা থাকলে,
 যে প্রজেক্ট বিশ্লেষণ করতে চান তার বাইরের একটি বিশ্বস্ত ফোল্ডার থেকে এটি চালান:
 
 ```bash
-npx magnt setup
+npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+magnt setup
 ```
 
 আপনার এজেন্ট বেছে নিন, সেটআপ পরিকল্পনা অনুমোদন করুন, তারপর এজেন্ট
 রিস্টার্ট করুন। সেটআপ আগে আপনার বর্তমান কনফিগারেশনের ব্যাকআপ রাখে। নেটিভ
 বিশ্লেষণে Hopper, Ghidra, IDA বা Kuna থাকলে সেগুলো ব্যবহার করা যায়; আপনাকে
 জিজ্ঞেস করে সেটআপ আপনার জন্য Hopper ইনস্টল করতে পারে। তারপর
-[আপনার প্রথম অনুসন্ধান](https://rea.tools/bn/first-investigation/) চেষ্টা করে দেখুন।
+[আপনার প্রথম অনুসন্ধান](../getting-started/mcp-prompts.md) চেষ্টা করে দেখুন।
 
-পরে আপডেট করতে আবার `npx magnt@latest setup` চালান, অথবা আপনার
-এজেন্টকে magnt আপডেট করতে বলুন। magnt শুধু এই রিপোজিটরি,
-[rea.tools](https://rea.tools/bn/) অথবা
-[npm প্যাকেজ magnt](https://www.npmjs.com/package/magnt) থেকেই নিন।
+পরে আপডেট করতে `magnt update` এবং তারপর `magnt setup` চালান, অথবা আপনার
+এজেন্টকে magnt আপডেট করতে বলুন। magnt শুধু এই রিপোজিটরি থেকেই নিন।
 
 সেটআপ [সমর্থিত এজেন্টগুলোর](../getting-started/installation.md#supported-agents)
 সঙ্গে কাজ করে; লোকাল MCP সার্ভার সমর্থন করে এমন অন্য এজেন্টরা
@@ -72,61 +63,53 @@ npx magnt setup
 
 ## কেস স্টাডি
 
-প্রতিটি উদাহরণ শুরু হয় এজেন্টকে করা একটি প্রশ্ন দিয়ে। magnt কী প্রমাণ ফেরত
-দিয়েছে এবং ফলাফল কীভাবে যাচাই করা হয়েছে, তা দেখতে কেস স্টাডিটি পড়ুন।
-
 ### ডাইনোসর গেম: এটি কত দ্রুত চলে তা বদলান
 
-<a href="https://rea.tools/bn/examples/dino-lab/"><img src="../assets/readme/dino.jpg" alt="নতুন করে বানানো ডাইনোসর গেম, লাফের মাঝখানে, সঙ্গে একটি গতির স্লাইডার, পাশে এজেন্টের উত্তর: গতি শুরু হয় 6 থেকে এবং 13-এর নিচে থাকা পর্যন্ত প্রতিটি আপডেটে 0.001 করে বাড়ে।" width="800" /></a>
+<img src="../assets/readme/dino.jpg" alt="নতুন করে বানানো ডাইনোসর গেম, লাফের মাঝখানে, সঙ্গে একটি গতির স্লাইডার, পাশে এজেন্টের উত্তর: গতি শুরু হয় 6 থেকে এবং 13-এর নিচে থাকা পর্যন্ত প্রতিটি আপডেটে 0.001 করে বাড়ে।" width="800" />
 
 যে নিয়মে গেমের গতি বাড়ে সেটি খুঁজে বের করুন, তারপর একটি গতির স্লাইডারসহ
-গেমটি নতুন করে বানান। [নতুন করে বানানো গেমটি খেলুন](https://rea.tools/bn/examples/dino-lab/)
+গেমটি নতুন করে বানান।
 
 ### Notion: পেজ থেকে ক্লিপবোর্ড পর্যন্ত একটি কপি অনুসরণ করুন
 
-<a href="https://rea.tools/bn/showcase/notion/"><img src="../assets/readme/notion.jpg" alt="Notion-এর কপি অ্যাকশনের পথ, পেজ থেকে preload ও মূল প্রসেস হয়ে Electron-এর ক্লিপবোর্ড পর্যন্ত, notion:clipboard:write চ্যানেল দিয়ে যুক্ত।" width="800" /></a>
+<img src="../assets/readme/notion.jpg" alt="Notion-এর কপি অ্যাকশনের পথ, পেজ থেকে preload ও মূল প্রসেস হয়ে Electron-এর ক্লিপবোর্ড পর্যন্ত, notion:clipboard:write চ্যানেল দিয়ে যুক্ত।" width="800" />
 
 Notion-এর ডেস্কটপ অ্যাপ কীভাবে টেক্সট ও HTML কপি করে, তা ধাপে ধাপে, প্রতিটি
-ধাপের কোডসহ অনুসরণ করুন। [কেস স্টাডি পড়ুন](https://rea.tools/bn/showcase/notion/)
+ধাপের কোডসহ অনুসরণ করুন।
 
 ### Aegis: একটি Android অ্যাপের লগইন কোড নতুন করে বানান
 
-<a href="https://rea.tools/bn/showcase/aegis/"><img src="../assets/readme/aegis.jpg" alt="একটি ডেমো যা ঘড়ির সময়কে 30 সেকেন্ডের একটি ব্লক ও ছয় অঙ্কের একটি কোডে রূপান্তর করে, পাশে এজেন্টের উত্তর: অ্যাপটি ব্লক নম্বরকে অ্যাকাউন্টের কী-এর সঙ্গে মেশায়।" width="800" /></a>
+<img src="../assets/readme/aegis.jpg" alt="একটি ডেমো যা ঘড়ির সময়কে 30 সেকেন্ডের একটি ব্লক ও ছয় অঙ্কের একটি কোডে রূপান্তর করে, পাশে এজেন্টের উত্তর: অ্যাপটি ব্লক নম্বরকে অ্যাকাউন্টের কী-এর সঙ্গে মেশায়।" width="800" />
 
 Aegis অথেন্টিকেটর কীভাবে তার ছয় অঙ্কের লগইন কোড বানায় তা খুঁজে বের করুন,
 তারপর এমন একটি ঘড়িসহ হিসাবটি নতুন করে বানান যা আপনি সরাতে পারেন।
-[কেস স্টাডি পড়ুন](https://rea.tools/bn/showcase/aegis/)
 
 ### DX-Ball: একটি গেমের সাউন্ড প্যানিং পুনরুদ্ধার করুন
 
-<a href="https://rea.tools/bn/showcase/dx-ball/"><img src="../assets/readme/dx-ball.jpg" alt="DX-Ball-এর সাউন্ড প্যানিংয়ের হিসাব, 0x00406400 ঠিকানার ফাংশন থেকে রক্ষণাবেক্ষণযোগ্য C কোড পর্যন্ত, যা 3,205টি মূল কেসের সঙ্গে যাচাই করা।" width="800" /></a>
+<img src="../assets/readme/dx-ball.jpg" alt="DX-Ball-এর সাউন্ড প্যানিংয়ের হিসাব, 0x00406400 ঠিকানার ফাংশন থেকে রক্ষণাবেক্ষণযোগ্য C কোড পর্যন্ত, যা 3,205টি মূল কেসের সঙ্গে যাচাই করা।" width="800" />
 
 একটি ইটের অবস্থান কীভাবে ঠিক করে আপনি আঘাতের শব্দ কোথায় শুনবেন, তা পুনরুদ্ধার
 করুন, এবং নতুন করে লেখা C-কে মূলটির সঙ্গে 3,205টি কেসে মিলিয়ে দেখুন।
-[কেস স্টাডি পড়ুন](https://rea.tools/bn/showcase/dx-ball/) ·
 [পুনর্গঠনের রিপোজিটরি](https://github.com/N0zoM1z0/dx-ball)
 
 ### CTF: একটি ফ্ল্যাগ চেকার সমাধান করুন
 
-<a href="https://rea.tools/bn/showcase/ctf/"><img src="../assets/readme/ctf.jpg" alt="ফ্ল্যাগ চেকারের একটি মাস্ক একটিমাত্র অবস্থান বেছে নিচ্ছে, পাশে এজেন্টের উত্তর: 26টি মাস্ক থেকে 26টি সমীকরণ হয়, আর সেগুলো সমাধান করলে ফ্ল্যাগ পাওয়া যায়।" width="800" /></a>
+<img src="../assets/readme/ctf.jpg" alt="ফ্ল্যাগ চেকারের একটি মাস্ক একটিমাত্র অবস্থান বেছে নিচ্ছে, পাশে এজেন্টের উত্তর: 26টি মাস্ক থেকে 26টি সমীকরণ হয়, আর সেগুলো সমাধান করলে ফ্ল্যাগ পাওয়া যায়।" width="800" />
 
 DownUnderCTF-এর masked squares চ্যালেঞ্জের যাচাইগুলো খুঁজে বের করুন, সেগুলোকে
 সমীকরণে রূপান্তর করুন, এবং মূল প্রোগ্রাম দিয়ে ফ্ল্যাগটি নিশ্চিত করুন।
-[কেস স্টাডি পড়ুন](https://rea.tools/bn/showcase/ctf/)
 
 ### TH04: একটি DOS গেমের বুলেট রিং পুনরুদ্ধার করুন
 
-<a href="https://rea.tools/bn/showcase/th04/"><img src="../assets/readme/th04.jpg" alt="16টি বুলেটের দুটি রিং, একটি স্থির এবং একটি খেলোয়াড়ের দিকে তাক করা, বুলেটগুলোর মাঝে 16 কোণ-একক ব্যবধান।" width="800" /></a>
+<img src="../assets/readme/th04.jpg" alt="16টি বুলেটের দুটি রিং, একটি স্থির এবং একটি খেলোয়াড়ের দিকে তাক করা, বুলেটগুলোর মাঝে 16 কোণ-একক ব্যবধান।" width="800" />
 
 PC-98 গেমটি কীভাবে বুলেটের একটি রিং সাজায় এবং খেলোয়াড়ের দিকে তাক করে, তা
-খুঁজে বের করুন। [কেস স্টাডি পড়ুন](https://rea.tools/bn/showcase/th04/) ·
+খুঁজে বের করুন।
 [পুনর্গঠনের রিপোজিটরি](https://github.com/N0zoM1z0/th04)
 
-[সব কেস স্টাডি দেখুন](https://rea.tools/bn/showcase/)
-
 মজার কিছুতে magnt ব্যবহার করেছেন? টার্গেট, আপনার প্রশ্ন আর যা খুঁজে পেয়েছেন
-তা নিয়ে একটি [issue](https://github.com/morluto/rea/issues) বা
-[pull request](https://github.com/morluto/rea/pulls)-এ শেয়ার করুন।
+তা নিয়ে একটি [issue](https://github.com/heldworld/rea/issues) বা
+[pull request](https://github.com/heldworld/rea/pulls)-এ শেয়ার করুন।
 
 ## magnt কীভাবে কাজ করে
 
@@ -147,7 +130,7 @@ PC-98 গেমটি কীভাবে বুলেটের একটি র�
 magnt নেটিভ বাইনারি, JavaScript ও Electron অ্যাপ, ওয়েবসাইট, .NET অ্যাসেম্বলি,
 Android অ্যাপ, ফার্মওয়্যার, এবং রেকর্ড করা রানটাইম ও নেটওয়ার্ক কার্যকলাপ
 বিশ্লেষণ করতে পারে। দেখুন [সমর্থিত টার্গেট ও প্রয়োজনীয়তা](../reference/supported-targets.md)
-এবং [গাইডগুলো](https://rea.tools/bn/guides/)।
+এবং [গাইডগুলো](../README.md)।
 
 আপনার এজেন্ট কোনো প্রোগ্রাম চলার সময়ও তার ভেতরে দেখতে পারে, যেমন তার মেমরি
 পড়তে, Frida দিয়ে, অথবা Linux-এ GDB বা Rizin দিয়ে।
@@ -155,27 +138,18 @@ Android অ্যাপ, ফার্মওয়্যার, এবং রে�
 <a id="choosing-a-deep-analysis-provider"></a>
 
 নেটিভ ডিকম্পাইলেশনের জন্য এমন একটি বিশ্লেষণ টুল বেছে নিন যা আপনার টার্গেটের
-ফরম্যাট ও অপারেটিং সিস্টেম সমর্থন করে। দেখুন [গভীর বিশ্লেষণের টুল বাছাই](../reference/supported-targets.md#choosing-a-deep-analysis-provider)। আগে থেকেই Ghidra বা IDA ব্যবহার করেন? দেখুন [এআই এজেন্টের সঙ্গে Ghidra বা IDA ব্যবহার](https://rea.tools/bn/guides/ghidra-ida-ai-agent/)।
+ফরম্যাট ও অপারেটিং সিস্টেম সমর্থন করে। দেখুন [গভীর বিশ্লেষণের টুল বাছাই](../reference/supported-targets.md#choosing-a-deep-analysis-provider)। আগে থেকেই Ghidra বা IDA ব্যবহার করেন? দেখুন [এআই এজেন্টের সঙ্গে Ghidra বা IDA ব্যবহার](../providers/ida-provider.md)।
 
 ## আরও যা আছে
 
 - **একটি কমান্ড-লাইন টুল।** একই বিশ্লেষণ আপনার টার্মিনাল থেকে চালান, যেমন
-  `npx -y magnt@latest analyze-javascript-application /path/to/app --json`।
+  `magnt analyze-javascript-application /path/to/app --json`।
   দেখুন [CLI ও Evidence গাইড](../getting-started/cli.md)।
 - **এজেন্টদের অনুশীলনের পরিবেশ।** রেকর্ড করা একটি ওয়েব সেশন বা Linux ডেস্কটপ
   অ্যাপের একটি লোকাল কপি বানান, যাতে এজেন্ট একটি কাজ অনুশীলন করতে ও তার
-  ফলাফল যাচাই করতে পারে। দেখুন [RL এনভায়রনমেন্ট তৈরি করুন](https://rea.tools/bn/guides/rl-environments/)।
-
-## প্রশ্ন
-
-ভাবছেন Hopper লাগবে কি না, আপনার অ্যাপ আপলোড হয় কি না, বা কিছু ভেঙে গেলে কী
-করবেন? [প্রায়ই জিজ্ঞাসিত প্রশ্নে](https://rea.tools/bn/faq/) উত্তর আছে, আর
-[Discord](https://discord.gg/GkcryMnJDM)-এ প্রশ্ন করতে আপনাকে সবসময় স্বাগত।
+  ফলাফল যাচাই করতে পারে। দেখুন [RL এনভায়রনমেন্ট তৈরি করুন](../agent-environments.md)।
 
 ## ডকুমেন্টেশন
-
-ওয়েবসাইটের [ধাপে ধাপে গাইডগুলো](https://rea.tools/bn/guides/) দিয়ে শুরু করুন।
-সুনির্দিষ্ট অপশন, প্রয়োজনীয়তা ও ফলাফলের কন্ট্র্যাক্টের জন্য:
 
 - [ইনস্টলেশন ও সেটআপ](../getting-started/installation.md): এজেন্ট নিবন্ধন, বিশ্লেষণ টুল কনফিগার, আপডেট ও আনইনস্টল।
 - [প্রস্তুতি ও সমস্যা সমাধান](../getting-started/installation.md#check-readiness-for-your-task): একটি এজেন্ট বা বিশ্লেষণ ইঞ্জিনের সমস্যা নির্ণয়।
@@ -185,34 +159,16 @@ Android অ্যাপ, ফার্মওয়্যার, এবং রে�
 
 নিরাপত্তা-দুর্বলতা জানান [SECURITY.md](../../SECURITY.md)-এর মাধ্যমে।
 
-## কমিউনিটি
-
-- **[Discord](https://discord.gg/GkcryMnJDM)**: প্রশ্ন করুন এবং আপনি কী অনুসন্ধান করছেন তা শেয়ার করুন।
-- **[X (@reatools)](https://x.com/reatools)**: রিলিজ ও নতুন কেস স্টাডি।
-- **[GitHub issues](https://github.com/morluto/rea/issues)**: বাগ রিপোর্ট করুন, অথবা কোনো ফিচার বা ফাইল ফরম্যাট চেয়ে অনুরোধ করুন।
-
 ## অবদান রাখুন
 
 magnt-তে আপনার সাহায্যকে আমরা খুবই মূল্য দিই! বাগ রিপোর্ট বা ফিচারের প্রস্তাব দিতে
-[একটি issue খুলুন](https://github.com/morluto/rea/issues), অথবা কোড বা
-ডকুমেন্টেশন উন্নত করতে [একটি pull request পাঠান](https://github.com/morluto/rea/pulls)।
+[একটি issue খুলুন](https://github.com/heldworld/rea/issues), অথবা কোড বা
+ডকুমেন্টেশন উন্নত করতে [একটি pull request পাঠান](https://github.com/heldworld/rea/pulls)।
 ডেভেলপমেন্ট এনভায়রনমেন্ট সেটআপ ও যাচাইয়ের জন্য [CONTRIBUTING.md](../../CONTRIBUTING.md)
 এবং যাচাইয়ের ধরনগুলোর জন্য [টেস্টিং গাইড](../development/testing.md) দেখুন।
 
 যাঁরা magnt ব্যবহার করেন, বাগ রিপোর্ট করেন, বিল্ড টেস্ট করেন এবং ফিক্স দিয়ে
 অবদান রাখেন, তাঁদের সবাইকে ধন্যবাদ।
-
-<a href="https://rea.tools/bn/contributors/">
-  <img src="../../website/public/contributors/avatars.png" alt="magnt-র অবদানকারীরা" />
-</a>
-
-<a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="GitHub-এ magnt-র স্টারের ইতিহাস" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-  </picture>
-</a>
 
 ## দায়মুক্তি
 

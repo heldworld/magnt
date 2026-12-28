@@ -9,14 +9,12 @@
 코딩 에이전트에게 앱, 게임, 웹사이트에 대해 물어보세요. magnt를 쓰면 에이전트가 그 안을 들여다보고,<br />
 기능의 작동 원리를 설명하고, 근거를 보여 주고, 내 프로젝트에 맞는 버전을 만들 수 있습니다.
 
-[![GitHub 스타](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![월간 npm 다운로드](https://img.shields.io/npm/dm/magnt?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/magnt)
+[![GitHub 스타](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
 [![MIT 라이선스](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
-[![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · **한국어** · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · [Bahasa Indonesia](README_id.md) · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
 
-<a href="https://rea.tools/ko/get-started/"><img alt="시작하기" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Discord에서 함께해요" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="X에서 magnt 팔로우하기" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="../getting-started/installation.md"><img alt="시작하기" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a>
 
 <br />
 
@@ -38,27 +36,21 @@ magnt는 에이전트를 네이티브 바이너리, JavaScript와 Electron 앱, 
 
 ## 시작하기
 
-**[rea.tools의 설정 가이드를 따라 하세요](https://rea.tools/ko/get-started/)**.
-내 컴퓨터와 에이전트에 맞춰 단계별로 안내하고, 붙여 넣기만 하면 에이전트가
-magnt를 대신 설정해 주는 프롬프트도 제공합니다.
-
-AI 에이전트를 써 본 적이 없다면 [입문자 가이드](https://rea.tools/ko/guides/new-to-ai-agents/)부터 시작하세요. 리버스 엔지니어링이라는 말이 처음이라면 [리버스 엔지니어링이란?](https://rea.tools/ko/guides/what-is-reverse-engineering/)을 읽어 보세요.
-
-[Node.js](https://rea.tools/ko/get-started/#install-node)가 설치되어 있다면,
+[Node.js](https://nodejs.org/)가 설치되어 있다면,
 분석하려는 프로젝트 밖의 신뢰할 수 있는 폴더에서 다음 명령을 실행하세요.
 
 ```bash
-npx magnt setup
+npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+magnt setup
 ```
 
 에이전트를 고르고 설정 계획을 승인한 다음, 에이전트를 다시 시작하세요. 설정
 과정은 먼저 기존 설정을 백업합니다. 네이티브 분석에는 이미 가지고 있는 Hopper,
 Ghidra, IDA 또는 Kuna를 사용할 수 있고, 설정 과정에서 물어본 뒤 Hopper를 대신
-설치해 줄 수도 있습니다. 그다음 [첫 번째 조사](https://rea.tools/ko/first-investigation/)를 해 보세요.
+설치해 줄 수도 있습니다. 그다음 [첫 번째 조사](../getting-started/mcp-prompts.md)를 해 보세요.
 
-나중에 업데이트하려면 `npx magnt@latest setup`을 다시 실행하거나,
-에이전트에게 magnt를 업데이트해 달라고 요청하세요. magnt는 이 저장소,
-[rea.tools](https://rea.tools/ko/), [magnt npm 패키지](https://www.npmjs.com/package/magnt)에서만 받으세요.
+나중에 업데이트하려면 `magnt update`를 실행한 다음 `magnt setup`을 실행하거나,
+에이전트에게 magnt를 업데이트해 달라고 요청하세요. magnt는 이 저장소에서만 받으세요.
 
 설정은 [지원하는 에이전트](../getting-started/installation.md#supported-agents)에서
 작동합니다. 로컬 MCP 서버를 지원하는 다른 에이전트는
@@ -68,60 +60,51 @@ Ghidra, IDA 또는 Kuna를 사용할 수 있고, 설정 과정에서 물어본 �
 
 ## 사례
 
-각 사례는 에이전트에게 던진 질문 하나에서 시작합니다. 사례 연구를 읽으면 magnt가
-돌려준 근거와 결과를 확인한 방법을 볼 수 있습니다.
-
 ### 공룡 게임: 달리는 속도 바꾸기
 
-<a href="https://rea.tools/ko/examples/dino-lab/"><img src="../assets/readme/dino.jpg" alt="속도 슬라이더가 달린 재구현 공룡 게임이 점프하는 장면과 에이전트의 답: 속도는 6에서 시작해 13보다 낮은 동안 업데이트마다 0.001씩 늘어납니다." width="800" /></a>
+<img src="../assets/readme/dino.jpg" alt="속도 슬라이더가 달린 재구현 공룡 게임이 점프하는 장면과 에이전트의 답: 속도는 6에서 시작해 13보다 낮은 동안 업데이트마다 0.001씩 늘어납니다." width="800" />
 
 게임이 빨라지는 규칙을 찾은 다음, 속도 슬라이더를 넣어 다시 만듭니다.
-[재구현한 게임 해 보기](https://rea.tools/ko/examples/dino-lab/)
 
 ### Notion: 페이지에서 클립보드까지 복사 과정 따라가기
 
-<a href="https://rea.tools/ko/showcase/notion/"><img src="../assets/readme/notion.jpg" alt="Notion의 복사 동작이 페이지에서 preload와 메인 프로세스를 거쳐 Electron 클립보드까지 이어지는 경로. notion:clipboard:write 채널로 연결됩니다." width="800" /></a>
+<img src="../assets/readme/notion.jpg" alt="Notion의 복사 동작이 페이지에서 preload와 메인 프로세스를 거쳐 Electron 클립보드까지 이어지는 경로. notion:clipboard:write 채널로 연결됩니다." width="800" />
 
 Notion 데스크톱 앱이 텍스트와 HTML을 복사하는 과정을 단계마다 코드와 함께
-따라갑니다. [사례 연구 읽기](https://rea.tools/ko/showcase/notion/)
+따라갑니다.
 
 ### Aegis: Android 앱의 로그인 코드 다시 만들기
 
-<a href="https://rea.tools/ko/showcase/aegis/"><img src="../assets/readme/aegis.jpg" alt="시계 시간을 30초 단위 구간과 여섯 자리 코드로 바꾸는 데모와 에이전트의 답: 앱은 구간 번호와 계정 키를 섞습니다." width="800" /></a>
+<img src="../assets/readme/aegis.jpg" alt="시계 시간을 30초 단위 구간과 여섯 자리 코드로 바꾸는 데모와 에이전트의 답: 앱은 구간 번호와 계정 키를 섞습니다." width="800" />
 
 Aegis 인증 앱이 여섯 자리 로그인 코드를 만드는 방법을 찾은 다음, 시계를 직접
-움직여 볼 수 있게 계산을 다시 만듭니다. [사례 연구 읽기](https://rea.tools/ko/showcase/aegis/)
+움직여 볼 수 있게 계산을 다시 만듭니다.
 
 ### DX-Ball: 게임의 사운드 패닝 복원하기
 
-<a href="https://rea.tools/ko/showcase/dx-ball/"><img src="../assets/readme/dx-ball.jpg" alt="DX-Ball의 사운드 패닝 계산. 0x00406400의 함수에서 시작해 원본의 3,205가지 경우와 대조한 C 코드까지." width="800" /></a>
+<img src="../assets/readme/dx-ball.jpg" alt="DX-Ball의 사운드 패닝 계산. 0x00406400의 함수에서 시작해 원본의 3,205가지 경우와 대조한 C 코드까지." width="800" />
 
 벽돌의 위치가 맞는 소리가 들리는 방향을 어떻게 정하는지 복원하고, 다시 만든
 C 코드를 원본과 3,205가지 경우로 비교합니다.
-[사례 연구 읽기](https://rea.tools/ko/showcase/dx-ball/) ·
 [재구현 저장소](https://github.com/N0zoM1z0/dx-ball)
 
 ### CTF: 플래그 검사기 풀기
 
-<a href="https://rea.tools/ko/showcase/ctf/"><img src="../assets/readme/ctf.jpg" alt="플래그 검사기의 마스크 하나가 한 위치를 고르는 모습과 에이전트의 답: 마스크 26개가 방정식 26개가 되고, 이를 풀면 플래그가 나옵니다." width="800" /></a>
+<img src="../assets/readme/ctf.jpg" alt="플래그 검사기의 마스크 하나가 한 위치를 고르는 모습과 에이전트의 답: 마스크 26개가 방정식 26개가 되고, 이를 풀면 플래그가 나옵니다." width="800" />
 
 DownUnderCTF의 masked squares 문제에서 검사 과정을 찾아 방정식으로 바꾸고,
 원본 프로그램으로 플래그를 확인합니다.
-[사례 연구 읽기](https://rea.tools/ko/showcase/ctf/)
 
 ### TH04: DOS 게임의 원형 탄막 복원하기
 
-<a href="https://rea.tools/ko/showcase/th04/"><img src="../assets/readme/th04.jpg" alt="탄환 16개로 이루어진 고리 두 개. 하나는 고정되어 있고 하나는 플레이어를 겨냥하며, 16 각도 단위 간격으로 배치됩니다." width="800" /></a>
+<img src="../assets/readme/th04.jpg" alt="탄환 16개로 이루어진 고리 두 개. 하나는 고정되어 있고 하나는 플레이어를 겨냥하며, 16 각도 단위 간격으로 배치됩니다." width="800" />
 
 PC-98 게임이 탄환 고리의 간격을 정하고 플레이어를 겨냥하는 방법을 찾습니다.
-[사례 연구 읽기](https://rea.tools/ko/showcase/th04/) ·
 [재구현 저장소](https://github.com/N0zoM1z0/th04)
 
-[모든 사례 보기](https://rea.tools/ko/showcase/)
-
 magnt로 흥미로운 것을 분석해 보셨나요? 대상, 질문, 알아낸 내용을 담아
-[issue](https://github.com/morluto/rea/issues)나
-[pull request](https://github.com/morluto/rea/pulls)로 공유해 주세요.
+[issue](https://github.com/heldworld/rea/issues)나
+[pull request](https://github.com/heldworld/rea/pulls)로 공유해 주세요.
 
 ## magnt의 작동 방식
 
@@ -142,7 +125,7 @@ magnt로 흥미로운 것을 분석해 보셨나요? 대상, 질문, 알아낸 �
 magnt는 네이티브 바이너리, JavaScript와 Electron 앱, 웹사이트, .NET 어셈블리,
 Android 앱, 펌웨어, 그리고 기록된 실행 중 동작과 네트워크 활동을 다룹니다.
 [지원 대상 및 요구 사항](../reference/supported-targets.md)과
-[가이드](https://rea.tools/ko/guides/)를 참고하세요.
+[가이드](../README.md)를 참고하세요.
 
 에이전트는 실행 중인 프로그램의 내부도 볼 수 있습니다. 예를 들어 Frida로, Linux에서는 GDB나 Rizin으로도 프로그램의 메모리를
 읽을 수 있습니다.
@@ -150,27 +133,18 @@ Android 앱, 펌웨어, 그리고 기록된 실행 중 동작과 네트워크 �
 <a id="choosing-a-deep-analysis-provider"></a>
 
 네이티브 디컴파일에는 대상 형식과 내 운영체제를 지원하는 제공자를 고르세요.
-[심층 분석 제공자 선택](../reference/supported-targets.md#choosing-a-deep-analysis-provider)을 참고하세요. 이미 Ghidra나 IDA를 쓰고 있다면 [AI 에이전트로 Ghidra나 IDA 사용하기](https://rea.tools/ko/guides/ghidra-ida-ai-agent/)를 참고하세요.
+[심층 분석 제공자 선택](../reference/supported-targets.md#choosing-a-deep-analysis-provider)을 참고하세요. 이미 Ghidra나 IDA를 쓰고 있다면 [AI 에이전트로 Ghidra나 IDA 사용하기](../providers/ida-provider.md)를 참고하세요.
 
 ## 함께 제공되는 것
 
 - **명령줄 도구.** 같은 분석을 터미널에서 실행할 수 있습니다. 예:
-  `npx -y magnt@latest analyze-javascript-application /path/to/app --json`.
+  `magnt analyze-javascript-application /path/to/app --json`.
   [CLI 및 Evidence 가이드](../getting-started/cli.md)를 참고하세요.
 - **에이전트 연습 환경.** 기록한 웹 세션이나 Linux 데스크톱 앱의 로컬 사본을
   만들어 에이전트가 작업을 연습하고 결과를 확인하게 할 수 있습니다.
-  [RL 환경 만들기](https://rea.tools/ko/guides/rl-environments/)를 참고하세요.
-
-## 질문
-
-Hopper가 꼭 필요한지, 내 앱이 업로드되는지, 문제가 생기면 어떻게 해야 하는지
-궁금하신가요? [자주 묻는 질문](https://rea.tools/ko/faq/)에서 답을 찾을 수 있고,
-[Discord](https://discord.gg/GkcryMnJDM)에서 언제든 편하게 물어보셔도 됩니다.
+  [RL 환경 만들기](../agent-environments.md)를 참고하세요.
 
 ## 문서
-
-웹사이트의 [실습 가이드](https://rea.tools/ko/guides/)부터 읽어 보세요.
-정확한 옵션, 사전 요구 사항, 결과 계약은 다음 문서를 참고하세요.
 
 - [설치 및 설정](../getting-started/installation.md): 에이전트 등록, 제공자 설정, 업데이트, 제거.
 - [준비 상태 확인 및 문제 해결](../getting-started/installation.md#check-readiness-for-your-task): 특정 에이전트 또는 분석 엔진 진단.
@@ -180,33 +154,15 @@ Hopper가 꼭 필요한지, 내 앱이 업로드되는지, 문제가 생기면 �
 
 취약점은 [SECURITY.md](../../SECURITY.md)에 따라 보고하세요.
 
-## 커뮤니티
-
-- **[Discord](https://discord.gg/GkcryMnJDM)**: 질문하고, 조사 중인 내용을 공유하세요.
-- **[X (@reatools)](https://x.com/reatools)**: 새 릴리스와 새 사례 소식.
-- **[GitHub issues](https://github.com/morluto/rea/issues)**: 버그를 알리거나 기능 또는 파일 형식 지원을 요청하세요.
-
 ## 기여
 
-magnt에 도움을 보태 주세요! [issue를 등록](https://github.com/morluto/rea/issues)해
-버그를 알리거나 기능을 제안하거나, [pull request를 보내](https://github.com/morluto/rea/pulls)
+magnt에 도움을 보태 주세요! [issue를 등록](https://github.com/heldworld/rea/issues)해
+버그를 알리거나 기능을 제안하거나, [pull request를 보내](https://github.com/heldworld/rea/pulls)
 코드와 문서를 개선할 수 있습니다. 개발 환경과 검사 항목은
 [CONTRIBUTING.md](../../CONTRIBUTING.md), 검증 절차는
 [테스트 가이드](../development/testing.md)를 참고하세요.
 
 magnt를 사용하고, 버그를 보고하고, 빌드를 테스트하고, 수정에 기여해 주신 모든 분께 감사드립니다.
-
-<a href="https://rea.tools/ko/contributors/">
-  <img src="../../website/public/contributors/avatars.png" alt="magnt 기여자" />
-</a>
-
-<a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="magnt GitHub 스타 기록" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-  </picture>
-</a>
 
 ## 면책 조항
 

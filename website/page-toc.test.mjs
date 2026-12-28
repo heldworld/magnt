@@ -99,8 +99,8 @@ await test("a late clipboard result does not replace the latest section link sta
     reader: "saved",
   });
   assert.deepEqual(writes, [
-    "https://rea.tools/?preview=1#first",
-    "https://rea.tools/?preview=1#second",
+    "https://example.org/?preview=1#first",
+    "https://example.org/?preview=1#second",
   ]);
 
   await page.evaluate(() => window.pendingWrites[1].resolve());

@@ -303,7 +303,7 @@ async function stageRetentionInputs(
       cwd: workspace,
       env: {
         PATH: bin + delimiter + (process.env.PATH ?? ""),
-        GITHUB_REPOSITORY: "morluto/rea",
+        GITHUB_REPOSITORY: "heldworld/rea",
         RUNNER_TEMP: workspace,
         TRUSTED_SHA: trustedSha,
         TRIGGER_SHA: targetSha,
@@ -425,7 +425,7 @@ async function exerciseTrustedRetentionWithLegacyTarget(
     cwd: runnerWorkspace,
     env: {
       PATH: join(runnerWorkspace, "bin"),
-      CI_REPOSITORY: "morluto/rea",
+      CI_REPOSITORY: "heldworld/rea",
       CACHE_PREFIX: prefix,
       CACHE_KEEP_KEY: keepKey,
       FAKE_GH_LOG: ghLog,
@@ -448,7 +448,7 @@ async function exerciseTrustedRetentionWithLegacyTarget(
     listing!.slice("GET ".length),
     "https://example.test",
   );
-  expect(endpoint.pathname).toBe("/repos/morluto/rea/actions/caches");
+  expect(endpoint.pathname).toBe("/repos/heldworld/rea/actions/caches");
   expect(Object.fromEntries(endpoint.searchParams)).toEqual({
     per_page: "100",
     page: "1",
@@ -456,7 +456,7 @@ async function exerciseTrustedRetentionWithLegacyTarget(
     direction: "desc",
     key: prefix,
   });
-  expect(deletion).toBe("DELETE repos/morluto/rea/actions/caches/1");
+  expect(deletion).toBe("DELETE repos/heldworld/rea/actions/caches/1");
 }
 
 function expectNpmCacheRouting(action: Awaited<ReturnType<typeof readAction>>) {

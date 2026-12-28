@@ -159,7 +159,7 @@ describe("JavaScript semantic analysis: structure 1", () => {
 
   it("propagates literal, template, object, conditional, and destructured values", () => {
     const ir = analyzeJavaScriptSemantics(`
-      const prefix = "magnt";
+      const prefix = "rea";
       const suffix = "open";
       const channel = \`${"${prefix}"}:${"${suffix}"}\`;
       const options = {

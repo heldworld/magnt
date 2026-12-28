@@ -11,7 +11,7 @@ main and an older release expose the same arguments. Tool-name prefixes belong
 to the client: find the canonical magnt operation in its actual tool listing and
 server association before concluding that it is absent. A shared prefix alone
 does not establish which server an approval wildcard covers. See
-[client tool names and discovery](https://github.com/morluto/rea/blob/main/docs/getting-started/client-configuration.md#client-tool-names-and-discovery).
+[client tool names and discovery](https://github.com/heldworld/rea/blob/main/docs/getting-started/client-configuration.md#client-tool-names-and-discovery).
 
 ## Choose the remedy from the observed failure
 
@@ -136,7 +136,7 @@ deciding whether more work is needed.
 
 ## magnt installed as a client plugin
 
-A Claude Code, Codex, or Cursor Marketplace plugin owns its `magnt` server and
+A Claude Code, Codex, or Cursor plugin owns its `magnt` server and
 this skill. Doctor's `--client` and `--skill` checks and `magnt setup` read and
 write only setup-owned state, so for a plugin-only install they report
 `missing`, and applying setup would add a second `magnt` server. If this skill
@@ -145,20 +145,19 @@ setup plan for missing tools. Instead:
 
 - Check that the plugin is installed and enabled with the client's own
   listing: `claude plugin list` and `/mcp` in Claude Code, `codex plugin list`
-  in Codex, and Cursor's plugin settings for a Marketplace install.
+  in Codex, and Cursor's plugin settings.
 - Restart or reconnect the client, then read its launch error for the `magnt`
-  server if tools are still absent. Claude Code and Codex start the plugin's
-  bundled runtime; a missing build or version mismatch requires a reinstall,
-  or a fresh build when developing from source. A Cursor Marketplace install
-  starts `npx` at the version pinned in the plugin's `mcp.json`. A failed
-  download needs network access to that published version.
+  server if tools are still absent. The plugin starts `npx` with the address
+  of the magnt release that its server entry pins. A failed download needs
+  network access to that release on GitHub. The first start downloads magnt and
+  can take a minute.
 - Check analysis engines through the connected server's
   `binary_session.result.tool_availability`. `magnt doctor --provider <id> --json`
   from a shell reports that shell's environment, which can differ from the
   environment the client gave the plugin server. If you still run it through
-  the package runner, use the version pinned in the plugin manifest's server
-  entry (`magnt@<version>`), not `@latest`, so it matches the server the
-  plugin starts.
+  the package runner, use the release address pinned in the plugin's server
+  entry, not the latest-release address, so it matches the server the plugin
+  starts.
 
 Use the setup repair below only when the user wants a setup-owned registration
 instead of the plugin, and remove or disable the plugin first.
@@ -262,7 +261,7 @@ Runtime defaults affect new work only; explicit per-call arguments take
 precedence and must be corrected directly when selected. Reset restores launch
 values. Updates survive target close/open but disappear on magnt restart. They do
 not edit host deadlines, response buffers, registrations or fixed limits. See
-[limits and recovery](https://github.com/morluto/rea/blob/main/docs/reference/limits-and-recovery.md#what-agents-do).
+[limits and recovery](https://github.com/heldworld/rea/blob/main/docs/reference/limits-and-recovery.md#what-agents-do).
 
 ## Continue through an installed CLI
 

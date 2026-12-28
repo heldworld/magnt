@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
-const origin = "https://rea.tools";
+const origin = "https://example.org";
 const body =
   '<!doctype html><html lang="en"><head><script type="module" src="/assets/contributors.js"></script>' +
   '<script type="application/json" id="website-messages">{"Contributors: {count}":"[{count}]"}</script></head><body>' +
@@ -220,8 +220,8 @@ await test("changing contributor editions preserves a shared filter", async (t) 
     executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
   t.after(() => browser.close());
-  const source = "/magnt/contributors/";
-  const destination = "/magnt/es/contributors/";
+  const source = "/rea/contributors/";
+  const destination = "/rea/es/contributors/";
   const sourceBody = body
     .replace(
       "</head>",

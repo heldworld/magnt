@@ -170,7 +170,7 @@ it("Hopper reports a name outside every procedure as a resolved symbol and names
       ],
     },
   });
-  expect(continuing.remediation?.action).not.toMatch(/\bCLI\b|\brea \b|MCP/u);
+  expect(continuing.remediation?.action).not.toMatch(/\bCLI\b|`magnt \b|MCP/u);
   expect(continuing.message).not.toContain("requested address");
 
   const cli = createCli();

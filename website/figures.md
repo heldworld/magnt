@@ -59,7 +59,7 @@ generated PNGs at feed width before publishing.
 The RL environment guide uses the shared semantic HTML flow: record a test app,
 build tools and local data with magnt, then run the exported environment with
 AgentEnv. Labels distinguish environment building from task grading and training.
-The homepage links to the same guide and the announcement video. Source and
+The homepage links to the same guide. Source and
 verification scope are in [evidence/rl-environments.md](evidence/rl-environments.md).
 
 ## README showcases

@@ -9,14 +9,12 @@
 Tanyakan kepada agen coding Anda tentang sebuah aplikasi, game, atau situs web. magnt membantunya membedah isinya,<br />
 menjelaskan cara kerja sebuah fitur, menunjukkan buktinya, dan membuat versi serupa untuk proyek Anda.
 
-[![Bintang GitHub](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![Unduhan npm bulanan](https://img.shields.io/npm/dm/magnt?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/magnt)
+[![Bintang GitHub](https://img.shields.io/github/stars/heldworld/rea?style=flat-square&logo=github)](https://github.com/heldworld/rea/stargazers)
 [![Lisensi MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](../../LICENSE)
-[![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
 <sub>[English](../../README.md) · [简体中文](README_zh.md) · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Türkçe](README_tr.md) · [Русский](README_ru.md) · [Tiếng Việt](README_vi.md) · [ไทย](README_th.md) · [Deutsch](README_de.md) · [Español](README_es.md) · [Français](README_fr.md) · [Українська](README_uk.md) · [Polski](README_pl.md) · [Português (Brasil)](README_pt-BR.md) · [العربية](README_ar.md) · [فارسی](README_fa.md) · **Bahasa Indonesia** · [Italiano](README_it.md) · [Ελληνικά](README_el.md) · [മലയാളം](README_ml.md) · [Roman Urdu](README_ur-Latn.md) · [Română](README_ro.md) · [Български](README_bg.md) · [हिन्दी](README_hi.md) · [Nederlands](README_nl.md) · [বাংলা](README_bn.md)</sub>
 
-<a href="https://rea.tools/id/get-started/"><img alt="Mulai" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Bergabunglah dengan kami di Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="Ikuti magnt di X" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="../getting-started/installation.md"><img alt="Mulai" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a>
 
 <br />
 
@@ -40,19 +38,13 @@ hasilnya mencakup bukti serta keterbatasan di balik setiap kesimpulan.
 
 ## Mulai
 
-**[Ikuti panduan penyiapan di rea.tools](https://rea.tools/id/get-started/)**.
-Panduan ini menjelaskan setiap langkah untuk komputer dan agen Anda, serta
-memberi Anda prompt siap tempel agar agen Anda bisa menyiapkan magnt
-untuk Anda.
-
-Belum pernah memakai agen AI? Mulai dengan [panduan untuk pemula](https://rea.tools/id/guides/new-to-ai-agents/). Baru mendengar istilahnya? Baca [apa itu rekayasa balik](https://rea.tools/id/guides/what-is-reverse-engineering/).
-
-Jika [Node.js](https://rea.tools/id/get-started/#install-node) sudah terpasang,
+Jika [Node.js](https://nodejs.org/) sudah terpasang,
 jalankan perintah ini dari folder tepercaya di luar proyek yang ingin Anda
 analisis:
 
 ```bash
-npx magnt setup
+npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+magnt setup
 ```
 
 Pilih agen Anda, setujui rencana penyiapan, lalu mulai ulang agen Anda. Proses
@@ -60,12 +52,10 @@ penyiapan membuat cadangan konfigurasi Anda yang sudah ada terlebih dahulu.
 Analisis native dapat menggunakan Hopper, Ghidra, IDA, atau Kuna jika Anda
 memilikinya; proses penyiapan dapat memasang Hopper untuk Anda setelah meminta
 persetujuan. Setelah itu, coba
-[investigasi pertama Anda](https://rea.tools/id/first-investigation/).
+[investigasi pertama Anda](../getting-started/mcp-prompts.md).
 
-Untuk memperbarui nanti, jalankan lagi `npx magnt@latest setup`, atau minta
-agen Anda memperbarui magnt. Dapatkan magnt hanya dari repositori ini,
-[rea.tools](https://rea.tools/id/), atau
-[paket npm magnt](https://www.npmjs.com/package/magnt).
+Untuk memperbarui nanti, jalankan `magnt update`, lalu `magnt setup`, atau minta
+agen Anda memperbarui magnt. Dapatkan magnt hanya dari repositori ini.
 
 Penyiapan berfungsi dengan [agen yang didukung](../getting-started/installation.md#supported-agents);
 agen lain yang mendukung server MCP lokal dapat menggunakan
@@ -75,65 +65,54 @@ dan pemecahan masalah.
 
 ## Studi Kasus
 
-Setiap contoh berawal dari satu pertanyaan kepada agen. Baca studi kasusnya
-untuk melihat bukti yang dikembalikan magnt dan bagaimana hasilnya diperiksa.
-
 ### Game dinosaurus: ubah kecepatannya
 
-<a href="https://rea.tools/id/examples/dino-lab/"><img src="../assets/readme/dino.jpg" alt="Game dinosaurus yang dibuat ulang sedang melompat, dengan slider kecepatan, di samping jawaban agen: kecepatan dimulai dari 6 dan bertambah 0,001 setiap pembaruan, selama masih di bawah 13." width="800" /></a>
+<img src="../assets/readme/dino.jpg" alt="Game dinosaurus yang dibuat ulang sedang melompat, dengan slider kecepatan, di samping jawaban agen: kecepatan dimulai dari 6 dan bertambah 0,001 setiap pembaruan, selama masih di bawah 13." width="800" />
 
 Temukan aturan yang membuat game makin cepat, lalu buat ulang game-nya dengan
 slider kecepatan.
-[Mainkan game yang dibuat ulang](https://rea.tools/id/examples/dino-lab/)
 
 ### Notion: ikuti proses salin dari halaman ke clipboard
 
-<a href="https://rea.tools/id/showcase/notion/"><img src="../assets/readme/notion.jpg" alt="Jalur aksi salin di Notion, dari halaman melalui preload dan proses utama hingga ke clipboard Electron, yang dihubungkan oleh kanal notion:clipboard:write." width="800" /></a>
+<img src="../assets/readme/notion.jpg" alt="Jalur aksi salin di Notion, dari halaman melalui preload dan proses utama hingga ke clipboard Electron, yang dihubungkan oleh kanal notion:clipboard:write." width="800" />
 
 Telusuri bagaimana aplikasi desktop Notion menyalin teks dan HTML, langkah demi
 langkah, beserta kode di setiap langkah.
-[Baca studi kasus](https://rea.tools/id/showcase/notion/)
 
 ### Aegis: buat ulang kode OTP aplikasi Android
 
-<a href="https://rea.tools/id/showcase/aegis/"><img src="../assets/readme/aegis.jpg" alt="Demo yang mengubah waktu jam menjadi blok 30 detik dan kode enam digit, di samping jawaban agen: aplikasi mencampur nomor blok dengan kunci akun." width="800" /></a>
+<img src="../assets/readme/aegis.jpg" alt="Demo yang mengubah waktu jam menjadi blok 30 detik dan kode enam digit, di samping jawaban agen: aplikasi mencampur nomor blok dengan kunci akun." width="800" />
 
 Temukan cara autentikator Aegis membuat kode OTP enam digitnya, lalu buat ulang
 perhitungannya dengan jam yang bisa Anda geser.
-[Baca studi kasus](https://rea.tools/id/showcase/aegis/)
 
 ### DX-Ball: ungkap arah suara dalam game
 
-<a href="https://rea.tools/id/showcase/dx-ball/"><img src="../assets/readme/dx-ball.jpg" alt="Perhitungan arah suara DX-Ball, dari fungsi di 0x00406400 hingga kode C hasil rekonstruksi yang dirawat dan diperiksa terhadap 3.205 kasus asli." width="800" /></a>
+<img src="../assets/readme/dx-ball.jpg" alt="Perhitungan arah suara DX-Ball, dari fungsi di 0x00406400 hingga kode C hasil rekonstruksi yang dirawat dan diperiksa terhadap 3.205 kasus asli." width="800" />
 
 Ungkap bagaimana posisi sebuah bata menentukan dari arah mana Anda mendengar
 benturannya, lalu periksa kode C hasil rekonstruksi terhadap aslinya dalam
 3.205 kasus.
-[Baca studi kasus](https://rea.tools/id/showcase/dx-ball/) ·
 [Repositori rekonstruksi](https://github.com/N0zoM1z0/dx-ball)
 
 ### CTF: pecahkan soal flag checker
 
-<a href="https://rea.tools/id/showcase/ctf/"><img src="../assets/readme/ctf.jpg" alt="Salah satu mask flag checker yang memilih satu posisi, di samping jawaban agen: 26 mask menghasilkan 26 persamaan, dan menyelesaikannya menghasilkan flag." width="800" /></a>
+<img src="../assets/readme/ctf.jpg" alt="Salah satu mask flag checker yang memilih satu posisi, di samping jawaban agen: 26 mask menghasilkan 26 persamaan, dan menyelesaikannya menghasilkan flag." width="800" />
 
 Temukan pemeriksaan dalam tantangan masked squares DownUnderCTF, ubah menjadi
 persamaan, lalu verifikasi flag-nya dengan program aslinya.
-[Baca studi kasus](https://rea.tools/id/showcase/ctf/)
 
 ### TH04: ungkap pola peluru melingkar di game DOS
 
-<a href="https://rea.tools/id/showcase/th04/"><img src="../assets/readme/th04.jpg" alt="Dua formasi melingkar berisi 16 peluru, satu tetap dan satu diarahkan ke pemain, berjarak 16 satuan sudut." width="800" /></a>
+<img src="../assets/readme/th04.jpg" alt="Dua formasi melingkar berisi 16 peluru, satu tetap dan satu diarahkan ke pemain, berjarak 16 satuan sudut." width="800" />
 
 Temukan cara game PC-98 ini mengatur jarak peluru dalam formasi melingkar dan
 mengarahkannya ke pemain.
-[Baca studi kasus](https://rea.tools/id/showcase/th04/) ·
 [Repositori rekonstruksi](https://github.com/N0zoM1z0/th04)
 
-[Lihat semua studi kasus](https://rea.tools/id/showcase/)
-
 Pernah memakai magnt untuk sesuatu yang menarik? Bagikan melalui
-[issue](https://github.com/morluto/rea/issues) atau
-[pull request](https://github.com/morluto/rea/pulls) beserta targetnya,
+[issue](https://github.com/heldworld/rea/issues) atau
+[pull request](https://github.com/heldworld/rea/pulls) beserta targetnya,
 pertanyaan Anda, dan apa yang Anda temukan.
 
 ## Cara Kerja magnt
@@ -157,7 +136,7 @@ yang sama.
 magnt mencakup biner native, aplikasi JavaScript dan Electron, situs web, assembly
 .NET, aplikasi Android, firmware, serta rekaman aktivitas runtime dan jaringan.
 Lihat [target yang didukung dan persyaratannya](../reference/supported-targets.md)
-serta [panduan](https://rea.tools/id/guides/).
+serta [panduan](../README.md).
 
 Agen Anda juga dapat melihat isi program saat program itu berjalan, misalnya
 untuk membaca memorinya, dengan Frida, atau dengan GDB atau Rizin di Linux.
@@ -165,28 +144,18 @@ untuk membaca memorinya, dengan Frida, atau dengan GDB atau Rizin di Linux.
 <a id="choosing-a-deep-analysis-provider"></a>
 
 Untuk dekompilasi native, pilih penyedia yang mendukung format target dan sistem
-operasi Anda. Lihat [memilih penyedia analisis mendalam](../reference/supported-targets.md#choosing-a-deep-analysis-provider). Sudah memakai Ghidra atau IDA? Lihat [memakai Ghidra atau IDA dengan agen AI](https://rea.tools/id/guides/ghidra-ida-ai-agent/).
+operasi Anda. Lihat [memilih penyedia analisis mendalam](../reference/supported-targets.md#choosing-a-deep-analysis-provider). Sudah memakai Ghidra atau IDA? Lihat [memakai Ghidra atau IDA dengan agen AI](../providers/ida-provider.md).
 
 ## Juga tersedia
 
 - **Alat baris perintah.** Jalankan analisis yang sama dari terminal, misalnya
-  `npx -y magnt@latest analyze-javascript-application /path/to/app --json`.
+  `magnt analyze-javascript-application /path/to/app --json`.
   Lihat [panduan CLI dan Bukti](../getting-started/cli.md).
 - **Lingkungan latihan untuk agen.** Buat salinan lokal dari rekaman sesi web
   atau aplikasi desktop Linux agar agen dapat berlatih menjalankan tugas dan
-  memeriksa hasilnya. Lihat [Membangun lingkungan RL](https://rea.tools/id/guides/rl-environments/).
-
-## Pertanyaan
-
-Ingin tahu apakah Anda memerlukan Hopper, apakah aplikasi Anda ikut diunggah ke server, atau
-apa yang harus dilakukan saat ada yang tidak berfungsi? [FAQ](https://rea.tools/id/faq/)
-punya jawabannya, dan Anda selalu dipersilakan bertanya di
-[Discord](https://discord.gg/GkcryMnJDM).
+  memeriksa hasilnya. Lihat [Membangun lingkungan RL](../agent-environments.md).
 
 ## Dokumentasi
-
-Mulailah dari [panduan praktis di situs web](https://rea.tools/id/guides/).
-Untuk rincian opsi, prasyarat, dan kontrak hasil:
 
 - [Instalasi dan penyiapan](../getting-started/installation.md): pendaftaran agen, konfigurasi penyedia, pembaruan, dan penghapusan instalasi.
 - [Kesiapan dan pemecahan masalah](../getting-started/installation.md#check-readiness-for-your-task): diagnosis satu agen atau mesin analisis.
@@ -196,35 +165,17 @@ Untuk rincian opsi, prasyarat, dan kontrak hasil:
 
 Laporkan kerentanan melalui [SECURITY.md](../../SECURITY.md).
 
-## Komunitas
-
-- **[Discord](https://discord.gg/GkcryMnJDM)**: ajukan pertanyaan dan bagikan apa yang sedang Anda selidiki.
-- **[X (@reatools)](https://x.com/reatools)**: rilis dan contoh penggunaan baru.
-- **[Issue GitHub](https://github.com/morluto/rea/issues)**: laporkan bug atau minta fitur maupun format file baru.
-
 ## Berkontribusi
 
 Kami akan senang sekali jika Anda membantu magnt!
-[Buka issue](https://github.com/morluto/rea/issues) untuk melaporkan bug atau
-menyarankan fitur, atau [kirim pull request](https://github.com/morluto/rea/pulls)
+[Buka issue](https://github.com/heldworld/rea/issues) untuk melaporkan bug atau
+menyarankan fitur, atau [kirim pull request](https://github.com/heldworld/rea/pulls)
 untuk memperbaiki kode atau dokumentasi. Lihat [CONTRIBUTING.md](../../CONTRIBUTING.md)
 untuk penyiapan pengembangan dan pemeriksaan, serta
 [panduan pengujian](../development/testing.md) untuk jalur verifikasi.
 
 Terima kasih kepada semua orang yang menggunakan magnt, melaporkan bug, menguji
 build, dan menyumbangkan perbaikan.
-
-<a href="https://rea.tools/id/contributors/">
-  <img src="../../website/public/contributors/avatars.png" alt="Kontributor magnt" />
-</a>
-
-<a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="Riwayat bintang GitHub magnt" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-  </picture>
-</a>
 
 ## Penafian
 

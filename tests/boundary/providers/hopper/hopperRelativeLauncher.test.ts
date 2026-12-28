@@ -38,7 +38,7 @@ it.skipIf(process.platform === "win32")(
       await import(${JSON.stringify(fakeBridge)});
     `,
     );
-    const script = `#!/bin/sh\nREA_SELECTED_LAUNCHER="$0" exec '${process.execPath}' '${helper}' "$@"\n`;
+    const script = `#!/bin/sh\nMAGNT_SELECTED_LAUNCHER="$0" exec '${process.execPath}' '${helper}' "$@"\n`;
     for (const path of [
       join(root, "my-hopper"),
       join(root, "physical/my-hopper"),

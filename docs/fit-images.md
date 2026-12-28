@@ -182,7 +182,7 @@ into memory. A FIT may declare at most 1,024 images and 1,024
 configurations, and an image at most 8 hash nodes; the devicetree parser's
 node, property and depth bounds also apply. These are fixed resource bounds
 with no runtime override; configurable ceilings are tracked in
-[#6176](https://github.com/morluto/rea/issues/6176).
+#6176.
 
 Every image is charged against `artifact_limits.expanded_bytes` before any is
 hashed, including images that share one range through `image-data`, because

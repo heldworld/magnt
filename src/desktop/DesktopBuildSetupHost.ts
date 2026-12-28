@@ -218,7 +218,7 @@ const readSetupFacts = async (
       ? {}
       : {
           packBlocker:
-            "Packing magnt's build-computer runtime needs a magnt checkout: run magnt setup --desktop-build from one (see docs/getting-started/installation.md#run-rea-from-a-checkout), or pack an archive yourself and set MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE.",
+            "Packing magnt's build-computer runtime needs a magnt checkout: run magnt setup --desktop-build from one (see docs/getting-started/installation.md#run-magnt-from-a-checkout), or pack an archive yourself and set MAGNT_BUILD_COMPUTER_MAGNT_ARCHIVE.",
         }),
     ...(agentEnv === undefined
       ? {}

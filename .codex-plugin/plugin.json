@@ -1,13 +1,13 @@
 {
   "name": "magnt",
-  "version": "7.1.0",
+  "version": "8.0.0",
   "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
   "author": {
-    "name": "morluto",
-    "url": "https://github.com/morluto"
+    "name": "heldworld",
+    "url": "https://github.com/heldworld"
   },
-  "homepage": "https://rea.tools/",
-  "repository": "https://github.com/morluto/rea",
+  "homepage": "https://github.com/heldworld/rea",
+  "repository": "https://github.com/heldworld/rea",
   "license": "MIT",
   "keywords": [
     "reverse-engineering",
@@ -15,20 +15,20 @@
     "decompiler",
     "mcp-server"
   ],
-  "skills": "./skills",
+  "skills": "./.cursor-plugin/skills",
   "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "magnt",
     "shortDescription": "Reverse engineer anything",
     "longDescription": "Reverse engineer anything with agents, from app behavior down to native binaries.",
-    "developerName": "morluto",
+    "developerName": "heldworld",
     "category": "Developer Tools",
     "capabilities": [
       "Interactive",
       "Read",
       "Write"
     ],
-    "websiteURL": "https://rea.tools/",
+    "websiteURL": "https://github.com/heldworld/rea",
     "defaultPrompt": [
       "Use magnt to explain how this binary implements a feature.",
       "Use magnt to compare two versions of this application.",

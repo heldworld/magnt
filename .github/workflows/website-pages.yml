@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: Publish both hosts, or Pages while configuring Cloudflare
+        description: Publish to GitHub Pages, or to Cloudflare as well
         type: choice
         required: true
-        default: both
+        default: pages
         options:
           - both
           - pages
@@ -41,9 +41,10 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_URL: ${{ vars.WEBSITE_CLOUDFLARE_URL }}
         run: |
-          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
-            echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in repository Actions secrets before publishing."
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" || -z "$CLOUDFLARE_URL" ]]; then
+            echo "::error::Set the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID Actions secrets and the WEBSITE_CLOUDFLARE_URL Actions variable before publishing to Cloudflare."
             exit 1
           fi
       - name: Check out the repository
@@ -145,6 +146,7 @@ jobs:
         env:
           PAGES_URL: ${{ steps.deployment.outputs.page_url }}
           PUBLISH_TARGET: ${{ inputs.target }}
+          CLOUDFLARE_URL: ${{ vars.WEBSITE_CLOUDFLARE_URL }}
         run: |
           python3 -u - <<'PY'
           import hashlib
@@ -153,13 +155,13 @@ jobs:
           import sys
           import time
           from urllib.error import URLError
-          from urllib.parse import urljoin, urlsplit
+          from urllib.parse import urljoin
           from urllib.request import Request, urlopen
 
           def open_public(url, accept=None):
               headers = {
                   "Cache-Control": "no-cache",
-                  "User-Agent": "magnt-Website-Verifier/1.0 (+https://github.com/morluto/rea)",
+                  "User-Agent": "magnt-Website-Verifier/1.0 (+https://github.com/heldworld/rea)",
               }
               if accept:
                   headers["Accept"] = accept
@@ -174,7 +176,7 @@ jobs:
               sys.exit("Unknown publication target: " + target)
           hosts = {"GitHub Pages": pages_url}
           if target == "both":
-              hosts["Cloudflare"] = "https://rea.tools/"
+              hosts["Cloudflare"] = os.environ["CLOUDFLARE_URL"]
           pending = dict(hosts)
           for attempt in range(24):
               for name, base in list(pending.items()):
@@ -198,8 +200,8 @@ jobs:
           for name, base in hosts.items():
               with open_public(urljoin(base, ".well-known/agent-skills/index.json")) as response:
                   skill, = json.load(response)["skills"]
-              # Fetch from each selected host, including the /magnt/ mirror.
-              artifact_url = urljoin(base, urlsplit(skill["url"]).path.lstrip("/"))
+              # Fetch from each selected host, not only the canonical one.
+              artifact_url = urljoin(base, skill["url"].partition("/rea/")[2])
               with open_public(artifact_url) as response:
                   digest = "sha256:" + hashlib.sha256(response.read()).hexdigest()
               if digest != skill["digest"]:

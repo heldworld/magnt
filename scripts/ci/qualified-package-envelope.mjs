@@ -136,15 +136,6 @@ export async function sha256File(path) {
   return hash.digest("hex");
 }
 
-export async function verifyPublishedPackageIntegrity(tarball, integrity) {
-  const hash = createHash("sha512");
-  for await (const chunk of createReadStream(tarball)) hash.update(chunk);
-  if (integrity !== `sha512-${hash.digest("base64")}`)
-    throw new Error(
-      "Published npm integrity differs from the original qualified package",
-    );
-}
-
 export async function workflowPackageIdentity() {
   const sourceSha = process.env.GITHUB_SHA;
   if (sourceSha === undefined || !/^[a-f0-9]{40}$/u.test(sourceSha))

@@ -2430,7 +2430,7 @@ it.each([
     { code: true, packet_capture: true, signal_recording: true },
   ],
   [
-    "scripts/ci/npm-release-state.mjs",
+    "scripts/release-changelog.mjs",
     { code: true, package: true, runtime: true, apple: false },
   ],
   [
@@ -3560,7 +3560,7 @@ it.each([
   "package-lock.json",
   ".nvmrc",
   ".npmrc",
-  "scripts/plugin-mcp-launcher.mjs",
+  "scripts/magnt.mjs",
   ".claude-plugin/plugin.json",
   ".codex-plugin/plugin.json",
   ".codex-plugin/mcp.json",

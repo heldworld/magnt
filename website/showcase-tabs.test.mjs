@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
-const origin = "https://rea.tools";
+const origin = "https://example.org";
 
 async function openShowcase(
   browser,
@@ -513,7 +513,7 @@ const thoughtTail = (page, pseudo) =>
       return { left: style.left, right: style.right };
     }, pseudo);
 
-await test("long translated headlines keep the announcement inside the narrow home grid", async (t) => {
+await test("long translated headlines stay inside the narrow home grid", async (t) => {
   const browser = await chromium.launch({
     executablePath: process.env.MAGNT_BROWSER_EXECUTABLE,
   });
@@ -521,14 +521,9 @@ await test("long translated headlines keep the announcement inside the narrow ho
   const page = await openShowcase(browser, "/el/");
   await page.setViewportSize({ width: 320, height: 800 });
   const grid = await page.locator(".home-start-grid").boundingBox();
-  for (const selector of [".home-announcement a", ".home-intro h1"]) {
-    const box = await page.locator(selector).boundingBox();
-    assert.ok(
-      box.x >= grid.x,
-      `${selector} starts at ${box.x}, before ${grid.x}`,
-    );
-    assert.ok(box.x + box.width <= grid.x + grid.width);
-  }
+  const box = await page.locator(".home-intro h1").boundingBox();
+  assert.ok(box.x >= grid.x, `h1 starts at ${box.x}, before ${grid.x}`);
+  assert.ok(box.x + box.width <= grid.x + grid.width);
 });
 
 await test("reasoning tails point toward the illustration in narrow home pages", async (t) => {

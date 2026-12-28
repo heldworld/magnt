@@ -2,45 +2,42 @@
 
 Run magnt, connect your selected agents, and check the tools needed for your task.
 Setup previews configuration changes and asks for approval before applying them.
-New to magnt? The [step-by-step guide on rea.tools](https://rea.tools/get-started/)
-walks through setup for your computer and agent. Check [host compatibility](../reference/supported-targets.md#host-compatibility)
+Check [host compatibility](../reference/supported-targets.md#host-compatibility)
 for Node.js versions on older Macs, Windows on ARM, WSL2 and provider requirements.
 
-| Task                                  | Section                                                                                                                                                           |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connect an agent                      | [Start setup](#start-setup), then [review changes](#review-setup-changes)                                                                                         |
-| Run magnt without registering MCP     | [One-off CLI use](#one-off-cli-use)                                                                                                                               |
-| Install with Nix                      | [Nix profile](#nixos) or [NixOS configuration](#declarative-nixos-installation)                                                                                   |
-| Install a Claude Code/Codex plugin    | [Agent plugins and marketplaces](#agent-plugins-and-marketplaces)                                                                                                 |
-| Install the Cursor Marketplace plugin | [Cursor Marketplace](#cursor-marketplace)                                                                                                                         |
-| Run unreleased code                   | [Run magnt from a checkout](#run-rea-from-a-checkout)                                                                                                             |
-| Diagnose one task                     | [Scoped readiness checks](#check-readiness-for-your-task)                                                                                                         |
-| Configure an analysis engine          | [Hopper](#hopper), [Ghidra](#ghidra), the [IDA guide](../providers/ida-provider.md), [Binary Ninja](../providers/binary-ninja.md), or [Kuna](../kuna-provider.md) |
-| Update or remove magnt                | [Maintenance](#diagnose-update-and-remove)                                                                                                                        |
-| Resolve a client-specific problem     | [Client configuration](client-configuration.md)                                                                                                                   |
+| Task                               | Section                                                                                                                                                           |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connect an agent                   | [Start setup](#start-setup), then [review changes](#review-setup-changes)                                                                                         |
+| Run magnt without registering MCP  | [One-off CLI use](#one-off-cli-use)                                                                                                                               |
+| Install with Nix                   | [Nix profile](#nixos) or [NixOS configuration](#declarative-nixos-installation)                                                                                   |
+| Install a Claude Code/Codex plugin | [Agent plugins and marketplaces](#agent-plugins-and-marketplaces)                                                                                                 |
+| Run unreleased code                | [Run magnt from a checkout](#run-magnt-from-a-checkout)                                                                                                           |
+| Diagnose one task                  | [Scoped readiness checks](#check-readiness-for-your-task)                                                                                                         |
+| Configure an analysis engine       | [Hopper](#hopper), [Ghidra](#ghidra), the [IDA guide](../providers/ida-provider.md), [Binary Ninja](../providers/binary-ninja.md), or [Kuna](../kuna-provider.md) |
+| Update or remove magnt             | [Maintenance](#diagnose-update-and-remove)                                                                                                                        |
+| Resolve a client-specific problem  | [Client configuration](client-configuration.md)                                                                                                                   |
 
 ## Start setup
 
 ```bash
-npx magnt setup
+npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+magnt setup
 ```
+
+You need [Node.js](https://nodejs.org) first, which includes npm. The first
+command installs the latest release from this repository. The second asks you to
+[review and approve its setup plan](#review-setup-changes).
 
 magnt can inspect files on its own. For deeper analysis of compiled programs,
 it uses a separate tool such as [Ghidra](#ghidra).
 
-npm may ask to download magnt before setup starts. magnt then asks you to
-[review and approve its setup plan](#review-setup-changes).
-
-During package resolution, npm may print a deprecation warning for `prebuild-install`
+During installation, npm may print a deprecation warning for `prebuild-install`
 from transitive native dependencies (such as Frida). This warning originates from
 the upstream dependency tree and does not affect magnt or indicate setup failure.
 
-For the latest published release, use `npx magnt@latest setup`.
-[Package-runner and global-installation options](#package-runners-and-global-installation)
-cover explicit versions, Bun, runtime requirements, and the curl wrapper.
-
-If you use npx, replace `magnt` at the start of the commands below with the
-same npx launcher, such as `npx magnt` or `npx magnt@latest`.
+If npm reports a permission error, use the
+[installation wrapper](#global-installation-wrapper) on Linux, or run magnt
+[without installing it](#package-runners-and-global-installation).
 
 ## Review setup changes
 
@@ -121,8 +118,7 @@ recovery, check the named files and backups before retrying.
 
 ## Check readiness for your task
 
-Run `npx magnt doctor` after `npx magnt setup`. If you installed
-the `magnt` command, run `magnt doctor`. Doctor checks your installation
+Run `magnt doctor` after `magnt setup`. Doctor checks your installation
 without changing it. You can also ask your agent to run the check.
 
 | What to check                      | Command                                                    |
@@ -144,7 +140,7 @@ checks. In an explicit scope, `scope_checks` determine `healthy` and the exit
 status. `--target` adds a target check. Use a scope option as well to limit
 the rest of the report.
 
-Before opening a compiled program, run `npx magnt doctor --json` or ask
+Before opening a compiled program, run `magnt doctor --json` or ask
 your agent to run it. A healthy Android setup with JADX alone cannot analyze
 a Windows `.exe`. Check `native_analysis.available_providers` for tools
 that passed the provider and startup checks. A problem with one provider
@@ -207,9 +203,8 @@ their own status. `open_binary` keeps the refusal described above.
 Add `--json` to [your Doctor command](#check-readiness-for-your-task) for
 structured results.
 
-To refresh a registration you created with npx, run `npx magnt@latest setup`.
-Review the setup plan before approving it. Use `magnt update` for an npm or Bun
-global installation. For other installations, follow
+Use `magnt update` for an npm or Bun global installation, then run `magnt setup`
+and review its plan before approving it. For other installations, follow
 [the update instructions for your installation](#update-the-owning-installation).
 
 - Run `magnt uninstall` to remove magnt-owned user registrations and managed skills.
@@ -248,7 +243,8 @@ restore an extracted installation.
    `MAGNT_CACHE_KEY` with the key from the error and confirm the path and
    package version. These subcommands require npm with `cache npx` support.
 2. Run `npm cache npx rm MAGNT_CACHE_KEY`, then rerun the affected version with
-   registry access using `npx --yes magnt@VERSION doctor --json`. In
+   network access using `npx --yes RELEASE_URL doctor --json`, where
+   `RELEASE_URL` is the [address of that release](#package-runners-and-global-installation). In
    Windows PowerShell use `npm.cmd` and `npx.cmd` if script execution is
    blocked.
 3. Once doctor can start, restart the affected client. If the cached launcher
@@ -266,8 +262,9 @@ If npm uses a different prefix from the Linux curl installer, run
 prefix. Bun needs version 1.2.17 or later. Update a Nix installation
 [through Nix](#nixos), then run `magnt setup` again.
 
-The updater uses the manager's configured registry and verifies the new CLI
-version after installation. If progress output fails, run `magnt --version`
+The updater reads the latest release of this repository on GitHub, installs its
+`magnt.tgz` with the same package manager and verifies the new CLI version
+after installation. If progress output fails, run `magnt --version`
 before retrying. The package manager may have finished.
 
 Updates leave dependency lifecycle scripts disabled. Check the
@@ -288,12 +285,11 @@ select a project-local executable before magnt starts; see
 This does not change agent registrations:
 
 ```bash
-npx magnt@latest inspect-artifact /absolute/path/to/archive.zip --json
+magnt inspect-artifact /absolute/path/to/archive.zip --json
 ```
 
-This reads the selected artifact without configuring an MCP client. npm may
-prompt to install the magnt package for the command; package installation is
-separate from MCP registration. See [CLI and Evidence](cli.md) for other
+This reads the selected artifact without configuring an MCP client. Installing
+the package is separate from MCP registration. See [CLI and Evidence](cli.md) for other
 single-command inspections.
 
 Use MCP when the task needs retained Evidence pages, a live provider session,
@@ -308,9 +304,9 @@ attachment and configuration restoration across clients.
 
 With flakes enabled on x86_64 or aarch64 Linux, you can install magnt
 and its Node.js runtime straight from this repository. The flake follows
-the default branch, which can include changes since the last npm release.
+the default branch, which can include changes since the last release.
 To try it without installing it in your profile, run
-`nix run github:morluto/rea -- --version`.
+`nix run github:heldworld/rea -- --version`.
 
 For a personal installation, run these commands as your usual user.
 If you have another copy of magnt, check `command -v magnt` before setup.
@@ -319,10 +315,10 @@ To switch profiles, run the new profile's `bin/magnt setup` by its full path.
 Running `doctor` from that profile shows the same full path in its repair
 command even if your shell still finds the old profile first.
 The two profiles may contain the same package today and upgrade separately
-later. The `magnt` and `magnt` names in one profile are interchangeable.
+later.
 
 ```sh
-nix profile add github:morluto/rea
+nix profile add github:heldworld/rea
 magnt setup
 ```
 
@@ -360,7 +356,7 @@ profile and run that profile's setup command, for example
 `~/.nix-profile/bin/magnt setup`. Check that the client now names the
 profile command before removing the link again.
 
-Both `magnt` and `magnt` use the packaged Node.js
+The installed command uses the packaged Node.js
 runtime and procps, including when an agent starts with a minimal search path.
 Bring your own analysis tools. The package omits the optional Frida binding.
 Hopper installation and individual providers need separate host checks.
@@ -372,7 +368,7 @@ depends on missing helpers.
 
 ### Declarative NixOS installation
 
-Add `inputs.magnt.url = "github:morluto/rea";` to your system flake. Include
+Add `inputs.magnt.url = "github:heldworld/rea";` to your system flake. Include
 `magnt` in its output arguments and add the following entries to the
 `modules` list of your `nixosSystem`.
 
@@ -551,7 +547,7 @@ On Linux or macOS, run:
 
 ```bash
 export CLAUDE_CONFIG_DIR="$HOME/.claude-magnt"
-npx magnt setup --client claude_code
+magnt setup --client claude_code
 claude
 ```
 
@@ -563,8 +559,8 @@ skill to its `skills` directory. A new profile may need
 [Claude Code authentication](https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts).
 
 Run `claude mcp list` in that terminal to verify the registration, or run
-`npx magnt doctor --client claude_code --skill --json` to check the skill
-too. To update the profile, run `npx magnt@latest setup --client claude_code` there, review the
+`magnt doctor --client claude_code --skill --json` to check the skill
+too. To update the profile, run `magnt update` and `magnt setup --client claude_code` there, review the
 plan, and restart Claude Code. To remove it, back up the profile's magnt skill,
 run `claude mcp remove --scope user magnt`, and remove
 `$CLAUDE_CONFIG_DIR/skills/reverse-engineer-anything`.
@@ -593,7 +589,7 @@ before restarting the project session.
 ## Released package and main
 
 `@latest` selects the published npm release. The repository documents current
-main, so new features may need a [source build](#run-rea-from-a-checkout).
+main, so new features may need a [source build](#run-magnt-from-a-checkout).
 Registrations continue to launch the installation that ran setup. Use the
 connected server's tool list and schemas to see what it supports.
 
@@ -606,14 +602,14 @@ any analysis engines your task uses.
 Build the checkout with the Node.js version in `.nvmrc`.
 
 ```bash
-git clone https://github.com/morluto/rea.git
+git clone https://github.com/heldworld/rea.git
 cd magnt
 npm ci --include=dev
 npm run build:cached
 ```
 
 Use `npm run build:direct` on hosts such as FreeBSD without a Turborepo binary.
-[Windows source checkouts](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#windows-source-checkouts)
+[Windows source checkouts](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#windows-source-checkouts)
 need an extra step for the native addon.
 
 Run `npm link` to put the checkout's `magnt` on `PATH`, or run
@@ -629,11 +625,11 @@ the agents. For desktop builds, also repack the
 ## Skill-only installation
 
 ```bash
-npx skills add morluto/rea --skill reverse-engineer-anything
+npx skills add heldworld/rea --skill reverse-engineer-anything
 ```
 
 This installs the agent instructions and references. Follow the skill's
-[connection guide](https://github.com/morluto/rea/blob/main/.agents/skills/reverse-engineer-anything/SKILL.md#connect-only-when-needed)
+[connection guide](https://github.com/heldworld/rea/blob/main/.agents/skills/reverse-engineer-anything/SKILL.md#connect-only-when-needed)
 when a task needs MCP. If you run magnt setup, use `--skill=false` to keep the
 separately installed copy under its own manager.
 
@@ -692,14 +688,7 @@ hosted connector; see [its configuration](client-configuration.md#other-client-s
 | Kilo Code                 | `kilo`                  |
 | Mistral Vibe CLI          | `vibe`                  |
 
-Some clients require a minimum release.
-`droid`, `dsh`, `kimi`, `qoder`, `trae`, `workbuddy` and `zcode` require
-`magnt@6.5.0` or later. `freebuff` requires 6.8.0 or later; older releases
-reject `magnt setup --client freebuff` as an unsupported client. `lm_studio`
-requires a release after 6.8.0. `cline_vscode`, `cline_vscode_insiders`,
-`cline_vscodium`, `cline_cursor`, `cline_windsurf`, `kiro`, `mastracode`, `zed`,
-`amp`, `mcporter`, `fx`, `junie`, `goose` and `kilo` require a release after
-6.9.0. `vibe` requires a release after 7.0.0. Setup never selects
+Setup never selects
 `mcporter` from detection, because MCPorter already imports the registrations
 setup writes for other clients; select it with `--client mcporter`.
 
@@ -825,7 +814,7 @@ On macOS, check the reported reason before retrying:
   `defaults write <Hopper bundle identifier> PythonPath <path to the Python library>`.
   Match the library's architecture to Hopper's. Doctor can inspect the file.
   Verify startup to establish what Hopper actually loads. See
-  [the Python startup report](https://github.com/morluto/rea/issues/7954).
+  the Python startup report.
 - **Saved `.hop` database.** macOS Hopper won't start the magnt bridge through
   its database-open route. Use the original executable. Only supported Linux
   demo launches can open a saved database.
@@ -982,8 +971,8 @@ If `magnt doctor --json` reports `native_decompiler` as missing on macOS x64 or
 arm64, the official release archive does not ship a macOS decompiler. Ghidra
 12.2's `ghidra_12.2_PUBLIC_20261016.zip` includes only `os/linux_x86_64` and
 `os/win_x86_64`, the same gap tracked in
-[#7018](https://github.com/morluto/rea/issues/7018) and
-[#7019](https://github.com/morluto/rea/issues/7019). The archive includes the
+#7018 and
+#7019. The archive includes the
 decompiler source. For Ghidra 12.2, you can build the executable manually with
 an existing Xcode Command Line Tools installation, `make`, and `bison`:
 
@@ -1404,51 +1393,40 @@ and MCP server under an ordinary user.
 
 ## Agent plugins and marketplaces
 
-magnt's npm package is the shared Claude Code and Codex plugin artifact. It
-contains `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and the
-canonical generated `skills/` tree. Both manifests select `./skills` and run a plain Node bootstrap pinned to
-that exact package version. The client must have a supported standalone `node`
-on its PATH. Claude expands its documented `CLAUDE_PLUGIN_ROOT` in the script
-argument; Codex resolves `cwd: "."` from the installed plugin root before
-launching the relative script. The bootstrap verifies the package version and runs its bundled runtime in
-the same process, preserving stdio and magnt's provider/worker cleanup. It does
-not start another package runner or download a different runtime. The existing release skill
-generator also pins CLI recovery commands to the same version.
+The magnt release archive is also the Claude Code and Codex plugin. It contains
+`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and the skill the
+plugins use. The repository's marketplaces are declared in
+`.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`. Both
+install the plugin from this Git repository.
 
-The repository's single-plugin marketplaces are declared in
-`.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`.
-Both select an exact `magnt` npm version instead of mutable source-checkout
-contents. Release Please updates their selectors alongside the plugin manifests.
-Claude Code and Codex do not need plugin-only publication or generated skill
-files committed to Git. The Cursor Marketplace plugin is the exception in
-[Cursor Marketplace](#cursor-marketplace): its skill copy is committed because
-that install is a Git checkout.
+Each manifest starts the MCP server from the release with the same version,
+using `npx` and the address of that release's `magnt.tgz`. The client must have
+Node.js and npm on its PATH, and network access the first time the server
+starts. That first start downloads magnt and can take a minute.
+
 The qualified release archive contains a runtime-only manifest and
 `npm-shrinkwrap.json` plus bundled runtime dependencies, including PTY packages
 for each supported OS and CPU; development dependencies and development-only overrides
 stay in the source manifest and lockfile. Both clients receive this same archive.
 
-The npm package includes the Claude Code and Codex plugin manifests.
 For local source development, run
-`npm ci --include=dev && npm run build:cached` to generate
-the runtime and packaged skill before loading the repository as a plugin.
-A source plugin uses the locally built runtime and generated skill; rebuild after
-source changes. Missing builds and mismatched version pins fail with an actionable
-error. The authored `.agents/skills/` tree is not the plugin's shipped skill layout.
+`npm ci --include=dev && npm run build:cached` to generate the runtime and
+packaged skill, then [register the checkout](#run-magnt-from-a-checkout).
+The plugin manifests always start a published release, not local source changes.
 Windows source workflows that need native controls still require the
-[Windows source-checkout build](https://github.com/morluto/rea/blob/main/native/windows/README.md#build).
+[Windows source-checkout build](https://github.com/heldworld/rea/blob/main/native/windows/README.md#build).
 
 In Claude Code:
 
 ```text
-/plugin marketplace add morluto/rea
+/plugin marketplace add heldworld/rea
 /plugin install magnt@magnt
 ```
 
 In Codex CLI, add the marketplace and install magnt:
 
 ```bash
-codex plugin marketplace add morluto/rea
+codex plugin marketplace add heldworld/rea
 codex plugin add magnt@magnt
 ```
 
@@ -1463,8 +1441,7 @@ only the registrations and skill locations that `magnt setup` manages, so for a
 plugin-only install `magnt doctor --client <id>` and `magnt doctor --skill` report
 `missing` and recommend `magnt setup`. Do not follow that remediation. Check the
 plugin with the client instead (`claude plugin list` and `/mcp` in Claude
-Code, `codex plugin list` in Codex, Cursor's plugin settings for a Marketplace
-install).
+Code, `codex plugin list` in Codex, Cursor's plugin settings).
 
 For analysis engines, ask the connected server: have the agent call
 `binary_session` and read `result.tool_availability`, which reports what the
@@ -1472,92 +1449,64 @@ server the plugin started can use, with reasons and remediation. See
 [MCP contracts](../reference/mcp-contracts.md).
 
 A plugin does not put `magnt` on your `PATH`. To check an engine from a
-terminal, use the package runner at the version the plugin pins:
-
-<!-- x-release-please-start-version -->
+terminal, run the release the plugin pins:
 
 ```bash
-npx -y magnt@7.1.0 doctor --provider ghidra --json
+npx -y https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz doctor --provider ghidra --json
 ```
-
-<!-- x-release-please-end -->
 
 If your installed plugin is older, use the version in its manifest instead.
 That report describes the terminal's environment, not the plugin server's.
 The server inherits the client's environment, so a setting such as
 `GHIDRA_INSTALL_DIR` that exists only in your terminal does not reach it.
 
-### Cursor Marketplace
+### Cursor plugin
 
-Cursor's Marketplace installs this public repository as one plugin. The
-install includes both the `reverse-engineer-anything` skill and the `magnt` MCP
-server. magnt does not publish an MCP-only "Add to Cursor" install link, because
-that link would register the server without the skill.
+This repository also carries a Cursor plugin manifest,
+`.cursor-plugin/plugin.json`, with the `reverse-engineer-anything` skill and the
+`magnt` MCP server in `mcp.json`. For most people,
+`magnt setup --client cursor` is the way to connect Cursor. It writes
+`~/.cursor/mcp.json` and the setup-owned skill.
 
-The manifest is `.cursor-plugin/plugin.json`. Cursor discovers `mcp.json` at
-the repository root and the skill directory named by `skills`. The committed
-skill is `.cursor-plugin/skills/reverse-engineer-anything`, a copy of the
-authored skill at `.agents/skills/reverse-engineer-anything`.
-`node scripts/generate-cursor-plugin-skill.mjs --check` fails when that copy
-drifts, including in `npm run docs:check` and package prepack. Marketplace
-installs are a Git checkout and do not contain `dist/`. The server entry
-therefore runs the published package instead of a local build:
-
-<!-- x-release-please-start-version -->
+If you install the repository as a Cursor plugin instead, the server entry runs
+the published release rather than a local build:
 
 ```json
 {
   "mcpServers": {
     "magnt": {
       "command": "npx",
-      "args": ["-y", "magnt@7.1.0", "mcp"]
+      "args": [
+        "-y",
+        "https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz",
+        "mcp"
+      ]
     }
   }
 }
 ```
 
-<!-- x-release-please-end -->
+The skill in `.cursor-plugin/skills/reverse-engineer-anything` is a copy of the
+authored skill at `.agents/skills/reverse-engineer-anything`.
+`node scripts/generate-cursor-plugin-skill.mjs --check` fails when that copy
+drifts, including in `npm run docs:check` and package prepack. The skill text
+can describe capabilities newer than the pinned server until the next release;
+follow the connected server's tool list.
 
-Release Please updates that pin with `.cursor-plugin/plugin.json` and
-`package.json`. The skill text can describe capabilities newer than the pinned
-server until the next release; follow the connected server's tool list. The
-same pin is what `magnt doctor --provider <id>` should use when you inspect an
-engine from a terminal, as shown above.
+Use the plugin or the setup registration, not both, so Cursor does not start two
+`magnt` servers. The plugin does not install analysis engines, Node.js or npm.
+Restart Cursor after installing it. If tools stay missing, read the plugin
+server's launch error. `magnt doctor --client cursor` does not see plugin state
+and can report `missing`; do not run setup to repair a plugin-only install.
 
-A Marketplace install gives you:
+<a id="mcp-registry"></a>
 
-- the `reverse-engineer-anything` skill and its references
-- an `magnt` MCP server launched with `npx -y magnt@<pinned version> mcp`
-  (Cursor shows it as `plugin-rea-magnt`)
-- the shared plugin logo at `assets/magnt-plugin.png`
-
-It does not install analysis engines, put `magnt` on `PATH`, or write
-`~/.cursor/mcp.json`. `magnt setup --client cursor` remains the direct
-registration path and still writes that file plus the setup-owned skill. Use
-the Marketplace plugin or that registration, not both, so Cursor does not
-start two `magnt` servers.
-
-Node.js and npm must be available to Cursor. The plugin does not install them.
-Restart Cursor after the plugin is listed. If tools stay missing, read the
-plugin server's launch error. `magnt doctor --client cursor` does not see
-Marketplace state and can report `missing`; do not run setup to repair a
-plugin-only install.
-
-## MCP Registry
-
-magnt is published in the official MCP Registry as `io.github.heldworld/magnt`. Registry
-clients can discover the server and install the existing public `magnt` npm
-package; the Registry entry does not introduce a second distribution artifact.
-
-For a client that supports Registry discovery, search for `io.github.heldworld/magnt`
-and select the npm package. The published metadata launches the existing stdio
-server through `npx` with the `mcp` command.
+## Manual MCP registration
 
 For supported clients, prefer `magnt setup`: it records the absolute JavaScript
 runtime and entry script of the magnt installation performing setup. Client starts
 then use that installation directly, keeping the client's working directory
-without running npm or Bun package resolution there. Registry clients control
-their own package acquisition; Registry metadata cannot name local absolute paths.
+without running npm or Bun package resolution there.
 
 For manual stdio configuration, substitute the absolute paths of an existing
 installation (use the command shown in a setup dry-run):
@@ -1585,31 +1534,51 @@ If the saved launcher stops working after a package or runtime is removed, see
 Package runners can read project configuration. Acquire magnt from a trusted
 working directory outside the target project and any magnt source checkout, and
 pass absolute target paths to analysis commands. To run magnt from its checkout,
-use the [source checkout instructions](#run-rea-from-a-checkout).
+use the [source checkout instructions](#run-magnt-from-a-checkout).
 magnt cannot validate package acquisition that happens before its entrypoint starts.
-To request the latest release explicitly, use:
+
+Each release is a file named `magnt.tgz` on this repository's
+[releases page](https://github.com/heldworld/rea/releases). Two addresses reach it:
+
+| Release            | Address                                                                    |
+| ------------------ | -------------------------------------------------------------------------- |
+| The latest release | `https://github.com/heldworld/rea/releases/latest/download/magnt.tgz`      |
+| One version        | `https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz` |
+
+Install the latest release globally, then run setup from that installation:
 
 ```bash
-npx magnt@latest setup
+npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+magnt setup
 ```
 
-magnt runs the version npm selects. To update older agent registrations, run the
-latest-version command and review its setup plan. For unattended package
-downloads, add `--yes` before the package name; this does not approve magnt's
-setup changes.
+Review the plan, approve the changes, and restart the selected clients.
+Installing the global package alone leaves existing registrations in place.
+Use `magnt update` to update the global installation. Each client still has its own
+magnt process and analysis state.
 
-For an intentional rollback, make the package request explicit:
+To install one specific version, or to go back to it, use its address:
 
 ```bash
-npm exec --yes --package=magnt@2.4.0 -- magnt setup
+npm install --global https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz
 ```
+
+To run magnt once without installing it, pass a version's address to `npx`. The
+`--yes` option accepts the download, not magnt's setup changes:
+
+```bash
+npx --yes https://github.com/heldworld/rea/releases/download/magnt-8.0.0/magnt.tgz setup
+```
+
+`npx` keeps what it downloaded for an address, so with the latest-release address
+it can go on running an older version. Use a version's address with `npx`.
 
 Setup binds persistent MCP registrations to the installation that performed setup.
 Running current setup later migrates recognized legacy package-runner registrations
 through the normal reviewed setup transaction.
 
-With Bun, `bunx magnt setup` (or `bunx magnt@latest setup`) is the
-equivalent acquisition entry point. Managed registrations use the selected Bun
+With Bun, `bun add --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz`
+installs the same release. Managed registrations use the selected Bun
 executable and magnt entry script directly. Windows registrations likewise use
 absolute runtime and script paths, without a package-runner command shim.
 
@@ -1631,24 +1600,8 @@ the matching bundled Windows native artifact; an artifact without the control
 refuses to start the helper rather than running it unlimited. CI tests Node.js
 only.
 
-Running `npm install magnt` without `--global` installs the executable only
-in the current project's `node_modules/.bin`; it does not make `magnt` available
-on the shell `PATH`. Use the setup command above for the guided setup
-journey, `npx -y magnt@latest` for unattended one-off commands, or install globally
-with `npm install --global magnt` for a shell-visible `magnt` command.
-
-To keep your magnt installation outside the package-runner cache, install it
-globally and run setup from that installation.
-
-```bash
-npm install --global magnt
-magnt setup
-```
-
-Review the plan, approve the changes, and restart the selected clients.
-Installing the global package alone leaves existing registrations in place.
-Use `magnt update` to update the global installation. Each client still has its own
-magnt process and analysis state.
+Installing without `--global` puts the executable only in the current project's
+`node_modules/.bin`; it does not make `magnt` available on the shell `PATH`.
 
 ### Repair a stale package-runner registration
 
@@ -1658,13 +1611,13 @@ through a package runner. Removing either path can stop the server from
 starting. A different package version, cache folder, or runtime can change
 which installation setup selects.
 
-If the magnt cache entry from an earlier `npx magnt setup` or
-`bunx magnt setup` is gone, doctor can identify the stale registration.
-Run the repair command from a trusted folder outside the project you plan to
-analyze and any magnt checkout.
+If the package cache entry that setup used is gone, doctor can identify the
+stale registration. Run the repair from a trusted folder outside the project you
+plan to analyze and any magnt checkout.
 
 ```bash
-npx magnt@latest setup
+npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+magnt setup
 ```
 
 You can ask your agent to run the command. Setup backs up the configuration
@@ -1683,7 +1636,7 @@ An `npx` launch can inspect the caller's npm project before executing magnt. For
 example, a direct dependency whose override conflicts with its declared spec
 can cause npm's `EOVERRIDE`, even when the requested magnt package is already
 cached. This is a package-runner failure: magnt has not started and cannot return
-an MCP error. [#3690](https://github.com/morluto/rea/issues/3690) reproduced it
+an MCP error. #3690 reproduced it
 outside OpenCode as well as through that client's workspace-default launch.
 
 Use the direct global-installation setup flow above to replace the affected
@@ -1697,19 +1650,19 @@ without asking npm to resolve the workspace's dependency graph.
 
 ### Global installation wrapper
 
-The optional curl wrapper installs only the global npm package. Review an
-installer from a release tag before running it. This example uses 6.10.1.
-Replace the version to install a different release.
+The optional curl wrapper for macOS and Linux installs only the global package.
+Review an installer from a release tag before running it. Replace the version to
+install a different release.
 
 ```bash
-rea_version=6.10.1
-curl -fsSL "https://raw.githubusercontent.com/morluto/rea/magnt-${rea_version}/install.sh" -o rea-install.sh &&
-  less rea-install.sh &&
-  bash rea-install.sh --version "$rea_version"
+magnt_version=8.0.0
+curl -fsSL "https://raw.githubusercontent.com/heldworld/rea/magnt-${magnt_version}/install.sh" -o magnt-install.sh &&
+  less magnt-install.sh &&
+  bash magnt-install.sh --version "$magnt_version"
 ```
 
-The tag selects the script revision. `--version` selects the npm package
-version. These commands do not verify a signature on the downloaded script. The
+The tag selects the script revision. `--version` selects the magnt
+release. These commands do not verify a signature on the downloaded script. The
 script prints the version, runtime, npm command, and destination before
 installing. A successful package install does not mean your agents are connected.
 The wrapper starts setup only when it can open its controlling terminal, both
@@ -1717,16 +1670,14 @@ stdout and stderr are terminals, and you did not pass `--no-setup` or
 `--no-prompt`. Redirecting either stream to a log skips setup.
 
 If the wrapper prints a command to run setup later, use the executable path it
-shows, followed by `setup`, from an interactive terminal. Version 6.10.1 prints
-that path without shell quoting. If it contains spaces, quote the path, for
-example `"$HOME/.local/bin/magnt" setup` if that is the path shown. Bare `magnt`
+shows, followed by `setup`, from an interactive terminal. Bare `magnt`
 can resolve to an older installation or be missing from `PATH`.
 
 The default-branch URL tracks `main` and is not a pinned release. Use it only
 when that moving script is intentional:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/morluto/rea/main/install.sh |
+curl -fsSL https://raw.githubusercontent.com/heldworld/rea/main/install.sh |
   bash -s -- --dry-run
 ```
 

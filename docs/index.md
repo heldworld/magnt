@@ -11,7 +11,7 @@ hero:
       link: /installation
     - theme: alt
       text: View on GitHub
-      link: https://github.com/morluto/rea
+      link: https://github.com/heldworld/rea
 
 features:
   - title: Investigate with your agent
@@ -25,10 +25,11 @@ features:
     link: /mcp-contracts
 ---
 
-## Start with one command
+## Install and set up
 
 ```bash
-npx magnt setup
+npm install --global https://github.com/heldworld/rea/releases/latest/download/magnt.tgz
+magnt setup
 ```
 
 Choose your agent, review the planned changes, and approve setup. Native binary
@@ -38,7 +39,7 @@ JavaScript analysis needs no native analysis engine.
 For a first result from an extracted JavaScript application or ASAR:
 
 ```bash
-npx -y magnt@latest analyze-javascript-application /absolute/path/to/app --json
+magnt analyze-javascript-application /absolute/path/to/app --json
 ```
 
 See [installation and setup](getting-started/installation.md) for requirements and configuration.

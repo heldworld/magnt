@@ -499,7 +499,7 @@ it("reenables Grok Build magnt without changing other disable-list entries", asy
     [
       "disabled_mcp_servers = [",
       '  "other",',
-      '  "r\\u0065a",',
+      '  "m\\u0061gnt",',
       '  "magnt", # was off',
       '  """magnt""",',
       "  '''magnt''',",
@@ -610,13 +610,13 @@ describe("Grok Build text that resembles a server table", () => {
         'command = "npx"',
         'args = ["-y", "magnt@6.1.0", "mcp"]',
         "",
-        '[mcp_servers."\\u0072ea".env]',
+        '[mcp_servers."\\u006dagnt".env]',
         'OLD = "1"',
         "",
       ].join("\n"),
     );
     expect(configured).not.toContain("mcp_servers . magnt");
-    expect(configured).not.toContain("\\u0072ea");
+    expect(configured).not.toContain("\\u006dagnt");
     expect(configured).toContain('OLD = "1"');
     expect(
       configured
@@ -678,7 +678,7 @@ describe("Grok Build multiline and escaped headers", () => {
   it("replaces a hex-escaped Grok magnt header and keeps a hex-escaped foreign name", async () => {
     const { setup, uninstall } = await createGrokFixture("rea-grok-hex-");
     const original = [
-      '[mcp_servers."\\x72ea"]',
+      '[mcp_servers."\\x6dagnt"]',
       'command = "magnt"',
       'args = ["mcp"]',
       "",
@@ -689,14 +689,14 @@ describe("Grok Build multiline and escaped headers", () => {
     ].join("\n");
     const removed = await uninstall(original);
     expect(removed).toContain('[mcp_servers."magnt\\x2Eenv"]');
-    expect(removed).not.toContain("\\x72");
+    expect(removed).not.toContain("\\x6d");
     expect(parseToml(removed)).toMatchObject({
       mcp_servers: { "magnt.env": { command: "other", args: ["serve"] } },
     });
     expect(parseToml(removed)).not.toHaveProperty("mcp_servers.magnt");
 
     const configured = await setup(original);
-    expect(configured).not.toContain("\\x72");
+    expect(configured).not.toContain("\\x6d");
     expect(configured).toContain('[mcp_servers."magnt\\x2Eenv"]');
     expect(
       configured
@@ -811,7 +811,7 @@ describe("Grok Build closed inline tables", () => {
     );
     const original = [
       "# preamble",
-      'mcp_servers = { other = { command = "other" }, "\\x72ea" = { command = "npx", args = ["-y", "magnt@6.1.0", "mcp"] } }',
+      'mcp_servers = { other = { command = "other" }, "\\x6dagnt" = { command = "npx", args = ["-y", "magnt@6.1.0", "mcp"] } }',
       "",
       "# next table",
       "[privacy]",
@@ -824,7 +824,7 @@ describe("Grok Build closed inline tables", () => {
     expect(configured).toContain("[privacy]");
     expect(configured).toContain("mcp_servers =");
     expect(configured).not.toMatch(/^\[mcp_servers\.magnt\]$/mu);
-    expect(configured).not.toContain("\\x72");
+    expect(configured).not.toContain("\\x6d");
     expect(parseToml(configured)).toMatchObject({
       mcp_servers: {
         other: { command: "other" },

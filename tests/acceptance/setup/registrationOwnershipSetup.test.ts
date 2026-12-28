@@ -14,6 +14,7 @@ import { currentClientRegistrationCommand } from "../../../src/application/Clien
 import { ownedPackageCommand } from "../../fixtures/ownedPackageRegistration.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 import { cliTest, type TestCli } from "../../support/cli/cliFixture.js";
+import { PRODUCT_IDENTITY } from "../../../src/identity.js";
 import { setupCliInHome } from "./setupCliInHome.js";
 
 const setup = ["setup", "--client", "claude_code", "--skill=false", "--json"];
@@ -261,8 +262,7 @@ cliTest.skipIf(process.platform === "win32")(
       command: process.execPath,
       script: alias,
       checkPreview: true,
-      remediation:
-        "The saved magnt launcher has disappeared from the Bun cache. Run npx magnt@latest setup",
+      remediation: `The saved magnt launcher has disappeared from the Bun cache. Run npx ${PRODUCT_IDENTITY.registrationPackageSpecifier} setup`,
     });
   },
 );

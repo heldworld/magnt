@@ -24,14 +24,14 @@ Use meaningful, lowercase slugs. Guides describe current workflows, behavior and
 limitations. Ground their claims in the implementation and verify examples
 through the supported entry points.
 
-Follow the [repository guidance on where to keep planning and architecture records](https://github.com/morluto/rea/blob/main/AGENTS.md#development)
+Follow the [repository guidance on where to keep planning and architecture records](https://github.com/heldworld/rea/blob/main/AGENTS.md#development)
 and the
-[contribution scope](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#contribution-scope)
+[contribution scope](https://github.com/heldworld/rea/blob/main/CONTRIBUTING.md#contribution-scope)
 for proposals that require a maintainer decision.
 
 ## Add or update a recorded walkthrough
 
-Start with the [scenario template in the demo tracker](https://github.com/morluto/rea/issues/778).
+Start with the scenario template in the demo tracker.
 Give the walkthrough one question and a way to check the answer independently.
 For example, if it shows where a function was defined, compare the reported
 file and line with the fixture source. Add a provider variant to the existing
@@ -55,7 +55,7 @@ Use relative links to physical Markdown files so GitHub readers can follow them.
 Link repository files outside `docs/` with their full GitHub URLs. Preserve
 existing heading anchors when moving a guide.
 
-[`documentation.ts`](https://github.com/morluto/rea/blob/main/docs/.vitepress/documentation.ts)
+[`documentation.ts`](https://github.com/heldworld/rea/blob/main/docs/.vitepress/documentation.ts)
 owns categorized site navigation and the existing guides' stable public routes.
 Update it and the [documentation directory](../README.md) when adding or
 recategorizing a guide. VitePress rewrites categorized sources
@@ -86,7 +86,7 @@ block can also trigger the check.
 
 Keep a verification record only while a document, test or script cites it;
 otherwise put its measurements in the PR or issue, as the
-[repository guidance](https://github.com/morluto/rea/blob/main/AGENTS.md#development)
+[repository guidance](https://github.com/heldworld/rea/blob/main/AGENTS.md#development)
 directs for plans and design records. Test data that a test reads belongs in
 `tests/fixtures/`, not `docs/verification/`.
 

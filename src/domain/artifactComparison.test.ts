@@ -1026,7 +1026,7 @@ it("ignores Nintendo 64 dump-order metadata when the served bytes match", () => 
     ipl3_crc32: 0,
     cic: "6102/7101",
     title_raw_hex: "20".repeat(20),
-    title_ascii: "magnt TEST".padEnd(20, " "),
+    title_ascii: "REA TEST".padEnd(20, " "),
     media_byte: 0x4e,
     media_name: "cartridge",
     cartridge_id: "RE",

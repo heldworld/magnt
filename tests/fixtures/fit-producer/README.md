@@ -3,7 +3,7 @@
 `oracle.json` records three complete, inert FIT carriers produced by **U-Boot
 mkimage/dumpimage 2025.01** and **DTC/libfdt 1.7.2**. The embedded, aligned
 `data-offset`, and absolute `data-position` forms carry identical source payloads
-and address declarations. No REA fixture builder writes or patches these files.
+and address declarations. No magnt fixture builder writes or patches these files.
 
 Each contains two images with nonzero address high words (one with the unsigned
 64-bit top bit set), plus a one-cell control. Both wide addresses exceed 2^53.

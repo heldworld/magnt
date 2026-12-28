@@ -44,7 +44,7 @@ it.each([false, true])(
         {
           evidenceId: `ev_${digest}`,
           operation: "inspect_native_exports",
-          predicateType: "https://morluto.com/magnt/analysis/v1",
+          predicateType: "https://example.com/magnt/analysis/v1",
           normalizedResult: report,
           limitations: [],
         },
