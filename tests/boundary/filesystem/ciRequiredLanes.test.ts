@@ -918,7 +918,10 @@ async function assertProviderCacheCallers(
       build_cache_artifact: "rea-build-cache",
       remote_cache_write: trustedRemoteCacheWrite,
       ...(name === "evm"
-        ? { windows_native_artifact: "windows-native-controls" }
+        ? {
+            windows_native_artifact: "windows-native-controls",
+            skip_mac: "${{ inputs.skip_mac == true }}",
+          }
         : {}),
     });
     const path = z.string().parse(caller?.uses);
