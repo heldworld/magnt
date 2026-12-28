@@ -1464,6 +1464,28 @@ it("lets a full qualification skip only the macOS lane when asked", async () => 
     ).rejects.toMatchObject({ stderr: expect.stringContaining(lane) });
 });
 
+it("passes the macOS opt-out to every called workflow with a macOS runner", async () => {
+  const { jobs } = await workflow();
+  const callers = Object.values(jobs).flatMap((job) => {
+    const file = /^\.\/\.github\/workflows\/(.+)$/u.exec(String(job.uses))?.[1];
+    return file === undefined ? [] : [{ file, inputs: job.with }];
+  });
+  const covered: string[] = [];
+  for (const { file, inputs } of callers) {
+    const source = await readRepoFile(`../../../.github/workflows/${file}`);
+    if (!source.includes("macos-")) continue;
+    expect(source, file).toContain("inputs.skip_mac != true");
+    expect(inputs, file).toMatchObject({
+      skip_mac: "${{ inputs.skip_mac == true }}",
+    });
+    covered.push(file);
+  }
+  expect(covered.sort()).toEqual([
+    "real-android-metadata.yml",
+    "real-evm-interface.yml",
+  ]);
+});
+
 it("rejects incomplete or malformed classification even when available jobs succeeded", async () => {
   const flags = await scopeFlags();
   const valid = await gateOutputs();
