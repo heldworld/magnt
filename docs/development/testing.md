@@ -698,17 +698,21 @@ These exclusions do not change which behavioral tests CI executes. CodeQL's
 JavaScript/TypeScript, Python, and Actions lanes do not add shell, Java, or Swift
 analysis; their existing checks remain responsible for those languages.
 
-To activate [the production workflow](https://github.com/heldworld/rea/blob/main/.github/workflows/codeql.yml)
-in another repository, first disable CodeQL **default setup**, which rejects
+[The production workflow](https://github.com/heldworld/rea/blob/main/.github/workflows/codeql.yml)
+runs in `heldworld/rea` on pull requests, `main` pushes, the weekly schedule and
+manual dispatches. The `main` scan is the baseline that pull requests are compared
+with: without one, every existing alert in a changed file is reported as new.
+
+To activate the workflow in another repository, first disable CodeQL **default setup**, which rejects
 advanced CodeQL uploads. Set the Actions repository variable
 `MAGNT_CODEQL_ADVANCED` to `true`, run **CodeQL production** manually on `main`
 and verify that all three analyses complete.
 
-GitHub withholds repository variables from fork pull requests. For those
-requests into `heldworld/rea`, the workflow selects languages even when the
-variable is unavailable. Analysis requires a successful selection. To pause
-all scans before switching back to default setup, disable **CodeQL production**
-in Actions. Changing the variable alone cannot pause fork scans.
+In `heldworld/rea` the workflow runs even when the variable is unset, because
+GitHub withholds repository variables from fork pull requests. Pull-request
+analysis requires a successful language selection. To pause all scans before
+switching back to default setup, disable **CodeQL production** in Actions.
+Changing the variable alone cannot pause fork scans.
 
 Pull-request scans are cancelled when superseded. They select the CodeQL
 languages (`javascript-typescript`, `python`, `actions`) whose production inputs

@@ -39,8 +39,7 @@ jobs:
     if: >-
       github.event_name == 'pull_request' &&
       (vars.MAGNT_CODEQL_ADVANCED == 'true' ||
-       (vars.MAGNT_CODEQL_ADVANCED == '' && github.repository == 'heldworld/rea' &&
-        github.event.pull_request.head.repo.fork))
+       (vars.MAGNT_CODEQL_ADVANCED == '' && github.repository == 'heldworld/rea'))
     name: Select production languages
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 5
@@ -72,7 +71,9 @@ jobs:
     if: >-
       !cancelled() &&
       (needs.scope.result == 'success' ||
-       (github.event_name != 'pull_request' && vars.MAGNT_CODEQL_ADVANCED == 'true'))
+       (github.event_name != 'pull_request' &&
+        (vars.MAGNT_CODEQL_ADVANCED == 'true' ||
+         (vars.MAGNT_CODEQL_ADVANCED == '' && github.repository == 'heldworld/rea'))))
     name: Analyze production (${{ matrix.language }})
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 45

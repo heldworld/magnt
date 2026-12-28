@@ -210,18 +210,12 @@ it("allocates a language selector only for active pull requests", () => {
     event: string,
     result: string,
     languages: readonly string[],
-    {
-      enabled = "true",
-      cancelled = false,
-      repository = "heldworld/rea",
-      fork = false,
-    } = {},
+    { enabled = "true", cancelled = false, repository = "heldworld/rea" } = {},
   ) => {
     const context = {
       github: {
         event_name: event,
         repository,
-        event: { pull_request: { head: { repo: { fork } } } },
       },
       vars: { MAGNT_CODEQL_ADVANCED: enabled },
       cancelled: () => cancelled,
@@ -255,17 +249,21 @@ it("allocates a language selector only for active pull requests", () => {
   expect(evaluate(pr, "skipped", [], disabled)).toEqual([false, []]);
   expect(evaluate(pr, "success", ["python"], cancelled)).toEqual([true, []]);
 
-  const fromFork = { enabled: "", fork: true };
-  expect(evaluate(pr, "success", ["javascript-typescript"], fromFork)).toEqual([
+  const unset = { enabled: "" };
+  const elsewhere = { ...unset, repository: "other/magnt" };
+  for (const event of ["push", "schedule", "workflow_dispatch"]) {
+    expect(evaluate(event, "skipped", [], unset)).toEqual([
+      false,
+      CODEQL_LANGUAGES,
+    ]);
+    expect(evaluate(event, "skipped", [], elsewhere)).toEqual([false, []]);
+  }
+  expect(evaluate(pr, "success", ["javascript-typescript"], unset)).toEqual([
     true,
     ["javascript-typescript"],
   ]);
-  expect(evaluate(pr, "failure", [], fromFork)).toEqual([true, []]);
-  for (const inactive of [
-    { enabled: "" },
-    { ...fromFork, repository: "other/magnt" },
-    { ...disabled, fork: true },
-  ]) {
+  expect(evaluate(pr, "failure", [], unset)).toEqual([true, []]);
+  for (const inactive of [elsewhere, disabled]) {
     expect(evaluate(pr, "skipped", [], inactive)).toEqual([false, []]);
   }
 });
