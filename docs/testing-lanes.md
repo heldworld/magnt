@@ -894,9 +894,9 @@ CI checks the pinned Node.js runtime on native hosted runners:
 
 macOS jobs do not run on ordinary pull requests, so a shortage of macOS runners
 cannot fail one. Add `ci:full` to run them on a pull request; the label takes effect
-in the JVM workflows at the next push. Scheduled and manual full qualification
-always include macOS, except the JVM workflows, which you start by hand. A release
-can leave macOS out with its `skip_mac` input.
+in the JVM workflows at the next push. Scheduled runs leave macOS out for the same
+reason. Manual full qualification always includes it, except the JVM workflows,
+which you start by hand. A release can leave macOS out with its `skip_mac` input.
 
 Package verification records the actual platform, architecture and Node.js
 version. Apple artifacts and real providers run in their own lanes. For

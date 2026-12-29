@@ -155,7 +155,7 @@ if (pendingWindowsTests) {
 }
 console.log("Every selected CI lane passed");
 if (process.env.CI_SKIP_MAC === "true")
-  console.log("The macOS checks were skipped by request");
+  console.log("The macOS checks were skipped");
 if (reused)
   console.log(
     `Qualification reused from run ${outputs.qualification_run_id}; no fresh provider observation`,
