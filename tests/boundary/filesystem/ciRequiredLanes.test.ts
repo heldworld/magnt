@@ -920,7 +920,8 @@ async function assertProviderCacheCallers(
       ...(name === "evm"
         ? {
             windows_native_artifact: "windows-native-controls",
-            skip_mac: "${{ inputs.skip_mac == true }}",
+            skip_mac:
+              "${{ inputs.skip_mac == true || github.event_name == 'schedule' }}",
           }
         : {}),
     });
@@ -1040,7 +1041,7 @@ it("binds provider build reuse to the current run while keeping standalone dispa
   const appleSelected =
     "needs.changes.outputs.apple == 'true' && needs.build.outputs.apple_test_gate != 'false'";
   expect(appleCondition).toBe(
-    `inputs.skip_mac != true && (github.event_name != 'pull_request' || needs.changes.outputs.tier == 'full') && ${appleSelected}`,
+    `inputs.skip_mac != true && github.event_name != 'schedule' && (github.event_name != 'pull_request' || needs.changes.outputs.tier == 'full') && ${appleSelected}`,
   );
   const windowsCondition = z.string().parse(jobs["windows-curated"]?.if);
   expect(windowsCondition).toBe(
@@ -1453,7 +1454,7 @@ it("lets a full qualification skip only the macOS lane when asked", async () => 
     );
   const withoutMac = { "apple-artifacts": "skipped" };
   await expect(gate(withoutMac, { skipMac: true })).resolves.toMatchObject({
-    stdout: expect.stringContaining("macOS checks were skipped by request"),
+    stdout: expect.stringContaining("macOS checks were skipped"),
   });
   await expect(gate(withoutMac)).rejects.toMatchObject({
     stderr: expect.stringContaining("apple-artifacts"),
@@ -1479,7 +1480,8 @@ it("passes the macOS opt-out to every called workflow with a macOS runner", asyn
     if (!source.includes("macos-")) continue;
     expect(source, file).toContain("inputs.skip_mac != true");
     expect(inputs, file).toMatchObject({
-      skip_mac: "${{ inputs.skip_mac == true }}",
+      skip_mac:
+        "${{ inputs.skip_mac == true || github.event_name == 'schedule' }}",
     });
     covered.push(file);
   }
@@ -1899,6 +1901,13 @@ it("binds each canonical lane to its explicit fast and full workflow jobs", asyn
         expect(
           conditionValue(condition, { ...context, inputs: { skip_mac: true } }),
           `${scope}: ${name} (${scenario}, without Mac)`,
+        ).toBe(admitted && name !== "apple-artifacts");
+        expect(
+          conditionValue(condition, {
+            ...context,
+            github: { event_name: "schedule" },
+          }),
+          `${scope}: ${name} (${scenario}, scheduled)`,
         ).toBe(admitted && name !== "apple-artifacts");
       }
     }
