@@ -1,7 +1,7 @@
 {
   "repository": "heldworld/magnt",
-  "revision": "9763d67a76a94ee7e87cbd3ac41edbae9297febb",
-  "updated": "2026-12-28",
+  "revision": "8309d8b66e90803d0b6da90672fcf46262e6460c",
+  "updated": "2026-12-29",
   "contributors": [
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/76467478?v=4",
@@ -161,7 +161,7 @@
       "type": "Bot",
       "html_url": "https://github.com/github-actions%5Bbot%5D",
       "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
-      "commits": 57
+      "commits": 58
     },
     {
       "avatar_url": "https://avatars.githubusercontent.com/u/247231060?v=4",
@@ -700,6 +700,14 @@
       "commits": 7
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/u/38360972?v=4",
+      "html_url": "https://github.com/heldworld",
+      "id": 38360972,
+      "login": "heldworld",
+      "type": "User",
+      "commits": 7
+    },
+    {
       "avatar_url": "https://avatars.githubusercontent.com/u/130041734?v=4",
       "html_url": "https://github.com/heo-hao",
       "id": 130041734,
@@ -856,14 +864,6 @@
       "html_url": "https://github.com/HarsH-1877",
       "id": 178315851,
       "login": "HarsH-1877",
-      "type": "User",
-      "commits": 6
-    },
-    {
-      "avatar_url": "https://avatars.githubusercontent.com/u/38360972?v=4",
-      "html_url": "https://github.com/heldworld",
-      "id": 38360972,
-      "login": "heldworld",
       "type": "User",
       "commits": 6
     },
